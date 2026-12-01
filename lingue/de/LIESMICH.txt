@@ -1,6 +1,6 @@
 IU0VYT FLASH - KANÄLE, RELAIS UND FIRMWARE VON FUNKGERÄTEN
 ==========================================================
-Version 4.48.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
+Version 4.49.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
 Sprachen.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
@@ -11,6 +11,31 @@ Dies ist die deutsche Übersetzung von LEGGIMI.txt (das italienische Original is
 maßgebliche Text). Die Neuerungen früherer Versionen stehen im italienischen
 CHANGELOG.txt im Hauptordner (CHANGELOG.txt hier enthält den übersetzten Eintrag
 4.13).
+Neu in 4.49.0:
+- Radtel RT-950 Pro mit der Firmware nicFW950 (Versionen 4, 5 und 6): die Karte
+  verwendet jetzt die Daten dieser Firmware (Position der Kanäle, Leistungsstufen,
+  automatische Bandbreite, Verbindung) und hat eine eigene Einstellungstabelle. Vorher
+  wurden die Kanäle dieser Versionen nicht richtig gelesen. Das RT-880 mit nicFW880
+  ändert sich nicht.
+- Radtel RT-950 Pro mit der Firmware Ferrite: neue, experimentelle Karte zum Lesen und
+  Schreiben der Kanäle (bis zu 4000). Sie wird von Hand gewählt.
+- Radtel RT-950 Pro, vollständige Kopie des Speichers (4 MiB): neue Schaltfläche im
+  Firmware-Fenster, zu verwenden mit der Firmware «Backup & Restore» des Autors von
+  nicFW. Sie speichert eine .950spi-Datei. Nur Lesen: Das Zurückschreiben gibt es noch
+  nicht.
+- Firmware des Autors von nicFW für das RT-950 Pro: nicFW950 6.00.19d, «Backup &
+  Restore», «recovery» und die Test-Firmware werden erkannt und beschrieben.
+- Retevis, 4 neue Modelle aus den Herstellerprogrammen: H777D in den Versionen FRS und
+  PMR (16 Kanäle mit Namen), RT22MAX (14 Kanäle, 7 Einstellungen und das
+  Programmierpasswort bei den Einstellungen), RT7 (16 Kanäle und 15 Einstellungen).
+- «Identifizieren» von Hand gestartet, wenn die Karte des Funkgeräts schon offen ist:
+  das Programm liest nicht mehr den ganzen Speicher neu: Es macht eine kurze Prüfung und
+  meldet, dass das Funkgerät bereits identifiziert ist (am Bajeton BJ-9000 gesehen und
+  getestet). Neue Schaltfläche «Bereits erkannte Funkgeräte vergessen».
+- Automatische Identifizierung: wenn ein Funkgerät geantwortet hat und das Programm das
+  Modell sucht, erscheint der Hinweis «Funkgerät erkannt: Modell wird gesucht. Bitte
+  warten.».
+- Galerie: 710 Modelle von 54 Marken (660 mit Kanälen, 606 mit Einstellungen).
 Neu in 4.48.0:
 - Schreiben nach der Sicherungskopie: mit «zuerst das Funkgerät lesen und eine
   Sicherungskopie speichern» konnte das Schreiben sofort mit «das Funkgerät antwortet

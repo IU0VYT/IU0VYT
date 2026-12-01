@@ -15,7 +15,14 @@ package main
 //     si riconoscono dal numero magico delle impostazioni a 0x1900);
 //   - Radtel RT-880 / iRadio UV-98 e Radtel RT-950 Pro, nicFW880 / nicFW950:
 //     https://github.com/nicsure/nicFW880_950_Docs (memoria «storage» a blocchi
-//     da 128 byte; 999 canali da 62 byte a partire da 0x50200).
+//     da 128 byte; 999 canali da 62 byte a partire da 0x50200);
+//   - 4.49, Radtel RT-950 Pro con nicFW950 versioni 4, 5 e 6: i record dei canali
+//     sono diversi da quelli della documentazione (numero magico 0xC950, canale 1
+//     nel quinto record, potenza come livello da 0 a 6, larghezza «automatica»),
+//     la richiesta di lettura è di 7 byte e la somma di controllo comprende
+//     l'indirizzo. Fatti ricavati dai due driver per CHIRP distribuiti dall'autore
+//     («Protocol supplied by nicFW author») e dal suo programma per la radio; il
+//     codice è scritto da zero dalla scheda ANALISI_nicFW950_v4_v5_v6.
 //
 // Regole di prudenza di questo programma:
 //   - la taratura della radio (TD-H3: da 0x1DE0 in poi; RT-880: 0x5FA00-0x5FAFF)
@@ -140,6 +147,37 @@ func nicfwSum(b []byte) byte {
 }
 
 var nicfwPowers = []genPower{{"Alta (massima)", 5, 0}, {"Media (metà)", 2.5, 1}, {"Bassa (un quinto)", 1, 2}}
+
+// 4.49, nicFW950: la potenza del canale è un livello (0 trasmissione spenta, 1 Zero,
+// 2 Very Low, 3 Low, 4 Medium, 5 High, 6 Very High)
+var nicfw950Powers = []genPower{{"Alta", 0, 0}, {"Media", 0, 1}, {"Bassa", 0, 2}}
+
+const nicfw950PowerNote = "Potenza: alta, media o bassa (i livelli «High», «Medium» e «Low» di nicFW950 versioni 4, 5 e 6); una potenza già impostata sulla radio resta com'è. "
+
+func nicfwIdxSem(p int) int {
+	switch {
+	case p >= 5:
+		return 0
+	case p == 4:
+		return 1
+	}
+	return 2
+}
+
+// nicfwIdxPower: livello da scrivere per «alta, media, bassa»; un livello della
+// stessa fascia già presente (per esempio Very High) resta com'è
+func nicfwIdxPower(sem, old int) int {
+	if old >= 1 && old <= 6 && nicfwIdxSem(old) == sem {
+		return old
+	}
+	switch sem {
+	case 1:
+		return 4
+	case 2:
+		return 3
+	}
+	return 5
+}
 
 const nicfwPowerNote = "Potenza: alta (il massimo), media (metà) o bassa (un quinto); una potenza già impostata sulla radio resta com'è. "
 
@@ -448,50 +486,111 @@ const (
 	nicfw880Size   = 0xFF00  // fino a 0x60100: canali, impostazioni, taratura, gruppi, tasti, piano delle bande
 	nicfw880Rec    = 62
 	nicfw880Chans  = 999
-	nicfw880Magic  = 0xABC6 // canale in uso
+	nicfw880Magic  = 0xABC6 // canale in uso (documentazione dell'autore)
+	nicfw950Magic  = 0xC950 // canale in uso, nicFW950 versioni 4, 5 e 6
+	nicfw880Slots  = (0x5F600 - nicfw880Base) / nicfw880Rec
 	nicfw880SetAt  = 0x5F600 - nicfw880Base
 	nicfw880CalLo  = 0x5FA00 - nicfw880Base // taratura e fasce di potenza: mai scritte
 	nicfw880CalHi  = 0x5FB00 - nicfw880Base
 	nicfw880ChanHi = 0x5F600 - nicfw880Base
 )
 
+const nicfw950ID = "rtl-rt950pro-nicfw"
+
 func init() {
-	mk := func(id, vendor, model, name, what string) *genModel {
+	mk := func(id, vendor, model, name, what string, powers []genPower, powerNote string) *genModel {
 		return &genModel{ID: id, Vendor: vendor, Model: model, Variant: "nicFW880", RClass: "IU0VYT_nicFW880", Name: name,
-			Slots: nicfw880Chans, First: 1, NameMax: 30, Charset: charsetASCII, Powers: nicfwPowers,
+			Slots: nicfw880Chans, First: 1, NameMax: 30, Charset: charsetASCII, Powers: powers,
 			Bands: []band{{nicfwMinHz, nicfwMaxHz}}, Narrow: true, NoChirp: true, DCS: dtcsCodes, Baud: 38400, Fam: nicfw880Fam{},
 			Notes: what + " con il firmware libero nicFW880 / nicFW950: 999 canali con nomi fino a 30 caratteri. Cavo di programmazione della radio, " +
-				"38400 baud, radio accesa. Dopo la scrittura la radio si riavvia. " + nicfwPowerNote + nicfwSafety}
+				"38400 baud, radio accesa. Dopo la scrittura la radio si riavvia. " + powerNote + nicfwSafety}
 	}
-	genRegister(
-		mk("rtl-rt880-nicfw", "Radtel", "RT-880", "Radtel RT-880 / RT-880G (firmware nicFW880)", "Radtel RT-880 e RT-880G (e iRadio UV-98)"),
-		mk("rtl-rt950pro-nicfw", "Radtel", "RT-950 Pro", "Radtel RT-950 Pro (firmware nicFW950)", "Radtel RT-950 Pro"),
-	)
+	m880 := mk("rtl-rt880-nicfw", "Radtel", "RT-880", "Radtel RT-880 / RT-880G (firmware nicFW880)", "Radtel RT-880 e RT-880G (e iRadio UV-98)", nicfwPowers, nicfwPowerNote)
+	m950 := mk(nicfw950ID, "Radtel", "RT-950 Pro", "Radtel RT-950 Pro (firmware nicFW950)", "Radtel RT-950 Pro", nicfw950Powers, nicfw950PowerNote)
+	m880.Opt, m950.Opt = &nicfw880Opt{join: nicfw950ID}, &nicfw880Opt{join: "rtl-rt880-nicfw"}
+	genRegister(m880, m950)
+}
+
+// nicfw880Opt (4.49): le due radio hanno richieste di lettura diverse (6 e 7 byte),
+// ma una radio può rispondere anche alla richiesta dell'altra. In «Identifica»
+// ognuna resta quindi fra le candidate del gruppo dell'altra, e il modello lo
+// decide la memoria letta (vedi Match).
+type nicfw880Opt struct{ join string }
+
+func (o *nicfw880Opt) identJoin() string { return o.join }
+
+// nicfwLay (4.49): come sono fatti i record dei canali
+type nicfwLay struct {
+	magic uint16 // numero magico del canale in uso
+	first int    // record che precedono il canale 1
+	idx   bool   // potenza come livello da 0 a 6 (altrimenti da 1 a 255)
+}
+
+var (
+	nicfwLayDocs = nicfwLay{nicfw880Magic, 3, false} // documentazione dell'autore (RT-880)
+	nicfwLay950  = nicfwLay{nicfw950Magic, 4, true}  // nicFW950 versioni 4, 5 e 6
+)
+
+// nicfwLayOf: la RT-880 segue la documentazione. Per la RT-950 Pro decide la
+// memoria letta: i record con il numero magico 0xC950 (quelli delle versioni 4, 5
+// e 6) oppure, se ci sono solo record 0xABC6, quelli della documentazione. Una
+// memoria senza canali è trattata come quella delle versioni correnti.
+func nicfwLayOf(m *genModel, img []byte) nicfwLay {
+	if m == nil || m.ID != nicfw950ID {
+		return nicfwLayDocs
+	}
+	n950, nDocs := 0, 0
+	for s := 0; s < nicfw880Slots && (s+1)*nicfw880Rec <= len(img); s++ {
+		switch binary.LittleEndian.Uint16(img[s*nicfw880Rec+24:]) {
+		case nicfw950Magic:
+			n950++
+		case nicfw880Magic:
+			nDocs++
+		}
+	}
+	if nDocs > n950 {
+		return nicfwLayDocs
+	}
+	return nicfwLay950
 }
 
 func (nicfw880Fam) layout(m *genModel) *bwEl { return bwMust("#seekto 0xFEFF;\nu8 fine;") }
 
-// i canali cominciano dopo i tre VFO
-func (nicfw880Fam) at(i int) int { return (i + 3) * nicfw880Rec }
+// i canali cominciano dopo i record riservati (i VFO)
+func (nicfw880Fam) at(l nicfwLay, i int) int { return (i + l.first) * nicfw880Rec }
 
 func (f nicfw880Fam) Rec(m *genModel, img []byte, i int) []byte {
-	return append([]byte{}, img[f.at(i):f.at(i)+nicfw880Rec]...)
+	a := f.at(nicfwLayOf(m, img), i)
+	return append([]byte{}, img[a:a+nicfw880Rec]...)
 }
 
 func (f nicfw880Fam) PutRec(m *genModel, img []byte, i int, raw []byte) {
 	if len(raw) == nicfw880Rec {
-		copy(img[f.at(i):], raw)
+		copy(img[f.at(nicfwLayOf(m, img), i):], raw)
 	}
 }
 
-// Match: i file si riconoscono dai metadati
-func (nicfw880Fam) Match(m *genModel, img []byte) bool { return false }
+// Match: i file si riconoscono dai metadati. 4.49: una memoria con i record 0xC950
+// è di una RT-950 Pro con nicFW950 (versioni 4, 5 e 6); i record della
+// documentazione (0xABC6) non dicono quale delle due radio è.
+func (nicfw880Fam) Match(m *genModel, img []byte) bool {
+	if m == nil || m.ID != nicfw950ID || len(img) != nicfw880Size {
+		return false
+	}
+	for s := 0; s < nicfw880Slots; s++ {
+		if binary.LittleEndian.Uint16(img[s*nicfw880Rec+24:]) == nicfw950Magic {
+			return nicfwLayOf(m, img) == nicfwLay950
+		}
+	}
+	return false
+}
 
 func (f nicfw880Fam) Get(m *genModel, img []byte, i int) *Chan {
 	le := binary.LittleEndian
-	r := img[f.at(i) : f.at(i)+nicfw880Rec]
+	l := nicfwLayOf(m, img)
+	r := img[f.at(l, i) : f.at(l, i)+nicfw880Rec]
 	rx := int64(le.Uint32(r[0:])) * 10
-	if le.Uint16(r[24:]) != nicfw880Magic || rx < nicfwMinHz || rx > nicfwMaxHz {
+	if le.Uint16(r[24:]) != l.magic || rx < nicfwMinHz || rx > nicfwMaxHz {
 		return nil
 	}
 	c := &Chan{Rx: rx, Tx: int64(le.Uint32(r[4:])) * 10, Scan: true}
@@ -499,9 +598,12 @@ func (f nicfw880Fam) Get(m *genModel, img []byte, i int) *Chan {
 		c.Tx = rx
 	}
 	c.RxTone, c.TxTone = nicfwToneStr(le.Uint16(r[12:])), nicfwToneStr(le.Uint16(r[14:]))
-	if p := int(r[21]); p == 0 {
+	switch p := int(r[21]); {
+	case p == 0, l.idx && p > 6: // un livello che il firmware non conosce vale «trasmissione spenta», come nel programma dell'autore
 		c.TxOff, c.Tx = true, rx
-	} else {
+	case l.idx:
+		c.Power = nicfwIdxSem(p)
+	default:
 		c.Power = nicfwSem(p, 255)
 	}
 	c.Narrow = r[19] == 1
@@ -511,7 +613,8 @@ func (f nicfw880Fam) Get(m *genModel, img []byte, i int) *Chan {
 
 func (f nicfw880Fam) Set(m *genModel, img []byte, i int, c *Chan) error {
 	le := binary.LittleEndian
-	r := img[f.at(i) : f.at(i)+nicfw880Rec]
+	l := nicfwLayOf(m, img)
+	r := img[f.at(l, i) : f.at(l, i)+nicfw880Rec]
 	if c == nil {
 		for k := range r {
 			r[k] = 0xFF
@@ -537,7 +640,7 @@ func (f nicfw880Fam) Set(m *genModel, img []byte, i int, c *Chan) error {
 		return err
 	}
 	old := 0
-	if le.Uint16(r[24:]) != nicfw880Magic {
+	if le.Uint16(r[24:]) != l.magic {
 		// canale nuovo: nessun gruppo, modulazione automatica (3)
 		for k := range r {
 			r[k] = 0
@@ -550,19 +653,26 @@ func (f nicfw880Fam) Set(m *genModel, img []byte, i int, c *Chan) error {
 	le.PutUint32(r[4:], uint32(tx/10))
 	le.PutUint16(r[12:], rt)
 	le.PutUint16(r[14:], tt)
-	r[19] = 0
-	if c.Narrow {
+	switch {
+	case c.Narrow:
 		r[19] = 1
+	case l.idx && r[19] == 2:
+		// nicFW950: la larghezza «automatica» di un canale già presente resta com'è
+	default:
+		r[19] = 0
 	}
-	if c.TxOff {
+	switch {
+	case c.TxOff:
 		r[21] = 0
-	} else {
+	case l.idx:
+		r[21] = byte(nicfwIdxPower(c.Power, old))
+	default:
 		r[21] = byte(nicfwPower(c.Power, old, 255))
 	}
 	if tx != c.Rx {
 		r[20] = 0 // il blocco su canale occupato non vale con i ponti
 	}
-	le.PutUint16(r[24:], nicfw880Magic)
+	le.PutUint16(r[24:], l.magic)
 	name := m.cleanName(c.Name)
 	for k := 0; k < 30; k++ {
 		r[32+k] = 0
@@ -573,9 +683,33 @@ func (f nicfw880Fam) Set(m *genModel, img []byte, i int, c *Chan) error {
 	return nil
 }
 
-func nicfw880Read(s *rawSess, addr int) ([]byte, error) {
+// nicfwLink (4.49): particolari del collegamento che cambiano da una versione
+// all'altra del firmware
+type nicfwLink struct {
+	pad bool // richiesta di lettura di 7 byte (nicFW950), non di 6
+	// somma di controllo vista nelle risposte della radio: 1 = dei soli dati (come
+	// dice la documentazione), 2 = di indirizzo e dati (programma dell'autore per la
+	// RT-950 Pro); 0 = non ancora vista. In scrittura si usa quella della radio.
+	sum int
+}
+
+func nicfwLinkOf(m *genModel) *nicfwLink { return &nicfwLink{pad: m != nil && m.ID == nicfw950ID} }
+
+// sumFor: somma da mettere in un blocco scritto (a = indirizzo, d = dati)
+func (lk *nicfwLink) sumFor(a, d []byte) byte {
+	if lk.sum == 2 || (lk.sum == 0 && lk.pad) {
+		return nicfwSum(a) + nicfwSum(d)
+	}
+	return nicfwSum(d)
+}
+
+func nicfw880Read(s *rawSess, addr int, lk *nicfwLink) ([]byte, error) {
 	a := []byte{byte(addr), byte(addr >> 8), byte(addr >> 16), byte(addr >> 24)}
-	if err := s.send(append([]byte{0xAA, 0x30}, a...)); err != nil {
+	req := append([]byte{0xAA, 0x30}, a...)
+	if lk.pad {
+		req = append(req, 0)
+	}
+	if err := s.send(req); err != nil {
 		return nil, err
 	}
 	b := readUpTo(s.ctx, s.p, 6+128+1, 2*time.Second)
@@ -588,16 +722,35 @@ func nicfw880Read(s *rawSess, addr int) ([]byte, error) {
 	if len(b) != 135 || b[0] != 0xAA || b[1] != 0x30 || !bytes.Equal(b[2:6], a) {
 		return nil, rErr("blocco della radio non valido (0x%04X)", addr)
 	}
-	if nicfwSum(b[6:134]) != b[134] {
+	sd := nicfwSum(b[6:134])
+	sa := sd + nicfwSum(a)
+	seen := 0
+	switch {
+	case sa == sd:
+		// le due somme coincidono: questo blocco non dice quale usa la radio
+		if b[134] != sd {
+			return nil, rErr("somma di controllo errata nel blocco 0x%04X: ripeti la lettura", addr)
+		}
+	case b[134] == sd:
+		seen = 1
+	case b[134] == sa:
+		seen = 2
+	default:
 		return nil, rErr("somma di controllo errata nel blocco 0x%04X: ripeti la lettura", addr)
+	}
+	if seen != 0 {
+		if lk.sum != 0 && lk.sum != seen {
+			return nil, rErr("somma di controllo errata nel blocco 0x%04X: ripeti la lettura", addr)
+		}
+		lk.sum = seen
 	}
 	return b[6:134], nil
 }
 
-func nicfw880ReadAll(s *rawSess, prog Progress, what string) ([]byte, error) {
+func nicfw880ReadAll(s *rawSess, lk *nicfwLink, prog Progress, what string) ([]byte, error) {
 	img := make([]byte, 0, nicfw880Size)
 	for a := 0; a < nicfw880Size; a += 128 {
-		b, err := nicfw880Read(s, nicfw880Base+a)
+		b, err := nicfw880Read(s, nicfw880Base+a, lk)
 		if err != nil {
 			if a == 0 {
 				return nil, genFail("Identificazione", err)
@@ -617,7 +770,7 @@ func (f nicfw880Fam) Download(ctx context.Context, m *genModel, port string, pro
 	}
 	defer s.p.Close()
 	prog(0, nicfw880Size, "Collegamento con la radio…")
-	img, err := nicfw880ReadAll(s, prog, "Lettura…")
+	img, err := nicfw880ReadAll(s, nicfwLinkOf(m), prog, "Lettura…")
 	if err != nil {
 		return nil, "", err
 	}
@@ -635,11 +788,14 @@ func (f nicfw880Fam) Upload(ctx context.Context, m *genModel, port string, img [
 	}
 	defer s.p.Close()
 	prog(0, nicfw880Size, "Collegamento con la radio…")
-	now, err := nicfw880ReadAll(s, prog, "Lettura della radio prima della scrittura…")
+	lk := nicfwLinkOf(m)
+	now, err := nicfw880ReadAll(s, lk, prog, "Lettura della radio prima della scrittura…")
 	if err != nil {
 		return "", err
 	}
-	if !bytes.Equal(now[nicfw880SetAt:nicfw880SetAt+2], img[nicfw880SetAt:nicfw880SetAt+2]) {
+	// 4.49: anche i record dei canali devono essere quelli della radio (RT-950 Pro:
+	// versioni 4, 5 e 6 oppure versione della documentazione)
+	if !bytes.Equal(now[nicfw880SetAt:nicfw880SetAt+2], img[nicfw880SetAt:nicfw880SetAt+2]) || nicfwLayOf(m, now) != nicfwLayOf(m, img) {
 		return "", rErr("la radio ha un'altra versione del firmware nicFW rispetto all'immagine: leggi la radio e riporta i canali su quella lettura")
 	}
 	written := 0
@@ -652,7 +808,7 @@ func (f nicfw880Fam) Upload(ctx context.Context, m *genModel, port string, img [
 		addr := nicfw880Base + a
 		pkt := []byte{0xAA, 0x40, byte(addr), byte(addr >> 8), byte(addr >> 16), byte(addr >> 24)}
 		pkt = append(pkt, img[a:a+128]...)
-		pkt = append(pkt, nicfwSum(img[a:a+128]))
+		pkt = append(pkt, lk.sumFor(pkt[2:6], img[a:a+128]))
 		if err := s.send(pkt); err != nil {
 			return "", err
 		}
@@ -671,7 +827,8 @@ func (f nicfw880Fam) Upload(ctx context.Context, m *genModel, port string, img [
 		if err := s.send([]byte{0xAA, 0x48}); err != nil {
 			return "", err
 		}
-		b := readUpTo(ctx, s.p, 2, 10*time.Second)
+		// 4.49: fino a 15 secondi, come nei driver distribuiti dall'autore (erano 10)
+		b := readUpTo(ctx, s.p, 2, 15*time.Second)
 		if ctx.Err() != nil {
 			return "", errCancelled
 		}

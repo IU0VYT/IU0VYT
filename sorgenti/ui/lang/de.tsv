@@ -6375,3 +6375,64 @@ bf909862	Funkgerät ohne Display: Die Kanäle haben keine Namen. Aus dem Herstel
 42594813	«B3S» (Setup 1125) und «B63S» (Setup 1124)
 7ed9880d	Das Herstellerprogramm zeigt die Werte von 1 bis 10 ohne Maßeinheit.
 5fa110a1	«RT17» (Setup 1113)
+2000f47f	Das Programm probiert zuerst die Funkgeräte, die es an diesem Kabel schon erkannt hat. Wenn du dasselbe Kabel mit verschiedenen Funkgeräten benutzt und eines nur mühsam erkannt wird, lass sie vergessen: Die Suche beginnt wieder in der üblichen Reihenfolge.
+fe113c81	Bereits erkannte Funkgeräte vergessen
+d4650a9e	wenn du dasselbe Kabel mit verschiedenen Funkgeräten benutzt und eines nur mühsam erkannt wird
+c30df8b2	Erledigt: Bei der nächsten Suche werden die Funkgeräte in der üblichen Reihenfolge probiert.
+345d4393	Es war kein Funkgerät gemerkt.
+a2c24314	Funkgerät bereits erkannt: Seine Karte ist schon geöffnet. Der Speicher wurde nicht erneut gelesen ({0} s).
+40fd44b6	Zur Karte des Funkgeräts
+3ef0f359	um die Kanäle erneut zu lesen, nutze «Aus Funkgerät lesen» in der Karte
+097ccce9	RT-950 Pro, nicFW950 v6.00.19d (nicfw950_v6.00.19d.btf, inoffizielle Firmware von nicsure)
+b217a50d	RT-950 Pro, Service-Firmware «Backup & Restore» von nicsure (rt950pro_flash_backup_restore.btf): Sie dient nur dazu, den gesamten Speicher des Funkgeräts zu kopieren und wiederherzustellen
+cb8d52a4	Kanal {0}: Werte, die das Funkgerät nicht annimmt
+01d49dfc	Funkgerät erkannt: Modell wird gesucht. Bitte warten.
+e234413e	({0}: Versuch {1} von {2})
+5b9e678e	Leistung: hoch, mittel oder niedrig (die Stufen «High», «Medium» und «Low» von nicFW950 Version 4, 5 und 6); eine am Funkgerät bereits eingestellte Leistung bleibt, wie sie ist.
+b0681091	vom Autor der Firmware nicFW950 verteilte CHIRP-Treiber (Versionen 4 und 5) und vom Autor veröffentlichte Dokumentation (nicsure/nicFW880_950_Docs)
+3be560c8	Rauschpegel, unter dem der Squelch öffnet (0-127, Standard 37).
+f75e0809	Bei gleichem oder höherem Rauschen schließt der Squelch sofort (0-127, Standard 48).
+86890b3e	Abstand zwischen Öffnen und Schließen des Squelch (0-20, Standard 3).
+a050b238	Ferrite
+07cbe630	RT-950 Pro Ferrite
+8ca8be58	RT-950 Pro (Firmware Ferrite)
+e9b98dce	Radtel RT-950 Pro (Firmware Ferrite)
+4379130b	Firmware Ferrite
+696a66d0	Website von Ferrite
+5e0bb9a9	Freie Firmware Ferrite, von ihrem Autor von Grund auf neu geschrieben: Sie ist weder die Firmware von Radtel noch nicFW950. Experimentell: noch nicht an einem echten Funkgerät getestet. Das Programm liest und schreibt die Kanäle; Zonen, Einstellungen und die Installation von Ferrite erfolgen mit dem Programm des Autors.
+987fe2fe	Radtel RT-950 Pro mit der freien Firmware Ferrite: 4000 Kanäle mit Namen bis 16 Zeichen. Programmierkabel des Funkgeräts, 115200 Baud, Funkgerät eingeschaltet. Experimentell: noch nicht an einem echten Funkgerät getestet; lies zuerst das Funkgerät aus und bewahre die Kopie auf. Das Programm übergibt die Kanäle dem Funkgerät, das sie selbst prüft und speichert: Abgleich, Einstellungen und Zonen werden nie geschrieben; vor dem Schreiben liest das Programm das Funkgerät erneut aus und sendet nur die geänderten Kanäle.
+4c32a924	RT-950 Pro, «recovery.btf» von nicsure: Reparatur-Firmware, nicht für den normalen Gebrauch. Sie bringt das Funkgerät nach einer Aktualisierung mit dem Programm RMS mit permanenten Kanälen wieder in Ordnung; am Ende blinkt die grüne LED: Funkgerät ausschalten und nicFW950 oder die Firmware von Radtel erneut laden
+1803d17a	RT-950 Pro, Test-Firmware von nicsure, nicht nicFW950 (rt950pro_diagnostic1.btf): einfacher Empfangs- und Sendetest
+39095445	RT-950 Pro, Test-Firmware von nicsure, nicht nicFW950 (rt950pro_diagnostic2.btf): Empfangs- und Sendetest mit aktivem Mikrofon
+5800474d	RT-950 Pro, Test-Firmware von nicsure, nicht nicFW950 (rt950pro_diagnostic3_airband.btf): Suchlauf im Flugfunkband von 118 bis 136 MHz
+8c185add	RT-950 Pro, Test-Firmware von nicsure, nicht nicFW950 (rt950pro_diagnostic_4A_airband.btf): Suchlauf im Flugfunkband von 118 bis 136 MHz, mit der Taste # zum Überspringen einer Frequenz
+ea350271	Radtel_RT-950_Pro_copia_intera_{0}.950spi
+14f6e185	Datei: {0}
+08de0a78	Radtel RT-950 Pro: vollständige Kopie des Speichers.
+16e07b6e	Speichert den gesamten Speicher des Funkgeräts (4 MiB) in einer Datei, einschließlich Abgleich: Du brauchst sie, um nach dem Ausprobieren einer nicht originalen Firmware zur Firmware von Radtel zurückzukehren. Es wird nichts in das Funkgerät geschrieben.
+82ff2292	💾 Vollständige Kopie des Speichers (4 MiB)…
+394ea44d	Kopie abgeschlossen
+849f09f4	Vollständige Kopie des Speichers gespeichert.
+f185cf7d	Bewahre diese Datei auf: Sie ist die Kopie dieses Funkgeräts und darf nicht für ein anderes verwendet werden. Lade jetzt wieder die normale Firmware in das Funkgerät.
+60770a8c	Vollständige Kopie des Speichers
+dcf24131	Möchtest du den gesamten Speicher (4 MiB) des an {0} angeschlossenen Radtel RT-950 Pro auslesen und in einer Datei speichern?
+7674e3a7	Lade zuerst in diesem Fenster die Service-Firmware «Backup & Restore» von nicsure (rt950pro_flash_backup_restore.btf) in das Funkgerät und lass es eingeschaltet.
+6e69d87d	Die Kopie dauert einige Minuten und schreibt nichts in das Funkgerät. Lade am Ende wieder die normale Firmware.
+1ff87fe1	Kopie starten
+8aa253d3	die Sicherungskopie kann nicht gespeichert werden
+4efa537a	H777D (FRS)
+e69c7164	H777D (PMR)
+8f87fe9d	H777D PMR446
+4f884097	Retevis H777D ({0})
+99e8ba3c	Lizenzfreies Funkgerät mit 16 Kanälen und Namen bis 12 Zeichen; Protokoll aus dem Herstellerprogramm abgeleitet. Gelesen und geschrieben werden die Kanäle und die Namen; die Einstellungen des Funkgeräts werden nicht angetastet. «Identifizieren» kann es nicht von einem Baofeng UV-5R unterscheiden: wähle diese Karte selbst. Nicht an einem echten Gerät getestet: zuerst nur lesen.
+040009f9	Seitentaste 2 (PF2)
+120ed745	Ruf
+298c0ccc	Spanisch
+57440092	Aus dem Herstellerprogramm abgeleitet: gleiche Familie wie das Baofeng BF-888S, 16 Kanäle ohne Namen und Einstellungen. Nicht an einem echten Gerät getestet: zuerst nur lesen.
+a2b85cca	Schaltet das UKW-Radio ein oder aus (Empfang von Rundfunksendern).
+cf5facd3	Lizenzfreies Funkgerät mit 14 Kanälen ohne Namen; gleicher Speicher wie das Retevis RT22, Dialog aus dem Herstellerprogramm abgeleitet. Gelesen und geschrieben werden die Kanäle und, nach einem Lesen vom Funkgerät, die Einstellungen. Das Programmierpasswort verhindert weder das Lesen noch das Schreiben. «Identifizieren» kann es nicht von den anderen Funkgeräten der RT22-Familie unterscheiden: wähle diese Karte selbst. Nicht an einem echten Gerät getestet: zuerst nur lesen.
+d5d8bc82	Funkgerät ohne Display: Die Kanäle haben keine Namen. Aus dem Herstellerprogramm abgeleitet: gleiche Familie wie das Baofeng BF-888S (in .img-Dateien erscheint es als BF-1909). Gelesen und geschrieben werden nur die Bereiche, die das Herstellerprogramm verwendet; der Modelltyp (das Band des Funkgeräts) wird nie geschrieben. Nicht an einem echten Gerät getestet: zuerst nur lesen.
+3be417d2	«RT7 Programming Software»
+3e70b19d	RT22 MAX
+9385ed70	Retevis RT7
+cb7313ef	Retevis RT22MAX

@@ -1,6 +1,6 @@
 IU0VYT FLASH - SALURAN, PENGULANG DAN PERISIAN TEGAR RADIO PEMANCAR-PENERIMA
 ===========================================================================
-Versi 4.48.0 - satu fail boleh laku sahaja, tanpa pemasangan, antara muka dalam 13 bahasa.
+Versi 4.49.0 - satu fail boleh laku sahaja, tanpa pemasangan, antara muka dalam 13 bahasa.
 Pengarang: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Laman web: https://iu0vyt.github.io/IU0VYT/
 Kod sumber dan keluaran: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,28 @@ SEBARANG JAMINAN): lihat LICENSE.txt dan AUTHORS_AND_LICENSES.txt.
 Ini ialah terjemahan bahasa Melayu bagi LEGGIMI.txt (teks asal bahasa Itali ialah teks
 rujukan). Berita versi terdahulu ada dalam CHANGELOG.txt bahasa Itali dalam folder
 utama (CHANGELOG.txt di sini mengandungi entri 4.14 yang diterjemahkan).
+Baharu dalam 4.49.0:
+- Radtel RT-950 Pro dengan perisian tegar nicFW950 (versi 4, 5 dan 6): tab kini
+  menggunakan data perisian tegar ini (kedudukan saluran, tahap kuasa, lebar jalur
+  automatik, sambungan) dan mempunyai jadual tetapannya sendiri. Sebelum ini saluran
+  versi-versi ini tidak dibaca dengan betul. RT-880 dengan nicFW880 tidak berubah.
+- Radtel RT-950 Pro dengan perisian tegar Ferrite: tab baharu, percubaan, untuk membaca
+  dan menulis saluran (sehingga 4000). Ia dipilih secara manual.
+- Radtel RT-950 Pro, salinan penuh memori (4 MiB): butang baharu dalam tetingkap
+  perisian tegar, untuk digunakan dengan perisian tegar «Backup & Restore» oleh
+  pengarang nicFW. Ia menyimpan fail .950spi. Baca sahaja: pemulihan belum ada.
+- Perisian tegar oleh pengarang nicFW untuk RT-950 Pro: nicFW950 6.00.19d, «Backup &
+  Restore», «recovery» dan perisian tegar ujian dikenali dan diterangkan.
+- Retevis, 4 model baharu yang diperoleh daripada program pengeluar: H777D dalam versi
+  FRS dan PMR (16 saluran dengan nama), RT22MAX (14 saluran, 7 tetapan dan kata laluan
+  pengaturcaraan antara tetapan), RT7 (16 saluran dan 15 tetapan).
+- «Kenal pasti» ditekan secara manual semasa tab radio sudah terbuka: program tidak lagi
+  membaca semula seluruh memori: ia membuat semakan ringkas dan memaklumkan bahawa radio
+  sudah dikenal pasti (dilihat dan diuji pada Bajeton BJ-9000). Butang baharu «Lupakan
+  radio yang telah dikenali».
+- Pengenalpastian automatik: apabila radio telah menjawab dan program sedang mencari
+  model, notis «Radio dikesan: model sedang dicari. Sila tunggu.» dipaparkan.
+- Galeri: 710 model daripada 54 jenama (660 dengan saluran, 606 dengan tetapan).
 Baharu dalam 4.48.0:
 - Penulisan selepas salinan sandaran: dengan «baca radio dahulu dan simpan salinan
   sandaran», penulisan boleh tamat serta-merta dengan «radio tidak bertindak balas».

@@ -1196,6 +1196,28 @@ type identReq struct {
 	// KnownOnly (4.36, solo ricerca automatica): si provano soltanto le radio
 	// già riconosciute (vedi autoRetryKnown)
 	KnownOnly bool `json:"-"`
+	// Open (4.49): «Identifica» avviata a mano: schede delle radio aperte con dei
+	// dati nell'interfaccia. Se la radio collegata è una di quelle basta il
+	// controllo breve, come nella ricerca automatica (vedi identTabOpen)
+	Open []string `json:"open"`
+}
+
+// identTabOpen: la scheda di questo modello è aperta nell'interfaccia. Nella
+// ricerca automatica lo dice l'interfaccia a ogni giro (autoTabOpen); in quella
+// avviata a mano (4.49) lo dice la richiesta. Prima il controllo breve valeva
+// solo per la ricerca automatica: con «Identifica» premuto a mano e la scheda
+// già aperta il programma rileggeva tutta la memoria per niente (segnalazione
+// di Daniele del 30/11/2026, Bajeton BJ-9000)
+func (a *App) identTabOpen(j *cableJob, req *identReq, kind string) bool {
+	if j.Auto {
+		return a.autoTabOpen(kind)
+	}
+	for _, k := range req.Open {
+		if k == kind {
+			return true
+		}
+	}
+	return false
 }
 
 type identProbe struct {
@@ -1361,7 +1383,17 @@ func (a *App) identPlan(req *identReq) []identProbe {
 			onPort[k] = i
 		}
 	}
+	manualOpen := map[string]bool{}
+	for _, k := range req.Open {
+		manualOpen[k] = true
+	}
 	rank := func(kind string) int {
+		// 4.49: ricerca avviata a mano con la scheda di questa radio aperta: è
+		// la prima che si prova (di solito è proprio lei quella sul cavo, e il
+		// controllo breve risponde subito). La ricerca automatica resta com'era
+		if manualOpen[kind] {
+			return -1
+		}
 		if i, ok := onPort[kind]; ok {
 			return i
 		}
@@ -1564,7 +1596,9 @@ func (a *App) identRun(ctx context.Context, j *cableJob, req *identReq, plan []i
 			j.logf("%s ha risposto, ma: %v", who, err)
 		}
 	}
+	j.probeOf.Store(int32(len(plan)))
 	for i, p := range plan {
+		j.probeAt.Store(int32(i + 1))
 		if ctx.Err() != nil {
 			return nil, errCancelled
 		}
@@ -1591,7 +1625,7 @@ func (a *App) identRun(ctx context.Context, j *cableJob, req *identReq, plan []i
 			// «Radio già identificata!! Scheda Radio già aperta» senza aspettare
 			// la lettura di tutta la memoria, che non userebbe
 			// 4.40: lo stesso per la Bajeton BJ-8300 (btCheck, vedi identquick.go)
-			quick := j.Auto && identQuickAllowed(kind) && a.autoTabOpen(kind)
+			quick := identQuickAllowed(kind) && a.identTabOpen(j, req, kind)
 			st, silent, err := probe(ctx, req.Port, func(pctx context.Context) error {
 				var e error
 				if quick && p.bt {
@@ -1692,7 +1726,7 @@ func (a *App) identRun(ctx context.Context, j *cableJob, req *identReq, plan []i
 			// 4.40: ricerca automatica con la scheda di un modello del gruppo già
 			// aperta e una famiglia che ha il controllo breve (identquick.go):
 			// basta sapere che sul cavo c'è ancora quella radio
-			if qm := a.identQuickModel(j, p.kinds); qm != nil {
+			if qm := a.identQuickModel(j, req, p.kinds); qm != nil {
 				j.prog(i, len(plan), "Provo: "+qm.Name)
 				identDiag.add(probeKey(req.Port), "  scheda già aperta: controllo breve di %s", qm.Name)
 				st, silent, err := probe(ctx, req.Port, func(pctx context.Context) error {
@@ -2000,6 +2034,8 @@ func identCanMatch(m *genModel) bool {
 		return true
 	case atFam: // 4.45: il modello è scritto in testa alla memoria
 		return true
+	case nicfw880Fam: // 4.49: la RT-950 Pro con nicFW950 si riconosce dai record dei canali
+		return m.ID == nicfw950ID
 	case alincoFam:
 		// 4.40: DR-135T e DR-03T, DR-435T e DR-06T rispondono allo stesso nome: si
 		// distinguono dai limiti di banda scritti nella memoria (come CHIRP con i file)

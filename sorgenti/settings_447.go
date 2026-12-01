@@ -177,22 +177,37 @@ func nic16Int(key, group, label, desc string, off, min, max int) setDef {
 		Enc: &setEnc{Kind: "num", Fields: [][2]interface{}{{float64(nicfw880SetAt + off), "ffff"}}, Endian: "le", Fmt: "bin", Num: 1, Den: 1}}
 }
 
-var nicfw880SetTable = func() *setTable {
+// nicfwSetBuild: le 17 voci hanno le stesse posizioni nelle due tabelle; la RT-950
+// Pro con nicFW950 (4.49) ha altri limiti e altri valori predefiniti, presi dai
+// driver per CHIRP distribuiti dall'autore
+func nicfwSetBuild(v950 bool) *setTable {
 	gRx, gTx, gDisp := "Ricezione e audio", "Trasmissione", "Display"
 	t := &setTable{Class: "nicFW880", Size: nicfw880Size,
 		Source: "documentazione pubblicata dall'autore del firmware nicFW880 / nicFW950 (nicsure/nicFW880_950_Docs)"}
+	trig := "Livello di rumore sotto il quale lo squelch si apre (0-127, predefinito 48)."
+	ceil := "Con un rumore uguale o superiore lo squelch si chiude subito (0-127, predefinito 60)."
+	hyst := "Distanza fra apertura e chiusura dello squelch (0-20, predefinito 4)."
+	mic, lcdMax := 32, 999 // numero dei valori del microfono (da 0 a 31), secondi massimi del display
+	if v950 {
+		t.Class = "nicFW950"
+		t.Source = "driver per CHIRP distribuiti dall'autore del firmware nicFW950 (versioni 4 e 5) e documentazione pubblicata dall'autore (nicsure/nicFW880_950_Docs)"
+		trig = "Livello di rumore sotto il quale lo squelch si apre (0-127, predefinito 37)."
+		ceil = "Con un rumore uguale o superiore lo squelch si chiude subito (0-127, predefinito 48)."
+		hyst = "Distanza fra apertura e chiusura dello squelch (0-20, predefinito 3)."
+		mic, lcdMax = 64, 998 // microfono da 0 a 63
+	}
 	t.Settings = []setDef{
 		nic16List("squelch", gRx, "Squelch", "", 4, append([]string{"Spento"}, ijvNums(1, 9, 1, "")...)),
-		nic16Int("noise_trigger", gRx, "Squelch: soglia del rumore", "Livello di rumore sotto il quale lo squelch si apre (0-127, predefinito 48).", 6, 0, 127),
-		nic16Int("noise_ceiling", gRx, "Squelch: tetto del rumore", "Con un rumore uguale o superiore lo squelch si chiude subito (0-127, predefinito 60).", 8, 0, 127),
-		nic16Int("noise_hyst", gRx, "Squelch: isteresi del rumore", "Distanza fra apertura e chiusura dello squelch (0-20, predefinito 4).", 10, 0, 20),
+		nic16Int("noise_trigger", gRx, "Squelch: soglia del rumore", trig, 6, 0, 127),
+		nic16Int("noise_ceiling", gRx, "Squelch: tetto del rumore", ceil, 8, 0, 127),
+		nic16Int("noise_hyst", gRx, "Squelch: isteresi del rumore", hyst, 10, 0, 20),
 		nic16List("sq_throttle", gRx, "Squelch: rallentamento", "", 12, ijvNums(0, 10, 1, "")),
 		nic16List("ste", gRx, "Eliminazione della coda dello squelch (STE)", "", 40, []string{"Spento", "Ricezione", "Trasmissione", "Ricezione e trasmissione"}),
 		nic16Bool("noise_gate", gRx, "Filtro del rumore (noise gate)", "", 270),
 		nic16Int("tone_time", gRx, "Durata del controllo del tono ricevuto (s)", "", 232, 2, 99),
-		nic16List("mic_gain", gTx, "Guadagno del microfono", "", 18, ijvNums(0, 32, 1, "")),
+		nic16List("mic_gain", gTx, "Guadagno del microfono", "", 18, ijvNums(0, mic, 1, "")),
 		nic16List("vox", gTx, "VOX (trasmissione a voce)", "", 36, append([]string{"OFF"}, ijvNums(1, 15, 1, "")...)),
-		nic16Int("lcd_timeout", gDisp, "Durata del display acceso", "Secondi dopo i quali lo schermo si spegne (0 = sempre acceso).", 26, 0, 999),
+		nic16Int("lcd_timeout", gDisp, "Durata del display acceso", "Secondi dopo i quali lo schermo si spegne (0 = sempre acceso).", 26, 0, lcdMax),
 		nic16Int("heartbeat", gDisp, "Lampeggio di radio accesa (s)", "Ogni quanti secondi il LED lampeggia a schermo spento (0 = mai).", 28, 0, 500),
 		nic16Bool("lcd_inverted", gDisp, "Colori dello schermo invertiti", "", 30),
 		nic16List("lcd_gamma", gDisp, "Gamma dello schermo", "", 32, ijvNums(0, 4, 1, "")),
@@ -201,7 +216,9 @@ var nicfw880SetTable = func() *setTable {
 		nic16List("lcd_mode", gDisp, "Luminosità in uso", "", 262, []string{"Giorno", "Notte"}),
 	}
 	return t
-}()
+}
+
+var nicfw880SetTable, nicfw950SetTable = nicfwSetBuild(false), nicfwSetBuild(true)
 
 func init() {
 	settingsProviders = append(settingsProviders, settingsProvider{
@@ -214,10 +231,19 @@ func init() {
 			return ok
 		},
 		get: func(kind string, img []byte) *setTable {
-			if len(img) != nicfw880Size || binary.LittleEndian.Uint16(img[nicfw880SetAt:]) != nicfw880Magic {
+			if len(img) != nicfw880Size {
 				return nil
 			}
-			return nicfw880SetTable
+			// 4.49: la RT-950 Pro con nicFW950 (numero di controllo 0xC950) ha la sua tabella
+			switch binary.LittleEndian.Uint16(img[nicfw880SetAt:]) {
+			case nicfw880Magic:
+				return nicfw880SetTable
+			case nicfw950Magic:
+				if kind == nicfw950ID {
+					return nicfw950SetTable
+				}
+			}
+			return nil
 		},
 	})
 }

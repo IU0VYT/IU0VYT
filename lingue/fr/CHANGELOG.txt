@@ -7,6 +7,32 @@ complet des versions précédentes (1.0 - 4.12) se trouve dans l'original italie
 CHANGELOG.txt, dans le dossier principal du paquet ; les principales nouveautés de
 chaque version sont aussi résumées dans LISEZMOI.txt.
 
+4.49.0 (01/12/2026)
+-------------------
+- Radtel RT-950 Pro avec le firmware nicFW950 (versions 4, 5 et 6) : l'onglet utilise
+  maintenant les données de ce firmware (position des canaux, niveaux de puissance,
+  largeur automatique, liaison) et a son propre tableau de réglages. Avant, les canaux
+  de ces versions n'étaient pas lus correctement. La RT-880 avec nicFW880 ne change pas.
+- Radtel RT-950 Pro avec le firmware Ferrite : nouvel onglet, expérimental, pour lire et
+  écrire les canaux (jusqu'à 4000). On le choisit à la main.
+- Radtel RT-950 Pro, copie complète de la mémoire (4 Mio) : nouveau bouton dans la
+  fenêtre du firmware, à utiliser avec le firmware « Backup & Restore » de l'auteur de
+  nicFW. Il enregistre un fichier .950spi. Lecture seule : la restauration n'existe pas
+  encore.
+- Firmwares de l'auteur de nicFW pour la RT-950 Pro : nicFW950 6.00.19d, « Backup &
+  Restore », « recovery » et les firmwares de test sont reconnus et décrits.
+- Retevis, 4 nouveaux modèles tirés des programmes du constructeur : H777D en versions
+  FRS et PMR (16 canaux avec les noms), RT22MAX (14 canaux, 7 réglages et le mot de
+  passe de programmation parmi les réglages), RT7 (16 canaux et 15 réglages).
+- « Identifier » lancé à la main avec l'onglet de la radio déjà ouvert : le programme ne
+  relit plus toute la mémoire : il fait un contrôle court et signale que la radio est
+  déjà identifiée (vu et testé sur la Bajeton BJ-9000). Nouveau bouton « Oublier les
+  radios déjà reconnues ».
+- Identification automatique : quand une radio a répondu et que le programme cherche le
+  modèle, l'avis « Radio détectée : recherche du modèle en cours. Veuillez patienter. »
+  apparaît.
+- Galerie : 710 modèles de 54 marques (660 avec canaux, 606 avec réglages).
+
 4.48.0 (30/11/2026)
 -------------------
 - Écriture après la copie de sécurité : avec « lire d'abord la radio et en enregistrer

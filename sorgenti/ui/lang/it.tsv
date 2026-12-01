@@ -644,6 +644,9 @@ bb031a0f	della Retevis RT85 (RT85-Firmware-V1.53.hex)
 01cdac06	, pure uno dentro l'altro.
 5675f954	Radio
 4f32c0ec	Scegli prima il file del firmware: le opzioni dipendono dalla radio a cui è destinato.
+08de0a78	Radtel RT-950 Pro: copia intera della memoria.
+16e07b6e	Salva in un file tutta la memoria della radio (4 MiB), taratura compresa: serve per tornare al firmware di Radtel dopo aver provato un firmware non originale. Non scrive niente nella radio.
+82ff2292	💾 Copia intera della memoria (4 MiB)…
 2ff01ba1	Stato della radio
 d3ee40ff	Funziona normalmente
 ff7f6c0e	— viene identificata e portata in modalità aggiornamento
@@ -789,6 +792,11 @@ b1a79c52	nessuna porta trovata: collega il cavo e premi Aggiorna
 327b2df2	✔ Risponde al protocollo {0} su {1} — identificativo «{2}»
 b6b2ef8d	Bajeton BT-11
 21dc9757	Identificazione non riuscita
+394ea44d	Copia completata
+849f09f4	Copia intera della memoria salvata.
+301d8e1b	File:
+14f6e185	File: {0}
+f185cf7d	Conserva questo file: è la copia di questa radio e non va usata su un'altra. Ora carica di nuovo nella radio il firmware normale.
 b7af2088	Aggiornamento completato
 288e81a4	Aggiornamento del firmware completato.
 628ec8fb	Scollega il cavo, spegni e riaccendi la radio e controlla la versione all'accensione.
@@ -817,6 +825,11 @@ a5cd0015	(identificazione saltata su tua richiesta)
 de76b6b8	Vuoi installare {0} nella {1} collegata a {2}?
 6dd210d3	Durante l'aggiornamento non spegnere la radio e non scollegare il cavo.
 e90676b9	Aggiorna
+60770a8c	Copia intera della memoria
+dcf24131	Vuoi leggere l'intera memoria (4 MiB) della Radtel RT-950 Pro collegata a {0} e salvarla in un file?
+7674e3a7	Prima carica nella radio, da questa finestra, il firmware di servizio «Backup & Restore» di nicsure (rt950pro_flash_backup_restore.btf) e lascia la radio accesa.
+6e69d87d	La copia dura alcuni minuti e non scrive niente nella radio. Alla fine carica di nuovo il firmware normale.
+1ff87fe1	Avvia la copia
 f27d056f	Con il CPS della radio salva il codeplug in un file: l'aggiornamento cancella la programmazione.
 636c07f0	Installa il driver «USB Virtual Com Port Driver» (cartella «USB Drivers» del pacchetto: versione x64 per Windows a 64 bit) e il CPS del pacchetto.
 9322d0a7	Spegni la radio. Tieni premuti il
@@ -966,6 +979,7 @@ d82dbd21	Programma indipendente, non affiliato ai costruttori delle radio. I mar
 c1cef063	non indicata
 d592c003	· compilata il {0}
 23f2b6f0	Salva in un file di testo i tempi e i primi byte scambiati con la radio nelle ultime ricerche: serve a chi sviluppa il programma per capire un'identificazione lenta o sbagliata. Non contiene i canali della radio né dati personali.
+2000f47f	Il programma prova per prime le radio che ha già riconosciuto su questo cavo. Se usi lo stesso cavo con radio diverse e una viene riconosciuta a fatica, falle dimenticare: la ricerca riparte nell'ordine solito.
 174584c3	Riconosce la radio collegata e ne mostra marca, modello, tipo e firmware. Usa solo comandi di lettura:
 8584251c	nella radio non viene scritto nulla.
 8ac6a684	1. Collegamento
@@ -994,6 +1008,10 @@ c803172d	Accendila con il volume a metà, inserisci lo spinotto fino in fondo e 
 1bcec61d	aver collegato il cavo. Radio DMR con cavo USB diretto (RD-5R, DM-1801, DM-1701): porta «USB».
 f10b533e	🩺 Salva la diagnosi dell'identificazione
 586fd2d1	se l'identificazione è lenta o sbaglia: ripeti la prova, poi salva la diagnosi e inviala all'autore
+fe113c81	Dimentica le radio già riconosciute
+d4650a9e	se usi lo stesso cavo con radio diverse e una viene riconosciuta a fatica
+c30df8b2	Fatto: alla prossima ricerca le radio si provano nell’ordine solito.
+345d4393	Non c’era nessuna radio ricordata.
 d9d58141	USB — radio DMR collegate direttamente (RD-5R, DM-1801, DM-1701)
 10c99eed	Le letture vengono salvate anche in: {0}
 d3c7f344	Diagnosi salvata in {0}
@@ -1004,6 +1022,9 @@ add639aa	La radio ha risposto a {0} {1} senza completare la lettura
 8de9aa8a	La radio non ha risposto a nessun protocollo.
 79554675	La radio trasmette dati da sola, senza che il programma le chieda nulla:
 042e7d70	di solito vuol dire che è in modalità aggiornamento firmware (accesa tenendo premuti dei tasti). Spegnila e riaccendila normalmente per leggere i canali, oppure usa la scheda «Firmware» se vuoi aggiornarla.
+a2c24314	Radio già identificata: la sua scheda è già aperta. La memoria non è stata riletta ({0} s).
+40fd44b6	Vai alla scheda della radio
+3ef0f359	per rileggere i canali usa «Leggi dalla radio» nella scheda
 967c7384	Scegli la tua radio:
 7552a0ef	queste radio hanno lo stesso collegamento e la stessa memoria e via cavo non si distinguono. Il programma ricorderà la scelta per le prossime volte:
 84a2d0a7	Altri modelli compatibili con la memoria letta (stesso collegamento):
@@ -1022,6 +1043,9 @@ f93de9e6	Nessun cavo di programmazione collegato: collegalo al PC e alla radio.
 3ad4ead8	Identificazione automatica disattivata.
 ebd41e51	Cerca una nuova radio collegata al cavo di programmazione (identificazione automatica)
 db739313	Attiva prima l'identificazione automatica nella scheda «Identifica»
+31a78887	Identificazione Radio In Corso. Attendere prego.
+01d49dfc	Radio rilevata: ricerca del modello in corso. Attendere prego.
+e234413e	({0}: tentativo {1} di {2})
 9a6c30a9	⏹ Disattiva identificazione automatica
 f25d1618	Attiva.
 c3900529	In attesa del collegamento di una radio
@@ -1211,7 +1235,6 @@ ed8b9908	Larga
 86300b4d	Sì
 61e6be1a	No
 93d79fb3	— {0} canali
-301d8e1b	File:
 c4d991e5	modificato, non salvato
 e4ab9da2	Canali della radio
 fe2148da	— modificati, non ancora scritti nella radio né salvati in un file
@@ -1389,7 +1412,6 @@ db6f7e33	🔁 Converti
 51197016	Identifica Radio
 8b76160e	? Guida
 313ba495	Esci
-31a78887	Identificazione Radio In Corso. Attendere prego.
 89522b8f	stato {0}: comando {1} inatteso
 bb5fb163	velocità {0} inattesa
 c87a1b2c	dati non richiesti
@@ -2029,6 +2051,11 @@ c69691cf	Programmi Radtel
 e48ce43e	RT-950 Pro (firmware nicFW950)
 429f8f4e	RT-950 Pro nicFW
 34fa366d	Documentazione di nicFW880 / 950 (nicsure)
+8ca8be58	RT-950 Pro (firmware Ferrite)
+a050b238	Ferrite
+07cbe630	RT-950 Pro Ferrite
+696a66d0	Sito di Ferrite
+5e0bb9a9	Firmware libero Ferrite, scritto da zero dal suo autore: non è il firmware di Radtel né nicFW950. Sperimentale: non ancora provato su una radio vera. Il programma legge e scrive i canali; le zone, le impostazioni e l'installazione di Ferrite si fanno con il programma dell'autore.
 40bc82d1	Con il firmware libero OpenGD77 la radio compare come porta seriale USB e usa un altro protocollo: apri la scheda «OpenGD77».
 b11d1334	Dalla 4.16 anche i firmware NUNU di kamilsss655 (memoria di egzumer, 115200 baud), UV-KX di joaquim.org (230 canali) e, con la scheda «OSFW o originale modificato», i firmware originali ritoccati con le bande ampliate (uvmod-kitchen, raccolta di Tunas1337).
 445a11ea	Con il firmware libero OpenGD77 la radio accesa compare come porta seriale USB: 1024 canali analogici o DMR, letti e scritti come nel programma libero qdmr. Si scrivono solo i canali e le zone; contatti, gruppi, impostazioni e taratura non si toccano.
@@ -2213,6 +2240,11 @@ a29ad221	Protocollo ricavato dal programma del costruttore. Canali (senza nomi) 
 0a5f7cbe	Stesso programma del costruttore della Retevis {0}, che CHIRP conosce: il dialogo, la memoria dei canali (16, senza nomi) e le impostazioni sono quelli. Non provata su una radio vera: prima la sola lettura.
 30b22a86	FRS
 6713712b	{0} La password di programmazione non ferma la lettura né la scrittura (come in CHIRP con la RT18).
+4efa537a	H777D (FRS)
+e69c7164	H777D (PMR)
+8f87fe9d	H777D PMR446
+3e70b19d	RT22 MAX
+57440092	Ricavata dal programma del costruttore: stessa famiglia della Baofeng BF-888S, 16 canali senza nomi e impostazioni. Non provata su una radio vera: prima la sola lettura.
 7c9f6115	{0} 128 canali con nomi di 6 caratteri, VHF/UHF.
 e9de9bfc	TH-UV3R 2,5 kHz
 d10461a3	{0} Versione con passo da 2,5 kHz e due potenze.
@@ -2905,6 +2937,12 @@ b212ef93	Firmware della radio: {0}
 95f83ee1	Feidaxin {0}
 fd9f6464	Accendi la radio con il cavo collegato. 99 canali senza nomi, senza potenza e banda per canale (sono impostazioni generali); blocco del canale occupato e scrambler si conservano. Driver di CHIRP (sperimentale).
 1886d1b4	la radio non è entrata in modalità di programmazione: controlla il cavo e la radio, poi riprova
+e9b98dce	Radtel RT-950 Pro (firmware Ferrite)
+987fe2fe	Radtel RT-950 Pro con il firmware libero Ferrite: 4000 canali con nomi fino a 16 caratteri. Cavo di programmazione della radio, 115200 baud, radio accesa. Sperimentale: non ancora provato su una radio vera; prima leggi la radio e conserva la copia. Il programma consegna i canali alla radio, che li controlla e li salva lei: taratura, impostazioni e zone non vengono mai scritte; prima di scrivere il programma rilegge la radio e manda solo i canali cambiati.
+cb8d52a4	canale {0}: valori che la radio non accetta
+665b771a	la radio ha rifiutato la scrittura ({0})
+23a23be9	versione della radio sconosciuta ({0})
+7d04058b	la radio non ha confermato la scrittura
 f4c6bc85	0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz*+-/@
 f76fe334	Yaesu {0}
 bd0cacfc	(sottotipo 3)
@@ -3038,6 +3076,8 @@ ef8025d3	Baofeng BF-C2 / BF-V2
 e9bd8709	Radio senza display: i canali non hanno nome. Ricavata dal programma del costruttore «BF_V1_FH» (pacchetto GT-68): stessa memoria e stesso protocollo della BF-888S di CHIRP (nei file .img compare come BF-888).
 de851ad9	Baofeng GT-22 (PMR446)
 89117eb5	Radio senza display: i canali non hanno nome. Ricavata dal programma del costruttore «GT-22»: stessa memoria della BF-888S, canali sempre a banda stretta (come scrive il programma); la radio non ha la scansione. Se sulla radio è impostata una password, il programma del costruttore la chiede: questo programma, come CHIRP, non la controlla.
+9385ed70	Retevis RT7
+d5d8bc82	Radio senza display: i canali non hanno nome. Ricavata dal programma del costruttore: stessa famiglia della Baofeng BF-888S (nei file .img compare come BF-1909). Si leggono e si scrivono solo le zone che usa il programma del costruttore; il tipo di modello (la banda della radio) non si scrive mai. Non provata su una radio vera: prima la sola lettura.
 ae3b42af	LROGRAM
 151dc716	Zartek ZA-758
 f749669f	Radio senza display: i canali non hanno nome. Scrambler, compander e PTT ID di ogni canale si conservano. Driver di CHIRP.
@@ -3052,6 +3092,8 @@ d8bb91cc	Maverick RA-100
 f11dbf1a	modello errato: la radio si identifica come {0}
 4e8c26a3	la radio non ha inviato la password di lettura
 211f82eb	nessuna conferma dopo la password di lettura
+99e8ba3c	Radio senza licenza con 16 canali e nomi fino a 12 caratteri; protocollo ricavato dal programma del costruttore. Si leggono e si scrivono i canali e i nomi; le impostazioni della radio non vengono toccate. «Identifica» non la distingue da una Baofeng UV-5R: scegli tu questa scheda. Non provata su una radio vera: prima la sola lettura.
+4f884097	Retevis H777D ({0})
 c3507ffd	Retevis H777 V4 (nuova versione)
 26ecd3b2	Nuova versione della Retevis H777 (versioni FRS e PMR446, CHIRP permette tutta la gamma 400-520 MHz): 16 canali senza nomi; blocco del canale occupato e scrambler si conservano. Driver di CHIRP.
 bceb4b56	Retevis RT21H
@@ -3118,7 +3160,6 @@ eb1316d4	la radio è un altro modello (identificativo {0})
 d02456ba	somma di controllo errata nel blocco 0x{0}: ripeti la lettura
 43be7cd5	la radio ha inviato più dati del previsto (0x{0})
 c1a108a1	lettura incompleta: {0} byte su {1}
-7d04058b	la radio non ha confermato la scrittura
 2ea938b0	la radio ha rifiutato i dati scritti
 cccf8e56	Cavo Icom OPC-478 (o compatibile) nella presa dell'altoparlante, 9600 baud; la radio va accesa normalmente e durante la copia mostra «CLONE».
 7839b844	Icom Inc.A8
@@ -3310,7 +3351,6 @@ a0e87eb4	la radio non ha questa combinazione di toni (mai il solo tono in ricezi
 c4fad8d7	MNA {0}
 3abf08e3	MNA 0,{0}
 c2efd81a	la radio è un altro modello ({0})
-665b771a	la radio ha rifiutato la scrittura ({0})
 f1f2482e	Kenwood {0}
 154febf8	250 posizioni con nomi di 10 caratteri, divise nei gruppi (zone) della radio. Radio professionale: si programma col cavo di programmazione Kenwood, accendendo la radio dopo aver collegato il cavo. La lista mostra le posizioni della memoria: un canale modificato resta nel suo gruppo con il suo numero; un canale nuovo entra nel gruppo del canale che lo precede nella lista (il primo gruppo se non ce n'è) con il primo numero libero. Segnalazione, compander, blocco del canale occupato e «beat shift» si conservano. I gruppi non si creano e non si cancellano da qui. Driver di CHIRP.
 3241439e	la radio non ha gruppi: creane uno con il programma del costruttore
@@ -3338,7 +3378,6 @@ adf62e1b	la memoria della radio è piena
 fb5fd5d7	Canali senza nome. {0}Blocco del canale occupato e «beat shift» si conservano; la segnalazione DTMF / 2 toni dei canali viene azzerata a ogni scrittura, come fa CHIRP. Driver di CHIRP (sperimentale).
 ec4724db	ABCDEFGHIJKLMNOPQRSTUVWXYZ 1234567890_-*()/\+=
 1bbcb671	Canali con nomi di 8 caratteri. {0}Gruppo del canale, compander, blocco del canale occupato e «beat shift» si conservano; i canali nuovi vanno nel gruppo 1. A ogni modifica dei canali le tabelle dei gruppi vengono ricostruite e la segnalazione DTMF / 2 toni dei canali azzerata, come fa CHIRP. Driver di CHIRP (sperimentale).
-23a23be9	versione della radio sconosciuta ({0})
 47b188ff	questa versione della radio ha {0} canali
 2df201f8	KYD NC-630A (Plant-Tours MT-700)
 deae1ad9	Accendi la radio con il cavo collegato. 16 canali UHF senza nomi. Driver di CHIRP.
@@ -3348,6 +3387,7 @@ d4c8352a	Accendi la radio con il cavo collegato. 200 canali senza nomi (CHIRP no
 0de6d70b	Alta (massima)
 88a00d13	Media (metà)
 d5db917d	Bassa (un quinto)
+5b9e678e	Potenza: alta, media o bassa (i livelli «High», «Medium» e «Low» di nicFW950 versioni 4, 5 e 6); una potenza già impostata sulla radio resta com'è.
 146afa3f	Potenza: alta (il massimo), media (metà) o bassa (un quinto); una potenza già impostata sulla radio resta com'è.
 8926693f	La taratura della radio non viene mai scritta; prima di scrivere il programma rilegge la radio e scrive solo quello che è cambiato. Dalla documentazione pubblicata dall'autore del firmware.
 4c2258d6	nicFW 2.x
@@ -3502,6 +3542,9 @@ eb316973	il canale {0} della {1} è un canale {2} fisso: frequenza di trasmissio
 fc563091	il canale {0} della {1} è un canale {2} fisso: frequenza {3} MHz non modificabile
 9169d129	il canale {0} della {1} è un canale {2} fisso: sempre a banda stretta
 07bcc3fb	il canale {0} della {1} è un canale {2} fisso: potenza non modificabile
+cf5facd3	Radio senza licenza con 14 canali senza nomi; stessa memoria della Retevis RT22, dialogo ricavato dal programma del costruttore. Si leggono e si scrivono i canali e, dopo una lettura dalla radio, le impostazioni. La password di programmazione non ferma la lettura né la scrittura. «Identifica» non la distingue dalle altre radio della famiglia RT22: scegli tu questa scheda. Non provata su una radio vera: prima la sola lettura.
+cb7313ef	Retevis RT22MAX
+7d9595b7	PROGRGS
 96e17234	Retevis RT23
 d8ac74e9	128 canali con nomi di 7 caratteri (maiuscole, cifre e simboli). Blocco del canale occupato, PTT ID e segnalazione DTMF si conservano. Driver di CHIRP.
 fe1ad29c	PROIUAM
@@ -3692,7 +3735,6 @@ cca425aa	Zastone ZT-X6
 9c420ba2	LUITON
 150a1a01	Luiton LT-316
 710f8330	TID TD-M8
-7d9595b7	PROGRGS
 c39acfa3	Radio senza display: i canali non hanno nome. Ricavato dal programma del costruttore «T20 FRS» (v1.0.1, lo stesso che Baofeng dà per la T22 in versione FRS e TIDRADIO per la TD-M8S); una password di lettura e scrittura già impostata sulla radio non ferma la lettura né la scrittura e resta com'è.
 baebb9fa	T22 FRS
 050e47ea	Baofeng T22 (FRS, USA)
@@ -4422,6 +4464,13 @@ bf81dffe	RT-950 Pro, V0.23 del 14/11/2025 (RT_950Pro_V0.23_251114.BTF, pubblicat
 eb516e31	RT-950 Pro, V0.27 del 03/02/2026 (RT_950Pro_V0.27_260203.BTF, pubblicato da Radtel: 990 canali)
 e27b8d65	RT-950, V0.27 del 11/10/2025 (RT_950_V0.27_251011.BTF, pubblicato da Radtel)
 8462202d	RT-950, V0.29 del 04/11/2025 (RT_950_V0.29_251104.BTF, pubblicato da Radtel)
+097ccce9	RT-950 Pro, nicFW950 v6.00.19d (nicfw950_v6.00.19d.btf, firmware non ufficiale di nicsure)
+b217a50d	RT-950 Pro, firmware di servizio «Backup & Restore» di nicsure (rt950pro_flash_backup_restore.btf): serve solo a copiare e ripristinare l'intera memoria della radio
+4c32a924	RT-950 Pro, «recovery.btf» di nicsure: firmware di riparazione, non per l'uso normale. Rimette a posto la radio dopo un aggiornamento fatto con il programma RMS con i canali permanenti; alla fine il LED verde lampeggia: spegni la radio e carica di nuovo nicFW950 o il firmware di Radtel
+1803d17a	RT-950 Pro, firmware di prova di nicsure, non è nicFW950 (rt950pro_diagnostic1.btf): prova semplice di ricezione e trasmissione
+39095445	RT-950 Pro, firmware di prova di nicsure, non è nicFW950 (rt950pro_diagnostic2.btf): prova di ricezione e trasmissione con il microfono attivo
+5800474d	RT-950 Pro, firmware di prova di nicsure, non è nicFW950 (rt950pro_diagnostic3_airband.btf): scansione della banda aerea da 118 a 136 MHz
+8c185add	RT-950 Pro, firmware di prova di nicsure, non è nicFW950 (rt950pro_diagnostic_4A_airband.btf): scansione della banda aerea da 118 a 136 MHz, con il tasto # per saltare una frequenza
 bcf8b3d3	UV-9G, V02 del 04/10/2023 (T52GMRS_M8_V02_231004.kdh, pubblicato da Baofeng: trasmissione sul canale 15)
 adb7bb16	Baofeng UV-21R / UV-21L / UV-21
 604a58f3	Radtel RT-470 / RT-470L / RT-470X
@@ -4781,6 +4830,8 @@ a573d488	trasmissione disattivata nel file CHIRP (Duplex=off): impostata isofreq
 44b96f21	modo toni CHIRP "{0}" non gestito: toni OFF
 f79ad19c	tono DCS {0} non gestito: impostato OFF
 c534cf06	modulazione AM
+ea350271	Radtel_RT-950_Pro_copia_intera_{0}.950spi
+8aa253d3	impossibile salvare la copia di sicurezza
 accc4e88	porte seriali non disponibili su questo sistema
 c923cd08	la porta {0} è già in uso (chiudi il programma originale o altri programmi che la usano)
 fb72002d	la porta {0} non esiste: controlla che il cavo sia collegato
@@ -4894,13 +4945,17 @@ a894c919	Avviso dei messaggi
 c7a643bc	Avviso di chiamata
 7edbe3f2	Ricezione e audio
 91fae64f	documentazione pubblicata dall'autore del firmware nicFW880 / nicFW950 (nicsure/nicFW880_950_Docs)
+522125e6	Livello di rumore sotto il quale lo squelch si apre (0-127, predefinito 48).
+a3c04a23	Con un rumore uguale o superiore lo squelch si chiude subito (0-127, predefinito 60).
+0e3f061f	Distanza fra apertura e chiusura dello squelch (0-20, predefinito 4).
+b0681091	driver per CHIRP distribuiti dall'autore del firmware nicFW950 (versioni 4 e 5) e documentazione pubblicata dall'autore (nicsure/nicFW880_950_Docs)
+3be560c8	Livello di rumore sotto il quale lo squelch si apre (0-127, predefinito 37).
+f75e0809	Con un rumore uguale o superiore lo squelch si chiude subito (0-127, predefinito 48).
+86890b3e	Distanza fra apertura e chiusura dello squelch (0-20, predefinito 3).
 a19415f6	Squelch
 f9fcaec6	Squelch: soglia del rumore
-522125e6	Livello di rumore sotto il quale lo squelch si apre (0-127, predefinito 48).
 8ce18fcf	Squelch: tetto del rumore
-a3c04a23	Con un rumore uguale o superiore lo squelch si chiude subito (0-127, predefinito 60).
 c8791899	Squelch: isteresi del rumore
-0e3f061f	Distanza fra apertura e chiusura dello squelch (0-20, predefinito 4).
 ea411cd6	Squelch: rallentamento
 f39446ce	Eliminazione della coda dello squelch (STE)
 5d51c05f	Ricezione
@@ -6047,6 +6102,9 @@ c07d51a5	Con i comandi remoti attivi chi conosce i codici può agire sulla radio
 2700c301	«Radtel RT-871A CPS» (250707)
 35a06be1	rs871Pick: {0}
 cfd00999	rs871Pick: manca {0}
+298c0ccc	Spagnolo
+040009f9	Tasto laterale 2 (PF2)
+120ed745	Chiamata
 c3d3983c	Blocco del canale
 292132fd	Annuncio del canale
 08013239	Controllo del codice (Code switch)
@@ -6077,11 +6135,13 @@ a1ad8564	«BAOFENG GT18 PMR» v1.2.1
 5ca37d7b	«Radioddity T3» v1.3
 be542c64	«T20 FRS» v1.0.1
 760bbadb	«CPS_F8_FRS» v1.0
+3be417d2	«RT7 Programming Software»
 fff42a63	Rapporto fra il tempo in cui il ricevitore resta acceso e quello in cui è spento quando il canale è libero (1:4 = acceso una parte su quattro): più risparmio, ma i primi istanti di una chiamata possono andare persi.
 b26d2b6b	Tasto laterale 1
 b36d2cfe	Tasto laterale 2
 82cf4523	Spia che pulsa in attesa («breathing light»)
 f552ed5e	La spia della radio pulsa lentamente mentre la radio è accesa e in attesa.
+a2b85cca	Abilita o disabilita la radio FM (ascolto delle stazioni di radiodiffusione).
 fd9e406e	Scansione e modo di lavoro
 221815ab	Funzione del tasto, con i nomi del programma del costruttore.
 8c5b9131	Meteo
@@ -6347,6 +6407,7 @@ d1f9e8ef	nuova versione
 37ed5e1e	Freenet
 1bead84b	firmware nicFW880
 53826d51	firmware M7OCM
+4379130b	firmware Ferrite
 ab73dbd5	firmware nicFW950
 ab98ff6c	16 canali
 158800a5	22 canali

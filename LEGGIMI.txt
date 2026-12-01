@@ -1,11 +1,37 @@
 IU0VYT FLASH - CANALI, PONTI E FIRMWARE DELLE RADIO RICETRASMITTENTI
 ====================================================================
-Versione 4.48.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
+Versione 4.49.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
 Autore: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sito web: https://iu0vyt.github.io/IU0VYT/
 Codice sorgente e rilasci: https://github.com/IU0VYT/IU0VYT
 Licenza: GNU General Public License versione 3 o successiva (software libero, SENZA
 ALCUNA GARANZIA): vedi LICENSE.txt e AUTORI_E_LICENZE.txt.
+Novità della 4.49.0:
+- Radtel RT-950 Pro con il firmware nicFW950 (versioni 4, 5 e 6): la scheda
+  ora usa i dati di questo firmware (posizione dei canali, livelli di potenza,
+  larghezza automatica, collegamento) e ha la sua tabella delle impostazioni.
+  Prima i canali di queste versioni non venivano letti nel modo giusto. La
+  RT-880 con nicFW880 non cambia.
+- Radtel RT-950 Pro con il firmware Ferrite: scheda nuova, sperimentale, per
+  leggere e scrivere i canali (fino a 4000). Si sceglie a mano.
+- Radtel RT-950 Pro, copia intera della memoria (4 MiB): pulsante nuovo nella
+  finestra del firmware, da usare con il firmware «Backup & Restore»
+  dell'autore di nicFW. Salva un file .950spi. È sola lettura: il ripristino
+  non c'è ancora.
+- Firmware dell'autore di nicFW per la RT-950 Pro: riconosciuti e descritti
+  nicFW950 6.00.19d, «Backup & Restore», «recovery» e i firmware di prova.
+- Retevis, 4 modelli nuovi ricavati dai programmi del costruttore: H777D nelle
+  versioni FRS e PMR (16 canali con i nomi), RT22MAX (14 canali, 7
+  impostazioni e la password di programmazione fra le impostazioni), RT7 (16
+  canali e 15 impostazioni).
+- «Identifica» premuto a mano con la scheda della radio già aperta: non
+  rilegge più tutta la memoria, fa un controllo breve e avvisa che la radio è
+  già identificata (visto e provato sulla Bajeton BJ-9000). Pulsante nuovo
+  «Dimentica le radio già riconosciute».
+- Identificazione automatica: quando una radio ha risposto e il programma sta
+  cercando il modello compare l'avviso «Radio rilevata: ricerca del modello in
+  corso. Attendere prego.».
+- Galleria: 710 modelli di 54 marche (660 con canali, 606 con impostazioni).
 Novità della 4.48.0:
 - Scrittura dopo la copia di sicurezza: con «prima leggi la radio e salva una
   copia di sicurezza» la scrittura poteva finire subito con «la radio non

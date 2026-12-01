@@ -56,12 +56,15 @@ const Identify = {
       (RD-5R, DM-1801, DM-1701): porta «USB».</p>
       <div class="convrow"><button class="btn" data-diag title="Salva in un file di testo i tempi e i primi byte scambiati con la radio nelle ultime ricerche: serve a chi sviluppa il programma per capire un'identificazione lenta o sbagliata. Non contiene i canali della radio né dati personali.">🩺 Salva la diagnosi dell'identificazione</button>
         <span class="note">se l'identificazione è lenta o sbaglia: ripeti la prova, poi salva la diagnosi e inviala all'autore</span></div>
+      <div class="convrow"><button class="btn" data-forget title="Il programma prova per prime le radio che ha già riconosciuto su questo cavo. Se usi lo stesso cavo con radio diverse e una viene riconosciuta a fatica, falle dimenticare: la ricerca riparte nell'ordine solito.">Dimentica le radio già riconosciute</button>
+        <span class="note">se usi lo stesso cavo con radio diverse e una viene riconosciuta a fatica</span></div>
     </div></div>`;
     $('[data-refresh]', page).onclick = () => this.loadPorts(page).catch(reportError);
     $('[data-go]', page).onclick = () => this.start(page).catch(reportError);
     $('[data-stop]', page).onclick = () => api('cable/cancel', {}, { quiet: true }).catch(reportError);
     $('[data-auto]', page).onclick = () => AutoIdent.toggle().catch(reportError);
     $('[data-diag]', page).onclick = () => this.saveDiag().catch(reportError);
+    $('[data-forget]', page).onclick = () => api('identify/forget', {}).then(r => toast(r.forgotten ? 'Fatto: alla prossima ricerca le radio si provano nell’ordine solito.' : 'Non c’era nessuna radio ricordata.')).catch(reportError);
     AutoIdent.paint();
     await this.loadPorts(page);
   },
@@ -96,7 +99,8 @@ const Identify = {
     $('[data-go]', page).disabled = true;
     $('[data-stop]', page).style.display = '';
     try {
-      await api('identify/start', { port, brand: $('[data-brand]', page).value, family: $('[data-family]', page).value }, { quiet: true });
+      // 4.49: schede aperte con dei dati: se la radio è una di quelle non si rilegge
+      await api('identify/start', { port, brand: $('[data-brand]', page).value, family: $('[data-family]', page).value, open: AutoIdent.openKinds() }, { quiet: true });
     } catch (e) {
       this.finish(page);
       throw e;
@@ -138,6 +142,15 @@ const Identify = {
       box.innerHTML = `<div class="infores bad">Nessuna radio riconosciuta dopo ${r.tried} tentativi (${r.seconds} s).
         ${(r.answers || []).length ? 'La radio ha risposto, ma con nessuno dei protocolli la lettura è andata a buon fine: vedi i dettagli. Se è spenta, accendila e ripeti la ricerca; se è accesa, spegnila e riaccendila.' : 'La radio non ha risposto a nessun protocollo.'}
         ${r.spont ? '<br><b>La radio trasmette dati da sola, senza che il programma le chieda nulla:</b> di solito vuol dire che è in modalità aggiornamento firmware (accesa tenendo premuti dei tasti). Spegnila e riaccendila normalmente per leggere i canali, oppure usa la scheda «Firmware» se vuoi aggiornarla.' : ''}</div>${answers}`;
+      return;
+    }
+    // 4.49: la radio è quella di una scheda già aperta (controllo breve: la
+    // memoria non è stata riletta, quindi non c'è niente da aprire)
+    if (r.already) {
+      box.innerHTML = `<div class="infores ok"><span style="font-size:18px">✔ <b>${esc(r.name)}</b></span><br>Radio già identificata: la sua scheda è già aperta. La memoria non è stata riletta (${r.seconds} s).</div>
+        <div class="convrow" style="margin-top:10px"><button class="btn primary" data-goto>Vai alla scheda della radio</button>
+          <span class="note">per rileggere i canali usa «Leggi dalla radio» nella scheda</span></div>`;
+      $('[data-goto]', box).onclick = () => App.showTab(r.kind);
       return;
     }
     const others = r.others || [];
@@ -257,13 +270,26 @@ const AutoIdent = {
     }
     const ban = $('#autobanner');
     if (ban) {
-      const show = !!(st && st.enabled && st.searching);
+      // 4.49: la striscia compare anche mentre il programma cerca quale modello
+      // è la radio che ha risposto (barra che va e viene); poi, come prima,
+      // mentre la legge (barra con la percentuale)
+      const det = (st && st.enabled && st.detecting) || [];
+      const reading = !!(st && st.enabled && st.searching);
+      const show = reading || det.length > 0;
       ban.hidden = !show;
       // 4.36: porta, modello in lettura e avanzamento (i nomi delle radio non si traducono)
       if (show) {
         const rd = (st.reading || []).map(x => x.port + (x.name ? ' — ' + x.name : '') + (x.pct ? ': ' + x.pct + ' %' : ''));
-        const el = $('.ab-port', ban);
-        el.textContent = rd.length ? `(${rd.join(' · ')})` : ((st.answering || []).length ? `(${st.answering.join(', ')})` : '');
+        const el = $('.ab-port', ban), bar = $('.ab-bar', ban), title = $('.ab-title', ban);
+        const t = reading ? 'Identificazione Radio In Corso. Attendere prego.' : 'Radio rilevata: ricerca del modello in corso. Attendere prego.';
+        if (title && title.dataset.t !== t) { title.dataset.t = t; title.textContent = t; }
+        if (reading) el.textContent = rd.length ? `(${rd.join(' · ')})` : ((st.answering || []).length ? `(${st.answering.join(', ')})` : '');
+        else el.textContent = det[0].of ? `(${det[0].port}: tentativo ${det[0].at} di ${det[0].of})` : `(${det[0].port})`;
+        if (bar) {
+          bar.classList.toggle('search', !reading);
+          const pct = reading ? Math.max(0, ...(st.reading || []).map(x => x.pct || 0)) : 0;
+          $('i', bar).style.width = reading ? pct + '%' : '';
+        }
       }
     }
     const page = $('#page-ident');

@@ -321,6 +321,7 @@ func TestAutoIdentRadioOff(t *testing.T) {
 	a.rememberRadio("COM6", kindXLC) // la radio era già stata identificata su questo cavo
 
 	banner, notices, lastNotice := 0, 0, 0
+	detectBefore, detectAfter := 0, 0
 	var status string
 	var reading []interface{}
 	sample := func() map[string]interface{} {
@@ -330,6 +331,15 @@ func TestAutoIdentRadioOff(t *testing.T) {
 			banner++
 			if rd, _ := r["reading"].([]interface{}); len(rd) > 0 {
 				reading = rd
+			}
+		}
+		// 4.49: striscia «Radio rilevata: ricerca del modello»: dopo l'avviso
+		// «risponde ma non si lascia leggere» non deve più comparire (radio spenta)
+		if l, _ := r["detecting"].([]interface{}); len(l) > 0 {
+			if notices > 0 {
+				detectAfter++
+			} else {
+				detectBefore++
 			}
 		}
 		if n, ok := r["notice"].(map[string]interface{}); ok && int(n["seq"].(float64)) > lastNotice {
@@ -358,6 +368,10 @@ func TestAutoIdentRadioOff(t *testing.T) {
 	if banner != 0 {
 		t.Fatalf("riquadro «Identificazione Radio In Corso» visibile %d volte con la radio spenta", banner)
 	}
+	if detectAfter != 0 {
+		t.Fatalf("striscia «Radio rilevata» visibile %d volte dopo l'avviso, con la radio spenta", detectAfter)
+	}
+	t.Logf("striscia «Radio rilevata» prima dell'avviso: %d campioni", detectBefore)
 	if notices != 1 {
 		t.Fatalf("avvisi «risponde ma non si lascia leggere»: %d (atteso 1)\n%s", notices, identDiag.text())
 	}

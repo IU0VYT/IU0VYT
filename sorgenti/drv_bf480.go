@@ -129,11 +129,14 @@ func (f bf480Fam) Set(m *genModel, img []byte, i int, c *Chan) error {
 }
 
 // bf480Enter: saluto e identificazione; restituisce gli 8 byte della radio
-func (s *rawSess) bf480Enter() ([]byte, error) {
+func (s *rawSess) bf480Enter() ([]byte, error) { return s.bf480EnterW(bf480Wait) }
+
+// bf480EnterW (4.49): lo stesso saluto con l'attesa del programma di ogni modello
+func (s *rawSess) bf480EnterW(wait time.Duration) ([]byte, error) {
 	if err := s.send(uv5rModel291); err != nil {
 		return nil, err
 	}
-	if err := s.sleep(bf480Wait); err != nil {
+	if err := s.sleep(wait); err != nil {
 		return nil, err
 	}
 	b := readUpTo(s.ctx, s.p, 1, bf480Timeout)
@@ -152,7 +155,7 @@ func (s *rawSess) bf480Enter() ([]byte, error) {
 	if err := s.send([]byte{0x02}); err != nil {
 		return nil, err
 	}
-	if err := s.sleep(bf480Wait); err != nil {
+	if err := s.sleep(wait); err != nil {
 		return nil, err
 	}
 	id := readUpTo(s.ctx, s.p, 8, bf480Timeout)
@@ -162,7 +165,7 @@ func (s *rawSess) bf480Enter() ([]byte, error) {
 	if err := s.send([]byte{0x06}); err != nil {
 		return nil, err
 	}
-	if err := s.sleep(bf480Wait); err != nil {
+	if err := s.sleep(wait); err != nil {
 		return nil, err
 	}
 	if b := readUpTo(s.ctx, s.p, 1, bf480Timeout); len(b) != 1 || b[0] != 0x06 {
@@ -221,11 +224,15 @@ func (f bf480Fam) Download(ctx context.Context, m *genModel, port string, prog P
 
 // bf480Write: un comando «X» e la sua conferma
 func (s *rawSess) bf480Write(addr int, data []byte) error {
+	return s.bf480WriteW(addr, data, bf480WaitData)
+}
+
+func (s *rawSess) bf480WriteW(addr int, data []byte, wait time.Duration) error {
 	cmd := append([]byte{'X', byte(addr >> 8), byte(addr), byte(len(data))}, data...)
 	if err := s.send(cmd); err != nil {
 		return err
 	}
-	if err := s.sleep(bf480WaitData); err != nil {
+	if err := s.sleep(wait); err != nil {
 		return err
 	}
 	b := readUpTo(s.ctx, s.p, 1, bf480Timeout)

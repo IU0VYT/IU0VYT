@@ -501,6 +501,11 @@ kbd { background: #f3f5f8; border: 1px solid var(--line); border-bottom-width: 2
 .autobanner .btn.small { padding: 2px 10px; font-size: 12px; background: #ffd54a; color: #10142a; border-color: #ffd54a; font-weight: 700; }
 .autobanner .btn.small:hover { background: #fff; }
 @keyframes abblink { to { visibility: hidden; } }
+/* 4.49: barra della striscia: va e viene mentre il programma cerca il modello, si riempie mentre legge */
+.autobanner .ab-bar { width: 130px; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .22); overflow: hidden; flex: none; position: relative; }
+.autobanner .ab-bar i { position: absolute; top: 0; bottom: 0; left: 0; width: 0; border-radius: 4px; background: #ffd54a; transition: width .3s; }
+.autobanner .ab-bar.search i { width: 35%; transition: none; animation: absearch 1.2s ease-in-out infinite alternate; }
+@keyframes absearch { from { left: 0; } to { left: 65%; } }
 
 /* 4.2: pulsante dell'identificazione automatica nella barra in alto (attivo solo con
    l'identificazione automatica attiva). 4.4: «Identifica Radio», a destra accanto a

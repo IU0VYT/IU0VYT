@@ -33,7 +33,7 @@ import (
 //go:embed ui
 var uiFiles embed.FS
 
-const appVersion = "4.48.0"
+const appVersion = "4.49.0"
 
 var errNeedPath = errors.New("needPath")
 var errCancel = errors.New("annullato")
@@ -162,6 +162,7 @@ func (a *App) handler() http.Handler {
 	api("identify/open", a.apiIdentifyOpen)
 	api("identify/auto", a.apiIdentifyAuto)
 	api("identify/diag", a.apiIdentifyDiag)
+	api("identify/forget", a.apiIdentifyForget)
 	api("usb/driver", a.apiUSBDriver)
 	api("fw6x2", a.apiFw6x2)
 	api("rename", a.apiRename)

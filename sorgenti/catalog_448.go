@@ -29,4 +29,12 @@ var catalog448 = []catItem{
 	// Per ora solo i canali.
 	{ID: "rtv-b3s", Brand: "Retevis", Name: "B3S", Type: "gmrs", Drivers: []string{"rt-b3s"}, Links: []catLink{info("Programmi Retevis", rtvDown)}, Notes: bf480Note},
 	{ID: "rtv-b63s", Brand: "Retevis", Name: "B63S", Type: "pmr", Drivers: []string{"rt-b63s"}, Links: []catLink{info("Programmi Retevis", rtvDown)}, Notes: bf480Note},
+	// 4.49: H777D, due versioni con lo stesso programma del costruttore (FRS e PMR)
+	{ID: "rtv-h777d-frs", Brand: "Retevis", Name: "H777D (FRS)", Aliases: []string{"H777D"}, Type: "gmrs", Drivers: []string{"rt-h777d-frs"}, Links: []catLink{info("Programmi Retevis", rtvDown)}, Notes: h777dNote},
+	{ID: "rtv-h777d-pmr", Brand: "Retevis", Name: "H777D (PMR)", Aliases: []string{"H777D PMR446"}, Type: "pmr", Drivers: []string{"rt-h777d-pmr"}, Links: []catLink{info("Programmi Retevis", rtvDown)}, Notes: h777dNote},
+	// 4.49: RT22MAX (programma «RT22MX-Software-Win 0615», famiglia della RT22)
+	{ID: "rtv-rt22max", Brand: "Retevis", Name: "RT22MAX", Aliases: []string{"RT22MX", "RT22 MAX"}, Type: "gmrs", Drivers: []string{"rt-rt22max"}, Links: []catLink{info("Programmi Retevis", rtvDown)}, Notes: rt22maxNote},
+	// 4.49: RT7 (programma «RT7 Programming Software», famiglia della BF-888S)
+	{ID: "rtv-rt7", Brand: "Retevis", Name: "RT7", Type: "analog", Drivers: []string{"rt-rt7"}, Links: []catLink{info("Programmi Retevis", rtvDown)},
+		Notes: "Ricavata dal programma del costruttore: stessa famiglia della Baofeng BF-888S, 16 canali senza nomi e impostazioni. Non provata su una radio vera: prima la sola lettura."},
 }

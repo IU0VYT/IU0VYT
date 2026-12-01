@@ -7,6 +7,30 @@ completa de las versiones anteriores (1.0 - 4.12) está en el original italiano,
 CHANGELOG.txt, en la carpeta principal del paquete; las principales novedades de cada
 versión también se resumen en LEEME.txt.
 
+4.49.0 (01/12/2026)
+-------------------
+- Radtel RT-950 Pro con el firmware nicFW950 (versiones 4, 5 y 6): la ficha usa ahora
+  los datos de este firmware (posición de los canales, niveles de potencia, ancho
+  automático, conexión) y tiene su propia tabla de ajustes. Antes los canales de estas
+  versiones no se leían bien. La RT-880 con nicFW880 no cambia.
+- Radtel RT-950 Pro con el firmware Ferrite: ficha nueva, experimental, para leer y
+  escribir los canales (hasta 4000). Se elige a mano.
+- Radtel RT-950 Pro, copia completa de la memoria (4 MiB): botón nuevo en la ventana
+  del firmware, para usar con el firmware «Backup & Restore» del autor de nicFW. Guarda
+  un archivo .950spi. Solo lectura: la restauración aún no existe.
+- Firmware del autor de nicFW para la RT-950 Pro: se reconocen y se describen nicFW950
+  6.00.19d, «Backup & Restore», «recovery» y los firmware de prueba.
+- Retevis, 4 modelos nuevos obtenidos de los programas del fabricante: H777D en las
+  versiones FRS y PMR (16 canales con nombres), RT22MAX (14 canales, 7 ajustes y la
+  contraseña de programación entre los ajustes), RT7 (16 canales y 15 ajustes).
+- «Identificar» pulsado a mano con la ficha de la radio ya abierta: ya no vuelve a leer
+  toda la memoria: hace una comprobación breve y avisa de que la radio ya está
+  identificada (visto y probado en la Bajeton BJ-9000). Botón nuevo «Olvidar las radios
+  ya reconocidas».
+- Identificación automática: cuando una radio ha respondido y el programa está buscando
+  el modelo aparece el aviso «Radio detectada: buscando el modelo. Espera, por favor.».
+- Galería: 710 modelos de 54 marcas (660 con canales, 606 con ajustes).
+
 4.48.0 (30/11/2026)
 -------------------
 - Escritura tras la copia de seguridad: con «primero leer la radio y guardar una copia

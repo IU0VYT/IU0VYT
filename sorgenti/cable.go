@@ -47,6 +47,9 @@ type cableJob struct {
 	Auto bool `json:"auto"`
 	// answered: durante la ricerca una radio ha risposto (identificazione automatica)
 	answered atomic.Bool
+	// probeAt / probeOf (4.49): tentativo in corso e tentativi previsti nel giro
+	// di «Identifica»: l'interfaccia li mostra nella striscia della ricerca
+	probeAt, probeOf atomic.Int32
 	// reading (4.36): la radio che ha risposto si sta facendo LEGGERE (il saluto è
 	// andato a buon fine e i dati della memoria stanno arrivando); readName: il
 	// modello che la sta leggendo. Il riquadro «Identificazione Radio In Corso»

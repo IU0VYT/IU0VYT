@@ -37,6 +37,20 @@ var fwKnownKDH2 = map[string]string{
 	"33109a62b4c803800a0aef2ea81df246c274838fb46d41ea90111c9f9ade227e": "RT-950 Pro, V0.27 del 03/02/2026 (RT_950Pro_V0.27_260203.BTF, pubblicato da Radtel: 990 canali)",
 	"575ef44184bcd1ee098ae41960b7ce1576b33b4482a7236be65d1a50951d9a64": "RT-950, V0.27 del 11/10/2025 (RT_950_V0.27_251011.BTF, pubblicato da Radtel)",
 	"daf691bc3b7593ec5b16fa66ba6b6228fe95640d24d8a9ca880a3b3199db8df3": "RT-950, V0.29 del 04/11/2025 (RT_950_V0.29_251104.BTF, pubblicato da Radtel)",
+	// 4.49: firmware non ufficiali di nicsure per la RT-950 Pro (file dati da
+	// Daniele il 30/11/2026). Stesso caricatore e stesso codice del modello dei
+	// firmware di Radtel: prima erano accettati con l'avviso «file non presente
+	// nell'elenco»
+	"09495c8c172f7e38936c3ceea4d2b729ac8258e10103fa7b305a2591c4b3f217": "RT-950 Pro, nicFW950 v6.00.19d (nicfw950_v6.00.19d.btf, firmware non ufficiale di nicsure)",
+	"356df1517915f54f16667ae32d871ec1f0d8d315a8ad261a5ba60b4d9ecce424": "RT-950 Pro, firmware di servizio «Backup & Restore» di nicsure (rt950pro_flash_backup_restore.btf): serve solo a copiare e ripristinare l'intera memoria della radio",
+	// 4.49: altri file non ufficiali per la RT-950 Pro dati da Daniele il 30/11/2026
+	// insieme a nicFW950 (stesso caricatore, codice del modello «RT-950»). A che cosa
+	// servono lo dice chi li distribuisce: qui si dice solo che cosa sono
+	"e0365a5faa3ba01a9db4771523b08a7e27fa4037c69f10f01bcbe8d93d821048": "RT-950 Pro, «recovery.btf» di nicsure: firmware di riparazione, non per l'uso normale. Rimette a posto la radio dopo un aggiornamento fatto con il programma RMS con i canali permanenti; alla fine il LED verde lampeggia: spegni la radio e carica di nuovo nicFW950 o il firmware di Radtel",
+	"05ada1ba704f9b4cbd5f2964a75dfbf56814f815f1c3b4cf0ad9448ee9e25046": "RT-950 Pro, firmware di prova di nicsure, non è nicFW950 (rt950pro_diagnostic1.btf): prova semplice di ricezione e trasmissione",
+	"ccd6d82a2e366ae8a5ad28c343fb4b1a268579ffab769bfafb37a02d196a631f": "RT-950 Pro, firmware di prova di nicsure, non è nicFW950 (rt950pro_diagnostic2.btf): prova di ricezione e trasmissione con il microfono attivo",
+	"f53aee43db27fd5875234d8c00652a943b99a5fba3b6fd9a42b67b7cdb144195": "RT-950 Pro, firmware di prova di nicsure, non è nicFW950 (rt950pro_diagnostic3_airband.btf): scansione della banda aerea da 118 a 136 MHz",
+	"6c3e501b15ffac470885b864ac15d783e1d7750f9e76ad78b25c393548ec071e": "RT-950 Pro, firmware di prova di nicsure, non è nicFW950 (rt950pro_diagnostic_4A_airband.btf): scansione della banda aerea da 118 a 136 MHz, con il tasto # per saltare una frequenza",
 	"c873df7d189b51b692eee266725c8d732081cf21060243b3b335337b0cd1717e": "UV-9G, V02 del 04/10/2023 (T52GMRS_M8_V02_231004.kdh, pubblicato da Baofeng: trasmissione sul canale 15)",
 }
 

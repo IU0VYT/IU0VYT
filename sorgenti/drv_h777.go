@@ -86,6 +86,24 @@ type h777Opt struct {
 	// sono PTT ID, compander e scrambler (si conservano), il canale nuovo parte
 	// dai bit 0xF7 e prima della lettura la radio invia la sua password (6 byte)
 	za758 bool
+	// 4.49 (Retevis RT7, dal programma del costruttore): readRanges, se c'è, sono le
+	// sole zone che si leggono (il resto dell'immagine resta a FF); skipBlank non
+	// scrive le zone dopo i canali che nell'immagine sono tutte a FF (scheda nuova:
+	// la radio tiene le sue impostazioni)
+	readRanges [][2]int
+	skipBlank  bool
+}
+
+func (o *h777Opt) reads(a int) bool {
+	if o.readRanges == nil {
+		return true
+	}
+	for _, r := range o.readRanges {
+		if a >= r[0] && a < r[1] {
+			return true
+		}
+	}
+	return false
 }
 
 // 4.9: canale della Zartek ZA-758 (ZA758_MEM_FORMAT di h777.py)
@@ -189,6 +207,26 @@ func init() {
 		"canali sempre a banda stretta (come scrive il programma); la radio non ha la scansione. Se sulla radio è impostata una password, " +
 		"il programma del costruttore la chiede: questo programma, come CHIRP, non la controlla."
 	genRegister(g68, g22)
+
+	// 4.49: Retevis RT7, dal programma del costruttore «RT7 Programming Software»
+	// (scheda APPOGGIO\ANALISI_Retevis_RT7.md). È una radio della famiglia della
+	// BF-888S: stesso saluto («PROGRAM»), stessi canali di 16 byte da 0x0010 e
+	// stesse impostazioni a 0x02B0 e 0x03C0; si identifica come la BF-1909 di CHIRP
+	// («P3107» F4 «AM»: il programma ne guarda i primi quattro byte). Il programma
+	// legge e scrive solo 0x0010-0x010F, 0x02B0-0x02BF, 0x03C0-0x03C7 e 0x03D0-0x03D7;
+	// quest'ultima riga è il tipo di modello (la banda della radio) e qui non si
+	// scrive mai. Limiti di frequenza della finestra del programma: 400-470 MHz.
+	o7 := std
+	o7.idents = [][]byte{[]byte("P3107\xF4")}
+	o7.readRanges = [][2]int{{0x0010, 0x0110}, {0x02B0, 0x02C0}, {0x03C0, 0x03C8}, {0x03D0, 0x03D8}}
+	o7.ranges = [][2]int{{0x0010, 0x0110}, {0x02B0, 0x02C0}, {0x03C0, 0x03C8}}
+	o7.skipBlank = true
+	rt7 := mk("rt-rt7", "RT7", "BF1909Radio", "Retevis RT7", 16, o7, []genPower{{"Bassa", 1, 2}, {"Alta", 5, 0}}, []band{{400000000, 470000000}})
+	rt7.Vendor, rt7.NoChirp = "Retevis", true
+	rt7.Notes = "Radio senza display: i canali non hanno nome. Ricavata dal programma del costruttore: stessa famiglia della Baofeng BF-888S " +
+		"(nei file .img compare come BF-1909). Si leggono e si scrivono solo le zone che usa il programma del costruttore; il tipo di modello (la banda della radio) non si scrive mai. " +
+		"Non provata su una radio vera: prima la sola lettura."
+	genRegister(rt7)
 
 	// 4.9: Zartek ZA-758 (ZartekZA758Radio di h777.py)
 	za := h777Opt{cmd: []byte("LROGRAM"), idents: [][]byte{[]byte("SMP558\x00\x00")},
@@ -492,6 +530,10 @@ func (f h777Fam) Download(ctx context.Context, m *genModel, port string, prog Pr
 		if ctx.Err() != nil {
 			return nil, info, errCancelled
 		}
+		if !o.reads(a) {
+			data = append(data, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF)
+			continue
+		}
 		prog(a, o.memsize, "Lettura…")
 		if err := s.p.Write([]byte{'R', byte(a >> 8), byte(a), 8}); err != nil {
 			return nil, info, err
@@ -542,7 +584,10 @@ func (f h777Fam) Upload(ctx context.Context, m *genModel, port string, img []byt
 		return "", genFail("Identificazione", err)
 	}
 	info := fmt.Sprintf("identificativo %q", ident)
-	for _, r := range o.ranges {
+	for k, r := range o.ranges {
+		if o.skipBlank && k > 0 && bytes.Equal(img[r[0]:r[1]], bytes.Repeat([]byte{0xFF}, r[1]-r[0])) {
+			continue
+		}
 		for a := r[0]; a < r[1]; a += 8 {
 			prog(a, o.memsize, "Scrittura…")
 			if err := s.p.Write(append([]byte{'W', byte(a >> 8), byte(a), 8}, img[a:a+8]...)); err != nil {

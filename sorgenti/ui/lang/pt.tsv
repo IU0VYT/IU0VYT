@@ -6375,3 +6375,64 @@ bf909862	Rádio sem ecrã: os canais não têm nome. Obtido do programa do fabri
 42594813	«B3S» (Setup 1125) e «B63S» (Setup 1124)
 7ed9880d	O programa do fabricante mostra os valores de 1 a 10 sem unidade de medida.
 5fa110a1	«RT17» (Setup 1113)
+2000f47f	O programa experimenta primeiro os rádios que já reconheceu neste cabo. Se usas o mesmo cabo com rádios diferentes e um é reconhecido com dificuldade, faz com que os esqueça: a pesquisa recomeça na ordem habitual.
+fe113c81	Esquecer os rádios já reconhecidos
+d4650a9e	se usas o mesmo cabo com rádios diferentes e um é reconhecido com dificuldade
+c30df8b2	Feito: na próxima pesquisa os rádios são experimentados na ordem habitual.
+345d4393	Não havia nenhum rádio memorizado.
+a2c24314	Rádio já identificado: o seu separador já está aberto. A memória não foi lida de novo ({0} s).
+40fd44b6	Ir para o separador do rádio
+3ef0f359	para ler de novo os canais usa «Ler do rádio» no separador
+097ccce9	RT-950 Pro, nicFW950 v6.00.19d (nicfw950_v6.00.19d.btf, firmware não oficial de nicsure)
+b217a50d	RT-950 Pro, firmware de serviço «Backup & Restore» de nicsure (rt950pro_flash_backup_restore.btf): serve apenas para copiar e restaurar toda a memória do rádio
+cb8d52a4	canal {0}: valores que o rádio não aceita
+01d49dfc	Rádio detetado: a procurar o modelo. Aguarde, por favor.
+e234413e	({0}: tentativa {1} de {2})
+5b9e678e	Potência: alta, média ou baixa (os níveis «High», «Medium» e «Low» do nicFW950 versões 4, 5 e 6); uma potência já definida no rádio fica como está.
+b0681091	controladores para o CHIRP distribuídos pelo autor do firmware nicFW950 (versões 4 e 5) e documentação publicada pelo autor (nicsure/nicFW880_950_Docs)
+3be560c8	Nível de ruído abaixo do qual o squelch abre (0-127, predefinido 37).
+f75e0809	Com um ruído igual ou superior o squelch fecha de imediato (0-127, predefinido 48).
+86890b3e	Distância entre a abertura e o fecho do squelch (0-20, predefinido 3).
+a050b238	Ferrite
+07cbe630	RT-950 Pro Ferrite
+8ca8be58	RT-950 Pro (firmware Ferrite)
+e9b98dce	Radtel RT-950 Pro (firmware Ferrite)
+4379130b	firmware Ferrite
+696a66d0	Site do Ferrite
+5e0bb9a9	Firmware livre Ferrite, escrito de raiz pelo seu autor: não é o firmware da Radtel nem o nicFW950. Experimental: ainda não testado num rádio real. O programa lê e escreve os canais; as zonas, as definições e a instalação do Ferrite fazem-se com o programa do autor.
+987fe2fe	Radtel RT-950 Pro com o firmware livre Ferrite: 4000 canais com nomes até 16 caracteres. Cabo de programação do rádio, 115200 baud, rádio ligado. Experimental: ainda não testado num rádio real; primeiro lê o rádio e guarda a cópia. O programa entrega os canais ao rádio, que os verifica e os guarda ele próprio: a calibração, as definições e as zonas nunca são escritas; antes de escrever, o programa volta a ler o rádio e envia apenas os canais alterados.
+4c32a924	RT-950 Pro, «recovery.btf» do nicsure: firmware de reparação, não para uso normal. Repõe o rádio em ordem depois de uma atualização feita com o programa RMS com os canais permanentes; no fim o LED verde pisca: desliga o rádio e carrega de novo o nicFW950 ou o firmware da Radtel
+1803d17a	RT-950 Pro, firmware de teste do nicsure, não é o nicFW950 (rt950pro_diagnostic1.btf): teste simples de receção e transmissão
+39095445	RT-950 Pro, firmware de teste do nicsure, não é o nicFW950 (rt950pro_diagnostic2.btf): teste de receção e transmissão com o microfone ativo
+5800474d	RT-950 Pro, firmware de teste do nicsure, não é o nicFW950 (rt950pro_diagnostic3_airband.btf): varrimento da banda aérea de 118 a 136 MHz
+8c185add	RT-950 Pro, firmware de teste do nicsure, não é o nicFW950 (rt950pro_diagnostic_4A_airband.btf): varrimento da banda aérea de 118 a 136 MHz, com a tecla # para saltar uma frequência
+ea350271	Radtel_RT-950_Pro_copia_intera_{0}.950spi
+14f6e185	Ficheiro: {0}
+08de0a78	Radtel RT-950 Pro: cópia completa da memória.
+16e07b6e	Guarda num ficheiro toda a memória do rádio (4 MiB), calibração incluída: serve para voltar ao firmware da Radtel depois de experimentar um firmware não original. Não escreve nada no rádio.
+82ff2292	💾 Cópia completa da memória (4 MiB)…
+394ea44d	Cópia concluída
+849f09f4	Cópia completa da memória guardada.
+f185cf7d	Guarda este ficheiro: é a cópia deste rádio e não deve ser usado noutro. Agora carrega de novo o firmware normal no rádio.
+60770a8c	Cópia completa da memória
+dcf24131	Queres ler toda a memória (4 MiB) do Radtel RT-950 Pro ligado a {0} e guardá-la num ficheiro?
+7674e3a7	Primeiro carrega no rádio, a partir desta janela, o firmware de serviço «Backup & Restore» do nicsure (rt950pro_flash_backup_restore.btf) e deixa o rádio ligado.
+6e69d87d	A cópia demora alguns minutos e não escreve nada no rádio. No fim carrega de novo o firmware normal.
+1ff87fe1	Iniciar a cópia
+8aa253d3	não é possível guardar a cópia de segurança
+4efa537a	H777D (FRS)
+e69c7164	H777D (PMR)
+8f87fe9d	H777D PMR446
+4f884097	Retevis H777D ({0})
+99e8ba3c	Rádio sem licença com 16 canais e nomes até 12 caracteres; protocolo obtido do programa do fabricante. Leem-se e escrevem-se os canais e os nomes; as definições do rádio não são tocadas. «Identificar» não o distingue de um Baofeng UV-5R: escolhe tu este separador. Não testado num rádio real: primeiro só a leitura.
+040009f9	Tecla lateral 2 (PF2)
+120ed745	Chamada
+298c0ccc	Espanhol
+57440092	Obtido do programa do fabricante: mesma família do Baofeng BF-888S, 16 canais sem nomes e definições. Não testado num rádio real: primeiro só a leitura.
+a2b85cca	Ativa ou desativa o rádio FM (escuta de estações de radiodifusão).
+cf5facd3	Rádio sem licença com 14 canais sem nomes; a mesma memória do Retevis RT22, diálogo obtido do programa do fabricante. Leem-se e escrevem-se os canais e, depois de uma leitura do rádio, as definições. A palavra-passe de programação não impede a leitura nem a escrita. «Identificar» não o distingue dos outros rádios da família RT22: escolhe tu este separador. Não testado num rádio real: primeiro só a leitura.
+d5d8bc82	Rádio sem ecrã: os canais não têm nome. Obtido do programa do fabricante: mesma família do Baofeng BF-888S (nos ficheiros .img aparece como BF-1909). Só se leem e se escrevem as zonas que o programa do fabricante usa; o tipo de modelo (a banda do rádio) nunca é escrito. Não testado num rádio real: primeiro só a leitura.
+3be417d2	«RT7 Programming Software»
+3e70b19d	RT22 MAX
+9385ed70	Retevis RT7
+cb7313ef	Retevis RT22MAX

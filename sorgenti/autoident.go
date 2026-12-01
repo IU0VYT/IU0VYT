@@ -705,6 +705,13 @@ func (a *App) apiIdentifyAuto(r *http.Request) (interface{}, error) {
 	sort.Slice(all, func(i, j int) bool { return portLess(all[i].name, all[j].name) })
 	ports, searchPorts, answering := []string{}, []string{}, []string{}
 	reading := []map[string]interface{}{}
+	// detecting (4.49): una radio ha risposto ma il programma sta ancora
+	// cercando quale modello è (il «giro» dei protocolli). Prima in questa fase
+	// non si vedeva niente e sembrava che il programma fosse fermo (segnalazione
+	// di Daniele del 30/11/2026). Non vale per una porta già segnata «risponde
+	// ma non si lascia leggere» (di solito una radio spenta: lì i nuovi
+	// tentativi restano in silenzio, altrimenti la striscia non andrebbe più via)
+	detecting := []map[string]interface{}{}
 	paused := false
 	for _, p := range all {
 		ports = append(ports, p.name)
@@ -716,6 +723,8 @@ func (a *App) apiIdentifyAuto(r *http.Request) (interface{}, error) {
 				answering = append(answering, p.name)
 				name, pct := j.readState()
 				reading = append(reading, map[string]interface{}{"port": p.name, "name": name, "pct": pct})
+			} else if j.answered.Load() && !p.unknown {
+				detecting = append(detecting, map[string]interface{}{"port": p.name, "at": j.probeAt.Load(), "of": j.probeOf.Load()})
 			}
 		}
 	}
@@ -725,7 +734,7 @@ func (a *App) apiIdentifyAuto(r *http.Request) (interface{}, error) {
 	}
 	out := map[string]interface{}{"enabled": a.autoEnabled(), "status": a.auto.status, "ports": ports,
 		"searching": len(answering) > 0, "answering": answering, "busy": len(searchPorts) > 0, "searchPorts": searchPorts,
-		"seq": a.auto.seq, "paused": paused, "events": events, "reading": reading, "noticeSeq": a.auto.noticeSeq}
+		"seq": a.auto.seq, "paused": paused, "events": events, "reading": reading, "detecting": detecting, "noticeSeq": a.auto.noticeSeq}
 	if a.auto.notice != nil {
 		out["notice"] = a.auto.notice
 	}
@@ -739,6 +748,27 @@ func (a *App) apiIdentifyAuto(r *http.Request) (interface{}, error) {
 		out["last"] = a.auto.events[n-1]
 	}
 	return out, nil
+}
+
+// identify/forget (4.49): il programma dimentica le radio già riconosciute (su
+// ogni porta). Quelle radio vengono provate per prime a ogni ricerca: è comodo,
+// ma chi collega allo stesso cavo radio diverse fa arrivare a ognuna, prima del
+// suo, i saluti delle altre. Dopo, la ricerca riparte nell'ordine solito
+func (a *App) apiIdentifyForget(r *http.Request) (interface{}, error) {
+	rememberMu.Lock()
+	defer rememberMu.Unlock()
+	st := a.store.Get()
+	n := len(st.KnownRadios)
+	for _, l := range st.PortRadios {
+		n += len(l)
+	}
+	st.KnownRadios, st.PortRadios = nil, nil
+	if err := a.store.SaveSettings(st); err != nil {
+		return nil, err
+	}
+	identQuickReset()
+	identDiag.add("", "radio ricordate dimenticate a richiesta (%d voci)", n)
+	return map[string]interface{}{"forgotten": n}, nil
 }
 
 // identify/diag: salva la diagnosi in un file di testo scelto dall'utente

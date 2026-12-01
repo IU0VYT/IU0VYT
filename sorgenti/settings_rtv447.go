@@ -49,6 +49,15 @@ func rtvHalf(n int) []string {
 	return o
 }
 
+// rtvSeq: i valori 0, 1, … n-1
+func rtvSeq(n int) []byte {
+	o := make([]byte, n)
+	for i := range o {
+		o[i] = byte(i)
+	}
+	return o
+}
+
 var rtvSetDefs = map[string][]rtvSet{
 	"rt-b3b": {
 		{"squelch", "Livello dello squelch", 0x0D1, 0xFF, []byte{0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07}, ijvNums(0, 8, 1, "")},
@@ -437,6 +446,11 @@ func rtvPwDef(kind string) (setDef, bool) {
 	if !ok {
 		return setDef{}, false
 	}
+	return rtvPwDefOf(p), true
+}
+
+// rtvPwDefOf: la voce della password con i vincoli p
+func rtvPwDefOf(p rtvPw) setDef {
 	pad := 0xFF
 	enc := &setEnc{Kind: "str", Fmt: "skip", Map: map[string]int{}, Pad: &pad}
 	for k := 0; k < p.n; k++ {
@@ -454,7 +468,7 @@ func rtvPwDef(kind string) (setDef, bool) {
 	if p.hidden {
 		d.ItWarn = rtvPwWarnHidden
 	}
-	return d, true
+	return d
 }
 
 var (
@@ -486,7 +500,17 @@ func rtvSetTable(kind string) *setTable {
 	if m == nil || defs == nil || rtvMemSize(m) == 0 {
 		return nil
 	}
-	t := &setTable{Class: "RTV-" + kind, Size: rtvMemSize(m), Source: "programma del costruttore " + m.Name}
+	t := rtvBuildTable(kind, rtvMemSize(m), "programma del costruttore "+m.Name, defs)
+	if d, ok := rtvPwDef(kind); ok {
+		t.Settings = append(t.Settings, d) // sempre l'ultima voce
+	}
+	rtvSetCache[kind] = t
+	return t
+}
+
+// rtvBuildTable: tabella delle impostazioni dalle voci defs (senza la password)
+func rtvBuildTable(kind string, size int, source string, defs []rtvSet) *setTable {
+	t := &setTable{Class: "RTV-" + kind, Size: size, Source: source}
 	for _, d := range defs {
 		group := "Funzionamento"
 		if strings.HasPrefix(d.key, "key") && d.key != "keylock" {
@@ -507,10 +531,6 @@ func rtvSetTable(kind string) *setTable {
 		}
 		t.Settings = append(t.Settings, def)
 	}
-	if d, ok := rtvPwDef(kind); ok {
-		t.Settings = append(t.Settings, d) // sempre l'ultima voce
-	}
-	rtvSetCache[kind] = t
 	return t
 }
 

@@ -87,12 +87,13 @@ type nicfw880Emu struct {
 	pending map[int][]byte
 	writes  []int // indirizzi scritti e confermati
 	reboots int
+	v950    bool // 4.49, nicFW950: richiesta di lettura di 7 byte, somma su indirizzo e dati
 }
 
 func (nicfw880Fam) emu(m *genModel, img []byte) genEmu {
 	mem := make([]byte, nicfw880Size)
 	copy(mem, img)
-	return &nicfw880Emu{img: mem, pending: map[int][]byte{}}
+	return &nicfw880Emu{img: mem, pending: map[int][]byte{}, v950: m != nil && m.ID == nicfw950ID}
 }
 
 func (e *nicfw880Emu) image() []byte {
@@ -115,10 +116,15 @@ func (e *nicfw880Emu) serve(p Port) error {
 		}
 		switch c[0] {
 		case 0x30:
-			a, err := emuRead(p, 4)
+			n := 4
+			if e.v950 {
+				n = 5
+			}
+			a, err := emuRead(p, n)
 			if err != nil {
 				return nil
 			}
+			a = a[:4]
 			off := int(a[0]) | int(a[1])<<8 | int(a[2])<<16 | int(a[3])<<24 - nicfw880Base
 			d := make([]byte, 128)
 			e.mu.Lock()
@@ -128,14 +134,22 @@ func (e *nicfw880Emu) serve(p Port) error {
 			e.mu.Unlock()
 			out := append([]byte{0xAA, 0x30}, a...)
 			out = append(out, d...)
-			p.Write(append(out, nicfwSum(d)))
+			sum := nicfwSum(d)
+			if e.v950 {
+				sum += nicfwSum(a)
+			}
+			p.Write(append(out, sum))
 		case 0x40:
 			b, err := emuRead(p, 4+128+1)
 			if err != nil {
 				return nil
 			}
 			off := int(b[0]) | int(b[1])<<8 | int(b[2])<<16 | int(b[3])<<24 - nicfw880Base
-			if nicfwSum(b[4:132]) != b[132] || off < 0 || off+128 > len(e.img) {
+			sum := nicfwSum(b[4:132])
+			if e.v950 {
+				sum += nicfwSum(b[:4])
+			}
+			if sum != b[132] || off < 0 || off+128 > len(e.img) {
 				continue
 			}
 			e.mu.Lock()

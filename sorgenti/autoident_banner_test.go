@@ -42,6 +42,14 @@ func newNoisyCable(seed int64) Port {
 	noise := []byte{0x00, 0xFF, 0xF8, 0x80, 0xFE, 0xE0, 0x00, 0x00}
 	r := rand.New(rand.NewSource(seed))
 	var rmu sync.Mutex
+	// 4.49: disturbi ed eco scrivono sullo stesso capo del cavo da due attività:
+	// una alla volta (il controllo delle corse segnalava le due scritture insieme)
+	var wmu sync.Mutex
+	write := func(b []byte) {
+		wmu.Lock()
+		defer wmu.Unlock()
+		_ = y.Write(b)
+	}
 	go func() { // disturbi a gruppi
 		for {
 			select {
@@ -55,7 +63,7 @@ func newNoisyCable(seed int64) Port {
 					b[i] = noise[r.Intn(len(noise))]
 				}
 				rmu.Unlock()
-				_ = y.Write(b)
+				write(b)
 			}
 		}
 	}()
@@ -71,7 +79,7 @@ func newNoisyCable(seed int64) Port {
 				return
 			case e := <-q:
 				time.Sleep(time.Until(e.at))
-				_ = y.Write([]byte{e.v})
+				write([]byte{e.v})
 			}
 		}
 	}()
@@ -151,6 +159,10 @@ func TestAutoIdentBanner(t *testing.T) {
 			if r["searching"] == true {
 				seen["banner"]++
 			}
+			// 4.49: nemmeno la striscia «Radio rilevata: ricerca del modello»
+			if l, _ := r["detecting"].([]interface{}); len(l) > 0 {
+				seen["detect"]++
+			}
 			if l, ok := r["answering"].([]interface{}); ok {
 				for _, p := range l {
 					seen[p.(string)]++
@@ -203,6 +215,9 @@ func TestAutoIdentBanner(t *testing.T) {
 	t6, t7, u6, u7 := p6.tries, p7.tries, p6.unknown, p7.unknown
 	a.auto.mu.Unlock()
 	t.Logf("nessuna radio: giri COM6 %d, COM7 %d, riquadro %v (%v)", t6, t7, seen["banner"], time.Since(t0).Round(time.Second))
+	if seen["detect"] != 0 {
+		t.Fatalf("striscia «Radio rilevata» comparsa %d volte su cavi senza radio", seen["detect"])
+	}
 	if t6 < 2 || t7 < 2 {
 		t.Fatalf("giri non completati: %d %d", t6, t7)
 	}

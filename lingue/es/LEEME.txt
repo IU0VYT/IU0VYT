@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANALES, REPETIDORES Y FIRMWARE DE LAS RADIOS TRANSCEPTORAS
 ==========================================================================
-Versión 4.48.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
+Versión 4.49.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sitio web: https://iu0vyt.github.io/IU0VYT/
 Código fuente y versiones: https://github.com/IU0VYT/IU0VYT
@@ -10,6 +10,28 @@ Esta es la traducción al español de LEGGIMI.txt (el original italiano es el te
 referencia). Las novedades de las versiones anteriores están en el CHANGELOG.txt
 italiano de la carpeta principal (CHANGELOG.txt aquí contiene la entrada 4.13
 traducida).
+Novedades de la 4.49.0:
+- Radtel RT-950 Pro con el firmware nicFW950 (versiones 4, 5 y 6): la ficha usa ahora
+  los datos de este firmware (posición de los canales, niveles de potencia, ancho
+  automático, conexión) y tiene su propia tabla de ajustes. Antes los canales de estas
+  versiones no se leían bien. La RT-880 con nicFW880 no cambia.
+- Radtel RT-950 Pro con el firmware Ferrite: ficha nueva, experimental, para leer y
+  escribir los canales (hasta 4000). Se elige a mano.
+- Radtel RT-950 Pro, copia completa de la memoria (4 MiB): botón nuevo en la ventana
+  del firmware, para usar con el firmware «Backup & Restore» del autor de nicFW. Guarda
+  un archivo .950spi. Solo lectura: la restauración aún no existe.
+- Firmware del autor de nicFW para la RT-950 Pro: se reconocen y se describen nicFW950
+  6.00.19d, «Backup & Restore», «recovery» y los firmware de prueba.
+- Retevis, 4 modelos nuevos obtenidos de los programas del fabricante: H777D en las
+  versiones FRS y PMR (16 canales con nombres), RT22MAX (14 canales, 7 ajustes y la
+  contraseña de programación entre los ajustes), RT7 (16 canales y 15 ajustes).
+- «Identificar» pulsado a mano con la ficha de la radio ya abierta: ya no vuelve a leer
+  toda la memoria: hace una comprobación breve y avisa de que la radio ya está
+  identificada (visto y probado en la Bajeton BJ-9000). Botón nuevo «Olvidar las radios
+  ya reconocidas».
+- Identificación automática: cuando una radio ha respondido y el programa está buscando
+  el modelo aparece el aviso «Radio detectada: buscando el modelo. Espera, por favor.».
+- Galería: 710 modelos de 54 marcas (660 con canales, 606 con ajustes).
 Novedades de la 4.48.0:
 - Escritura tras la copia de seguridad: con «primero leer la radio y guardar una copia
   de seguridad» la escritura podía terminar enseguida con «la radio no responde».

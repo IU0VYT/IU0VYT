@@ -220,8 +220,12 @@ func TestNicfw880(t *testing.T) {
 			}
 		}
 		// primo canale dopo i tre VFO: frequenza in unità da 10 Hz, numero magico, modulazione automatica
-		r := img[3*62:]
-		if binary.LittleEndian.Uint32(r) != 14560000 || binary.LittleEndian.Uint16(r[24:]) != 0xABC6 || r[18] != 3 || r[21] != 255 {
+		// (4.49, RT-950 Pro con nicFW950: quattro record riservati, numero magico 0xC950, potenza «High» = 5)
+		r, magic, power := img[3*62:], uint16(0xABC6), byte(255)
+		if id == "rtl-rt950pro-nicfw" {
+			r, magic, power = img[4*62:], 0xC950, 5
+		}
+		if binary.LittleEndian.Uint32(r) != 14560000 || binary.LittleEndian.Uint16(r[24:]) != magic || r[18] != 3 || r[21] != power {
 			t.Errorf("canale scritto % X", r[:32])
 		}
 		if string(r[32:40]) != "R0 Monte" {

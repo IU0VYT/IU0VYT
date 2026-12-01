@@ -45,6 +45,7 @@ package main
 // alle T17). Il livello del VOX è il numero stesso (casella numerica 1-5).
 
 import (
+	"bytes"
 	"encoding/hex"
 	"fmt"
 	"strconv"
@@ -195,6 +196,7 @@ var t17Settings = map[string]*setTable{
 	"bf-c2":    t17SetTableSize(anaSetDefs(0x3C0), t17Src("«BF_V1_FH» v1.0.8"), bfdMemsize),
 	"bf-gt68":  t17SetTableSize(anaSetDefs(0x3C0), t17Src("«BF_V1_FH» v1.0.8"), bfdMemsize),
 	"rtl-rt13": t17SetTableSize(rt13SetDefs(), t17Src("«RT-13» V1.7"), rt13Size),
+	"rt-rt7":   t17SetTableSize(rt7SetDefs(), t17Src("«RT7 Programming Software»"), 0x03E0), // 4.49
 	"bf-gt22":  t17SetTableSize(anaSetDefsWithout(0x3C0, "side_key", "scan_on", "rx_emerg"), t17Src("«GT-22» (20200318)"), bfdMemsize),
 }
 
@@ -229,6 +231,31 @@ func rt13SetDefs() []t17SetDef {
 		dsc: "La spia della radio pulsa lentamente mentre la radio è accesa e in attesa."})
 }
 
+// rt7SetDefs (4.49): Retevis RT7, finestra «Optional Function» del programma del
+// costruttore (scheda ANALISI_Retevis_RT7.md). Stessi tre blocchi di anaSetDefs(0x3C0),
+// con queste differenze lette nei metodi che compongono e scompongono i blocchi:
+//
+//	0x2B4  livello del VOX: la casella va da 1 a 5 e nella memoria c'è il livello meno 1;
+//	0x2B6  blocco della trasmissione con tensione bassa, 0x2B7 con tensione alta
+//	       (come nella BF-888S di CHIRP; nei programmi «AnaCps» sono scambiati);
+//	0x2B9  radio FM (disattivata, attiva).
+func rt7SetDefs() []t17SetDef {
+	var out []t17SetDef
+	for _, d := range anaSetDefs(0x3C0) {
+		switch d.key {
+		case "vox_level":
+			d.first = 0
+		case "low_tx":
+			d.off = 0x2B6
+		case "high_tx":
+			d.off = 0x2B7
+		}
+		out = append(out, d)
+	}
+	return append(out, t17SetDef{key: "fm", off: 0x2B9, mask: 0xFF, group: "Display, suoni e tasti", label: "Radio FM",
+		dsc: "Abilita o disabilita la radio FM (ascolto delle stazioni di radiodiffusione)."})
+}
+
 // anaSetDefsWithout: le voci di anaSetDefs meno quelle che il programma del modello
 // non ha (né nella finestra né nei blocchi che scrive)
 func anaSetDefsWithout(a int, drop ...string) []t17SetDef {
@@ -254,6 +281,9 @@ func init() {
 			t := t17Settings[kind]
 			if t == nil || len(img) < t.Size {
 				return nil
+			}
+			if kind == "rt-rt7" && bytes.Equal(img[0x2B0:0x2C0], bytes.Repeat([]byte{0xFF}, 16)) {
+				return nil // scheda nuova: le impostazioni non si scrivono (h777Opt.skipBlank)
 			}
 			return t
 		},

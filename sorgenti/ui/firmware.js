@@ -116,6 +116,9 @@ const Firmware = {
         <div data-common style="display:none">
           <div class="row"><label class="l">Porta del cavo</label><select data-port style="min-width:300px"></select>
             <button class="btn" data-refresh title="Cerca di nuovo le porte">🔄 Aggiorna</button></div>
+          <div data-fullcopy class="fwbox" style="display:none"><b>Radtel RT-950 Pro: copia intera della memoria.</b>
+            Salva in un file tutta la memoria della radio (4 MiB), taratura compresa: serve per tornare al firmware di Radtel dopo aver provato un firmware non originale. Non scrive niente nella radio.
+            <div style="margin-top:6px"><button class="btn" data-fcbtn disabled>💾 Copia intera della memoria (4 MiB)…</button></div></div>
         </div>
         <div data-panel="anc" style="display:none">
           <div class="row radiolist"><label class="l">Stato della radio</label><div>
@@ -347,6 +350,8 @@ const Firmware = {
         (!rt85 || !!$('[data-thpower]', el).value);
       $('[data-ok]', el).disabled = !ok || running;
       $('[data-ident]', el).disabled = !sel.value || running || k === 'dm1701' || k === 'sgl';
+      $('[data-fullcopy]', el).style.display = k === 'bj9000' ? '' : 'none';
+      $('[data-fcbtn]', el).disabled = !sel.value || running;
     };
     $$('input,select', el).forEach(x => x.addEventListener('change', refresh));
     // cambiando porta l'esito dell'identificazione precedente non vale più
@@ -482,7 +487,13 @@ const Firmware = {
       const fin = $('[data-final]', el);
       fin.style.display = '';
       $('[data-bar]', el).classList.toggle('err', !ok);
-      if (ok) {
+      if (ok && st.result && st.result.fullCopy) {
+        // 4.49: copia intera della memoria della RT-950 Pro (nessun firmware scritto)
+        $('[data-bar]', el).style.width = '100%';
+        $('[data-phase]', el).textContent = 'Copia completata';
+        fin.innerHTML = '✅ <b>Copia intera della memoria salvata.</b> ' + esc('File: ' + st.result.fullCopy) +
+          '<br><span class="note">Conserva questo file: è la copia di questa radio e non va usata su un\'altra. Ora carica di nuovo nella radio il firmware normale.</span>';
+      } else if (ok) {
         $('[data-bar]', el).style.width = '100%';
         $('[data-phase]', el).textContent = 'Aggiornamento completato';
         fin.innerHTML = '✅ <b>Aggiornamento del firmware completato.</b> Scollega il cavo, spegni e riaccendi la radio e controlla la versione all\'accensione.' +
@@ -577,6 +588,35 @@ const Firmware = {
         okb.disabled = true;
         $('[data-no]', el).classList.remove('primary');
         await api('fw/start', req, { quiet: true });
+        poll(done, tick);
+      } catch (e) {
+        running = false;
+        $('[data-setup]', el).style.display = ''; $('[data-run]', el).style.display = 'none';
+        $('[data-no]', el).textContent = 'Chiudi';
+        refresh();
+        reportError(e);
+      }
+    };
+    // 4.49: copia intera della memoria (solo lettura) della RT-950 Pro con il firmware di servizio «Backup & Restore»
+    $('[data-fcbtn]', el).onclick = async () => {
+      if (running || !sel.value) return;
+      const c = await chooseDlg('Copia intera della memoria',
+        `Vuoi leggere l'intera memoria (4 MiB) della Radtel RT-950 Pro collegata a ${sel.value} e salvarla in un file?\n` +
+        'Prima carica nella radio, da questa finestra, il firmware di servizio «Backup & Restore» di nicsure (rt950pro_flash_backup_restore.btf) e lascia la radio accesa.\n' +
+        'La copia dura alcuni minuti e non scrive niente nella radio. Alla fine carica di nuovo il firmware normale.',
+        [{ id: 'no', label: 'Annulla' }, { id: 'ok', label: 'Avvia la copia', primary: true }]);
+      if (c !== 'ok') return;
+      try {
+        running = true;
+        $('[data-setup]', el).style.display = 'none'; $('[data-run]', el).style.display = '';
+        $('[data-final]', el).style.display = 'none';
+        $('[data-bar]', el).classList.remove('err');
+        $('[data-bar]', el).style.width = '0%';
+        $('[data-log]', el).textContent = '';
+        setNotes([]);
+        $('[data-ok]', el).disabled = true;
+        $('[data-no]', el).classList.remove('primary');
+        await api('fw/fullcopy', { port: sel.value }, { quiet: true });
         poll(done, tick);
       } catch (e) {
         running = false;

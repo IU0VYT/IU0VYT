@@ -30,6 +30,16 @@ type bf480Emu struct {
 	ident  []byte
 	log    []string
 	closed bool
+	h777d  bool // 4.49: blocchi letti e righe scritte della H777D (scheda ANALISI_Retevis_H777D.md)
+}
+
+// newH777DEmu: come la B3S, con i 40 blocchi che legge il programma della H777D e
+// le righe che scrive (canali, 0x0800, 0x0A00-0x0CFF, 0x0E00-0x0E8F,
+// 0x0F00-0x0F6F, nomi da 0x1000 a 0x1100)
+func newH777DEmu(m *genModel, img []byte) *bf480Emu {
+	e := newBF480Emu(m, img)
+	e.h777d = true
+	return e
 }
 
 func newBF480Emu(m *genModel, img []byte) *bf480Emu {
@@ -44,6 +54,7 @@ func newBF480Emu(m *genModel, img []byte) *bf480Emu {
 }
 
 func (bf480Fam) emu(m *genModel, img []byte) genEmu { return newBF480Emu(m, img) }
+func (h777dFam) emu(m *genModel, img []byte) genEmu { return newH777DEmu(m, img) }
 
 // image: nel formato dell'immagine del driver (identificazione, memoria, FF fino in fondo)
 func (e *bf480Emu) image() []byte {
@@ -70,6 +81,14 @@ func (e *bf480Emu) serve(p Port) error {
 	}
 	p.Write([]byte{0x06})
 	allowed := map[int]bool{0x0000: true, 0x0040: true, 0x0080: true, 0x00C0: true, 0x0100: true, 0x0140: true, 0x0E00: true, 0x17C0: true}
+	if e.h777d {
+		allowed = map[int]bool{}
+		for a := 0; a < 0x1100; a += 64 {
+			if a < 0x0100 || a >= 0x0800 {
+				allowed[a] = true
+			}
+		}
+	}
 	for {
 		c, err := emuByte(p)
 		if err != nil {
@@ -111,6 +130,10 @@ func (e *bf480Emu) serve(p Port) error {
 			case a%16 == 0 && a < 16*bf480Slots && (n == 16 || (n == 1 && d[0] == 0xFF)):
 				copy(e.mem[a:], d)
 			case a%16 == 0 && a >= 0x0E00 && a <= 0x0E80 && n == 16:
+				copy(e.mem[a:], d)
+			case e.h777d && a%16 == 0 && n == 16 && (a == 0x0800 || (a >= 0x0A00 && a < 0x0D00) || (a >= 0x0F00 && a < 0x0F70)):
+				copy(e.mem[a:], d)
+			case e.h777d && a%16 == 0 && a >= 0x1000 && a <= 0x1100 && (n == 16 || (n == 1 && d[0] == 0xFF)):
 				copy(e.mem[a:], d)
 			default:
 				e.mu.Unlock()

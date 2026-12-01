@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANAIS, REPETIDORES E FIRMWARE DOS RÁDIOS TRANSCETORES
 =====================================================================
-Versão 4.48.0 - um só ficheiro executável, sem instalação, interface em 13 línguas.
+Versão 4.49.0 - um só ficheiro executável, sem instalação, interface em 13 línguas.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sítio web: https://iu0vyt.github.io/IU0VYT/
 Código-fonte e versões: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,27 @@ QUALQUER GARANTIA): ver LICENSE.txt e AUTORES_E_LICENCAS.txt.
 Esta é a tradução portuguesa de LEGGIMI.txt (o original italiano é o texto de
 referência). As novidades das versões anteriores estão no CHANGELOG.txt italiano da
 pasta principal (CHANGELOG.txt aqui contém a entrada 4.13 traduzida).
+Novidades da 4.49.0:
+- Radtel RT-950 Pro com o firmware nicFW950 (versões 4, 5 e 6): o separador usa agora os
+  dados deste firmware (posição dos canais, níveis de potência, largura automática,
+  ligação) e tem a sua própria tabela de definições. Antes os canais destas versões não
+  eram lidos corretamente. O RT-880 com nicFW880 não muda.
+- Radtel RT-950 Pro com o firmware Ferrite: separador novo, experimental, para ler e
+  escrever os canais (até 4000). Escolhe-se à mão.
+- Radtel RT-950 Pro, cópia completa da memória (4 MiB): botão novo na janela do
+  firmware, para usar com o firmware «Backup & Restore» do autor do nicFW. Guarda um
+  ficheiro .950spi. Só leitura: a reposição ainda não existe.
+- Firmware do autor do nicFW para o RT-950 Pro: são reconhecidos e descritos o nicFW950
+  6.00.19d, o «Backup & Restore», o «recovery» e os firmware de teste.
+- Retevis, 4 modelos novos obtidos dos programas do fabricante: H777D nas versões FRS e
+  PMR (16 canais com nomes), RT22MAX (14 canais, 7 definições e a palavra-passe de
+  programação entre as definições), RT7 (16 canais e 15 definições).
+- «Identificar» premido à mão com o separador do rádio já aberto: já não volta a ler
+  toda a memória: faz uma verificação breve e avisa que o rádio já está identificado
+  (visto e testado no Bajeton BJ-9000). Botão novo «Esquecer os rádios já reconhecidos».
+- Identificação automática: quando um rádio respondeu e o programa está a procurar o
+  modelo aparece o aviso «Rádio detetado: a procurar o modelo. Aguarde, por favor.».
+- Galeria: 710 modelos de 54 marcas (660 com canais, 606 com definições).
 Novidades da 4.48.0:
 - Escrita após a cópia de segurança: com «primeiro ler o rádio e guardar uma cópia de
   segurança» a escrita podia terminar de imediato com «o rádio não responde». Alguns

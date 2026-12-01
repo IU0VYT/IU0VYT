@@ -64,6 +64,7 @@ func (a *App) fwHandlers(mux *http.ServeMux, api func(string, func(*http.Request
 	api("fw/pick", a.apiFwPick)
 	api("fw/identify", a.apiFwIdentify)
 	api("fw/start", a.apiFwStart)
+	api("fw/fullcopy", a.apiFwFullCopy)
 	api("fw/info", func(r *http.Request) (interface{}, error) {
 		return map[string]interface{}{"settings": a.store.Get(), "firmwareDir": a.fwDir(), "backupDir": a.backupDir()}, nil
 	})

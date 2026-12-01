@@ -37,8 +37,8 @@ package main
 // UV-17 Pro, TD-H8: nel loro protocollo l'identificazione è il primo passo di
 // una lettura e non è noto che cosa fa la radio se la lettura non segue.
 //
-// Sicurezze: (a) il controllo breve si usa solo nella ricerca automatica e solo
-// se la scheda di QUEL modello è aperta; (b) se la radio risponde ma il
+// Sicurezze: (a) il controllo breve si usa solo se la scheda di QUEL modello è
+// aperta (4.49: anche nella ricerca avviata a mano, vedi identTabOpen); (b) se la radio risponde ma il
 // controllo non la conferma (altro modello, risposta inattesa) per quel
 // modello il controllo breve non si usa più fino al riavvio del programma e
 // la ricerca prosegue con la lettura normale; (c) le attese sono quelle della
@@ -83,12 +83,9 @@ func identQuickReset() {
 
 // identQuickModel: il modello del gruppo che ha la scheda aperta e una
 // famiglia con il controllo breve (nil se non c'è)
-func (a *App) identQuickModel(j *cableJob, kinds []*genModel) *genModel {
-	if !j.Auto {
-		return nil
-	}
+func (a *App) identQuickModel(j *cableJob, req *identReq, kinds []*genModel) *genModel {
 	for _, m := range kinds {
-		if _, ok := m.Fam.(genQuicker); ok && identQuickAllowed(m.ID) && a.autoTabOpen(m.ID) {
+		if _, ok := m.Fam.(genQuicker); ok && identQuickAllowed(m.ID) && a.identTabOpen(j, req, m.ID) {
 			return m
 		}
 	}
