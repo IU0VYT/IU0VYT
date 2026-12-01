@@ -421,8 +421,13 @@ func (a *App) runCable(ctx context.Context, j *cableJob, req *cableReq, payload 
 			k6 = st.K67K6
 		}
 		written = xlcImageForRadio(payload)
-		ki, err := k67Write(context.Background(), req.Port, written, &k67Opts{Password: req.Password, Baud: req.Baud,
-			FreqBand: payload[xlcSize-1], K6: k6}, j.prog)
+		var ki interface{}
+		err := writeAfterBackup(ctx, j, stdVerifyPlan(), req.Backup, func(prog func(int, int, string)) error {
+			i, e := k67Write(context.Background(), req.Port, written, &k67Opts{Password: req.Password, Baud: req.Baud,
+				FreqBand: payload[xlcSize-1], K6: k6}, prog)
+			ki = i
+			return e
+		})
 		res["info"] = ki
 		if err != nil {
 			return nil, err
@@ -433,7 +438,12 @@ func (a *App) runCable(ctx context.Context, j *cableJob, req *cableReq, payload 
 			return nil, err
 		}
 		written = img
-		bi, err := btWriteImage(context.Background(), req.Port, img, j.prog, nil)
+		var bi interface{}
+		err = writeAfterBackup(ctx, j, stdVerifyPlan(), req.Backup, func(prog func(int, int, string)) error {
+			i, e := btWriteImage(context.Background(), req.Port, img, prog, nil)
+			bi = i
+			return e
+		})
 		res["info"] = bi
 		if err != nil {
 			return nil, err
@@ -534,6 +544,47 @@ func verifyPlanFor(fam interface{}) verifyPlan {
 		return verifyPlan{verifyQuietFirst, verifyQuietRetry, verifyQuietMax}
 	}
 	return stdVerifyPlan()
+}
+
+// writeAfterBackup (4.48): scrittura dopo la copia di sicurezza. Alcune radio si
+// riavviano alla fine di OGNI collegamento, anche dopo la sola lettura (Baofeng
+// UV-5R III con firmware HN5RV011 e UV-5R5 con N5R2407BFB297: segnalazioni di
+// VA7XHB e K4EET del 24-29/11/2026, riavvio di circa 3 secondi): la scrittura
+// partiva mentre la radio era spenta e finiva con «la radio non risponde». Se
+// la scrittura fallisce prima che la radio abbia accettato qualcosa (nessun
+// avanzamento segnalato dal driver), si aspetta e si riprova con le attese
+// della verifica (plan.retry, in tutto al massimo plan.max). Senza copia di
+// sicurezza (afterBackup falso) c'è un solo tentativo, come prima; lo stesso
+// se la scrittura si interrompe dopo essere cominciata.
+func writeAfterBackup(ctx context.Context, j *cableJob, plan verifyPlan, afterBackup bool, write func(prog func(int, int, string)) error) error {
+	start := time.Now()
+	for try := 1; ; try++ {
+		var moved atomic.Bool
+		err := write(func(done, total int, msg string) {
+			if done > 0 {
+				moved.Store(true)
+			}
+			j.prog(done, total, msg)
+		})
+		if err == nil {
+			if try > 1 {
+				j.note("La radio si è riavviata dopo la copia di sicurezza: la scrittura è partita al tentativo %d.", try)
+			}
+			return nil
+		}
+		if !afterBackup || moved.Load() || err == errCancelled || time.Since(start)+plan.retry >= plan.max {
+			return err
+		}
+		j.logf("scrittura dopo la copia di sicurezza, tentativo %d: %v", try, err)
+		j.set("Scrittura: attendo che la radio sia di nuovo pronta…", true)
+		j.prog(0, 0, fmt.Sprintf("La radio non risponde ancora (forse si sta riavviando dopo la lettura): nuovo tentativo, il %d°…", try+1))
+		select {
+		case <-ctx.Done():
+			return errCancelled
+		case <-time.After(plan.retry):
+		}
+		j.set("Scrittura nella radio", false)
+	}
 }
 
 // errVerify: rilettura di verifica non riuscita neppure riprovando

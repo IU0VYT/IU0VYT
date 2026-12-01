@@ -179,7 +179,7 @@ var catalog = []catItem{
 		Notes: "Gestione originale di questo programma (file .xlc del CPS «5RH_PRO»). Firmware .dat «BF_5RH»: la versione dell'elettronica (V1/V2) deve corrispondere."},
 
 	// ------------------------------------------------ Baofeng serie UV-5R / UV-82 / GT
-	{ID: "uv-5r", Brand: "Baofeng", Name: "UV-5R", Aliases: []string{"UV-5RA", "UV-5RE", "UV-5RQ", "UV-5R EX", "UV-5RB", "GT-3", "GT-3 MkII"}, Models: []string{"UV-5R", "UV-5RA", "UV-5RE", "UV-5RQ", "UV-5R EX", "UV-5RB", "GT-3", "GT-3 Mk II"}, Type: "analog", Drivers: []string{"bf-uv5r"},
+	{ID: "uv-5r", Brand: "Baofeng", Name: "UV-5R", Aliases: []string{"UV-5RA", "UV-5RE", "UV-5RQ", "UV-5R EX", "UV-5RB", "UV-5R5", "GT-3", "GT-3 MkII"}, Models: []string{"UV-5R", "UV-5RA", "UV-5RE", "UV-5RQ", "UV-5R EX", "UV-5RB", "GT-3", "GT-3 Mk II"}, Type: "analog", Drivers: []string{"bf-uv5r"},
 		Links: []catLink{cps(s3 + "Baofeng_UV-5_Series_UV-5R_UV-5RA_UV-5RE_UV-5R_GT-3Series_GT-3_GT-3TP_Programming_Software_update.rar"), manual(s3 + "Baofeng_UV-5R_UV-5R-Plus_GT-3_Users_Manual.pdf")}},
 	{ID: "uv-5r-pro", Brand: "Baofeng", Name: "UV-5R+Pro / UV-5XP", Aliases: []string{"UV-5R Pro", "UV-5XP"}, Models: []string{"UV-5R+Pro", "UV-5XP"}, Type: "analog", Drivers: []string{"bf-uv5r", "bf-f8hp"},
 		Notes: "Elettronica della serie UV-5R: scegli UV-5R oppure BF-F8HP (8 W) e leggi prima la radio; se il modello non è quello giusto la radio non risponde e non viene modificata."},
@@ -240,7 +240,7 @@ var catalog = []catItem{
 	{ID: "gt-18", Brand: "Baofeng", Name: "GT-18 (PMR446)", Aliases: []string{"GT-18", "GT18"}, Type: "pmr", Drivers: []string{"bf-gt18pmr"},
 		Links: []catLink{{"cps", "Programma «BAOFENG GT18 PMR» v1.2.1 (pagina dei download Baofeng)", bfDown}},
 		Notes: "Il programma del costruttore è lo stesso della BF-T17 PMR446 (cambia solo il comando di aggancio): protocollo e memoria provati con il suo codice originale. " +
-			"Se è impostata la password di lettura e scrittura, toglila prima con il programma del costruttore."},
+			"Una password di lettura e scrittura già impostata sulla radio non ferma la lettura né la scrittura e resta com'è."},
 	{ID: "bf-t8", Brand: "Baofeng", Name: "BF-T8 / BF-U9", Aliases: []string{"BF-U9"}, Models: []string{"BF-T8", "BF-U9"}, Type: "pmr", Drivers: []string{"bf-t8"}},
 	{ID: "bf-v8a", Brand: "Baofeng", Name: "BF-V8A", Type: "pmr", Drivers: []string{"bf-v8a"}},
 	{ID: "bf-t20frs", Brand: "Baofeng", Name: "BF-T20FRS", Type: "pmr", Drivers: []string{"bf-t20frs"}},
@@ -360,7 +360,7 @@ var catalog = []catItem{
 	{ID: "bf-t17", Brand: "Baofeng", Name: "BF-T17 / BF-T18", Aliases: []string{"BF-T17", "BF-T18", "T17", "T18"}, Models: []string{"BF-T17", "BF-T18"}, Type: "pmr", Drivers: []string{"bf-t17pmr", "bf-t17frs"},
 		Links: []catLink{{"cps", "Programmi «T17-T18 PMR446 PRO» e «T17-T18 FRS» v1.2.2 (pagina dei download Radioddity)", rdDown}},
 		Notes: "Protocollo e memoria ricavati dai programmi del costruttore e provati con il loro codice originale: 99 canali (versione PMR446) o 35 (versione FRS per gli USA). " +
-			"Se è impostata la password di lettura e scrittura, toglila prima con il programma del costruttore."},
+			"Una password di lettura e scrittura già impostata sulla radio non ferma la lettura né la scrittura e resta com'è."},
 	{ID: "bf-pmr-old", Brand: "Baofeng", Name: "BF-528 / 600S / 700S / 800S", Aliases: []string{"BF-528", "BF-600S", "BF-700S", "BF-800S"}, Models: []string{"BF-528", "BF-600S", "BF-700S", "BF-800S"}, Type: "pmr",
 		Notes: "La BF-666S e la BF-777S sono gestite con la BF-888S. Per questi modelli non c'è una conferma di compatibilità."},
 	{ID: "bf-666s", Brand: "Baofeng", Name: "BF-666S", Aliases: []string{"BF666S"}, Type: "pmr", Drivers: []string{"bf-888s"}, // 4.45
@@ -600,6 +600,7 @@ func init() {
 	catalog = append(catalog, catalog441...) // 4.41
 	catalog = append(catalog, catalog445...) // 4.45
 	catalog = append(catalog, catalog447...) // 4.47
+	catalog = append(catalog, catalog448...) // 4.48
 	for i := range catalog {
 		c := &catalog[i]
 		if n, ok := fwFamily[c.FW]; ok && c.ID != "uv-25-plus" && c.ID != "uv-5rm" && c.ID != "uv-5rh" && c.Brand != "Radtel" {

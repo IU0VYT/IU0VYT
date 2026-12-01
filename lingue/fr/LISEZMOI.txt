@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANAUX, RELAIS ET FIRMWARE DES RADIOS ÉMETTEURS-RÉCEPTEURS
 =========================================================================
-Version 4.47.0 - un seul fichier exécutable, aucune installation, interface en 13
+Version 4.48.0 - un seul fichier exécutable, aucune installation, interface en 13
 langues.
 Auteur : Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Site web : https://iu0vyt.github.io/IU0VYT/
@@ -10,6 +10,23 @@ AUCUNE GARANTIE) : voir LICENSE.txt et AUTEURS_ET_LICENCES.txt.
 Ceci est la traduction française de LEGGIMI.txt (l'original italien est le texte de
 référence). Les nouveautés des versions précédentes se trouvent dans le CHANGELOG.txt
 italien du dossier principal (CHANGELOG.txt ici contient l'entrée 4.13 traduite).
+Nouveautés de la 4.48.0 :
+- Écriture après la copie de sécurité : avec « lire d'abord la radio et en enregistrer
+  une copie de sécurité », l'écriture pouvait s'arrêter aussitôt avec « la radio ne
+  répond pas ». Certaines radios redémarrent après chaque connexion, même après une
+  simple lecture (constaté sur les Baofeng UV-5R III et UV-5R5, signalé par deux
+  utilisateurs). Le programme attend maintenant et réessaie jusqu'à ce que la radio soit
+  prête (jusqu'à 45 secondes). La correction vaut pour toutes les radios.
+- Langues de l'interface : suppression de l'italien qui restait dans les 12 autres
+  langues dans les messages d'erreur, les titres des fenêtres de lecture et d'écriture
+  et la ligne de progression (« Lecture… 90% »).
+- Retevis, 8 nouveaux modèles tirés des programmes du constructeur : RT17, RT617, RT67,
+  RT667, RB635 et RT618 (canaux et réglages) ; B3S et B63S (canaux et 9 réglages).
+- Mot de passe de programmation : il n'empêche plus la lecture ni l'écriture sur les
+  Radtel RT-13, RT-830, RT-850, RT-69 GPS, RT-4D, RT-6D, RT-1000 Pro, la Bajeton DM-5000
+  et la famille Baofeng BF-T17 / BF-T18 / GT-18 ; le mot de passe reste tel quel.
+- Baofeng UV-5R5 : désormais dans la liste des modèles, sous l'onglet UV-5R.
+- Galerie : 705 modèles de 54 marques (655 avec canaux, 604 avec réglages).
 Nouveautés de la 4.47.0 :
 - 24 radios Retevis de plus, tirées des programmes du constructeur : B3B, B63B, RT22P,
   RT622P, RB666, RB666P, RB45, RB645, RB47, B3H, B63H, RB647, RT68H, RT668H, NR10,

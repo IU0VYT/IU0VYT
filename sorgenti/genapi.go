@@ -486,7 +486,12 @@ func (a *App) runGenCable(ctx context.Context, j *cableJob, m *genModel, req *ca
 		return nil, errCancelled
 	}
 	j.set("Scrittura nella radio", false)
-	note, err := m.Fam.Upload(context.Background(), m, req.Port, payload, j.prog)
+	var note string
+	err := writeAfterBackup(ctx, j, verifyPlanFor(m.Fam), req.Backup, func(prog func(int, int, string)) error {
+		var e error
+		note, e = m.Fam.Upload(context.Background(), m, req.Port, payload, prog)
+		return e
+	})
 	if note != "" {
 		j.note("%s", note)
 	}

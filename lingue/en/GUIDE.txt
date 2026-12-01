@@ -1,6 +1,6 @@
 IU0VYT FLASH - CHANNELS, REPEATERS AND FIRMWARE OF TRANSCEIVER RADIOS
 =====================================================================
-Version 4.47.0 - a single executable file, no installation, interface in 13 languages.
+Version 4.48.0 - a single executable file, no installation, interface in 13 languages.
 Author: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
 Source code and releases: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,23 @@ WARRANTY): see LICENSE.txt and AUTHORS_AND_LICENSES.txt.
 This is the English translation of LEGGIMI.txt (the Italian original is the reference
 text). The news of the earlier versions is in the Italian CHANGELOG.txt in the main
 folder (CHANGELOG.txt here contains the translated 4.13 entry).
+What's new in 4.48.0:
+- Writing after the backup: with «first read the radio and save a backup» the write
+  could end at once with «the radio does not respond». Some radios restart after every
+  connection, even after a read only (seen on the Baofeng UV-5R III and UV-5R5, reported
+  by two users). The program now waits and tries again until the radio is ready (up to
+  45 seconds). The fix applies to all radios.
+- Interface languages: removed the Italian that was left in the other 12 languages in
+  error messages, in the titles of the read and write windows and in the progress line
+  («Reading… 90%»).
+- Retevis, 8 new models derived from the manufacturer's programs: RT17, RT617, RT67,
+  RT667, RB635 and RT618 (channels and settings); B3S and B63S (channels and 9
+  settings).
+- Programming password: it no longer stops reading or writing on the Radtel RT-13,
+  RT-830, RT-850, RT-69 GPS, RT-4D, RT-6D, RT-1000 Pro, the Bajeton DM-5000 and the
+  Baofeng BF-T17 / BF-T18 / GT-18 family; the password stays as it is.
+- Baofeng UV-5R5: now in the list of models, under the UV-5R tab.
+- Gallery: 705 models of 54 brands (655 with channels, 604 with settings).
 What's new in 4.47.0:
 - 24 more Retevis radios, derived from the manufacturer's programs: B3B, B63B, RT22P,
   RT622P, RB666, RB666P, RB45, RB645, RB47, B3H, B63H, RB647, RT68H, RT668H, NR10,

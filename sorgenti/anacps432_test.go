@@ -317,27 +317,24 @@ func TestAnaCps432(t *testing.T) {
 					t.Fatalf("radio dopo la scrittura, byte %#x = %02X invece di %02X", a, f.img[a], want)
 				}
 			}
-			// password impostata: ci si ferma prima di leggere o scrivere qualsiasi blocco
-			for _, write := range []bool{false, true} {
-				f = &anaFake{img: append([]byte{}, radio...)}
-				f.img[sp.pw+2] = '1'
-				done = anaLink(t, f)
-				if write {
-					_, err = m.Fam.Upload(context.Background(), m, "EMU", img, func(int, int, string) {})
-				} else {
-					_, _, err = m.Fam.Download(context.Background(), m, "EMU", func(int, int, string) {})
-				}
-				done()
-				if err == nil || !strings.Contains(err.Error(), "password") {
-					t.Fatalf("password impostata: %v", err)
-				}
-				if got, want := f.cmds(), fmt.Sprintf("PROGRAM 02 06 R%03X/8", sp.pw); got != want {
-					t.Fatalf("password impostata, comandi: %s", got)
-				}
-				f.img[sp.pw+2] = 0xFF
-				if !bytes.Equal(f.img, radio) {
-					t.Fatal("password impostata: memoria della radio cambiata")
-				}
+			// 4.48: password impostata. Il confronto era solo del programma: lettura e
+			// scrittura si fanno lo stesso e la password resta quella della radio
+			f = &anaFake{img: append([]byte{}, radio...)}
+			f.img[sp.pw+2] = '1'
+			done = anaLink(t, f)
+			pwImg, _, err := m.Fam.Download(context.Background(), m, "EMU", func(int, int, string) {})
+			done()
+			if err != nil {
+				t.Fatalf("lettura con la password: %v", err)
+			}
+			done = anaLink(t, f)
+			_, err = m.Fam.Upload(context.Background(), m, "EMU", pwImg, func(int, int, string) {})
+			done()
+			if err != nil {
+				t.Fatalf("scrittura con la password: %v", err)
+			}
+			if f.img[sp.pw+2] != '1' {
+				t.Fatalf("la scrittura ha cambiato la password della radio: % X", f.img[sp.pw:sp.pw+6])
 			}
 		})
 	}

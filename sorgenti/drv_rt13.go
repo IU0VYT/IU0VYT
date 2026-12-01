@@ -65,8 +65,7 @@ var (
 
 const rt13Note = "22 canali senza nome, 400-480 MHz, 9600 baud. Protocollo e memoria ricavati dal programma del costruttore «RT-13» 1.7 e " +
 	"provati con una radio simulata, non su una radio vera. Qui si modificano frequenze, toni, potenza, banda e scansione; salto di " +
-	"frequenza, scrambler e blocco su canale occupato restano quelli impostati. Se sulla radio è impostata una password va tolta prima " +
-	"con il programma del costruttore."
+	"frequenza, scrambler e blocco su canale occupato restano quelli impostati. Una password già impostata sulla radio non ferma la lettura né la scrittura e resta com'è."
 
 type rt13Opt struct{}
 
@@ -313,10 +312,10 @@ func (s *rawSess) rt13Enter(write bool) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	if !bytes.Equal(pw[:6], bytes.Repeat([]byte{0xFF}, 6)) {
-		_ = s.send([]byte{'E'})
-		return nil, rErr("sulla radio è impostata una password: toglila prima con il programma del costruttore")
-	}
+	// 4.48 (decisione di Daniele del 24/11/2026, come per i Retevis della 4.47): il confronto
+	// con la password era solo del programma, la radio ha già dato il blocco. Una password
+	// già presente non ferma più né la lettura né la scrittura; i suoi byte restano come sono
+	_ = pw
 	if !write {
 		return id, nil
 	}

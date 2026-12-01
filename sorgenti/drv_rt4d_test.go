@@ -13,7 +13,6 @@ import (
 	"bytes"
 	"context"
 	"encoding/hex"
-	"strings"
 	"testing"
 )
 
@@ -262,14 +261,19 @@ func TestRT4DClone(t *testing.T) {
 				t.Fatalf("%s: blocco %d cambiato", id, n)
 			}
 		}
-		// password impostata: né lettura né scrittura
+		// 4.48: password impostata (byte 0-11 del blocco 8). Il confronto era solo del
+		// programma: lettura e scrittura si fanno lo stesso e la password resta com'è
 		copy(e.blocks[rt4dBlkCfg], "123456")
 		e.writes = nil
-		if _, _, err := f.Download(context.Background(), m, "COM7", noProg); err == nil || !strings.Contains(err.Error(), "password") {
+		pwImg, _, err := f.Download(context.Background(), m, "COM7", noProg)
+		if err != nil {
 			t.Fatalf("%s: lettura con password: %v", id, err)
 		}
-		if _, err := f.Upload(context.Background(), m, "COM7", got, noProg); err == nil || !strings.Contains(err.Error(), "password") || len(e.writes) != 0 {
+		if _, err := f.Upload(context.Background(), m, "COM7", pwImg, noProg); err != nil || len(e.writes) == 0 {
 			t.Fatalf("%s: scrittura con password: %v (%d blocchi scritti)", id, err, len(e.writes))
+		}
+		if string(e.blocks[rt4dBlkCfg][:6]) != "123456" {
+			t.Fatalf("%s: la scrittura ha cambiato la password della radio: % X", id, e.blocks[rt4dBlkCfg][:12])
 		}
 		openPortFunc = old
 	}

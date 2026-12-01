@@ -1,11 +1,30 @@
 IU0VYT FLASH - CANALI, PONTI E FIRMWARE DELLE RADIO RICETRASMITTENTI
 ====================================================================
-Versione 4.47.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
+Versione 4.48.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
 Autore: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sito web: https://iu0vyt.github.io/IU0VYT/
 Codice sorgente e rilasci: https://github.com/IU0VYT/IU0VYT
 Licenza: GNU General Public License versione 3 o successiva (software libero, SENZA
 ALCUNA GARANZIA): vedi LICENSE.txt e AUTORI_E_LICENZE.txt.
+Novità della 4.48.0:
+- Scrittura dopo la copia di sicurezza: con «prima leggi la radio e salva una
+  copia di sicurezza» la scrittura poteva finire subito con «la radio non
+  risponde». Alcune radio si riavviano dopo ogni collegamento, anche dopo la
+  sola lettura (visto su Baofeng UV-5R III e UV-5R5, segnalato da due utenti).
+  Ora il programma aspetta e riprova finché la radio è di nuovo pronta (fino a
+  45 secondi). La correzione vale per tutte le radio.
+- Lingue dell'interfaccia: tolto l'italiano che restava nelle altre 12 lingue
+  nei messaggi di errore, nei titoli delle finestre di lettura e scrittura e
+  nell'avanzamento («Lettura… 90%»).
+- Retevis, 8 modelli nuovi ricavati dai programmi del costruttore: RT17,
+  RT617, RT67, RT667, RB635 e RT618 (canali e impostazioni); B3S e B63S
+  (canali e 9 impostazioni).
+- Password di programmazione: non ferma più la lettura né la scrittura su
+  Radtel RT-13, RT-830, RT-850, RT-69 GPS, RT-4D, RT-6D, RT-1000 Pro, Bajeton
+  DM-5000 e sulla famiglia Baofeng BF-T17 / BF-T18 / GT-18; la password resta
+  com'è.
+- Baofeng UV-5R5: ora è nell'elenco dei modelli, nella scheda UV-5R.
+- Galleria: 705 modelli di 54 marche (655 con canali, 604 con impostazioni).
 Novità della 4.47.0:
 - 24 radio Retevis in più, ricavate dai programmi del costruttore: B3B, B63B,
   RT22P, RT622P, RB666, RB666P, RB45, RB645, RB47, B3H, B63H, RB647, RT68H,

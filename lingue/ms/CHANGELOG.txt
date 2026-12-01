@@ -6,6 +6,25 @@ Ini ialah terjemahan bahasa Melayu bagi entri terkini CHANGELOG.txt. Sejarah len
 versi terdahulu (1.0 - 4.13) ada dalam teks asal bahasa Itali, CHANGELOG.txt, dalam
 folder utama pakej; berita utama setiap versi juga diringkaskan dalam GUIDE.txt.
 
+4.48.0 (30/11/2026)
+-------------------
+- Penulisan selepas salinan sandaran: dengan «baca radio dahulu dan simpan salinan
+  sandaran», penulisan boleh tamat serta-merta dengan «radio tidak bertindak balas».
+  Sesetengah radio dimulakan semula selepas setiap sambungan, walaupun selepas pembacaan
+  sahaja (dilihat pada Baofeng UV-5R III dan UV-5R5, dilaporkan oleh dua pengguna). Kini
+  program menunggu dan mencuba lagi sehingga radio bersedia semula (sehingga 45 saat).
+  Pembetulan ini berkuat kuasa untuk semua radio.
+- Bahasa antara muka: bahasa Itali yang tertinggal dalam 12 bahasa lain telah dibuang
+  daripada mesej ralat, tajuk tetingkap baca dan tulis serta baris kemajuan («Membaca…
+  90%»).
+- Retevis, 8 model baharu yang diperoleh daripada program pengeluar: RT17, RT617, RT67,
+  RT667, RB635 dan RT618 (saluran dan tetapan); B3S dan B63S (saluran dan 9 tetapan).
+- Kata laluan pengaturcaraan: tidak lagi menghalang pembacaan atau penulisan pada Radtel
+  RT-13, RT-830, RT-850, RT-69 GPS, RT-4D, RT-6D, RT-1000 Pro, Bajeton DM-5000 dan
+  keluarga Baofeng BF-T17 / BF-T18 / GT-18; kata laluan kekal seperti sedia ada.
+- Baofeng UV-5R5: kini dalam senarai model, di bawah tab UV-5R.
+- Galeri: 705 model daripada 54 jenama (655 dengan saluran, 604 dengan tetapan).
+
 4.47.0 (24/11/2026)
 -------------------
 - Retevis, 24 model baharu yang diperoleh daripada program pengeluar: B3B, B63B, RT22P,

@@ -36,12 +36,12 @@ func init() {
 			DCS: dtcsAll(), Baud: 9600, Fam: t17Fam{}, Opt: &oo, Notes: notes}
 	}
 	t20Note := "Radio senza display: i canali non hanno nome. Ricavato dal programma del costruttore «T20 FRS» (v1.0.1, lo stesso che Baofeng dà per la T22 " +
-		"in versione FRS e TIDRADIO per la TD-M8S); se sulla radio è impostata la password di lettura e scrittura, toglila prima con quel programma."
+		"in versione FRS e TIDRADIO per la TD-M8S); una password di lettura e scrittura già impostata sulla radio non ferma la lettura né la scrittura e resta com'è."
 	genRegister(
 		ana("bf-t22frs", "Baofeng", "T22 FRS", "Baofeng T22 (FRS, USA)", 22, t20, t20Note),
 		ana("td-m8s", "TIDRADIO", "TD-M8S", "TIDRADIO TD-M8S", 22, t20, t20Note),
 		ana("td-v2", "TIDRADIO", "TD-V2", "TIDRADIO TD-V2", 16, v2,
 			"Radio senza display: i canali non hanno nome. Ricavato dal programma del costruttore «CPS_F8_FRS» (v1.0); "+
-				"se sulla radio è impostata la password di lettura e scrittura, toglila prima con quel programma."),
+				"una password di lettura e scrittura già impostata sulla radio non ferma la lettura né la scrittura e resta com'è."),
 	)
 }

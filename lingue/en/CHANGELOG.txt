@@ -7,6 +7,25 @@ history of the earlier versions (1.0 - 4.12) is in the Italian original,
 CHANGELOG.txt, in the main folder of the package; the main news of each version is
 also summarized in GUIDE.txt.
 
+4.48.0 (30/11/2026)
+-------------------
+- Writing after the backup: with «first read the radio and save a backup» the write
+  could end at once with «the radio does not respond». Some radios restart after every
+  connection, even after a read only (seen on the Baofeng UV-5R III and UV-5R5, reported
+  by two users). The program now waits and tries again until the radio is ready (up to
+  45 seconds). The fix applies to all radios.
+- Interface languages: removed the Italian that was left in the other 12 languages in
+  error messages, in the titles of the read and write windows and in the progress line
+  («Reading… 90%»).
+- Retevis, 8 new models derived from the manufacturer's programs: RT17, RT617, RT67,
+  RT667, RB635 and RT618 (channels and settings); B3S and B63S (channels and 9
+  settings).
+- Programming password: it no longer stops reading or writing on the Radtel RT-13,
+  RT-830, RT-850, RT-69 GPS, RT-4D, RT-6D, RT-1000 Pro, the Bajeton DM-5000 and the
+  Baofeng BF-T17 / BF-T18 / GT-18 family; the password stays as it is.
+- Baofeng UV-5R5: now in the list of models, under the UV-5R tab.
+- Gallery: 705 models of 54 brands (655 with channels, 604 with settings).
+
 4.47.0 (24/11/2026)
 -------------------
 - Retevis, 24 new models derived from the manufacturer's programs: B3B, B63B, RT22P,

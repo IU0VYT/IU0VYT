@@ -109,6 +109,9 @@ var (
 	jcTOT      = []string{"Off", "30 seconds", "60 seconds", "90 seconds", "120 seconds", "150 seconds", "180 seconds", "210 seconds", "240 seconds"}
 )
 
+// 4.48: voci nascoste nelle finestre dei programmi di RT17, RT617, RT67 e RT667
+var twin448Keys = []string{"sidekey2", "sidekey2S", "voiceprompt"}
+
 var twinSettings = map[string]twinSet{
 	"bf-uv17r": twinT6, "bf-uv21r": twinT6, "bf-uv21l": twinT6,
 	"bf-uv25plus": twinUVs, "bf-uv28pro": twinUVs,
@@ -120,6 +123,20 @@ var twinSettings = map[string]twinSet{
 		limit: map[string]int{"roger": 2},
 		repl: map[string]twinRepl{"tot": {0x0F, jcTOT},
 			"abr": {0x0F, []string{"Off", "5 seconds", "10 seconds", "15 seconds", "20 seconds", "30 seconds", "1 minute", "2 minutes", "3 minutes"}}}},
+	// 4.48, gemelle Retevis ricavate dai programmi nativi del costruttore (drv_small.go):
+	// il programma di RT17, RT617, RT67 e RT667 è lo stesso eseguibile di quello della RT47
+	// (confronto byte per byte: cambiano solo le finestre), quello della RB635 è lo stesso
+	// della RB19, quello della RT618 è lo stesso della RT18, sigla compresa. La memoria delle
+	// impostazioni è quindi la stessa. Si tolgono le voci che la finestra della gemella
+	// tiene nascoste: tasti laterali e guida vocale per le quattro gemelle della RT47; per
+	// la RB635 l'interruttore del VOX (la finestra ha solo il livello, che ha già «Off»)
+	// e il tasto laterale, che in CHIRP porta il nome di un tasto della RB19.
+	"rt-rt17":  {class: "RT47Radio", prog: "«RT17» (Setup 1113)", anyClass: true, drop: twin448Keys},
+	"rt-rt617": {class: "RT47Radio", prog: "«RT617» v1.39", anyClass: true, drop: twin448Keys},
+	"rt-rt67":  {class: "RT47Radio", prog: "«RT67&667» v1.39", anyClass: true, drop: twin448Keys},
+	"rt-rt667": {class: "RT47Radio", prog: "«RT67&667» v1.39", anyClass: true, drop: twin448Keys},
+	"rt-rb635": {class: "RB19Radio", prog: "«RB635» v1.41", anyClass: true, drop: []string{"vox", "sidekey2"}},
+	"rt-rt618": {class: "RT18Radio", prog: "«RT618» v1.39", anyClass: true},
 	"bf-t22": {class: "W31E", prog: "«Baofeng T22 CPS» (PMR446)",
 		only:  []string{"squelch", "tot", "vox", "voxgain", "voxdelay", "save", "beep"},
 		limit: map[string]int{"voxgain": 6, "voxdelay": 6}},

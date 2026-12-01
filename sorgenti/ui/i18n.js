@@ -135,6 +135,40 @@ const I18N = {
       const t = this.dict.get(this.hash(n.slice(0, -1)));
       if (t !== undefined) res = /[.!?。！？]$/.test(t) ? t : t + (/[\u3000-\u9fff]$/.test(t) ? '。' : '.');
     }
+    // 4.48: simbolo davanti («❌ Identificazione: …», «📻 Scrivi nella radio — …») e
+    // percentuale in coda («Lettura… 90%»): si traduce il testo senza di loro. Prima
+    // restavano metà in italiano («Type nella radios», «Identificazione: the radio
+    // does not answer», «Lettura… 90%»: segnalazioni di VA7XHB e K4EET, 11/2026)
+    if (res === undefined) {
+      const m = /^((?:[\p{Extended_Pictographic}\p{So}\uFE0F\u200D]+\s)+)(.*\p{L}.*)$/su.exec(n);
+      // non se un testo con parti variabili comincia già con quel simbolo
+      const bp = m && this.bestPattern(n);
+      if (m && !(bp && /^[\p{Extended_Pictographic}\p{So}]/u.test(this.itText.get(bp.p.key) || ''))) {
+        const t = this.tr(m[2], depth); // il testo si accorcia: non serve contare la profondità
+        if (t != null) res = m[1] + t;
+      }
+    }
+    if (res === undefined) {
+      const m = /^(.*\S) (\d+ ?%)$/su.exec(n);
+      if (m) {
+        const t = this.tr(m[1], depth);
+        if (t != null) res = t + ' ' + m[2];
+      }
+    }
+    // 4.48: «testo noto — nome» (titolo di una finestra: «Scrivi nella radio —
+    // Baofeng UV-5R»): la parte prima del trattino è un testo del dizionario e
+    // nessun testo con parti variabili prevede quel trattino. Senza questa regola
+    // vinceva un testo generico («{0} nella {1}»)
+    if (res === undefined && (depth || 0) < 2) {
+      const m = /^(.*?\S) ([—–]) (.*\S)$/su.exec(n);
+      const t = m && this.dict.get(this.hash(m[1]));
+      if (m && t !== undefined && t !== null) {
+        const bp = this.bestPattern(n);
+        if (!bp || !/[—–]/.test(this.itText.get(bp.p.key) || '')) {
+          res = t + ' ' + m[2] + ' ' + (this.tr(m[3], (depth || 0) + 1) ?? m[3]);
+        }
+      }
+    }
     // 4.11: testo fra parentesi («(firmware fino a 0.23: 960 canali)»)
     if (res === undefined && /^\([^()]+\)$/.test(n)) {
       const t = this.tr(n.slice(1, -1), depth);
@@ -164,6 +198,20 @@ const I18N = {
     return res;
   },
   trPattern(n, depth) {
+    const b = this.bestPattern(n);
+    if (!b) return null;
+    const p = b.p, m = b.m;
+    const t = this.dict.get(p.key);
+    // le parti variabili si traducono a loro volta se sono testi noti
+    return t.replace(/\{\d+\}|\$\d/g, x => {
+      const j = p.order.indexOf(x);
+      if (j < 0) return x;
+      const v = m[j + 1];
+      return depth < 2 ? this.trPart(v, depth + 1) : v;
+    });
+  },
+  // testo con parti variabili che corrisponde a n (null se non c'è)
+  bestPattern(n) {
     // fra i testi con parti variabili che corrispondono vince quello con più testo fisso
     const seen = new Set();
     let best = null, bm = null;
@@ -178,20 +226,7 @@ const I18N = {
         if (m) { best = p; bm = m; break; }
       }
     }
-    {
-      const p = best, m = bm;
-      if (p) {
-        const t = this.dict.get(p.key);
-        // le parti variabili si traducono a loro volta se sono testi noti
-        return t.replace(/\{\d+\}|\$\d/g, x => {
-          const j = p.order.indexOf(x);
-          if (j < 0) return x;
-          const v = m[j + 1];
-          return depth < 2 ? this.trPart(v, depth + 1) : v;
-        });
-      }
-    }
-    return null;
+    return best ? { p: best, m: bm } : null;
   },
   // parte variabile di un testo: tradotta se è un testo noto, anche se le manca il
   // punto finale (preso dal testo che la contiene) o se comincia con « — », «: »…

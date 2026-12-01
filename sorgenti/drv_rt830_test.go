@@ -227,18 +227,40 @@ func TestRT830Clone(t *testing.T) {
 		if g := f.Get(m, e.image(), 7); g == nil || g.Rx != 446006250 || !g.Narrow {
 			t.Fatalf("%s: canale 8 nella radio: %+v", x.id, g)
 		}
-		// radio con la password: né lettura né scrittura
+		// 4.48: radio con la password. Il confronto era solo del programma: lettura e
+		// scrittura si fanno lo stesso e i byte della password restano quelli della radio
 		e.mu.Lock()
 		copy(e.mem[o.base:], "1234")
 		e.mu.Unlock()
-		if _, _, err := f.Download(context.Background(), m, "COM7", noProg); err == nil || !strings.Contains(err.Error(), "password") {
+		pwImg, _, err := f.Download(context.Background(), m, "COM7", noProg)
+		if err != nil {
 			t.Fatalf("%s: lettura con la password: %v", x.id, err)
 		}
-		cmp("lettura con la password", []int{'I' << 16, 'R'<<16 | o.base, 'E' << 16})
-		if _, err := f.Upload(context.Background(), m, "COM7", got, noProg); err == nil || !strings.Contains(err.Error(), "password") {
+		if _, err := f.Upload(context.Background(), m, "COM7", pwImg, noProg); err != nil {
 			t.Fatalf("%s: scrittura con la password: %v", x.id, err)
 		}
-		cmp("scrittura con la password", []int{'I' << 16, 'R'<<16 | o.base, 'E' << 16})
+		e.mu.Lock()
+		if string(e.mem[o.base:o.base+4]) != "1234" {
+			t.Fatalf("%s: la scrittura ha cambiato la password della radio: % X", x.id, e.mem[o.base:o.base+12])
+		}
+		e.mu.Unlock()
+		// RT-830 con il blocco della «password» pieno e, a 0x0000, il byte della RT-850: è una
+		// RT-850 collegata con la scheda sbagliata, e va rifiutata come prima
+		if o.model < 0 {
+			e.mu.Lock()
+			keep := e.mem[0]
+			e.mem[0] = rt850Model
+			e.mu.Unlock()
+			if _, _, err := f.Download(context.Background(), m, "COM7", noProg); err == nil || !strings.Contains(err.Error(), "modello giusto") {
+				t.Fatalf("%s: RT-850 letta con la scheda della RT-830: %v", x.id, err)
+			}
+			e.mu.Lock()
+			e.mem[0] = keep
+			e.mu.Unlock()
+		}
+		e.mu.Lock()
+		e.log = nil
+		e.mu.Unlock()
 		// RT-850: un'altra radio (primo byte dell'indirizzo 0x0000 diverso da 0x58) viene rifiutata
 		e.mu.Lock()
 		copy(e.mem[o.base:], bytes.Repeat([]byte{0xFF}, 16))

@@ -106,7 +106,7 @@ func init() {
 			"Qui si modificano frequenze, nome, potenza, scansione e toni; per i canali DMR gruppo, contatto, slot e color code restano " +
 			"quelli impostati (un canale DMR nuovo prende i valori predefiniti del programma: primo gruppo e primo contatto, slot 1, color code 0). " +
 			"Un canale nuovo viene aggiunto alla zona 1 se non è in nessuna zona; un canale cancellato viene tolto dalle zone. " +
-			"Contatti, gruppi e messaggi non si toccano; le impostazioni generali si cambiano dalla scheda «Impostazioni». Se sulla radio è impostata una password, toglila prima con il programma del costruttore."})
+			"Contatti, gruppi e messaggi non si toccano; le impostazioni generali si cambiano dalla scheda «Impostazioni». Una password già impostata sulla radio non ferma la lettura né la scrittura e resta com'è."})
 }
 
 func (dm5kFam) rec(img []byte, i int) []byte {
@@ -379,12 +379,12 @@ func (l *dm5kLink) writeBlock(cmd byte, n int, d []byte) error {
 }
 
 // password: byte 0-11 del blocco 8 tutti a FF (o a 0) se non impostata
-func dm5kCheckPwd(b8 []byte) error {
-	if bytes.Equal(b8[:12], bytes.Repeat([]byte{0xFF}, 12)) || bytes.Equal(b8[:12], make([]byte, 12)) {
-		return nil
-	}
-	return rErr("sulla radio è impostata una password: toglila con il programma del costruttore")
-}
+//
+// 4.48 (decisione di Daniele del 24/11/2026, come per i Retevis della 4.47): il confronto
+// con la password era solo del programma, la radio ha già dato il blocco 8. Una password
+// già presente non ferma più né la lettura né la scrittura (DM-5000, RT-4D, RT-6D,
+// RT-1000 Pro); i suoi byte restano come sono (in scrittura il blocco 8 riprende i
+// byte 0-11 dalla radio, come fa il programma)
 
 func dm5kOpen(ctx context.Context, port string) (*dm5kLink, error) {
 	p, err := openPort(port, 115200)
@@ -416,12 +416,6 @@ func (f dm5kFam) Download(ctx context.Context, m *genModel, port string, prog Pr
 			if err != nil {
 				return nil, "", genFail("Lettura", err)
 			}
-			if a.read+k == 8 {
-				if err := dm5kCheckPwd(d); err != nil {
-					_ = l.p.Write(dm5kEnd)
-					return nil, "", genFail("Lettura", err)
-				}
-			}
 			img = append(img, d...)
 		}
 	}
@@ -450,10 +444,6 @@ func (f dm5kFam) Upload(ctx context.Context, m *genModel, port string, img []byt
 	}
 	b8, err := l.readBlock(8)
 	if err != nil {
-		return "", genFail("Identificazione", err)
-	}
-	if err := dm5kCheckPwd(b8); err != nil {
-		_ = l.p.Write(dm5kEnd)
 		return "", genFail("Identificazione", err)
 	}
 	cfg := append([]byte{}, img[:dm5kBlock]...)

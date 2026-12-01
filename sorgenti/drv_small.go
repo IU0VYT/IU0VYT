@@ -1204,6 +1204,12 @@ type rbSpec struct {
 	rranges    [][2]int
 	ack86      bool
 	noExitRead bool
+	// 4.48 (gemelle dei programmi nativi dei costruttori: RT17, RT617, RT67, RT667, RB635):
+	// echoAuto: non è noto se il cavo di queste radio restituisce i byte inviati (la
+	// RT47, che ha lo stesso programma, lo fa; la RB19 no). Lo si vede dalla risposta
+	// al saluto: se torna indietro il saluto stesso, da lì in poi i byte inviati si
+	// scartano. Vale per una sessione: rbDownload e rbUpload lavorano su una copia
+	echoAuto bool
 }
 
 // rbSend: invia e, con i cavi che restituiscono i byte inviati, li scarta
@@ -1241,6 +1247,24 @@ func (s *rawSess) rbEnter(sp *rbSpec) error {
 		}
 	}
 	for k := 0; k < sp.tries && !ok && sp.ackReads == 0; k++ {
+		if sp.echoAuto {
+			if err := s.send(sp.magic); err != nil {
+				return err
+			}
+			b := readUpTo(s.ctx, s.p, len(sp.magic)+1, sp.to)
+			if s.ctx.Err() != nil {
+				return errCancelled
+			}
+			sp.echo = bytes.HasPrefix(b, sp.magic)
+			if sp.echo {
+				b = b[len(sp.magic):]
+			}
+			if len(b) >= 1 {
+				got = true
+				ok = b[0] == 0x06
+			}
+			continue
+		}
 		if err := s.rbSend(sp, sp.magic); err != nil {
 			return err
 		}
@@ -1336,6 +1360,10 @@ func rbDownload(ctx context.Context, port string, baud int, sp *rbSpec, prog Pro
 		return nil, err
 	}
 	defer s.p.Close()
+	if sp.echoAuto {
+		c := *sp
+		sp = &c
+	}
 	prog(0, sp.memsize, "Collegamento con la radio…")
 	if err := s.rbEnter(sp); err != nil {
 		return nil, genFail("Identificazione", err)
@@ -1402,6 +1430,10 @@ func rbUpload(ctx context.Context, port string, baud int, sp *rbSpec, img []byte
 		return err
 	}
 	defer s.p.Close()
+	if sp.echoAuto {
+		c := *sp
+		sp = &c
+	}
 	prog(0, sp.memsize, "Collegamento con la radio…")
 	if err := s.rbEnter(sp); err != nil {
 		return genFail("Identificazione", err)
@@ -1803,6 +1835,9 @@ type t18Opt struct {
 	// programma mostra come «cifrati». Un canale così si legge con la sola
 	// frequenza e, se non lo si modifica, si lascia byte per byte com'è.
 	vend bool
+	// 4.48: gemella di un modello di CHIRP, ricavata dal programma del costruttore
+	// (stesso programma nativo, altra sigla nel file di configurazione): testo delle note
+	twin string
 }
 
 type t18Fam struct{}
@@ -1894,6 +1929,14 @@ func init() {
 		sp.rranges, sp.pwStep, sp.ack86, sp.noExitRead = rr, true, true, noExitRead
 		return t18Opt{spec: sp, power: "rw", reset: 0xFB, reserved: true, vend: true, extras: append([]string{"bcl"}, sc...)}
 	}
+	// 4.48: vedi più sotto, alla voce dei modelli
+	twin448 := func(lock, magic, of string) t18Opt {
+		sp := spec(magic, nil, 8, false, "b", false, 0x03F0, all)
+		sp.anyID, sp.echoAuto = true, true
+		o := t18(lock, sc...)
+		o.spec, o.twin = sp, of
+		return o
+	}
 	list := []v{
 		{"bf-v8a", "Baofeng", "BF-V8A", "BFV8ARadio", "Baofeng BF-V8A", 16, pmr(2, 0.5), uhf,
 			t18Opt{format: t18FormatN(16), spec: spec("PROGRAM", [][]byte{[]byte("P3107\xF7\x00\x00")}, 8, true, "b", false, 0x03F0, all),
@@ -1982,6 +2025,26 @@ func init() {
 		{"rt-rt68b", "Retevis", "RT68B", "IU0VYT_Retevis_RT68B", "Retevis RT68B", 16, pw447, []band{{462550000, 462725000}}, vend447b("T68BRAM", 0x0110, false)},
 		{"rt-rt668b", "Retevis", "RT668B", "IU0VYT_Retevis_RT668B", "Retevis RT668B", 16, pw447, []band{{446006250, 446193750}}, vend447b("T68BRAM", 0x0110, false)},
 		{"rt-rb669", "Retevis", "RB669", "IU0VYT_Retevis_RB669", "Retevis RB669", 32, pw447, []band{{136000000, 470000000}}, vend447b("H32GRAM", 0x0220, true)},
+		// 4.48: gemelle ricavate dai programmi nativi del costruttore. Ogni programma è lo
+		// stesso eseguibile di un modello che CHIRP conosce (confronto byte per byte: cambiano
+		// solo le finestre) e prende sigla, numero dei canali e frequenze dal suo file di
+		// configurazione. RT17 (FRS) e RT617 (PMR446), sigla «93OGR8B», RT67 (FRS) e RT667
+		// (PMR446), sigla «58OGRAP»: programma della RT47. RB635 (PMR446), sigla «12OGRAM»:
+		// programma della RB19. RT618 (PMR446), sigla «JSOGRAP»: programma e sigla della RT18.
+		// Dialogo, memoria e canale sono quelli del modello di CHIRP; gli 8 byte di
+		// identificazione non si controllano (la sigla del saluto fa già da controllo: una
+		// radio di un altro modello non risponde); l'eco del cavo si riconosce da sé.
+		{"rt-rt17", "Retevis", "RT17", "IU0VYT_Retevis_RT17", "Retevis RT17", 16, pw447, uhf, twin448("frs16", "93OGR8B", "RT47")},
+		{"rt-rt617", "Retevis", "RT617", "IU0VYT_Retevis_RT617", "Retevis RT617", 16, pw447, uhf, twin448("pmr", "93OGR8B", "RT47")},
+		{"rt-rt67", "Retevis", "RT67", "IU0VYT_Retevis_RT67", "Retevis RT67", 16, pw447, uhf, twin448("frs16", "58OGRAP", "RT47")},
+		{"rt-rt667", "Retevis", "RT667", "IU0VYT_Retevis_RT667", "Retevis RT667", 16, pw447, uhf, twin448("pmr", "58OGRAP", "RT47")},
+		{"rt-rb635", "Retevis", "RB635", "IU0VYT_Retevis_RB635", "Retevis RB635", 16, pw447, uhf, twin448("pmr", "12OGRAM", "RB19")},
+		{"rt-rt618", "Retevis", "RT618", "IU0VYT_Retevis_RT618", "Retevis RT618", 16, []genPower{{"Bassa", 0, 2}, {"Alta", 0, 0}}, uhf,
+			func() t18Opt {
+				o := withSpec(t18("", sc...), rt18Spec(spec("JSOGRAP", [][]byte{{0x06}}, 8, false, "b", false, 0x03F0, all)))
+				o.twin = "RT18"
+				return o
+			}()},
 	}
 	for _, x := range list {
 		o := x.o
@@ -1994,11 +2057,20 @@ func init() {
 		if o.vend {
 			m.NoChirp, m.Notes = true, rb45Note447
 		}
+		if o.twin != "" {
+			m.NoChirp, m.Notes = true, twinNote448(o.twin)
+		}
 		if x.rclass == "RT647Radio" {
 			o.spec.enterAck = 0xF0
 		}
 		genRegister(m)
 	}
+}
+
+// twinNote448: note delle gemelle ricavate dai programmi nativi del costruttore
+func twinNote448(of string) string {
+	return "Radio senza nomi dei canali. Stesso programma del costruttore della Retevis " + of + ", che CHIRP conosce: dialogo e memoria sono quelli. " +
+		"Non provata su una radio vera: prima la sola lettura."
 }
 
 // t18Fixed: campi del canale che CHIRP non lascia modificare (immutable),

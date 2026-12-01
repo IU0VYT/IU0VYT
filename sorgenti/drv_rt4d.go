@@ -94,7 +94,7 @@ func (o *rt4dOpt) zoneName() (off, n int) { return 2 * o.zoneSel, 20 - 2*o.zoneS
 type rt4dFam struct{}
 
 const rt4dNoteEnd = " Un canale nuovo viene aggiunto alla zona 1 se non è in nessuna zona; un canale cancellato viene tolto dalle zone. " +
-	"Se sulla radio è impostata una password, toglila prima con il programma del costruttore. " +
+	"Una password già impostata sulla radio non ferma la lettura né la scrittura e resta com'è. " +
 	"«Identifica» non distingue questa radio dalle altre Radtel e Bajeton con lo stesso collegamento: scegli tu la scheda giusta."
 
 func init() {
@@ -308,10 +308,6 @@ func (f rt4dFam) Download(ctx context.Context, m *genModel, port string, prog Pr
 	if err != nil {
 		return nil, "", genFail("Lettura", err)
 	}
-	if err := dm5kCheckPwd(b8); err != nil {
-		_ = l.p.Write(dm5kEnd)
-		return nil, "", genFail("Lettura", err)
-	}
 	img := make([]byte, 0, rt4dSize)
 	for _, a := range []struct {
 		name     string
@@ -356,10 +352,6 @@ func (f rt4dFam) Upload(ctx context.Context, m *genModel, port string, img []byt
 	}
 	b8, err := l.readBlock(rt4dBlkCfg)
 	if err != nil {
-		return "", genFail("Identificazione", err)
-	}
-	if err := dm5kCheckPwd(b8); err != nil {
-		_ = l.p.Write(dm5kEnd)
 		return "", genFail("Identificazione", err)
 	}
 	vfo, err := l.readBlock(rt4dBlkVfo)

@@ -606,7 +606,7 @@ func init() {
 			Slots: slots, First: 1, Powers: pw, Bands: b, Narrow: true, HasScan: true, NoTxOff: true, NoChirp: true,
 			DCS: dtcsAll(), Baud: 9600, Fam: t17Fam{}, Opt: &oo,
 			Notes: "Radio senza display: i canali non hanno nome. Ricavato dal programma del costruttore «T17-T18 " +
-				o.cmd[4:] + "» (v1.2.2); se sulla radio è impostata la password di lettura e scrittura, toglila prima con quel programma."}
+				o.cmd[4:] + "» (v1.2.2); una password di lettura e scrittura già impostata sulla radio non ferma la lettura né la scrittura e resta com'è."}
 	}
 	genRegister(
 		mk("bf-t17pmr", "Baofeng BF-T17 / BF-T18 (PMR446)", 99, pmr, []band{{400000000, 480000000}}),
@@ -620,7 +620,7 @@ func init() {
 		Slots: 99, First: 1, Powers: pw, Bands: []band{{400000000, 480000000}}, Narrow: true, HasScan: true, NoTxOff: true, NoChirp: true,
 		DCS: dtcsAll(), Baud: 9600, Fam: t17Fam{}, Opt: &gt,
 		Notes: "Radio senza display: i canali non hanno nome. Ricavato dal programma del costruttore «BAOFENG GT18 PMR» (v1.2.1, stesso protocollo " +
-			"della BF-T17 PMR446); se sulla radio è impostata la password di lettura e scrittura, toglila prima con quel programma."})
+			"della BF-T17 PMR446); una password di lettura e scrittura già impostata sulla radio non ferma la lettura né la scrittura e resta com'è."})
 	// 4.25: Radioddity FS-T3 (FRS) e PR-T3 (PMR446): un solo programma per le due
 	t3 := t17Opt{cmd: "PROGRAL", gaps: [][2]int{{0x000, 0x660}}, wblk: 8, codec: cod}
 	genRegister(&genModel{ID: "rd-t3", Vendor: "Radioddity", Model: "FS-T3", RClass: "IU0VYT_RDT3", Name: "Radioddity FS-T3 / PR-T3",
@@ -704,16 +704,15 @@ func (f t17Fam) enter(s *pmrSess, m *genModel, write bool) (string, error) {
 	if err := s.p.Write([]byte{'R', byte(o.pw() >> 8), byte(o.pw()), byte(o.rb())}); err != nil {
 		return info, err
 	}
-	pw, err := s.read(4+o.rb(), time.Second)
-	if err != nil {
+	if _, err := s.read(4+o.rb(), time.Second); err != nil {
 		if err == errTimeout {
 			return info, rErr("nessuna risposta alla richiesta della password")
 		}
 		return info, err
 	}
-	if !bytes.Equal(pw[4:10], bytes.Repeat([]byte{0xFF}, 6)) {
-		return info, rErr("sulla radio è impostata una password di lettura e scrittura: toglila con il programma del costruttore")
-	}
+	// 4.48 (decisione di Daniele del 24/11/2026, come per i Retevis della 4.47): il confronto
+	// con la password era solo del programma, la radio ha già dato il blocco. Una password
+	// già presente non ferma più né la lettura né la scrittura; i suoi byte restano come sono
 	if err := s.xfer([]byte{0x06}, []byte{0x06}, "conferma della password"); err != nil {
 		return info, err
 	}

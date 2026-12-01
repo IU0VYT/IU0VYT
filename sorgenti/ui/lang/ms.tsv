@@ -1797,7 +1797,6 @@ e7e3b5b8	UV-3R Plus
 463ef8c4	Protokol dan memori diperoleh daripada program pengeluar «BF-Ts» dan diuji dengan kod asalnya: 99 saluran tanpa nama; julat frekuensi yang dibenarkan ialah yang disimpan dalam radio.
 cb4a9936	GT-18 (PMR446)
 8e982639	Program «BAOFENG GT18 PMR» v1.2.1 (halaman muat turun Baofeng)
-da31ec9b	Program pengeluar sama dengan program BF-T17 PMR446 (hanya arahan jabat tangan yang berubah): protokol dan memori diuji dengan kod asalnya. Jika kata laluan baca dan tulis ditetapkan, buangnya dahulu dengan program pengeluar.
 9e366943	BF-T20FRS
 80b1a93c	Program pengeluar untuk W31 («CPS», jabat tangan «PROGRGS», 16 saluran dari 0x0010 dan senarai imbasan pada 0x0178) menggunakan protokol dan memori yang sama dengan pemacu W31E dalam CHIRP.
 fd9de52c	W31D (GMRS)
@@ -1848,7 +1847,6 @@ a5fe24ca	MRA-1904
 53e1197e	Pakej pengeluar menyatakan supaya memprogramnya dengan CHIRP sebagai «Baofeng BF-888»: pemacu yang sama dengan BF-888S digunakan.
 ae84eb8c	Protokol dan memori diperoleh daripada program pengeluar («BF Series CPS»): saluran analog dan digital (tersulit).
 de561ee4	Program «T17-T18 PMR446 PRO» dan «T17-T18 FRS» v1.2.2 (halaman muat turun Radioddity)
-6237822e	Protokol dan memori diperoleh daripada program pengeluar dan diuji dengan kod asalnya: 99 saluran (versi PMR446) atau 35 (versi FRS untuk AS). Jika kata laluan baca dan tulis ditetapkan, buangnya dahulu dengan program pengeluar.
 739f0718	Dalam jadual model setara CHIRP, TH-888S sepadan dengan BF-888: pemacu BF-888S digunakan.
 7a55f903	BF-T3 (untuk kanak-kanak)
 0d34ff68	Program «GT-22 CPS» (pakej «GT-22 Programming Software», halaman muat turun Radioddity)
@@ -2364,13 +2362,11 @@ f9b6a2ad	pengesahan blok 0x{0}
 c0fa0543	penulisan blok 0x{0}
 e2d70c04	PROGPMR
 f374547e	PROGFRS
-d9cbbb3f	Radio tanpa paparan: saluran tidak mempunyai nama. Diperoleh daripada program pengeluar «T17-T18 {0}» (v1.2.2); jika kata laluan baca dan tulis ditetapkan pada radio, buangnya dahulu dengan program itu.
 dd824123	Baofeng BF-T17 / BF-T18 (PMR446)
 edf51906	Baofeng BF-T17 / BF-T18 (FRS, AS)
 5e99e218	PROGRAL
 dfed6ddc	PMR
 b1bac2ae	Baofeng GT-18 (PMR446)
-e777e361	Radio tanpa paparan: saluran tidak mempunyai nama. Diperoleh daripada program pengeluar «BAOFENG GT18 PMR» (v1.2.1, protokol yang sama dengan BF-T17 PMR446); jika kata laluan baca dan tulis ditetapkan pada radio, buangnya dahulu dengan program itu.
 48a839cb	Baofeng BF-T9
 afd15c76	Radio tanpa paparan: saluran tidak mempunyai nama. Diperoleh daripada program pengeluar «BF-Ts» (v1.04, pakej «BF-T9 Software»). Julat frekuensi yang dibenarkan ialah yang disimpan dalam radio (cth. 400-470 MHz) dan disemak sebelum penulisan.
 75ca5da9	{0} MHz di luar julat radio ini ({1}-{2} MHz)
@@ -2379,7 +2375,6 @@ e411cc6c	mod pengaturcaraan
 7396966a	pengesahan pengecam
 c7daaec7	pengecam {0}
 58f8913c	tiada respons kepada permintaan kata laluan
-b02406b1	kata laluan baca dan tulis ditetapkan pada radio: buangnya dengan program pengeluar
 e5d497f5	pengesahan kata laluan
 3e92924b	pengesahan penulisan
 c1ec3c40	, kod lompatan {0}
@@ -2452,7 +2447,6 @@ ce2f21ad	halaman pada {0} tidak disahkan: cuba lagi atau pulihkan salinan sandar
 dac9a0ff	jawapan tidak dijangka semasa membaca blok {0}
 ad0ffaa9	data blok {0} tidak sah (hasil tambah semak)
 4226e9d1	radio menolak blok {0} (jawapan {1})
-d08ab8f3	kata laluan ditetapkan pada radio: buangnya dengan program pengeluar
 bc157e4c	Membaca: {0}…
 bb3e8e20	Menulis: {0}…
 0930978f	data radio tidak dikenali (pengepala AUCTUSA6 tiada)
@@ -5398,7 +5392,6 @@ fbb7a5e0	Radio DMR: 1024 saluran dengan nama 16 aksara, 250 zon, 18-660 dan 840-
 4dc05ed4	RT-1000 Pro
 250f9f5d	RT1000 Pro
 c1cbfbcc	1024 saluran dengan nama 16 aksara, 250 zon, 18-660 dan 840-1000 MHz, 115200 baud. Saluran yang sama seperti RT-4D, analog sahaja; pengecualian daripada imbasan tidak diurus (kekal seperti pada radio).{0}
-88b83d68	Saluran baharu ditambah ke zon 1 jika ia tiada dalam mana-mana zon; saluran yang dipadam dikeluarkan daripada zon. Jika kata laluan ditetapkan pada radio, buang dahulu dengan program pengeluar. «Kenal pasti» tidak dapat membezakan radio ini daripada radio Radtel dan Bajeton lain dengan sambungan yang sama: pilih sendiri tab yang betul.
 b6bcffc3	Radtel {0}
 d90df803	Zone{0}
 2d0e3a60	Penulisan: saluran…
@@ -5429,7 +5422,6 @@ cc054a8c	radio mempunyai zon bukan konvensional (trunking): tidak disokong
 8d412538	128 saluran tanpa nama, 9600 baud. Diperoleh daripada program pengeluar dan diuji dengan radio simulasi, bukan pada radio sebenar. Kawasan yang ditulis ialah kawasan yang ditulis oleh program pengeluar; kata laluan radio tidak pernah ditulis.
 5cebd6e9	Program pengeluar («RT-20M Radio Program Software») menggunakan sambungan yang sama, blok yang sama dan saluran 32 bait yang sama seperti iRadio UV-5118plus: radio dibuka dengan tab Ruyage UV58Plus (999 saluran dengan nama 10 aksara, 115200 baud). Perbandingan dibuat pada program, bukan pada radio sebenar.
 bc8e418f	radio tidak dapat menyimpan frekuensi {0} MHz (gandaan 1.25 kHz)
-939f420e	kata laluan ditetapkan pada radio: buang dahulu dengan program pengeluar
 d6d1a0a5	Radio 900 MHz (jalur yang tidak digunakan di Itali), sentiasa jalur sempit. Saluran dibahagikan kepada sistem: senarai mempunyai 250 kedudukan bagi setiap satu daripada 32 sistem dan kedudukan itu ialah nombor saluran dalam sistem. Hanya sistem yang sudah ada pada radio digunakan; sistem sumber kongsi (trunking) tidak diubah. Ia diprogramkan dengan kabel pengaturcaraan Kenwood.
 7d662f43	RT-69 GPS
 b9c70a35	Tinggi 25 W
@@ -5446,7 +5438,6 @@ cd92c034	Radtel RT-13
 f06375c3	Program pengeluar («Radioddity GC-5 CPS») sama dengan program siri Baofeng UV-17R (hanya label yang berubah): pemacu UV-17R digunakan.{0}
 71904257	Trivox
 21c25df8	Program pengeluar («Radioddity Trivox CPS» v1.3.3) sama dengan program Radtel RT-950 Pro dan Bajeton BJ-9000, dengan pengenalan radio yang sama: pemacu yang sama digunakan (990 saluran; 960 dengan firmware lama).{0}
-fdd03d98	Program pengeluar («PR-T5») menggunakan protokol dan memori yang sama seperti program Baofeng GT-18 PMR446 (99 saluran): pemacunya digunakan. Jika kata laluan baca dan tulis ditetapkan, buangnya dahulu dengan program pengeluar.{0}
 0705b04d	Program pengeluar («CPS_UV82») memperkenalkan diri kepada radio dengan kunci yang sama seperti Baofeng UV-82: pemacu UV-82 digunakan.{0}
 9e3c67f2	Program pengeluar («RT28») sama dengan program Baofeng BF-R5 («BF_480»: hanya nama yang berubah) dan menggunakan protokol BF-888S: pemacu BF-888S digunakan (16 saluran, 400 hingga 490 MHz; versi VHF tidak diurus).{0}
 b1fa6065	RT5 (tiga tahap kuasa)
@@ -5779,15 +5770,10 @@ fc3531d7	199 saluran, UHF sahaja (400-520 MHz dalam program pengeluar). Saluran 
 a3fb2872	Saluran tanpa nama dan tetapan umum. Tiada dalam CHIRP.{0}
 6aa904a9	22 saluran FRS (Amerika Syarikat). Program pengeluar adalah sama dengan program Baofeng T22 versi FRS. Ini bukan TD-M8 tanpa «S», yang mempunyai kad lain. {0}
 c506923a	16 saluran FRS (Amerika Syarikat). Arahan program pengeluar menyatakan ia juga untuk Pofung F8, F8i, F8U, F8X dan BF-V8. {0}
-368f65ab	22 saluran tanpa nama, 400-480 MHz, 9600 baud. Protokol dan memori diperoleh daripada program pengeluar «RT-13» 1.7 dan diuji dengan radio simulasi, bukan pada radio sebenar. Di sini anda mengubah frekuensi, ton, kuasa, lebar jalur dan imbasan; lompatan frekuensi, scrambler dan kunci saluran sibuk kekal seperti yang ditetapkan. Jika kata laluan ditetapkan pada radio, buang dahulu dengan program pengeluar.
-09a39cef	999 saluran dengan nama 12 aksara, 19200 baud. Protokol dan memori diperoleh daripada program pengeluar «RT-69 GPS» dan diuji dengan radio simulasi, bukan pada radio sebenar. Di sini anda mengubah frekuensi, nama, ton, kuasa, lebar jalur dan imbasan; bahagian lain saluran dan tetapan radio kekal seperti sedia ada. Sebelum menulis, seperti program pengeluar, setiap saluran disemak supaya berada dalam jalur radio. Jika kata laluan ditetapkan pada radio, buang dahulu dengan program pengeluar.
-56c39478	Radio tanpa nama saluran (128 saluran). Protokol dan memori diperoleh daripada program pengeluar. Di sini anda mengubah frekuensi, kuasa, lebar jalur, imbasan dan ton; had pemancaran, penyulitan, jenis DCS dan kod senyap saluran kekal seperti yang ditetapkan. Tetapan dan VFO radio ditulis semula seperti sedia ada. Jika kata laluan ditetapkan pada radio, buang dahulu dengan program pengeluar.
-affbd219	Radio tanpa paparan: saluran tidak mempunyai nama. Diperoleh daripada program pengeluar «T20 FRS» (v1.0.1, program yang sama diberikan oleh Baofeng untuk T22 versi FRS dan oleh TIDRADIO untuk TD-M8S); jika kata laluan baca dan tulis ditetapkan pada radio, buangnya dahulu dengan program itu.
 baebb9fa	T22 FRS
 050e47ea	Baofeng T22 (FRS, USA)
 05a9fca8	TIDRADIO TD-M8S
 4b755946	TIDRADIO TD-V2
-8950ef8a	Radio tanpa paparan: saluran tidak mempunyai nama. Diperoleh daripada program pengeluar «CPS_F8_FRS» (v1.0); jika kata laluan baca dan tulis ditetapkan pada radio, buangnya dahulu dengan program itu.
 e170353a	TIDRADIO TD-H4
 da9ca510	TIDRADIO TD-H11
 2f389c6a	Matikan radio, sambungkan kabel, hidupkannya dengan kelantangan tinggi pada saluran kosong. Tiada dalam CHIRP: sambungan dan memori diperoleh daripada program pengeluar «TIDRadioCPS» (2026), yang mengendalikan model ini seperti model lain dalam siri itu, dan hanya diuji dengan radio simulasi: untuk model ini program itu tiada fail kilang. Jalur lebar, seperti dalam program: pemancaran 18-76 dan 136-520 MHz, penerimaan 18-800 MHz. Saluran (frekuensi, nada, kuasa, lebar jalur, imbasan, nama) dan tetapan umum; kunci saluran sibuk, PTT-ID, lompatan frekuensi, pengacak dan mod terima kekal seperti dalam saluran. Versi (asas, HAM, GMRS) dibezakan melalui pengecam yang dilaporkan radio: jika bukan yang betul, radio tidak dibaca.
@@ -6109,7 +6095,7 @@ e2158ebc	20 kHz
 cc19ce03	500 kHz
 4baefa89	1 MHz
 286e8545	5 MHz
-7dab84fd	«Diretta» trasmette sulla frequenza di ricezione, senza passare dal ponte; «Frequenze invertite» scambia ricezione e trasmissione (per ascoltare l'ingresso del ponte).
+7dab84fd	«Terus» memancar pada frekuensi penerimaan, tanpa melalui pengulang; «Frekuensi terbalik» menukar penerimaan dan pemancaran (untuk mendengar input pengulang).
 50d50889	Penguatan mikrofon semasa memancar (0-31).
 97767e02	Kelantangan penerimaan
 3875e9d6	Tahap audio semasa menerima (0-63).
@@ -6212,7 +6198,6 @@ e36ad11e	15 seconds
 d405b9a4	2 minutes
 21d03b33	3 minutes
 7025b545	settings_twin: {0}
-591b5c2d	Radio DMR. Protokol dan memori diperoleh daripada program pengeluar «BAJETON DM-5000 CPS» (versi 250726). Di sini frekuensi, nama, kuasa, imbasan dan ton diubah; bagi saluran DMR, kumpulan, kenalan, slot dan kod warna kekal seperti yang ditetapkan (saluran DMR baharu mengambil nilai lalai program: kumpulan pertama dan kenalan pertama, slot 1, kod warna 0). Saluran baharu ditambah ke zon 1 jika ia tiada dalam mana-mana zon; saluran yang dipadam dibuang daripada zon. Kenalan, kumpulan dan mesej tidak disentuh; tetapan umum diubah daripada tab «Tetapan». Jika kata laluan ditetapkan pada radio, buangnya dahulu dengan program pengeluar.
 165a67a8	Protokol dan memori diperoleh daripada program pengeluar «Radio Programing Software» (versi 1.5.2 dan 1.5.3). Hidupkan radio dengan kabel disambungkan. Saluran 0 hingga 255, seperti dalam program pengeluar; frekuensi dalam langkah 1.25 kHz. Di sini anda mengubah frekuensi, nama, kuasa, lebar jalur, imbasan dan ton; kod isyarat, PTT ID, pengacak dan kunci saluran sibuk kekal seperti yang ditetapkan. Saluran, nama dan tetapan umum ditulis; VFO, kekunci sisi dan DTMF radio tidak disentuh.
 2720fe3f	Radio DMR. Protokol dan memori diperoleh daripada program pengeluar «RT-4D CPS» (versi 2.07) dan «DMR RT-6D» (versi 2.06). Di sini frekuensi, nama, kuasa, lebar jalur, imbasan dan nada diubah; butiran lain saluran kekal seperti yang ditetapkan (saluran DMR baharu mengambil nilai lalai program: kenalan pertama, slot 1, color code 1). Saluran, zon dan tetapan umum pada tab «Tetapan» ditulis: kenalan, kumpulan, mesej dan bahagian lain radio tidak disentuh.{0}
 5c4795b8	Protokol dan memori diperoleh daripada program pengeluar «Radtel RT-1000 Pro CPS» (versi 6 Ogos 2026). Di sini frekuensi, nama, kuasa, lebar jalur dan nada diubah; butiran lain saluran, termasuk imbasan, kekal seperti yang ditetapkan. Saluran, zon dan tetapan umum pada tab «Tetapan» ditulis: radio FM dan bahagian lain radio tidak disentuh.{0}
@@ -6361,3 +6346,32 @@ bdcd3c94	Kata laluan pengaturcaraan
 9bc8db54	Dengan kata laluan ditetapkan, program pengeluar hanya membaca dan menulis radio jika diberi kata laluan yang sama. Dari sini anda sentiasa boleh melihat dan membuangnya.
 5655abb1	Program pengeluar bagi model ini tidak memaparkan kotak kata laluan: jika anda menetapkannya, program itu tidak akan lagi membaca atau menulis radio sehingga anda membuangnya dari sini.
 2cc30838	Kata laluan
+e3bd89c8	Radio dimulakan semula selepas salinan sandaran: penulisan bermula pada percubaan {0}.
+eef1fbe9	penulisan selepas salinan sandaran, percubaan {0}: {1}
+c638d76a	Penulisan: menunggu radio bersedia semula…
+681dddf7	Radio belum bertindak balas (mungkin ia sedang dimulakan semula selepas pembacaan): percubaan baharu, nombor {0}…
+eede0e76	Program pengeluar sama dengan program BF-T17 PMR446 (hanya arahan jabat tangan yang berubah): protokol dan memori diuji dengan kod asalnya. Kata laluan baca dan tulis yang sudah ditetapkan pada radio tidak menghalang pembacaan atau penulisan dan kekal seperti sedia ada.
+6cb2b879	Protokol dan memori diperoleh daripada program pengeluar dan diuji dengan kod asalnya: 99 saluran (versi PMR446) atau 35 (versi FRS untuk AS). Kata laluan baca dan tulis yang sudah ditetapkan pada radio tidak menghalang pembacaan atau penulisan dan kekal seperti sedia ada.
+dc2079a5	Program pengeluar («PR-T5») menggunakan protokol dan memori yang sama seperti program Baofeng GT-18 PMR446 (99 saluran): pemacunya digunakan. Kata laluan baca dan tulis yang sudah ditetapkan pada radio tidak menghalang pembacaan atau penulisan dan kekal seperti sedia ada.{0}
+0a5f7cbe	Program pengeluar yang sama seperti Retevis {0}, yang dikenali CHIRP: dialog, memori saluran (16, tanpa nama) dan tetapan adalah sama. Belum diuji pada radio sebenar: baca sahaja dahulu.
+6713712b	{0} Kata laluan pengaturcaraan tidak menghalang pembacaan atau penulisan (seperti dalam CHIRP dengan RT18).
+a51a5838	Radio tanpa lesen, tanpa nama saluran; protokol diperoleh daripada program pengeluar. Saluran (16) dibaca dan ditulis dan, selepas bacaan daripada radio, begitu juga tetapan yang ditunjukkan oleh program pengeluar. «Kenal pasti» tidak dapat membezakannya daripada Baofeng UV-5R: pilih sendiri tab ini. Belum diuji pada radio sebenar: baca sahaja dahulu.
+c1b628c9	Radio tanpa paparan: saluran tidak mempunyai nama. Diperoleh daripada program pengeluar «T17-T18 {0}» (v1.2.2); kata laluan baca dan tulis yang sudah ditetapkan pada radio tidak menghalang pembacaan atau penulisan dan kekal seperti sedia ada.
+6fcbf55b	Radio tanpa paparan: saluran tidak mempunyai nama. Diperoleh daripada program pengeluar «BAOFENG GT18 PMR» (v1.2.1, protokol yang sama dengan BF-T17 PMR446); kata laluan baca dan tulis yang sudah ditetapkan pada radio tidak menghalang pembacaan atau penulisan dan kekal seperti sedia ada.
+0c6dc69d	Radio DMR. Protokol dan memori diperoleh daripada program pengeluar «BAJETON DM-5000 CPS» (versi 250726). Di sini frekuensi, nama, kuasa, imbasan dan ton diubah; bagi saluran DMR, kumpulan, kenalan, slot dan kod warna kekal seperti yang ditetapkan (saluran DMR baharu mengambil nilai lalai program: kumpulan pertama dan kenalan pertama, slot 1, kod warna 0). Saluran baharu ditambah ke zon 1 jika ia tiada dalam mana-mana zon; saluran yang dipadam dibuang daripada zon. Kenalan, kumpulan dan mesej tidak disentuh; tetapan umum diubah daripada tab «Tetapan». Kata laluan yang sudah ditetapkan pada radio tidak menghalang pembacaan atau penulisan dan kekal seperti sedia ada.
+9fbfaaa8	22 saluran tanpa nama, 400-480 MHz, 9600 baud. Protokol dan memori diperoleh daripada program pengeluar «RT-13» 1.7 dan diuji dengan radio simulasi, bukan pada radio sebenar. Di sini anda mengubah frekuensi, ton, kuasa, lebar jalur dan imbasan; lompatan frekuensi, scrambler dan kunci saluran sibuk kekal seperti yang ditetapkan. Kata laluan yang sudah ditetapkan pada radio tidak menghalang pembacaan atau penulisan dan kekal seperti sedia ada.
+06b9c178	Saluran baharu ditambah ke zon 1 jika ia tiada dalam mana-mana zon; saluran yang dipadam dikeluarkan daripada zon. Kata laluan yang sudah ditetapkan pada radio tidak menghalang pembacaan atau penulisan dan kekal seperti sedia ada. «Kenal pasti» tidak dapat membezakan radio ini daripada radio Radtel dan Bajeton lain dengan sambungan yang sama: pilih sendiri tab yang betul.
+bbb3f0bc	999 saluran dengan nama 12 aksara, 19200 baud. Protokol dan memori diperoleh daripada program pengeluar «RT-69 GPS» dan diuji dengan radio simulasi, bukan pada radio sebenar. Di sini anda mengubah frekuensi, nama, ton, kuasa, lebar jalur dan imbasan; bahagian lain saluran dan tetapan radio kekal seperti sedia ada. Sebelum menulis, seperti program pengeluar, setiap saluran disemak supaya berada dalam jalur radio. Kata laluan yang sudah ditetapkan pada radio tidak menghalang pembacaan atau penulisan dan kekal seperti sedia ada.
+e4f7aecc	Radio tanpa nama saluran (128 saluran). Protokol dan memori diperoleh daripada program pengeluar. Di sini anda mengubah frekuensi, kuasa, lebar jalur, imbasan dan ton; had pemancaran, penyulitan, jenis DCS dan kod senyap saluran kekal seperti yang ditetapkan. Tetapan dan VFO radio ditulis semula seperti sedia ada. Kata laluan yang sudah ditetapkan pada radio tidak menghalang pembacaan atau penulisan dan kekal seperti sedia ada.
+82e3914f	Retevis RT17
+d4509c13	Retevis RT617
+02d78edc	Retevis RT67
+64583a88	Retevis RT667
+f6419a75	Retevis RB635
+e150b08a	Retevis RT618
+e1204470	Radio tanpa nama saluran. Program pengeluar yang sama seperti Retevis {0}, yang dikenali CHIRP: dialog dan memori adalah sama. Belum diuji pada radio sebenar: baca sahaja dahulu.
+c39acfa3	Radio tanpa paparan: saluran tidak mempunyai nama. Diperoleh daripada program pengeluar «T20 FRS» (v1.0.1, program yang sama diberikan oleh Baofeng untuk T22 versi FRS dan oleh TIDRADIO untuk TD-M8S); kata laluan baca dan tulis yang sudah ditetapkan pada radio tidak menghalang pembacaan atau penulisan dan kekal seperti sedia ada.
+bf909862	Radio tanpa paparan: saluran tidak mempunyai nama. Diperoleh daripada program pengeluar «CPS_F8_FRS» (v1.0); kata laluan baca dan tulis yang sudah ditetapkan pada radio tidak menghalang pembacaan atau penulisan dan kekal seperti sedia ada.
+42594813	«B3S» (Setup 1125) dan «B63S» (Setup 1124)
+7ed9880d	Program pengeluar menunjukkan nilai dari 1 hingga 10 tanpa unit ukuran.
+5fa110a1	«RT17» (Setup 1113)

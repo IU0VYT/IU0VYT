@@ -1,6 +1,6 @@
 IU0VYT FLASH - KANÄLE, RELAIS UND FIRMWARE VON FUNKGERÄTEN
 ==========================================================
-Version 4.47.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
+Version 4.48.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
 Sprachen.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
@@ -11,6 +11,23 @@ Dies ist die deutsche Übersetzung von LEGGIMI.txt (das italienische Original is
 maßgebliche Text). Die Neuerungen früherer Versionen stehen im italienischen
 CHANGELOG.txt im Hauptordner (CHANGELOG.txt hier enthält den übersetzten Eintrag
 4.13).
+Neu in 4.48.0:
+- Schreiben nach der Sicherungskopie: mit «zuerst das Funkgerät lesen und eine
+  Sicherungskopie speichern» konnte das Schreiben sofort mit «das Funkgerät antwortet
+  nicht» enden. Manche Funkgeräte starten nach jeder Verbindung neu, auch nach reinem
+  Lesen (beobachtet beim Baofeng UV-5R III und UV-5R5, von zwei Benutzern gemeldet). Das
+  Programm wartet jetzt und versucht es erneut, bis das Funkgerät wieder bereit ist (bis
+  zu 45 Sekunden). Die Korrektur gilt für alle Funkgeräte.
+- Sprachen der Oberfläche: das Italienische entfernt, das in den anderen 12 Sprachen in
+  Fehlermeldungen, in den Titeln der Lese- und Schreibfenster und in der
+  Fortschrittszeile («Lesen… 90%») stehen blieb.
+- Retevis, 8 neue Modelle aus den Herstellerprogrammen: RT17, RT617, RT67, RT667, RB635
+  und RT618 (Kanäle und Einstellungen); B3S und B63S (Kanäle und 9 Einstellungen).
+- Programmierpasswort: es verhindert das Lesen und Schreiben nicht mehr bei Radtel
+  RT-13, RT-830, RT-850, RT-69 GPS, RT-4D, RT-6D, RT-1000 Pro, Bajeton DM-5000 und der
+  Familie Baofeng BF-T17 / BF-T18 / GT-18; das Passwort bleibt unverändert.
+- Baofeng UV-5R5: jetzt in der Modellliste, unter der Karte UV-5R.
+- Galerie: 705 Modelle von 54 Marken (655 mit Kanälen, 604 mit Einstellungen).
 Neu in 4.47.0:
 - 24 weitere Retevis-Funkgeräte, aus den Programmen des Herstellers ermittelt: B3B,
   B63B, RT22P, RT622P, RB666, RB666P, RB45, RB645, RB47, B3H, B63H, RB647, RT68H,

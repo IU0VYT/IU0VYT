@@ -38,7 +38,7 @@ var catalog424 = []catItem{
 	{ID: "rdd-pr-t5", Brand: "Radioddity", Name: "PR-T5", Aliases: []string{"PRT5"}, Type: "pmr",
 		Drivers: []string{"bf-gt18pmr"}, Links: []catLink{info("Download center Radioddity", rddDown)},
 		Notes: "Il programma del costruttore («PR-T5») usa lo stesso protocollo e la stessa memoria di quello della Baofeng GT-18 PMR446 " +
-			"(99 canali): si usa il suo driver. Se è impostata la password di lettura e scrittura, toglila prima con il programma del costruttore." + cps424},
+			"(99 canali): si usa il suo driver. Una password di lettura e scrittura già impostata sulla radio non ferma la lettura né la scrittura e resta com'è." + cps424},
 	{ID: "rdd-gt-82", Brand: "Radioddity", Name: "GT-82", Aliases: []string{"GT82"}, Type: "analog",
 		Drivers: []string{"bf-uv82"}, Links: []catLink{info("Download center Radioddity", rddDown)},
 		Notes: "Il programma del costruttore («CPS_UV82») si presenta alla radio con la stessa chiave della Baofeng UV-82: " +

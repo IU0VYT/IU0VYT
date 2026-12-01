@@ -282,21 +282,23 @@ func TestRT69Clone(t *testing.T) {
 	want = append(want[:5], wx8CmdWr<<16|rt69From, wx8CmdWr<<16|(rt69From+0x40), wx8CmdWr<<16|(rt69From+0x80), wx8CmdEnd<<16)
 	cmp("rifiuto")
 	e.nak = -1
-	// password impostata: né lettura né scrittura
+	// 4.48: password impostata. Il confronto era solo del programma: la lettura e la
+	// scrittura si fanno lo stesso e i byte della password restano quelli della radio
 	e.mu.Lock()
 	copy(e.mem[rt69PwdAt:], "123456\x00\x00")
 	e.mu.Unlock()
 	reset()
-	if _, _, err := f.Download(context.Background(), m, "COM7", noProg); err == nil || !strings.Contains(err.Error(), "password") {
+	pwImg, _, err := f.Download(context.Background(), m, "COM7", noProg)
+	if err != nil {
 		t.Fatalf("lettura con la password: %v", err)
 	}
-	logged(3)
-	if _, err := f.Upload(context.Background(), m, "COM7", got, noProg); err == nil || !strings.Contains(err.Error(), "password") {
+	if _, err := f.Upload(context.Background(), m, "COM7", pwImg, noProg); err != nil {
 		t.Fatalf("scrittura con la password: %v", err)
 	}
-	want = []int{wx8CmdID << 16, wx8CmdRd<<16 | rt69PwdAt, wx8CmdEnd << 16, wx8CmdID << 16, wx8CmdRd<<16 | rt69PwdAt, wx8CmdEnd << 16}
-	cmp("password")
 	e.mu.Lock()
+	if string(e.mem[rt69PwdAt:rt69PwdAt+8]) != "123456\x00\x00" {
+		t.Fatalf("la scrittura ha cambiato la password della radio: % X", e.mem[rt69PwdAt:rt69PwdAt+8])
+	}
 	copy(e.mem[rt69PwdAt:], bytes.Repeat([]byte{0xFF}, 8))
 	e.mu.Unlock()
 	// risposte con il terzo byte diverso da zero (Wouxun KG-UV8D): non è questa radio

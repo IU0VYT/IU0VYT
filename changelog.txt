@@ -3,6 +3,27 @@ IU0VYT FLASH - REGISTRO DELLE MODIFICHE
 Copyright (C) 2026 Daniele "IU0VYT" Bonifazi - GNU GPL v3 o successiva
 
 
+4.48.0 (30/11/2026)
+-------------------
+- Scrittura dopo la copia di sicurezza: con «prima leggi la radio e salva una
+  copia di sicurezza» la scrittura poteva finire subito con «la radio non
+  risponde». Alcune radio si riavviano dopo ogni collegamento, anche dopo la
+  sola lettura (visto su Baofeng UV-5R III e UV-5R5, segnalato da due utenti).
+  Ora il programma aspetta e riprova finché la radio è di nuovo pronta (fino a
+  45 secondi). La correzione vale per tutte le radio.
+- Lingue dell'interfaccia: tolto l'italiano che restava nelle altre 12 lingue
+  nei messaggi di errore, nei titoli delle finestre di lettura e scrittura e
+  nell'avanzamento («Lettura… 90%»).
+- Retevis, 8 modelli nuovi ricavati dai programmi del costruttore: RT17,
+  RT617, RT67, RT667, RB635 e RT618 (canali e impostazioni); B3S e B63S
+  (canali e 9 impostazioni).
+- Password di programmazione: non ferma più la lettura né la scrittura su
+  Radtel RT-13, RT-830, RT-850, RT-69 GPS, RT-4D, RT-6D, RT-1000 Pro, Bajeton
+  DM-5000 e sulla famiglia Baofeng BF-T17 / BF-T18 / GT-18; la password resta
+  com'è.
+- Baofeng UV-5R5: ora è nell'elenco dei modelli, nella scheda UV-5R.
+- Galleria: 705 modelli di 54 marche (655 con canali, 604 con impostazioni).
+
 4.47.0 (24/11/2026)
 -------------------
 Le prime radio ricavate dai programmi dei costruttori già scaricati (punto 4

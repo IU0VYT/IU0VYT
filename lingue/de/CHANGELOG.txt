@@ -7,6 +7,25 @@ vollständige Geschichte der früheren Versionen (1.0 - 4.12) steht im italienis
 Original CHANGELOG.txt im Hauptordner des Pakets; die wichtigsten Neuerungen jeder
 Version sind auch in LIESMICH.txt zusammengefasst.
 
+4.48.0 (30.11.2026)
+-------------------
+- Schreiben nach der Sicherungskopie: mit «zuerst das Funkgerät lesen und eine
+  Sicherungskopie speichern» konnte das Schreiben sofort mit «das Funkgerät antwortet
+  nicht» enden. Manche Funkgeräte starten nach jeder Verbindung neu, auch nach reinem
+  Lesen (beobachtet beim Baofeng UV-5R III und UV-5R5, von zwei Benutzern gemeldet). Das
+  Programm wartet jetzt und versucht es erneut, bis das Funkgerät wieder bereit ist (bis
+  zu 45 Sekunden). Die Korrektur gilt für alle Funkgeräte.
+- Sprachen der Oberfläche: das Italienische entfernt, das in den anderen 12 Sprachen in
+  Fehlermeldungen, in den Titeln der Lese- und Schreibfenster und in der
+  Fortschrittszeile («Lesen… 90%») stehen blieb.
+- Retevis, 8 neue Modelle aus den Herstellerprogrammen: RT17, RT617, RT67, RT667, RB635
+  und RT618 (Kanäle und Einstellungen); B3S und B63S (Kanäle und 9 Einstellungen).
+- Programmierpasswort: es verhindert das Lesen und Schreiben nicht mehr bei Radtel
+  RT-13, RT-830, RT-850, RT-69 GPS, RT-4D, RT-6D, RT-1000 Pro, Bajeton DM-5000 und der
+  Familie Baofeng BF-T17 / BF-T18 / GT-18; das Passwort bleibt unverändert.
+- Baofeng UV-5R5: jetzt in der Modellliste, unter der Karte UV-5R.
+- Galerie: 705 Modelle von 54 Marken (655 mit Kanälen, 604 mit Einstellungen).
+
 4.47.0 (24.11.2026)
 -------------------
 - Retevis, 24 neue Modelle, aus den Programmen des Herstellers ermittelt: B3B, B63B,

@@ -81,7 +81,7 @@ var rt69Wire = &wx8Opt{start: 0x7D}
 const rt69Note = "999 canali con nomi di 12 caratteri, 19200 baud. Protocollo e memoria ricavati dal programma del costruttore «RT-69 GPS» e " +
 	"provati con una radio simulata, non su una radio vera. Qui si modificano frequenze, nome, toni, potenza, banda e scansione; " +
 	"il resto del canale e le impostazioni della radio restano come sono. Prima di scrivere si controlla, come fa il programma, che " +
-	"ogni canale stia nelle bande della radio. Se sulla radio è impostata una password va tolta prima con il programma del costruttore."
+	"ogni canale stia nelle bande della radio. Una password già impostata sulla radio non ferma la lettura né la scrittura e resta com'è."
 
 type rt69Opt struct{}
 
@@ -310,14 +310,12 @@ func (s *rawSess) rt69Enter() (string, error) {
 	if err != nil {
 		return "", err
 	}
-	pw, err := s.rt69ReadAt(rt69PwdAt, 8)
-	if err != nil {
+	if _, err := s.rt69ReadAt(rt69PwdAt, 8); err != nil {
 		return "", err
 	}
-	if pw[0] != 0 && pw[0] != 0xFF {
-		_ = s.wx8Write(rt69Wire, wx8CmdEnd, nil)
-		return "", rErr("sulla radio è impostata una password: toglila prima con il programma del costruttore")
-	}
+	// 4.48 (decisione di Daniele del 24/11/2026, come per i Retevis della 4.47): il confronto
+	// con la password era solo del programma, la radio ha già dato il blocco. Una password
+	// già presente non ferma più né la lettura né la scrittura; i suoi byte restano come sono
 	// nome del modello nella risposta al saluto, se è testo
 	var name []byte
 	for _, b := range id {

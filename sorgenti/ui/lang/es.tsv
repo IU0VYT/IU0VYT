@@ -1797,7 +1797,6 @@ e7e3b5b8	UV-3R Plus
 463ef8c4	Protocolo y memoria obtenidos del programa del fabricante «BF-Ts» y probados con su código original: 99 canales sin nombre; el rango de frecuencias admitido es el memorizado en la radio.
 cb4a9936	GT-18 (PMR446)
 8e982639	Programa «BAOFENG GT18 PMR» v1.2.1 (página de descargas de Baofeng)
-da31ec9b	El programa del fabricante es el mismo de la BF-T17 PMR446 (solo cambia el comando de enlace): protocolo y memoria probados con su código original. Si la contraseña de lectura y escritura está puesta, quítala antes con el programa del fabricante.
 9e366943	BF-T20FRS
 80b1a93c	El programa del fabricante para la W31 («CPS», enlace «PROGRGS», 16 canales desde 0x0010 y lista de escaneo en 0x0178) usa el mismo protocolo y la misma memoria que el controlador W31E de CHIRP.
 fd9de52c	W31D (GMRS)
@@ -1848,7 +1847,6 @@ a5fe24ca	MRA-1904
 53e1197e	El paquete del fabricante indica programarla con CHIRP como «Baofeng BF-888»: se usa el mismo controlador que la BF-888S.
 ae84eb8c	Protocolo y memoria obtenidos del programa del fabricante («BF Series CPS»): canales analógicos y digitales (cifrados).
 de561ee4	Programas «T17-T18 PMR446 PRO» y «T17-T18 FRS» v1.2.2 (página de descargas de Radioddity)
-6237822e	Protocolo y memoria obtenidos de los programas del fabricante y probados con su código original: 99 canales (versión PMR446) o 35 (versión FRS para EE. UU.). Si la contraseña de lectura y escritura está puesta, quítala antes con el programa del fabricante.
 739f0718	En la tabla de modelos equivalentes de CHIRP la TH-888S corresponde a la BF-888: se usa el controlador de la BF-888S.
 7a55f903	BF-T3 (para niños)
 0d34ff68	Programa «GT-22 CPS» (paquete «GT-22 Programming Software», página de descargas de Radioddity)
@@ -2345,13 +2343,11 @@ f9b6a2ad	confirmación del bloque 0x{0}
 c0fa0543	escritura del bloque 0x{0}
 e2d70c04	PROGPMR
 f374547e	PROGFRS
-d9cbbb3f	Radio sin pantalla: los canales no tienen nombre. Obtenido del programa del fabricante «T17-T18 {0}» (v1.2.2); si en la radio está puesta la contraseña de lectura y escritura, quítala antes con ese programa.
 dd824123	Baofeng BF-T17 / BF-T18 (PMR446)
 edf51906	Baofeng BF-T17 / BF-T18 (FRS, EE. UU.)
 5e99e218	PROGRAL
 dfed6ddc	PMR
 b1bac2ae	Baofeng GT-18 (PMR446)
-e777e361	Radio sin pantalla: los canales no tienen nombre. Obtenido del programa del fabricante «BAOFENG GT18 PMR» (v1.2.1, mismo protocolo que la BF-T17 PMR446); si en la radio está puesta la contraseña de lectura y escritura, quítala antes con ese programa.
 48a839cb	Baofeng BF-T9
 afd15c76	Radio sin pantalla: los canales no tienen nombre. Obtenido del programa del fabricante «BF-Ts» (v1.04, paquete «BF-T9 Software»). El rango de frecuencias admitido es el memorizado en la radio (p. ej. 400-470 MHz) y se comprueba antes de escribir.
 75ca5da9	{0} MHz fuera del rango de esta radio ({1}-{2} MHz)
@@ -2360,7 +2356,6 @@ e411cc6c	modo de programación
 7396966a	confirmación del identificador
 c7daaec7	identificador {0}
 58f8913c	sin respuesta a la petición de contraseña
-b02406b1	en la radio hay una contraseña de lectura y escritura: quítala con el programa del fabricante
 e5d497f5	confirmación de la contraseña
 3e92924b	confirmación de la escritura
 c1ec3c40	, código de salto {0}
@@ -2433,7 +2428,6 @@ ce2f21ad	la página en {0} no se confirmó: reintenta o restaura la copia de seg
 dac9a0ff	respuesta inesperada al leer el bloque {0}
 ad0ffaa9	datos del bloque {0} no válidos (suma de control)
 4226e9d1	la radio rechazó el bloque {0} (respuesta {1})
-d08ab8f3	en la radio hay una contraseña: quítala con el programa del fabricante
 bc157e4c	Lectura: {0}…
 bb3e8e20	Escritura: {0}…
 0930978f	datos de la radio no reconocidos (falta la cabecera AUCTUSA6)
@@ -5398,7 +5392,6 @@ fbb7a5e0	Radio DMR: 1024 canales con nombres de 16 caracteres, 250 zonas, 18-660
 4dc05ed4	RT-1000 Pro
 250f9f5d	RT1000 Pro
 c1cbfbcc	1024 canales con nombres de 16 caracteres, 250 zonas, 18-660 y 840-1000 MHz, 115200 baudios. Mismo canal que la RT-4D, solo analógico; la exclusión de la exploración no se gestiona (queda como está en la radio).{0}
-88b83d68	Un canal nuevo se añade a la zona 1 si no está en ninguna zona; un canal borrado se quita de las zonas. Si la radio tiene una contraseña, quítala antes con el programa del fabricante. «Identificar» no distingue esta radio de las otras Radtel y Bajeton con la misma conexión: elige tú la ficha correcta.
 b6bcffc3	Radtel {0}
 d90df803	Zone{0}
 2d0e3a60	Escritura: canales…
@@ -5429,7 +5422,6 @@ cc054a8c	la radio tiene zonas no convencionales (trunking): no se gestionan
 8d412538	128 canales sin nombre, 9600 baudios. Obtenido del programa del fabricante y probado con una radio simulada, no con una radio real. Se escriben las zonas que escribe el programa del fabricante; la contraseña de la radio no se escribe nunca.
 5cebd6e9	El programa del fabricante («RT-20M Radio Program Software») usa la misma conexión, los mismos bloques y el mismo canal de 32 bytes que la iRadio UV-5118plus: se abre con la ficha Ruyage UV58Plus (999 canales con nombres de 10 caracteres, 115200 baudios). Comparación hecha sobre el programa, no con una radio real.
 bc8e418f	la radio no puede guardar la frecuencia {0} MHz (múltiplos de 1,25 kHz)
-939f420e	la radio tiene una contraseña: quítala antes con el programa del fabricante
 d6d1a0a5	Radio de 900 MHz (banda no usada en Italia), siempre en banda estrecha. Los canales están divididos en sistemas: la lista tiene 250 posiciones para cada uno de los 32 sistemas y la posición es el número del canal en el sistema. Solo se usan los sistemas que la radio ya tiene; los de recursos compartidos (trunking) no se modifican. Se programa con el cable de programación Kenwood.
 7d662f43	RT-69 GPS
 b9c70a35	Alta 25 W
@@ -5446,7 +5438,6 @@ cd92c034	Radtel RT-13
 f06375c3	El programa del fabricante («Radioddity GC-5 CPS») es el mismo que el de la serie Baofeng UV-17R (solo cambian los rótulos): se usa el controlador de la UV-17R.{0}
 71904257	Trivox
 21c25df8	El programa del fabricante («Radioddity Trivox CPS» v1.3.3) es el mismo que el de la Radtel RT-950 Pro y la Bajeton BJ-9000, con la misma identificación de la radio: se usan los mismos controladores (990 canales; 960 con los firmware más antiguos).{0}
-fdd03d98	El programa del fabricante («PR-T5») usa el mismo protocolo y la misma memoria que el de la Baofeng GT-18 PMR446 (99 canales): se usa su controlador. Si está puesta la contraseña de lectura y escritura, quítala antes con el programa del fabricante.{0}
 0705b04d	El programa del fabricante («CPS_UV82») se presenta a la radio con la misma clave que la Baofeng UV-82: se usa el controlador de la UV-82.{0}
 9e3c67f2	El programa del fabricante («RT28») es el mismo que el de la Baofeng BF-R5 («BF_480»: solo cambian los nombres) y usa el protocolo de la BF-888S: se usa el controlador de la BF-888S (16 canales, de 400 a 490 MHz; la versión VHF no se gestiona).{0}
 b1fa6065	RT5 (tres potencias)
@@ -5779,15 +5770,10 @@ fc3531d7	199 canales, solo UHF (400-520 MHz en el programa del fabricante). Cana
 a3fb2872	Canales sin nombre y ajustes generales. No está en CHIRP.{0}
 6aa904a9	22 canales FRS (Estados Unidos). El programa del fabricante es el mismo de la Baofeng T22 en versión FRS. No es la TD-M8 sin «S», que tiene otra ficha. {0}
 c506923a	16 canales FRS (Estados Unidos). Las instrucciones del programa del fabricante lo indican también para Pofung F8, F8i, F8U, F8X y BF-V8. {0}
-368f65ab	22 canales sin nombre, 400-480 MHz, 9600 baudios. Protocolo y memoria obtenidos del programa del fabricante «RT-13» 1.7 y probados con una radio simulada, no con una radio real. Aquí se modifican frecuencias, tonos, potencia, ancho de banda y exploración; el salto de frecuencia, el scrambler y el bloqueo por canal ocupado se quedan como están ajustados. Si la radio tiene una contraseña, quítala antes con el programa del fabricante.
-09a39cef	999 canales con nombres de 12 caracteres, 19200 baudios. Protocolo y memoria obtenidos del programa del fabricante «RT-69 GPS» y probados con una radio simulada, no con una radio real. Aquí se modifican frecuencias, nombre, tonos, potencia, ancho de banda y exploración; el resto del canal y los ajustes de la radio se quedan como están. Antes de escribir se comprueba, como hace el programa del fabricante, que cada canal esté dentro de las bandas de la radio. Si la radio tiene una contraseña, quítala antes con el programa del fabricante.
-56c39478	Radio sin nombres de canal (128 canales). Protocolo y memoria obtenidos del programa del fabricante. Aquí se modifican frecuencias, potencia, ancho de banda, exploración y tonos; el límite de transmisión, el cifrado, el tipo de DCS y el código de silenciamiento del canal se quedan como están ajustados. Los ajustes y el VFO de la radio vuelven como están. Si la radio tiene una contraseña, quítala antes con el programa del fabricante.
-affbd219	Radio sin pantalla: los canales no tienen nombre. Obtenido del programa del fabricante «T20 FRS» (v1.0.1, el mismo que Baofeng da para la T22 en versión FRS y TIDRADIO para la TD-M8S); si en la radio está puesta la contraseña de lectura y escritura, quítala antes con ese programa.
 baebb9fa	T22 FRS
 050e47ea	Baofeng T22 (FRS, USA)
 05a9fca8	TIDRADIO TD-M8S
 4b755946	TIDRADIO TD-V2
-8950ef8a	Radio sin pantalla: los canales no tienen nombre. Obtenido del programa del fabricante «CPS_F8_FRS» (v1.0); si en la radio está puesta la contraseña de lectura y escritura, quítala antes con ese programa.
 e170353a	TIDRADIO TD-H4
 da9ca510	TIDRADIO TD-H11
 2f389c6a	Apaga la radio, conecta el cable, enciéndela con el volumen alto, en un canal libre. No está en CHIRP: conexión y memoria vienen del programa del fabricante «TIDRadioCPS» (2026), que trata este modelo como los demás de la serie, y están probadas solo con una radio simulada: para este modelo el programa no tiene archivo de fábrica. Banda ancha, como en el programa: transmisión 18-76 y 136-520 MHz, recepción 18-800 MHz. Canales (frecuencias, tonos, potencia, ancho de banda, exploración, nombre) y ajustes generales; bloqueo con canal ocupado, PTT-ID, salto de frecuencia, scrambler y modo de recepción quedan como están en el canal. Las versiones (base, HAM, GMRS) se distinguen por el identificador que comunica la radio: si no es la correcta, la radio no se lee.
@@ -6109,7 +6095,7 @@ e2158ebc	20 kHz
 cc19ce03	500 kHz
 4baefa89	1 MHz
 286e8545	5 MHz
-7dab84fd	«Diretta» trasmette sulla frequenza di ricezione, senza passare dal ponte; «Frequenze invertite» scambia ricezione e trasmissione (per ascoltare l'ingresso del ponte).
+7dab84fd	«Directo» transmite en la frecuencia de recepción, sin pasar por el repetidor; «Frecuencias invertidas» intercambia recepción y transmisión (para escuchar la entrada del repetidor).
 50d50889	Amplificación del micrófono en transmisión (0-31).
 97767e02	Volumen de recepción
 3875e9d6	Nivel del audio en recepción (0-63).
@@ -6212,7 +6198,6 @@ e36ad11e	15 seconds
 d405b9a4	2 minutes
 21d03b33	3 minutes
 7025b545	settings_twin: {0}
-591b5c2d	Radio DMR. Protocolo y memoria obtenidos del programa del fabricante «BAJETON DM-5000 CPS» (versión 250726). Aquí se modifican frecuencias, nombre, potencia, escaneo y tonos; en los canales DMR grupo, contacto, slot y color code se quedan como estaban (un canal DMR nuevo toma los valores predeterminados del programa: primer grupo y primer contacto, slot 1, color code 0). Un canal nuevo se añade a la zona 1 si no está en ninguna zona; un canal borrado se quita de las zonas. Contactos, grupos y mensajes no se tocan; los ajustes generales se cambian desde la pestaña «Ajustes». Si en la radio hay una contraseña, quítala antes con el programa del fabricante.
 165a67a8	Protocolo y memoria obtenidos del programa del fabricante «Radio Programing Software» (versiones 1.5.2 y 1.5.3). Enciende la radio con el cable conectado. Canales de 0 a 255, como en el programa del fabricante; frecuencias en pasos de 1,25 kHz. Aquí se modifican frecuencias, nombre, potencia, ancho de banda, exploración y tonos; el código de señalización, el PTT ID, el scrambler y el bloqueo por canal ocupado se quedan como están ajustados. Se escriben canales, nombres y los ajustes generales; el VFO, las teclas laterales y el DTMF de la radio no se tocan.
 2720fe3f	Radio DMR. Protocolo y memoria obtenidos de los programas del fabricante «RT-4D CPS» (versión 2.07) y «DMR RT-6D» (versión 2.06). Aquí se modifican frecuencias, nombre, potencia, ancho de banda, exploración y tonos; los demás datos del canal quedan como están ajustados (un canal DMR nuevo toma los valores por defecto del programa: primer contacto, slot 1, color code 1). Se escriben canales, zonas y los ajustes generales de la pestaña «Ajustes»: los contactos, los grupos, los mensajes y el resto de la radio no se tocan.{0}
 5c4795b8	Protocolo y memoria obtenidos del programa del fabricante «Radtel RT-1000 Pro CPS» (versión del 6 de agosto de 2026). Aquí se modifican frecuencias, nombre, potencia, ancho de banda y tonos; los demás datos del canal, incluida la exploración, quedan como están ajustados. Se escriben canales, zonas y los ajustes generales de la pestaña «Ajustes»: la radio FM y el resto de la radio no se tocan.{0}
@@ -6361,3 +6346,32 @@ bdcd3c94	Contraseña de programación
 9bc8db54	Con una contraseña puesta, el programa del fabricante solo lee y escribe la radio si se le da la misma contraseña. Desde aquí siempre puedes verla y quitarla.
 5655abb1	El programa del fabricante de este modelo no muestra la casilla de la contraseña: si pones una, ese programa ya no leerá ni escribirá la radio hasta que la quites desde aquí.
 2cc30838	Contraseña
+e3bd89c8	La radio se reinició tras la copia de seguridad: la escritura empezó en el intento {0}.
+eef1fbe9	escritura tras la copia de seguridad, intento {0}: {1}
+c638d76a	Escritura: esperando a que la radio vuelva a estar lista…
+681dddf7	La radio aún no responde (quizá se está reiniciando tras la lectura): nuevo intento, el {0}.º…
+eede0e76	El programa del fabricante es el mismo de la BF-T17 PMR446 (solo cambia el comando de enlace): protocolo y memoria probados con su código original. Una contraseña de lectura y escritura ya puesta en la radio no impide la lectura ni la escritura y se queda como está.
+6cb2b879	Protocolo y memoria obtenidos de los programas del fabricante y probados con su código original: 99 canales (versión PMR446) o 35 (versión FRS para EE. UU.). Una contraseña de lectura y escritura ya puesta en la radio no impide la lectura ni la escritura y se queda como está.
+dc2079a5	El programa del fabricante («PR-T5») usa el mismo protocolo y la misma memoria que el de la Baofeng GT-18 PMR446 (99 canales): se usa su controlador. Una contraseña de lectura y escritura ya puesta en la radio no impide la lectura ni la escritura y se queda como está.{0}
+0a5f7cbe	Mismo programa del fabricante que la Retevis {0}, que CHIRP conoce: el diálogo, la memoria de canales (16, sin nombres) y los ajustes son los mismos. No probada en una radio real: primero solo lectura.
+6713712b	{0} La contraseña de programación no impide la lectura ni la escritura (como en CHIRP con la RT18).
+a51a5838	Radio sin licencia, sin nombres de canales; protocolo obtenido del programa del fabricante. Se leen y se escriben los canales (16) y, tras una lectura de la radio, los ajustes que muestra el programa del fabricante. «Identificar» no la distingue de una Baofeng UV-5R: elige tú esta ficha. No probada en una radio real: primero solo lectura.
+c1b628c9	Radio sin pantalla: los canales no tienen nombre. Obtenido del programa del fabricante «T17-T18 {0}» (v1.2.2); una contraseña de lectura y escritura ya puesta en la radio no impide la lectura ni la escritura y se queda como está.
+6fcbf55b	Radio sin pantalla: los canales no tienen nombre. Obtenido del programa del fabricante «BAOFENG GT18 PMR» (v1.2.1, mismo protocolo que la BF-T17 PMR446); una contraseña de lectura y escritura ya puesta en la radio no impide la lectura ni la escritura y se queda como está.
+0c6dc69d	Radio DMR. Protocolo y memoria obtenidos del programa del fabricante «BAJETON DM-5000 CPS» (versión 250726). Aquí se modifican frecuencias, nombre, potencia, escaneo y tonos; en los canales DMR grupo, contacto, slot y color code se quedan como estaban (un canal DMR nuevo toma los valores predeterminados del programa: primer grupo y primer contacto, slot 1, color code 0). Un canal nuevo se añade a la zona 1 si no está en ninguna zona; un canal borrado se quita de las zonas. Contactos, grupos y mensajes no se tocan; los ajustes generales se cambian desde la pestaña «Ajustes». Una contraseña ya puesta en la radio no impide la lectura ni la escritura y se queda como está.
+9fbfaaa8	22 canales sin nombre, 400-480 MHz, 9600 baudios. Protocolo y memoria obtenidos del programa del fabricante «RT-13» 1.7 y probados con una radio simulada, no con una radio real. Aquí se modifican frecuencias, tonos, potencia, ancho de banda y exploración; el salto de frecuencia, el scrambler y el bloqueo por canal ocupado se quedan como están ajustados. Una contraseña ya puesta en la radio no impide la lectura ni la escritura y se queda como está.
+06b9c178	Un canal nuevo se añade a la zona 1 si no está en ninguna zona; un canal borrado se quita de las zonas. Una contraseña ya puesta en la radio no impide la lectura ni la escritura y se queda como está. «Identificar» no distingue esta radio de las otras Radtel y Bajeton con la misma conexión: elige tú la ficha correcta.
+bbb3f0bc	999 canales con nombres de 12 caracteres, 19200 baudios. Protocolo y memoria obtenidos del programa del fabricante «RT-69 GPS» y probados con una radio simulada, no con una radio real. Aquí se modifican frecuencias, nombre, tonos, potencia, ancho de banda y exploración; el resto del canal y los ajustes de la radio se quedan como están. Antes de escribir se comprueba, como hace el programa del fabricante, que cada canal esté dentro de las bandas de la radio. Una contraseña ya puesta en la radio no impide la lectura ni la escritura y se queda como está.
+e4f7aecc	Radio sin nombres de canal (128 canales). Protocolo y memoria obtenidos del programa del fabricante. Aquí se modifican frecuencias, potencia, ancho de banda, exploración y tonos; el límite de transmisión, el cifrado, el tipo de DCS y el código de silenciamiento del canal se quedan como están ajustados. Los ajustes y el VFO de la radio vuelven como están. Una contraseña ya puesta en la radio no impide la lectura ni la escritura y se queda como está.
+82e3914f	Retevis RT17
+d4509c13	Retevis RT617
+02d78edc	Retevis RT67
+64583a88	Retevis RT667
+f6419a75	Retevis RB635
+e150b08a	Retevis RT618
+e1204470	Radio sin nombres de canales. Mismo programa del fabricante que la Retevis {0}, que CHIRP conoce: diálogo y memoria son los mismos. No probada en una radio real: primero solo lectura.
+c39acfa3	Radio sin pantalla: los canales no tienen nombre. Obtenido del programa del fabricante «T20 FRS» (v1.0.1, el mismo que Baofeng da para la T22 en versión FRS y TIDRADIO para la TD-M8S); una contraseña de lectura y escritura ya puesta en la radio no impide la lectura ni la escritura y se queda como está.
+bf909862	Radio sin pantalla: los canales no tienen nombre. Obtenido del programa del fabricante «CPS_F8_FRS» (v1.0); una contraseña de lectura y escritura ya puesta en la radio no impide la lectura ni la escritura y se queda como está.
+42594813	«B3S» (Setup 1125) y «B63S» (Setup 1124)
+7ed9880d	El programa del fabricante muestra los valores de 1 a 10 sin unidad de medida.
+5fa110a1	«RT17» (Setup 1113)

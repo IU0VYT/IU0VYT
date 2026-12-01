@@ -7,6 +7,25 @@ complet des versions précédentes (1.0 - 4.12) se trouve dans l'original italie
 CHANGELOG.txt, dans le dossier principal du paquet ; les principales nouveautés de
 chaque version sont aussi résumées dans LISEZMOI.txt.
 
+4.48.0 (30/11/2026)
+-------------------
+- Écriture après la copie de sécurité : avec « lire d'abord la radio et en enregistrer
+  une copie de sécurité », l'écriture pouvait s'arrêter aussitôt avec « la radio ne
+  répond pas ». Certaines radios redémarrent après chaque connexion, même après une
+  simple lecture (constaté sur les Baofeng UV-5R III et UV-5R5, signalé par deux
+  utilisateurs). Le programme attend maintenant et réessaie jusqu'à ce que la radio soit
+  prête (jusqu'à 45 secondes). La correction vaut pour toutes les radios.
+- Langues de l'interface : suppression de l'italien qui restait dans les 12 autres
+  langues dans les messages d'erreur, les titres des fenêtres de lecture et d'écriture
+  et la ligne de progression (« Lecture… 90% »).
+- Retevis, 8 nouveaux modèles tirés des programmes du constructeur : RT17, RT617, RT67,
+  RT667, RB635 et RT618 (canaux et réglages) ; B3S et B63S (canaux et 9 réglages).
+- Mot de passe de programmation : il n'empêche plus la lecture ni l'écriture sur les
+  Radtel RT-13, RT-830, RT-850, RT-69 GPS, RT-4D, RT-6D, RT-1000 Pro, la Bajeton DM-5000
+  et la famille Baofeng BF-T17 / BF-T18 / GT-18 ; le mot de passe reste tel quel.
+- Baofeng UV-5R5 : désormais dans la liste des modèles, sous l'onglet UV-5R.
+- Galerie : 705 modèles de 54 marques (655 avec canaux, 604 avec réglages).
+
 4.47.0 (24/11/2026)
 -------------------
 - Retevis, 24 nouveaux modèles tirés des programmes du constructeur : B3B, B63B, RT22P,

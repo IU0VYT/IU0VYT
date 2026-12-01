@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANALES, REPETIDORES Y FIRMWARE DE LAS RADIOS TRANSCEPTORAS
 ==========================================================================
-Versión 4.47.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
+Versión 4.48.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sitio web: https://iu0vyt.github.io/IU0VYT/
 Código fuente y versiones: https://github.com/IU0VYT/IU0VYT
@@ -10,6 +10,23 @@ Esta es la traducción al español de LEGGIMI.txt (el original italiano es el te
 referencia). Las novedades de las versiones anteriores están en el CHANGELOG.txt
 italiano de la carpeta principal (CHANGELOG.txt aquí contiene la entrada 4.13
 traducida).
+Novedades de la 4.48.0:
+- Escritura tras la copia de seguridad: con «primero leer la radio y guardar una copia
+  de seguridad» la escritura podía terminar enseguida con «la radio no responde».
+  Algunas radios se reinician después de cada conexión, incluso tras una simple lectura
+  (visto en las Baofeng UV-5R III y UV-5R5, comunicado por dos usuarios). Ahora el
+  programa espera y vuelve a intentarlo hasta que la radio está lista (hasta 45
+  segundos). La corrección vale para todas las radios.
+- Idiomas de la interfaz: eliminado el italiano que quedaba en los otros 12 idiomas en
+  los mensajes de error, en los títulos de las ventanas de lectura y escritura y en la
+  línea de progreso («Leyendo… 90%»).
+- Retevis, 8 modelos nuevos obtenidos de los programas del fabricante: RT17, RT617,
+  RT67, RT667, RB635 y RT618 (canales y ajustes); B3S y B63S (canales y 9 ajustes).
+- Contraseña de programación: ya no impide la lectura ni la escritura en las Radtel
+  RT-13, RT-830, RT-850, RT-69 GPS, RT-4D, RT-6D, RT-1000 Pro, la Bajeton DM-5000 y la
+  familia Baofeng BF-T17 / BF-T18 / GT-18; la contraseña se queda como está.
+- Baofeng UV-5R5: ahora está en la lista de modelos, en la ficha UV-5R.
+- Galería: 705 modelos de 54 marcas (655 con canales, 604 con ajustes).
 Novedades de la 4.47.0:
 - 24 radios Retevis más, obtenidas de los programas del fabricante: B3B, B63B, RT22P,
   RT622P, RB666, RB666P, RB45, RB645, RB47, B3H, B63H, RB647, RT68H, RT668H, NR10,

@@ -249,21 +249,23 @@ func TestRT13Clone(t *testing.T) {
 		t.Fatal("scrittura senza conferma accettata")
 	}
 	e.noF = false
-	// password impostata: né lettura né scrittura, e nessun blocco scritto
+	// 4.48: password impostata. Il confronto era solo del programma: la lettura e la
+	// scrittura si fanno lo stesso e i byte della password restano quelli della radio
 	reset()
 	e.mu.Lock()
 	copy(e.mem[rt13PwdAddr:], "123456")
 	e.mu.Unlock()
-	if _, _, err := f.Download(context.Background(), m, "COM7", noProg); err == nil || !strings.Contains(err.Error(), "password") {
+	pwImg, _, err := f.Download(context.Background(), m, "COM7", noProg)
+	if err != nil {
 		t.Fatalf("lettura con la password: %v", err)
 	}
-	logged(3) // l'uscita ('E') arriva alla radio simulata dopo la fine della funzione
-	if _, err := f.Upload(context.Background(), m, "COM7", got, noProg); err == nil || !strings.Contains(err.Error(), "password") {
+	if _, err := f.Upload(context.Background(), m, "COM7", pwImg, noProg); err != nil {
 		t.Fatalf("scrittura con la password: %v", err)
 	}
-	want = []int{'H' << 16, 'R'<<16 | rt13PwdAddr, 'E' << 16, 'H' << 16, 'R'<<16 | rt13PwdAddr, 'E' << 16}
-	cmp("password")
 	e.mu.Lock()
+	if string(e.mem[rt13PwdAddr:rt13PwdAddr+6]) != "123456" {
+		t.Fatalf("la scrittura ha cambiato la password della radio: % X", e.mem[rt13PwdAddr:rt13PwdAddr+6])
+	}
 	copy(e.mem[rt13PwdAddr:], bytes.Repeat([]byte{0xFF}, 8))
 	e.mu.Unlock()
 	// un'altra radio (saluto diverso): nessuna risposta, errore chiaro

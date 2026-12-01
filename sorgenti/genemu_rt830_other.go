@@ -30,7 +30,11 @@ func (rt830Fam) emu(m *genModel, img []byte) genEmu {
 	e := &rt830Emu{o: o, mem: bytes.Repeat([]byte{0xA5}, 0x1000)}
 	copy(e.mem[o.base:o.base+o.size()], bytes.Repeat([]byte{0xFF}, o.size()))
 	copy(e.mem[o.base:o.base+o.size()], img)
-	e.mem[0] = 0x58
+	// il byte con cui il programma della RT-850 riconosce la radio; della RT-830 il byte
+	// a 0x0000 non è noto: resta quello di riempimento
+	if o.model >= 0 {
+		e.mem[0] = byte(o.model)
+	}
 	return e
 }
 

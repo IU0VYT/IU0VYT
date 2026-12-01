@@ -1797,7 +1797,6 @@ e7e3b5b8	UV-3R Plus
 463ef8c4	Protokoll und Speicher aus dem Herstellerprogramm «BF-Ts» abgeleitet und mit dessen Originalcode getestet: 99 Kanäle ohne Namen; der zulässige Frequenzbereich ist der im Funkgerät gespeicherte.
 cb4a9936	GT-18 (PMR446)
 8e982639	Programm «BAOFENG GT18 PMR» v1.2.1 (Download-Seite von Baofeng)
-da31ec9b	Das Herstellerprogramm ist dasselbe wie das der BF-T17 PMR446 (nur der Verbindungsbefehl ändert sich): Protokoll und Speicher mit dessen Originalcode getestet. Ist das Lese- und Schreibpasswort gesetzt, zuerst mit dem Herstellerprogramm entfernen.
 9e366943	BF-T20FRS
 80b1a93c	Das Herstellerprogramm für die W31 («CPS», Verbindung «PROGRGS», 16 Kanäle ab 0x0010 und Suchliste bei 0x0178) verwendet dasselbe Protokoll und denselben Speicher wie der W31E-Treiber von CHIRP.
 fd9de52c	W31D (GMRS)
@@ -1848,7 +1847,6 @@ a5fe24ca	MRA-1904
 53e1197e	Laut Herstellerpaket soll man es mit CHIRP als «Baofeng BF-888» programmieren: Es wird derselbe Treiber wie für die BF-888S verwendet.
 ae84eb8c	Protokoll und Speicher aus dem Herstellerprogramm («BF Series CPS») abgeleitet: analoge und digitale (verschlüsselte) Kanäle.
 de561ee4	Programme «T17-T18 PMR446 PRO» und «T17-T18 FRS» v1.2.2 (Download-Seite von Radioddity)
-6237822e	Protokoll und Speicher aus den Herstellerprogrammen abgeleitet und mit deren Originalcode getestet: 99 Kanäle (PMR446-Version) oder 35 (FRS-Version für die USA). Ist das Lese- und Schreibpasswort gesetzt, zuerst mit dem Herstellerprogramm entfernen.
 739f0718	In der CHIRP-Tabelle gleichwertiger Modelle entspricht die TH-888S der BF-888: Es wird der Treiber der BF-888S verwendet.
 7a55f903	BF-T3 (für Kinder)
 0d34ff68	Programm «GT-22 CPS» (Paket «GT-22 Programming Software», Download-Seite von Radioddity)
@@ -2345,13 +2343,11 @@ f9b6a2ad	Bestätigung von Block 0x{0}
 c0fa0543	Schreiben von Block 0x{0}
 e2d70c04	PROGPMR
 f374547e	PROGFRS
-d9cbbb3f	Funkgerät ohne Display: Die Kanäle haben keine Namen. Aus dem Herstellerprogramm «T17-T18 {0}» (v1.2.2) abgeleitet; ist am Funkgerät das Lese- und Schreibpasswort gesetzt, zuerst mit diesem Programm entfernen.
 dd824123	Baofeng BF-T17 / BF-T18 (PMR446)
 edf51906	Baofeng BF-T17 / BF-T18 (FRS, USA)
 5e99e218	PROGRAL
 dfed6ddc	PMR
 b1bac2ae	Baofeng GT-18 (PMR446)
-e777e361	Funkgerät ohne Display: Die Kanäle haben keine Namen. Aus dem Herstellerprogramm «BAOFENG GT18 PMR» abgeleitet (v1.2.1, gleiches Protokoll wie die BF-T17 PMR446); ist am Funkgerät das Lese- und Schreibpasswort gesetzt, zuerst mit diesem Programm entfernen.
 48a839cb	Baofeng BF-T9
 afd15c76	Funkgerät ohne Display: Die Kanäle haben keine Namen. Aus dem Herstellerprogramm «BF-Ts» abgeleitet (v1.04, Paket «BF-T9 Software»). Der zulässige Frequenzbereich ist der im Funkgerät gespeicherte (z. B. 400-470 MHz) und wird vor dem Schreiben geprüft.
 75ca5da9	{0} MHz außerhalb des Bereichs dieses Funkgeräts ({1}-{2} MHz)
@@ -2360,7 +2356,6 @@ e411cc6c	Programmiermodus
 7396966a	Bestätigung der Kennung
 c7daaec7	Kennung {0}
 58f8913c	keine Antwort auf die Passwortanfrage
-b02406b1	am Funkgerät ist ein Lese- und Schreibpasswort gesetzt: mit dem Herstellerprogramm entfernen
 e5d497f5	Bestätigung des Passworts
 3e92924b	Bestätigung des Schreibens
 c1ec3c40	, Sprungcode {0}
@@ -2433,7 +2428,6 @@ ce2f21ad	die Seite bei {0} wurde nicht bestätigt: erneut versuchen oder die Sic
 dac9a0ff	unerwartete Antwort beim Lesen von Block {0}
 ad0ffaa9	Daten von Block {0} ungültig (Prüfsumme)
 4226e9d1	das Funkgerät hat Block {0} abgelehnt (Antwort {1})
-d08ab8f3	am Funkgerät ist ein Passwort gesetzt: mit dem Herstellerprogramm entfernen
 bc157e4c	Lesen: {0}…
 bb3e8e20	Schreiben: {0}…
 0930978f	Daten des Funkgeräts nicht erkannt (Header AUCTUSA6 fehlt)
@@ -5398,7 +5392,6 @@ fbb7a5e0	DMR-Funkgerät: 1024 Kanäle mit Namen aus 16 Zeichen, 250 Zonen, 18-66
 4dc05ed4	RT-1000 Pro
 250f9f5d	RT1000 Pro
 c1cbfbcc	1024 Kanäle mit Namen aus 16 Zeichen, 250 Zonen, 18-660 und 840-1000 MHz, 115200 Baud. Derselbe Kanal wie beim RT-4D, nur analog; der Ausschluss vom Suchlauf wird nicht verwaltet (er bleibt, wie er im Funkgerät ist).{0}
-88b83d68	Ein neuer Kanal wird der Zone 1 hinzugefügt, wenn er in keiner Zone ist; ein gelöschter Kanal wird aus den Zonen entfernt. Ist im Funkgerät ein Passwort gesetzt, entferne es zuerst mit dem Programm des Herstellers. «Identifizieren» kann dieses Funkgerät nicht von den anderen Radtel- und Bajeton-Geräten mit derselben Verbindung unterscheiden: wähle selbst die richtige Karte.
 b6bcffc3	Radtel {0}
 d90df803	Zone{0}
 2d0e3a60	Schreiben: Kanäle…
@@ -5429,7 +5422,6 @@ cc054a8c	das Funkgerät hat nicht konventionelle Zonen (Bündelfunk): sie werden
 8d412538	128 Kanäle ohne Namen, 9600 Baud. Aus dem Programm des Herstellers abgeleitet und mit einem simulierten Funkgerät geprüft, nicht an einem echten. Geschrieben werden die Bereiche, die das Programm des Herstellers schreibt; das Passwort des Funkgeräts wird nie geschrieben.
 5cebd6e9	Das Programm des Herstellers («RT-20M Radio Program Software») verwendet dieselbe Verbindung, dieselben Blöcke und denselben 32-Byte-Kanal wie das iRadio UV-5118plus: das Gerät wird mit der Karte Ruyage UV58Plus geöffnet (999 Kanäle mit Namen aus 10 Zeichen, 115200 Baud). Der Vergleich wurde am Programm gemacht, nicht an einem echten Funkgerät.
 bc8e418f	das Funkgerät kann die Frequenz {0} MHz nicht speichern (Vielfache von 1,25 kHz)
-939f420e	am Funkgerät ist ein Passwort gesetzt: entferne es zuerst mit dem Programm des Herstellers
 d6d1a0a5	900-MHz-Funkgerät (ein in Italien nicht genutztes Band), immer schmalbandig. Die Kanäle sind in Systeme aufgeteilt: die Liste hat 250 Plätze für jedes der 32 Systeme, und der Platz ist die Kanalnummer im System. Verwendet werden nur die Systeme, die das Funkgerät schon hat; Systeme mit geteilten Ressourcen (Trunking) werden nicht geändert. Es wird mit dem Kenwood-Programmierkabel programmiert.
 7d662f43	RT-69 GPS
 b9c70a35	Hoch 25 W
@@ -5446,7 +5438,6 @@ cd92c034	Radtel RT-13
 f06375c3	Das Programm des Herstellers («Radioddity GC-5 CPS») ist dasselbe wie das der Baofeng-UV-17R-Serie (nur die Beschriftungen ändern sich): es wird der Treiber des UV-17R benutzt.{0}
 71904257	Trivox
 21c25df8	Das Programm des Herstellers («Radioddity Trivox CPS» v1.3.3) ist dasselbe wie das des Radtel RT-950 Pro und des Bajeton BJ-9000, mit derselben Kennung des Funkgeräts: es werden dieselben Treiber benutzt (990 Kanäle; 960 mit älterer Firmware).{0}
-fdd03d98	Das Programm des Herstellers («PR-T5») benutzt dasselbe Protokoll und denselben Speicher wie das des Baofeng GT-18 PMR446 (99 Kanäle): es wird dessen Treiber benutzt. Ist das Lese- und Schreibpasswort gesetzt, entferne es zuerst mit dem Programm des Herstellers.{0}
 0705b04d	Das Programm des Herstellers («CPS_UV82») meldet sich beim Funkgerät mit demselben Schlüssel wie das Baofeng UV-82: es wird der Treiber des UV-82 benutzt.{0}
 9e3c67f2	Das Programm des Herstellers («RT28») ist dasselbe wie das des Baofeng BF-R5 («BF_480»: nur die Namen ändern sich) und benutzt das Protokoll des BF-888S: es wird der Treiber des BF-888S benutzt (16 Kanäle, 400 bis 490 MHz; die VHF-Version wird nicht unterstützt).{0}
 b1fa6065	RT5 (drei Leistungsstufen)
@@ -5779,15 +5770,10 @@ fc3531d7	199 Kanäle, nur UHF (400-520 MHz im Herstellerprogramm). Kanäle ohne 
 a3fb2872	Kanäle ohne Namen und allgemeine Einstellungen. Nicht in CHIRP.{0}
 6aa904a9	22 FRS-Kanäle (USA). Das Herstellerprogramm ist dasselbe wie für das Baofeng T22 in der FRS-Version. Es ist nicht das TD-M8 ohne «S», das eine eigene Karte hat. {0}
 c506923a	16 FRS-Kanäle (USA). Die Anleitung des Herstellerprogramms nennt es auch für Pofung F8, F8i, F8U, F8X und BF-V8. {0}
-368f65ab	22 Kanäle ohne Namen, 400-480 MHz, 9600 Baud. Protokoll und Speicher aus dem Programm des Herstellers «RT-13» 1.7 abgeleitet und mit einem simulierten Funkgerät geprüft, nicht an einem echten. Hier werden Frequenzen, Töne, Leistung, Bandbreite und Suchlauf geändert; Frequenzsprung, Scrambler und Sperre bei belegtem Kanal bleiben wie eingestellt. Ist am Funkgerät ein Passwort gesetzt, entferne es zuerst mit dem Programm des Herstellers.
-09a39cef	999 Kanäle mit Namen aus 12 Zeichen, 19200 Baud. Protokoll und Speicher aus dem Programm des Herstellers «RT-69 GPS» abgeleitet und mit einem simulierten Funkgerät geprüft, nicht an einem echten. Hier werden Frequenzen, Name, Töne, Leistung, Bandbreite und Suchlauf geändert; der Rest des Kanals und die Einstellungen des Funkgeräts bleiben, wie sie sind. Vor dem Schreiben wird, wie im Programm des Herstellers, geprüft, dass jeder Kanal in den Bändern des Funkgeräts liegt. Ist am Funkgerät ein Passwort gesetzt, entferne es zuerst mit dem Programm des Herstellers.
-56c39478	Funkgerät ohne Kanalnamen (128 Kanäle). Protokoll und Speicher aus dem Programm des Herstellers abgeleitet. Hier werden Frequenzen, Leistung, Bandbreite, Suchlauf und Töne geändert; Sendebegrenzung, Verschlüsselung, DCS-Typ und Stummschaltcode des Kanals bleiben wie eingestellt. Einstellungen und VFO des Funkgeräts kommen unverändert zurück. Ist am Funkgerät ein Passwort gesetzt, entferne es zuerst mit dem Programm des Herstellers.
-affbd219	Funkgerät ohne Display: Die Kanäle haben keine Namen. Aus dem Herstellerprogramm «T20 FRS» (v1.0.1, dasselbe, das Baofeng für das T22 in der FRS-Version und TIDRADIO für das TD-M8S anbietet) abgeleitet; ist am Funkgerät das Lese- und Schreibpasswort gesetzt, zuerst mit diesem Programm entfernen.
 baebb9fa	T22 FRS
 050e47ea	Baofeng T22 (FRS, USA)
 05a9fca8	TIDRADIO TD-M8S
 4b755946	TIDRADIO TD-V2
-8950ef8a	Funkgerät ohne Display: Die Kanäle haben keine Namen. Aus dem Herstellerprogramm «CPS_F8_FRS» (v1.0) abgeleitet; ist am Funkgerät das Lese- und Schreibpasswort gesetzt, zuerst mit diesem Programm entfernen.
 e170353a	TIDRADIO TD-H4
 da9ca510	TIDRADIO TD-H11
 2f389c6a	Funkgerät ausschalten, Kabel anschließen, mit hoher Lautstärke auf einem freien Kanal einschalten. Nicht in CHIRP: Verbindung und Speicher stammen aus dem Herstellerprogramm «TIDRadioCPS» (2026), das dieses Modell wie die anderen der Serie behandelt, und wurden nur mit einem simulierten Funkgerät erprobt: Für dieses Modell hat das Programm keine Werksdatei. Breitband, wie im Programm: Senden 18-76 und 136-520 MHz, Empfang 18-800 MHz. Kanäle (Frequenzen, Töne, Leistung, Bandbreite, Suchlauf, Name) und allgemeine Einstellungen; Sperre bei belegtem Kanal, PTT-ID, Frequenzsprung, Scrambler und Empfangsart bleiben wie im Kanal. Die Versionen (Basis, HAM, GMRS) unterscheiden sich durch die Kennung, die das Funkgerät meldet: ist es nicht die richtige, wird das Funkgerät nicht gelesen.
@@ -6109,7 +6095,7 @@ e2158ebc	20 kHz
 cc19ce03	500 kHz
 4baefa89	1 MHz
 286e8545	5 MHz
-7dab84fd	«Diretta» trasmette sulla frequenza di ricezione, senza passare dal ponte; «Frequenze invertite» scambia ricezione e trasmissione (per ascoltare l'ingresso del ponte).
+7dab84fd	«Direkt» sendet auf der Empfangsfrequenz, ohne über das Relais zu gehen; «Vertauschte Frequenzen» tauscht Empfang und Senden (um die Relaiseingabe zu hören).
 50d50889	Mikrofonverstärkung beim Senden (0-31).
 97767e02	Empfangslautstärke
 3875e9d6	Audiopegel beim Empfang (0-63).
@@ -6212,7 +6198,6 @@ e36ad11e	15 seconds
 d405b9a4	2 minutes
 21d03b33	3 minutes
 7025b545	settings_twin: {0}
-591b5c2d	DMR-Funkgerät. Protokoll und Speicher aus dem Herstellerprogramm «BAJETON DM-5000 CPS» (Version 250726) abgeleitet. Hier werden Frequenzen, Name, Leistung, Suchlauf und Töne geändert; bei DMR-Kanälen bleiben Gruppe, Kontakt, Slot und Colour Code wie eingestellt (ein neuer DMR-Kanal erhält die Standardwerte des Programms: erste Gruppe und erster Kontakt, Slot 1, Colour Code 0). Ein neuer Kanal wird Zone 1 hinzugefügt, wenn er in keiner Zone ist; ein gelöschter Kanal wird aus den Zonen entfernt. Kontakte, Gruppen und Nachrichten werden nicht angetastet; die allgemeinen Einstellungen ändert man im Tab «Einstellungen». Ist am Funkgerät ein Passwort gesetzt, zuerst mit dem Herstellerprogramm entfernen.
 165a67a8	Protokoll und Speicher aus dem Programm des Herstellers «Radio Programing Software» (Versionen 1.5.2 und 1.5.3) abgeleitet. Schalte das Funkgerät mit angeschlossenem Kabel ein. Kanäle 0 bis 255, wie im Programm des Herstellers; Frequenzen in Schritten von 1,25 kHz. Hier werden Frequenzen, Name, Leistung, Bandbreite, Suchlauf und Töne geändert; Signalisierungscode, PTT-ID, Scrambler und Sperre bei belegtem Kanal bleiben wie eingestellt. Geschrieben werden Kanäle, Namen und die allgemeinen Einstellungen; VFO, Seitentasten und DTMF des Funkgeräts werden nicht angerührt.
 2720fe3f	DMR-Funkgerät. Protokoll und Speicher aus den Programmen des Herstellers «RT-4D CPS» (Version 2.07) und «DMR RT-6D» (Version 2.06) abgeleitet. Hier werden Frequenzen, Name, Leistung, Bandbreite, Suchlauf und Töne geändert; die übrigen Angaben des Kanals bleiben, wie sie eingestellt sind (ein neuer DMR-Kanal erhält die Standardwerte des Programms: erster Kontakt, Slot 1, Color Code 1). Geschrieben werden Kanäle, Zonen und die allgemeinen Einstellungen des Tabs «Einstellungen»: Kontakte, Gruppen, Nachrichten und der Rest des Funkgeräts bleiben unberührt.{0}
 5c4795b8	Protokoll und Speicher aus dem Programm des Herstellers «Radtel RT-1000 Pro CPS» (Version vom 6. August 2026) abgeleitet. Hier werden Frequenzen, Name, Leistung, Bandbreite und Töne geändert; die übrigen Angaben des Kanals, einschließlich Suchlauf, bleiben, wie sie eingestellt sind. Geschrieben werden Kanäle, Zonen und die allgemeinen Einstellungen des Tabs «Einstellungen»: UKW-Radio und der Rest des Funkgeräts bleiben unberührt.{0}
@@ -6361,3 +6346,32 @@ bdcd3c94	Programmierpasswort
 9bc8db54	Ist ein Passwort gesetzt, liest und schreibt das Programm des Herstellers das Funkgerät nur, wenn man ihm dasselbe Passwort gibt. Von hier aus können Sie es jederzeit sehen und entfernen.
 5655abb1	Das Programm des Herstellers für dieses Modell zeigt das Passwortfeld nicht an: Wenn Sie eines setzen, liest und schreibt jenes Programm das Funkgerät nicht mehr, bis Sie es hier wieder entfernen.
 2cc30838	Passwort
+e3bd89c8	Das Funkgerät hat nach der Sicherungskopie neu gestartet: Das Schreiben begann bei Versuch {0}.
+eef1fbe9	Schreiben nach der Sicherungskopie, Versuch {0}: {1}
+c638d76a	Schreiben: Warten, bis das Funkgerät wieder bereit ist…
+681dddf7	Das Funkgerät antwortet noch nicht (vielleicht startet es nach dem Lesen neu): neuer Versuch, der {0}.…
+eede0e76	Das Herstellerprogramm ist dasselbe wie das der BF-T17 PMR446 (nur der Verbindungsbefehl ändert sich): Protokoll und Speicher mit dessen Originalcode getestet. Ein bereits am Funkgerät gesetztes Lese- und Schreibpasswort verhindert weder das Lesen noch das Schreiben und bleibt unverändert.
+6cb2b879	Protokoll und Speicher aus den Herstellerprogrammen abgeleitet und mit deren Originalcode getestet: 99 Kanäle (PMR446-Version) oder 35 (FRS-Version für die USA). Ein bereits am Funkgerät gesetztes Lese- und Schreibpasswort verhindert weder das Lesen noch das Schreiben und bleibt unverändert.
+dc2079a5	Das Programm des Herstellers («PR-T5») benutzt dasselbe Protokoll und denselben Speicher wie das des Baofeng GT-18 PMR446 (99 Kanäle): es wird dessen Treiber benutzt. Ein bereits am Funkgerät gesetztes Lese- und Schreibpasswort verhindert weder das Lesen noch das Schreiben und bleibt unverändert.{0}
+0a5f7cbe	Gleiches Herstellerprogramm wie beim Retevis {0}, das CHIRP kennt: Dialog, Kanalspeicher (16, ohne Namen) und Einstellungen sind dieselben. Nicht an einem echten Gerät getestet: zuerst nur lesen.
+6713712b	{0} Das Programmierpasswort verhindert weder das Lesen noch das Schreiben (wie in CHIRP beim RT18).
+a51a5838	Lizenzfreies Funkgerät ohne Kanalnamen; Protokoll aus dem Herstellerprogramm abgeleitet. Gelesen und geschrieben werden die Kanäle (16) und, nach einem Auslesen des Funkgeräts, die Einstellungen, die das Herstellerprogramm zeigt. «Identifizieren» kann es nicht von einem Baofeng UV-5R unterscheiden: wähle diese Karte selbst. Nicht an einem echten Gerät getestet: zuerst nur lesen.
+c1b628c9	Funkgerät ohne Display: Die Kanäle haben keine Namen. Aus dem Herstellerprogramm «T17-T18 {0}» (v1.2.2) abgeleitet; ein bereits am Funkgerät gesetztes Lese- und Schreibpasswort verhindert weder das Lesen noch das Schreiben und bleibt unverändert.
+6fcbf55b	Funkgerät ohne Display: Die Kanäle haben keine Namen. Aus dem Herstellerprogramm «BAOFENG GT18 PMR» abgeleitet (v1.2.1, gleiches Protokoll wie die BF-T17 PMR446); ein bereits am Funkgerät gesetztes Lese- und Schreibpasswort verhindert weder das Lesen noch das Schreiben und bleibt unverändert.
+0c6dc69d	DMR-Funkgerät. Protokoll und Speicher aus dem Herstellerprogramm «BAJETON DM-5000 CPS» (Version 250726) abgeleitet. Hier werden Frequenzen, Name, Leistung, Suchlauf und Töne geändert; bei DMR-Kanälen bleiben Gruppe, Kontakt, Slot und Colour Code wie eingestellt (ein neuer DMR-Kanal erhält die Standardwerte des Programms: erste Gruppe und erster Kontakt, Slot 1, Colour Code 0). Ein neuer Kanal wird Zone 1 hinzugefügt, wenn er in keiner Zone ist; ein gelöschter Kanal wird aus den Zonen entfernt. Kontakte, Gruppen und Nachrichten werden nicht angetastet; die allgemeinen Einstellungen ändert man im Tab «Einstellungen». Ein bereits am Funkgerät gesetztes Passwort verhindert weder das Lesen noch das Schreiben und bleibt unverändert.
+9fbfaaa8	22 Kanäle ohne Namen, 400-480 MHz, 9600 Baud. Protokoll und Speicher aus dem Programm des Herstellers «RT-13» 1.7 abgeleitet und mit einem simulierten Funkgerät geprüft, nicht an einem echten. Hier werden Frequenzen, Töne, Leistung, Bandbreite und Suchlauf geändert; Frequenzsprung, Scrambler und Sperre bei belegtem Kanal bleiben wie eingestellt. Ein bereits am Funkgerät gesetztes Passwort verhindert weder das Lesen noch das Schreiben und bleibt unverändert.
+06b9c178	Ein neuer Kanal wird der Zone 1 hinzugefügt, wenn er in keiner Zone ist; ein gelöschter Kanal wird aus den Zonen entfernt. Ein bereits am Funkgerät gesetztes Passwort verhindert weder das Lesen noch das Schreiben und bleibt unverändert. «Identifizieren» kann dieses Funkgerät nicht von den anderen Radtel- und Bajeton-Geräten mit derselben Verbindung unterscheiden: wähle selbst die richtige Karte.
+bbb3f0bc	999 Kanäle mit Namen aus 12 Zeichen, 19200 Baud. Protokoll und Speicher aus dem Programm des Herstellers «RT-69 GPS» abgeleitet und mit einem simulierten Funkgerät geprüft, nicht an einem echten. Hier werden Frequenzen, Name, Töne, Leistung, Bandbreite und Suchlauf geändert; der Rest des Kanals und die Einstellungen des Funkgeräts bleiben, wie sie sind. Vor dem Schreiben wird, wie im Programm des Herstellers, geprüft, dass jeder Kanal in den Bändern des Funkgeräts liegt. Ein bereits am Funkgerät gesetztes Passwort verhindert weder das Lesen noch das Schreiben und bleibt unverändert.
+e4f7aecc	Funkgerät ohne Kanalnamen (128 Kanäle). Protokoll und Speicher aus dem Programm des Herstellers abgeleitet. Hier werden Frequenzen, Leistung, Bandbreite, Suchlauf und Töne geändert; Sendebegrenzung, Verschlüsselung, DCS-Typ und Stummschaltcode des Kanals bleiben wie eingestellt. Einstellungen und VFO des Funkgeräts kommen unverändert zurück. Ein bereits am Funkgerät gesetztes Passwort verhindert weder das Lesen noch das Schreiben und bleibt unverändert.
+82e3914f	Retevis RT17
+d4509c13	Retevis RT617
+02d78edc	Retevis RT67
+64583a88	Retevis RT667
+f6419a75	Retevis RB635
+e150b08a	Retevis RT618
+e1204470	Funkgerät ohne Kanalnamen. Gleiches Herstellerprogramm wie beim Retevis {0}, das CHIRP kennt: Dialog und Speicher sind dieselben. Nicht an einem echten Gerät getestet: zuerst nur lesen.
+c39acfa3	Funkgerät ohne Display: Die Kanäle haben keine Namen. Aus dem Herstellerprogramm «T20 FRS» (v1.0.1, dasselbe, das Baofeng für das T22 in der FRS-Version und TIDRADIO für das TD-M8S anbietet) abgeleitet; ein bereits am Funkgerät gesetztes Lese- und Schreibpasswort verhindert weder das Lesen noch das Schreiben und bleibt unverändert.
+bf909862	Funkgerät ohne Display: Die Kanäle haben keine Namen. Aus dem Herstellerprogramm «CPS_F8_FRS» (v1.0) abgeleitet; ein bereits am Funkgerät gesetztes Lese- und Schreibpasswort verhindert weder das Lesen noch das Schreiben und bleibt unverändert.
+42594813	«B3S» (Setup 1125) und «B63S» (Setup 1124)
+7ed9880d	Das Herstellerprogramm zeigt die Werte von 1 bis 10 ohne Maßeinheit.
+5fa110a1	«RT17» (Setup 1113)

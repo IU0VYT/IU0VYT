@@ -52,6 +52,9 @@ import (
 	"fmt"
 )
 
+// rt850Model: primo byte all'indirizzo 0x0000 con cui il programma della RT-850 riconosce la radio
+const rt850Model = 0x58
+
 type rt830Opt struct {
 	be    bool  // campi del canale big endian
 	base  int   // indirizzo del blocco della password (inizio dell'immagine)
@@ -138,7 +141,7 @@ func init() {
 		{"rtl-rt830", "RT-830", "IU0VYT_Radtel_RT830",
 			rt830Opt{be: true, base: 0x01D0, cfg: 0x30, recs: 131, wrecs: 130, model: -1, lo: 100000000, hi: 520000000}},
 		{"rtl-rt850", "RT-850", "IU0VYT_Radtel_RT850",
-			rt830Opt{base: 0x0340, cfg: 0x40, recs: 128, wrecs: 128, model: 0x58, lo: 20000000, hi: 660000000}},
+			rt830Opt{base: 0x0340, cfg: 0x40, recs: 128, wrecs: 128, model: rt850Model, lo: 20000000, hi: 660000000}},
 	} {
 		o := x.opt
 		genRegister(&genModel{ID: x.id, Vendor: "Radtel", Model: x.model, RClass: x.rclass, Name: "Radtel " + x.model,
@@ -148,7 +151,7 @@ func init() {
 			Notes: "Radio senza nomi dei canali (128 canali). Protocollo e memoria ricavati dal programma del costruttore. " +
 				"Qui si modificano frequenze, potenza, banda, scansione e toni; limite di trasmissione, cifratura, tipo di DCS e codice di " +
 				"silenziamento del canale restano quelli impostati. Impostazioni e VFO della radio tornano come sono. " +
-				"Se sulla radio è impostata una password, toglila prima con il programma del costruttore."})
+				"Una password già impostata sulla radio non ferma la lettura né la scrittura e resta com'è."})
 	}
 }
 
@@ -300,15 +303,23 @@ func (s *rawSess) rt830Start(o *rt830Opt, write bool) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	if !bytes.Equal(pw[:12], bytes.Repeat([]byte{0xFF}, 12)) {
-		return nil, rErr("sulla radio è impostata una password: toglila prima con il programma del costruttore")
-	}
-	if write || o.model >= 0 {
+	// 4.48 (decisione di Daniele del 24/11/2026, come per i Retevis della 4.47): il confronto
+	// con la password era solo del programma, la radio ha già dato il blocco. Una password
+	// già presente non ferma più né la lettura né la scrittura; i suoi byte restano come sono.
+	//
+	// Quel controllo però faceva anche da riparo: a una RT-850 collegata con la scheda della
+	// RT-830 (stesso saluto: «Identifica» le prova una dopo l'altra) il blocco della
+	// «password» della RT-830 risulta pieno, perché lì la RT-850 ha altri dati. Per questo,
+	// solo quando il blocco non è vuoto, si legge anche l'indirizzo 0x0000 (il programma lo
+	// legge prima di scrivere) e si rifiuta la radio che ha lì il byte con cui il
+	// programma della RT-850 riconosce la RT-850. Con il blocco vuoto non cambia niente.
+	pwSet := !bytes.Equal(pw[:12], bytes.Repeat([]byte{0xFF}, 12))
+	if write || o.model >= 0 || pwSet {
 		id, err := s.iradioRead(0x0000, 16)
 		if err != nil {
 			return nil, err
 		}
-		if o.model >= 0 && int(id[0]) != o.model {
+		if (o.model >= 0 && int(id[0]) != o.model) || (o.model < 0 && pwSet && int(id[0]) == rt850Model) {
 			return nil, rErr("identificativo della radio sconosciuto (% X): è il modello giusto?", id[:1])
 		}
 	}
