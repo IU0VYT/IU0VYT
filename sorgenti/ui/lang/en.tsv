@@ -6436,3 +6436,58 @@ d5d8bc82	Radio without display: the channels have no names. Derived from the man
 3e70b19d	RT22 MAX
 9385ed70	Retevis RT7
 cb7313ef	Retevis RT22MAX
+000f0c75	Mobile radio. {0}
+768fddca	Mobile radio. Not tested on a real radio: read only at first.
+2ee42f97	Mobile radio: connect the programming cable, then switch the radio on. 200 channels (1-200); the frequency ranges depend on the band limit set in the radio. The busy channel lockout of the channels is preserved. CHIRP driver (experimental), tested with a simulated radio: read only at first.
+95a0d879	The band limit of the radio differs from the one in the file: some channels might not work.
+72c33392	Mobile radio: connect the programming cable to the microphone socket or to the one on the back (depending on the model), then switch the radio on.
+5f1a0071	The frequency ranges are those set in the radio. Scrambler, busy channel lockout, PTT ID, signalling and speaker mute of the channels are preserved. CHIRP driver (experimental), tested with a simulated radio: read only at first.
+5b5bf43c	200 channels with 6-character names.
+f2d86c02	200 channels with 8-character names.
+fcc83e25	200 channels with 7-character names.
+dd0d1f0a	256 channels with 7-character names.
+87e9dcf9	The radio identifies itself as another model of the family: choose the tab by hand.
+cc89c73f	As in CHIRP: outside the GMRS frequencies transmission is off, on the repeater channels only simplex or +5 MHz, on the 462 MHz channels between the repeaters low power.
+df9fc81d	{0}{1} As in CHIRP: on the 467 MHz GMRS frequencies transmission is off, on the repeater channels only simplex or +5 MHz.
+325f7bba	As in CHIRP: channels 1-30 are the GMRS ones with their rules (1-7 low power, 8-14 receive only, 23-30 repeaters at +5 MHz); the other channels are receive only.
+9f88fa5a	{0}200 channels (0-199); names exist only if the radio is set to 100 channels with names (in that case the channels from 100 up do not exist and the radio refuses them). {1} Tone on transmit, same tone or DCS code both ways; repeater shifts up to 69.95 MHz. Commands of the CHIRP driver, tested with a simulated radio.
+60e9a2af	{0}1000 channels (0-999): a full read takes a few minutes. Tone on transmit, same tone or DCS code both ways; repeater shifts up to 99.95 MHz, beyond that the separate transmit frequency is used; FM, narrow FM and AM (airband). The port is the PC port on the radio body (not the one on the front panel). {1}
+9dee1ad0	Range 136-174 MHz (144-146 MHz on the E version).
+b5cf7e90	UHF range depending on the version (438-490 MHz the A, 430-440 MHz the E).
+b2662247	Waiting for the port to be free
+5df6fa5a	{0}. Unplug and reconnect the cable or try another USB socket (preferably without a hub), then repeat the search
+d589805b	WACCOM
+7d6dc3ba	MINI-8900
+c2c7ba6d	Juentai JT-6188 Plus
+e166aedd	JT-6188 Plus
+8be78bf1	Jetstream JT2705M
+0ec61782	Juentai JT-6188 Mini
+a6d4f452	JT-6188 Mini
+77fd3ee9	Sainsonic GT-890
+186ec74e	Zastone MP-300
+e0e0ae51	Surecom S-KT8900D
+46d6480a	Radioddity QB25
+a48c0931	OTG Radio v1
+40babe64	KT-980 Plus
+367b1a3c	KT-980PLUS
+3e13ff27	GMRS-20V2
+585143d7	GMRS-50X1
+59604ff4	GMRS-50V2
+a38cf155	AT-778UV VOX
+f029e43b	778UV VOX
+2b45f728	RT95 VOX
+771f5d5c	CRT
+9bafeaca	Micron UV
+a5326d9e	Micron UV V2
+69ef4f5c	Midland
+188b244e	Yedro
+3d48aa9f	YC-M04VUS
+d1c813a0	ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-
+92b9a20f	MICRON
+593a9b8d	MICRONP
+b5293a05	Kenwood TM-271A / TM-271E
+3ccb87c1	Kenwood TM-281A / TM-281E
+cdc64aad	Kenwood TM-471A / TM-471E
+93b6c7cd	Kenwood TM-V71A / TM-V71E
+6c9ccca5	Kenwood TM-D710A / TM-D710E
+26d8ebf5	Kenwood TM-D710GA / TM-D710GE

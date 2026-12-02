@@ -6436,3 +6436,58 @@ d5d8bc82	Funkgerät ohne Display: Die Kanäle haben keine Namen. Aus dem Herstel
 3e70b19d	RT22 MAX
 9385ed70	Retevis RT7
 cb7313ef	Retevis RT22MAX
+000f0c75	Mobilfunkgerät. {0}
+768fddca	Mobilfunkgerät. Nicht an einem echten Funkgerät getestet: zuerst nur auslesen.
+2ee42f97	Mobilfunkgerät: Programmierkabel anschließen, dann das Funkgerät einschalten. 200 Kanäle (1-200); die Frequenzbereiche hängen von der im Funkgerät eingestellten Bandgrenze ab. Die Belegtkanalsperre der Kanäle bleibt erhalten. CHIRP-Treiber (experimentell), mit einem simulierten Funkgerät getestet: zuerst nur auslesen.
+95a0d879	Die Bandgrenze des Funkgeräts weicht von der in der Datei ab: Einige Kanäle funktionieren möglicherweise nicht.
+72c33392	Mobilfunkgerät: Programmierkabel an die Mikrofonbuchse oder an die Buchse auf der Rückseite (je nach Modell) anschließen, dann das Funkgerät einschalten.
+5f1a0071	Die Frequenzbereiche sind die im Funkgerät eingestellten. Scrambler, Belegtkanalsperre, PTT-ID, Signalisierung und Lautsprecher-Stummschaltung der Kanäle bleiben erhalten. CHIRP-Treiber (experimentell), mit einem simulierten Funkgerät getestet: zuerst nur auslesen.
+5b5bf43c	200 Kanäle mit Namen aus 6 Zeichen.
+f2d86c02	200 Kanäle mit Namen aus 8 Zeichen.
+fcc83e25	200 Kanäle mit Namen aus 7 Zeichen.
+dd0d1f0a	256 Kanäle mit Namen aus 7 Zeichen.
+87e9dcf9	Das Funkgerät meldet sich wie ein anderes Modell der Familie: Der Tab wird von Hand gewählt.
+cc89c73f	Wie in CHIRP: Außerhalb der GMRS-Frequenzen ist das Senden aus, auf den Relaiskanälen nur Simplex oder +5 MHz, auf den 462-MHz-Kanälen zwischen den Relais niedrige Leistung.
+df9fc81d	{0}{1} Wie in CHIRP: Auf den GMRS-Frequenzen bei 467 MHz ist das Senden aus, auf den Relaiskanälen nur Simplex oder +5 MHz.
+325f7bba	Wie in CHIRP: Die Kanäle 1-30 sind die GMRS-Kanäle mit ihren Regeln (1-7 niedrige Leistung, 8-14 nur Empfang, 23-30 Relais mit +5 MHz); die übrigen Kanäle sind nur Empfang.
+9f88fa5a	{0}200 Kanäle (0-199); Namen gibt es nur, wenn das Funkgerät auf 100 Kanäle mit Namen eingestellt ist (dann gibt es die Kanäle ab 100 nicht und das Funkgerät lehnt sie ab). {1} Ton beim Senden, gleicher Ton oder DCS-Code in beiden Richtungen; Relaisablagen bis 69,95 MHz. Befehle des CHIRP-Treibers, mit einem simulierten Funkgerät getestet.
+60e9a2af	{0}1000 Kanäle (0-999): Das vollständige Auslesen dauert einige Minuten. Ton beim Senden, gleicher Ton oder DCS-Code in beiden Richtungen; Relaisablagen bis 99,95 MHz, darüber wird die getrennte Sendefrequenz verwendet; FM, Schmalband-FM und AM (Flugfunk). Der Anschluss ist die PC-Buchse am Gerätekörper (nicht die am Bedienteil). {1}
+9dee1ad0	Bereich 136-174 MHz (144-146 MHz bei der E-Version).
+b5cf7e90	UHF-Bereich je nach Version (438-490 MHz die A, 430-440 MHz die E).
+b2662247	Warten, bis der Anschluss frei ist
+5df6fa5a	{0}. Kabel abziehen und wieder anschließen oder eine andere USB-Buchse probieren (am besten ohne Hub), dann die Suche wiederholen
+d589805b	WACCOM
+7d6dc3ba	MINI-8900
+c2c7ba6d	Juentai JT-6188 Plus
+e166aedd	JT-6188 Plus
+8be78bf1	Jetstream JT2705M
+0ec61782	Juentai JT-6188 Mini
+a6d4f452	JT-6188 Mini
+77fd3ee9	Sainsonic GT-890
+186ec74e	Zastone MP-300
+e0e0ae51	Surecom S-KT8900D
+46d6480a	Radioddity QB25
+a48c0931	OTG Radio v1
+40babe64	KT-980 Plus
+367b1a3c	KT-980PLUS
+3e13ff27	GMRS-20V2
+585143d7	GMRS-50X1
+59604ff4	GMRS-50V2
+a38cf155	AT-778UV VOX
+f029e43b	778UV VOX
+2b45f728	RT95 VOX
+771f5d5c	CRT
+9bafeaca	Micron UV
+a5326d9e	Micron UV V2
+69ef4f5c	Midland
+188b244e	Yedro
+3d48aa9f	YC-M04VUS
+d1c813a0	ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-
+92b9a20f	MICRON
+593a9b8d	MICRONP
+b5293a05	Kenwood TM-271A / TM-271E
+3ccb87c1	Kenwood TM-281A / TM-281E
+cdc64aad	Kenwood TM-471A / TM-471E
+93b6c7cd	Kenwood TM-V71A / TM-V71E
+6c9ccca5	Kenwood TM-D710A / TM-D710E
+26d8ebf5	Kenwood TM-D710GA / TM-D710GE

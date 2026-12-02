@@ -179,7 +179,7 @@ var catalog = []catItem{
 		Notes: "Gestione originale di questo programma (file .xlc del CPS «5RH_PRO»). Firmware .dat «BF_5RH»: la versione dell'elettronica (V1/V2) deve corrispondere."},
 
 	// ------------------------------------------------ Baofeng serie UV-5R / UV-82 / GT
-	{ID: "uv-5r", Brand: "Baofeng", Name: "UV-5R", Aliases: []string{"UV-5RA", "UV-5RE", "UV-5RQ", "UV-5R EX", "UV-5RB", "UV-5R5", "GT-3", "GT-3 MkII"}, Models: []string{"UV-5R", "UV-5RA", "UV-5RE", "UV-5RQ", "UV-5R EX", "UV-5RB", "GT-3", "GT-3 Mk II"}, Type: "analog", Drivers: []string{"bf-uv5r"},
+	{ID: "uv-5r", Brand: "Baofeng", Name: "UV-5R", Aliases: []string{"UV-5RA", "UV-5RE", "UV-5RQ", "UV-5R EX", "UV-5RB", "GT-3", "GT-3 MkII"}, Models: []string{"UV-5R", "UV-5RA", "UV-5RE", "UV-5RQ", "UV-5R EX", "UV-5RB", "GT-3", "GT-3 Mk II"}, Type: "analog", Drivers: []string{"bf-uv5r"},
 		Links: []catLink{cps(s3 + "Baofeng_UV-5_Series_UV-5R_UV-5RA_UV-5RE_UV-5R_GT-3Series_GT-3_GT-3TP_Programming_Software_update.rar"), manual(s3 + "Baofeng_UV-5R_UV-5R-Plus_GT-3_Users_Manual.pdf")}},
 	{ID: "uv-5r-pro", Brand: "Baofeng", Name: "UV-5R+Pro / UV-5XP", Aliases: []string{"UV-5R Pro", "UV-5XP"}, Models: []string{"UV-5R+Pro", "UV-5XP"}, Type: "analog", Drivers: []string{"bf-uv5r", "bf-f8hp"},
 		Notes: "Elettronica della serie UV-5R: scegli UV-5R oppure BF-F8HP (8 W) e leggi prima la radio; se il modello non è quello giusto la radio non risponde e non viene modificata."},
@@ -475,7 +475,7 @@ var chirpEquiv = []struct{ name, base, chirp string }{
 	{"BF-F9V2+", "bf-f8hp", "BF-F8HP"}, {"BF-UV10R", "bf-f8hp", "BF-F8HP"}, {"UV-10R", "bf-f8hp", "BF-F8HP"}, {"UV-5R HTQ", "bf-f8hp", "BF-F8HP"},
 	{"UV-5R MK4", "bf-f8hp", "BF-F8HP"}, {"UV-5R MK5", "bf-f8hp", "BF-F8HP"}, {"UV-5R7W", "bf-f8hp", "BF-F8HP"}, {"UV-5RHP", "bf-f8hp", "BF-F8HP"},
 	{"UV-5RM HP", "bf-f8hp", "BF-F8HP"}, {"UV-5R+", "bf-f8hp", "BF-F8HP"}, {"UV-S9 (tre potenze)", "bf-f8hp", "BF-F8HP"}, {"GT-3TP Mark III", "bf-f8hp", "BF-F8HP"},
-	{"BF-UV9R+HP", "uv-82wp", "UV-82WP"}, {"UV-5RWP", "uv-82wp", "UV-82WP"}, {"BF-V85", "uv-b5", "UV-B5"}, {"M-5R", "uv-5rx", "5RX"},
+	{"BF-UV9R+HP", "uv-82wp", "UV-82WP"}, {"UV-5RWP", "uv-82wp", "UV-82WP"}, {"BF-V85", "uv-b5", "UV-B5"}, {"M-5R", "uv-5rx", "5RX"}, {"UV-5R5", "uv-5rx", "5RX"},
 	{"P8UV (Pofung)", "uv-5g", "Radioddity UV-5G"}, {"P10UV (Pofung)", "h-series", "Radioddity GA-510"}, {"P11UV (Pofung)", "g11s", "Retevis RB27"},
 	{"BF-5RH", "uv-5rh", "Baofeng UV-5RH"}, {"UV-82T", "uv-82x3", "Radioddity UV-82X3"}, {"UV-82III (2 PTT)", "uv-82x3", "Radioddity UV-82X3"},
 	{"UV-B2", "uv-82", "UV-82"}, {"GT-5", "uv-82", "UV-82"}, {"GT-5TP", "uv-82hp", "UV-82HP"}, {"UV-8R", "uv-82hp", "UV-82HP"},
@@ -601,6 +601,7 @@ func init() {
 	catalog = append(catalog, catalog445...) // 4.45
 	catalog = append(catalog, catalog447...) // 4.47
 	catalog = append(catalog, catalog448...) // 4.48
+	catalog = append(catalog, catalog450...) // 4.50
 	for i := range catalog {
 		c := &catalog[i]
 		if n, ok := fwFamily[c.FW]; ok && c.ID != "uv-25-plus" && c.ID != "uv-5rm" && c.ID != "uv-5rh" && c.Brand != "Radtel" {

@@ -81,7 +81,17 @@ const I18N = {
       let re = '^', lit = '', order = [];
       for (let i = 0; i < parts.length; i++) {
         // una parte variabile può anche essere vuota (pezzi facoltativi del messaggio)
-        if (i % 2) { re += '(.*?)'; order.push(parts[i]); } else { re += reEsc(parts[i]); lit += ' ' + parts[i]; }
+        if (i % 2) { re += '(.*?)'; order.push(parts[i]); continue; }
+        lit += ' ' + parts[i];
+        // 4.50: parti variabili vuote in coda («… ({1} s). {2} {3}» senza {3}, o
+        // senza {2} e {3}): lo spazio che le separa nel testo a schermo non c'è,
+        // perché gli spazi in coda si tolgono. Prima il testo intero non veniva
+        // riconosciuto e restava metà in italiano («No radio recognised after 175
+        // attempts (0 s). La radio non ha risposto a nessun protocollo.»:
+        // segnalazione di K4EET, 30/11/2026)
+        const restBlank = parts.slice(i + 1).every((x, k) => k % 2 === 0 || !/\S/.test(x));
+        if (i > 0 && restBlank && /\s$/.test(parts[i])) re += reEsc(parts[i].replace(/\s+$/, '')) + ' ?';
+        else re += reEsc(parts[i]);
       }
       const words = (lit.match(/[\p{L}]{3,}/gu) || []);
       if (!words.length) continue; // solo parti variabili: non si traduce
@@ -208,7 +218,7 @@ const I18N = {
       if (j < 0) return x;
       const v = m[j + 1];
       return depth < 2 ? this.trPart(v, depth + 1) : v;
-    });
+    }).replace(/ {2,}/g, ' ').trimEnd(); // parti variabili vuote: niente spazi doppi o in coda
   },
   // testo con parti variabili che corrisponde a n (null se non c'è)
   bestPattern(n) {

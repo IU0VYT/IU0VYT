@@ -34,6 +34,12 @@ func TestKwliveChannels(t *testing.T) {
 		"kw-thg71": "0,0,005,00145600000,0,2,0,1,0,,09,,09,000600000,0",
 		"kw-thd7":  "0,0,005,00145600000,0,2,0,1,0,,09,,09,000600000,0,0",
 		"kw-thk2":  "05,0145600000,0,2,0,1,0,0,08,08,000,00600000,0,0,0000000000,0,0",
+		// 4.50: veicolari. TM-271: come la TH-K2 con il numero a tre cifre;
+		// TM-D710 / TM-V71: 16 campi, passo 5 kHz (0), come il driver di CHIRP
+		"kw-tm271":  "005,0145600000,0,2,0,1,0,0,08,08,000,00600000,0,0,0000000000,0,0",
+		"kw-tm471":  "005,0145600000,0,2,0,1,0,0,08,08,000,00600000,0,0,0000000000,0,0",
+		"kw-tmd710": "005,0145600000,0,2,0,1,0,0,08,08,000,00600000,0,0000000000,0,0",
+		"kw-tmv71":  "005,0145600000,0,2,0,1,0,0,08,08,000,00600000,0,0000000000,0,0",
 	}
 	for id, spec := range want {
 		m := kwlModel(t, id)
@@ -86,7 +92,11 @@ func TestKwliveChannels(t *testing.T) {
 			if back := f.Get(m, img, 9); back == nil || *back != *sp {
 				t.Errorf("%s: riletto %+v, scritto %+v", id, back, sp)
 			}
-			if r := f.rec(img, 9); r[1] != 1 || kwlText(r[kwlSplitAt:]) != "00433500000" {
+			if o.kind == kwlD710 {
+				if fl := kwlFields(m, f.rec(img, 9)); fl == nil || fl[kwlD710Tx] != "0433500000" || fl[3] != "0" || fl[11] != "00000000" {
+					t.Errorf("%s: frequenza separata non memorizzata: %v", id, fl)
+				}
+			} else if r := f.rec(img, 9); r[1] != 1 || kwlText(r[kwlSplitAt:]) != "00433500000" {
 				t.Errorf("%s: frequenza separata non memorizzata", id)
 			}
 		}
@@ -159,7 +169,7 @@ func TestKwliveKeepsRadioText(t *testing.T) {
 
 // in scrittura si inviano solo i canali cambiati; modello sbagliato e radio muta
 func TestKwliveUpload(t *testing.T) {
-	for _, id := range []string{"kw-thf6", "kw-thg71", "kw-thd7g", "kw-thk2"} {
+	for _, id := range []string{"kw-thf6", "kw-thg71", "kw-thd7g", "kw-thk2", "kw-tm281", "kw-tmd710g", "kw-tmv71"} {
 		m := kwlModel(t, id)
 		f := m.Fam.(kwlFam)
 		base := kwlBlank(m)
@@ -216,6 +226,13 @@ func TestKwliveUpload(t *testing.T) {
 				if kwlo(m).kind == kwlK2 {
 					n = n[1:]
 				}
+				if kwlo(m).me() && kwlo(m).kind != kwlK2 {
+					// «ME nnn,…»: il numero è il primo campo
+					if strings.HasPrefix(l, "ME "+n+",") || strings.HasPrefix(l, "MN "+n+",") {
+						t.Errorf("%s: scritto un canale non cambiato: %s", id, l)
+					}
+					continue
+				}
 				if strings.Contains(l, " "+n+",") || strings.Contains(l, ","+n+",") && !strings.Contains(l, "00"+n) {
 					t.Errorf("%s: scritto un canale non cambiato: %s", id, l)
 				}
@@ -237,5 +254,59 @@ func TestKwliveUpload(t *testing.T) {
 			}
 		}
 		openPortFunc = old
+	}
+}
+
+// 4.50: TM-D710 / TM-V71: modo (FM, stretta, AM in banda aerea), passo da 8,33 kHz,
+// frequenza di trasmissione separata nel campo 13, e il testo della radio che resta
+func TestKwliveD710(t *testing.T) {
+	m := kwlModel(t, "kw-tmd710")
+	f := m.Fam.(kwlFam)
+	img := kwlBlank(m)
+	spec := func(i int) string { return kwlText(f.rec(img, i)[kwlSpecAt:]) }
+	// banda aerea: AM (2); 118,025 MHz è un multiplo di 5 kHz (passo 0)
+	if err := f.Set(m, img, 1, &Chan{Rx: 118025000, Tx: 118025000, Scan: true, Name: "TWR"}); err != nil {
+		t.Fatal(err)
+	}
+	if got, want := spec(1), "001,0118025000,0,0,0,0,0,0,08,08,000,00000000,2,0000000000,0,0"; got != want {
+		t.Errorf("banda aerea\n  %s\nvoluto\n  %s", got, want)
+	}
+	// FM stretta, DCS, escluso dalla scansione
+	c := &Chan{Rx: 433500000, Tx: 433500000, TxTone: "D754N", RxTone: "D754N", Narrow: true, Name: "pmr 8"}
+	if err := f.Set(m, img, 999, c); err != nil {
+		t.Fatal(err)
+	}
+	if got, want := spec(999), "999,0433500000,0,0,0,0,0,1,08,08,103,00000000,1,0000000000,0,1"; got != want {
+		t.Errorf("DCS\n  %s\nvoluto\n  %s", got, want)
+	}
+	if back := f.Get(m, img, 999); back == nil || *back != *c {
+		t.Errorf("riletto %+v, scritto %+v", back, c)
+	}
+	// il canale letto dalla radio in AM resta in AM se la frequenza non cambia;
+	// un campo che il programma non conosce (il penultimo) resta com'è
+	r := f.rec(img, 7)
+	r[0] = 1
+	copy(r[kwlSpecAt:], "007,0145500000,0,0,0,0,0,0,08,08,000,00600000,2,0000000000,1,0")
+	g := f.Get(m, img, 7)
+	g.Name = "AM2M"
+	if err := f.Set(m, img, 7, g); err != nil {
+		t.Fatal(err)
+	}
+	if got, want := spec(7), "007,0145500000,0,0,0,0,0,0,08,08,000,00600000,2,0000000000,1,0"; got != want {
+		t.Errorf("testo della radio\n  %s\nvoluto\n  %s", got, want)
+	}
+	// da separata a ponte normale: il campo 13 torna a zero
+	if err := f.Set(m, img, 8, &Chan{Rx: 145500000, Tx: 433500000, Scan: true}); err != nil {
+		t.Fatal(err)
+	}
+	if err := f.Set(m, img, 8, &Chan{Rx: 145600000, Tx: 145000000, Scan: true}); err != nil {
+		t.Fatal(err)
+	}
+	if got, want := spec(8), "008,0145600000,0,2,0,0,0,0,08,08,000,00600000,0,0000000000,0,0"; got != want {
+		t.Errorf("da separata a ponte\n  %s\nvoluto\n  %s", got, want)
+	}
+	// TM-V71: niente minuscole nel nome
+	if v := kwlModel(t, "kw-tmv71"); strings.ContainsAny(v.Charset, "abc") || !strings.ContainsAny(m.Charset, "abc") || strings.Contains(m.Charset, ",") {
+		t.Errorf("caratteri dei nomi: V71 %q, D710 %q", v.Charset, m.Charset)
 	}
 }

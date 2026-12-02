@@ -1333,10 +1333,17 @@ func (e *px888kEmu) serve(p Port) error {
 type kt8rEmu struct {
 	mu  sync.Mutex
 	img []byte
+	o   *btmOpt
 }
 
 func (kt8rFam) emu(m *genModel, img []byte) genEmu {
-	return &kt8rEmu{img: newWxEmu(img, 0x4000, nil).img}
+	e := &kt8rEmu{img: newWxEmu(img, 0x4000, nil).img, o: btmo(m)}
+	// 4.50: radio simulata con la memoria di un modello vicino: l'identificativo
+	// è quello del modello chiesto (il primo dei suoi)
+	if !(kt8rFam{}).Match(m, e.img) {
+		copy(e.img[0x3F70:0x3F76], []byte(e.o.fileids[0] + "      ")[:6])
+	}
+	return e
 }
 
 func (e *kt8rEmu) image() []byte {
@@ -1346,7 +1353,7 @@ func (e *kt8rEmu) image() []byte {
 }
 
 func (e *kt8rEmu) serve(p Port) error {
-	if err := emuWaitFor(p, "\x55\x20\x17\x07\x03\xFF\xDC\x02"); err != nil {
+	if err := emuWaitFor(p, string(e.o.magic)); err != nil {
 		return err
 	}
 	p.Write(append([]byte{0x06}, e.image()[0x3F70:0x3F78]...))
@@ -1372,6 +1379,11 @@ func (e *kt8rEmu) serve(p Port) error {
 		a, n := int(a3[0])<<8|int(a3[1]), int(a3[2])
 		if a+n > len(e.img) {
 			return fmt.Errorf("indirizzo fuori dalla memoria")
+		}
+		// 4.50: la radio accetta solo i suoi blocchi (lettura da 0x40, o 0x10
+		// sulla KT8900D; scrittura da 0x10 sotto la fine della zona scritta)
+		if h[0] == 'S' && n != e.o.block || h[0] == 'X' && (n != 0x10 || a+n > e.o.upSize) {
+			return fmt.Errorf("blocco non ammesso (%c 0x%04X, %d byte)", h[0], a, n)
 		}
 		if h[0] == 'S' {
 			p.Write(append([]byte{0x06, 'X', a3[0], a3[1], a3[2]}, e.image()[a:a+n]...))

@@ -190,7 +190,7 @@ func (e *kwlEmu) answer(line string) string {
 	fl := strings.Split(args, ",")
 	rd, wr, nm := "MR", "MW", "MNA"
 	numAt, splitAt, nameNum := ix.num, ix.num-1, ix.num-1
-	if o.kind == kwlK2 {
+	if o.me() {
 		rd, wr, nm = "ME", "ME", "MN"
 		splitAt, nameNum = -1, 0
 	}

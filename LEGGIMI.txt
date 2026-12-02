@@ -1,11 +1,33 @@
 IU0VYT FLASH - CANALI, PONTI E FIRMWARE DELLE RADIO RICETRASMITTENTI
 ====================================================================
-Versione 4.49.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
+Versione 4.50.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
 Autore: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sito web: https://iu0vyt.github.io/IU0VYT/
 Codice sorgente e rilasci: https://github.com/IU0VYT/IU0VYT
 Licenza: GNU General Public License versione 3 o successiva (software libero, SENZA
 ALCUNA GARANZIA): vedi LICENSE.txt e AUTORI_E_LICENZE.txt.
+Novità della 4.50.0:
+- «Identifica» con una porta che non si apre: la ricerca si ferma subito e
+  dice il motivo. Prima passava tutti i tentativi in un istante e finiva con
+  «Nessuna radio riconosciuta dopo 175 tentativi (0 s)» (cavo collegato a un
+  hub USB, segnalato da un utente). «Interrompi» ora ferma anche una ricerca
+  che sta aspettando la porta: prima rispondeva che la scrittura non si può
+  interrompere.
+- Testi rimasti in italiano nelle altre lingue: corretto il messaggio «Nessuna
+  radio riconosciuta…», che in inglese e nelle altre lingue restava per metà
+  in italiano (segnalato da un utente).
+- Baofeng UV-5R5: ora è fra i modelli della scheda «UV-5RX (5RX)», con cui un
+  utente l'ha letta e scritta.
+- Veicolari, 33 modelli nuovi con i driver di CHIRP (canali e impostazioni):
+  BTECH UV-2501, UV-2501+220, UV-5001, UV-25X2, UV-25X4, UV-50X2, GMRS-20V2,
+  GMRS-50X1 e GMRS-50V2; QYT KT-8900, KT-8900R, KT-UV980, KT-7900D, KT-8900D,
+  KT-5800, KT-980 Plus, KT-WP12 e KT-5000; WACCOM MINI-8900; Luiton LT-588UV;
+  Anysecu WP-9900; Radioddity DB25-G; AnyTone AT-778UV, Retevis RT95, CRT
+  Micron UV (anche nelle versioni con il VOX), Midland DBR2500 e Yedro
+  YC-M04VUS.
+- Kenwood, 6 veicolari nuove: TM-271, TM-281, TM-471, TM-V71, TM-D710 e
+  TM-D710G, programmate un canale per volta dalla porta del PC (solo canali).
+- Galleria: 744 modelli di 58 marche (694 con canali, 633 con impostazioni).
 Novità della 4.49.0:
 - Radtel RT-950 Pro con il firmware nicFW950 (versioni 4, 5 e 6): la scheda
   ora usa i dati di questo firmware (posizione dei canali, livelli di potenza,

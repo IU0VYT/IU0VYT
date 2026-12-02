@@ -7,6 +7,27 @@ completa de las versiones anteriores (1.0 - 4.12) está en el original italiano,
 CHANGELOG.txt, en la carpeta principal del paquete; las principales novedades de cada
 versión también se resumen en LEEME.txt.
 
+4.50.0 (02/12/2026)
+-------------------
+- «Identificar» con un puerto que no se abre: la búsqueda se detiene enseguida e indica
+  el motivo. Antes pasaba todos los intentos en un instante y terminaba con «Ninguna
+  radio reconocida tras 175 intentos (0 s)» (cable en un hub USB, comunicado por un
+  usuario). «Detener» ahora también para una búsqueda que está esperando el puerto:
+  antes respondía que la escritura no se puede interrumpir.
+- Textos que quedaban en italiano en los demás idiomas: corregido el mensaje «Ninguna
+  radio reconocida…», que quedaba medio en italiano (comunicado por un usuario).
+- Baofeng UV-5R5: ahora está entre los modelos de la pestaña «UV-5RX (5RX)», con la que
+  un usuario la leyó y la escribió.
+- Radios móviles, 33 modelos nuevos con los controladores de CHIRP (canales y ajustes):
+  BTECH UV-2501, UV-2501+220, UV-5001, UV-25X2, UV-25X4, UV-50X2, GMRS-20V2, GMRS-50X1
+  y GMRS-50V2; QYT KT-8900, KT-8900R, KT-UV980, KT-7900D, KT-8900D, KT-5800, KT-980
+  Plus, KT-WP12 y KT-5000; WACCOM MINI-8900; Luiton LT-588UV; Anysecu WP-9900;
+  Radioddity DB25-G; AnyTone AT-778UV, Retevis RT95, CRT Micron UV (también las
+  versiones con VOX), Midland DBR2500 y Yedro YC-M04VUS.
+- Kenwood, 6 radios móviles nuevas: TM-271, TM-281, TM-471, TM-V71, TM-D710 y TM-D710G,
+  programadas canal por canal por el puerto de PC (solo canales).
+- Galería: 744 modelos de 58 marcas (694 con canales, 633 con ajustes).
+
 4.49.0 (01/12/2026)
 -------------------
 - Radtel RT-950 Pro con el firmware nicFW950 (versiones 4, 5 y 6): la ficha usa ahora

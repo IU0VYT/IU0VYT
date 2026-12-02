@@ -307,8 +307,13 @@ func (a *App) apiCableCancel(r *http.Request) (interface{}, error) {
 		return map[string]bool{"ok": true}, nil
 	}
 	j.mu.Lock()
-	can := j.CanStop
+	can, running := j.CanStop, j.State == "running"
 	j.mu.Unlock()
+	// 4.50: operazione già finita: non c'è niente da interrompere (prima
+	// «Interrompi» premuto un attimo dopo la fine mostrava l'avviso della scrittura)
+	if !running {
+		return map[string]bool{"ok": true}, nil
+	}
 	if !can {
 		if j.Op == "firmware" {
 			return nil, errors.New("l'aggiornamento del firmware non si può interrompere: la radio resterebbe senza un firmware completo")

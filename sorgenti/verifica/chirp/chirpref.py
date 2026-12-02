@@ -393,7 +393,7 @@ def json_to_mem(r, n, c):
     # importato nell'interfaccia di CHIRP, i campi si impostano liberamente e poi
     # decide la regola della radio
     pol = getattr(type(r), "check_set_memory_immutable_policy", None)
-    if fixed and pol is not None and type(r).__module__.split(".")[-1] in ("gmrsv2", "retevis_rb17p"):
+    if fixed and pol is not None and type(r).__module__.split(".")[-1] in ("gmrsv2", "retevis_rb17p", "btech"):
         existing = mem.dupe()
         mem.__dict__["immutable"] = []
         fixed = []
@@ -524,7 +524,10 @@ class SockPipe:
         return out
 
     def inWaiting(self):
-        self.s.settimeout(0.05)
+        # 4.50: con dei byte già arrivati non si aspetta (anytone778uv.py legge un
+        # byte per volta chiedendo ogni volta quanti ce ne sono: con l'attesa di
+        # 50 ms a ogni domanda una risposta di 16 byte non arrivava in mezzo secondo)
+        self.s.settimeout(0.05 if not self.buf else 0.001)
         try:
             d = self.s.recv(65536)
             if d:
@@ -657,7 +660,7 @@ def main():
             det = getattr(cls, "_DETECTED_BY", None)
             if det is not None and det is not cls and hasattr(det, "detect_from_serial") and (
                     mod.__name__.endswith("ga510") or mod.__name__.endswith("retevis_h777v4")
-                    or mod.__name__.endswith("tdm11")):
+                    or mod.__name__.endswith("tdm11") or mod.__name__.endswith("anytone778uv")):
                 # 4.7 GA-510 V2, 4.8 Retevis H777 V4: classe riconosciuta da
                 # detect_from_serial di un'altra classe (come l'interfaccia di
                 # CHIRP), che entra in programmazione; poi la lettura
@@ -670,7 +673,7 @@ def main():
                 # ga510.py: l'ingresso in programmazione è fatto da
                 # detect_from_serial (scelta del modello in CHIRP), non da sync_in
                 mod.start_program(r)
-            elif len(cls.detected_models()) > 1 or mod.__name__.endswith("tdh8"):
+            elif len(cls.detected_models()) > 1 or mod.__name__.endswith("tdh8") or mod.__name__.endswith("anytone778uv"):
                 # classe che riconosce più modelli (es. Retevis H777): come
                 # l'interfaccia di CHIRP, prima detect_from_serial (che entra in
                 # programmazione), poi la lettura; tdh8.py: l'ingresso in

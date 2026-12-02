@@ -358,6 +358,7 @@ type probeState struct {
 	// diagnosi (4.36, vedi identdiag.go): righe scritte per questo tentativo;
 	// secret: tentativo della K67 Pro (la password non va nella diagnosi)
 	secret                bool
+	opens                 *identOpenStat // 4.50: vedi identOpenKey
 	dTx, dRx, dTo, dPlain int
 	dbuf                  []string
 }
@@ -486,6 +487,56 @@ func identProbing(port string) bool {
 // risponde durante la ricerca (vedi probeState.onAnswer)
 type identAnswerKey struct{}
 
+// inIdentify (4.50): la lettura in corso è un tentativo di «Identifica» (o
+// dell'identificazione automatica): un driver può leggere anche una radio
+// «sorella» con lo stesso saluto, che poi si riconosce dalla memoria
+func inIdentify(ctx context.Context) bool { return ctx.Value(identRunKey{}) != nil }
+
+type identRunKey struct{}
+
+// identOpenKey (4.50): valore del contesto con il conto delle aperture della
+// porta in una ricerca avviata a mano. Se la porta non si apre mai, la ricerca
+// si ferma subito con il motivo, invece di passare tutti i tentativi in un
+// istante e finire con «Nessuna radio riconosciuta dopo 175 tentativi (0 s)»
+// (segnalazione di K4EET del 30/11/2026: cavo su un hub USB, «Unable to open COM5»)
+type identOpenKey struct{}
+
+type identOpenStat struct {
+	mu    sync.Mutex
+	fails int
+	ok    bool
+	last  error
+}
+
+func (o *identOpenStat) note(err error) {
+	if o == nil {
+		return
+	}
+	o.mu.Lock()
+	if err != nil {
+		o.fails++
+		o.last = err
+	} else {
+		o.ok = true
+	}
+	o.mu.Unlock()
+}
+
+// dead: la porta non si è mai aperta in identOpenFails tentativi di fila
+func (o *identOpenStat) dead() error {
+	if o == nil {
+		return nil
+	}
+	o.mu.Lock()
+	defer o.mu.Unlock()
+	if !o.ok && o.fails >= identOpenFails {
+		return o.last
+	}
+	return nil
+}
+
+const identOpenFails = 3
+
 func (s *probeState) answered() bool {
 	s.mu.Lock()
 	defer s.mu.Unlock()
@@ -607,6 +658,9 @@ func openPort(name string, baud int) (Port, error) {
 		return silent(name, baud)
 	}
 	p, err := openPortFunc(name, baud)
+	if st != nil {
+		st.opens.note(err)
+	}
 	if err != nil || st == nil {
 		if st != nil {
 			identDiag.add(st.key, "    apertura a %d baud non riuscita: %v", baud, err)
@@ -844,6 +898,7 @@ func probe(ctx context.Context, port string, fn func(ctx context.Context) error,
 	t0 := time.Now()
 	defer func() { st.diagEnd(t0, diagOutcome(err, silent)) }()
 	st.onAnswer, _ = ctx.Value(identAnswerKey{}).(func())
+	st.opens, _ = ctx.Value(identOpenKey{}).(*identOpenStat)
 	probeReg.Lock()
 	if probeReg.m == nil {
 		probeReg.m = map[string]*probeState{}
@@ -1448,8 +1503,17 @@ var identPopular = map[string]bool{
 }
 
 func (a *App) runIdentify(ctx context.Context, j *cableJob, req *identReq) (*identResult, error) {
+	// 4.50: l'attesa della porta si può interrompere. Prima, se un'altra ricerca
+	// sulla stessa porta restava ferma (porta che non risponde, hub USB), la
+	// ricerca avviata a mano aspettava qui senza fine e «Interrompi» rispondeva
+	// «la scrittura non si può interrompere» (segnalazione di K4EET, 30/11/2026)
+	j.set("In attesa che la porta sia libera", true)
 	l := identPortLock(req.Port)
-	l.Lock()
+	for !l.TryLock() {
+		if sleepCtx(ctx, 50*time.Millisecond) != nil {
+			return nil, errCancelled
+		}
+	}
 	defer l.Unlock()
 	start := time.Now()
 	res := &identResult{Fields: []identField{}, Others: []identOther{}, Answers: []string{}}
@@ -1597,10 +1661,17 @@ func (a *App) identRun(ctx context.Context, j *cableJob, req *identReq, plan []i
 		}
 	}
 	j.probeOf.Store(int32(len(plan)))
+	ctx = context.WithValue(ctx, identRunKey{}, true)
+	opens, _ := ctx.Value(identOpenKey{}).(*identOpenStat)
 	for i, p := range plan {
 		j.probeAt.Store(int32(i + 1))
 		if ctx.Err() != nil {
 			return nil, errCancelled
+		}
+		// 4.50: la porta non si apre: inutile provare gli altri protocolli
+		if e := opens.dead(); e != nil {
+			identDiag.add(probeKey(req.Port), "  la porta non si apre (%d tentativi): ricerca interrotta", identOpenFails)
+			return nil, fmt.Errorf("%v. Stacca e ricollega il cavo o prova un'altra presa USB (meglio senza hub), poi ripeti la ricerca", e)
 		}
 		j.set(fmt.Sprintf("Ricerca della radio (%d di %d)", i+1, len(plan)), true)
 		j.prog(i, len(plan), "Provo: "+p.name)
@@ -2007,6 +2078,9 @@ func identShape(m *genModel) string {
 		if o.rb66 {
 			n = o.memsize // 4.47: RB66 (224 byte) e RB66P (232): stessa sigla, memorie diverse
 		}
+	case *btmOpt:
+		// 4.50: la KT8900D si legge a blocchi da 16 byte (le altre da 64): è un'altra lettura
+		return fmt.Sprintf("%s/%d/%d", famName(m), n, o.block)
 	}
 	return fmt.Sprintf("%s/%d", famName(m), n)
 }
@@ -2028,6 +2102,8 @@ func identCanMatch(m *genModel) bool {
 		return o.match || o.fileid5x3
 	case *h777Opt:
 		return o.match
+	case *btmOpt: // 4.50: l'identificativo è scritto nella memoria (0x3F70)
+		return true
 	}
 	switch m.Fam.(type) {
 	case rdtyFam, uvb5Fam, bft1Fam, rt22Fam, uv3rFam, tytFam:
@@ -2130,8 +2206,14 @@ func (a *App) startIdentify(req *identReq, auto bool) (*cableJob, error) {
 	b := make([]byte, 6)
 	_, _ = rand.Read(b)
 	ctx, cancel := context.WithCancel(context.Background())
-	j := &cableJob{ID: hex.EncodeToString(b), Op: "identify", State: "running", cancel: cancel, started: time.Now(), Notes: []string{}, Log: []string{}, Auto: auto}
+	// 4.50: una ricerca si può interrompere fin dal primo istante (CanStop)
+	j := &cableJob{ID: hex.EncodeToString(b), Op: "identify", State: "running", cancel: cancel, started: time.Now(), Notes: []string{}, Log: []string{}, Auto: auto, CanStop: true}
 	ctx = context.WithValue(ctx, identAnswerKey{}, func() { j.answered.Store(true) })
+	// (non per «USB»: senza radio collegate nessun dispositivo si apre, ed è il
+	// caso normale di «nessuna radio riconosciuta»)
+	if !auto && !strings.EqualFold(strings.TrimSpace(req.Port), "USB") {
+		ctx = context.WithValue(ctx, identOpenKey{}, &identOpenStat{})
+	}
 	a.mu.Lock()
 	if a.job != nil && a.job.isRunning() {
 		a.mu.Unlock()

@@ -6436,3 +6436,58 @@ d5d8bc82	Radio sans écran : les canaux n'ont pas de nom. Tirée du programme du
 3e70b19d	RT22 MAX
 9385ed70	Retevis RT7
 cb7313ef	Retevis RT22MAX
+000f0c75	Poste mobile. {0}
+768fddca	Poste mobile. Non testé sur une vraie radio : d'abord la lecture seule.
+2ee42f97	Poste mobile : branchez le câble de programmation, puis allumez la radio. 200 canaux (1-200) ; les gammes de fréquences dépendent de la limite de bande définie dans la radio. Le blocage sur canal occupé des canaux est conservé. Pilote de CHIRP (expérimental), testé avec une radio simulée : d'abord la lecture seule.
+95a0d879	La limite de bande de la radio est différente de celle du fichier : certains canaux pourraient ne pas fonctionner.
+72c33392	Poste mobile : branchez le câble de programmation sur la prise du microphone ou sur celle à l'arrière (selon le modèle), puis allumez la radio.
+5f1a0071	Les gammes de fréquences sont celles définies dans la radio. Le brouilleur, le blocage sur canal occupé, le PTT ID, la signalisation et le silence du haut-parleur des canaux sont conservés. Pilote de CHIRP (expérimental), testé avec une radio simulée : d'abord la lecture seule.
+5b5bf43c	200 canaux avec noms de 6 caractères.
+f2d86c02	200 canaux avec noms de 8 caractères.
+fcc83e25	200 canaux avec noms de 7 caractères.
+dd0d1f0a	256 canaux avec noms de 7 caractères.
+87e9dcf9	La radio se présente comme un autre modèle de la famille : l'onglet se choisit à la main.
+cc89c73f	Comme dans CHIRP : hors des fréquences GMRS l'émission est coupée, sur les canaux des relais seulement simplex ou +5 MHz, sur les canaux à 462 MHz entre les relais faible puissance.
+df9fc81d	{0}{1} Comme dans CHIRP : sur les fréquences GMRS à 467 MHz l'émission est coupée, sur les canaux des relais seulement simplex ou +5 MHz.
+325f7bba	Comme dans CHIRP : les canaux 1-30 sont ceux du GMRS avec leurs règles (1-7 faible puissance, 8-14 réception seule, 23-30 relais à +5 MHz) ; les autres canaux sont en réception seule.
+9f88fa5a	{0}200 canaux (0-199) ; les noms n'existent que si la radio est réglée sur 100 canaux avec nom (dans ce cas les canaux à partir de 100 n'existent pas et la radio les refuse). {1} Tonalité en émission, même tonalité ou même code DCS dans les deux sens ; décalages de relais jusqu'à 69,95 MHz. Commandes du pilote de CHIRP, testées avec une radio simulée.
+60e9a2af	{0}1000 canaux (0-999) : la lecture complète prend quelques minutes. Tonalité en émission, même tonalité ou même code DCS dans les deux sens ; décalages de relais jusqu'à 99,95 MHz, au-delà on utilise la fréquence d'émission séparée ; FM, FM étroite et AM (bande aviation). Le port est le port PC sur le corps de la radio (pas celui de la façade). {1}
+9dee1ad0	Gamme 136-174 MHz (144-146 MHz sur la version E).
+b5cf7e90	Gamme UHF selon la version (438-490 MHz pour la A, 430-440 MHz pour la E).
+b2662247	En attente de la libération du port
+5df6fa5a	{0}. Débranchez et rebranchez le câble ou essayez une autre prise USB (de préférence sans hub), puis relancez la recherche
+d589805b	WACCOM
+7d6dc3ba	MINI-8900
+c2c7ba6d	Juentai JT-6188 Plus
+e166aedd	JT-6188 Plus
+8be78bf1	Jetstream JT2705M
+0ec61782	Juentai JT-6188 Mini
+a6d4f452	JT-6188 Mini
+77fd3ee9	Sainsonic GT-890
+186ec74e	Zastone MP-300
+e0e0ae51	Surecom S-KT8900D
+46d6480a	Radioddity QB25
+a48c0931	OTG Radio v1
+40babe64	KT-980 Plus
+367b1a3c	KT-980PLUS
+3e13ff27	GMRS-20V2
+585143d7	GMRS-50X1
+59604ff4	GMRS-50V2
+a38cf155	AT-778UV VOX
+f029e43b	778UV VOX
+2b45f728	RT95 VOX
+771f5d5c	CRT
+9bafeaca	Micron UV
+a5326d9e	Micron UV V2
+69ef4f5c	Midland
+188b244e	Yedro
+3d48aa9f	YC-M04VUS
+d1c813a0	ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-
+92b9a20f	MICRON
+593a9b8d	MICRONP
+b5293a05	Kenwood TM-271A / TM-271E
+3ccb87c1	Kenwood TM-281A / TM-281E
+cdc64aad	Kenwood TM-471A / TM-471E
+93b6c7cd	Kenwood TM-V71A / TM-V71E
+6c9ccca5	Kenwood TM-D710A / TM-D710E
+26d8ebf5	Kenwood TM-D710GA / TM-D710GE

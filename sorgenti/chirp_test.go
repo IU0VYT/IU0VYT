@@ -111,10 +111,16 @@ var chirpTestImage = map[string]string{
 	"tdr-tdm11-16v095": "TIDRADIO_TD-M11_16_PMR.img",
 	"tdr-tdm11-16":     "TIDRADIO_TD-M11_16_PMR.img", // 4.41
 	"tdr-tdm11-22":     "TIDRADIO_TD-M11_22_FRS.img",
-	"bt-gmrsv1":        "BTECH_GMRS-V1.img",
-	"bt-gmrsv2":        "BTECH_GMRS-V2.img",
-	"bt-mursv1":        "BTECH_MURS-V1.img",
-	"bt-mursv2":        "BTECH_MURS-V2.img",
+	// 4.50: famiglia AnyTone AT-778UV (i modelli con il VOX hanno i nomi di 6 caratteri)
+	"yed-ycm04vus": "AnyTone_778UV.img", "at-778uvvox": "AnyTone_778UV.img", "rt-rt95vox": "Retevis_RT95.img", "crt-micronuvv2": "CRT_Micron_UV.img",
+	// 4.50: veicolari di btech.py senza un'immagine propria (stessa memoria)
+	"bt-uv2501": "BTECH_UV-5001.img", "qyt-ktuv980": "WACCOM_MINI-8900.img", "qyt-kt8900": "WACCOM_MINI-8900.img",
+	"luiton-lt588uv": "WACCOM_MINI-8900.img", "qyt-kt8900r": "BTECH_UV-2501+220.img",
+	"qyt-kt5800": "QYT_KT8900D.img", "qyt-kt980plus": "QYT_KT8900D.img", "rdty-db25g": "QYT_KT8900D.img",
+	"bt-gmrsv1": "BTECH_GMRS-V1.img",
+	"bt-gmrsv2": "BTECH_GMRS-V2.img",
+	"bt-mursv1": "BTECH_MURS-V1.img",
+	"bt-mursv2": "BTECH_MURS-V2.img",
 	// 4.15: immagini con la variante nel nome
 	"ys-ft1d": "Yaesu_FT-1D_R.img", "ys-ft2d": "Yaesu_FT2D_R.img", "ys-ft2dv2": "Yaesu_FT2D_R.img",
 	"ys-ft3d": "Yaesu_FT3D_R.img", "ys-ft5d": "Yaesu_FT5D_R.img",

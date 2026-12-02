@@ -13,6 +13,10 @@ package main
 
 // 4.17: palmari Kenwood che si programmano con i comandi del PC, un canale per
 // volta (in CHIRP «live mode»): TH-F6A, TH-F7E, TH-G71, TH-D7 / TH-D7G, TH-K2.
+// 4.50: le veicolari TM-271 / TM-281 / TM-471 (comandi della TH-K2 con il numero
+// del canale a tre cifre) e TM-D710 / TM-D710G / TM-V71 («ME nnn» con 16 campi:
+// numero, frequenza(10), passo, spostamento, inverso, tono, CTCSS, DCS, n. tono,
+// n. CTCSS, n. DCS, scostamento(8), modo, frequenza di trasmissione(10), 0, escluso).
 //
 // La radio accesa normalmente, col cavo PG-4Y (o equivalente) e la porta del PC
 // a 9600 baud 8N1, risponde a righe chiuse da CR:
@@ -63,7 +67,12 @@ const (
 	kwlG71
 	kwlD7
 	kwlK2
+	kwlTM271 // 4.50: TM-271, TM-281, TM-471 (come la TH-K2, numero del canale a tre cifre)
+	kwlD710  // 4.50: TM-D710, TM-D710G, TM-V71
 )
+
+// kwlD710Tx: campo con la frequenza di trasmissione separata (TM-D710 / TM-V71)
+const kwlD710Tx = 13
 
 // posizione dei campi nel testo del canale (-1: il campo non c'è)
 type kwlIdx struct {
@@ -76,11 +85,16 @@ type kwlIdx struct {
 }
 
 var kwlIdxs = map[int]*kwlIdx{
-	kwlF6:  {n: 15, num: 1, freq: 2, step: 3, shift: 4, rev: 5, tone: 6, ctcss: 7, dcs: 8, tcode: 9, ccode: 10, dcode: 11, offs: 12, mode: 13, lock: 14, numW: 3, freqW: 11, offsW: 9, codeW: 2},
-	kwlG71: {n: 15, num: 2, freq: 3, step: 4, shift: 5, rev: 6, tone: 7, ctcss: 8, dcs: -1, tcode: 10, ccode: 12, dcode: -1, offs: 13, mode: -1, lock: 14, numW: 3, freqW: 11, offsW: 9, codeW: 2, codeB: 1},
-	kwlD7:  {n: 16, num: 2, freq: 3, step: 4, shift: 5, rev: 6, tone: 7, ctcss: 8, dcs: -1, tcode: 10, ccode: 12, dcode: -1, offs: 13, mode: 14, lock: 15, numW: 3, freqW: 11, offsW: 9, codeW: 2, codeB: 1},
-	kwlK2:  {n: 17, num: 0, freq: 1, step: 2, shift: 3, rev: 4, tone: 5, ctcss: 6, dcs: 7, tcode: 8, ccode: 9, dcode: 10, offs: 11, mode: 12, lock: 16, numW: 2, freqW: 10, offsW: 8, codeW: 2},
+	kwlF6:    {n: 15, num: 1, freq: 2, step: 3, shift: 4, rev: 5, tone: 6, ctcss: 7, dcs: 8, tcode: 9, ccode: 10, dcode: 11, offs: 12, mode: 13, lock: 14, numW: 3, freqW: 11, offsW: 9, codeW: 2},
+	kwlG71:   {n: 15, num: 2, freq: 3, step: 4, shift: 5, rev: 6, tone: 7, ctcss: 8, dcs: -1, tcode: 10, ccode: 12, dcode: -1, offs: 13, mode: -1, lock: 14, numW: 3, freqW: 11, offsW: 9, codeW: 2, codeB: 1},
+	kwlD7:    {n: 16, num: 2, freq: 3, step: 4, shift: 5, rev: 6, tone: 7, ctcss: 8, dcs: -1, tcode: 10, ccode: 12, dcode: -1, offs: 13, mode: 14, lock: 15, numW: 3, freqW: 11, offsW: 9, codeW: 2, codeB: 1},
+	kwlK2:    {n: 17, num: 0, freq: 1, step: 2, shift: 3, rev: 4, tone: 5, ctcss: 6, dcs: 7, tcode: 8, ccode: 9, dcode: 10, offs: 11, mode: 12, lock: 16, numW: 2, freqW: 10, offsW: 8, codeW: 2},
+	kwlTM271: {n: 17, num: 0, freq: 1, step: 2, shift: 3, rev: 4, tone: 5, ctcss: 6, dcs: 7, tcode: 8, ccode: 9, dcode: 10, offs: 11, mode: 12, lock: 16, numW: 3, freqW: 10, offsW: 8, codeW: 2},
+	kwlD710:  {n: 16, num: 0, freq: 1, step: 2, shift: 3, rev: 4, tone: 5, ctcss: 6, dcs: 7, tcode: 8, ccode: 9, dcode: 10, offs: 11, mode: 12, lock: 15, numW: 3, freqW: 10, offsW: 8, codeW: 2},
 }
+
+// me: comandi «ME» e «MN» (TH-K2 e le veicolari), invece di «MR» / «MW» / «MNA»
+func (o *kwlOpt) me() bool { return o.kind == kwlK2 || o.kind == kwlTM271 || o.kind == kwlD710 }
 
 type kwlOpt struct {
 	id      string // risposta al comando ID
@@ -103,11 +117,16 @@ var kwlOldTones = []int{670, 693, 719, 744, 770, 797, 825, 854, 885, 915, 948, 9
 
 var kwlStepsF6 = []int{5000, 6250, 8333, 9000, 10000, 12500, 15000, 20000, 25000, 30000, 50000, 100000}
 var kwlStepsOld = []int{5000, 6250, 10000, 12500, 15000, 20000, 25000, 30000, 50000, 100000}
+var kwlStepsD710 = []int{5000, 6250, 8333, 10000, 12500, 15000, 20000, 25000, 30000, 50000, 100000}
 
 const (
 	kwlCharsF6 = " !\"#$%&'()*+-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
 	kwlCharsG7 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-/ "
 	kwlCharsD7 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz 1234567890/.-+*)('&%$#!~}|{"
+	// TM-D710: ASCII stampabile senza la virgola (separa i campi dei comandi);
+	// TM-V71: lo stesso senza le minuscole
+	kwlCharsD710 = " !\"#$%&'()*+-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
+	kwlCharsV71  = " !\"#$%&'()*+-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`{|}~"
 )
 
 func init() {
@@ -150,6 +169,36 @@ func init() {
 			how+"100 canali (0-99); i nomi ci sono solo se la radio è impostata a 50 canali con nome (in quel caso i canali da 50 "+
 				"in su non esistono e la radio li rifiuta). Subtono in trasmissione, subtono o codice DCS uguale nei due versi; ponti "+
 				"fino a 69,95 MHz di scostamento. Comandi del driver di CHIRP, provati con una radio simulata."),
+	)
+	// 4.50: veicolari Kenwood con gli stessi comandi (driver kenwood_live.py di CHIRP)
+	tmNote := func(band string) string {
+		return how + "200 canali (0-199); i nomi ci sono solo se la radio è impostata a 100 canali con nome (in quel caso i canali da 100 " +
+			"in su non esistono e la radio li rifiuta). " + band + " Subtono in trasmissione, subtono o codice DCS uguale nei due versi; " +
+			"ponti fino a 69,95 MHz di scostamento. Comandi del driver di CHIRP, provati con una radio simulata."
+	}
+	tm := func(id, model, name string, bands []band, band string) *genModel {
+		m := mk(id, model, name, 200, 6, kwlCharsG7, bands, true, dtcsCodes,
+			kwlOpt{id: model, kind: kwlTM271, tones: kwlTones, maxOffs: 69950000, bauds: all}, tmNote(band))
+		m.Powers = []genPower{{"Unica", 50, 0}}
+		return m
+	}
+	d710note := how + "1000 canali (0-999): la lettura completa richiede alcuni minuti. Subtono in trasmissione, subtono o codice DCS uguale " +
+		"nei due versi; ponti fino a 99,95 MHz di scostamento, oltre si usa la frequenza di trasmissione separata; FM, FM stretta e AM " +
+		"(banda aerea). La porta è quella del PC sul corpo della radio (non quella del frontalino). " + keep
+	d710bands := []band{{118000000, 524000000}, {800000000, 1300000000}}
+	d710 := func(id, model, name, charset string) *genModel {
+		m := mk(id, model, name, 1000, 8, charset, d710bands, true, dtcsCodes,
+			kwlOpt{id: model, kind: kwlD710, tones: kwlTones, steps: kwlStepsD710, maxOffs: 99950000, split: true, bauds: all}, d710note)
+		m.Powers = []genPower{{"Unica", 50, 0}}
+		return m
+	}
+	genRegister(
+		tm("kw-tm271", "TM-271", "Kenwood TM-271A / TM-271E", []band{{136000000, 174000000}}, "Gamma 136-174 MHz (144-146 MHz sulla versione E)."),
+		tm("kw-tm281", "TM-281", "Kenwood TM-281A / TM-281E", []band{{136000000, 174000000}}, "Gamma 136-174 MHz (144-146 MHz sulla versione E)."),
+		tm("kw-tm471", "TM-471", "Kenwood TM-471A / TM-471E", []band{{400000000, 490000000}}, "Gamma UHF secondo la versione (438-490 MHz la A, 430-440 MHz la E)."),
+		d710("kw-tmv71", "TM-V71", "Kenwood TM-V71A / TM-V71E", kwlCharsV71),
+		d710("kw-tmd710", "TM-D710", "Kenwood TM-D710A / TM-D710E", kwlCharsD710),
+		d710("kw-tmd710g", "TM-D710G", "Kenwood TM-D710GA / TM-D710GE", kwlCharsD710),
 	)
 }
 
@@ -250,6 +299,12 @@ func (f kwlFam) Get(m *genModel, img []byte, i int) *Chan {
 			c.Tx = tx
 		}
 	}
+	// TM-D710 / TM-V71: la frequenza di trasmissione separata è un campo del canale
+	if o.kind == kwlD710 {
+		if tx := kwlInt(fl[kwlD710Tx]); tx > 0 {
+			c.Tx = tx
+		}
+	}
 	tone := func(k int) string {
 		n := kwlNum(fl[k]) - ix.codeB
 		if n < 0 || n >= len(o.tones) {
@@ -271,8 +326,8 @@ func (f kwlFam) Get(m *genModel, img []byte, i int) *Chan {
 	case kwlInt(fl[ix.tone]) != 0:
 		c.TxTone = tone(ix.tcode)
 	}
-	if o.kind == kwlK2 {
-		c.Narrow = kwlInt(fl[ix.mode]) == 1
+	if o.me() {
+		c.Narrow = kwlInt(fl[ix.mode]) == 1 // TM-D710: 0 FM, 1 FM stretta, 2 AM
 	}
 	c.Scan = kwlInt(fl[ix.lock]) != 1
 	var sb strings.Builder
@@ -424,8 +479,10 @@ func (f kwlFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 	switch o.kind {
 	case kwlG71, kwlD7:
 		fl[9], fl[11] = "", ""
-	case kwlK2:
+	case kwlK2, kwlTM271:
 		fl[14] = "0000000000"
+	case kwlD710:
+		fl[kwlD710Tx] = "0000000000"
 	}
 	if old != nil {
 		copy(fl, old[:ix.n])
@@ -444,7 +501,7 @@ func (f kwlFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 		}
 		fl[k] = fmt.Sprintf("%0*d", w, v)
 	}
-	if o.kind != kwlK2 {
+	if !o.me() {
 		fl[0] = "0"
 		if o.kind != kwlF6 {
 			fl[1] = "0"
@@ -489,6 +546,11 @@ func (f kwlFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 			set(ix.shift, 2, 1, 10)
 		}
 		set(ix.offs, ad, ix.offsW, 10)
+	case o.kind == kwlD710:
+		// come il driver di CHIRP: nessuno spostamento, scostamento a zero e la
+		// frequenza di trasmissione nel suo campo
+		set(ix.shift, 0, 1, 10)
+		set(ix.offs, 0, ix.offsW, 10)
 	case o.split:
 		set(ix.shift, 0, 1, 10)
 		set(ix.offs, kwlInt(fl[ix.offs]), ix.offsW, 10)
@@ -518,8 +580,24 @@ func (f kwlFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 		if oldCh == nil || oldCh.Rx != c.Rx {
 			set(ix.mode, b2i(icx90Mode(c.Rx) == 2), 1, 10) // 0 FM, 1 AM
 		}
-	case kwlK2:
+	case kwlK2, kwlTM271:
 		set(ix.mode, b2i(c.Narrow), 1, 10)
+	case kwlD710:
+		isSplit := d != 0 && !(ad <= o.maxOffs && ad%50000 == 0)
+		tx := int64(0)
+		if isSplit {
+			tx = c.Tx
+		}
+		set(kwlD710Tx, tx, 10, 10)
+		cur := kwlInt(fl[ix.mode])
+		switch {
+		case c.Narrow:
+			set(ix.mode, 1, 1, 10)
+		case oldCh == nil || oldCh.Rx != c.Rx:
+			set(ix.mode, b2i(icx90Mode(c.Rx) == 2)*2, 1, 10) // la banda aerea è in AM
+		case cur == 1:
+			set(ix.mode, 0, 1, 10)
+		}
 	}
 	set(ix.lock, b2i(!c.Scan), 1, 10)
 	spec := strings.Join(fl, ",")
@@ -558,6 +636,8 @@ func kwlCmds(o *kwlOpt, n int) (get, name, split string) {
 		return fmt.Sprintf("MR 0,%03d", n), fmt.Sprintf("MNA %03d", n), fmt.Sprintf("MR 1,%03d", n)
 	case kwlK2:
 		return fmt.Sprintf("ME %02d", n), fmt.Sprintf("MN %02d", n), ""
+	case kwlTM271, kwlD710:
+		return fmt.Sprintf("ME %03d", n), fmt.Sprintf("MN %03d", n), ""
 	}
 	return fmt.Sprintf("MR 0,0,%03d", n), fmt.Sprintf("MNA 0,%03d", n), fmt.Sprintf("MR 0,1,%03d", n)
 }
@@ -694,7 +774,7 @@ func (s *kwlSess) readAll(m *genModel, prog Progress, what string) ([]byte, erro
 				}
 			}
 		}
-		if s.o.split && kwlInt(fl[ix.shift]) == 0 {
+		if s.o.split && split != "" && kwlInt(fl[ix.shift]) == 0 {
 			sr, err := s.line(split)
 			if err != nil {
 				return nil, genFail("Lettura", err)
@@ -766,7 +846,7 @@ func (f kwlFam) Upload(ctx context.Context, m *genModel, port string, img []byte
 		prog(k, len(todo), "Scrittura…")
 		get, name, split := kwlCmds(s.o, i)
 		erase := "MW" + get[2:]
-		if s.o.kind == kwlK2 {
+		if s.o.me() {
 			erase = get + ","
 		}
 		was, now := f.rec(cur, i), f.rec(img, i)
@@ -787,7 +867,7 @@ func (f kwlFam) Upload(ctx context.Context, m *genModel, port string, img []byte
 			}
 		}
 		write := "MW "
-		if s.o.kind == kwlK2 {
+		if s.o.me() {
 			write = "ME "
 		}
 		if err := send(write + kwlText(now[kwlSpecAt:kwlSpecAt+kwlSpecLen])); err != nil {
@@ -799,8 +879,8 @@ func (f kwlFam) Upload(ctx context.Context, m *genModel, port string, img []byte
 			if err != nil {
 				return "", genFail("Scrittura", err)
 			}
-			// TH-K2 a 100 canali: i nomi non ci sono e la radio li rifiuta
-			if kwlRefused(r) && s.o.kind != kwlK2 {
+			// TH-K2 a 100 canali (TM-271 a 200): i nomi non ci sono e la radio li rifiuta
+			if kwlRefused(r) && s.o.kind != kwlK2 && s.o.kind != kwlTM271 {
 				return "", rErr("la radio ha rifiutato la scrittura (%q)", name)
 			}
 		}
