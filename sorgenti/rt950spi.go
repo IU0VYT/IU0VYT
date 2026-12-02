@@ -42,8 +42,10 @@ const (
 	spiSize     = spiBlock * spiBlocks // 4 MiB
 	spiBaud0    = 38400                // velocità con cui la radio parte e a cui torna dopo 5 s di silenzio
 	spiBaudFast = 115200
-	spiWait     = 5 * time.Second
 )
+
+// attesa di una risposta (una variabile solo per le prove)
+var spiWait = 5 * time.Second
 
 // spiSum: somma (8 bit) dei quattro byte dell'indirizzo e dei dati
 func spiSum(addr, data []byte) byte {

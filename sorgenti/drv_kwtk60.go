@@ -77,6 +77,15 @@ const (
 
 var kwtkPowers = []genPower{{"Bassa 1 W", 1, 2}, {"Alta 5 W", 5, 0}}
 
+// kwtkPowersFor (4.51): le veicolari (sigla «M…») hanno gli stessi due livelli,
+// ma non i watt dei palmari
+func kwtkPowersFor(typ string) []genPower {
+	if strings.HasPrefix(typ, "M") {
+		return []genPower{{"Bassa", 0, 2}, {"Alta", 0, 0}}
+	}
+	return kwtkPowers
+}
+
 const kwtkHow = "Radio professionale: si programma col cavo di programmazione Kenwood, accendendo la radio dopo aver collegato il cavo. " +
 	"La versione della radio (banda e numero dei canali) si legge dalla sua memoria; i limiti di frequenza sono quelli del " +
 	"costruttore allargati del 4%, come in CHIRP. "
@@ -144,7 +153,7 @@ func init() {
 		n := kwtkSlots(vars)
 		return &genModel{ID: id, Vendor: "Kenwood", Model: model, RClass: class, Name: "Kenwood " + model,
 			Slots: n, First: 1, NameMax: 8, Charset: "ABCDEFGHIJKLMNOPQRSTUVWXYZ 1234567890_-*()/\\+=",
-			Powers: kwtkPowers, Bands: kwtkBands(vars), Narrow: true, HasScan: true, DCS: dtcsCodes, Baud: 9600,
+			Powers: kwtkPowersFor(typ), Bands: kwtkBands(vars), Narrow: true, HasScan: true, DCS: dtcsCodes, Baud: 9600,
 			Fam: kw60gFam{}, Opt: &kwtkOpt{typ: typ, vars: vars, ro52: class == "TK260G_Radios"},
 			Notes: "Canali con nomi di 8 caratteri. " + kwtkHow + "Gruppo del canale, compander, blocco del " +
 				"canale occupato e «beat shift» si conservano; i canali nuovi vanno nel gruppo 1. A ogni modifica dei canali le " +
@@ -161,6 +170,13 @@ func init() {
 		g("kw-tk372g", "TK-372G", "TK372G_Radios", "P3720"),
 		g("kw-tk378g", "TK-378G", "TK378G_Radios", "P3780"),
 		g("kw-tk388g", "TK-388G", "TK388G_Radios", "P3880"),
+		// 4.51: le veicolari della serie
+		g("kw-tk760g", "TK-760G", "TK760G_Radios", "M7600"),
+		g("kw-tk762g", "TK-762G", "TK762G_Radios", "M7620"),
+		g("kw-tk768g", "TK-768G", "TK768G_Radios", "M7680"),
+		g("kw-tk860g", "TK-860G", "TK860G_Radios", "M8600"),
+		g("kw-tk862g", "TK-862G", "TK862G_Radios", "M8620"),
+		g("kw-tk868g", "TK-868G", "TK868G_Radios", "M8680"),
 	)
 }
 

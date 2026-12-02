@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANAIS, REPETIDORES E FIRMWARE DOS RÁDIOS TRANSCETORES
 =====================================================================
-Versão 4.50.0 - um só ficheiro executável, sem instalação, interface em 13 línguas.
+Versão 4.51.0 - um só ficheiro executável, sem instalação, interface em 13 línguas.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sítio web: https://iu0vyt.github.io/IU0VYT/
 Código-fonte e versões: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,20 @@ QUALQUER GARANTIA): ver LICENSE.txt e AUTORES_E_LICENCAS.txt.
 Esta é a tradução portuguesa de LEGGIMI.txt (o original italiano é o texto de
 referência). As novidades das versões anteriores estão no CHANGELOG.txt italiano da
 pasta principal (CHANGELOG.txt aqui contém a entrada 4.13 traduzida).
+Novidades da 4.51.0:
+- Móveis Kenwood: TK-760G, TK-762G, TK-768G, TK-860G, TK-862G, TK-868G (canais e 24
+  definições) e TK-7102, TK-8102, TK-7108, TK-8108 (canais e 8 definições), com os
+  controladores do CHIRP
+- Radtel RT-950 Pro com Ferrite: 34 definições lidas e escritas (o rádio verifica-as); o
+  ficheiro de atualização .ffw abre-se na janela do firmware, com a assinatura do autor
+  e as impressões verificadas
+- Palavra-passe de programação: no Baofeng DM-32UV já não impede a leitura nem a
+  escrita; na família Radioddity GM-30 o programa tenta prosseguir e só para se for o
+  rádio a não avançar
+- Apenas nas versões de teste: para o RT-950 Pro, restauro da cópia completa da memória
+  e escrita das partes do Ferrite: funções experimentais, ainda não testadas num rádio
+  real
+- Galeria: 747 modelos de 58 marcas (697 com canais, 637 com definições).
 Novidades da 4.50.0:
 - «Identificar» com uma porta que não abre: a pesquisa para de imediato e indica o
   motivo. Antes percorria todas as tentativas num instante e terminava com «Nenhum rádio

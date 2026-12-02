@@ -7,6 +7,22 @@ vollständige Geschichte der früheren Versionen (1.0 - 4.12) steht im italienis
 Original CHANGELOG.txt im Hauptordner des Pakets; die wichtigsten Neuerungen jeder
 Version sind auch in LIESMICH.txt zusammengefasst.
 
+4.51.0 (02.12.2026)
+-------------------
+- Kenwood-Mobilgeräte: TK-760G, TK-762G, TK-768G, TK-860G, TK-862G, TK-868G (Kanäle und
+  24 Einstellungen) sowie TK-7102, TK-8102, TK-7108, TK-8108 (Kanäle und 8
+  Einstellungen), mit den CHIRP-Treibern
+- Radtel RT-950 Pro mit Ferrite: 34 Einstellungen werden gelesen und geschrieben (das
+  Funkgerät prüft sie); die Update-Datei .ffw lässt sich im Firmware-Fenster öffnen,
+  Signatur des Autors und Prüfsummen werden kontrolliert
+- Programmierpasswort: beim Baofeng DM-32UV hält es Lesen und Schreiben nicht mehr auf;
+  bei der Radioddity-GM-30-Familie versucht das Programm fortzufahren und stoppt nur,
+  wenn das Funkgerät selbst nicht weitermacht
+- Nur in Testversionen: für das RT-950 Pro: Wiederherstellen der vollständigen
+  Speicherkopie und Schreiben der Ferrite-Teile: experimentelle Funktionen, noch nicht
+  an einem echten Funkgerät erprobt
+- Galerie: 747 Modelle von 58 Marken (697 mit Kanälen, 637 mit Einstellungen).
+
 4.50.0 (02.12.2026)
 -------------------
 - „Identifizieren“ mit einem Anschluss, der sich nicht öffnen lässt: die Suche bricht

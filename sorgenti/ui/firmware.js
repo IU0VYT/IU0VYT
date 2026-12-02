@@ -91,7 +91,7 @@ const Firmware = {
       return [...seen].map(([id, name]) => ({ id, name }));
     };
     const bfModels = fwModels('bf');
-    let fw = null, running = false, timer = null, identified = null, settings = {};
+    let fw = null, running = false, timer = null, identified = null, settings = {}, rt950exp = false;
     const kind = () => (fw && fw.kind) || expect || '';
     const radioName = () => (radioKind && App.defs[radioKind] && App.defs[radioKind].name) || TARGET[expect] || 'questa radio';
     const m = openModal(`<div class="dialog mid fwdlg"><header>⬆ Aggiornamento del firmware${expect ? ' — ' + esc(TARGET[expect]) : ''}</header><div class="body">
@@ -118,7 +118,11 @@ const Firmware = {
             <button class="btn" data-refresh title="Cerca di nuovo le porte">🔄 Aggiorna</button></div>
           <div data-fullcopy class="fwbox" style="display:none"><b>Radtel RT-950 Pro: copia intera della memoria.</b>
             Salva in un file tutta la memoria della radio (4 MiB), taratura compresa: serve per tornare al firmware di Radtel dopo aver provato un firmware non originale. Non scrive niente nella radio.
-            <div style="margin-top:6px"><button class="btn" data-fcbtn disabled>💾 Copia intera della memoria (4 MiB)…</button></div></div>
+            <div style="margin-top:6px"><button class="btn" data-fcbtn disabled>💾 Copia intera della memoria (4 MiB)…</button></div>
+            <div data-rt950exp style="display:none;margin-top:8px;border-top:1px dashed #b60;padding-top:6px"><b>⚠ Funzioni sperimentali (solo nelle versioni di prova): non ancora provate su una radio vera.</b>
+              Scrivono direttamente nella memoria della radio: usale solo se sai che cosa stai facendo.
+              <div style="margin-top:6px"><button class="btn" data-frbtn disabled>♻ Ripristina una copia intera della memoria…</button>
+                <button class="btn" data-fpbtn disabled>🧩 Ferrite: scrivi le parti del file .ffw…</button></div></div></div>
         </div>
         <div data-panel="anc" style="display:none">
           <div class="row radiolist"><label class="l">Stato della radio</label><div>
@@ -352,6 +356,9 @@ const Firmware = {
       $('[data-ident]', el).disabled = !sel.value || running || k === 'dm1701' || k === 'sgl';
       $('[data-fullcopy]', el).style.display = k === 'bj9000' ? '' : 'none';
       $('[data-fcbtn]', el).disabled = !sel.value || running;
+      $('[data-rt950exp]', el).style.display = rt950exp ? '' : 'none';
+      $('[data-frbtn]', el).disabled = !sel.value || running;
+      $('[data-fpbtn]', el).disabled = !sel.value || running || !(fw && fw.ffwParts);
     };
     $$('input,select', el).forEach(x => x.addEventListener('change', refresh));
     // cambiando porta l'esito dell'identificazione precedente non vale più
@@ -409,6 +416,8 @@ const Firmware = {
     const loadPorts = async () => {
       const r = await api('cable/ports', {}, { quiet: true });
       settings = r.settings || {};
+      // 4.51: le funzioni sperimentali della RT-950 Pro compaiono solo in una versione di prova
+      try { rt950exp = !!(await api('fw/info', {}, { quiet: true })).rt950exp; } catch (e) { rt950exp = false; }
       const cur = sel.value || (kind() === 'anc' ? settings.bajPort : kind() === 'rh5' ? settings.k67Port || settings.genPort : settings.genPort) || settings.bajPort;
       sel.innerHTML = r.ports.map(p => `<option value="${esc(p.name)}">${esc(portLabel(p))}</option>`).join('');
       if (r.ports.some(p => p.name === cur)) sel.value = cur;
@@ -487,7 +496,19 @@ const Firmware = {
       const fin = $('[data-final]', el);
       fin.style.display = '';
       $('[data-bar]', el).classList.toggle('err', !ok);
-      if (ok && st.result && st.result.fullCopy) {
+      if (ok && st.result && st.result.fullRestore) {
+        // 4.51 (sperimentale): ripristino della copia intera
+        const fr = st.result.fullRestore;
+        $('[data-bar]', el).style.width = '100%';
+        $('[data-phase]', el).textContent = 'Ripristino completato';
+        fin.innerHTML = '✅ <b>Copia intera riportata nella radio.</b> ' + esc('Blocchi scritti e verificati: ' + fr.written + '; già uguali: ' + fr.same + '.') +
+          '<br><span class="note">' + esc('La memoria che c\'era prima è salvata in: ' + fr.before) + '<br>Ora carica di nuovo nella radio il firmware normale.</span>';
+      } else if (ok && st.result && st.result.ferriteParts) {
+        // 4.51 (sperimentale): parti di Ferrite nella memoria esterna
+        $('[data-bar]', el).style.width = '100%';
+        $('[data-phase]', el).textContent = 'Parti scritte';
+        fin.innerHTML = '✅ <b>Parti di Ferrite scritte e verificate.</b> La radio si riavvia da sola con i suoi testi e il suo logo.';
+      } else if (ok && st.result && st.result.fullCopy) {
         // 4.49: copia intera della memoria della RT-950 Pro (nessun firmware scritto)
         $('[data-bar]', el).style.width = '100%';
         $('[data-phase]', el).textContent = 'Copia completata';
@@ -625,6 +646,68 @@ const Firmware = {
         refresh();
         reportError(e);
       }
+    };
+    // 4.51 (sperimentali, solo nelle versioni di prova): avvio comune dei due lavori
+    const runExp = async (name, req) => {
+      try {
+        running = true;
+        $('[data-setup]', el).style.display = 'none'; $('[data-run]', el).style.display = '';
+        $('[data-final]', el).style.display = 'none';
+        $('[data-bar]', el).classList.remove('err');
+        $('[data-bar]', el).style.width = '0%';
+        $('[data-log]', el).textContent = '';
+        setNotes([]);
+        $('[data-ok]', el).disabled = true;
+        $('[data-no]', el).classList.remove('primary');
+        await api(name, req, { quiet: true });
+        poll(done, tick);
+      } catch (e) {
+        running = false;
+        $('[data-setup]', el).style.display = ''; $('[data-run]', el).style.display = 'none';
+        $('[data-no]', el).textContent = 'Chiudi';
+        refresh();
+        reportError(e);
+      }
+    };
+    $('[data-frbtn]', el).onclick = async () => {
+      if (running || !sel.value) return;
+      let pick;
+      try { pick = await api('fw/fullrestore/pick', {}, { busyText: 'Lettura del file…' }); } catch (e) { reportError(e); return; }
+      if (!pick || !pick.path) return;
+      const c = await chooseDlg('Ripristino della copia intera (sperimentale)',
+        `Stai per riscrivere TUTTA la memoria della Radtel RT-950 Pro collegata a ${sel.value}, taratura di fabbrica compresa, con il file:\n${pick.path}\n` +
+        'La radio deve avere caricato il firmware di servizio «Backup & Restore» di nicsure ed essere accesa.\n' +
+        'Usa SOLO la copia fatta da questa stessa radio: con la copia di un\'altra radio la radio resta starata o non parte.\n' +
+        'Prima di scrivere il programma salva la memoria che c\'è ora; poi scrive solo i blocchi diversi e li rilegge uno per uno. Durante la scrittura non spegnere, non scollegare e non chiudere il programma.\n' +
+        'Funzione non ancora provata su una radio vera: la usi a tuo rischio.',
+        [{ id: 'no', label: 'Annulla', primary: true }, { id: 'ok', label: 'Continua' }]);
+      if (c !== 'ok') return;
+      const typed = await promptDlg('Ripristino della copia intera (sperimentale)', 'Per confermare scrivi ' + pick.word, '');
+      if (typed == null) return;
+      let force = '';
+      const f = await chooseDlg('Ripristino della copia intera (sperimentale)',
+        'Se la taratura di fabbrica della radio è diversa da quella del file, il ripristino si ferma senza scrivere niente (è il segno che la copia non è di questa radio).\n' +
+        'Solo se sei sicuro che la copia è di QUESTA radio e la taratura è stata cambiata da un altro firmware, puoi chiedere di proseguire lo stesso.',
+        [{ id: 'stop', label: 'Fermati se la taratura è diversa', primary: true }, { id: 'force', label: 'Prosegui anche con la taratura diversa…' }]);
+      if (f == null) return;
+      if (f === 'force') {
+        force = await promptDlg('Ripristino della copia intera (sperimentale)', 'Per confermare scrivi ' + pick.forceWord, '');
+        if (force == null) return;
+      }
+      runExp('fw/fullrestore', { port: sel.value, path: pick.path, sha256: pick.sha256, typed, force });
+    };
+    $('[data-fpbtn]', el).onclick = async () => {
+      if (running || !sel.value || !(fw && fw.ffwParts)) return;
+      const c = await chooseDlg('Ferrite: parti del file .ffw (sperimentale)',
+        `Stai per scrivere nella memoria esterna della Radtel RT-950 Pro collegata a ${sel.value} le ${fw.ffwParts} parti del file di aggiornamento di Ferrite (testi, logo, caratteri).\n` +
+        'Prima carica il firmware di Ferrite con «Avvia l\'aggiornamento» e aspetta che la radio sia ripartita con Ferrite: il programma la aspetta fino a 45 secondi.\n' +
+        'Si scrivono solo le zone previste per le parti, mai la taratura; ogni parte viene riletta e confrontata. Durante la scrittura non spegnere e non scollegare.\n' +
+        'Funzione non ancora provata su una radio vera: la usi a tuo rischio.',
+        [{ id: 'no', label: 'Annulla', primary: true }, { id: 'ok', label: 'Continua' }]);
+      if (c !== 'ok') return;
+      const typed = await promptDlg('Ferrite: parti del file .ffw (sperimentale)', 'Per confermare scrivi FERRITE', '');
+      if (typed == null) return;
+      runExp('fw/ferrite/parts', { port: sel.value, typed });
     };
     refresh();
   },

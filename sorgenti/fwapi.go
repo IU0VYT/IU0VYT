@@ -16,6 +16,7 @@ package main
 //   fw/start     aggiornamento (operazione in background: cable/status, cable/cancel)
 
 import (
+	"bytes"
 	"context"
 	"crypto/rand"
 	"encoding/hex"
@@ -38,6 +39,9 @@ type fwSession struct {
 	cands  []fwCandidate
 	img    *fwImage
 	ident  *fwIdent
+	// ffw (4.51): file di aggiornamento di Ferrite da cui viene il firmware scelto
+	// (controllato per intero); le sue parti servono all'installazione completa
+	ffw *ffwFile
 }
 
 type fwIdent struct {
@@ -65,8 +69,14 @@ func (a *App) fwHandlers(mux *http.ServeMux, api func(string, func(*http.Request
 	api("fw/identify", a.apiFwIdentify)
 	api("fw/start", a.apiFwStart)
 	api("fw/fullcopy", a.apiFwFullCopy)
+	// 4.51, sperimentali (solo nelle versioni di prova): ripristino della copia
+	// intera e parti di Ferrite
+	api("fw/fullrestore/pick", a.apiFwRestorePick)
+	api("fw/fullrestore", a.apiFwRestore)
+	api("fw/ferrite/parts", a.apiFwFerriteParts)
 	api("fw/info", func(r *http.Request) (interface{}, error) {
-		return map[string]interface{}{"settings": a.store.Get(), "firmwareDir": a.fwDir(), "backupDir": a.backupDir()}, nil
+		return map[string]interface{}{"settings": a.store.Get(), "firmwareDir": a.fwDir(), "backupDir": a.backupDir(),
+			"rt950exp": a.rt950ExpAllowed()}, nil
 	})
 }
 
@@ -83,6 +93,7 @@ func (a *App) fwResult() (interface{}, error) {
 	}
 	skipped := append([]string{}, exp.skipped...)
 	s.exp = nil
+	s.ffw = exp.ffw
 	cands := exp.found
 	if len(cands) == 0 {
 		msg := "nell'archivio non c'è nessun file firmware riconosciuto (.anc, .BF, .dat, .kdhx, .kdh, .Firmware, .bin della UV-K5 e della RA89, .BIN di TD-H3/TD-H8/RT-730)"
@@ -152,6 +163,12 @@ func (a *App) fwSelect(i int, skipped []string) (interface{}, error) {
 	default:
 		img = analyzeANC(c.Name, c.Where, c.data)
 	}
+	if s.ffw != nil && !bytes.Equal(c.data, s.ffw.BTF) {
+		s.ffw = nil // è stato scelto un altro file dell'archivio
+	}
+	if s.ffw != nil {
+		ffwDescribe(&img.Info, s.ffw)
+	}
 	if img.Info.Valid && s.source == "url" {
 		p := filepath.Join(a.fwDir(), sanitizeName(c.Name))
 		if old, err := os.ReadFile(p); err != nil || hex.EncodeToString(sha(old)) != img.Info.SHA256 {
@@ -195,7 +212,7 @@ func (a *App) apiFwLoad(r *http.Request) (interface{}, error) {
 		if p == "" {
 			var err error
 			if p, err = a.dialog(false, "Scegli il firmware",
-				"Firmware o archivio (*.anc, *.BF, *.dat, *.kdhx, *.kdh, *.Firmware, *.bin, *.zip, *.rar)|*.anc;*.bf;*.dat;*.kdhx;*.kdh;*.firmware;*.btf;*.bin;*.zip;*.rar|Bajeton BJ-8300/BJ-7800 (*.anc)|*.anc|Bajeton BJ-9000 (*.Firmware)|*.firmware;*.btf|Baofeng UV-5RM/5RH (*.BF)|*.bf|Baofeng 5RH Pro (*.dat)|*.dat|Baofeng UV-25 Plus (*.kdhx)|*.kdhx|Baofeng UV-9G (*.kdh)|*.kdh|Quansheng UV-K5/K6/5R Plus (*.bin)|*.bin|Archivi (*.zip, *.rar)|*.zip;*.rar|Tutti i file|*.*", "", ""); err != nil {
+				"Firmware o archivio (*.anc, *.BF, *.dat, *.kdhx, *.kdh, *.Firmware, *.bin, *.zip, *.rar)|*.anc;*.bf;*.dat;*.kdhx;*.kdh;*.firmware;*.btf;*.ffw;*.bin;*.zip;*.rar|Bajeton BJ-8300/BJ-7800 (*.anc)|*.anc|Bajeton BJ-9000 (*.Firmware)|*.firmware;*.btf|Baofeng UV-5RM/5RH (*.BF)|*.bf|Baofeng 5RH Pro (*.dat)|*.dat|Baofeng UV-25 Plus (*.kdhx)|*.kdhx|Baofeng UV-9G (*.kdh)|*.kdh|Quansheng UV-K5/K6/5R Plus (*.bin)|*.bin|Archivi (*.zip, *.rar)|*.zip;*.rar|Tutti i file|*.*", "", ""); err != nil {
 				return nil, err
 			}
 		}

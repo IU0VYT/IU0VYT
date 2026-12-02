@@ -1,11 +1,25 @@
 IU0VYT FLASH - CANALI, PONTI E FIRMWARE DELLE RADIO RICETRASMITTENTI
 ====================================================================
-Versione 4.50.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
+Versione 4.51.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
 Autore: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sito web: https://iu0vyt.github.io/IU0VYT/
 Codice sorgente e rilasci: https://github.com/IU0VYT/IU0VYT
 Licenza: GNU General Public License versione 3 o successiva (software libero, SENZA
 ALCUNA GARANZIA): vedi LICENSE.txt e AUTORI_E_LICENZE.txt.
+Novità della 4.51.0:
+- Veicolari Kenwood: TK-760G, TK-762G, TK-768G, TK-860G, TK-862G, TK-868G
+  (canali e 24 impostazioni) e TK-7102, TK-8102, TK-7108, TK-8108 (canali e 8
+  impostazioni), con i driver di CHIRP
+- Radtel RT-950 Pro con Ferrite: 34 impostazioni lette e scritte (le controlla
+  la radio); il file di aggiornamento .ffw si apre dalla finestra del
+  firmware, con la firma dell'autore e le impronte controllate
+- Password di programmazione: sulla Baofeng DM-32UV non ferma più la lettura
+  né la scrittura; sulla famiglia Radioddity GM-30 il programma prova a
+  proseguire e si ferma solo se è la radio a non andare avanti
+- Solo nelle versioni di prova: per la RT-950 Pro, ripristino della copia
+  intera della memoria e scrittura delle parti di Ferrite: funzioni
+  sperimentali, non ancora provate su una radio vera
+- Galleria: 747 modelli di 58 marche (697 con canali, 637 con impostazioni).
 Novità della 4.50.0:
 - «Identifica» con una porta che non si apre: la ricerca si ferma subito e
   dice il motivo. Prima passava tutti i tentativi in un istante e finiva con

@@ -464,7 +464,7 @@ func (f gm30Fam) Locked(m *genModel, i int, old, want *Chan) error {
 
 // ---------------------------------------------------------------- protocollo
 
-const gm30Timeout = 1500 * time.Millisecond
+var gm30Timeout = 1500 * time.Millisecond // una variabile solo per le prove
 
 type gm30Sess struct {
 	*rawSess
@@ -521,13 +521,20 @@ func (s gm30Sess) start(o *gm30Opt) (map[byte]int, error) {
 	if b, err = s.xfer([]byte("PASSSTA"), 3); err != nil {
 		return nil, err
 	}
-	if !bytes.Equal(b, []byte{0x50, 0, 0}) {
-		return nil, rErr("risposta inattesa a PASSSTA (% X): radio protetta da password?", b)
+	if b[0] != 0x50 {
+		return nil, rErr("risposta inattesa a PASSSTA (% X)", b)
 	}
-	if b, err = s.xfer([]byte("SYSINFO"), 1); err != nil {
-		return nil, err
-	}
-	if b[0] != 0x06 {
+	// 4.51: gli altri due byte dicono se è impostata una password. Il programma non
+	// si ferma più qui: prova a proseguire, e solo se è la radio a non andare avanti
+	// lo dice (con la password come motivo probabile)
+	locked := b[1] != 0 || b[2] != 0
+	if b, err = s.xfer([]byte("SYSINFO"), 1); err != nil || b[0] != 0x06 {
+		if locked && s.ctx.Err() == nil {
+			return nil, rErr("sulla radio è impostata una password di programmazione e la radio non prosegue: toglila con il programma del costruttore")
+		}
+		if err != nil {
+			return nil, err
+		}
 		return nil, rErr("risposta inattesa a SYSINFO (%02X)", b[0])
 	}
 	for _, c := range []struct {

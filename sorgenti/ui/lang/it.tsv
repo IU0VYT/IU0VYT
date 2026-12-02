@@ -647,6 +647,10 @@ bb031a0f	della Retevis RT85 (RT85-Firmware-V1.53.hex)
 08de0a78	Radtel RT-950 Pro: copia intera della memoria.
 16e07b6e	Salva in un file tutta la memoria della radio (4 MiB), taratura compresa: serve per tornare al firmware di Radtel dopo aver provato un firmware non originale. Non scrive niente nella radio.
 82ff2292	💾 Copia intera della memoria (4 MiB)…
+4d645415	⚠ Funzioni sperimentali (solo nelle versioni di prova): non ancora provate su una radio vera.
+f23d9db0	Scrivono direttamente nella memoria della radio: usale solo se sai che cosa stai facendo.
+0600e6e7	♻ Ripristina una copia intera della memoria…
+ff72261e	🧩 Ferrite: scrivi le parti del file .ffw…
 2ff01ba1	Stato della radio
 d3ee40ff	Funziona normalmente
 ff7f6c0e	— viene identificata e portata in modalità aggiornamento
@@ -792,6 +796,18 @@ b1a79c52	nessuna porta trovata: collega il cavo e premi Aggiorna
 327b2df2	✔ Risponde al protocollo {0} su {1} — identificativo «{2}»
 b6b2ef8d	Bajeton BT-11
 21dc9757	Identificazione non riuscita
+13a4c698	Ripristino completato
+7cfdb1e5	Copia intera riportata nella radio.
+c33186b8	Blocchi scritti e verificati:
+a6e8895a	Blocchi scritti e verificati: {0}; già uguali: {1}.
+d1b78088	; già uguali:
+5dfd9424	; già uguali: {0}.
+bbe6d829	La memoria che c'era prima è salvata in:
+2eeb8107	La memoria che c'era prima è salvata in: {0}
+f9d079a5	Ora carica di nuovo nella radio il firmware normale.
+d79ae1b1	Parti scritte
+54a83738	Parti di Ferrite scritte e verificate.
+dd849bc1	La radio si riavvia da sola con i suoi testi e il suo logo.
 394ea44d	Copia completata
 849f09f4	Copia intera della memoria salvata.
 301d8e1b	File:
@@ -830,6 +846,24 @@ dcf24131	Vuoi leggere l'intera memoria (4 MiB) della Radtel RT-950 Pro collegata
 7674e3a7	Prima carica nella radio, da questa finestra, il firmware di servizio «Backup & Restore» di nicsure (rt950pro_flash_backup_restore.btf) e lascia la radio accesa.
 6e69d87d	La copia dura alcuni minuti e non scrive niente nella radio. Alla fine carica di nuovo il firmware normale.
 1ff87fe1	Avvia la copia
+530f46cf	Ripristino della copia intera (sperimentale)
+131432ac	Stai per riscrivere TUTTA la memoria della Radtel RT-950 Pro collegata a {0}, taratura di fabbrica compresa, con il file: {1}
+09909b10	La radio deve avere caricato il firmware di servizio «Backup & Restore» di nicsure ed essere accesa.
+9767594c	Usa SOLO la copia fatta da questa stessa radio: con la copia di un'altra radio la radio resta starata o non parte.
+6f3718ca	Prima di scrivere il programma salva la memoria che c'è ora; poi scrive solo i blocchi diversi e li rilegge uno per uno. Durante la scrittura non spegnere, non scollegare e non chiudere il programma.
+535c03ba	Funzione non ancora provata su una radio vera: la usi a tuo rischio.
+a743d018	Continua
+a0270454	Per confermare scrivi
+b10f53f6	Per confermare scrivi {0}
+4142a80e	Se la taratura di fabbrica della radio è diversa da quella del file, il ripristino si ferma senza scrivere niente (è il segno che la copia non è di questa radio).
+90fef4c4	Solo se sei sicuro che la copia è di QUESTA radio e la taratura è stata cambiata da un altro firmware, puoi chiedere di proseguire lo stesso.
+0d446dd3	Fermati se la taratura è diversa
+a252be3f	Prosegui anche con la taratura diversa…
+8b41f91e	Ferrite: parti del file .ffw (sperimentale)
+9817af40	Stai per scrivere nella memoria esterna della Radtel RT-950 Pro collegata a {0} le {1} parti del file di aggiornamento di Ferrite (testi, logo, caratteri).
+7a6f2fa8	Prima carica il firmware di Ferrite con «Avvia l'aggiornamento» e aspetta che la radio sia ripartita con Ferrite: il programma la aspetta fino a 45 secondi.
+a4bf4cc6	Si scrivono solo le zone previste per le parti, mai la taratura; ogni parte viene riletta e confrontata. Durante la scrittura non spegnere e non scollegare.
+8a4328c3	Per confermare scrivi FERRITE
 f27d056f	Con il CPS della radio salva il codeplug in un file: l'aggiornamento cancella la programmazione.
 636c07f0	Installa il driver «USB Virtual Com Port Driver» (cartella «USB Drivers» del pacchetto: versione x64 per Windows a 64 bit) e il CPS del pacchetto.
 9322d0a7	Spegni la radio. Tieni premuti il
@@ -1458,6 +1492,7 @@ f5d71cd0	l'archivio contiene troppi dati
 161748e9	archivio .rar diviso in più parti (non supportato: unisci le parti o estrai il firmware)
 a00eef65	archivio .rar non leggibile ({0})
 ddfd422e	archivio .zip non leggibile: {0}
+70edffbc	{0} › firmware.btf
 838d8bdd	l'indirizzo deve iniziare con http:// o https://
 27ee16b1	indirizzo non valido
 0c66fe95	è il collegamento a una cartella di Google Drive, che non si può scaricare direttamente: apri la cartella nel browser e copia il collegamento del singolo file (tasto destro › Condividi › Copia link), oppure scarica il file e caricalo dal PC
@@ -2924,8 +2959,6 @@ eb0d5165	risposta alterata dalla radio: {0}
 11013052	la radio si identifica come {0}, non come Baofeng DM-32UV ({1})
 8a6adcfa	PASSSTA
 b8393a59	risposta inattesa a PASSSTA
-dc093a21	sulla radio è impostata una password di lettura: toglila con il programma del costruttore
-580c8885	sulla radio è impostata una password di scrittura: toglila con il programma del costruttore
 e2e767a6	SYSINFO
 0b77059c	la radio ha rifiutato SYSINFO
 ffd01cf3	area della memoria non indicata dalla radio
@@ -2990,10 +3023,11 @@ b212ef93	Firmware della radio: {0}
 fd9f6464	Accendi la radio con il cavo collegato. 99 canali senza nomi, senza potenza e banda per canale (sono impostazioni generali); blocco del canale occupato e scrambler si conservano. Driver di CHIRP (sperimentale).
 1886d1b4	la radio non è entrata in modalità di programmazione: controlla il cavo e la radio, poi riprova
 e9b98dce	Radtel RT-950 Pro (firmware Ferrite)
-987fe2fe	Radtel RT-950 Pro con il firmware libero Ferrite: 4000 canali con nomi fino a 16 caratteri. Cavo di programmazione della radio, 115200 baud, radio accesa. Sperimentale: non ancora provato su una radio vera; prima leggi la radio e conserva la copia. Il programma consegna i canali alla radio, che li controlla e li salva lei: taratura, impostazioni e zone non vengono mai scritte; prima di scrivere il programma rilegge la radio e manda solo i canali cambiati.
+e81f6d3a	Radtel RT-950 Pro con il firmware libero Ferrite: 4000 canali con nomi fino a 16 caratteri. Cavo di programmazione della radio, 115200 baud, radio accesa. Sperimentale: non ancora provato su una radio vera; prima leggi la radio e conserva la copia. Il programma consegna i canali alla radio, che li controlla e li salva lei: taratura e zone non vengono mai scritte; le impostazioni si leggono e, se le cambi, le controlla e le applica la radio; prima di scrivere il programma rilegge la radio e manda solo i canali cambiati.
 cb8d52a4	canale {0}: valori che la radio non accetta
 665b771a	la radio ha rifiutato la scrittura ({0})
 23a23be9	versione della radio sconosciuta ({0})
+7ad0e453	Le impostazioni non sono state scritte: il firmware della radio è di una versione diversa da quella del file. Leggi la radio e modificale di nuovo.
 7d04058b	la radio non ha confermato la scrittura
 f4c6bc85	0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz*+-/@
 f76fe334	Yaesu {0}
@@ -3103,7 +3137,8 @@ ba07b7fa	sui canali GMRS 1-7 e 15-22 della GM-15 Pro TX e RX coincidono
 6c976874	risposta inattesa al comando di lettura ({0})
 797e8a91	ingresso in programmazione rifiutato ({0})
 d0721d0d	la radio si è identificata come {0}, non come {1}: è il modello giusto?
-99383295	risposta inattesa a PASSSTA ({0}): radio protetta da password?
+4d48b9bc	risposta inattesa a PASSSTA ({0})
+123f7e93	sulla radio è impostata una password di programmazione e la radio non prosegue: toglila con il programma del costruttore
 9c9e86c8	risposta inattesa a SYSINFO ({0})
 b24106e0	risposta inattesa all'identificativo ({0})
 dca62a52	Mappa della memoria
@@ -3912,6 +3947,7 @@ dd733ff8	Quansheng TK11
 803313fa	Accendi la radio con il cavo collegato. 999 canali con nome di 16 caratteri (driver di CHIRP della Quansheng TK11). I canali in AM, SSB e CW restano nel loro modo. La radio non permette di disabilitare la trasmissione sul canale. Dopo la scrittura la radio si riavvia.
 9c299967	nome {0}: la radio accetta solo lettere senza accenti
 fe4cfcf0	risposta al collegamento non valida: è una Quansheng TK11?
+66e431eb	Canali senza nome. {0}Blocco del canale occupato, «beat shift», PTT ID e segnalazione dei canali si conservano. Driver di CHIRP (sperimentale).
 7e0d9a2f	Radio DMR collegata via USB in modalità DFU: serve il driver USB del costruttore (pacchetto «DM-1701 CPS», cartella «DM-1701 USB Driver», lo stesso usato dal suo programma: si installa con il pulsante «Installa il driver USB…» della finestra «Leggi dalla radio») oppure il driver generico WinUSB installato con Zadig. Memoria e protocollo come nei programmi liberi dmrconfig e qdmr, confrontati con il codice di dmrconfig. Si modificano frequenze, nomi (16 caratteri), modo (analogico / DMR), potenza, banda, toni e solo ricezione; per i canali DMR color code, slot, contatto e lista dei gruppi restano quelli impostati (i canali DMR nuovi: color code 1, slot 1, senza contatto). Contatti, gruppi, messaggi, rubrica e impostazioni della radio non si toccano. La scrittura cancella e riscrive la memoria dei canali (circa 1 minuto).
 2219008e	TYT MD-UV390 / Retevis RT3S
 1e8c276f	TYT MD-2017 / Retevis RT82
@@ -4211,6 +4247,45 @@ e2df0c79	comando sconosciuto
 eff338f5	handshake errato
 3e1ed72b	F atteso
 c1727e55	SEND atteso
+b786fb78	FERRITE
+96144bf2	file di aggiornamento rifiutato: {0}
+d1f034d4	il file di aggiornamento non ha parti da scrivere nella memoria esterna
+303b2235	la radio usa una disposizione della memoria ({0}, dati in {1}) diversa da quella del file: completa l'aggiornamento con il programma dell'autore di Ferrite
+51181612	Scrittura delle parti…
+328feb53	verifica dopo la scrittura non riuscita
+9586568f	Parti scritte: la radio si riavvia
+cdf0ff50	scrittura delle parti interrotta ({0}: {1}). Il firmware funziona lo stesso, con i testi di riserva; la radio può restare in attesa sulla pagina dell'aggiornamento: lasciala accesa e ripeti l'operazione
+ff327856	per confermare scrivi {0}
+5f2db371	carica prima il file di aggiornamento .ffw di Ferrite
+73aee2d5	Attesa della radio con Ferrite
+99282df6	Scrittura nella radio: non spegnere e non scollegare
+d98b02d7	la taratura di fabbrica
+4959035d	la zona dell'aggiornamento
+38208d15	l'intestazione della disposizione
+0ac10466	il segno di migrazione
+61542fc3	{0}: indirizzo o dimensione non validi
+6c269bfc	{0}: {1} byte, più dei {2} ammessi
+4368cc19	{0}: diretta a una zona che non si scrive mai ({1})
+16a43c16	{0}: l'indirizzo 0x{1} non è l'inizio di un settore
+3042ac6e	{0}: 0x{1}-0x{2} è fuori dalle zone ammesse
+b95ea68f	chiave di controllo della firma non valida
+1a89c981	trusted comment:
+2c86458d	la firma del file non è nel formato atteso
+5fdff755	il file è firmato con una chiave diversa da quella di rilascio dell'autore
+7be2c120	la firma non corrisponde al contenuto: file modificato o rovinato
+448207a2	file di aggiornamento non valido ({0})
+7d241032	file di aggiornamento di un formato più nuovo, che questa versione del programma non conosce ({0})
+21c69776	il file di aggiornamento non è firmato dall'autore: non si usa
+d29a5148	il file di aggiornamento è per un'altra radio ({0})
+4cb7a9fd	il file di aggiornamento chiede una disposizione della memoria che questa versione del programma non conosce ({0})
+ab3b56f6	file di aggiornamento rovinato: l'impronta di «{0}» non corrisponde
+3e435df3	FAIR
+270c902a	RT-950 Pro, firmware non ufficiale Ferrite {0} ({1}), dal file di aggiornamento .ffw dell'autore
+314cb361	File di aggiornamento di Ferrite controllato per intero: firma dell'autore valida, impronte SHA-256 di tutti i file uguali a quelle del manifesto
+46fe09b1	Ferrite non è il firmware di Radtel: al primo avvio cancella canali e impostazioni del firmware di Radtel (la taratura di fabbrica resta). Prima di caricarlo fai la «Copia intera della memoria (4 MiB)» da questa finestra: senza quella copia non si torna al firmware di Radtel
+a2cc423c	Solo per la Radtel RT-950 Pro: l'autore non lo ha fatto per la Bajeton BJ-9000 né per la RT-950 senza «Pro»
+04624d77	Da qui si carica solo il firmware: le {0} parti della memoria esterna (testi, logo, caratteri) non vengono scritte con «Avvia l'aggiornamento» e Ferrite parte con i testi di riserva. Per installarle usa il programma dell'autore
+86d721a0	Per tornare da Ferrite al firmware di Radtel usa il programma dell'autore di Ferrite: rimette a posto anche una zona del microcontrollore che il firmware di Radtel usa e che Ferrite può occupare. Da qui quel passo non è stato ancora provato
 7d1f2e82	{0} canali fissi della radio non si possono cancellare: restano al loro posto
 fdabd829	modo di inserimento sconosciuto
 1e8b6e2e	«{0}» ({1} MHz)
@@ -4270,7 +4345,7 @@ d493ef0e	nessun firmware in elaborazione
 75dfe2fb	nell'archivio non c'è nessun file firmware riconosciuto (.anc, .BF, .dat, .kdhx, .kdh, .Firmware, .bin della UV-K5 e della RA89, .BIN di TD-H3/TD-H8/RT-730)
 d36b004b	scelta non valida
 00e387ee	Scegli il firmware
-29f1e1ed	Firmware o archivio (*.anc, *.BF, *.dat, *.kdhx, *.kdh, *.Firmware, *.bin, *.zip, *.rar)|*.anc;*.bf;*.dat;*.kdhx;*.kdh;*.firmware;*.btf;*.bin;*.zip;*.rar|Bajeton BJ-8300/BJ-7800 (*.anc)|*.anc|Bajeton BJ-9000 (*.Firmware)|*.firmware;*.btf|Baofeng UV-5RM/5RH (*.BF)|*.bf|Baofeng 5RH Pro (*.dat)|*.dat|Baofeng UV-25 Plus (*.kdhx)|*.kdhx|Baofeng UV-9G (*.kdh)|*.kdh|Quansheng UV-K5/K6/5R Plus (*.bin)|*.bin|Archivi (*.zip, *.rar)|*.zip;*.rar|Tutti i file|*.*
+42fe4e77	Firmware o archivio (*.anc, *.BF, *.dat, *.kdhx, *.kdh, *.Firmware, *.bin, *.zip, *.rar)|*.anc;*.bf;*.dat;*.kdhx;*.kdh;*.firmware;*.btf;*.ffw;*.bin;*.zip;*.rar|Bajeton BJ-8300/BJ-7800 (*.anc)|*.anc|Bajeton BJ-9000 (*.Firmware)|*.firmware;*.btf|Baofeng UV-5RM/5RH (*.BF)|*.bf|Baofeng 5RH Pro (*.dat)|*.dat|Baofeng UV-25 Plus (*.kdhx)|*.kdhx|Baofeng UV-9G (*.kdh)|*.kdh|Quansheng UV-K5/K6/5R Plus (*.bin)|*.bin|Archivi (*.zip, *.rar)|*.zip;*.rar|Tutti i file|*.*
 75fc1778	il file è troppo grande per essere un firmware o un suo archivio
 957fcba1	Operazione annullata.
 0cc12d55	Identificazione della radio
@@ -4885,6 +4960,24 @@ a573d488	trasmissione disattivata nel file CHIRP (Duplex=off): impostata isofreq
 44b96f21	modo toni CHIRP "{0}" non gestito: toni OFF
 f79ad19c	tono DCS {0} non gestito: impostato OFF
 c534cf06	modulazione AM
+2a3fae90	RIPRISTINA
+010c841d	TARATURA DIVERSA
+14f94c69	funzione sperimentale: disponibile solo nelle versioni di prova
+6b34e1e8	il file non è una copia intera della RT-950 Pro: deve essere di {0} byte esatti (questo è di {1})
+b8be8935	il file è vuoto: non è la copia di una radio
+caa81d06	nel file la taratura di fabbrica è vuota: non è la copia di una radio funzionante
+33c36ae8	la taratura di fabbrica della radio è diversa da quella del file: la copia non sembra di questa radio. Non è stato scritto niente
+9b60e58e	Lettura della memoria attuale…
+b8b3ed01	copia della memoria attuale non salvata, niente è stato scritto: {0}
+3de40f3c	La radio contiene già questa copia
+adf3fe31	ripristino interrotto al blocco 0x{0} ({1}). La radio ha ancora il firmware di servizio: lasciala accesa e ripeti il ripristino. La memoria di prima è salvata in {2}
+a6de7148	Scrittura e verifica…
+e8ac160a	la radio non ha confermato il salvataggio
+2d29f5b4	Scegli la copia intera della memoria
+90a1da59	Copia intera della RT-950 Pro (*.950spi, *.bin)|*.950spi;*.bin|Tutti i file|*.*
+c6e55fba	il file è cambiato dopo il controllo: sceglilo di nuovo
+956f76cf	Scrittura dei blocchi diversi, ognuno riletto e confrontato
+c14cf1ca	Memoria di prima salvata in {0}
 ea350271	Radtel_RT-950_Pro_copia_intera_{0}.950spi
 8aa253d3	impossibile salvare la copia di sicurezza
 accc4e88	porte seriali non disponibili su questo sistema
@@ -5219,8 +5312,71 @@ d7c16464	Tasto {0} (pressione lunga)
 6d6e38f9	Funzione rapida del tasto numerico {0} tenuto premuto.
 dd6aedb9	programmi del costruttore BJ-9000_CPS / RT-950PRO_CPS v1.2.1 e successivi (finestra «Optional Features»)
 b3350823	programmi del costruttore BJ-9000_CPS / RT-950PRO_CPS fino a v1.2.0 (finestra «Optional Features»)
-2c56ad74	Nomi
+05541f9c	Fuso orario
+16f40fb5	Formato dell'ora
+3740377f	24 ore
+74147cb2	12 ore
+36796b8a	Ora dal GPS
+8fd1ffb6	Unità di misura
+74b6208a	Metriche
+1fb351af	Imperiali
+52c93bba	Nautiche
+97902128	Schermata principale
+ec266ec8	Watch
+43e3e8e4	Single + scope
+615a3512	Watch + activity
+5fd6db6d	Tema dello schermo
+45570065	Dark
+29cc3b47	Daylight
+16579552	Night red
+5fefb2ba	Cyberpunk
+2ecca61d	Colour
+165b5ba1	Formato delle coordinate
+f39b69fa	Gradi decimali
+b0830643	Gradi e minuti (DDM)
+732779cf	Gradi, minuti e secondi (DMS)
+65b4c0ef	Acceso
+458196f1	Automatico
+45755236	Risparmio automatico sotto il livello della batteria
+8feb0d53	Luce della tastiera
+1cf9f2ed	Con lo schermo
+2c1f393e	Alla pressione di un tasto
+c34566aa	LED
+9342e05e	Spenti
+a88f7fb6	Ricezione, trasmissione e battito
+424715d4	Toni DTMF in altoparlante
+f7290df5	Tono di arrivo a destinazione
+44207a06	Livello dei toni
+eb704baf	Basso
+6ef62469	Alto
+23314dab	Eliminazione della coda dello squelch
+f24857fa	In ricezione
+bbaf7e49	In trasmissione
+39445dd8	Tutte e due
+e2047813	Tipo di coda
+09bd3bf1	Tono di fine trasmissione
+18d93499	Two-tone up
+6a04b3e0	Two-tone down
+8df88d3f	Chirp
+366d4a07	Quindar
+436aafb2	Identificativo in CW
+5671d945	Ogni 10 minuti
+9b26a675	Al rilascio del PTT
+000225b8	Toni di avviso
+4d79a23b	Luminosità dello schermo
+29eafa07	Luminosità con il tema «Night red»
+114d998e	Schermo acceso in trasmissione
+7d605751	Lo schermo si riaccende con
+933de467	I tasti
+87a09167	I tasti e la ricezione
+cbe0fd45	I tasti, la ricezione e la trasmissione
+e70d2790	Durata della pausa dell'ascolto doppio
 af91da8c	5 min
+e53b1f3c	Blocco su canale occupato predefinito
+93ecee58	S-meter in dBm
+a025172d	Numero
+7ef05507	documentazione e deposito pubblico dell'autore di Ferrite (solo i fatti)
+2c56ad74	Nomi
 daf3fb64	Dopo questo tempo la trasmissione si interrompe da sola.
 b2dcc4f3	Con il VOX acceso la radio trasmette appena sente un suono.
 da0d6b61	Nome del canale
@@ -5298,7 +5454,6 @@ ab0e4047	WFM
 21567a7f	Deviazione in trasmissione
 2b8ed2af	Frequenza dello scrambler
 56d2561a	Bip all'accensione
-eb704baf	Basso
 df0fe0ad	Medio
 ac0e88f0	Massimo
 e87e157a	PTT a commutazione (premi una volta per trasmettere)
@@ -5751,7 +5906,6 @@ cbc9be52	Voce
 aa42795e	off (if supported by radio)
 64c6d33b	OFF (se la radio lo prevede)
 98ede1ba	Livello {0}
-65b4c0ef	Acceso
 b607240c	Frequenza e nome
 23ecc6e2	Misura di frequenza
 c7aa184e	Tono 1750 Hz
@@ -5853,7 +6007,6 @@ de174989	Condivisione della posizione
 cae9c198	Invia la propria posizione alle altre radio compatibili.
 0ff7b69d	Risposta alla richiesta di posizione
 c6312f6a	Risponde automaticamente quando un'altra radio chiede la posizione.
-05541f9c	Fuso orario
 139bac7b	Fuso orario per l'ora ricavata dal GPS (Italia: UTC+1, UTC+2 con l'ora legale).
 2dff46dd	Identificativo GPS
 7487084c	Numero (1-80) che identifica questa radio nella condivisione della posizione.
@@ -5886,7 +6039,6 @@ c37e6b8b	Mostra il tono ricevuto
 945242e3	Icona
 7a9f4017	Percentuale
 06f13811	Indicatore della batteria
-4d79a23b	Luminosità dello schermo
 56af356e	Blocco dei tasti
 c556b943	documentazione pubblicata dall'autore del firmware nicFW (nicsure/nicfw2docs)
 9435ad5f	Chiamate e tempi
@@ -5937,7 +6089,6 @@ a1b354dd	Risparmio con il preambolo
 f7f756dd	Usa il preambolo per svegliare le radio in risparmio energetico.
 a445a24d	Indicatori luminosi (LED)
 eaddf8e1	Spento: la radio non accende nessun LED.
-09bd3bf1	Tono di fine trasmissione
 438cb596	Tono quando si rilascia il PTT.
 cb705067	Trasmetti sul canale attivo
 b3a180a5	Durante la scansione o il doppio ascolto trasmette sul canale su cui la radio si è fermata.
@@ -5978,7 +6129,6 @@ fcc3a1bc	Stato del blocco della tastiera.
 57835d0f	4 ore
 536d3013	8 ore
 8160f8a6	16 ore
-3740377f	24 ore
 de7c0552	Toni della tastiera
 9fe487ad	Toni dell'identificativo
 b7688203	Tastiera e identificativo
@@ -6245,7 +6395,6 @@ e07b3cf8	Solo canali (modo a canale singolo)
 35bbd9e1	Passo di frequenza della banda B
 9edd5f1c	Quanto resta ferma la scansione, dopo la fine del segnale, prima di ripartire.
 e0868642	Mentre ascolti la radio FM, una chiamata sul canale la interrompe e viene fatta sentire.
-114d998e	Schermo acceso in trasmissione
 1f56c07d	Accende il display mentre trasmetti.
 56e3200f	Schermo acceso in ricezione
 6d3c8480	Accende il display quando arriva un segnale.

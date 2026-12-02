@@ -35,10 +35,16 @@ import (
 )
 
 const (
-	ferProto    = 3 // versione del collegamento che il programma conosce
-	ferHead     = 32
-	ferSlot     = 1 + ferChanLen
-	ferImgSize  = ferHead + ferMaxChan*ferSlot
+	ferProto   = 3 // versione del collegamento che il programma conosce
+	ferHead    = 32
+	ferSlot    = 1 + ferChanLen
+	ferImgSize = ferHead + ferMaxChan*ferSlot // immagine delle versioni 4.49 e 4.50: solo i canali
+	// 4.51: in coda il record delle impostazioni come lo dà la radio (lunghezza in
+	// due byte, 0 = non letto, poi il record)
+	ferSetMax   = 1022
+	ferSetLenAt = ferImgSize
+	ferSetBase  = ferImgSize + 2
+	ferImgFull  = ferSetBase + ferSetMax
 	ferImgMagic = "IU0VYT-FERRITE\x00\x01"
 
 	ferHello    = 0x01
@@ -52,7 +58,6 @@ const (
 	ferWhatChan = 2
 	ferPerFrame = 5 // canali per pacchetto (un record con indice e lunghezza occupa 44 byte)
 
-	ferReplyWait = 2 * time.Second
 	ferBusyWait  = 200 * time.Millisecond
 	ferBusyTries = 25
 
@@ -60,6 +65,9 @@ const (
 	ferNewStep    = 10
 	ferNewSquelch = 10 // 10 = squelch generale
 )
+
+// attesa di una risposta (una variabile solo per le prove)
+var ferReplyWait = 2 * time.Second
 
 type ferFam struct{}
 
@@ -70,25 +78,27 @@ func init() {
 		Bands:  []band{{nicfwMinHz, nicfwMaxHz}}, Narrow: true, NoChirp: true, DCS: dtcsCodes, Baud: 115200, Fam: ferFam{},
 		Notes: "Radtel RT-950 Pro con il firmware libero Ferrite: 4000 canali con nomi fino a 16 caratteri. Cavo di programmazione della radio, " +
 			"115200 baud, radio accesa. Sperimentale: non ancora provato su una radio vera; prima leggi la radio e conserva la copia. " +
-			"Il programma consegna i canali alla radio, che li controlla e li salva lei: taratura, impostazioni e zone non vengono mai scritte; " +
+			"Il programma consegna i canali alla radio, che li controlla e li salva lei: taratura e zone non vengono mai scritte; " +
+			"le impostazioni si leggono e, se le cambi, le controlla e le applica la radio; " +
 			"prima di scrivere il programma rilegge la radio e manda solo i canali cambiati. "})
 }
 
 // la scheda si sceglie a mano: il saluto di Ferrite non entra nel giro di «Identifica»
 func (ferFam) noIdent() {}
 
-func (ferFam) imgSize(m *genModel) int { return ferImgSize }
+func (ferFam) imgSize(m *genModel) int { return ferImgFull }
 func (ferFam) fitBySet()               {}
 
 func ferBlank() []byte {
-	img := make([]byte, ferImgSize)
+	img := make([]byte, ferImgFull)
 	copy(img, ferImgMagic)
 	img[16], img[17] = ferProto, ferChanLen
 	return img
 }
 
 func (ferFam) Match(m *genModel, img []byte) bool {
-	return len(img) == ferImgSize && bytes.HasPrefix(img, []byte(ferImgMagic)) && img[17] == ferChanLen
+	// le copie salvate con la 4.49 e la 4.50 (senza le impostazioni in coda) si aprono ancora
+	return (len(img) == ferImgSize || len(img) == ferImgFull) && bytes.HasPrefix(img, []byte(ferImgMagic)) && img[17] == ferChanLen
 }
 
 func (ferFam) slot(img []byte, i int) []byte { return img[ferHead+i*ferSlot : ferHead+(i+1)*ferSlot] }
@@ -203,6 +213,15 @@ type ferSess struct {
 	*rawSess
 	seq  byte
 	caps byte
+	// 4.51: disposizione della memoria che il firmware usa e quella in cui sono i
+	// dati (uguali quando tutto è a posto; -1 = la radio non le ha dette), e la
+	// versione del firmware come la scrive la radio
+	layOwn, layFound int
+	version          string
+	// attesa e tentativi per «occupato» (0 = quelli normali): la scrittura
+	// diretta usa pause più corte per più tempo
+	busyWait  time.Duration
+	busyTries int
 }
 
 // recv: un pacchetto (i byte fino al 00 di chiusura); i 00 isolati si saltano
@@ -274,10 +293,14 @@ func (s *ferSess) cmd(typ byte, payload []byte) ([]byte, error) {
 		case ferOK:
 			return data[1:], nil
 		case ferBusy:
-			if try >= ferBusyTries {
+			wait, tries := ferBusyWait, ferBusyTries
+			if s.busyTries > 0 {
+				wait, tries = s.busyWait, s.busyTries
+			}
+			if try >= tries {
 				return nil, errTimeout
 			}
-			if err := s.sleep(ferBusyWait); err != nil {
+			if err := s.sleep(wait); err != nil {
 				return nil, err
 			}
 		case ferInvalid:
@@ -326,8 +349,13 @@ func ferOpen(ctx context.Context, m *genModel, port string) (*ferSess, error) {
 	if d[2] != 1 {
 		return fail(rErr("la radio ha rifiutato la modalità di programmazione"))
 	}
+	s.layOwn, s.layFound = -1, -1
 	if n := 4 + int(d[3]); len(d) > n+1 {
 		s.caps = d[n+1]
+		s.version = ferText(d[4:n])
+		if len(d) > n+3 {
+			s.layOwn, s.layFound = int(d[n+2]), int(d[n+3])
+		}
 	}
 	return s, nil
 }
@@ -407,6 +435,12 @@ func (f ferFam) Download(ctx context.Context, m *genModel, port string, prog Pro
 	if err != nil {
 		return nil, "", err
 	}
+	// 4.51: il record delle impostazioni; una radio che non lo dà resta senza
+	rec, err := s.readSettings()
+	if _, refused := err.(ferRefusal); err != nil && !refused {
+		return nil, "", err
+	}
+	ferPutSettings(img, rec)
 	prog(1, 1, "Lettura completata")
 	return img, "", nil
 }
@@ -438,10 +472,27 @@ func (f ferFam) Upload(ctx context.Context, m *genModel, port string, img []byte
 			del = append(del, i)
 		}
 	}
+	// 4.51: impostazioni. Si mandano solo se sono cambiate rispetto alla radio e se
+	// il record ha la stessa lunghezza (stessa versione del firmware); la radio le
+	// controlla, corregge i valori fuori posto e tiene per sé quelle protette
+	note := ""
+	if want := ferGetSettings(img); len(want) > 0 {
+		have, err := s.readSettings()
+		switch _, refused := err.(ferRefusal); {
+		case err != nil && !refused:
+			return "", err
+		case refused || len(have) != len(want):
+			note = "Le impostazioni non sono state scritte: il firmware della radio è di una versione diversa da quella del file. Leggi la radio e modificale di nuovo."
+		case !bytes.Equal(have, want):
+			if err := s.writeSettings(want); err != nil {
+				return "", err
+			}
+		}
+	}
 	total := len(put) + len(del)
 	if total == 0 {
 		prog(1, 1, "Scrittura completata")
-		return "", nil
+		return note, nil
 	}
 	if _, err := s.cmd(ferBegin, []byte{byte(total), byte(total >> 8)}); err != nil {
 		return "", err
@@ -486,5 +537,72 @@ func (f ferFam) Upload(ctx context.Context, m *genModel, port string, img []byte
 		return "", eerr
 	}
 	prog(total, total, "Scrittura completata")
-	return "", nil
+	return note, nil
+}
+
+// ---------------------------------------------------------------- impostazioni (4.51)
+
+const (
+	ferRead      = 0x10
+	ferWrite     = 0x11
+	ferWhatSet   = 1
+	ferSetChunk  = 200
+	ferReadChunk = 200
+)
+
+// ferGetSettings: record delle impostazioni conservato nell'immagine (nil = non letto)
+func ferGetSettings(img []byte) []byte {
+	if len(img) != ferImgFull {
+		return nil
+	}
+	n := int(img[ferSetLenAt]) | int(img[ferSetLenAt+1])<<8
+	if n == 0 || n > ferSetMax {
+		return nil
+	}
+	return img[ferSetBase : ferSetBase+n]
+}
+
+func ferPutSettings(img, rec []byte) {
+	if len(img) != ferImgFull || len(rec) > ferSetMax {
+		return
+	}
+	img[ferSetLenAt], img[ferSetLenAt+1] = byte(len(rec)), byte(len(rec)>>8)
+	copy(img[ferSetBase:], rec)
+}
+
+// readSettings: lettura a pezzi (cosa, indice 0, posizione, quanti byte); la
+// risposta porta la lunghezza totale del record e poi i byte chiesti.
+func (s *ferSess) readSettings() ([]byte, error) {
+	var rec []byte
+	for {
+		off := len(rec)
+		d, err := s.cmd(ferRead, []byte{ferWhatSet, 0, 0, byte(off), byte(off >> 8), ferReadChunk})
+		if err != nil {
+			return nil, err
+		}
+		if len(d) < 2 {
+			return nil, rErr("risposta inattesa della radio")
+		}
+		total := int(d[0]) | int(d[1])<<8
+		if total == 0 || total > ferSetMax || len(d)-2 > total-off || (len(d) == 2 && off < total) {
+			return nil, rErr("risposta inattesa della radio")
+		}
+		rec = append(rec, d[2:]...)
+		if len(rec) >= total {
+			return rec, nil
+		}
+	}
+}
+
+// writeSettings: scrittura a pezzi, in ordine (cosa, indice 0, posizione,
+// lunghezza totale, dati); la radio applica il record quando è completo.
+func (s *ferSess) writeSettings(rec []byte) error {
+	for off := 0; off < len(rec); off += ferSetChunk {
+		end := min(off+ferSetChunk, len(rec))
+		p := append([]byte{ferWhatSet, 0, 0, byte(off), byte(off >> 8), byte(len(rec)), byte(len(rec) >> 8)}, rec[off:end]...)
+		if _, err := s.cmd(ferWrite, p); err != nil {
+			return err
+		}
+	}
+	return nil
 }

@@ -26,6 +26,9 @@ type gm30Emu struct {
 	m   *genModel
 	img []byte
 	loc map[int]int // posizione (i) → indice dell'area nell'immagine
+	// 4.51: stato della password dato da PASSSTA; enforce = la radio si ferma dopo
+	pass    [2]byte
+	enforce bool
 }
 
 func (gm30Fam) emu(m *genModel, img []byte) genEmu {
@@ -80,8 +83,11 @@ func (e *gm30Emu) serve(p Port) error {
 			case "PSEARCH":
 				p.Write(append([]byte{0x06}, ident...))
 			case "PASSSTA":
-				p.Write([]byte{0x50, 0, 0})
+				p.Write([]byte{0x50, e.pass[0], e.pass[1]})
 			case "SYSINFO", string(ident):
+				if e.enforce && e.pass != [2]byte{} {
+					continue
+				}
 				p.Write([]byte{0x06})
 			default:
 				return fmt.Errorf("comando inatteso %q", append([]byte{c}, r...))

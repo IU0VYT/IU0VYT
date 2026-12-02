@@ -25,6 +25,12 @@ type spiEmu struct {
 	reads  int
 	deaf   bool   // radio con un altro firmware: non risponde a niente
 	other  []byte // comandi diversi dalla lettura e dal cambio di velocità (non devono essercene)
+	// 4.51: scrittura (ripristino della copia intera)
+	writes   []int // indirizzi dei blocchi scritti, nell'ordine
+	saved    int   // comandi «salva» ricevuti
+	reboots  int
+	spoil    map[int]int // blocco → quante scritture arrivano rovinate nella memoria
+	deadFrom int         // dalla scrittura numero N (1 = la prima) la radio non conferma più (0 = mai)
 }
 
 func (e *spiEmu) serve(p Port) error {
@@ -79,6 +85,42 @@ func (e *spiEmu) serve(p Port) error {
 			e.reads++
 			e.mu.Unlock()
 			p.Write(append(out, sum))
+		case 0x20:
+			b, err := emuRead(p, 4+4096+1)
+			if err != nil {
+				return nil
+			}
+			addr := int(b[0]) | int(b[1])<<8 | int(b[2])<<16 | int(b[3])<<24
+			var sum byte
+			for _, x := range b[:4+4096] {
+				sum += x
+			}
+			e.mu.Lock()
+			if sum != b[4+4096] || addr%4096 != 0 || addr+4096 > len(e.mem) {
+				e.mu.Unlock()
+				continue // somma o indirizzo sbagliati: nessuna conferma, niente scritto
+			}
+			e.writes = append(e.writes, addr)
+			if e.deadFrom > 0 && len(e.writes) >= e.deadFrom {
+				e.mu.Unlock()
+				continue
+			}
+			copy(e.mem[addr:], b[4:4+4096])
+			if e.spoil[addr/4096] > 0 {
+				e.spoil[addr/4096]--
+				e.mem[addr+7] ^= 0x10
+			}
+			e.mu.Unlock()
+			p.Write([]byte{0xAA, 0x20})
+		case 0x48:
+			e.mu.Lock()
+			e.saved++
+			e.mu.Unlock()
+			p.Write([]byte{0xAA, 0x48})
+		case 0x50:
+			e.mu.Lock()
+			e.reboots++
+			e.mu.Unlock()
 		default:
 			e.mu.Lock()
 			e.other = append(e.other, c[0])

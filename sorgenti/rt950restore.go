@@ -1,0 +1,292 @@
+// IU0VYT Flash — canali, ponti e firmware delle radio ricetrasmittenti
+// Copyright (C) 2026 Daniele "IU0VYT" Bonifazi
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Software libero: GNU General Public License versione 3 o successiva, SENZA
+// ALCUNA GARANZIA. Testo della licenza in LICENSE.txt; autori e licenze di terzi
+// in AUTORI_E_LICENZE.txt.
+
+package main
+
+// Radtel RT-950 Pro: ripristino della copia intera della memoria (4.51).
+// FUNZIONE SPERIMENTALE, visibile solo nelle versioni di prova (vedi
+// rt950ExpAllowed): riscrive la memoria esterna della radio, taratura compresa.
+//
+// Scritto da zero dalla scheda APPOGGIO\ANALISI_RT950Pro_copia_intera.md (comandi
+// del firmware di servizio «Backup & Restore» di nicsure, dal documento pubblico
+// dell'autore: solo i fatti del protocollo). Protezioni:
+//   - il file deve essere di 4 194 304 byte esatti, non vuoto, con la taratura;
+//   - la taratura del file si confronta con quella della radio: se è diversa la
+//     copia è di un'altra radio e il ripristino si ferma (si può proseguire solo
+//     con una seconda conferma esplicita);
+//   - prima di scrivere si legge e si salva la memoria che c'è ORA nella radio;
+//   - si scrivono solo i blocchi diversi, ognuno riletto e confrontato;
+//   - mentre si scrive l'operazione non si può interrompere dal programma;
+//   - se qualcosa va storto il firmware di servizio resta nella radio: il
+//     ripristino si può ripetere.
+
+import (
+	"bytes"
+	"context"
+	"crypto/sha256"
+	"encoding/hex"
+	"errors"
+	"fmt"
+	"net/http"
+	"os"
+	"strings"
+	"time"
+)
+
+// rt950RestoreProven: secondo interruttore, indipendente dal merge su main
+// (decisione di Daniele del 02/12/2026). Finché è false, il ripristino della
+// copia intera e l'installazione completa di Ferrite compaiono solo in una
+// versione di prova (numero più alto dell'ultima stabile). Diventa true solo
+// quando Daniele dice che la prova dal vero sulla RT-950 Pro è superata.
+const rt950RestoreProven = false
+
+const (
+	spiCalAddr     = 0x00F000 // taratura di fabbrica (un blocco)
+	spiWriteTries  = 3
+	spiRestoreWord = "RIPRISTINA"
+	spiForceWord   = "TARATURA DIVERSA"
+)
+
+// rt950ExpAllowed: le funzioni sperimentali della RT-950 Pro si possono usare?
+// Una copia è «di prova» quando l'ultima versione stabile vista (salvata dal
+// controllo degli aggiornamenti) ha un numero più basso; se non si sa, no.
+func (a *App) rt950ExpAllowed() bool {
+	if rt950RestoreProven {
+		return true
+	}
+	s := a.store.Get().LastStable
+	return s != "" && cmpVersion(s, appVersion) < 0
+}
+
+var errRT950Exp = errors.New("funzione sperimentale: disponibile solo nelle versioni di prova")
+
+// spiFileCheck: il file è una copia intera plausibile?
+func spiFileCheck(img []byte) error {
+	if len(img) != spiSize {
+		return fmt.Errorf("il file non è una copia intera della RT-950 Pro: deve essere di %d byte esatti (questo è di %d)", spiSize, len(img))
+	}
+	if spiCheck(img) != nil {
+		return errors.New("il file è vuoto: non è la copia di una radio")
+	}
+	cal := img[spiCalAddr : spiCalAddr+spiBlock]
+	if bytes.Count(cal, []byte{0xFF}) == spiBlock || bytes.Count(cal, []byte{0}) == spiBlock {
+		return errors.New("nel file la taratura di fabbrica è vuota: non è la copia di una radio funzionante")
+	}
+	return nil
+}
+
+func spiAddr(addr int) []byte {
+	return []byte{byte(addr), byte(addr >> 8), byte(addr >> 16), byte(addr >> 24)}
+}
+
+// spiWriteBlock: scrive un blocco e aspetta la conferma della radio.
+func spiWriteBlock(s *rawSess, addr int, data []byte) error {
+	a := spiAddr(addr)
+	pkt := append(append([]byte{0xAA, 0x20}, a...), data...)
+	pkt = append(pkt, spiSum(a, data))
+	if err := s.send(pkt); err != nil {
+		return err
+	}
+	b := make([]byte, 2)
+	if err := s.p.ReadFull(s.ctx, b, spiWait); err != nil {
+		return errTimeout
+	}
+	if b[0] != 0xAA || b[1] != 0x20 {
+		return rErr("la radio non ha confermato il blocco 0x%04X", addr)
+	}
+	return nil
+}
+
+type spiRestoreRes struct {
+	Written int    `json:"written"` // blocchi scritti
+	Same    int    `json:"same"`    // blocchi già uguali
+	Before  string `json:"before"`  // copia della memoria fatta prima di scrivere
+}
+
+// spiRestore riporta nella radio la copia img. save riceve la memoria letta
+// dalla radio prima di qualunque scrittura e deve salvarla (se fallisce non si
+// scrive niente). force: prosegui anche se la taratura è diversa.
+func spiRestore(ctx context.Context, port string, img []byte, force bool, save func([]byte) (string, error), writing func(), prog Progress) (*spiRestoreRes, error) {
+	if err := spiFileCheck(img); err != nil {
+		return nil, err
+	}
+	s, err := rawOpen(ctx, port, spiBaud0)
+	if err != nil {
+		return nil, err
+	}
+	defer s.p.Close()
+	prog(0, spiSize, "Collegamento con la radio…")
+	if _, err := spiFaster(s); err != nil {
+		return nil, genFail("Identificazione", err)
+	}
+	// 1. la taratura della radio, prima di tutto
+	cal, err := spiReadBlock(s, spiCalAddr)
+	if err != nil {
+		return nil, genFail("Identificazione", err)
+	}
+	calSame := bytes.Equal(cal, img[spiCalAddr:spiCalAddr+spiBlock])
+	if !calSame && !force {
+		return nil, errors.New("la taratura di fabbrica della radio è diversa da quella del file: la copia non sembra di questa radio. Non è stato scritto niente")
+	}
+	// 2. tutta la memoria com'è ora, salvata su disco
+	now := make([]byte, 0, spiSize)
+	for a := 0; a < spiSize; a += spiBlock {
+		b, err := spiReadBlock(s, a)
+		if err != nil {
+			return nil, err
+		}
+		now = append(now, b...)
+		prog(len(now)/2, spiSize, "Lettura della memoria attuale…")
+	}
+	res := &spiRestoreRes{}
+	if res.Before, err = save(now); err != nil {
+		return nil, fmt.Errorf("copia della memoria attuale non salvata, niente è stato scritto: %v", err)
+	}
+	var todo []int
+	for a := 0; a < spiSize; a += spiBlock {
+		if bytes.Equal(now[a:a+spiBlock], img[a:a+spiBlock]) {
+			res.Same++
+		} else {
+			todo = append(todo, a)
+		}
+	}
+	if len(todo) == 0 {
+		prog(spiSize, spiSize, "La radio contiene già questa copia")
+		return res, nil
+	}
+	if ctx.Err() != nil {
+		return nil, errCancelled
+	}
+	// 3. da qui non ci si ferma più a metà per un «Interrompi»
+	writing()
+	s.ctx = context.WithoutCancel(ctx)
+	fail := func(addr int, err error) (*spiRestoreRes, error) {
+		return res, fmt.Errorf("ripristino interrotto al blocco 0x%06X (%v). La radio ha ancora il firmware di servizio: lasciala accesa e ripeti il ripristino. La memoria di prima è salvata in %s", addr, err, res.Before)
+	}
+	for k, a := range todo {
+		prog(spiSize/2+(k*spiSize/2)/len(todo), spiSize, "Scrittura e verifica…")
+		var last error
+		ok := false
+		for try := 0; try < spiWriteTries && !ok; try++ {
+			if last = spiWriteBlock(s, a, img[a:a+spiBlock]); last != nil {
+				_ = s.p.Purge()
+				continue
+			}
+			back, err := spiReadBlock(s, a)
+			if err != nil {
+				last = err
+				_ = s.p.Purge()
+				continue
+			}
+			if !bytes.Equal(back, img[a:a+spiBlock]) {
+				last = rErr("verifica dopo la scrittura non riuscita")
+				continue
+			}
+			ok = true
+		}
+		if !ok {
+			return fail(a, last)
+		}
+		res.Written++
+	}
+	// 4. salva; il riavvio non ha conferma
+	if err := s.send([]byte{0xAA, 0x48}); err != nil {
+		return fail(spiSize, err)
+	}
+	b := make([]byte, 2)
+	if err := s.p.ReadFull(s.ctx, b, spiWait); err != nil || b[0] != 0xAA || b[1] != 0x48 {
+		return fail(spiSize, rErr("la radio non ha confermato il salvataggio"))
+	}
+	_ = s.send([]byte{0xAA, 0x50})
+	prog(spiSize, spiSize, "Ripristino completato")
+	return res, nil
+}
+
+// apiFwRestorePick: sceglie il file della copia e lo controlla (niente radio).
+func (a *App) apiFwRestorePick(r *http.Request) (interface{}, error) {
+	if !a.rt950ExpAllowed() {
+		return nil, errRT950Exp
+	}
+	p, err := a.dialog(false, "Scegli la copia intera della memoria",
+		"Copia intera della RT-950 Pro (*.950spi, *.bin)|*.950spi;*.bin|Tutti i file|*.*", a.backupDir(), "")
+	if err != nil {
+		return nil, err
+	}
+	fi, err := os.Stat(p)
+	if err != nil {
+		return nil, fmt.Errorf("impossibile leggere il file: %v", err)
+	}
+	if fi.Size() != spiSize {
+		return nil, fmt.Errorf("il file non è una copia intera della RT-950 Pro: deve essere di %d byte esatti (questo è di %d)", spiSize, fi.Size())
+	}
+	img, err := os.ReadFile(p)
+	if err != nil {
+		return nil, fmt.Errorf("impossibile leggere il file: %v", err)
+	}
+	if err := spiFileCheck(img); err != nil {
+		return nil, err
+	}
+	sum := sha256.Sum256(img)
+	return map[string]interface{}{"path": p, "sha256": hex.EncodeToString(sum[:]), "word": spiRestoreWord, "forceWord": spiForceWord}, nil
+}
+
+// apiFwRestore: ripristino della copia intera (sperimentale).
+func (a *App) apiFwRestore(r *http.Request) (interface{}, error) {
+	var req struct {
+		Port  string `json:"port"`
+		Path  string `json:"path"`
+		SHA   string `json:"sha256"`
+		Typed string `json:"typed"`
+		Force string `json:"force"`
+	}
+	if err := decode(r, &req); err != nil {
+		return nil, err
+	}
+	if !a.rt950ExpAllowed() {
+		return nil, errRT950Exp
+	}
+	if strings.TrimSpace(req.Port) == "" {
+		return nil, errors.New("scegli la porta del cavo di programmazione")
+	}
+	if strings.TrimSpace(req.Typed) != spiRestoreWord {
+		return nil, fmt.Errorf("per confermare scrivi %s", spiRestoreWord)
+	}
+	force := false
+	if req.Force != "" {
+		if strings.TrimSpace(req.Force) != spiForceWord {
+			return nil, fmt.Errorf("per confermare scrivi %s", spiForceWord)
+		}
+		force = true
+	}
+	img, err := os.ReadFile(req.Path)
+	if err != nil {
+		return nil, fmt.Errorf("impossibile leggere il file: %v", err)
+	}
+	if err := spiFileCheck(img); err != nil {
+		return nil, err
+	}
+	// il file è ancora quello controllato e mostrato all'utente?
+	if sum := sha256.Sum256(img); hex.EncodeToString(sum[:]) != req.SHA {
+		return nil, errors.New("il file è cambiato dopo il controllo: sceglilo di nuovo")
+	}
+	return a.startJob("fullrestore", true, func(ctx context.Context, j *cableJob) (interface{}, error) {
+		j.set("Lettura della radio", true)
+		res, err := spiRestore(ctx, req.Port, img, force,
+			func(now []byte) (string, error) { return spiSave(a.backupDir(), now, time.Now()) },
+			func() {
+				j.set("Scrittura nella radio: non spegnere e non scollegare", false)
+				j.logf("Scrittura dei blocchi diversi, ognuno riletto e confrontato")
+			}, j.prog)
+		if res != nil && res.Before != "" {
+			j.logf("Memoria di prima salvata in %s", res.Before)
+		}
+		if err != nil {
+			return nil, err
+		}
+		return map[string]interface{}{"fullRestore": res}, nil
+	})
+}

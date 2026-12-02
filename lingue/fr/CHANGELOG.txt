@@ -7,6 +7,22 @@ complet des versions précédentes (1.0 - 4.12) se trouve dans l'original italie
 CHANGELOG.txt, dans le dossier principal du paquet ; les principales nouveautés de
 chaque version sont aussi résumées dans LISEZMOI.txt.
 
+4.51.0 (02/12/2026)
+-------------------
+- Mobiles Kenwood : TK-760G, TK-762G, TK-768G, TK-860G, TK-862G, TK-868G (canaux et 24
+  réglages) et TK-7102, TK-8102, TK-7108, TK-8108 (canaux et 8 réglages), avec les
+  pilotes de CHIRP
+- Radtel RT-950 Pro avec Ferrite : 34 réglages lus et écrits (la radio les contrôle) ;
+  le fichier de mise à jour .ffw s'ouvre depuis la fenêtre du firmware, avec la
+  signature de l'auteur et les empreintes vérifiées
+- Mot de passe de programmation : sur la Baofeng DM-32UV il n'arrête plus la lecture ni
+  l'écriture ; sur la famille Radioddity GM-30 le programme essaie de poursuivre et ne
+  s'arrête que si c'est la radio qui n'avance pas
+- Uniquement dans les versions d'essai : pour la RT-950 Pro, restauration de la copie
+  complète de la mémoire et écriture des parties de Ferrite : fonctions expérimentales,
+  pas encore essayées sur une vraie radio
+- Galerie : 747 modèles de 58 marques (697 avec canaux, 637 avec réglages).
+
 4.50.0 (02/12/2026)
 -------------------
 - « Identifier » avec un port qui ne s'ouvre pas : la recherche s'arrête aussitôt et

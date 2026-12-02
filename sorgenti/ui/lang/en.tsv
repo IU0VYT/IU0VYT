@@ -2402,8 +2402,6 @@ eb0d5165	corrupted response from the radio: {0}
 11013052	the radio identifies itself as {0}, not as Baofeng DM-32UV ({1})
 8a6adcfa	PASSSTA
 b8393a59	unexpected answer to PASSSTA
-dc093a21	a read password is set on the radio: remove it with the manufacturer's program
-580c8885	a write password is set on the radio: remove it with the manufacturer's program
 e2e767a6	SYSINFO
 0b77059c	the radio rejected SYSINFO
 ffd01cf3	memory area not indicated by the radio
@@ -2499,7 +2497,6 @@ ba07b7fa	on the GM-15 Pro's GMRS channels 1-7 and 15-22 TX and RX coincide
 6c976874	unexpected answer to the read command ({0})
 797e8a91	entry into programming refused ({0})
 d0721d0d	the radio identified itself as {0}, not as {1}: is it the right model?
-99383295	unexpected answer to PASSSTA ({0}): radio protected by password?
 9c9e86c8	unexpected answer to SYSINFO ({0})
 b24106e0	unexpected answer to the identifier ({0})
 dca62a52	Memory map
@@ -3213,7 +3210,6 @@ d493ef0e	no firmware being processed
 75dfe2fb	the archive contains no recognized firmware file (.anc, .BF, .dat, .kdhx, .kdh, .Firmware, .bin of the UV-K5 and the RA89, .BIN of TD-H3/TD-H8/RT-730)
 d36b004b	invalid choice
 00e387ee	Choose the firmware
-29f1e1ed	Firmware or archive (*.anc, *.BF, *.dat, *.kdhx, *.kdh, *.Firmware, *.bin, *.zip, *.rar)|*.anc;*.bf;*.dat;*.kdhx;*.kdh;*.firmware;*.btf;*.bin;*.zip;*.rar|Bajeton BJ-8300/BJ-7800 (*.anc)|*.anc|Bajeton BJ-9000 (*.Firmware)|*.firmware;*.btf|Baofeng UV-5RM/5RH (*.BF)|*.bf|Baofeng 5RH Pro (*.dat)|*.dat|Baofeng UV-25 Plus (*.kdhx)|*.kdhx|Baofeng UV-9G (*.kdh)|*.kdh|Quansheng UV-K5/K6/5R Plus (*.bin)|*.bin|Archives (*.zip, *.rar)|*.zip;*.rar|All files|*.*
 75fc1778	the file is too large to be a firmware or a firmware archive
 957fcba1	Operation cancelled.
 0cc12d55	Radio identification
@@ -6400,7 +6396,6 @@ e9b98dce	Radtel RT-950 Pro (Ferrite firmware)
 4379130b	Ferrite firmware
 696a66d0	Ferrite website
 5e0bb9a9	Free Ferrite firmware, written from scratch by its author: it is neither Radtel's firmware nor nicFW950. Experimental: not yet tested on a real radio. The program reads and writes the channels; zones, settings and the installation of Ferrite are done with the author's program.
-987fe2fe	Radtel RT-950 Pro with the free Ferrite firmware: 4000 channels with names up to 16 characters. Radio's programming cable, 115200 baud, radio switched on. Experimental: not yet tested on a real radio; first read the radio and keep the copy. The program hands the channels to the radio, which checks and saves them itself: calibration, settings and zones are never written; before writing, the program reads the radio back and sends only the channels that changed.
 4c32a924	RT-950 Pro, nicsure's «recovery.btf»: repair firmware, not for normal use. It puts the radio right after an update made with the RMS program with permanent channels; at the end the green LED blinks: switch off the radio and load nicFW950 or Radtel's firmware again
 1803d17a	RT-950 Pro, nicsure's test firmware, not nicFW950 (rt950pro_diagnostic1.btf): simple receive and transmit test
 39095445	RT-950 Pro, nicsure's test firmware, not nicFW950 (rt950pro_diagnostic2.btf): receive and transmit test with the microphone active
@@ -6491,3 +6486,157 @@ cdc64aad	Kenwood TM-471A / TM-471E
 93b6c7cd	Kenwood TM-V71A / TM-V71E
 6c9ccca5	Kenwood TM-D710A / TM-D710E
 26d8ebf5	Kenwood TM-D710GA / TM-D710GE
+4d645415	⚠ Experimental functions (test versions only): not yet tried on a real radio.
+f23d9db0	They write straight into the radio's memory: use them only if you know what you are doing.
+0600e6e7	♻ Restore a full memory copy…
+ff72261e	🧩 Ferrite: write the parts of the .ffw file…
+13a4c698	Restore completed
+7cfdb1e5	Full copy written back to the radio.
+c33186b8	Blocks written and verified: 
+a6e8895a	Blocks written and verified: {0}; already equal: {1}.
+d1b78088	; already equal: 
+5dfd9424	; already equal: {0}.
+bbe6d829	The memory that was there before is saved in: 
+2eeb8107	The memory that was there before is saved in: {0}
+f9d079a5	Now load the normal firmware into the radio again.
+d79ae1b1	Parts written
+54a83738	Ferrite parts written and verified.
+dd849bc1	The radio restarts by itself with its texts and its logo.
+530f46cf	Restore of the full copy (experimental)
+131432ac	You are about to rewrite ALL the memory of the Radtel RT-950 Pro connected to {0}, factory calibration included, with the file: {1}
+09909b10	The radio must be running nicsure's «Backup & Restore» service firmware and be switched on.
+9767594c	Use ONLY the copy made from this very radio: with the copy of another radio the radio ends up out of calibration or does not start.
+6f3718ca	Before writing, the program saves the memory that is there now; then it writes only the blocks that differ and reads each one back. While writing, do not switch off, do not unplug and do not close the program.
+535c03ba	Function not yet tried on a real radio: you use it at your own risk.
+a743d018	Continue
+a0270454	To confirm, type 
+b10f53f6	To confirm, type {0}
+4142a80e	If the radio's factory calibration differs from the one in the file, the restore stops without writing anything (it is the sign that the copy is not from this radio).
+90fef4c4	Only if you are sure that the copy is from THIS radio and the calibration was changed by another firmware, you can ask to go on anyway.
+0d446dd3	Stop if the calibration differs
+a252be3f	Go on even if the calibration differs…
+8b41f91e	Ferrite: parts of the .ffw file (experimental)
+9817af40	You are about to write into the external memory of the Radtel RT-950 Pro connected to {0} the {1} parts of the Ferrite update file (texts, logo, fonts).
+7a6f2fa8	First load the Ferrite firmware with «Avvia l'aggiornamento» and wait until the radio has restarted with Ferrite: the program waits for it up to 45 seconds.
+a4bf4cc6	Only the areas meant for the parts are written, never the calibration; each part is read back and compared. While writing, do not switch off and do not unplug.
+8a4328c3	To confirm, type FERRITE
+96144bf2	update file refused: {0}
+d1f034d4	the update file has no parts to write into the external memory
+303b2235	the radio uses a memory layout ({0}, data in {1}) different from the file's: complete the update with the program of the author of Ferrite
+51181612	Writing the parts…
+328feb53	verification after writing failed
+9586568f	Parts written: the radio restarts
+cdf0ff50	writing of the parts interrupted ({0}: {1}). The firmware works anyway, with its fallback texts; the radio may stay waiting on the update page: leave it on and repeat the operation
+ff327856	to confirm, type {0}
+5f2db371	load the Ferrite .ffw update file first
+73aee2d5	Waiting for the radio with Ferrite
+99282df6	Writing to the radio: do not switch off and do not unplug
+d98b02d7	the factory calibration
+4959035d	the update area
+38208d15	the layout header
+0ac10466	the migration mark
+61542fc3	{0}: invalid address or size
+6c269bfc	{0}: {1} bytes, more than the {2} allowed
+4368cc19	{0}: aimed at an area that is never written ({1})
+16a43c16	{0}: address 0x{1} is not the start of a sector
+3042ac6e	{0}: 0x{1}-0x{2} is outside the allowed areas
+b95ea68f	invalid signature verification key
+2c86458d	the file's signature is not in the expected format
+5fdff755	the file is signed with a key different from the author's release key
+7be2c120	the signature does not match the content: file modified or damaged
+448207a2	invalid update file ({0})
+7d241032	update file in a newer format, which this version of the program does not know ({0})
+21c69776	the update file is not signed by the author: it is not used
+d29a5148	the update file is for another radio ({0})
+4cb7a9fd	the update file asks for a memory layout that this version of the program does not know ({0})
+ab3b56f6	damaged update file: the checksum of «{0}» does not match
+270c902a	RT-950 Pro, unofficial firmware Ferrite {0} ({1}), from the author's .ffw update file
+314cb361	Ferrite update file checked in full: valid author's signature, SHA-256 checksums of all files equal to those in the manifest
+46fe09b1	Ferrite is not Radtel's firmware: at its first start it erases the channels and settings of Radtel's firmware (the factory calibration stays). Before loading it, make the «Copia intera della memoria (4 MiB)» from this window: without that copy there is no way back to Radtel's firmware
+a2cc423c	Only for the Radtel RT-950 Pro: the author did not make it for the Bajeton BJ-9000 nor for the RT-950 without «Pro»
+04624d77	From here only the firmware is loaded: the {0} parts of the external memory (texts, logo, fonts) are not written with «Avvia l'aggiornamento» and Ferrite starts with its fallback texts. To install them use the author's program
+86d721a0	To go back from Ferrite to Radtel's firmware use the program of the author of Ferrite: it also puts back an area of the microcontroller that Radtel's firmware uses and that Ferrite can occupy. From here that step has not been tried yet
+14f94c69	experimental function: available only in test versions
+6b34e1e8	the file is not a full copy of the RT-950 Pro: it must be exactly {0} bytes (this one is {1})
+b8be8935	the file is empty: it is not the copy of a radio
+caa81d06	in the file the factory calibration is empty: it is not the copy of a working radio
+33c36ae8	the radio's factory calibration differs from the one in the file: the copy does not seem to be from this radio. Nothing has been written
+9b60e58e	Reading the current memory…
+b8b3ed01	copy of the current memory not saved, nothing has been written: {0}
+3de40f3c	The radio already holds this copy
+adf3fe31	restore interrupted at block 0x{0} ({1}). The radio still has the service firmware: leave it on and repeat the restore. The previous memory is saved in {2}
+a6de7148	Writing and verifying…
+e8ac160a	the radio did not confirm the save
+2d29f5b4	Choose the full memory copy
+90a1da59	Full copy of the RT-950 Pro (*.950spi, *.bin)|*.950spi;*.bin|All files|*.*
+c6e55fba	the file changed after the check: choose it again
+956f76cf	Writing the blocks that differ, each one read back and compared
+c14cf1ca	Previous memory saved in {0}
+e81f6d3a	Radtel RT-950 Pro with the free firmware Ferrite: 4000 channels with names up to 16 characters. The radio's programming cable, 115200 baud, radio switched on. Experimental: not yet tried on a real radio; read the radio first and keep the copy. The program hands the channels to the radio, which checks and saves them itself: calibration and zones are never written; the settings are read and, if you change them, the radio checks and applies them; before writing, the program reads the radio again and sends only the channels that changed. 
+7ef05507	documentation and public repository of the author of Ferrite (facts only)
+7ad0e453	The settings were not written: the radio's firmware is a different version from the file's. Read the radio and change them again.
+4d48b9bc	unexpected reply to PASSSTA ({0})
+123f7e93	a programming password is set on the radio and the radio does not go on: remove it with the manufacturer's software
+66e431eb	Channels without names. {0}Busy channel lockout, «beat shift», PTT ID and signalling of the channels are kept. CHIRP driver (experimental).
+42fe4e77	Firmware or archive (*.anc, *.BF, *.dat, *.kdhx, *.kdh, *.Firmware, *.bin, *.zip, *.rar)|*.anc;*.bf;*.dat;*.kdhx;*.kdh;*.firmware;*.btf;*.ffw;*.bin;*.zip;*.rar|
+16f40fb5	Time format
+74147cb2	12 hours
+36796b8a	Time from GPS
+8fd1ffb6	Units of measurement
+74b6208a	Metric
+1fb351af	Imperial
+52c93bba	Nautical
+97902128	Main screen
+5fd6db6d	Screen theme
+165b5ba1	Coordinate format
+f39b69fa	Decimal degrees
+b0830643	Degrees and minutes (DDM)
+732779cf	Degrees, minutes and seconds (DMS)
+458196f1	Automatic
+45755236	Automatic saving below battery level
+8feb0d53	Keypad light
+1cf9f2ed	With the screen
+2c1f393e	On key press
+9342e05e	Off
+a88f7fb6	Receive, transmit and heartbeat
+424715d4	DTMF tones in the speaker
+f7290df5	Arrival tone
+44207a06	Tone level
+6ef62469	High
+23314dab	Squelch tail elimination
+f24857fa	On receive
+bbaf7e49	On transmit
+39445dd8	Both
+e2047813	Tail type
+436aafb2	CW identifier
+5671d945	Every 10 minutes
+9b26a675	When the PTT is released
+000225b8	Alert tones
+29eafa07	Brightness with the «Night red» theme
+7d605751	The screen turns back on with
+933de467	The keys
+87a09167	The keys and reception
+cbe0fd45	The keys, reception and transmission
+e70d2790	Length of the dual-watch pause
+e53b1f3c	Default busy channel lockout
+93ecee58	S-meter in dBm
+a025172d	Number
+b786fb78	FERRITE
+2a3fae90	RIPRISTINA
+010c841d	TARATURA DIVERSA
+3e435df3	FAIR
+1a89c981	trusted comment: 
+70edffbc	{0} › firmware.btf
+ec266ec8	Watch
+43e3e8e4	Single + scope
+615a3512	Watch + activity
+45570065	Dark
+29cc3b47	Daylight
+16579552	Night red
+5fefb2ba	Cyberpunk
+2ecca61d	Colour
+18d93499	Two-tone up
+6a04b3e0	Two-tone down
+8df88d3f	Chirp
+366d4a07	Quindar
+c34566aa	LED

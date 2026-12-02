@@ -1,6 +1,6 @@
 IU0VYT FLASH - KANÄLE, RELAIS UND FIRMWARE VON FUNKGERÄTEN
 ==========================================================
-Version 4.50.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
+Version 4.51.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
 Sprachen.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
@@ -11,6 +11,20 @@ Dies ist die deutsche Übersetzung von LEGGIMI.txt (das italienische Original is
 maßgebliche Text). Die Neuerungen früherer Versionen stehen im italienischen
 CHANGELOG.txt im Hauptordner (CHANGELOG.txt hier enthält den übersetzten Eintrag
 4.13).
+Neu in 4.51.0:
+- Kenwood-Mobilgeräte: TK-760G, TK-762G, TK-768G, TK-860G, TK-862G, TK-868G (Kanäle und
+  24 Einstellungen) sowie TK-7102, TK-8102, TK-7108, TK-8108 (Kanäle und 8
+  Einstellungen), mit den CHIRP-Treibern
+- Radtel RT-950 Pro mit Ferrite: 34 Einstellungen werden gelesen und geschrieben (das
+  Funkgerät prüft sie); die Update-Datei .ffw lässt sich im Firmware-Fenster öffnen,
+  Signatur des Autors und Prüfsummen werden kontrolliert
+- Programmierpasswort: beim Baofeng DM-32UV hält es Lesen und Schreiben nicht mehr auf;
+  bei der Radioddity-GM-30-Familie versucht das Programm fortzufahren und stoppt nur,
+  wenn das Funkgerät selbst nicht weitermacht
+- Nur in Testversionen: für das RT-950 Pro: Wiederherstellen der vollständigen
+  Speicherkopie und Schreiben der Ferrite-Teile: experimentelle Funktionen, noch nicht
+  an einem echten Funkgerät erprobt
+- Galerie: 747 Modelle von 58 Marken (697 mit Kanälen, 637 mit Einstellungen).
 Neu in 4.50.0:
 - „Identifizieren“ mit einem Anschluss, der sich nicht öffnen lässt: die Suche bricht
   sofort ab und nennt den Grund. Bisher lief sie in einem Augenblick durch alle Versuche

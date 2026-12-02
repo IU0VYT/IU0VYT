@@ -1,6 +1,6 @@
 IU0VYT FLASH - CHANNELS, REPEATERS AND FIRMWARE OF TRANSCEIVER RADIOS
 =====================================================================
-Version 4.50.0 - a single executable file, no installation, interface in 13 languages.
+Version 4.51.0 - a single executable file, no installation, interface in 13 languages.
 Author: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
 Source code and releases: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,19 @@ WARRANTY): see LICENSE.txt and AUTHORS_AND_LICENSES.txt.
 This is the English translation of LEGGIMI.txt (the Italian original is the reference
 text). The news of the earlier versions is in the Italian CHANGELOG.txt in the main
 folder (CHANGELOG.txt here contains the translated 4.13 entry).
+What's new in 4.51.0:
+- Kenwood mobiles: TK-760G, TK-762G, TK-768G, TK-860G, TK-862G, TK-868G (channels and 24
+  settings) and TK-7102, TK-8102, TK-7108, TK-8108 (channels and 8 settings), with the
+  CHIRP drivers
+- Radtel RT-950 Pro with Ferrite: 34 settings read and written (the radio checks them);
+  the .ffw update file opens from the firmware window, with the author's signature and
+  the checksums verified
+- Programming password: on the Baofeng DM-32UV it no longer stops reading or writing; on
+  the Radioddity GM-30 family the program tries to go on and stops only if the radio
+  itself does not proceed
+- In test versions only: for the RT-950 Pro, restore of the full memory copy and writing
+  of the Ferrite parts: experimental functions, not yet tried on a real radio
+- Gallery: 747 models of 58 brands (697 with channels, 637 with settings).
 What's new in 4.50.0:
 - "Identify" with a port that does not open: the search now stops at once and says why.
   Before, it ran through all the attempts in an instant and ended with "No radio

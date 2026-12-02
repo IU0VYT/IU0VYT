@@ -28,6 +28,141 @@ type ferEmu struct {
 	log     []byte // tipi delle richieste servite, nell'ordine
 	written []int
 	deleted []int
+	// 4.51: memoria esterna per la lettura e la scrittura diretta (0x61 / 0x62),
+	// costruita dalla scheda: zone vietate rifiutate, la programmazione può solo
+	// spegnere bit, il primo comando di scrittura lascia i dati «a metà» (255)
+	// finché non arriva il segno finale
+	chip           []byte
+	layOwn, layFnd byte
+	eraseBusy      int   // risposte «occupato» dopo ogni cancellazione
+	pending        int   // «occupato» ancora da dare
+	refused        []int // indirizzi rifiutati
+	stamps         int
+	parts          [][2]byte
+	// 4.51: record delle impostazioni (nil = la radio non lo dà: risponde «argomento sbagliato»)
+	set          []byte
+	setAsm       []byte
+	setWrite     int // record completi ricevuti
+	spoilProgram int // il comando di programmazione numero N scrive un byte sbagliato
+	dropProgram  int // dal comando di programmazione numero N (1 = il primo) la radio non risponde più
+	programs     int
+}
+
+func (e *ferEmu) rawOK(addr, n int) bool {
+	if addr < 0 || n <= 0 || addr+n > 0x300000 {
+		return false
+	}
+	return addr+n <= 0x00F000 || addr >= 0x010000
+}
+
+// raw: comandi 0x61 e 0x62; stato e dati della risposta (silent = nessuna risposta)
+func (e *ferEmu) raw(typ byte, d []byte) (status byte, out []byte, silent bool) {
+	le := binary.LittleEndian
+	if e.chip == nil {
+		e.chip = make([]byte, 0x400000)
+		for i := range e.chip {
+			e.chip[i] = 0xFF
+		}
+	}
+	if len(d) < 1 {
+		return 3, nil, false
+	}
+	if e.pending > 0 {
+		e.pending--
+		return 7, nil, false
+	}
+	moving := func() {
+		if e.layFnd != ferLayoutMoving {
+			e.layFnd = ferLayoutMoving
+			rec := make([]byte, 16)
+			le.PutUint32(rec, 0x564D5246)
+			le.PutUint16(rec[4:], uint16(e.layOwn))
+			le.PutUint32(rec[12:], ferEmuCRC32(rec[:12]))
+			copy(e.chip[0x00E000:], rec)
+		}
+	}
+	if typ == 0x61 {
+		switch {
+		case d[0] == 0 && len(d) == 6:
+			a, n := int(le.Uint32(d[1:])), int(d[5])
+			if n > 232 || !e.rawOK(a, n) {
+				e.refused = append(e.refused, a)
+				return 4, nil, false
+			}
+			return 0, append([]byte{}, e.chip[a:a+n]...), false
+		case d[0] == 1 && len(d) == 9:
+			a, n := int(le.Uint32(d[1:])), int(le.Uint32(d[5:]))
+			if !e.rawOK(a, n) {
+				e.refused = append(e.refused, a)
+				return 4, nil, false
+			}
+			out := make([]byte, 4)
+			le.PutUint32(out, ferEmuCRC32(e.chip[a:a+n]))
+			return 0, out, false
+		}
+		return 3, nil, false
+	}
+	switch {
+	case d[0] == 3 && len(d) == 3:
+		e.parts = append(e.parts, [2]byte{d[1], d[2]})
+		return 0, nil, false
+	case d[0] == 0 && len(d) == 5:
+		a := int(le.Uint32(d[1:]))
+		if a%4096 != 0 || !e.rawOK(a, 4096) {
+			e.refused = append(e.refused, a)
+			return 4, nil, false
+		}
+		moving()
+		for i := a; i < a+4096; i++ {
+			e.chip[i] = 0xFF
+		}
+		e.pending = e.eraseBusy
+		return 0, nil, false
+	case d[0] == 1 && len(d) > 5 && len(d) <= 5+64:
+		a, data := int(le.Uint32(d[1:])), d[5:]
+		if !e.rawOK(a, len(data)) || a/256 != (a+len(data)-1)/256 {
+			e.refused = append(e.refused, a)
+			return 4, nil, false
+		}
+		e.programs++
+		if e.dropProgram > 0 && e.programs >= e.dropProgram {
+			return 0, nil, true
+		}
+		moving()
+		for i, b := range data {
+			e.chip[a+i] &= b
+		}
+		if e.spoilProgram == e.programs {
+			e.chip[a] &= 0x0F
+		}
+		return 0, nil, false
+	case d[0] == 2 && len(d) == 3:
+		if byte(le.Uint16(d[1:])) != e.layOwn {
+			return 3, nil, false
+		}
+		for i := 0x00E000; i < 0x00F000; i++ {
+			e.chip[i] = 0xFF
+		}
+		e.layFnd = e.layOwn
+		e.stamps++
+		return 0, nil, false
+	}
+	return 3, nil, false
+}
+
+func ferEmuCRC32(b []byte) uint32 {
+	crc := ^uint32(0)
+	for _, x := range b {
+		crc ^= uint32(x)
+		for k := 0; k < 8; k++ {
+			if crc&1 != 0 {
+				crc = crc>>1 ^ 0xEDB88320
+			} else {
+				crc >>= 1
+			}
+		}
+	}
+	return ^crc
 }
 
 func (ferFam) emu(m *genModel, img []byte) genEmu {
@@ -130,8 +265,68 @@ func (e *ferEmu) serve(p Port) error {
 			ver := "0.9.0-emu"
 			out := []byte{e.proto, 240, 1, byte(len(ver))}
 			out = append(out, ver...)
-			out = append(out, 0, 0x08, 0, 3, 3)
+			// tipo di compilazione, capacità (un byte), disposizione usata, disposizione
+			// in cui sono i dati, generazione degli elenchi (4 byte)
+			if e.layOwn == 0 {
+				e.layOwn, e.layFnd = 3, 3
+			}
+			out = append(out, 0, 0x02, e.layOwn, e.layFnd, 1, 0, 0, 0)
 			reply(typ, seq, 0, out)
+		case 0x10: // READ: cosa, indice, posizione, quanti
+			if len(d) < 6 || d[0] != 1 || d[1] != 0 || d[2] != 0 || e.set == nil {
+				reply(typ, seq, 3, nil)
+				break
+			}
+			off, n := int(binary.LittleEndian.Uint16(d[3:])), int(d[5])
+			if off > len(e.set) {
+				reply(typ, seq, 3, nil)
+				break
+			}
+			n = min(n, 237, len(e.set)-off)
+			out := []byte{byte(len(e.set)), byte(len(e.set) >> 8)}
+			reply(typ, seq, 0, append(out, e.set[off:off+n]...))
+		case 0x11: // WRITE: cosa, indice, posizione, totale, dati (i pezzi in ordine)
+			if len(d) < 7 || d[0] != 1 || d[1] != 0 || d[2] != 0 || e.set == nil {
+				reply(typ, seq, 3, nil)
+				break
+			}
+			off, total := int(binary.LittleEndian.Uint16(d[3:])), int(binary.LittleEndian.Uint16(d[5:]))
+			data := d[7:]
+			if off == 0 {
+				e.setAsm = nil
+			}
+			if off != len(e.setAsm) || off+len(data) > total || total > 1024 {
+				reply(typ, seq, 3, nil)
+				break
+			}
+			e.setAsm = append(e.setAsm, data...)
+			if len(e.setAsm) == total {
+				// come la radio: il record nuovo sopra quello vecchio (uno più corto lascia il
+				// resto), valori fuori posto riportati a quelli di fabbrica, voci protette conservate
+				nw := append([]byte{}, e.set...)
+				copy(nw, e.setAsm)
+				if nw[75] > 1 {
+					nw[75] = 0
+				}
+				if nw[398] < 1 || nw[398] > 12 {
+					nw[398] = 6
+				}
+				if nw[399] < 1 || nw[399] > 20 {
+					nw[399] = 4
+				}
+				for _, at := range []int{71, 72, 73, 80, 81, 82, 83, 84, 85, 86, 87, 88, 96, 251, 375} {
+					nw[at] = e.set[at]
+				}
+				e.set = nw
+				e.setWrite++
+				e.setAsm = nil
+			}
+			reply(typ, seq, 0, nil)
+		case 0x61, 0x62: // lettura e scrittura diretta
+			st, data, silent := e.raw(typ, d)
+			if !silent {
+				reply(typ, seq, st, data)
+			}
 		case 0x15: // USED
 			if len(d) < 1 || d[0] != 2 {
 				reply(typ, seq, 3, nil)

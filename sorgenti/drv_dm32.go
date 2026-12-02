@@ -733,12 +733,12 @@ func (l *dm32Link) identify(writing bool) (string, int, int, error) {
 	if r[0] != 'P' {
 		return "", 0, 0, rErr("risposta inattesa a PASSSTA")
 	}
-	if r[2] == 0xA5 {
-		return "", 0, 0, rErr("sulla radio è impostata una password di lettura: toglila con il programma del costruttore")
-	}
-	if writing && r[1] == 0xA5 {
-		return "", 0, 0, rErr("sulla radio è impostata una password di scrittura: toglila con il programma del costruttore")
-	}
+	// 4.51 (decisione di Daniele: «come CHIRP» ovunque è possibile): r[1] e r[2]
+	// dicono se nelle impostazioni c'è una password di scrittura o di lettura
+	// (0xA5). La radio non le fa rispettare: è il programma del costruttore a
+	// chiederle prima di proseguire. Qui non fermano più né la lettura né la
+	// scrittura, e i loro byte nella memoria restano come sono.
+	_ = writing
 	if r, err := l.xfer([]byte("SYSINFO"), 1); err != nil || r[0] != 0x06 {
 		if err != nil {
 			return "", 0, 0, err

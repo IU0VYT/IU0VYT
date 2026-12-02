@@ -27,7 +27,8 @@ const (
 
 type dm32Emu struct {
 	mu    sync.Mutex
-	flash []byte // da dm32EmuStart a dm32EmuEnd
+	flash []byte  // da dm32EmuStart a dm32EmuEnd
+	pass  [2]byte // 4.51: stato delle password dato da PASSSTA (scrittura, lettura)
 }
 
 func (dm32Fam) emu(m *genModel, img []byte) genEmu {
@@ -97,7 +98,7 @@ func (e *dm32Emu) serve(p Port) error {
 			case "PSEARCH":
 				p.Write(append([]byte{0x06}, dm32ModelID...))
 			case "PASSSTA":
-				p.Write([]byte{'P', 0x00, 0x00})
+				p.Write([]byte{'P', e.pass[0], e.pass[1]})
 			case "SYSINFO", "PROGRAM":
 				p.Write([]byte{0x06})
 			default:

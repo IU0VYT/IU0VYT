@@ -101,6 +101,9 @@ type fwInfo struct {
 	// protocollo (BJ8300, BJ7800, BJ7700); vuota = Confirm. La Radtel RT-920 è la
 	// BJ-7800, la RT-910B la BJ-7700
 	Family string `json:"-"`
+	// FfwParts (4.51): il firmware viene da un file .ffw di Ferrite con questo
+	// numero di parti per la memoria esterna
+	FfwParts int `json:"ffwParts,omitempty"`
 }
 
 // ancFamily: radio Bajeton di riferimento di un firmware .anc (vedi fwInfo.Family)
@@ -359,6 +362,8 @@ type fwExpander struct {
 	total    int
 	skipped  []string
 	archives int
+	// ffw (4.51): file di aggiornamento di Ferrite trovato e controllato per intero
+	ffw *ffwFile
 }
 
 // fwWanted: file da estrarre dagli archivi (firmware conosciuti e altri archivi)
@@ -483,6 +488,17 @@ func (e *fwExpander) expandZip(it fwItem) error {
 	zr, err := zip.NewReader(bytes.NewReader(it.Data), int64(len(it.Data)))
 	if err != nil {
 		return fmt.Errorf("archivio .zip non leggibile: %v", err)
+	}
+	if ffwIs(zr) {
+		// 4.51: file .ffw di Ferrite: si controlla tutto (firma, impronte, zone di
+		// destinazione) e dell'archivio si offre solo il suo firmware.btf
+		fw, err := ffwParse(it.Data, "")
+		if err != nil {
+			return err
+		}
+		e.ffw = fw
+		e.queue = append(e.queue, fwItem{Name: "firmware.btf", Where: it.Where + " › firmware.btf", Data: fw.BTF, Depth: it.Depth + 1})
+		return nil
 	}
 	for _, f := range zr.File {
 		if f.FileInfo().IsDir() {
