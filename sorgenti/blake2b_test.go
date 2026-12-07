@@ -24,6 +24,12 @@ func TestBlake2b451(t *testing.T) {
 	if err != nil {
 		t.Skip("python3 non disponibile")
 	}
+	// 4.53: su Windows «python3» può essere il collegamento finto del Microsoft
+	// Store, che si trova ma non parte (esce con 9009): la prova si salta invece
+	// di fallire (trovato da Claude Code il 07/12/2026 unendo la 4.52.0)
+	if out, err := exec.Command(py, "-I", "-c", "import hashlib;print(hashlib.blake2b(b'abc').hexdigest())").Output(); err != nil || strings.TrimSpace(string(out)) != want["abc"] {
+		t.Skipf("python3 c'è ma non parte davvero (%v): confronto con Python saltato", err)
+	}
 	for _, n := range []int{1, 127, 128, 129, 255, 256, 257, 1000, 4096} {
 		data := make([]byte, n)
 		for i := range data {

@@ -7,6 +7,20 @@ das versões anteriores (1.0 - 4.12) está no original italiano, CHANGELOG.txt, 
 principal do pacote; as principais novidades de cada versão estão também resumidas em
 LEIAME.txt.
 
+4.53.0 (07/12/2026)
+-------------------
+- Móveis Icom com os controladores do CHIRP: IC-2100H, IC-2200H, IC-208H, IC-2720H,
+  IC-2300H, IC-2820H, ID-800H, ID-4100 e ID-5100: canais, com as definições do IC-2300H
+  e as listas de indicativos D-STAR dos IC-2200H, IC-2820H e ID-800H; do ID-5100
+  leem-se os três tamanhos de memória (conforme o firmware)
+- Móveis Yaesu com os controladores do CHIRP: FT-1802M (200 canais) e FT-1500M (130
+  canais); a cópia parte do rádio
+- Identificação automática: se a porta do cabo não abrir (falta o controlador do cabo,
+  porta ocupada por outro programa) a pesquisa deixa de recomeçar continuamente: o
+  estado indica que a porta não abre, o registo de diagnóstico deixa de se encher e a
+  pesquisa recomeça sozinha quando a porta volta a estar disponível
+- Galeria: 776 modelos de 62 marcas (726 com canais, 650 com definições).
+
 4.52.0 (07/12/2026)
 -------------------
 - Móveis com os controladores do CHIRP: AnyTone AT-5888UV (também Intek HR-2040, Polmar

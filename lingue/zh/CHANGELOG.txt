@@ -4,6 +4,13 @@ Copyright (C) 2026 Daniele "IU0VYT" Bonifazi - GNU GPL v3 或更高版本
 
 本文件是 CHANGELOG.txt 最新条目的中文译本。以前各版本（1.0 - 4.12）的完整历史见软件包主文件夹中的意大利文原文 CHANGELOG.txt；每个版本的主要新内容也在 GUIDE.txt 中有概述。
 
+4.53.0（2026/12/07）
+-------------------
+- 使用 CHIRP 驱动的 Icom 车载台：IC-2100H, IC-2200H, IC-208H, IC-2720H, IC-2300H, IC-2820H, ID-800H, ID-4100 和 ID-5100：信道，另有 IC-2300H 的设置以及 IC-2200H、IC-2820H 和 ID-800H 的 D-STAR 呼号列表；ID-5100 的三种存储器大小（取决于固件）都可以读取
+- 使用 CHIRP 驱动的 Yaesu 车载台：FT-1802M（200 个信道）和 FT-1500M（130 个信道）；克隆由电台发起
+- 自动识别：如果写频线的端口无法打开（缺少写频线驱动、端口被其他程序占用），搜索不再不停地重新开始：状态栏会提示端口无法打开，诊断记录不再被填满，端口恢复可用后搜索会自动继续
+- 图库：62 个品牌 776 个型号（726 个支持信道，650 个支持设置）。
+
 4.52.0（2026/12/07）
 -------------------
 - 使用 CHIRP 驱动的车载台：AnyTone AT-5888UV（还有 Intek HR-2040、Polmar DB-50M、Powerwerx DB-750X）、Leixen VV-898 / VV-898S / VV-898E 和 Jetstream JT270M / JT270MH（也支持两个 99 信道的存储区）、TYT TH-9000 / Luiton LT-580 / Retevis RT9000D、Kenwood TK-760 / TK-762 / TK-768 和 TK-860 / TK-862 / TK-868、Yaesu FT-8800（双频，1024 个信道）、Retevis RA25 / AnyTone AT-779UV / Radioddity DB20-G、Jetstream JT220M

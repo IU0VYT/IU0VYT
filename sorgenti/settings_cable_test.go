@@ -8,6 +8,7 @@ package main
 
 import (
 	"context"
+	"strings"
 	"testing"
 )
 
@@ -74,6 +75,12 @@ func TestSettingsAfterCableRead(t *testing.T) {
 			if want++; tb.Settings[len(tb.Settings)-1].Key != "progpw" {
 				t.Errorf("%s: manca la password di programmazione in coda alla tabella", m.ID)
 			}
+		}
+		if n := len(tb.Settings); n == want+1 && tb.Settings[n-1].Key == "progpw" && strings.HasPrefix(m.ID, "tdr-tdm11") {
+			// 4.52 (TIDRADIO TD-M11): la password di programmazione in coda alle voci di
+			// CHIRP (settings_pw452.go). La suite della 4.52 era stata fatta senza i
+			// driver esterni e questa prova era finita «saltata» prima di arrivare qui
+			want++
 		}
 		if len(tb.Settings) != want {
 			t.Errorf("%s (%s): %d voci invece di %d", m.ID, m.RClass, len(tb.Settings), want)

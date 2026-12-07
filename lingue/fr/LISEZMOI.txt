@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANAUX, RELAIS ET FIRMWARE DES RADIOS ÉMETTEURS-RÉCEPTEURS
 =========================================================================
-Version 4.52.0 - un seul fichier exécutable, aucune installation, interface en 13
+Version 4.53.0 - un seul fichier exécutable, aucune installation, interface en 13
 langues.
 Auteur : Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Site web : https://iu0vyt.github.io/IU0VYT/
@@ -10,6 +10,18 @@ AUCUNE GARANTIE) : voir LICENSE.txt et AUTEURS_ET_LICENCES.txt.
 Ceci est la traduction française de LEGGIMI.txt (l'original italien est le texte de
 référence). Les nouveautés des versions précédentes se trouvent dans le CHANGELOG.txt
 italien du dossier principal (CHANGELOG.txt ici contient l'entrée 4.13 traduite).
+Nouveautés de la 4.53.0 :
+- Mobiles Icom avec les pilotes de CHIRP : IC-2100H, IC-2200H, IC-208H, IC-2720H,
+  IC-2300H, IC-2820H, ID-800H, ID-4100 et ID-5100 : canaux, avec les réglages de
+  l'IC-2300H et les listes d'indicatifs D-STAR des IC-2200H, IC-2820H et ID-800H ; les
+  trois tailles de mémoire de l'ID-5100 (selon le firmware) peuvent être lues
+- Mobiles Yaesu avec les pilotes de CHIRP : FT-1802M (200 canaux) et FT-1500M (130
+  canaux) ; la copie part de la radio
+- Identification automatique : si le port du câble ne s'ouvre pas (pilote du câble
+  manquant, port occupé par un autre programme), la recherche ne redémarre plus sans
+  arrêt : l'état indique que le port ne s'ouvre pas, le journal de diagnostic ne se
+  remplit plus et la recherche reprend toute seule quand le port redevient disponible
+- Galerie : 776 modèles de 62 marques (726 avec canaux, 650 avec réglages).
 Nouveautés de la 4.52.0 :
 - Mobiles avec les pilotes de CHIRP : AnyTone AT-5888UV (aussi Intek HR-2040, Polmar
   DB-50M, Powerwerx DB-750X), Leixen VV-898 / VV-898S / VV-898E et Jetstream JT270M /

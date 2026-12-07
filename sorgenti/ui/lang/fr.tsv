@@ -6690,3 +6690,38 @@ af2e5d17	Radio DMR (plateforme Auctus A6). Protocole et mémoire tirés du progr
 7e9a9145	Radio mobile bi-bande. 512 canaux pour le côté gauche (1 à 512) et 512 pour le côté droit (513 à 1024), avec des noms de 6 caractères. La copie part de la radio : éteignez-la, branchez le câble sur la prise DATA, allumez-la en maintenant la touche [V/M] gauche, choisissez « CLONE START » avec la molette droite et appuyez sur [SET] : « CLONE » apparaît. Pour lire : lancez la lecture ici, puis appuyez sur la touche [V/M] gauche. Pour écrire : appuyez sur la touche [LOW] gauche (« CLONE -RX- » apparaît), puis lancez l'écriture ici. L'exclusion du balayage est la même pour le canal de même numéro des deux côtés, comme dans CHIRP. La puissance haute indiquée est celle en VHF ; en UHF elle est plus basse. Les fréquences se mémorisent par pas de 5 ou 12,5 kHz. {0}
 9a56c265	Jetstream JT220M
 cdb3b36f	Yaesu FT-8800
+c9285f78	Le port {0} ne s'ouvre pas : vérifiez le pilote du câble dans le Gestionnaire de périphériques, fermez les autres programmes qui utilisent le port ou débranchez puis rebranchez le câble (la recherche reprend toute seule)
+17fe14c7	Les réglages comprennent les listes d'indicatifs D-STAR.
+0d4fbeb1	Poste mobile : la copie part de la radio. Éteignez-la, branchez le câble sur la prise du microphone et allumez-la en maintenant {0}. Pour lire : lancez la lecture ici puis appuyez sur [MHz(SET)] sur la radio. Pour écrire : appuyez sur [D/MR(MW)] sur la radio (« --WAIT-- » s'affiche) puis lancez l'écriture ici. {1}Le pas de syntonisation des canaux est conservé. Pilote de CHIRP, testé avec une radio simulée : d'abord la lecture seule.
+3cb26e8d	[MHz], [LOW] et [D/MR] ensemble
+20e2fcd3	la radio n'a pas cette combinaison de tonalités
+d5cacd9c	la radio n'a pas cette combinaison de tonalités (une seule sous-tonalité et un seul code DCS par canal, sans inversion)
+9dab44e7	la radio ne peut pas mémoriser un décalage de {0} Hz (multiples de {1} Hz)
+cb6a0426	Moyenne 15 W
+feeafa86	Poste mobile. {0}Les canaux spéciaux, les banques et le pas de syntonisation sont conservés. Pilote de CHIRP, testé avec une radio simulée : d'abord la lecture seule.
+8223aa6a	Les canaux en mode numérique DV et les indicatifs D-STAR sont conservés.
+d2b4647e	{0} canaux ({1}-{2}) sans nom.
+654cf9b2	{0} canaux ({1}-{2}) avec des noms de {3} caractères.
+4ab06eca	1000 canaux (0-999) avec des noms de 16 caractères, analogiques ou numériques D-STAR ; un nouveau canal D-STAR naît avec « CQCQCQ ». {0}Poste mobile : câble de données Icom OPC-2350LU (ou compatible) sur la prise [DATA], radio allumée normalement. {1}Les canaux spéciaux, les banques, le pas de syntonisation et les indicatifs D-STAR sont conservés. Pilote de CHIRP, testé avec une radio simulée : d'abord la lecture seule.
+8b8e4f17	La mémoire a trois tailles selon la version du firmware : n'écrivez que dans une radio de la même version que celle qui a été lue.
+9cece778	0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ +-/?()?_
+09e50707	Yaesu FT-1802M
+360c9d17	0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ +-/?()_
+9d4e792e	[D/MR(MW)] («--WAIT--»)
+fb4ed678	Yaesu FT-1500M
+c35ae5b5	Icom IC-2100H
+b6b184e6	Icom IC-2200H
+f6322fd9	Icom Inc.D8
+89d58964	Icom IC-208H
+7d04aeee	Icom Inc.30
+9b6a8849	Icom IC-2720H
+7039abac	Icom Inc.A0
+6e4e3727	Icom IC-2300H
+53b25c32	Icom IC-2820H
+f2fd19eb	Icom Inc.68
+dd4eca31	Icom ID-800H
+ea3ee8e8	Icom Inc.CB
+f0ee0c3b	Icom Inc.8F
+8d2f4bf7	Icom Inc.EE
+a402adbc	Icom Inc.0C
+f1ee0dce	Icom Inc.8E

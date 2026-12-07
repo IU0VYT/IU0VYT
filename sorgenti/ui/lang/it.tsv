@@ -1541,9 +1541,11 @@ aed8b737	usb serial
 ec2133fe	Un dispositivo risponde su {0}: controllo in corso…
 739aca35	In ascolto su {0} (collega la radio e accendila, anche dopo il cavo)
 faea270a	Su {0} un dispositivo risponde ma non si lascia leggere: se la radio è spenta accendila, se è accesa spegnila e riaccendila (la ricerca riprende da sola); se non viene riconosciuta nemmeno così, il modello non è tra quelli gestiti
+c9285f78	La porta {0} non si apre: controlla il driver del cavo in Gestione dispositivi, chiudi gli altri programmi che usano la porta oppure stacca e ricollega il cavo (la ricerca riprende da sola)
 d37f1bed	Radio riconosciuta su {0}: per un'altra radio premi «Identifica Radio»
 38c872ac	Ricerca interrotta su {0}
 f263d343	In attesa del collegamento del cavo di programmazione
+524245fc	è già in corso un'operazione con la radio
 f0bec433	attiva prima l'identificazione automatica nella scheda «Identifica»
 3ae7680d	IU0VYT_diagnosi_identifica_{0}.txt
 e09c1757	Salva la diagnosi
@@ -1757,7 +1759,6 @@ e7ecf556	unione vuota
 1b22bc8c	valore numerico in un array di {0}
 2afa85fb	radio sconosciuta
 11533aab	scegli la porta del cavo di programmazione
-524245fc	è già in corso un'operazione con la radio
 07dbff1f	nessun file aperto per questa radio
 38c7dcc1	la radio deve avere almeno un canale
 2149798f	dati non scrivibili nella radio: {0}
@@ -2333,6 +2334,7 @@ fa374410	Veicolare GMRS; non è in CHIRP. Protocollo e memoria ricavati dal prog
 9fcf8d22	{0} È la stessa radio della Retevis RA25 / Radioddity DB20-G.{1}
 93e4a698	{0} È la stessa radio della AnyTone AT-779UV.{1}
 508687bc	{0} Veicolare a 220 MHz della famiglia Alinco DR-135.{1}
+17fe14c7	Fra le impostazioni ci sono gli elenchi dei nominativi D-STAR.
 7c9f6115	{0} 128 canali con nomi di 6 caratteri, VHF/UHF.
 e9de9bfc	TH-UV3R 2,5 kHz
 d10461a3	{0} Versione con passo da 2,5 kHz e due potenze.
@@ -3058,6 +3060,17 @@ cb8d52a4	canale {0}: valori che la radio non accetta
 23a23be9	versione della radio sconosciuta ({0})
 7ad0e453	Le impostazioni non sono state scritte: il firmware della radio è di una versione diversa da quella del file. Leggi la radio e modificale di nuovo.
 7d04058b	la radio non ha confermato la scrittura
+9cece778	0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ +-/?()?_
+0d4fbeb1	Veicolare: la copia parte dalla radio. Spegnila, collega il cavo alla presa del microfono e accendila tenendo premuto {0}. Per leggere: avvia la lettura qui e poi premi [MHz(SET)] sulla radio. Per scrivere: premi [D/MR(MW)] sulla radio (compare «--WAIT--») e poi avvia la scrittura qui. {1}Il passo di sintonia dei canali si conserva. Driver di CHIRP, provato con una radio simulata: prima la sola lettura.
+09e50707	Yaesu FT-1802M
+360c9d17	0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ +-/?()_
+9d4e792e	[D/MR(MW)] («--WAIT--»)
+fb4ed678	Yaesu FT-1500M
+3cb26e8d	[MHz], [LOW] e [D/MR] insieme
+113e5d7d	la radio non ha i codici DCS
+20e2fcd3	la radio non ha questa combinazione di toni
+d5cacd9c	la radio non ha questa combinazione di toni (un solo subtono e un solo codice DCS per canale, senza inversione)
+9dab44e7	la radio non può memorizzare uno scostamento di {0} Hz (multipli di {1} Hz)
 f4c6bc85	0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz*+-/@
 f76fe334	Yaesu {0}
 bd0cacfc	(sottotipo 3)
@@ -3266,6 +3279,36 @@ e0ec8818	scostamento fuori dai limiti della radio (meno di 100 MHz)
 3b3e5a22	la radio ha risposto con un'altra posizione ({0} al posto di {1})
 ea9e52ee	la posizione {0} ha una lunghezza inattesa ({1} byte): la banda scelta è quella giusta?
 5e0aed19	la radio ha rifiutato la posizione {0}: i canali già scritti restano, gli altri no
+e6282e24	l'immagine non è di una {0}
+a7b4db17	ABCDEFGHIJKLMNOPQRSTUVWXYZ 1234567890
+2521d2b1	Alta 65 W
+cb6a0426	Media 15 W
+feeafa86	Veicolare. {0}Canali speciali, banchi e passo di sintonia si conservano. Driver di CHIRP, provato con una radio simulata: prima la sola lettura.
+8223aa6a	I canali in modo digitale DV e i nominativi D-STAR si conservano.
+d2b4647e	{0} canali ({1}-{2}) senza nome.
+654cf9b2	{0} canali ({1}-{2}) con nomi di {3} caratteri.
+c35ae5b5	Icom IC-2100H
+a936d75d	Icom Inc.
+b6b184e6	Icom IC-2200H
+f6322fd9	Icom Inc.D8
+89d58964	Icom IC-208H
+7d04aeee	Icom Inc.30
+9b6a8849	Icom IC-2720H
+7039abac	Icom Inc.A0
+6e4e3727	Icom IC-2300H
+53b25c32	Icom IC-2820H
+f2fd19eb	Icom Inc.68
+dd4eca31	Icom ID-800H
+ea3ee8e8	Icom Inc.CB
+fe5c79a7	Icom {0}
+4ab06eca	1000 canali (0-999) con nomi di 16 caratteri, analogici o digitali D-STAR; un canale D-STAR nuovo nasce con «CQCQCQ». {0}Veicolare: cavo dati Icom OPC-2350LU (o compatibile) nella presa [DATA], radio accesa normalmente. {1}Canali speciali, banchi, passo di sintonia e nominativi D-STAR si conservano. Driver di CHIRP, provato con una radio simulata: prima la sola lettura.
+f0ee0c3b	Icom Inc.8F
+8d2f4bf7	Icom Inc.EE
+8b8e4f17	La memoria ha tre dimensioni secondo la versione del firmware: si scrive solo in una radio con la stessa versione di quella letta.
+bed9a66d	la radio non può memorizzare la frequenza {0} MHz (multipli di 5 o di 6,25 kHz)
+f63ad748	la radio non può memorizzare uno scostamento di {0} Hz (multipli di 5 kHz)
+a402adbc	Icom Inc.0C
+f1ee0dce	Icom Inc.8E
 2c926f56	dati della radio non riconosciuti: controlla il cavo
 eb1316d4	la radio è un altro modello (identificativo {0})
 0cb25873	la radio ha smesso di inviare dati prima della fine (0x{0})
@@ -3277,14 +3320,9 @@ c1a108a1	lettura incompleta: {0} byte su {1}
 cccf8e56	Cavo Icom OPC-478 (o compatibile) nella presa dell'altoparlante, 9600 baud; la radio va accesa normalmente e durante la copia mostra «CLONE».
 7839b844	Icom Inc.A8
 84903fdf	Icom IC-P7
-a7b4db17	ABCDEFGHIJKLMNOPQRSTUVWXYZ 1234567890
 15481803	1000 canali (da 0 a 999) con nomi di 6 caratteri; ricevitore a larga banda. {0}{1}{2}{3}Driver di CHIRP.
-e6282e24	l'immagine non è di una {0}
-a936d75d	Icom Inc.
 ead9e515	Icom IC-Q7A
 8ff3e6c7	200 canali (da 0 a 199) senza nome; ricevitore a larga banda. {0}{1}{2}{3}Driver di CHIRP.
-113e5d7d	la radio non ha i codici DCS
-bed9a66d	la radio non può memorizzare la frequenza {0} MHz (multipli di 5 o di 6,25 kHz)
 1dba35ec	la radio non può memorizzare uno scostamento di {0} Hz (multipli di 1 kHz)
 6ab5aa11	Icom IC-T7H
 ea02ff43	60 canali VHF/UHF (da 1 a 60) senza nome. {0}{1}{2}Driver di CHIRP.
@@ -3302,7 +3340,6 @@ c4d1c0f5	300 canali VHF/UHF (da 0 a 299) con nomi di 6 caratteri. {0}I banchi si
 efa0c310	con la frequenza {0} MHz la radio non può memorizzare uno scostamento di {1} Hz
 ae0e8e43	frequenza o scostamento fuori dai limiti della radio
 ee3eef34	Icom Inc.CF
-f63ad748	la radio non può memorizzare uno scostamento di {0} Hz (multipli di 5 kHz)
 a339fbf5	Icom Inc.AC
 09a693fa	Icom IC-V86
 4deb5042	Massima 7 W
@@ -3310,7 +3347,6 @@ a339fbf5	Icom Inc.AC
 fa4140af	Icom Inc.B8
 d6c3cb9f	Icom IC-T10
 160df882	200 canali VHF/UHF (da 0 a 199) con nomi di 6 caratteri. {0}Passo di sintonia, canali di scansione e di chiamata, inversione e blocco della trasmissione del canale si conservano. Driver di CHIRP.
-fe5c79a7	Icom {0}
 348e489d	ABCDEFGHIJKLMNOPQRSTUVWXYZ 1234567890-./
 b791bb51	200 canali con nomi di 8 caratteri: da 0 a 99 la metà VHF, da 100 a 199 la metà UHF (100 + il numero che si vede sulla radio). {0}{1}{2}Driver di CHIRP.
 a7b25476	le posizioni da 0 a 99 sono la metà VHF della radio (da 118 a 174 MHz): {0} MHz va nelle posizioni da 100 a 199
@@ -3958,7 +3994,6 @@ a9abdf75	identificativo inatteso ({0})
 a49dd69c	TG-UV2+ Radio Program Data
 8bc0654f	TG-UV2+ Radio Program Data v1.0{0}
 59c474b9	risposta inattesa leggendo l'indirizzo 0x{0}
-2521d2b1	Alta 65 W
 19b95f90	Veicolare: collega il cavo di programmazione, poi accendi la radio. 200 canali (0-199). Con una TH-9000 non «Plus» il collegamento parte dopo circa cinque secondi: prima si prova il saluto della versione Plus. Passo, compander, scrambler, inversione, «talk around» e blocco su canale occupato dei canali si conservano. Driver di CHIRP (sperimentale), provato con una radio simulata: prima la sola lettura.
 3b068788	LT-580_VHF
 9ff833f9	LT-580_UHF

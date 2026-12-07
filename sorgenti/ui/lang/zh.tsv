@@ -6690,3 +6690,38 @@ af2e5d17	DMR 电台（Auctus A6 平台）。协议和存储结构源自厂家程
 7e9a9145	双频车载电台。左侧 512 个信道（1 至 512），右侧 512 个信道（513 至 1024），名称最多 6 个字符。复制从电台开始：关机，将电缆接到 DATA 插孔，按住左侧 [V/M] 键开机，用右侧旋钮选择「CLONE START」并按 [SET]：出现「CLONE」。读取：在此开始读取，然后按左侧 [V/M] 键。写入：按左侧 [LOW] 键（出现「CLONE -RX-」），然后在此开始写入。两侧相同编号信道的扫描跳过是相同的，与 CHIRP 一致。所示高功率为 VHF 功率；UHF 更低。频率以 5 或 12.5 kHz 步进存储。{0}
 9a56c265	Jetstream JT220M
 cdb3b36f	Yaesu FT-8800
+c9285f78	端口 {0} 无法打开：请在设备管理器中检查写频线驱动，关闭其他占用该端口的程序，或拔下写频线后重新插上（搜索会自动恢复）
+17fe14c7	设置中包含 D-STAR 呼号列表。
+0d4fbeb1	车载台：克隆由电台发起。关机，把线接到话筒插孔，按住 {0} 开机。读取：先在这里开始读取，再按电台上的 [MHz(SET)]。写入：先按电台上的 [D/MR(MW)]（显示“--WAIT--”），再在这里开始写入。 {1}信道的调谐步进会保留。CHIRP 驱动，已用模拟电台测试：请先只读取。
+3cb26e8d	[MHz]、[LOW] 和 [D/MR] 同时
+20e2fcd3	电台没有这种亚音组合
+d5cacd9c	电台没有这种亚音组合（每个信道只有一个亚音和一个 DCS 码，不支持反相码）
+9dab44e7	电台无法存储 {0} Hz 的频偏（{1} Hz 的整数倍）
+cb6a0426	中 15 W
+feeafa86	车载台。{0}特殊信道、存储组和调谐步进会保留。CHIRP 驱动，已用模拟电台测试：请先只读取。
+8223aa6a	DV 数字模式的信道和 D-STAR 呼号会保留。
+d2b4647e	{0} 个信道（{1}-{2}），无名称。
+654cf9b2	{0} 个信道（{1}-{2}），名称 {3} 个字符。
+4ab06eca	1000 个信道（0-999），名称 16 个字符，模拟或数字 D-STAR；新建的 D-STAR 信道以“CQCQCQ”开始。 {0}车载台：Icom OPC-2350LU 数据线（或兼容线）接 [DATA] 插孔，电台正常开机。 {1}特殊信道、存储组、调谐步进和 D-STAR 呼号会保留。CHIRP 驱动，已用模拟电台测试：请先只读取。
+8b8e4f17	存储器的大小随固件版本分为三种：只能写入与所读取电台固件版本相同的电台。
+9cece778	0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ +-/?()?_
+09e50707	Yaesu FT-1802M
+360c9d17	0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ +-/?()_
+9d4e792e	[D/MR(MW)] («--WAIT--»)
+fb4ed678	Yaesu FT-1500M
+c35ae5b5	Icom IC-2100H
+b6b184e6	Icom IC-2200H
+f6322fd9	Icom Inc.D8
+89d58964	Icom IC-208H
+7d04aeee	Icom Inc.30
+9b6a8849	Icom IC-2720H
+7039abac	Icom Inc.A0
+6e4e3727	Icom IC-2300H
+53b25c32	Icom IC-2820H
+f2fd19eb	Icom Inc.68
+dd4eca31	Icom ID-800H
+ea3ee8e8	Icom Inc.CB
+f0ee0c3b	Icom Inc.8F
+8d2f4bf7	Icom Inc.EE
+a402adbc	Icom Inc.0C
+f1ee0dce	Icom Inc.8E

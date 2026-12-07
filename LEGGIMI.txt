@@ -1,11 +1,25 @@
 IU0VYT FLASH - CANALI, PONTI E FIRMWARE DELLE RADIO RICETRASMITTENTI
 ====================================================================
-Versione 4.52.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
+Versione 4.53.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
 Autore: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sito web: https://iu0vyt.github.io/IU0VYT/
 Codice sorgente e rilasci: https://github.com/IU0VYT/IU0VYT
 Licenza: GNU General Public License versione 3 o successiva (software libero, SENZA
 ALCUNA GARANZIA): vedi LICENSE.txt e AUTORI_E_LICENZE.txt.
+Novità della 4.53.0:
+- Veicolari Icom con i driver di CHIRP: IC-2100H, IC-2200H, IC-208H, IC-2720H,
+  IC-2300H, IC-2820H, ID-800H, ID-4100 e ID-5100: canali, con le impostazioni
+  della IC-2300H e gli elenchi dei nominativi D-STAR di IC-2200H, IC-2820H e
+  ID-800H; della ID-5100 si leggono tutte e tre le dimensioni della memoria
+  (secondo il firmware)
+- Veicolari Yaesu con i driver di CHIRP: FT-1802M (200 canali) e FT-1500M (130
+  canali); la copia parte dalla radio
+- Identificazione automatica: se la porta del cavo non si apre (driver del
+  cavo mancante, porta occupata da un altro programma) la ricerca non riparte
+  più di continuo: lo stato dice che la porta non si apre, il registro della
+  diagnosi non si riempie più e la ricerca riprende da sola quando la porta
+  torna disponibile
+- Galleria: 776 modelli di 62 marche (726 con canali, 650 con impostazioni).
 Novità della 4.52.0:
 - Veicolari con i driver di CHIRP: AnyTone AT-5888UV (anche Intek HR-2040,
   Polmar DB-50M, Powerwerx DB-750X), Leixen VV-898 / VV-898S / VV-898E e

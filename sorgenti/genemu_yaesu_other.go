@@ -468,6 +468,7 @@ func (e *ftxEmu) serve(p Port) error {
 // 4.37: VX-5, VX-7, FT-50 (copia in più blocchi confermati) e VX-150 (scambio
 // della FT-7800)
 func (f vx5Fam) emu(m *genModel, img []byte) genEmu  { return newYaesuEmu(f.yaesu(m), img) }
+func (f ft18Fam) emu(m *genModel, img []byte) genEmu { return newYaesuEmu(f.yaesu(m), img) } // 4.53
 func (f vx7Fam) emu(m *genModel, img []byte) genEmu  { return newYaesuEmu(f.yaesu(m), img) }
 func (f ft50Fam) emu(m *genModel, img []byte) genEmu { return newYaesuEmu(f.yaesu(m), img) }
 

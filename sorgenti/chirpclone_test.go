@@ -60,7 +60,10 @@ var chirpCloneClass = map[string]string{"td-uv68": "TDH8"}
 // fd268.py: confronti tra byte e stringhe). Qui si prova solo questo programma con la radio
 // simulata: immagine letta uguale alla memoria della radio, memoria finale
 // uguale all'immagine scritta
-var chirpCloneBroken = map[string]bool{"NC630aRadio": true, "IP620Radio": true, "Puxing2RRadio": true, "BoblovX3Plus": true, "RT21HRadio": true, "FD268ARadio": true, "FD268BRadio": true, "FD288BRadio": true,
+// (4.53, IC2300Radio: la lettura è identica a CHIRP; nella scrittura la firma di
+// chiusura di CHIRP ha un FD in più, che con un cavo che rimanda l'eco manda
+// fuori passo il lettore di CHIRP stesso a dati già scritti)
+var chirpCloneBroken = map[string]bool{"IC2300Radio": true, "NC630aRadio": true, "IP620Radio": true, "Puxing2RRadio": true, "BoblovX3Plus": true, "RT21HRadio": true, "FD268ARadio": true, "FD268BRadio": true, "FD288BRadio": true,
 	// 4.10: stessa famiglia, ora provata con l'immagine di un modello vicino
 	"FD288ARadio": true, "FD150ARadio": true, "FD160ARadio": true, "FD450ARadio": true, "FD460ARadio": true, "FD460UHRadio": true,
 	// 4.9: tdxone_tdq8a.py confronta bytes con str (Python 2): con CHIRP la copia non parte mai

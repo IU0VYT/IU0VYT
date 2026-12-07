@@ -1671,6 +1671,7 @@ func (a *App) identRun(ctx context.Context, j *cableJob, req *identReq, plan []i
 		// 4.50: la porta non si apre: inutile provare gli altri protocolli
 		if e := opens.dead(); e != nil {
 			identDiag.add(probeKey(req.Port), "  la porta non si apre (%d tentativi): ricerca interrotta", identOpenFails)
+			j.portDead.Store(true)
 			return nil, fmt.Errorf("%v. Stacca e ricollega il cavo o prova un'altra presa USB (meglio senza hub), poi ripeti la ricerca", e)
 		}
 		j.set(fmt.Sprintf("Ricerca della radio (%d di %d)", i+1, len(plan)), true)
@@ -2211,7 +2212,11 @@ func (a *App) startIdentify(req *identReq, auto bool) (*cableJob, error) {
 	ctx = context.WithValue(ctx, identAnswerKey{}, func() { j.answered.Store(true) })
 	// (non per «USB»: senza radio collegate nessun dispositivo si apre, ed è il
 	// caso normale di «nessuna radio riconosciuta»)
-	if !auto && !strings.EqualFold(strings.TrimSpace(req.Port), "USB") {
+	// 4.53: anche nella ricerca automatica (prima una porta che non si apriva
+	// veniva riprovata ogni 0,3 s: il registro della diagnosi si riempiva in
+	// pochi secondi e lo stato diceva «In ascolto»; segnalazione di George
+	// Yaremchuk del 03/12/2026, cavo Prolific senza driver)
+	if !strings.EqualFold(strings.TrimSpace(req.Port), "USB") {
 		ctx = context.WithValue(ctx, identOpenKey{}, &identOpenStat{})
 	}
 	a.mu.Lock()

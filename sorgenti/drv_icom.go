@@ -42,6 +42,9 @@ type icomOpt struct {
 	raw bool
 	// 4.15: la radio scambia i dati con il bit più alto di ogni byte rovesciato
 	flip bool
+	// 4.53 (ID-5100): altre dimensioni della memoria che la radio può mandare
+	// secondo la versione del firmware; la lettura restituisce i byte arrivati
+	sizes []int
 }
 
 // icomPack: dati di un blocco (indirizzo, lunghezza, dati, somma) come viaggiano
@@ -296,6 +299,12 @@ func icomDownload(ctx context.Context, port string, baud int, o *icomOpt, prog P
 		prog(addr, o.size, "Lettura…")
 	}
 	if addr != o.size-o.extra {
+		for _, n := range o.sizes {
+			if addr == n {
+				prog(n, n, "Lettura completata")
+				return icomFlip(o, img[:n]), nil
+			}
+		}
 		return nil, rErr("lettura incompleta: %d byte su %d", addr, o.size-o.extra)
 	}
 	prog(o.size, o.size, "Lettura completata")

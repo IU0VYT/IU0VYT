@@ -190,6 +190,9 @@ func TestIdentQuickFamilies(t *testing.T) {
 	want := map[string]bool{
 		"id31Fam": true, "id880Fam": true, "icw32Fam": true, "ict7Fam": true, "icq7Fam": true, "icp7Fam": true,
 		"icv86Fam": true, "ict10Fam": true, "icv80Fam": true, "ict70Fam": true, "icx8xFam": true, "icx90Fam": true,
+		// 4.53: veicolari Icom
+		"ic2100Fam": true, "ic2200Fam": true, "ic208Fam": true, "ic2720Fam": true, "ic2300Fam": true, "ic2820Fam": true,
+		"id800Fam": true, "id5100Fam": true,
 		"kwlFam": true, "uvk5Fam": true, "uvk5xFam": true, "uvkxFam": true, "rt900Fam": true, "jc8810Fam": true,
 	}
 	got := map[string]bool{}

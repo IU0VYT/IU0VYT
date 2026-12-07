@@ -60,6 +60,7 @@ var (
 	autoRetryUnknown = 30 * time.Second        // radio che risponde ma non è riconosciuta: giro completo
 	autoRetryKnown   = 3 * time.Second         // 4.36: come sopra, giro delle sole radio già riconosciute
 	autoQuiet        = 1500 * time.Millisecond // pausa dopo un saluto interrotto (la radio torna pronta)
+	autoRetryBlocked = 5 * time.Second         // 4.53: porta che non si apre: nuovo controllo (la sola apertura)
 	autoEventsMax    = 16                      // esiti ricordati per l'interfaccia
 	// usbRadioPresentFunc: c'è un dispositivo USB di una radio DMR conosciuta
 	// (impostata dalla versione Windows)
@@ -76,7 +77,11 @@ type autoPort struct {
 	gone       bool // porta sparita (cavo staccato dal PC)
 	unknown    bool // l'ultima ricerca ha avuto risposte ma nessun modello riconosciuto
 	launching  bool // 4.7: ricerca in partenza (vedi autoLaunch)
-	run        *autoRun
+	// blocked (4.53): la porta non si apre (driver del cavo mancante, porta
+	// occupata da un altro programma); finché resta così si prova solo ad
+	// aprirla ogni autoRetryBlocked, senza ricerca e senza righe nella diagnosi
+	blocked bool
+	run     *autoRun
 	// fullAt (4.36): con unknown, momento del prossimo giro completo; fino ad
 	// allora si riprovano solo le radio già riconosciute
 	fullAt time.Time
@@ -323,9 +328,11 @@ func (a *App) autoStatusLocked() {
 			a.autoNoticeLocked(p, time.Now())
 		}
 	}
-	var answering, checking, listening, found, unknown, paused []string
+	var answering, checking, listening, found, unknown, paused, blocked []string
 	for _, p := range all {
 		switch {
+		case p.blocked && !p.paused && !p.done:
+			blocked = append(blocked, p.name)
 		case p.run != nil && p.run.job.answered.Load() && p.run.job.reading.Load():
 			answering = append(answering, p.name)
 		case p.unknown && !p.paused:
@@ -355,6 +362,9 @@ func (a *App) autoStatusLocked() {
 	}
 	if len(unknown) > 0 {
 		parts = append(parts, "Su "+strings.Join(unknown, ", ")+" un dispositivo risponde ma non si lascia leggere: se la radio è spenta accendila, se è accesa spegnila e riaccendila (la ricerca riprende da sola); se non viene riconosciuta nemmeno così, il modello non è tra quelli gestiti")
+	}
+	if len(blocked) > 0 {
+		parts = append(parts, "La porta "+strings.Join(blocked, ", ")+" non si apre: controlla il driver del cavo in Gestione dispositivi, chiudi gli altri programmi che usano la porta oppure stacca e ricollega il cavo (la ricerca riprende da sola)")
 	}
 	if len(found) > 0 {
 		parts = append(parts, "Radio riconosciuta su "+strings.Join(found, ", ")+": per un'altra radio premi «Identifica Radio»")
@@ -469,7 +479,12 @@ func (a *App) autoLaunch(p *autoPort) {
 	// 4.36: dopo una risposta non riconosciuta, fino al prossimo giro completo
 	// si riprovano solo le radio già riconosciute
 	knownOnly := p.unknown && time.Now().Before(p.fullAt) && a.hasKnownRadios(p.name)
+	blocked := p.blocked
 	a.auto.mu.Unlock()
+	if blocked {
+		go a.autoProbeOpen(p)
+		return
+	}
 	j, err := a.startIdentify(&identReq{Port: p.name, KnownOnly: knownOnly}, true)
 	a.auto.mu.Lock()
 	defer a.auto.mu.Unlock()
@@ -487,6 +502,38 @@ func (a *App) autoLaunch(p *autoPort) {
 	r := &autoRun{p: p, job: j, knownOnly: knownOnly}
 	p.run = r
 	go a.autoWait(r)
+	a.autoStatusLocked()
+}
+
+// autoProbeOpen (4.53): la porta di p non si apriva: prova la sola apertura.
+// Se si apre, la ricerca riparte come per un cavo appena collegato. Finisce
+// appena l'apertura risponde; p.launching impedisce due controlli insieme.
+func (a *App) autoProbeOpen(p *autoPort) {
+	var err error
+	l := identPortLock(p.name)
+	if l.TryLock() {
+		var port Port
+		if port, err = openPortFunc(p.name, 9600); err == nil && port != nil {
+			_ = port.Close()
+		}
+		l.Unlock()
+	} else {
+		err = errors.New("è già in corso un'operazione con la radio")
+	}
+	now := time.Now()
+	a.auto.mu.Lock()
+	defer a.auto.mu.Unlock()
+	p.launching = false
+	if p.gone {
+		return
+	}
+	if err != nil {
+		p.next = now.Add(autoRetryBlocked)
+		return
+	}
+	p.blocked = false
+	p.next = now.Add(autoSettle)
+	identDiag.add(probeKey(p.name), "*** la porta si apre di nuovo: la ricerca riprende")
 	a.autoStatusLocked()
 }
 
@@ -565,6 +612,12 @@ func (a *App) autoWait(r *autoRun) {
 	case state == "cancelled":
 		p.next = now.Add(autoQuiet)
 		p.tries-- // la ricerca non è arrivata in fondo
+	case j.portDead.Load():
+		// 4.53: la porta non si apre: niente giri a vuoto, solo un controllo
+		// dell'apertura ogni autoRetryBlocked (vedi autoProbeOpen)
+		p.blocked, p.unknown = true, false
+		p.next = now.Add(autoRetryBlocked)
+		identDiag.add(probeKey(p.name), "*** la porta non si apre: la ricerca automatica aspetta che torni disponibile (controllo ogni %d s)", int(autoRetryBlocked/time.Second))
 	case j.answered.Load():
 		// una radio ha risposto davvero (vedi probeState.sure) ma non è stata
 		// riconosciuta. 4.4: non basta una risposta qualsiasi dei driver (Answers):
@@ -598,7 +651,7 @@ func (a *App) autoRescan() int {
 	now := time.Now()
 	n := 0
 	for _, p := range a.autoAllLocked() {
-		p.done, p.paused, p.unknown, p.tries, p.next = false, false, false, 0, now
+		p.done, p.paused, p.unknown, p.blocked, p.tries, p.next = false, false, false, false, 0, now
 		p.fullAt = time.Time{}
 		n++
 	}

@@ -1,6 +1,6 @@
 IU0VYT FLASH - KANÄLE, RELAIS UND FIRMWARE VON FUNKGERÄTEN
 ==========================================================
-Version 4.52.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
+Version 4.53.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
 Sprachen.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
@@ -11,6 +11,19 @@ Dies ist die deutsche Übersetzung von LEGGIMI.txt (das italienische Original is
 maßgebliche Text). Die Neuerungen früherer Versionen stehen im italienischen
 CHANGELOG.txt im Hauptordner (CHANGELOG.txt hier enthält den übersetzten Eintrag
 4.13).
+Neu in 4.53.0:
+- Icom-Mobilgeräte mit den CHIRP-Treibern: IC-2100H, IC-2200H, IC-208H, IC-2720H,
+  IC-2300H, IC-2820H, ID-800H, ID-4100 und ID-5100: Kanäle, dazu die Einstellungen des
+  IC-2300H und die D-STAR-Rufzeichenlisten von IC-2200H, IC-2820H und ID-800H; alle
+  drei Speichergrößen des ID-5100 (je nach Firmware) lassen sich auslesen
+- Yaesu-Mobilgeräte mit den CHIRP-Treibern: FT-1802M (200 Kanäle) und FT-1500M (130
+  Kanäle); das Klonen wird am Funkgerät gestartet
+- Automatische Identifizierung: lässt sich der Anschluss des Kabels nicht öffnen
+  (fehlender Kabeltreiber, Anschluss von einem anderen Programm belegt), startet die
+  Suche nicht mehr ständig neu: der Status meldet, dass sich der Anschluss nicht öffnen
+  lässt, das Diagnoseprotokoll läuft nicht mehr voll und die Suche geht von selbst
+  weiter, sobald der Anschluss wieder verfügbar ist
+- Galerie: 776 Modelle von 62 Marken (726 mit Kanälen, 650 mit Einstellungen).
 Neu in 4.52.0:
 - Mobilgeräte mit den CHIRP-Treibern: AnyTone AT-5888UV (auch Intek HR-2040, Polmar
   DB-50M, Powerwerx DB-750X), Leixen VV-898 / VV-898S / VV-898E und Jetstream JT270M /

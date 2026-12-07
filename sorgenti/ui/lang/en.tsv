@@ -6690,3 +6690,38 @@ af2e5d17	DMR radio (Auctus A6 platform). Protocol and memory derived from the ma
 7e9a9145	Dual-band mobile radio. 512 channels for the left side (1 to 512) and 512 for the right side (513 to 1024), with names of 6 characters. The copy starts from the radio: turn it off, connect the cable to the DATA jack, turn it on holding the left [V/M] key, select «CLONE START» with the right dial and press [SET]: «CLONE» appears. To read: start the read here, then press the left [V/M] key. To write: press the left [LOW] key («CLONE -RX-» appears), then start the write here. The scan skip is the same for the channel with the same number on both sides, as in CHIRP. The high power shown is the VHF one; in UHF it is lower. Frequencies are stored in steps of 5 or 12.5 kHz. {0}
 9a56c265	Jetstream JT220M
 cdb3b36f	Yaesu FT-8800
+c9285f78	Port {0} cannot be opened: check the cable driver in Device Manager, close other programs that use the port, or unplug the cable and plug it in again (the search resumes by itself)
+17fe14c7	The settings include the D-STAR call sign lists.
+0d4fbeb1	Mobile radio: the clone is started from the radio. Switch it off, connect the cable to the microphone jack and switch it on while holding {0}. To read: start the read here and then press [MHz(SET)] on the radio. To write: press [D/MR(MW)] on the radio («--WAIT--» appears) and then start the write here. {1}The tuning step of the channels is kept. CHIRP driver, tested with a simulated radio: read only at first.
+3cb26e8d	[MHz], [LOW] and [D/MR] together
+20e2fcd3	the radio does not have this tone combination
+d5cacd9c	the radio does not have this tone combination (one sub-tone and one DCS code per channel, no inverted codes)
+9dab44e7	the radio cannot store an offset of {0} Hz (multiples of {1} Hz)
+cb6a0426	Medium 15 W
+feeafa86	Mobile radio. {0}Special channels, banks and tuning step are kept. CHIRP driver, tested with a simulated radio: read only at first.
+8223aa6a	Channels in DV digital mode and the D-STAR call signs are kept.
+d2b4647e	{0} channels ({1}-{2}) without names.
+654cf9b2	{0} channels ({1}-{2}) with {3}-character names.
+4ab06eca	1000 channels (0-999) with 16-character names, analog or D-STAR digital; a new D-STAR channel starts with «CQCQCQ». {0}Mobile radio: Icom OPC-2350LU data cable (or compatible) in the [DATA] jack, radio switched on normally. {1}Special channels, banks, tuning step and D-STAR call signs are kept. CHIRP driver, tested with a simulated radio: read only at first.
+8b8e4f17	The memory has three sizes depending on the firmware version: write only to a radio with the same version as the one that was read.
+9cece778	0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ +-/?()?_
+09e50707	Yaesu FT-1802M
+360c9d17	0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ +-/?()_
+9d4e792e	[D/MR(MW)] («--WAIT--»)
+fb4ed678	Yaesu FT-1500M
+c35ae5b5	Icom IC-2100H
+b6b184e6	Icom IC-2200H
+f6322fd9	Icom Inc.D8
+89d58964	Icom IC-208H
+7d04aeee	Icom Inc.30
+9b6a8849	Icom IC-2720H
+7039abac	Icom Inc.A0
+6e4e3727	Icom IC-2300H
+53b25c32	Icom IC-2820H
+f2fd19eb	Icom Inc.68
+dd4eca31	Icom ID-800H
+ea3ee8e8	Icom Inc.CB
+f0ee0c3b	Icom Inc.8F
+8d2f4bf7	Icom Inc.EE
+a402adbc	Icom Inc.0C
+f1ee0dce	Icom Inc.8E

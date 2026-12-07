@@ -61,6 +61,10 @@ type cableJob struct {
 	// spenta (resta alimentata dal cavo) o si sta accendendo: l'interfaccia lo
 	// dice subito, senza aspettare la fine del giro (vedi autoNoticeLocked)
 	knownFail atomic.Bool
+	// portDead (4.53): la ricerca si è fermata perché la porta non si apre
+	// (vedi identOpenStat.dead); la ricerca automatica smette di riprovare di
+	// continuo e lo dice nella riga di stato
+	portDead atomic.Bool
 	// sess: radio riconosciuta dalla ricerca (4.3: una per ricerca, più porte insieme)
 	sess    *identSession
 	cancel  context.CancelFunc

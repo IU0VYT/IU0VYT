@@ -15,6 +15,7 @@ package main
 import (
 	"bytes"
 	"fmt"
+	"strings"
 	"sync"
 )
 
@@ -143,6 +144,18 @@ func (e *icomEmu) serve(p Port) error {
 			}
 			pending[a] = icomFlip(e.o, d[alen+1:alen+1+n])
 		case icomEnd:
+			// IC-2300H (4.53): la firma di chiusura ha in coda un FD, che arriva
+			// dopo quello che chiude il pacchetto
+			if strings.HasSuffix(e.o.end, "\xfd") {
+				b, err := emuRead(p, 1)
+				if err != nil {
+					return nil
+				}
+				if !e.noEcho {
+					p.Write(b)
+				}
+				pl = append(append([]byte{}, pl...), b...)
+			}
 			if !writing || e.reject || string(pl) != e.o.end {
 				reply(icomOK, []byte{1})
 				writing = false
@@ -165,6 +178,9 @@ func (ict7Fam) emu(m *genModel, img []byte) genEmu { return newIcomEmu(ict7o(m).
 
 // 4.33: IC-Q7A
 func (icq7Fam) emu(m *genModel, img []byte) genEmu { return newIcomEmu(icq7Opt, img) }
+
+// 4.53: veicolari Icom (drv_icmob.go)
+func (b icmobBase) emu(m *genModel, img []byte) genEmu { return newIcomEmu(b.icom(m), img) }
 
 // 4.33: IC-P7
 func (icp7Fam) emu(m *genModel, img []byte) genEmu { return newIcomEmu(icp7Opt, img) }

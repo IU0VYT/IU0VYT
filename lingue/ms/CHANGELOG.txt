@@ -6,6 +6,20 @@ Ini ialah terjemahan bahasa Melayu bagi entri terkini CHANGELOG.txt. Sejarah len
 versi terdahulu (1.0 - 4.13) ada dalam teks asal bahasa Itali, CHANGELOG.txt, dalam
 folder utama pakej; berita utama setiap versi juga diringkaskan dalam GUIDE.txt.
 
+4.53.0 (07/12/2026)
+-------------------
+- Radio kenderaan Icom dengan pemacu CHIRP: IC-2100H, IC-2200H, IC-208H, IC-2720H,
+  IC-2300H, IC-2820H, ID-800H, ID-4100 dan ID-5100: saluran, serta tetapan IC-2300H dan
+  senarai tanda panggilan D-STAR bagi IC-2200H, IC-2820H dan ID-800H; ketiga-tiga saiz
+  memori ID-5100 (bergantung pada perisian tegar) boleh dibaca
+- Radio kenderaan Yaesu dengan pemacu CHIRP: FT-1802M (200 saluran) dan FT-1500M (130
+  saluran); klon dimulakan dari radio
+- Pengenalpastian automatik: jika port kabel tidak dapat dibuka (pemacu kabel tiada,
+  port digunakan oleh program lain) carian tidak lagi bermula semula tanpa henti:
+  status menyatakan bahawa port tidak dapat dibuka, log diagnostik tidak lagi penuh dan
+  carian disambung semula dengan sendirinya apabila port tersedia semula
+- Galeri: 776 model daripada 62 jenama (726 dengan saluran, 650 dengan tetapan).
+
 4.52.0 (07/12/2026)
 -------------------
 - Radio kenderaan dengan pemacu CHIRP: AnyTone AT-5888UV (juga Intek HR-2040, Polmar

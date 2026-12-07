@@ -1,6 +1,6 @@
 IU0VYT FLASH - CHANNELS, REPEATERS AND FIRMWARE OF TRANSCEIVER RADIOS
 =====================================================================
-Version 4.52.0 - a single executable file, no installation, interface in 13 languages.
+Version 4.53.0 - a single executable file, no installation, interface in 13 languages.
 Author: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
 Source code and releases: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,18 @@ WARRANTY): see LICENSE.txt and AUTHORS_AND_LICENSES.txt.
 This is the English translation of LEGGIMI.txt (the Italian original is the reference
 text). The news of the earlier versions is in the Italian CHANGELOG.txt in the main
 folder (CHANGELOG.txt here contains the translated 4.13 entry).
+What's new in 4.53.0:
+- Icom mobile radios with the CHIRP drivers: IC-2100H, IC-2200H, IC-208H, IC-2720H,
+  IC-2300H, IC-2820H, ID-800H, ID-4100 and ID-5100: channels, plus the settings of the
+  IC-2300H and the D-STAR call sign lists of the IC-2200H, IC-2820H and ID-800H; all
+  three memory sizes of the ID-5100 (they depend on the firmware) can be read
+- Yaesu mobile radios with the CHIRP drivers: FT-1802M (200 channels) and FT-1500M (130
+  channels); the clone is started from the radio
+- Automatic identification: if the cable port cannot be opened (missing cable driver,
+  port in use by another program) the search no longer restarts continuously: the status
+  says that the port cannot be opened, the diagnostic log no longer fills up and the
+  search resumes by itself when the port becomes available again
+- Gallery: 776 models of 62 brands (726 with channels, 650 with settings).
 What's new in 4.52.0:
 - Mobile radios with the CHIRP drivers: AnyTone AT-5888UV (also Intek HR-2040, Polmar
   DB-50M, Powerwerx DB-750X), Leixen VV-898 / VV-898S / VV-898E and Jetstream JT270M /
