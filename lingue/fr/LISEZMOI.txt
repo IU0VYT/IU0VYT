@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANAUX, RELAIS ET FIRMWARE DES RADIOS ÉMETTEURS-RÉCEPTEURS
 =========================================================================
-Version 4.51.0 - un seul fichier exécutable, aucune installation, interface en 13
+Version 4.52.0 - un seul fichier exécutable, aucune installation, interface en 13
 langues.
 Auteur : Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Site web : https://iu0vyt.github.io/IU0VYT/
@@ -10,6 +10,24 @@ AUCUNE GARANTIE) : voir LICENSE.txt et AUTEURS_ET_LICENCES.txt.
 Ceci est la traduction française de LEGGIMI.txt (l'original italien est le texte de
 référence). Les nouveautés des versions précédentes se trouvent dans le CHANGELOG.txt
 italien du dossier principal (CHANGELOG.txt ici contient l'entrée 4.13 traduite).
+Nouveautés de la 4.52.0 :
+- Mobiles avec les pilotes de CHIRP : AnyTone AT-5888UV (aussi Intek HR-2040, Polmar
+  DB-50M, Powerwerx DB-750X), Leixen VV-898 / VV-898S / VV-898E et Jetstream JT270M /
+  JT270MH (aussi à deux bancs de 99 canaux), TYT TH-9000 / Luiton LT-580 / Retevis
+  RT9000D, Kenwood TK-760 / TK-762 / TK-768 et TK-860 / TK-862 / TK-868, Yaesu FT-8800
+  (bi-bande, 1024 canaux), Retevis RA25 / AnyTone AT-779UV / Radioddity DB20-G,
+  Jetstream JT220M
+- Retevis RB86 : mobile GMRS absent de CHIRP : canaux et noms tirés du logiciel du
+  constructeur
+- Mot de passe de programmation depuis la fenêtre du câble : pour Retevis RB86,
+  TIDRADIO TD-M11, Retevis C6 / C66, Radioddity Echo et Baofeng DR-1801UV :
+  l'utilisateur le saisit et le programme l'envoie à la radio comme le fait le logiciel
+  du constructeur ; sur la TD-M11 on peut aussi le voir, le changer et le retirer parmi
+  les réglages
+- Correction : déplacer un canal sur les TYT TH-UV88 / TH-UV98, Retevis RT85 / RA89 /
+  P2 / P62 et Explorer QRZ-1 ne provoque plus d'erreur du programme (défaut présent
+  depuis la version 4.2)
+- Galerie : 765 modèles de 62 marques (715 avec canaux, 646 avec réglages).
 Nouveautés de la 4.51.0 :
 - Mobiles Kenwood : TK-760G, TK-762G, TK-768G, TK-860G, TK-862G, TK-868G (canaux et 24
   réglages) et TK-7102, TK-8102, TK-7108, TK-8108 (canaux et 8 réglages), avec les

@@ -6,6 +6,25 @@ Ini ialah terjemahan bahasa Melayu bagi entri terkini CHANGELOG.txt. Sejarah len
 versi terdahulu (1.0 - 4.13) ada dalam teks asal bahasa Itali, CHANGELOG.txt, dalam
 folder utama pakej; berita utama setiap versi juga diringkaskan dalam GUIDE.txt.
 
+4.52.0 (07/12/2026)
+-------------------
+- Radio kenderaan dengan pemacu CHIRP: AnyTone AT-5888UV (juga Intek HR-2040, Polmar
+  DB-50M, Powerwerx DB-750X), Leixen VV-898 / VV-898S / VV-898E dan Jetstream JT270M /
+  JT270MH (juga dua bank 99 saluran), TYT TH-9000 / Luiton LT-580 / Retevis RT9000D,
+  Kenwood TK-760 / TK-762 / TK-768 dan TK-860 / TK-862 / TK-868, Yaesu FT-8800
+  (dwi-jalur, 1024 saluran), Retevis RA25 / AnyTone AT-779UV / Radioddity DB20-G,
+  Jetstream JT220M
+- Retevis RB86: radio kenderaan GMRS yang tiada dalam CHIRP: saluran dan nama diambil
+  daripada perisian pengilang
+- Kata laluan pengaturcaraan dari tetingkap kabel: untuk Retevis RB86, TIDRADIO TD-M11,
+  Retevis C6 / C66, Radioddity Echo dan Baofeng DR-1801UV: pengguna menaipnya dan
+  program menghantarnya ke radio seperti perisian pengilang; pada TD-M11 ia juga boleh
+  dilihat, diubah dan dibuang dalam tetapan
+- Pembetulan: mengalih saluran pada TYT TH-UV88 / TH-UV98, Retevis RT85 / RA89 / P2 /
+  P62 dan Explorer QRZ-1 tidak lagi menyebabkan ralat program (kecacatan yang ada sejak
+  versi 4.2)
+- Galeri: 765 model daripada 62 jenama (715 dengan saluran, 646 dengan tetapan).
+
 4.51.0 (02/12/2026)
 -------------------
 - Radio mudah alih Kenwood: TK-760G, TK-762G, TK-768G, TK-860G, TK-862G, TK-868G

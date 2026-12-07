@@ -401,6 +401,9 @@ type metaDownloader interface {
 }
 
 func (a *App) runGenCable(ctx context.Context, j *cableJob, m *genModel, req *cableReq, payload []byte, meta map[string]interface{}) (interface{}, error) {
+	// 4.52: la password di programmazione scritta nella finestra del cavo arriva
+	// ai driver delle radio che la chiedono (vedi progPw)
+	ctx = withProgPw(ctx, req.Password)
 	read := func(phase string) ([]byte, error) {
 		j.set(phase, true)
 		var mem []byte
@@ -489,7 +492,7 @@ func (a *App) runGenCable(ctx context.Context, j *cableJob, m *genModel, req *ca
 	var note string
 	err := writeAfterBackup(ctx, j, verifyPlanFor(m.Fam), req.Backup, func(prog func(int, int, string)) error {
 		var e error
-		note, e = m.Fam.Upload(context.Background(), m, req.Port, payload, prog)
+		note, e = m.Fam.Upload(withProgPw(context.Background(), req.Password), m, req.Port, payload, prog)
 		return e
 	})
 	if note != "" {

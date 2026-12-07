@@ -363,7 +363,7 @@ func init() {
 			"Qui si modificano frequenze, nome, potenza, banda e toni; per i canali DMR contatto, gruppi, slot e color code restano quelli impostati " +
 			"(un canale DMR nuovo prende i valori del programma: primo contatto, slot 1, color code 0). Un canale nuovo viene aggiunto alla prima zona con posto; " +
 			"un canale cancellato viene tolto da zone, liste di scansione e roaming. Contatti, messaggi e impostazioni non si toccano. " +
-			"Se sulla radio è impostata una password di programmazione, toglila prima con il programma del costruttore."})
+			"Se sulla radio è impostata una password di programmazione, scrivila nella finestra del cavo."})
 }
 
 func (drFam) lay(img []byte) (*drLayout, drCh, bool) {
@@ -718,7 +718,7 @@ func (l *drLink) xfer(cmd uint16, data []byte, want uint16, to time.Duration) ([
 	return l.reply(want, to)
 }
 
-// collegamento e password (vuota), come PipeLineCpsData*Task
+// collegamento e password, come PipeLineCpsData*Task
 func (l *drLink) enter(write bool) error {
 	if err := l.open(drLowBaud); err != nil {
 		return err
@@ -746,8 +746,15 @@ func (l *drLink) enter(write bool) error {
 	if write {
 		to = 2 * time.Second
 	}
+	// 4.52: la password scritta nella finestra del cavo (al più 8 caratteri ASCII),
+	// preceduta dalla sua lunghezza; senza password un solo byte a zero
+	pw := []byte{0}
+	given := false
+	if v := progPw(l.ctx); drPwOK(v) {
+		pw, given = append([]byte{byte(len(v))}, v...), true
+	}
 	for k := 0; k < 4; k++ {
-		r, err := l.xfer(0x2B00, []byte{0}, 0x802B, to)
+		r, err := l.xfer(0x2B00, pw, 0x802B, to)
 		if err != nil {
 			return err
 		}
@@ -758,8 +765,26 @@ func (l *drLink) enter(write bool) error {
 			break
 		}
 	}
-	return rErr("sulla radio è impostata una password di programmazione: toglila con il programma del costruttore")
+	if given {
+		return rErr("la password di programmazione non è quella della radio")
+	}
+	return rErr("sulla radio è impostata una password di programmazione: scrivila nella finestra del cavo")
 }
+
+// drPwOK: da 1 a 8 caratteri ASCII stampabili
+func drPwOK(pw string) bool {
+	if pw == "" || len(pw) > 8 {
+		return false
+	}
+	for _, c := range []byte(pw) {
+		if c < 0x21 || c > 0x7E {
+			return false
+		}
+	}
+	return true
+}
+
+func (drFam) progPwLen(m *genModel) int { return 8 }
 
 func drOpen(ctx context.Context, port string) *drLink { return &drLink{ctx: ctx, port: port} }
 

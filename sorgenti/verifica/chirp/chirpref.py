@@ -190,7 +190,9 @@ def zoned(r):
     return None
 
 
-FIXED_SUBS = ("ICW32ARadio", "ICW32ERadio")
+# 4.52: Leixen / Jetstream a due banchi (leixen.py): banco A e banco B, 99 canali l'uno
+FIXED_SUBS = ("ICW32ARadio", "ICW32ERadio", "JetstreamJT270MHRadio", "VV898SDualBank", "VV898EDualBank",
+              "FT8800Radio")  # 4.52: Yaesu FT-8800, lato sinistro e lato destro, 512 canali l'uno
 
 
 VX1_SIZES = (80, 170, 10)
@@ -365,6 +367,9 @@ def decode(r):
         return out
     rf = r.get_features()
     lo, hi = rf.memory_bounds
+    if type(r).__module__.endswith("retevis_ra25"):
+        # 4.52: i «canali» 501 e 502 di CHIRP sono i due VFO, che qui non sono canali
+        hi = 500
     out = []
     for n in range(lo, hi + 1):
         out.append(mem_to_json(r, r.get_memory(n)))
@@ -561,6 +566,10 @@ class SockPipe:
 
 def layout(r):
     out = {}
+    if type(r).__name__ == "FT8800Radio":
+        # 4.52: la mappa dei canali della FT-8800 è nelle due sotto-radio (lato
+        # sinistro e lato destro): si confronta quella del lato sinistro
+        r = r.get_sub_devices()[0]
 
     def walk(path, el):
         from chirp import bitwise
@@ -673,7 +682,9 @@ def main():
                 # ga510.py: l'ingresso in programmazione è fatto da
                 # detect_from_serial (scelta del modello in CHIRP), non da sync_in
                 mod.start_program(r)
-            elif len(cls.detected_models()) > 1 or mod.__name__.endswith("tdh8") or mod.__name__.endswith("anytone778uv"):
+            elif (len(cls.detected_models()) > 1 or mod.__name__.endswith("tdh8") or mod.__name__.endswith("anytone778uv")
+                  or mod.__name__.endswith("leixen") or mod.__name__.endswith("th9000")):
+                # 4.52: leixen.py e th9000.py, il saluto è solo in detect_from_serial
                 # classe che riconosce più modelli (es. Retevis H777): come
                 # l'interfaccia di CHIRP, prima detect_from_serial (che entra in
                 # programmazione), poi la lettura; tdh8.py: l'ingresso in

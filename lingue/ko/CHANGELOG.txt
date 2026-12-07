@@ -5,6 +5,14 @@ Copyright (C) 2026 Daniele "IU0VYT" Bonifazi - GNU GPL v3 또는 그 이후 버�
 이 파일은 CHANGELOG.txt의 최신 항목을 한국어로 번역한 것입니다. 이전 버전(1.0 - 4.12)의 전체 기록은 패키지 메인 폴더의 이탈리아어
 원문 CHANGELOG.txt에 있습니다. 각 버전의 주요 새 기능은 GUIDE.txt에도 요약되어 있습니다.
 
+4.52.0 (2026/12/07)
+-------------------
+- CHIRP 드라이버 차량용 무전기: AnyTone AT-5888UV(및 Intek HR-2040, Polmar DB-50M, Powerwerx DB-750X), Leixen VV-898 / VV-898S / VV-898E 및 Jetstream JT270M / JT270MH(99채널 2뱅크 포함), TYT TH-9000 / Luiton LT-580 / Retevis RT9000D, Kenwood TK-760 / TK-762 / TK-768 및 TK-860 / TK-862 / TK-868, Yaesu FT-8800(듀얼 밴드, 1024채널), Retevis RA25 / AnyTone AT-779UV / Radioddity DB20-G, Jetstream JT220M
+- Retevis RB86: CHIRP에 없는 GMRS 차량용 무전기: 채널과 이름은 제조사 소프트웨어에서 가져옴
+- 케이블 창에서 입력하는 프로그래밍 비밀번호: Retevis RB86, TIDRADIO TD-M11, Retevis C6 / C66, Radioddity Echo, Baofeng DR-1801UV용: 사용자가 입력하면 프로그램이 제조사 소프트웨어처럼 무전기로 보냅니다. TD-M11에서는 설정에서도 보고, 바꾸고, 지울 수 있습니다
+- 수정: TYT TH-UV88 / TH-UV98, Retevis RT85 / RA89 / P2 / P62, Explorer QRZ-1에서 채널을 옮겨도 더 이상 프로그램 오류가 나지 않습니다(4.2부터 있던 결함)
+- 갤러리: 62개 브랜드 765개 모델(채널 715, 설정 646).
+
 4.51.0 (2026/12/02)
 -------------------
 - Kenwood 차량용 무전기: TK-760G, TK-762G, TK-768G, TK-860G, TK-862G, TK-868G(채널과 설정 24개) 및 TK-7102, TK-8102, TK-7108, TK-8108(채널과 설정 8개), CHIRP 드라이버 사용

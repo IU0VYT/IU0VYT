@@ -1,6 +1,6 @@
 IU0VYT FLASH - KANÄLE, RELAIS UND FIRMWARE VON FUNKGERÄTEN
 ==========================================================
-Version 4.51.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
+Version 4.52.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
 Sprachen.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
@@ -11,6 +11,23 @@ Dies ist die deutsche Übersetzung von LEGGIMI.txt (das italienische Original is
 maßgebliche Text). Die Neuerungen früherer Versionen stehen im italienischen
 CHANGELOG.txt im Hauptordner (CHANGELOG.txt hier enthält den übersetzten Eintrag
 4.13).
+Neu in 4.52.0:
+- Mobilgeräte mit den CHIRP-Treibern: AnyTone AT-5888UV (auch Intek HR-2040, Polmar
+  DB-50M, Powerwerx DB-750X), Leixen VV-898 / VV-898S / VV-898E und Jetstream JT270M /
+  JT270MH (auch mit zwei Bänken zu 99 Kanälen), TYT TH-9000 / Luiton LT-580 / Retevis
+  RT9000D, Kenwood TK-760 / TK-762 / TK-768 und TK-860 / TK-862 / TK-868, Yaesu FT-8800
+  (Zweiband, 1024 Kanäle), Retevis RA25 / AnyTone AT-779UV / Radioddity DB20-G,
+  Jetstream JT220M
+- Retevis RB86: GMRS-Mobilgerät, nicht in CHIRP: Kanäle und Namen aus der
+  Hersteller-Software
+- Programmierpasswort aus dem Kabelfenster: für Retevis RB86, TIDRADIO TD-M11, Retevis
+  C6 / C66, Radioddity Echo und Baofeng DR-1801UV: Der Benutzer gibt es ein und das
+  Programm sendet es an das Funkgerät, wie es die Hersteller-Software tut; beim TD-M11
+  kann es auch in den Einstellungen gesehen, geändert und entfernt werden
+- Korrektur: das Verschieben eines Kanals bei TYT TH-UV88 / TH-UV98, Retevis RT85 /
+  RA89 / P2 / P62 und Explorer QRZ-1 verursacht keinen Programmfehler mehr (ein Fehler
+  seit Version 4.2)
+- Galerie: 765 Modelle von 62 Marken (715 mit Kanälen, 646 mit Einstellungen).
 Neu in 4.51.0:
 - Kenwood-Mobilgeräte: TK-760G, TK-762G, TK-768G, TK-860G, TK-862G, TK-868G (Kanäle und
   24 Einstellungen) sowie TK-7102, TK-8102, TK-7108, TK-8108 (Kanäle und 8

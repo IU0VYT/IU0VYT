@@ -76,6 +76,7 @@ func drSynthImage() []byte {
 type drEmu struct {
 	mu  sync.Mutex
 	img []byte
+	pw  string // 4.52: password di programmazione ("" = nessuna)
 	// scrittura annunciata: i dati arrivano dopo la riapertura della porta
 	wantLen int
 	wantCrc [2]byte
@@ -136,7 +137,12 @@ func (e *drEmu) serve(p Port) error {
 		case 0x0401:
 			p.Write(drReply(0x8104, []byte{1}))
 		case 0x2B00:
-			p.Write(drReply(0x802B, []byte{1}))
+			// password: lunghezza e caratteri; 0 = errata
+			ok := byte(1)
+			if len(data) < 1 || int(data[0]) != len(data)-1 || string(data[1:]) != e.pw {
+				ok = 0
+			}
+			p.Write(drReply(0x802B, []byte{ok}))
 		case 0x0001:
 			e.mu.Lock()
 			img := e.img

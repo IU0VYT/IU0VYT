@@ -4,6 +4,14 @@ Copyright (C) 2026 Daniele "IU0VYT" Bonifazi - GNU GPL v3 以降
 
 このファイルは CHANGELOG.txt の最新の項目の日本語訳です。以前のバージョン（1.0 - 4.12）の完全な履歴は、パッケージのメインフォルダーにあるイタリア語の原文 CHANGELOG.txt にあります。各バージョンの主な新機能は GUIDE.txt にもまとめています。
 
+4.52.0（2026/12/07）
+-------------------
+- CHIRP ドライバーのモービル機：AnyTone AT-5888UV（Intek HR-2040、Polmar DB-50M、Powerwerx DB-750X も）、Leixen VV-898 / VV-898S / VV-898E と Jetstream JT270M / JT270MH（99 チャンネルの 2 バンク構成も）、TYT TH-9000 / Luiton LT-580 / Retevis RT9000D、Kenwood TK-760 / TK-762 / TK-768 と TK-860 / TK-862 / TK-868、Yaesu FT-8800（デュアルバンド、1024 チャンネル）、Retevis RA25 / AnyTone AT-779UV / Radioddity DB20-G、Jetstream JT220M
+- Retevis RB86：CHIRP にない GMRS モービル機：チャンネルと名前はメーカーのソフトから取得
+- ケーブル画面からのプログラミングパスワード：Retevis RB86、TIDRADIO TD-M11、Retevis C6 / C66、Radioddity Echo、Baofeng DR-1801UV 用：利用者が入力し、メーカーのソフトと同じように無線機へ送ります。TD-M11 では設定の中でも確認・変更・削除ができます
+- 修正：TYT TH-UV88 / TH-UV98、Retevis RT85 / RA89 / P2 / P62、Explorer QRZ-1 でチャンネルを移動してもプログラムのエラーが出なくなりました（4.2 から存在した不具合）
+- ギャラリー：62 ブランド 765 機種（チャンネル対応 715、設定対応 646）。
+
 4.51.0（2026/12/02）
 -------------------
 - Kenwood のモービル機：TK-760G, TK-762G, TK-768G, TK-860G, TK-862G, TK-868G（チャンネルと 24 の設定）および TK-7102, TK-8102, TK-7108, TK-8108（チャンネルと 8 の設定）、CHIRP のドライバーを使用

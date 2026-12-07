@@ -319,6 +319,8 @@ const Dialogs = {
     const write = op === 'write' || fwd;
     // radio collegate via USB (HID / DFU): nessuna porta COM da scegliere
     const usb = view.def.conn || '';
+    // 4.52: radio che possono chiedere la password di programmazione
+    const progPw = (view.def && view.def.progPw) || 0;
     const n = view.chans.filter(Boolean).length;
     const title = fwd ? 'Inoltra ad altra radio — ' + fw.label : (write ? 'Scrivi nella radio' : 'Leggi dalla radio') + ' — ' + view.def.name;
     return new Promise(resolve => {
@@ -342,6 +344,8 @@ const Dialogs = {
           ${k67 ? `<div class="row"><label class="l">Velocità</label><select data-baud><option value="19200">19200 baud (predefinita)</option><option value="115200">115200 baud</option></select>
             <span class="note">come nel programma originale: la radio può passare da sola a 115200</span></div>
           <div class="row"><label class="l">Password radio</label><input type="text" data-pwd maxlength="8" style="width:120px" autocomplete="off">
+            <span class="note">solo se nella radio è impostata una password di programmazione</span></div>` : ''}
+          ${progPw ? `<div class="row"><label class="l">Password radio</label><input type="text" data-pwd maxlength="${progPw}" style="width:120px" autocomplete="off">
             <span class="note">solo se nella radio è impostata una password di programmazione</span></div>` : ''}
           ${fwd ? `<div class="row"><label class="l">Sicurezza</label><div>
             <label style="display:block"><input type="checkbox" checked disabled> prima legge la radio e salva una copia di sicurezza</label>
@@ -506,7 +510,7 @@ const Dialogs = {
         if (running) return;
         const port = sel.value;
         if (!port) { toast('Scegli la porta del cavo di programmazione.', true); return; }
-        const req = { op, radio: view.kind, port, baud: k67 ? +$('[data-baud]', el).value : 0, password: k67 ? $('[data-pwd]', el).value : '',
+        const req = { op, radio: view.kind, port, baud: k67 ? +$('[data-baud]', el).value : 0, password: (k67 || progPw) ? $('[data-pwd]', el).value : '',
           backup: write && !fwd ? $('[data-backup]', el).checked : fwd, verify: write && !fwd ? $('[data-verify]', el).checked : fwd };
         if (fwd) {
           req.channels = view.chans;

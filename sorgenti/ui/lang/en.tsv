@@ -2433,13 +2433,11 @@ bb3e8e20	Writing: {0}…
 07fa7a7a	module list too short
 1cbe2277	module {0} missing in the radio data
 65975063	Baofeng DR-1801UV
-a9f47dcd	DMR radio (Auctus A6 platform). Protocol and memory derived from the manufacturer's «DR-1801A6» program and tested with its original code. Here frequencies, name, power, band and tones are changed; for DMR channels contact, groups, slot and colour code stay as set (a new DMR channel takes the program's values: first contact, slot 1, colour code 0). A new channel is added to the first zone with room; a deleted channel is removed from zones, scan lists and roaming. Contacts, messages and settings are not touched. If a programming password is set on the radio, remove it first with the manufacturer's program.
 771d2240	invalid radio data
 1c6e4dd8	the radio has {0} channels
 6e373654	channel memory full
 ab7e4ad9	Zone {0}
 414a1cc6	the radio is not ready for the connection
-53f036ab	a programming password is set on the radio: remove it with the manufacturer's program
 492724ef	Read request
 464e6547	the radio refused the reading
 33850611	data version {0}, hardware {1}
@@ -2929,13 +2927,11 @@ e24205e1	STD-M11-
 c4cc45fb	TD-M11 22 FRS (firmware 0.9.4)
 89350fd3	TD-M11 16 PMR (firmware 1.0.3)
 c4430e35	TD-M11 16 PMR (firmware 0.9.5)
-19499929	Radio without channel names. Clone with the cable on the microphone connector, radio switched on on a free channel and volume high. If programming is password-protected, remove the password with the manufacturer's program. Busy channel lockout, frequency hopping, compander and scrambler are preserved. CHIRP driver (experimental).
 76bcef0d	TIDRADIO TD-M11 {0}
 a79d5ce8	22 FRS
 30755601	16 PMR
 d581835d	16 PMR v0.9.5
 2569d0d5	the radio is a {0}: choose that tab
-c4c8a593	the radio's programming is password-protected: remove it with the manufacturer's program
 ce3c6aea	radio model does not match
 b4eea702	TDXone TD-Q8A
 e5266bbd	128 channels with 6-character names (digits, capital letters, ? + - *). The radio has only CTCSS subtones (no DCS); DTMF and busy channel lockout are preserved. CHIRP driver (experimental).
@@ -5541,7 +5537,6 @@ ef18ae1b	tone {0} not supported by the radio
 a83256ee	frequency {0} MHz outside the range declared by the radio ({1}-{2} MHz)
 e91f6279	wrong checksum in block {0}
 d2423b8e	the radio answered the handshake differently from what was expected: it is not the model of this card
-73a44ef7	the radio did not accept the password: if one is set, remove it with the manufacturer's program
 b32af56e	the radio declares another model (index {0}): it is not the one of this card
 9bfb24f6	firmware version not given
 888cdc7f	firmware v{0}.{1}.{2}
@@ -5757,7 +5752,6 @@ fe1a1ff8	199 channels
 b8f20f9f	16 channels PMR446
 a973430b	Channels without names, 400-470 MHz, 2400 baud. Protocol and data derived from the manufacturer's program {0} and tested with a simulated radio, not with a real one. Here you change frequencies, tones, power and bandwidth of the channels and the general settings (maximum transmit time, VOX, voice guide, side key and the others in the Settings tab). The radio says which country it is made for: if it is not the one of this card the read stops and names the card {1}.
 8f4dcbe2	{0} baud. Same memory and same packets as the CHIRP driver (which has had this model since November 2026), also compared with the manufacturer's program {1} and with its configuration file. Here you change frequencies, tones, power, bandwidth and names of the channels and the general settings.
-71152f6e	Channels without names, 9600 baud. Protocol and memory taken from the manufacturer's program {0} and tested with a simulated radio, not on a real one. Here you change frequencies, tones, power, bandwidth and scan of the channels and the general settings; scrambler, compander, busy-channel lockout and frequency hopping stay as they are in the channel. {1}If a read password is set in the radio, remove it first with the manufacturer's program.
 4ccec7f4	{0} baud. Protocol and memory taken from the manufacturer's program {1} and from its configuration file, and tested with a simulated radio, not on a real one. Here you change frequencies, tones, power, bandwidth, scan and names of the channels and the general settings; busy-channel lockout and priority stay as they are in the channel. {2}
 2346b1b2	{0} baud. Protocol and memory taken from the manufacturer's program {1} and from its configuration file, and tested with a simulated radio, not on a real one. Here you change frequencies, tones, power, bandwidth and scan of the channels (they have no names) and the general settings; busy-channel lockout and priority stay as they are in the channel. {2}
 0c54d822	Two cards: the European version (PMR446, 16 channels) and the American one (FRS, 22 channels), which have different manufacturer's programs.
@@ -6640,3 +6634,59 @@ ec266ec8	Watch
 8df88d3f	Chirp
 366d4a07	Quindar
 c34566aa	LED
+d69d536d	Mobile radio: «Identify» does not look for it, choose the tab by hand. Not tested on a real radio: read only at first.
+f11a6ca2	{0} With firmware 1.06 or later the radio has two banks of 99 channels: use the «(dual bank)» tab; if the tab is the wrong one the program says so and does not read.{1}
+4935280a	{0} The JT270MH has two banks of 99 channels.{1}
+cc903c07	{0} One tab for each band (144, 220, 440 MHz); also valid for the TH-9000D Plus.{1}
+9416b4b3	{0} One tab for the VHF version and one for the UHF version.{1}
+83cbdb50	{0} One tab for each version (66-88, 136-174, 220-260, 400-490 MHz).{1}
+fa374410	GMRS mobile radio; it is not in CHIRP. Protocol and memory derived from the manufacturer's software: channels with name, without the general settings.{0}
+693a77cc	Mobile radio: connect the programming cable, then switch the radio on. 758 channels (1-758). AM, compander, reverse, «talk around», PTT ID, busy channel lockout and signalling of the channels are preserved; the custom CTCSS tone and the scrambler of an edited channel are lost, as in CHIRP. CHIRP driver (experimental), tested with a simulated radio: read only at first.
+5f83bf89	Medium 25 W
+52f41a03	Low 10 W
+3b15981a	Minimum 5 W
+ec43d958	Low 4 W
+b5f43f8c	Mobile radio: connect the programming cable to the microphone socket and switch the radio on.
+94643e08	The other channel options (VOX, PTT ID, DTMF, compander or scrambler, busy channel lockout) are preserved. CHIRP driver (experimental), tested with a simulated radio: read only at first.
+f2f905a9	{0}199 channels. {1}
+028f11d8	{0}Two banks of 99 channels: in the list bank A comes first (1-99), then bank B (100-198). {1}
+84553edb	(dual bank)
+87a4945b	GMRS mobile radio (the same radio as the TYT TH-8600). Connect the cable and switch the radio on. Protocol derived from the manufacturer's software: 199 channels with name; the frequency limits and the radio name are never written. With a receive tone the channel squelch switches to «tone». Not tested on a real radio: read only at first.
+2521d2b1	High 65 W
+19b95f90	Mobile radio: connect the programming cable, then switch the radio on. 200 channels (0-199). With a non-«Plus» TH-9000 the connection starts after about five seconds: the handshake of the Plus version is tried first. Step, compander, scrambler, reverse, «talk around» and busy channel lockout of the channels are preserved. CHIRP driver (experimental), tested with a simulated radio: read only at first.
+56cc953a	dual bank
+104932a4	Polmar
+4bf00448	Powerwerx
+5aab3f64	Leixen
+f90d44b9	Luiton LT-898UV
+79b9ab4c	Jetstream
+9967b561	TH-9000D Plus
+9e6a9db7	LT-580 VHF
+86cc1812	LT-580 UHF
+6812ae5a	abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ 1234567890-*#
+1c99e054	JET
+b043f0df	Dual Bank
+327d56fd	mode:1, power:1
+6c10f407	Retevis RB86
+188b00ad	ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz0123456789!"#$%&'()*+,-./:;
+3b068788	LT-580_VHF
+9ff833f9	LT-580_UHF
+bf66eaa4	TH-9000 {0}-{1} MHz
+5004b4c4	the programming password is not the one set in the radio
+f678fc1c	a programming password is set on the radio: type it in the cable window
+af2e5d17	DMR radio (Auctus A6 platform). Protocol and memory derived from the manufacturer's «DR-1801A6» program and tested with its original code. Here frequencies, name, power, band and tones are changed; for DMR channels contact, groups, slot and colour code stay as set (a new DMR channel takes the program's values: first contact, slot 1, colour code 0). A new channel is added to the first zone with room; a deleted channel is removed from zones, scan lists and roaming. Contacts, messages and settings are not touched. If a programming password is set on the radio, type it in the cable window.
+14077543	Radio without channel names. Clone with the cable on the microphone connector, radio switched on on a free channel and volume high. If programming is password-protected, type the password in the cable window. Busy channel lockout, frequency hopping, compander and scrambler are preserved. CHIRP driver (experimental).
+98c7000e	Channels without names, 9600 baud. Protocol and memory taken from the manufacturer's program {0} and tested with a simulated radio, not on a real one. Here you change frequencies, tones, power, bandwidth and scan of the channels and the general settings; scrambler, compander, busy-channel lockout and frequency hopping stay as they are in the channel. {1}If a password is set in the radio, type it in the cable window.
+1d059b43	{0} VHF series (the «G» has its own tab).{1}
+85057af0	{0} UHF series (the «G» has its own tab).{1}
+54104cc2	{0} Dual band: 512 channels for the left side and 512 for the right.{1}
+9fcf8d22	{0} It is the same radio as the Retevis RA25 / Radioddity DB20-G.{1}
+93e4a698	{0} It is the same radio as the AnyTone AT-779UV.{1}
+508687bc	{0} 220 MHz mobile of the Alinco DR-135 family.{1}
+1340aa69	The radio identifies itself as an AnyTone AT-779UV.
+23017fe1	band version {0}
+522ede55	Channels without a name. {0}Busy channel lockout and channel signalling are kept; at every write the table of active channels is rebuilt, as CHIRP does. CHIRP driver (experimental).
+6ea9eec9	Mobile radio. 500 channels with names of 8 characters. {0}The radio transmits only in the ranges of its version (written in the memory): outside them the channel becomes receive-only, as in CHIRP. Compander, noise cancellation, scrambler and the other channel options are kept. CHIRP driver (experimental).
+7e9a9145	Dual-band mobile radio. 512 channels for the left side (1 to 512) and 512 for the right side (513 to 1024), with names of 6 characters. The copy starts from the radio: turn it off, connect the cable to the DATA jack, turn it on holding the left [V/M] key, select «CLONE START» with the right dial and press [SET]: «CLONE» appears. To read: start the read here, then press the left [V/M] key. To write: press the left [LOW] key («CLONE -RX-» appears), then start the write here. The scan skip is the same for the channel with the same number on both sides, as in CHIRP. The high power shown is the VHF one; in UHF it is lower. Frequencies are stored in steps of 5 or 12.5 kHz. {0}
+9a56c265	Jetstream JT220M
+cdb3b36f	Yaesu FT-8800

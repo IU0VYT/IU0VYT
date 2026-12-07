@@ -245,7 +245,7 @@ func (a *App) runForward(ctx context.Context, j *cableJob, req *cableReq) (inter
 	if m, gen := genByID[req.Radio]; gen {
 		// 1. lettura della radio di destinazione = copia di sicurezza
 		j.set("Copia di sicurezza: lettura della radio di destinazione", true)
-		mem, note, err := m.Fam.Download(ctx, m, req.Port, j.prog)
+		mem, note, err := m.Fam.Download(withProgPw(ctx, req.Password), m, req.Port, j.prog)
 		if note != "" {
 			j.note("%s", note)
 		}

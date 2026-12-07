@@ -2433,13 +2433,11 @@ bb3e8e20	Escrita: {0}…
 07fa7a7a	lista de módulos demasiado curta
 1cbe2277	módulo {0} em falta nos dados do rádio
 65975063	Baofeng DR-1801UV
-a9f47dcd	Rádio DMR (plataforma Auctus A6). Protocolo e memória obtidos do programa do fabricante «DR-1801A6» e testados com o seu código original. Aqui alteram-se frequências, nome, potência, banda e tons; nos canais DMR contacto, grupos, slot e color code ficam os definidos (um canal DMR novo recebe os valores do programa: primeiro contacto, slot 1, color code 0). Um canal novo é acrescentado à primeira zona com espaço; um canal apagado é retirado das zonas, das listas de varrimento e do roaming. Contactos, mensagens e definições não são tocados. Se no rádio estiver definida uma palavra-passe de programação, retire-a primeiro com o programa do fabricante.
 771d2240	dados do rádio inválidos
 1c6e4dd8	o rádio tem {0} canais
 6e373654	memória dos canais cheia
 ab7e4ad9	Zone {0}
 414a1cc6	o rádio não está pronto para a ligação
-53f036ab	no rádio está definida uma palavra-passe de programação: retire-a com o programa do fabricante
 492724ef	Pedido de leitura
 464e6547	o rádio recusou a leitura
 33850611	versão dos dados {0}, hardware {1}
@@ -2929,13 +2927,11 @@ e24205e1	STD-M11-
 c4cc45fb	TD-M11 22 FRS (firmware 0.9.4)
 89350fd3	TD-M11 16 PMR (firmware 1.0.3)
 c4430e35	TD-M11 16 PMR (firmware 0.9.5)
-19499929	Rádio sem nomes de canal. Clonagem com o cabo no conector do microfone, rádio ligado num canal livre e volume alto. Se a programação estiver protegida por palavra-passe, retire-a com o programa do fabricante. O bloqueio de canal ocupado, o salto de frequência, o compander e o scrambler mantêm-se. Controlador do CHIRP (experimental).
 76bcef0d	TIDRADIO TD-M11 {0}
 a79d5ce8	22 FRS
 30755601	16 PMR
 d581835d	16 PMR v0.9.5
 2569d0d5	o rádio é um {0}: escolha esse separador
-c4c8a593	a programação do rádio está protegida por palavra-passe: retire-a com o programa do fabricante
 ce3c6aea	o modelo do rádio não corresponde
 b4eea702	TDXone TD-Q8A
 e5266bbd	128 canais com nomes de 6 caracteres (algarismos, letras maiúsculas, ? + - *). O rádio só tem subtons CTCSS (sem DCS); o DTMF e o bloqueio de canal ocupado mantêm-se. Controlador do CHIRP (experimental).
@@ -5541,7 +5537,6 @@ ef18ae1b	tom {0} não previsto pelo rádio
 a83256ee	frequência {0} MHz fora da gama declarada pelo rádio ({1}-{2} MHz)
 e91f6279	soma de verificação errada no bloco {0}
 d2423b8e	o rádio respondeu à ligação de forma diferente da esperada: não é o modelo desta ficha
-73a44ef7	o rádio não aceitou a palavra-passe: se houver uma, retire-a com o programa do fabricante
 b32af56e	o rádio declara outro modelo (índice {0}): não é o desta ficha
 9bfb24f6	versão do firmware não indicada
 888cdc7f	firmware v{0}.{1}.{2}
@@ -5757,7 +5752,6 @@ fe1a1ff8	199 canais
 b8f20f9f	16 canais PMR446
 a973430b	Canais sem nome, 400-470 MHz, 2400 baud. Protocolo e dados obtidos do programa do fabricante {0} e testados com um rádio simulado, não com um rádio real. Aqui alteram-se frequências, tons, potência e largura de banda dos canais e as definições gerais (tempo máximo de transmissão, VOX, guia de voz, tecla lateral e as outras do separador Definições). O rádio diz para que país foi feito: se não for o desta ficha a leitura para e indica a ficha {1}.
 8f4dcbe2	{0} baud. Mesma memória e mesmos pacotes do controlador do CHIRP (que tem este modelo desde novembro de 2026), comparados também com o programa do fabricante {1} e com o seu ficheiro de configuração. Aqui alteram-se frequências, tons, potência, largura de banda e nomes dos canais e as definições gerais.
-71152f6e	Canais sem nome, 9600 baud. Protocolo e memória obtidos do programa do fabricante {0} e testados com um rádio simulado, não com um rádio real. Aqui alteram-se frequências, tons, potência, largura de banda e pesquisa dos canais e as definições gerais; scrambler, compander, bloqueio com canal ocupado e salto de frequência ficam como estão no canal. {1}Se o rádio tiver uma palavra-passe de leitura, retire-a primeiro com o programa do fabricante.
 4ccec7f4	{0} baud. Protocolo e memória obtidos do programa do fabricante {1} e do seu ficheiro de configuração, e testados com um rádio simulado, não com um rádio real. Aqui alteram-se frequências, tons, potência, largura de banda, pesquisa e nomes dos canais e as definições gerais; bloqueio com canal ocupado e prioridade ficam como estão no canal. {2}
 2346b1b2	{0} baud. Protocolo e memória obtidos do programa do fabricante {1} e do seu ficheiro de configuração, e testados com um rádio simulado, não com um rádio real. Aqui alteram-se frequências, tons, potência, largura de banda e pesquisa dos canais (não têm nome) e as definições gerais; bloqueio com canal ocupado e prioridade ficam como estão no canal. {2}
 0c54d822	Duas fichas: a versão europeia (PMR446, 16 canais) e a americana (FRS, 22 canais), que têm programas do fabricante diferentes.
@@ -6640,3 +6634,59 @@ ec266ec8	Watch
 8df88d3f	Chirp
 366d4a07	Quindar
 c34566aa	LED
+d69d536d	Rádio móvel: «Identificar» não o procura, o separador escolhe-se à mão. Não testado num rádio real: primeiro apenas a leitura.
+f11a6ca2	{0} Com o firmware a partir da 1.06 o rádio tem dois bancos de 99 canais: deve usar-se o separador «(dois bancos)»; se o separador não for o certo, o programa avisa e não lê.{1}
+4935280a	{0} O JT270MH tem dois bancos de 99 canais.{1}
+cc903c07	{0} Um separador para cada banda (144, 220, 440 MHz); vale também para o TH-9000D Plus.{1}
+9416b4b3	{0} Um separador para a versão VHF e outro para a UHF.{1}
+83cbdb50	{0} Um separador para cada versão (66-88, 136-174, 220-260, 400-490 MHz).{1}
+fa374410	Rádio móvel GMRS; não está no CHIRP. Protocolo e memória obtidos do programa do fabricante: canais com nome, sem as definições gerais.{0}
+693a77cc	Rádio móvel: ligue o cabo de programação e depois ligue o rádio. 758 canais (1-758). AM, compander, inversão, «talk around», PTT ID, bloqueio de canal ocupado e sinalizações dos canais mantêm-se; o subtom personalizado e o scrambler de um canal alterado perdem-se, como no CHIRP. Controlador do CHIRP (experimental), testado com um rádio simulado: primeiro apenas a leitura.
+5f83bf89	Média 25 W
+52f41a03	Baixa 10 W
+3b15981a	Mínima 5 W
+ec43d958	Baixa 4 W
+b5f43f8c	Rádio móvel: ligue o cabo de programação à tomada do microfone e ligue o rádio.
+94643e08	As outras opções dos canais (VOX, PTT ID, DTMF, compander ou scrambler, bloqueio de canal ocupado) mantêm-se. Controlador do CHIRP (experimental), testado com um rádio simulado: primeiro apenas a leitura.
+f2f905a9	{0}199 canais. {1}
+028f11d8	{0}Dois bancos de 99 canais: na lista primeiro o banco A (1-99), depois o banco B (100-198). {1}
+84553edb	(dois bancos)
+87a4945b	Rádio móvel GMRS (o mesmo rádio que o TYT TH-8600). Ligue o cabo e ligue o rádio. Protocolo obtido do programa do fabricante: 199 canais com nome; os limites de frequência e o nome do rádio nunca são escritos. Com um tom na receção, o squelch do canal passa a «por tom». Não testado num rádio real: primeiro apenas a leitura.
+2521d2b1	Alta 65 W
+19b95f90	Rádio móvel: ligue o cabo de programação e depois ligue o rádio. 200 canais (0-199). Com um TH-9000 que não é «Plus» a ligação começa após cerca de cinco segundos: primeiro tenta-se a saudação da versão Plus. Passo, compander, scrambler, inversão, «talk around» e bloqueio de canal ocupado dos canais mantêm-se. Controlador do CHIRP (experimental), testado com um rádio simulado: primeiro apenas a leitura.
+56cc953a	dois bancos
+104932a4	Polmar
+4bf00448	Powerwerx
+5aab3f64	Leixen
+f90d44b9	Luiton LT-898UV
+79b9ab4c	Jetstream
+9967b561	TH-9000D Plus
+9e6a9db7	LT-580 VHF
+86cc1812	LT-580 UHF
+6812ae5a	abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ 1234567890-*#
+1c99e054	JET
+b043f0df	Dual Bank
+327d56fd	mode:1, power:1
+6c10f407	Retevis RB86
+188b00ad	ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz0123456789!"#$%&'()*+,-./:;
+3b068788	LT-580_VHF
+9ff833f9	LT-580_UHF
+bf66eaa4	TH-9000 {0}-{1} MHz
+5004b4c4	a palavra-passe de programação não é a do rádio
+f678fc1c	no rádio está definida uma palavra-passe de programação: escreva-a na janela do cabo
+af2e5d17	Rádio DMR (plataforma Auctus A6). Protocolo e memória obtidos do programa do fabricante «DR-1801A6» e testados com o seu código original. Aqui alteram-se frequências, nome, potência, banda e tons; nos canais DMR contacto, grupos, slot e color code ficam os definidos (um canal DMR novo recebe os valores do programa: primeiro contacto, slot 1, color code 0). Um canal novo é acrescentado à primeira zona com espaço; um canal apagado é retirado das zonas, das listas de varrimento e do roaming. Contactos, mensagens e definições não são tocados. Se no rádio estiver definida uma palavra-passe de programação, escreva-a na janela do cabo.
+14077543	Rádio sem nomes de canal. Clonagem com o cabo no conector do microfone, rádio ligado num canal livre e volume alto. Se a programação estiver protegida por palavra-passe, escreva-a na janela do cabo. O bloqueio de canal ocupado, o salto de frequência, o compander e o scrambler mantêm-se. Controlador do CHIRP (experimental).
+98c7000e	Canais sem nome, 9600 baud. Protocolo e memória obtidos do programa do fabricante {0} e testados com um rádio simulado, não com um rádio real. Aqui alteram-se frequências, tons, potência, largura de banda e pesquisa dos canais e as definições gerais; scrambler, compander, bloqueio com canal ocupado e salto de frequência ficam como estão no canal. {1}Se o rádio tiver uma palavra-passe, escreva-a na janela do cabo.
+1d059b43	{0} Série VHF (a «G» tem a sua própria ficha).{1}
+85057af0	{0} Série UHF (a «G» tem a sua própria ficha).{1}
+54104cc2	{0} Banda dupla: 512 canais para o lado esquerdo e 512 para o direito.{1}
+9fcf8d22	{0} É o mesmo rádio que o Retevis RA25 / Radioddity DB20-G.{1}
+93e4a698	{0} É o mesmo rádio que o AnyTone AT-779UV.{1}
+508687bc	{0} Móvel de 220 MHz da família Alinco DR-135.{1}
+1340aa69	O rádio apresenta-se como um AnyTone AT-779UV.
+23017fe1	versão de banda {0}
+522ede55	Canais sem nome. {0}O bloqueio por canal ocupado e a sinalização do canal são mantidos; a cada gravação a tabela de canais ativos é reconstruída, como faz o CHIRP. Controlador CHIRP (experimental).
+6ea9eec9	Rádio móvel. 500 canais com nomes de 8 caracteres. {0}O rádio transmite apenas nas faixas da sua versão (escrita na memória): fora delas o canal passa a só receção, como no CHIRP. Compander, cancelamento de ruído, scrambler e as restantes opções do canal são mantidos. Controlador CHIRP (experimental).
+7e9a9145	Rádio móvel de banda dupla. 512 canais para o lado esquerdo (1 a 512) e 512 para o direito (513 a 1024), com nomes de 6 caracteres. A cópia parte do rádio: desligue-o, ligue o cabo à tomada DATA, ligue-o mantendo a tecla [V/M] esquerda, escolha «CLONE START» com o seletor direito e prima [SET]: aparece «CLONE». Para ler: inicie a leitura aqui e depois prima a tecla [V/M] esquerda. Para escrever: prima a tecla [LOW] esquerda (aparece «CLONE -RX-») e depois inicie a escrita aqui. A exclusão da busca é a mesma para o canal com o mesmo número dos dois lados, como no CHIRP. A potência alta indicada é a de VHF; em UHF é mais baixa. As frequências são guardadas em passos de 5 ou 12,5 kHz. {0}
+9a56c265	Jetstream JT220M
+cdb3b36f	Yaesu FT-8800

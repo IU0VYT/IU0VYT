@@ -2452,13 +2452,11 @@ bb3e8e20	Menulis: {0}…
 07fa7a7a	senarai modul terlalu pendek
 1cbe2277	modul {0} tiada dalam data radio
 65975063	Baofeng DR-1801UV
-a9f47dcd	Radio DMR (platform Auctus A6). Protokol dan memori diperoleh daripada program «DR-1801A6» pengeluar dan diuji dengan kod asalnya. Di sini frekuensi, nama, kuasa, jalur dan ton diubah; bagi saluran DMR, kenalan, kumpulan, slot dan kod warna kekal seperti yang ditetapkan (saluran DMR baharu mengambil nilai program: kenalan pertama, slot 1, kod warna 0). Saluran baharu ditambah ke zon pertama yang mempunyai ruang; saluran yang dipadam dibuang daripada zon, senarai imbasan dan perayauan. Kenalan, mesej dan tetapan tidak disentuh. Jika kata laluan pengaturcaraan ditetapkan pada radio, buangnya dahulu dengan program pengeluar.
 771d2240	data radio tidak sah
 1c6e4dd8	radio mempunyai {0} saluran
 6e373654	memori saluran penuh
 ab7e4ad9	Zone {0}
 414a1cc6	radio belum bersedia untuk sambungan
-53f036ab	kata laluan pengaturcaraan ditetapkan pada radio: buangnya dengan program pengeluar
 492724ef	Permintaan baca
 464e6547	radio menolak bacaan
 33850611	versi data {0}, perkakasan {1}
@@ -3081,13 +3079,11 @@ e24205e1	STD-M11-
 c4cc45fb	TD-M11 22 FRS (firmware 0.9.4)
 89350fd3	TD-M11 16 PMR (firmware 1.0.3)
 c4430e35	TD-M11 16 PMR (firmware 0.9.5)
-19499929	Radio tanpa nama saluran. Klon dengan kabel pada penyambung mikrofon, radio dihidupkan pada saluran yang kosong dan kelantangan tinggi. Jika pengaturcaraan dilindungi kata laluan, buang kata laluan dengan program pengeluar. Sekatan saluran sibuk, lompatan frekuensi, compander dan scrambler dikekalkan. Pemacu CHIRP (eksperimen).
 76bcef0d	TIDRADIO TD-M11 {0}
 a79d5ce8	22 FRS
 30755601	16 PMR
 d581835d	16 PMR v0.9.5
 2569d0d5	radio ini ialah {0}: pilih tab itu
-c4c8a593	pengaturcaraan radio dilindungi kata laluan: buangnya dengan program pengeluar
 ce3c6aea	model radio tidak sepadan
 b4eea702	TDXone TD-Q8A
 e5266bbd	128 saluran dengan nama 6 aksara (digit, huruf besar, ? + - *). Radio hanya mempunyai subton CTCSS (tiada DCS); DTMF dan sekatan saluran sibuk dikekalkan. Pemacu CHIRP (eksperimen).
@@ -5541,7 +5537,6 @@ ef18ae1b	nada {0} tidak disokong oleh radio
 a83256ee	frekuensi {0} MHz di luar julat yang diisytiharkan oleh radio ({1}-{2} MHz)
 e91f6279	jumlah semak salah dalam blok {0}
 d2423b8e	radio menjawab jabat tangan secara berbeza daripada yang dijangka: ia bukan model kad ini
-73a44ef7	radio tidak menerima kata laluan: jika ada, buang dengan program pengeluar
 b32af56e	radio mengisytiharkan model lain (indeks {0}): ia bukan radio kad ini
 9bfb24f6	versi perisian tegar tidak dinyatakan
 888cdc7f	firmware v{0}.{1}.{2}
@@ -5757,7 +5752,6 @@ fe1a1ff8	199 saluran
 b8f20f9f	16 saluran PMR446
 a973430b	Saluran tanpa nama, 400-470 MHz, 2400 baud. Protokol dan data diperoleh daripada program pengeluar {0} dan diuji dengan radio simulasi, bukan dengan radio sebenar. Di sini anda mengubah frekuensi, nada, kuasa dan lebar jalur saluran serta tetapan umum (masa pancaran maksimum, VOX, panduan suara, kekunci sisi dan yang lain dalam tab Tetapan). Radio menyatakan untuk negara mana ia dibuat: jika bukan negara kad ini, bacaan berhenti dan menyebut kad {1}.
 8f4dcbe2	{0} baud. Memori dan paket yang sama seperti pemacu CHIRP (yang mempunyai model ini sejak November 2026), juga dibandingkan dengan program pengeluar {1} dan fail konfigurasinya. Di sini anda mengubah frekuensi, nada, kuasa, lebar jalur dan nama saluran serta tetapan umum.
-71152f6e	Saluran tanpa nama, 9600 baud. Protokol dan memori diperoleh daripada program pengeluar {0} dan diuji dengan radio simulasi, bukan radio sebenar. Di sini anda mengubah frekuensi, nada, kuasa, lebar jalur dan imbasan saluran serta tetapan umum; scrambler, compander, kunci saluran sibuk dan lompatan frekuensi kekal seperti dalam saluran. {1}Jika kata laluan bacaan ditetapkan dalam radio, buang dahulu dengan program pengeluar.
 4ccec7f4	{0} baud. Protokol dan memori diperoleh daripada program pengeluar {1} dan fail konfigurasinya, dan diuji dengan radio simulasi, bukan radio sebenar. Di sini anda mengubah frekuensi, nada, kuasa, lebar jalur, imbasan dan nama saluran serta tetapan umum; kunci saluran sibuk dan keutamaan kekal seperti dalam saluran. {2}
 2346b1b2	{0} baud. Protokol dan memori diperoleh daripada program pengeluar {1} dan fail konfigurasinya, dan diuji dengan radio simulasi, bukan radio sebenar. Di sini anda mengubah frekuensi, nada, kuasa, lebar jalur dan imbasan saluran (tiada nama) serta tetapan umum; kunci saluran sibuk dan keutamaan kekal seperti dalam saluran. {2}
 0c54d822	Dua kad: versi Eropah (PMR446, 16 saluran) dan versi Amerika (FRS, 22 saluran), yang mempunyai program pengeluar yang berbeza.
@@ -6640,3 +6634,59 @@ ec266ec8	Watch
 8df88d3f	Chirp
 366d4a07	Quindar
 c34566aa	LED
+d69d536d	Radio kenderaan: «Kenal pasti» tidak mencarinya, pilih tab secara manual. Belum diuji pada radio sebenar: baca sahaja dahulu.
+f11a6ca2	{0} Dengan perisian tegar 1.06 ke atas, radio mempunyai dua bank dengan 99 saluran: gunakan tab «(dua bank)»; jika tab itu salah, program memberitahu dan tidak membaca.{1}
+4935280a	{0} JT270MH mempunyai dua bank dengan 99 saluran.{1}
+cc903c07	{0} Satu tab bagi setiap jalur (144, 220, 440 MHz); juga sah untuk TH-9000D Plus.{1}
+9416b4b3	{0} Satu tab untuk versi VHF dan satu untuk versi UHF.{1}
+83cbdb50	{0} Satu tab bagi setiap versi (66-88, 136-174, 220-260, 400-490 MHz).{1}
+fa374410	Radio kenderaan GMRS; tiada dalam CHIRP. Protokol dan memori diperoleh daripada perisian pengeluar: saluran dengan nama, tanpa tetapan umum.{0}
+693a77cc	Radio kenderaan: sambungkan kabel pengaturcaraan, kemudian hidupkan radio. 758 saluran (1-758). AM, kompander, songsang, «talk around», PTT ID, sekatan saluran sibuk dan isyarat bagi saluran dikekalkan; ton CTCSS tersuai dan scrambler bagi saluran yang diubah akan hilang, seperti dalam CHIRP. Pemacu CHIRP (eksperimen), diuji dengan radio simulasi: baca sahaja dahulu.
+5f83bf89	Sederhana 25 W
+52f41a03	Rendah 10 W
+3b15981a	Minimum 5 W
+ec43d958	Rendah 4 W
+b5f43f8c	Radio kenderaan: sambungkan kabel pengaturcaraan ke soket mikrofon dan hidupkan radio.
+94643e08	Pilihan saluran yang lain (VOX, PTT ID, DTMF, kompander atau scrambler, sekatan saluran sibuk) dikekalkan. Pemacu CHIRP (eksperimen), diuji dengan radio simulasi: baca sahaja dahulu.
+f2f905a9	{0}199 saluran. {1}
+028f11d8	{0}Dua bank dengan 99 saluran setiap satu: dalam senarai bank A dahulu (1-99), kemudian bank B (100-198). {1}
+84553edb	(dua bank)
+87a4945b	Radio kenderaan GMRS (radio yang sama dengan TYT TH-8600). Sambungkan kabel dan hidupkan radio. Protokol diperoleh daripada perisian pengeluar: 199 saluran dengan nama; had frekuensi dan nama radio tidak ditulis. Dengan ton penerimaan, squelch saluran bertukar kepada «ton». Belum diuji pada radio sebenar: baca sahaja dahulu.
+2521d2b1	Tinggi 65 W
+19b95f90	Radio kenderaan: sambungkan kabel pengaturcaraan, kemudian hidupkan radio. 200 saluran (0-199). Dengan TH-9000 bukan «Plus», sambungan bermula selepas kira-kira lima saat: salam versi Plus dicuba dahulu. Langkah, kompander, scrambler, songsang, «talk around» dan sekatan saluran sibuk bagi saluran dikekalkan. Pemacu CHIRP (eksperimen), diuji dengan radio simulasi: baca sahaja dahulu.
+56cc953a	dua bank
+104932a4	Polmar
+4bf00448	Powerwerx
+5aab3f64	Leixen
+f90d44b9	Luiton LT-898UV
+79b9ab4c	Jetstream
+9967b561	TH-9000D Plus
+9e6a9db7	LT-580 VHF
+86cc1812	LT-580 UHF
+6812ae5a	abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ 1234567890-*#
+1c99e054	JET
+b043f0df	Dual Bank
+327d56fd	mode:1, power:1
+6c10f407	Retevis RB86
+188b00ad	ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz0123456789!"#$%&'()*+,-./:;
+3b068788	LT-580_VHF
+9ff833f9	LT-580_UHF
+bf66eaa4	TH-9000 {0}-{1} MHz
+5004b4c4	kata laluan pengaturcaraan bukan kata laluan radio
+f678fc1c	kata laluan pengaturcaraan ditetapkan pada radio: taipkannya dalam tetingkap kabel
+af2e5d17	Radio DMR (platform Auctus A6). Protokol dan memori diperoleh daripada program «DR-1801A6» pengeluar dan diuji dengan kod asalnya. Di sini frekuensi, nama, kuasa, jalur dan ton diubah; bagi saluran DMR, kenalan, kumpulan, slot dan kod warna kekal seperti yang ditetapkan (saluran DMR baharu mengambil nilai program: kenalan pertama, slot 1, kod warna 0). Saluran baharu ditambah ke zon pertama yang mempunyai ruang; saluran yang dipadam dibuang daripada zon, senarai imbasan dan perayauan. Kenalan, mesej dan tetapan tidak disentuh. Jika kata laluan pengaturcaraan ditetapkan pada radio, taipkannya dalam tetingkap kabel.
+14077543	Radio tanpa nama saluran. Klon dengan kabel pada penyambung mikrofon, radio dihidupkan pada saluran yang kosong dan kelantangan tinggi. Jika pengaturcaraan dilindungi kata laluan, taipkan kata laluan dalam tetingkap kabel. Sekatan saluran sibuk, lompatan frekuensi, compander dan scrambler dikekalkan. Pemacu CHIRP (eksperimen).
+98c7000e	Saluran tanpa nama, 9600 baud. Protokol dan memori diperoleh daripada program pengeluar {0} dan diuji dengan radio simulasi, bukan radio sebenar. Di sini anda mengubah frekuensi, nada, kuasa, lebar jalur dan imbasan saluran serta tetapan umum; scrambler, compander, kunci saluran sibuk dan lompatan frekuensi kekal seperti dalam saluran. {1}Jika kata laluan ditetapkan dalam radio, taipkannya dalam tetingkap kabel.
+1d059b43	{0} Siri VHF (model «G» mempunyai tab sendiri).{1}
+85057af0	{0} Siri UHF (model «G» mempunyai tab sendiri).{1}
+54104cc2	{0} Dwi-jalur: 512 saluran untuk bahagian kiri dan 512 untuk kanan.{1}
+9fcf8d22	{0} Ia radio yang sama dengan Retevis RA25 / Radioddity DB20-G.{1}
+93e4a698	{0} Ia radio yang sama dengan AnyTone AT-779UV.{1}
+508687bc	{0} Radio kenderaan 220 MHz daripada keluarga Alinco DR-135.{1}
+1340aa69	Radio ini memperkenalkan dirinya sebagai AnyTone AT-779UV.
+23017fe1	versi jalur {0}
+522ede55	Saluran tanpa nama. {0}Kunci saluran sibuk dan pengisyaratan saluran dikekalkan; pada setiap tulisan jadual saluran aktif dibina semula, seperti CHIRP. Pemacu CHIRP (percubaan).
+6ea9eec9	Radio kenderaan. 500 saluran dengan nama 8 aksara. {0}Radio hanya memancar dalam julat versinya (ditulis dalam memori): di luarnya saluran menjadi terima sahaja, seperti dalam CHIRP. Compander, penghapusan bunyi, scrambler dan pilihan saluran lain dikekalkan. Pemacu CHIRP (percubaan).
+7e9a9145	Radio kenderaan dwi-jalur. 512 saluran untuk bahagian kiri (1 hingga 512) dan 512 untuk kanan (513 hingga 1024), dengan nama 6 aksara. Salinan bermula dari radio: matikannya, sambungkan kabel ke soket DATA, hidupkannya sambil menekan kekunci [V/M] kiri, pilih «CLONE START» dengan dail kanan dan tekan [SET]: «CLONE» muncul. Untuk membaca: mulakan bacaan di sini, kemudian tekan kekunci [V/M] kiri. Untuk menulis: tekan kekunci [LOW] kiri («CLONE -RX-» muncul), kemudian mulakan penulisan di sini. Langkau imbasan adalah sama bagi saluran bernombor sama di kedua-dua belah, seperti dalam CHIRP. Kuasa tinggi yang ditunjukkan ialah untuk VHF; dalam UHF ia lebih rendah. Frekuensi disimpan dalam langkah 5 atau 12.5 kHz. {0}
+9a56c265	Jetstream JT220M
+cdb3b36f	Yaesu FT-8800

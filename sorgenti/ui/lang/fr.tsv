@@ -2433,13 +2433,11 @@ bb3e8e20	Écriture : {0}…
 07fa7a7a	liste des modules trop courte
 1cbe2277	module {0} absent des données de la radio
 65975063	Baofeng DR-1801UV
-a9f47dcd	Radio DMR (plateforme Auctus A6). Protocole et mémoire tirés du programme du constructeur « DR-1801A6 » et testés avec son code d'origine. Ici on modifie fréquences, nom, puissance, bande et tonalités ; pour les canaux DMR, contact, groupes, slot et color code restent ceux définis (un nouveau canal DMR prend les valeurs du programme : premier contact, slot 1, color code 0). Un nouveau canal est ajouté à la première zone qui a de la place ; un canal supprimé est retiré des zones, des listes de balayage et du roaming. Contacts, messages et réglages ne sont pas touchés. Si un mot de passe de programmation est défini sur la radio, retirez-le d'abord avec le programme du constructeur.
 771d2240	données de la radio non valides
 1c6e4dd8	la radio a {0} canaux
 6e373654	mémoire des canaux pleine
 ab7e4ad9	Zone {0}
 414a1cc6	la radio n'est pas prête pour la connexion
-53f036ab	un mot de passe de programmation est défini sur la radio : retirez-le avec le programme du constructeur
 492724ef	Demande de lecture
 464e6547	la radio a refusé la lecture
 33850611	version des données {0}, matériel {1}
@@ -2929,13 +2927,11 @@ e24205e1	STD-M11-
 c4cc45fb	TD-M11 22 FRS (firmware 0.9.4)
 89350fd3	TD-M11 16 PMR (firmware 1.0.3)
 c4430e35	TD-M11 16 PMR (firmware 0.9.5)
-19499929	Radio sans nom de canal. Clonage avec le câble sur le connecteur du microphone, radio allumée sur un canal libre et volume haut. Si la programmation est protégée par mot de passe, il faut l'enlever avec le programme du constructeur. Le blocage sur canal occupé, le saut de fréquence, le compandeur et le brouilleur sont conservés. Pilote de CHIRP (expérimental).
 76bcef0d	TIDRADIO TD-M11 {0}
 a79d5ce8	22 FRS
 30755601	16 PMR
 d581835d	16 PMR v0.9.5
 2569d0d5	la radio est une {0} : choisissez cet onglet
-c4c8a593	la programmation de la radio est protégée par mot de passe : l'enlever avec le programme du constructeur
 ce3c6aea	le modèle de la radio ne correspond pas
 b4eea702	TDXone TD-Q8A
 e5266bbd	128 canaux avec noms de 6 caractères (chiffres, lettres majuscules, ? + - *). La radio n'a que les sous-tons CTCSS (pas de DCS) ; le DTMF et le blocage sur canal occupé sont conservés. Pilote de CHIRP (expérimental).
@@ -5541,7 +5537,6 @@ ef18ae1b	tonalité {0} non prévue par la radio
 a83256ee	fréquence {0} MHz hors de la gamme déclarée par la radio ({1}-{2} MHz)
 e91f6279	somme de contrôle erronée dans le bloc {0}
 d2423b8e	la radio a répondu à l'accroche autrement que prévu : ce n'est pas le modèle de cette fiche
-73a44ef7	la radio n'a pas accepté le mot de passe : s'il y en a un, enlevez-le avec le programme du constructeur
 b32af56e	la radio déclare un autre modèle (indice {0}) : ce n'est pas celle de cette fiche
 9bfb24f6	version du firmware non indiquée
 888cdc7f	firmware v{0}.{1}.{2}
@@ -5757,7 +5752,6 @@ fe1a1ff8	199 canaux
 b8f20f9f	16 canaux PMR446
 a973430b	Canaux sans nom, 400-470 MHz, 2400 bauds. Protocole et données tirés du programme du constructeur {0} et essayés avec une radio simulée, pas avec une vraie radio. Ici on modifie fréquences, tonalités, puissance et largeur de bande des canaux ainsi que les réglages généraux (temps maximal d'émission, VOX, guide vocal, touche latérale et les autres de l'onglet Réglages). La radio indique pour quel pays elle est faite : si ce n'est pas celui de cette fiche, la lecture s'arrête et indique la fiche {1}.
 8f4dcbe2	{0} bauds. Même mémoire et mêmes paquets que le pilote de CHIRP (qui a ce modèle depuis novembre 2026), comparés aussi avec le programme du constructeur {1} et avec son fichier de configuration. Ici on modifie fréquences, tonalités, puissance, largeur de bande et noms des canaux ainsi que les réglages généraux.
-71152f6e	Canaux sans nom, 9600 bauds. Protocole et mémoire tirés du programme du constructeur {0} et essayés avec une radio simulée, pas sur une vraie radio. Ici on modifie fréquences, tonalités, puissance, largeur de bande et balayage des canaux ainsi que les réglages généraux ; brouilleur, compander, blocage sur canal occupé et saut de fréquence restent ceux du canal. {1}Si un mot de passe de lecture est défini dans la radio, enlevez-le d'abord avec le programme du constructeur.
 4ccec7f4	{0} bauds. Protocole et mémoire tirés du programme du constructeur {1} et de son fichier de configuration, et essayés avec une radio simulée, pas sur une vraie radio. Ici on modifie fréquences, tonalités, puissance, largeur de bande, balayage et noms des canaux ainsi que les réglages généraux ; blocage sur canal occupé et priorité restent ceux du canal. {2}
 2346b1b2	{0} bauds. Protocole et mémoire tirés du programme du constructeur {1} et de son fichier de configuration, et essayés avec une radio simulée, pas sur une vraie radio. Ici on modifie fréquences, tonalités, puissance, largeur de bande et balayage des canaux (ils n'ont pas de nom) ainsi que les réglages généraux ; blocage sur canal occupé et priorité restent ceux du canal. {2}
 0c54d822	Deux fiches : la version européenne (PMR446, 16 canaux) et la version américaine (FRS, 22 canaux), qui ont des programmes du constructeur différents.
@@ -6640,3 +6634,59 @@ ec266ec8	Watch
 8df88d3f	Chirp
 366d4a07	Quindar
 c34566aa	LED
+d69d536d	Poste mobile : « Identifier » ne le recherche pas, l'onglet se choisit à la main. Non testée sur une vraie radio : d'abord la lecture seule.
+f11a6ca2	{0} Avec le firmware à partir de la 1.06, la radio a deux banques de 99 canaux : il faut utiliser l'onglet « (deux banques) » ; si l'onglet n'est pas le bon, le programme le dit et ne lit pas.{1}
+4935280a	{0} La JT270MH a deux banques de 99 canaux.{1}
+cc903c07	{0} Un onglet par bande (144, 220, 440 MHz) ; valable aussi pour la TH-9000D Plus.{1}
+9416b4b3	{0} Un onglet pour la version VHF et un pour la version UHF.{1}
+83cbdb50	{0} Un onglet par version (66-88, 136-174, 220-260, 400-490 MHz).{1}
+fa374410	Poste mobile GMRS ; il n'est pas dans CHIRP. Protocole et mémoire tirés du logiciel du constructeur : canaux avec nom, sans les réglages généraux.{0}
+693a77cc	Poste mobile : branchez le câble de programmation, puis allumez la radio. 758 canaux (1-758). AM, compresseur-expanseur, inversion, « talk around », PTT ID, blocage sur canal occupé et signalisations des canaux sont conservés ; la tonalité CTCSS personnalisée et le brouilleur d'un canal modifié sont perdus, comme dans CHIRP. Pilote de CHIRP (expérimental), testé avec une radio simulée : d'abord la lecture seule.
+5f83bf89	Moyenne 25 W
+52f41a03	Basse 10 W
+3b15981a	Minimale 5 W
+ec43d958	Basse 4 W
+b5f43f8c	Poste mobile : branchez le câble de programmation sur la prise du microphone et allumez la radio.
+94643e08	Les autres options des canaux (VOX, PTT ID, DTMF, compresseur-expanseur ou brouilleur, blocage sur canal occupé) sont conservées. Pilote de CHIRP (expérimental), testé avec une radio simulée : d'abord la lecture seule.
+f2f905a9	{0}199 canaux. {1}
+028f11d8	{0}Deux banques de 99 canaux : dans la liste d'abord la banque A (1-99), puis la banque B (100-198). {1}
+84553edb	(deux banques)
+87a4945b	Poste mobile GMRS (la même radio que la TYT TH-8600). Branchez le câble et allumez la radio. Protocole tiré du logiciel du constructeur : 199 canaux avec nom ; les limites de fréquence et le nom de la radio ne sont jamais écrits. Avec une tonalité en réception, le squelch du canal passe « à tonalité ». Non testée sur une vraie radio : d'abord la lecture seule.
+2521d2b1	Haute 65 W
+19b95f90	Poste mobile : branchez le câble de programmation, puis allumez la radio. 200 canaux (0-199). Avec une TH-9000 non « Plus », la connexion démarre après environ cinq secondes : la salutation de la version Plus est essayée d'abord. Pas, compresseur-expanseur, brouilleur, inversion, « talk around » et blocage sur canal occupé des canaux sont conservés. Pilote de CHIRP (expérimental), testé avec une radio simulée : d'abord la lecture seule.
+56cc953a	deux banques
+104932a4	Polmar
+4bf00448	Powerwerx
+5aab3f64	Leixen
+f90d44b9	Luiton LT-898UV
+79b9ab4c	Jetstream
+9967b561	TH-9000D Plus
+9e6a9db7	LT-580 VHF
+86cc1812	LT-580 UHF
+6812ae5a	abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ 1234567890-*#
+1c99e054	JET
+b043f0df	Dual Bank
+327d56fd	mode:1, power:1
+6c10f407	Retevis RB86
+188b00ad	ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz0123456789!"#$%&'()*+,-./:;
+3b068788	LT-580_VHF
+9ff833f9	LT-580_UHF
+bf66eaa4	TH-9000 {0}-{1} MHz
+5004b4c4	le mot de passe de programmation n'est pas celui de la radio
+f678fc1c	un mot de passe de programmation est défini sur la radio : saisissez-le dans la fenêtre du câble
+af2e5d17	Radio DMR (plateforme Auctus A6). Protocole et mémoire tirés du programme du constructeur « DR-1801A6 » et testés avec son code d'origine. Ici on modifie fréquences, nom, puissance, bande et tonalités ; pour les canaux DMR, contact, groupes, slot et color code restent ceux définis (un nouveau canal DMR prend les valeurs du programme : premier contact, slot 1, color code 0). Un nouveau canal est ajouté à la première zone qui a de la place ; un canal supprimé est retiré des zones, des listes de balayage et du roaming. Contacts, messages et réglages ne sont pas touchés. Si un mot de passe de programmation est défini sur la radio, saisissez-le dans la fenêtre du câble.
+14077543	Radio sans nom de canal. Clonage avec le câble sur le connecteur du microphone, radio allumée sur un canal libre et volume haut. Si la programmation est protégée par mot de passe, saisissez-le dans la fenêtre du câble. Le blocage sur canal occupé, le saut de fréquence, le compandeur et le brouilleur sont conservés. Pilote de CHIRP (expérimental).
+98c7000e	Canaux sans nom, 9600 bauds. Protocole et mémoire tirés du programme du constructeur {0} et essayés avec une radio simulée, pas sur une vraie radio. Ici on modifie fréquences, tonalités, puissance, largeur de bande et balayage des canaux ainsi que les réglages généraux ; brouilleur, compander, blocage sur canal occupé et saut de fréquence restent ceux du canal. {1}Si un mot de passe est défini dans la radio, saisissez-le dans la fenêtre du câble.
+1d059b43	{0} Série VHF (la « G » a sa propre fiche).{1}
+85057af0	{0} Série UHF (la « G » a sa propre fiche).{1}
+54104cc2	{0} Bi-bande : 512 canaux pour le côté gauche et 512 pour le droit.{1}
+9fcf8d22	{0} C'est la même radio que la Retevis RA25 / Radioddity DB20-G.{1}
+93e4a698	{0} C'est la même radio que l'AnyTone AT-779UV.{1}
+508687bc	{0} Mobile 220 MHz de la famille Alinco DR-135.{1}
+1340aa69	La radio se présente comme une AnyTone AT-779UV.
+23017fe1	version de bande {0}
+522ede55	Canaux sans nom. {0}Le verrouillage sur canal occupé et la signalisation du canal sont conservés ; à chaque écriture la table des canaux actifs est reconstruite, comme le fait CHIRP. Pilote CHIRP (expérimental).
+6ea9eec9	Radio mobile. 500 canaux avec des noms de 8 caractères. {0}La radio n'émet que dans les plages de sa version (inscrite dans la mémoire) : en dehors, le canal passe en réception seule, comme dans CHIRP. Compander, réduction de bruit, brouilleur et les autres options du canal sont conservés. Pilote CHIRP (expérimental).
+7e9a9145	Radio mobile bi-bande. 512 canaux pour le côté gauche (1 à 512) et 512 pour le côté droit (513 à 1024), avec des noms de 6 caractères. La copie part de la radio : éteignez-la, branchez le câble sur la prise DATA, allumez-la en maintenant la touche [V/M] gauche, choisissez « CLONE START » avec la molette droite et appuyez sur [SET] : « CLONE » apparaît. Pour lire : lancez la lecture ici, puis appuyez sur la touche [V/M] gauche. Pour écrire : appuyez sur la touche [LOW] gauche (« CLONE -RX- » apparaît), puis lancez l'écriture ici. L'exclusion du balayage est la même pour le canal de même numéro des deux côtés, comme dans CHIRP. La puissance haute indiquée est celle en VHF ; en UHF elle est plus basse. Les fréquences se mémorisent par pas de 5 ou 12,5 kHz. {0}
+9a56c265	Jetstream JT220M
+cdb3b36f	Yaesu FT-8800

@@ -6,6 +6,14 @@ Copyright (C) 2026 Daniele "IU0VYT" Bonifazi - GNU GPL v3 أو أي إصدار �
 - 4.12) موجود في الأصل الإيطالي CHANGELOG.txt في المجلد الرئيسي للحزمة؛ وأهم مستجدات
 كل إصدار ملخّصة أيضًا في GUIDE.txt.
 
+4.52.0 (2026/12/07)
+-------------------
+- أجهزة السيارة ببرامج تشغيل CHIRP: AnyTone AT-5888UV (وأيضًا Intek HR-2040 وPolmar DB-50M وPowerwerx DB-750X)، وLeixen VV-898 / VV-898S / VV-898E وJetstream JT270M / JT270MH (وكذلك ببنكين من 99 قناة)، وTYT TH-9000 / Luiton LT-580 / Retevis RT9000D، وKenwood TK-760 / TK-762 / TK-768 وTK-860 / TK-862 / TK-868، وYaesu FT-8800 (ثنائي النطاق، 1024 قناة)، وRetevis RA25 / AnyTone AT-779UV / Radioddity DB20-G، وJetstream JT220M
+- Retevis RB86: جهاز سيارة GMRS غير موجود في CHIRP: القنوات والأسماء مأخوذة من برنامج المصنّع
+- كلمة مرور البرمجة من نافذة الكابل: لـ Retevis RB86 وTIDRADIO TD-M11 وRetevis C6 / C66 وRadioddity Echo وBaofeng DR-1801UV: يكتبها المستخدم ويرسلها البرنامج إلى الجهاز كما يفعل برنامج المصنّع؛ وفي TD-M11 يمكن أيضًا رؤيتها وتغييرها وإزالتها ضمن الإعدادات
+- تصحيح: لم يعد نقل قناة على TYT TH-UV88 / TH-UV98 وRetevis RT85 / RA89 / P2 / P62 وExplorer QRZ-1 يسبّب خطأ في البرنامج (عيب موجود منذ الإصدار 4.2)
+- المعرض: 765 طرازات من 62 علامة (715 بالقنوات، 646 بالإعدادات).
+
 4.51.0 (2026/12/02)
 -------------------
 - أجهزة Kenwood للسيارات: TK-760G, TK-762G, TK-768G, TK-860G, TK-862G, TK-868G (القنوات و24 إعدادًا) وTK-7102, TK-8102, TK-7108, TK-8108 (القنوات و8 إعدادات)، بمشغّلات CHIRP

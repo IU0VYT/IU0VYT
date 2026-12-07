@@ -667,6 +667,9 @@ type genDef struct {
 	Conn    string     `json:"conn,omitempty"`
 	// Settings: impostazioni della radio modificabili (finestra «Impostazioni»)
 	Settings bool `json:"settings,omitempty"`
+	// ProgPw (4.52): la radio può chiedere una password di programmazione di al
+	// più ProgPw caratteri: la finestra del cavo mostra la casella
+	ProgPw int `json:"progPw,omitempty"`
 	// Divide (4.3): impostazione della radio che sceglie tra canali in zone e un
 	// unico elenco (come «Canali» della Bajeton 8300); DivideAll / DivideZon:
 	// valori dell'impostazione per l'elenco unico e per le zone
@@ -713,6 +716,9 @@ func (m *genModel) def() genDef {
 		NoTxOff: m.NoTxOff, Zones: m.Zones, Vendor: m.Vendor, Model: m.Model, Digital: m.Digital, Conn: m.Conn, Settings: settingsAvailable(m.ID)}
 	if m.Zones > 0 {
 		d.PerZone = m.Slots / m.Zones
+	}
+	if pw, ok := m.Fam.(interface{ progPwLen(*genModel) int }); ok {
+		d.ProgPw = pw.progPwLen(m)
 	}
 	if _, ok := m.Fam.(zoneNamer); ok || m.ZoneNames != nil {
 		d.ZoneNames = true
@@ -783,3 +789,23 @@ type radioErr struct{ msg string }
 func (e radioErr) Error() string { return e.msg }
 
 func rErr(f string, a ...interface{}) error { return radioErr{fmt.Sprintf(f, a...)} }
+
+// ---------------------------------------------------------------- password di programmazione
+
+// progPwKey, withProgPw, progPw (4.52): la password di programmazione che
+// l'utente scrive nella finestra del cavo viaggia nel contesto fino al driver.
+// La usano solo le radio che la chiedono prima di farsi leggere o scrivere, e
+// solo per mandarla alla radio: non viene salvata né scritta nei registri.
+type progPwKey struct{}
+
+func withProgPw(ctx context.Context, pw string) context.Context {
+	if pw == "" {
+		return ctx
+	}
+	return context.WithValue(ctx, progPwKey{}, pw)
+}
+
+func progPw(ctx context.Context) string {
+	pw, _ := ctx.Value(progPwKey{}).(string)
+	return pw
+}

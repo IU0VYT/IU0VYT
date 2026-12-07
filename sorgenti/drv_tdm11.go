@@ -74,7 +74,7 @@ var tdm11Names = map[string]string{
 func init() {
 	pw := []genPower{{"Bassa 0,5 W", 0.5, 2}, {"Alta 2 W", 2, 0}}
 	note := "Radio senza nomi dei canali. Copia con il cavo sul connettore del microfono, radio accesa su un canale libero e " +
-		"volume alto. Se la programmazione è protetta da password va tolta con il programma del costruttore. Blocco del " +
+		"volume alto. Se la programmazione è protetta da password, scrivila nella finestra del cavo. Blocco del " +
 		"canale occupato, salto di frequenza, compander e scrambler si conservano. Driver di CHIRP (sperimentale)."
 	mk := func(id, variant, rclass string, slots int, bands []band) {
 		o := &tdm11Opt{magic: tdm11Magics[id]}
@@ -252,18 +252,22 @@ func (s *rawSess) tdm11Enter(m *genModel, o *tdm11Opt, write, ident bool) error 
 		s.send([]byte{'E'})
 		return rErr("la radio è una %s: scegli quella scheda", tdm11Names[got])
 	}
-	if err := s.send(bytes.Repeat([]byte{0xFF}, 6)); err != nil {
+	// password di programmazione (4.52, dal programma del costruttore): sei byte,
+	// i caratteri scritti dall'utente e poi FF; senza password sei FF, come CHIRP.
+	// La radio risponde 'A' solo se sono quelli che ha in memoria.
+	pw, given := tdm11Pw(progPw(s.ctx))
+	if err := s.send(pw); err != nil {
 		return err
 	}
 	b := readUpTo(s.ctx, s.p, 1, 500*time.Millisecond)
 	if s.ctx.Err() != nil {
 		return errCancelled
 	}
-	if len(b) == 0 {
-		return rErr("la radio non risponde")
-	}
-	if b[0] != 'A' {
-		return rErr("la programmazione della radio è protetta da password: toglierla con il programma del costruttore")
+	if len(b) == 0 || b[0] != 'A' {
+		if given {
+			return rErr("la password di programmazione non è quella della radio")
+		}
+		return rErr("sulla radio è impostata una password di programmazione: scrivila nella finestra del cavo")
 	}
 	if write {
 		// identificativo della radio (blocco 0x0310)
@@ -284,6 +288,24 @@ func (s *rawSess) tdm11Enter(m *genModel, o *tdm11Opt, write, ident bool) error 
 	}
 	return nil
 }
+
+// tdm11Pw: i sei byte della password (lettere e cifre, al più sei; il resto FF).
+// Una password vuota o con caratteri non ammessi vale «nessuna password».
+func tdm11Pw(pw string) ([]byte, bool) {
+	out := bytes.Repeat([]byte{0xFF}, 6)
+	if pw == "" || len(pw) > 6 {
+		return out, false
+	}
+	for _, c := range []byte(pw) {
+		if !(c >= '0' && c <= '9' || c >= 'A' && c <= 'Z' || c >= 'a' && c <= 'z') {
+			return out, false
+		}
+	}
+	copy(out, pw)
+	return out, true
+}
+
+func (tdm11Fam) progPwLen(m *genModel) int { return 6 }
 
 func (f tdm11Fam) Download(ctx context.Context, m *genModel, port string, prog Progress) ([]byte, string, error) {
 	s, err := rawOpen(ctx, port, m.Baud)

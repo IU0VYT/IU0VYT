@@ -21,7 +21,8 @@ package main
 //              inserendo r1 dopo i primi (r2>>3)&7 byte, e in coda r2.
 //              La radio risponde con 9 byte: v = ((r1<<2)&0xF0) | ((r2>>3)&0x0F),
 //              poi la chiave in XOR con v spostato allo stesso modo.
-//   password   6 byte (FF se non c'è) → 'A'
+//   password   6 byte (lettere e cifre scritte dall'utente, poi FF; sei FF se
+//              non c'è) → 'A' solo se è quella della radio
 //   lettura    'R' indirizzo (2 byte, prima il basso) lunghezza → dati + somma
 //   scrittura  'W' indirizzo (2 byte) + 16 dati + somma dei dati → 'A'
 //   fine       'E'
@@ -85,7 +86,7 @@ func init() {
 		return "Canali senza nome, 9600 baud. Protocollo e memoria ricavati dal programma del costruttore " + o.prog +
 			" e provati con una radio simulata, non su una radio vera. Qui si modificano frequenze, toni, potenza, banda e scansione dei canali " +
 			"e le impostazioni generali; scrambler, compander, blocco su canale occupato e salto di frequenza restano quelli del canale. " + extra +
-			"Se nella radio è impostata una password di lettura, toglila prima con il programma del costruttore."
+			"Se nella radio è impostata una password, scrivila nella finestra del cavo."
 	}
 	pw := []genPower{{"Bassa", 0, 2}, {"Alta", 0, 0}}
 	c6 := &wltOpt{key: []byte("XMU=E8\xFF\xFF"), set: 0x600, newFlag: 0x18, prog: "«C6»"}
@@ -366,7 +367,10 @@ func (s *wltSess) enter(pwd []byte) ([]byte, error) {
 	}
 	if err := s.ack("password"); err != nil {
 		if err == errTimeout {
-			return nil, rErr("la radio non ha accettato la password: se ne è impostata una, toglila con il programma del costruttore")
+			if !bytes.Equal(pwd, bytes.Repeat([]byte{0xFF}, 6)) {
+				return nil, rErr("la password di programmazione non è quella della radio")
+			}
+			return nil, rErr("sulla radio è impostata una password di programmazione: scrivila nella finestra del cavo")
 		}
 		return nil, err
 	}
@@ -405,7 +409,9 @@ func (f wltFam) Download(ctx context.Context, m *genModel, port string, prog Pro
 	o := s.o
 	total := o.size() / 16
 	prog(0, total, "Collegamento con la radio…")
-	if _, err := s.enter(bytes.Repeat([]byte{0xFF}, 6)); err != nil {
+	// 4.52: la password scritta nella finestra del cavo (sei FF se non c'è)
+	pw, _ := tdm11Pw(progPw(ctx))
+	if _, err := s.enter(pw); err != nil {
 		return nil, "", genFail("Identificazione", err)
 	}
 	img := make([]byte, o.size())
@@ -440,7 +446,13 @@ func (f wltFam) Upload(ctx context.Context, m *genModel, port string, img []byte
 	defer s.p.Close()
 	total := o.pwd() / 16
 	prog(0, total, "Collegamento con la radio…")
-	rg, err := s.enter(img[o.pwd() : o.pwd()+6])
+	// la password dell'immagine (quella letta dalla radio), o quella scritta
+	// nella finestra del cavo
+	pw := img[o.pwd() : o.pwd()+6]
+	if b, ok := tdm11Pw(progPw(ctx)); ok {
+		pw = b
+	}
+	rg, err := s.enter(pw)
 	if err != nil {
 		return "", genFail("Identificazione", err)
 	}
@@ -469,3 +481,8 @@ func (f wltFam) chirpInvalid(m *genModel, c *Chan) bool {
 	ok, _ := f.fit(m, c)
 	return !ok
 }
+
+// progPwLen (4.52): la password si scrive nella finestra del cavo, come nel
+// programma del costruttore (codifica letta nel programma «Radioddity ECHO»,
+// uguale a quella della TIDRADIO TD-M11; per C6 e C66 non ricontrollata)
+func (wltFam) progPwLen(m *genModel) int { return 6 }

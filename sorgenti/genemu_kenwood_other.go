@@ -273,12 +273,15 @@ func (e *kwlEmu) answer(line string) string {
 type kwp60Emu struct {
 	mu  sync.Mutex
 	img []byte
+	// 4.52: posizione della sigla (a rovescio) e ultimo blocco scrivibile: i
+	// valori della serie 60, oppure quelli delle veicolari TK-760 / TK-860
+	idAt, top int
 }
 
 func (kwp60Fam) emu(m *genModel, img []byte) genEmu {
 	mem := make([]byte, kwp60Size)
 	copy(mem, img)
-	return &kwp60Emu{img: mem}
+	return &kwp60Emu{img: mem, idAt: kwp60ID, top: kwp60Top}
 }
 
 func (e *kwp60Emu) image() []byte {
@@ -296,7 +299,10 @@ func (e *kwp60Emu) serve(p Port) error {
 		return err
 	}
 	e.mu.Lock()
-	id := kwp60Ident(e.img)
+	id := make([]byte, 8)
+	for k := range id {
+		id[k] = e.img[e.idAt+7-k]
+	}
 	e.mu.Unlock()
 	p.Write(id)
 	if err := emuExpect(p, "\x06"); err != nil {
@@ -326,7 +332,7 @@ func (e *kwp60Emu) serve(p Port) error {
 			if err != nil {
 				return nil
 			}
-			if a > kwp60Top {
+			if a > e.top {
 				return fmt.Errorf("scrittura oltre la zona scrivibile (0x%04X)", a)
 			}
 			e.mu.Lock()
@@ -337,6 +343,17 @@ func (e *kwp60Emu) serve(p Port) error {
 			return fmt.Errorf("comando sconosciuto %02X", h[0])
 		}
 	}
+}
+
+// 4.52: veicolari Kenwood TK-760 / TK-860 (tk760.py): stesso dialogo della
+// serie 60, sigla a 0x378 e niente scritture oltre quel blocco. Senza
+// un'immagine, una TK-760 «K» vuota.
+func (kwm60Fam) emu(m *genModel, img []byte) genEmu {
+	mem := kwm60Blank(m)
+	if len(img) == kwp60Size {
+		copy(mem, img)
+	}
+	return &kwp60Emu{img: mem, idAt: kwm60ID, top: kwm60ID}
 }
 
 // 4.17: palmari Kenwood TK della serie 60G (blocchi di 256 byte con somma). La

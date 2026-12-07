@@ -94,8 +94,8 @@ func alincoToneMode(t, r genTone, cross bool) int {
 		return 1
 	case t.Mode == "Tone" && r.Mode == "Tone" && t.Hz10 == r.Hz10:
 		return 2
-	case t.Mode == "DTCS" && r.Mode == "DTCS" && t.Code == r.Code && icomIndex(dtcsCodes, t.Code) >= 0:
-		return 3
+	case t.Mode == "DTCS" && r.Mode == "DTCS" && t.Code == r.Code && (icomIndex(dtcsCodes, t.Code) >= 0 || t.Code == 17):
+		return 3 // (il codice 017 c'è solo sulla Jetstream JT220M: lo controlla chi scrive)
 	case t.Mode == "Tone" && r.Mode == "Tone" && cross:
 		return 4
 	}
@@ -119,9 +119,13 @@ type alincoOpt struct {
 	ident string // nome a cui la radio risponde
 	size  int
 	sig   []byte // byte a 0x64 con cui CHIRP riconosce i file (nil: dalla lunghezza)
+	sigAt int    // posizione della firma (0 = 0x64); 4.52: 0x60 per la Jetstream JT220M
 	// dj175: canale occupato scritto nel canale, potenza a tre livelli, risposte
 	// senza indirizzo, nessuna esclusione dalla scansione
 	dj175 bool
+	// byFreq (4.52, Jetstream JT220M): come in CHIRP il canale c'è se la frequenza
+	// non è zero, qualunque cosa dicano i bit dei canali usati
+	byFreq bool
 }
 
 const alincoFormat = `
@@ -185,6 +189,14 @@ func init() {
 		mk("al-dr03t", "DR03T", "DR03Radio", "DR135", 4096, []byte{0x00, 0x28}, one(10), []band{{28000000, 29695000}}, noPw),
 		mk("al-dr06t", "DR06T", "DR06Radio", "DR435", 4096, []byte{0x00, 0x50}, one(50), []band{{50000000, 53995000}}, noPw),
 	)
+	// 4.52 (punto 5): Jetstream JT220M, veicolare a 220 MHz della stessa famiglia
+	// (in CHIRP JT220MRadio: sigla «DR136», memoria di 8192 byte, «2009» a 0x60)
+	jt := mk("jet-jt220m", "JT220M", "JT220MRadio", "DR136", 8192, []byte("2009"), one(50), []band{{216000000, 280000000}}, noPw)
+	jt.Vendor, jt.Name = "Jetstream", "Jetstream JT220M"
+	jt.Opt.(*alincoOpt).sigAt = 0x60
+	jt.Opt.(*alincoOpt).byFreq = true
+	jt.DCS = append([]int{17}, dtcsCodes...) // come CHIRP: lo 017 in testa alla tabella
+	genRegister(jt)
 }
 
 // alincoShown: nome come sulla radio (DJ-596, DR-135T) dal modello di CHIRP (DJ596, DR135T)
@@ -206,6 +218,13 @@ func (f alincoFam) used(m *genModel, img []byte, i int) bool {
 	if alincoO(m).dj175 {
 		return f.rec(i).F("new_used").Bool(img)
 	}
+	if alincoO(m).byFreq {
+		return f.rec(i).F("freq").Int(img) != 0
+	}
+	return f.flagUsed(img, i)
+}
+
+func (f alincoFam) flagUsed(img []byte, i int) bool {
 	return f.mem().F("used_flags").I(i/8).Int(img)&int64(0x80>>(i%8)) != 0
 }
 
@@ -242,7 +261,11 @@ func (f alincoFam) PutRec(m *genModel, img []byte, i int, raw []byte) {
 // Match: come CHIRP (lunghezza e, dove ci sono, i due byte dei limiti a 0x64)
 func (alincoFam) Match(m *genModel, img []byte) bool {
 	o := alincoO(m)
-	return len(img) == o.size && (o.sig == nil || bytes.Equal(img[0x64:0x66], o.sig))
+	at := o.sigAt
+	if at == 0 {
+		at = 0x64
+	}
+	return len(img) == o.size && (o.sig == nil || bytes.Equal(img[at:at+len(o.sig)], o.sig))
 }
 
 func (alincoFam) toneOK(t, r genTone) bool { return alincoToneMode(t, r, false) >= 0 }
@@ -289,8 +312,8 @@ func (f alincoFam) Get(m *genModel, img []byte, i int) *Chan {
 		c.TxTone = tone("ctone")
 		c.RxTone = c.TxTone
 	case 12:
-		if k := r.F("dtcs_tx").Int(img); k < int64(len(dtcsCodes)) {
-			c.TxTone = fmt.Sprintf("D%03dN", dtcsCodes[k])
+		if k := r.F("dtcs_tx").Int(img); k < int64(len(m.DCS)) {
+			c.TxTone = fmt.Sprintf("D%03dN", m.DCS[k])
 			c.RxTone = c.TxTone
 		}
 	}
@@ -322,6 +345,11 @@ func (f alincoFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 	o, r := alincoO(m), f.rec(i)
 	if c == nil {
 		f.setUsed(m, img, i, false) // come CHIRP: il resto resta com'è
+		if o.byFreq {
+			// JT220M: CHIRP non sa cancellare un canale (toglie solo il bit, e il
+			// canale resta); qui il canale si azzera, così è vuoto in tutti e due i modi
+			r.Fill(img, 0x00)
+		}
 		return nil
 	}
 	t, err := genToneParse(c.TxTone)
@@ -341,7 +369,8 @@ func (f alincoFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 	}
 	// canale nuovo: valori di CHIRP (subtoni 88,5 Hz, DCS 023, passo 5 kHz, scostamento 600 kHz)
 	was := f.used(m, img, i)
-	rtone, ctone, dcs, step, offs, digital := int64(alincoToneDef), int64(alincoToneDef), int64(0), int64(0), int64(600000), r.F("isdigital").Bool(img)
+	// (DCS 023: indice 0, oppure 1 sulla Jetstream JT220M che ha in testa lo 017)
+	rtone, ctone, dcs, step, offs, digital := int64(alincoToneDef), int64(alincoToneDef), icomIndex(m.DCS, 23), int64(0), int64(600000), r.F("isdigital").Bool(img)
 	if was {
 		rtone, ctone, dcs = r.F("rtone").Int(img), r.F("ctone").Int(img), r.F("dtcs_tx").Int(img)
 		step, offs = r.F("step").Int(img), r.F("offset").Int(img)*100
@@ -351,8 +380,8 @@ func (f alincoFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 		if ctone >= int64(len(alincoTones)) {
 			ctone = alincoToneDef
 		}
-		if dcs >= int64(len(dtcsCodes)) {
-			dcs = 0
+		if dcs >= int64(len(m.DCS)) {
+			dcs = icomIndex(m.DCS, 23)
 		}
 		if step > 6 {
 			step = 0
@@ -365,7 +394,9 @@ func (f alincoFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 		rtone = icomIndex(alincoTones, t.Hz10)
 		ctone = rtone
 	case 3:
-		dcs = icomIndex(dtcsCodes, t.Code)
+		if dcs = icomIndex(m.DCS, t.Code); dcs < 0 {
+			return errAlincoTones
+		}
 	}
 	dup := int64(0)
 	switch d := c.Tx - c.Rx; {
@@ -383,7 +414,7 @@ func (f alincoFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 	// da qui in poi nessun errore: il canale si scrive tutto o per niente.
 	// Come CHIRP: un canale che c'era già viene prima azzerato (il modo
 	// digitale resta), uno nuovo si scrive sopra quello che c'era nella posizione
-	if was {
+	if was && (!o.byFreq || f.flagUsed(img, i)) {
 		r.Fill(img, 0x00)
 		r.F("isdigital").SetBool(img, digital)
 	}

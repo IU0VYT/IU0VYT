@@ -2311,6 +2311,28 @@ a5326d9e	Micron UV V2
 69ef4f5c	Midland
 188b244e	Yedro
 3d48aa9f	YC-M04VUS
+d69d536d	Veicolare: «Identifica» non la cerca, la scheda si sceglie a mano. Non provata su una radio vera: prima la sola lettura.
+d01f5fde	Intek
+104932a4	Polmar
+4bf00448	Powerwerx
+5aab3f64	Leixen
+f90d44b9	Luiton LT-898UV
+f11a6ca2	{0} Con il firmware dalla 1.06 la radio ha due banchi da 99 canali: va usata la scheda «(due banchi)»; se la scheda non è quella giusta il programma lo dice e non legge.{1}
+79b9ab4c	Jetstream
+4935280a	{0} La JT270MH ha due banchi da 99 canali.{1}
+9967b561	TH-9000D Plus
+cc903c07	{0} Una scheda per ogni banda (144, 220, 440 MHz); vale anche per la TH-9000D Plus.{1}
+9e6a9db7	LT-580 VHF
+86cc1812	LT-580 UHF
+9416b4b3	{0} Una scheda per la versione VHF e una per la UHF.{1}
+83cbdb50	{0} Una scheda per ogni versione (66-88, 136-174, 220-260, 400-490 MHz).{1}
+fa374410	Veicolare GMRS; non è in CHIRP. Protocollo e memoria ricavati dal programma del costruttore: canali con il nome, senza le impostazioni generali.{0}
+1d059b43	{0} Serie VHF (la «G» ha una scheda sua).{1}
+85057af0	{0} Serie UHF (la «G» ha una scheda sua).{1}
+54104cc2	{0} Bibanda: 512 canali per il lato sinistro e 512 per il destro.{1}
+9fcf8d22	{0} È la stessa radio della Retevis RA25 / Radioddity DB20-G.{1}
+93e4a698	{0} È la stessa radio della AnyTone AT-779UV.{1}
+508687bc	{0} Veicolare a 220 MHz della famiglia Alinco DR-135.{1}
 7c9f6115	{0} 128 canali con nomi di 6 caratteri, VHF/UHF.
 e9de9bfc	TH-UV3R 2,5 kHz
 d10461a3	{0} Versione con passo da 2,5 kHz e due potenze.
@@ -2517,7 +2539,6 @@ cb9123e0	Cignus
 8a609723	XTR-5
 74036427	{0} Canali 1-128, piattaforma GA-510.
 518a304e	{0} Stessa piattaforma della Baofeng UV-5RM.
-d01f5fde	Intek
 8ca8c460	{0} Piattaforma Baofeng BF-F8HP, tre potenze.
 58e0118d	Maverick
 b5499ba5	{0} Piattaforma Baofeng BF-M4.
@@ -2657,6 +2678,7 @@ bc60395f	Bassa 1 W
 06ab8767	Bassa 0,5 W
 c7417b5c	Media 2 W
 dc3a8f63	L'esclusione dalla scansione non si gestisce da qui.
+9a56c265	Jetstream JT220M
 d9bcac02	la radio non può memorizzare la frequenza {0} MHz
 29603ad2	la radio non può memorizzare uno scostamento di {0} Hz
 d0a1c599	scostamento fuori dai limiti della radio
@@ -2726,6 +2748,15 @@ d12d2575	la tabella degli scostamenti sulla radio non è più quella di quando �
 48e11f02	scelta del canale
 c7825ae0	cancellazione del canale
 1b579799	la radio ha rifiutato il canale {0} (posizione {1}): è protetto, o il banco è protetto? I canali già scritti restano, gli altri no
+693a77cc	Veicolare: collega il cavo di programmazione, poi accendi la radio. 758 canali (1-758). AM, compander, inversione, «talk around», PTT ID, blocco su canale occupato e segnalazioni dei canali si conservano; il subtono personalizzato e lo scrambler di un canale modificato si perdono, come in CHIRP. Driver di CHIRP (sperimentale), provato con una radio simulata: prima la sola lettura.
+6812ae5a	abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ 1234567890-*#
+c312d135	Alta 50 W
+5f83bf89	Media 25 W
+52f41a03	Bassa 10 W
+3b15981a	Minima 5 W
+e8ae8fa2	la radio è un altro modello: apri la scheda «{0}»
+e16f8859	la radio non ha confermato
+81a27bca	la radio non ha confermato il blocco 0x{0}
 2ee42f97	Veicolare: collega il cavo di programmazione, poi accendi la radio. 200 canali (1-200); le gamme di frequenza dipendono dal limite di banda impostato nella radio. Il blocco su canale occupato dei canali si conserva. Driver di CHIRP (sperimentale), provato con una radio simulata: prima la sola lettura.
 d1c813a0	ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-
 affaf9f3	Bassa 5 W
@@ -2733,9 +2764,7 @@ ba4af50d	Media 10 W
 b9c70a35	Alta 25 W
 92b9a20f	MICRON
 593a9b8d	MICRONP
-e8ae8fa2	la radio è un altro modello: apri la scheda «{0}»
 95a0d879	Il limite di banda della radio è diverso da quello del file: alcuni canali potrebbero non funzionare.
-81a27bca	la radio non ha confermato il blocco 0x{0}
 a973430b	Canali senza nome, 400-470 MHz, 2400 baud. Protocollo e dati ricavati dal programma del costruttore {0} e provati con una radio simulata, non su una radio vera. Qui si modificano frequenze, toni, potenza e banda dei canali e le impostazioni generali (tempo massimo di trasmissione, VOX, guida vocale, tasto laterale e le altre della scheda Impostazioni). La radio dice per quale paese è fatta: se non è quello di questa scheda la lettura si ferma e ti indica la scheda {1}.
 fb93b1dc	Retevis RB39 / RB39P (FRS)
 f8d83637	FCC
@@ -2964,7 +2993,6 @@ e2e767a6	SYSINFO
 ffd01cf3	area della memoria non indicata dalla radio
 5d7b86e1	area della memoria inattesa
 bd9ff1f1	risposta inattesa a G
-e16f8859	la radio non ha confermato
 062ce091	etichetta di pagina impossibile {0} a {1}: {2}
 edb481a4	Programmazione
 de2fe45e	Ricerca delle pagine…
@@ -2987,12 +3015,13 @@ bb3e8e20	Scrittura: {0}…
 07fa7a7a	elenco dei moduli troppo corto
 1cbe2277	modulo {0} mancante nei dati della radio
 65975063	Baofeng DR-1801UV
-a9f47dcd	Radio DMR (piattaforma Auctus A6). Protocollo e memoria ricavati dal programma del costruttore «DR-1801A6» e provati con il suo codice originale. Qui si modificano frequenze, nome, potenza, banda e toni; per i canali DMR contatto, gruppi, slot e color code restano quelli impostati (un canale DMR nuovo prende i valori del programma: primo contatto, slot 1, color code 0). Un canale nuovo viene aggiunto alla prima zona con posto; un canale cancellato viene tolto da zone, liste di scansione e roaming. Contatti, messaggi e impostazioni non si toccano. Se sulla radio è impostata una password di programmazione, toglila prima con il programma del costruttore.
+af2e5d17	Radio DMR (piattaforma Auctus A6). Protocollo e memoria ricavati dal programma del costruttore «DR-1801A6» e provati con il suo codice originale. Qui si modificano frequenze, nome, potenza, banda e toni; per i canali DMR contatto, gruppi, slot e color code restano quelli impostati (un canale DMR nuovo prende i valori del programma: primo contatto, slot 1, color code 0). Un canale nuovo viene aggiunto alla prima zona con posto; un canale cancellato viene tolto da zone, liste di scansione e roaming. Contatti, messaggi e impostazioni non si toccano. Se sulla radio è impostata una password di programmazione, scrivila nella finestra del cavo.
 771d2240	dati della radio non validi
 1c6e4dd8	la radio ha {0} canali
 6e373654	memoria dei canali piena
 414a1cc6	la radio non è pronta al collegamento
-53f036ab	sulla radio è impostata una password di programmazione: toglila con il programma del costruttore
+5004b4c4	la password di programmazione non è quella della radio
+f678fc1c	sulla radio è impostata una password di programmazione: scrivila nella finestra del cavo
 492724ef	Richiesta di lettura
 464e6547	la radio ha rifiutato la lettura
 33850611	dati versione {0}, hardware {1}
@@ -3080,7 +3109,6 @@ d02a30f9	immagine della memoria non valida per la FT-60
 abc0b1c8	200 canali con nomi di 6 caratteri. La copia parte dalla radio: spegnila, collega il cavo alla presa MIC/SP, accendila tenendo premuto [MONI], scegli «CLONE» nel menu e premi [F]: la radio riparte in modalità «CLONE». Per leggere: avvia la lettura qui e poi tieni premuto [PTT] per un momento (compare «-TX-»). Per scrivere: premi [MONI] sulla radio (compare «-RX-») e poi avvia la scrittura qui. Le frequenze si memorizzano a passi di 5 o 12,5 kHz. {0}
 ac16acb9	Yaesu VX-170
 ad16ae4c	Yaesu VX-177
-c312d135	Alta 50 W
 28cee59a	Media 20 W
 1c7596bc	Yaesu FT-7800 / FT-7900
 feb017f4	Radio veicolare. 999 canali con nomi di 6 caratteri. La copia parte dalla radio: spegnila, collega il cavo alla presa DATA, accendila tenendo premuto [MHz(PRI)], scegli «F-7 CLONE» con la manopola e tieni premuto [BAND(SET)] finché compare «CLONE». Per leggere: avvia la lettura qui e poi premi [V/M(MW)]. Per scrivere: premi [LOW(ACC)] (compare «--RX--») e poi avvia la scrittura qui. La potenza alta indicata è quella in VHF; in UHF è più bassa. Le frequenze si memorizzano a passi di 5 o 12,5 kHz. {0}
@@ -3088,6 +3116,8 @@ ef1bb624	Yaesu FT-8900
 7c9df33d	[V/M] di sinistra
 866c2e51	[LOW] di sinistra
 5adcb358	Radio veicolare a quattro bande. 799 canali con nomi di 6 caratteri. La copia parte dalla radio: spegnila, collega il cavo alla presa DATA, accendila tenendo premuto il tasto [V/M] di sinistra, scegli «CLONE START» con la manopola di destra e premi [SET]: compare «CLONE». Per leggere: avvia la lettura qui e poi premi il tasto [V/M] di sinistra. Per scrivere: premi il tasto [LOW] di sinistra (compare «CLONE -RX-») e poi avvia la scrittura qui. La potenza alta indicata è quella in VHF; in UHF è più bassa. Le frequenze si memorizzano a passi di 5 o 12,5 kHz. {0}
+cdb3b36f	Yaesu FT-8800
+7e9a9145	Radio veicolare bibanda. 512 canali per il lato sinistro (da 1 a 512) e 512 per il lato destro (da 513 a 1024), con nomi di 6 caratteri. La copia parte dalla radio: spegnila, collega il cavo alla presa DATA, accendila tenendo premuto il tasto [V/M] di sinistra, scegli «CLONE START» con la manopola di destra e premi [SET]: compare «CLONE». Per leggere: avvia la lettura qui e poi premi il tasto [V/M] di sinistra. Per scrivere: premi il tasto [LOW] di sinistra (compare «CLONE -RX-») e poi avvia la scrittura qui. L'esclusione dalla scansione è la stessa per il canale con lo stesso numero dei due lati, come in CHIRP. La potenza alta indicata è quella in VHF; in UHF è più bassa. Le frequenze si memorizzano a passi di 5 o 12,5 kHz. {0}
 5bc2bba9	su questa radio la trasmissione non si può disabilitare sul canale
 7e34f407	la radio non ha questa combinazione di toni (ammessi: subtono in trasmissione o in entrambi i versi, lo stesso DCS in entrambi i versi; mai toni diversi nei due versi o codici invertiti)
 dc9c52ec	In attesa della radio: avvia l'invio sulla radio…
@@ -3470,11 +3500,21 @@ fb5fd5d7	Canali senza nome. {0}Blocco del canale occupato e «beat shift» si co
 ec4724db	ABCDEFGHIJKLMNOPQRSTUVWXYZ 1234567890_-*()/\+=
 1bbcb671	Canali con nomi di 8 caratteri. {0}Gruppo del canale, compander, blocco del canale occupato e «beat shift» si conservano; i canali nuovi vanno nel gruppo 1. A ogni modifica dei canali le tabelle dei gruppi vengono ricostruite e la segnalazione DTMF / 2 toni dei canali azzerata, come fa CHIRP. Driver di CHIRP (sperimentale).
 47b188ff	questa versione della radio ha {0} canali
+522ede55	Canali senza nome. {0}Blocco del canale occupato e segnalazioni del canale si conservano; a ogni scrittura la tabella dei canali attivi viene ricostruita, come fa CHIRP. Driver di CHIRP (sperimentale).
 2df201f8	KYD NC-630A (Plant-Tours MT-700)
 deae1ad9	Accendi la radio con il cavo collegato. 16 canali UHF senza nomi. Driver di CHIRP.
 44431168	KYD IP-620 (Argut A-36)
 d4c8352a	Accendi la radio con il cavo collegato. 200 canali senza nomi (CHIRP non li gestisce); blocco del canale occupato, esclusione e scansione si conservano. Il driver di CHIRP è sperimentale e scrive la potenza alta come bassa: qui la potenza si scrive com'è nella memoria della radio (bassa, media, alta). La gamma 300-340 MHz esiste solo sulla versione russa (Argut A-36).
 0ded9218	identificativo della radio sconosciuto ({0}): è il modello giusto?
+ec43d958	Bassa 4 W
+b5f43f8c	Veicolare: collega il cavo di programmazione alla presa del microfono e accendi la radio.
+94643e08	Le altre opzioni dei canali (VOX, PTT ID, DTMF, compander o scrambler, blocco su canale occupato) si conservano. Driver di CHIRP (sperimentale), provato con una radio simulata: prima la sola lettura.
+f2f905a9	{0}199 canali. {1}
+028f11d8	{0}Due banchi da 99 canali: nell'elenco prima il banco A (1-99), poi il banco B (100-198). {1}
+84553edb	(due banchi)
+1c99e054	JET
+b043f0df	Dual Bank
+327d56fd	mode:1, power:1
 0de6d70b	Alta (massima)
 88a00d13	Media (metà)
 d5db917d	Bassa (un quinto)
@@ -3541,6 +3581,9 @@ a0880d1b	Retevis H777S
 0731b154	TYOGRAM
 b0984978	la radio non è entrata in modalità di programmazione dopo 5 tentativi: controlla il cavo e riaccendi la radio
 6592d419	la radio è protetta da una password: toglila dal menu della radio o con il programma del costruttore
+6ea9eec9	Radio veicolare. 500 canali con nomi di 8 caratteri. {0}La radio trasmette solo nelle gamme della sua versione (scritta nella memoria): fuori da quelle il canale diventa di sola ricezione, come in CHIRP. Compander, riduzione del rumore, scrambler e le altre opzioni del canale si conservano. Driver di CHIRP (sperimentale).
+1340aa69	La radio si presenta come una AnyTone AT-779UV.
+23017fe1	versione di banda {0}
 772bd7a2	99 canali senza nome, 400-480 MHz (venduta come radio {0} ma programmabile su tutta la gamma: in trasmissione rispetta le bande consentite). Blocco del canale occupato e codifica si conservano. Driver di CHIRP.
 db303bcc	la radio non è entrata in programmazione dopo 5 tentativi: controlla il cavo e riaccendi la radio
 8343f1ff	Retevis RB17P (GMRS)
@@ -3568,6 +3611,10 @@ aedefcaf	i canali {0} sono sempre a banda stretta
 d90b8f70	Retevis RB65
 07dd5689	questa radio ha una sola frequenza per canale e trasmette dove riceve
 7c676702	questa radio ha un solo tono per canale, uguale in ricezione e in trasmissione
+6c10f407	Retevis RB86
+188b00ad	ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz0123456789!"#$%&'()*+,-./:;
+87a4945b	Veicolare GMRS (la stessa radio della TYT TH-8600). Collega il cavo e accendi la radio. Protocollo ricavato dal programma del costruttore: 199 canali con il nome; i limiti di frequenza e il nome della radio non si scrivono. Con un tono in ricezione lo squelch del canale passa «a toni». Non provata su una radio vera: prima la sola lettura.
+48a7eed1	risposta inattesa al saluto ({0}): è il modello giusto?
 3bab83ea	Radio DMR collegata via USB (dispositivo HID, nessuna porta COM): memoria e protocollo come nei programmi liberi dmrconfig e qdmr, confrontati con il codice di dmrconfig. Si modificano frequenze, nomi (16 caratteri), modo (analogico / DMR), potenza, banda e toni; per i canali DMR color code, slot, contatto e lista dei gruppi restano quelli impostati (i canali DMR nuovi: color code 1, slot 1, senza contatto). Contatti, gruppi, messaggi e impostazioni della radio non si toccano.
 4744a1c7	Baofeng RD-5R / DM-5R Tier II
 f4693817	la radio non ha confermato {0}
@@ -3867,13 +3914,12 @@ e24205e1	STD-M11-
 c4cc45fb	TD-M11 22 FRS (firmware 0.9.4)
 89350fd3	TD-M11 16 PMR (firmware 1.0.3)
 c4430e35	TD-M11 16 PMR (firmware 0.9.5)
-19499929	Radio senza nomi dei canali. Copia con il cavo sul connettore del microfono, radio accesa su un canale libero e volume alto. Se la programmazione è protetta da password va tolta con il programma del costruttore. Blocco del canale occupato, salto di frequenza, compander e scrambler si conservano. Driver di CHIRP (sperimentale).
+14077543	Radio senza nomi dei canali. Copia con il cavo sul connettore del microfono, radio accesa su un canale libero e volume alto. Se la programmazione è protetta da password, scrivila nella finestra del cavo. Blocco del canale occupato, salto di frequenza, compander e scrambler si conservano. Driver di CHIRP (sperimentale).
 76bcef0d	TIDRADIO TD-M11 {0}
 a79d5ce8	22 FRS
 30755601	16 PMR
 d581835d	16 PMR v0.9.5
 2569d0d5	la radio è una {0}: scegli quella scheda
-c4c8a593	la programmazione della radio è protetta da password: toglierla con il programma del costruttore
 ce3c6aea	modello della radio non corrispondente
 b955ce70	QROGRAM
 0be19b10	38400 baud. Protocollo e memoria ricavati dal programma del costruttore {0} e provati con una radio simulata, non su una radio vera. Qui si modificano frequenze (a passi di 1,25 kHz), toni, potenza, banda e scansione dei canali (non hanno nome) e le impostazioni generali; il resto del canale (scrambler, PTT-ID, blocco su canale occupato) non si tocca. {1}
@@ -3912,6 +3958,11 @@ a9abdf75	identificativo inatteso ({0})
 a49dd69c	TG-UV2+ Radio Program Data
 8bc0654f	TG-UV2+ Radio Program Data v1.0{0}
 59c474b9	risposta inattesa leggendo l'indirizzo 0x{0}
+2521d2b1	Alta 65 W
+19b95f90	Veicolare: collega il cavo di programmazione, poi accendi la radio. 200 canali (0-199). Con una TH-9000 non «Plus» il collegamento parte dopo circa cinque secondi: prima si prova il saluto della versione Plus. Passo, compander, scrambler, inversione, «talk around» e blocco su canale occupato dei canali si conservano. Driver di CHIRP (sperimentale), provato con una radio simulata: prima la sola lettura.
+3b068788	LT-580_VHF
+9ff833f9	LT-580_UHF
+bf66eaa4	TH-9000 {0}-{1} MHz
 dbc6ef8c	TH-D72 (clone mode)
 e5b0d8dd	Kenwood TH-D72A / TH-D72E
 9ca3e90a	ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz 1234567890
@@ -3938,7 +3989,6 @@ c10db73e	TYT TH-UV88
 cdc61747	Retevis P62
 0b5849ae	Radio senza display, protocollo della Retevis P2.
 a9f45ecb	Explorer QRZ-1
-48a7eed1	risposta inattesa al saluto ({0}): è il modello giusto?
 96712d63	la radio non è entrata in programmazione ({0})
 c35a3254	risposta inattesa ({0}…)
 60ead103	modello «{0}»
@@ -4186,7 +4236,7 @@ c6c2fa12	Radioddity DB40-G
 517bae24	nome «{0}»: sono ammessi solo lettere, cifre e segni semplici
 719b13bc	la radio dichiara un altro tipo ({0}): non è quella di questa scheda
 e727cb79	la radio dichiara un tipo sconosciuto ({0}): non è quella di questa scheda
-71152f6e	Canali senza nome, 9600 baud. Protocollo e memoria ricavati dal programma del costruttore {0} e provati con una radio simulata, non su una radio vera. Qui si modificano frequenze, toni, potenza, banda e scansione dei canali e le impostazioni generali; scrambler, compander, blocco su canale occupato e salto di frequenza restano quelli del canale. {1}Se nella radio è impostata una password di lettura, toglila prima con il programma del costruttore.
+98c7000e	Canali senza nome, 9600 baud. Protocollo e memoria ricavati dal programma del costruttore {0} e provati con una radio simulata, non su una radio vera. Qui si modificano frequenze, toni, potenza, banda e scansione dei canali e le impostazioni generali; scrambler, compander, blocco su canale occupato e salto di frequenza restano quelli del canale. {1}Se nella radio è impostata una password, scrivila nella finestra del cavo.
 1e3c1a23	«Radioddity ECHO»
 153e1fd0	Retevis C6
 ca0139c9	Frequenze fra 462 e 468 MHz: i canali di fabbrica sono i 22 FRS / GMRS più 8 canali per i ponti GMRS (trasmissione fra 467,55 e 467,725 MHz).
@@ -4197,7 +4247,6 @@ a83256ee	frequenza {0} MHz fuori dalla gamma dichiarata dalla radio ({1}-{2} MHz
 a0693d6a	{0}: risposta inattesa della radio ({1})
 e91f6279	somma di controllo errata nel blocco {0}
 d2423b8e	la radio ha risposto all'aggancio in modo diverso da quello atteso: non è il modello di questa scheda
-73a44ef7	la radio non ha accettato la password: se ne è impostata una, toglila con il programma del costruttore
 b32af56e	la radio dichiara un altro modello (indice {0}): non è quella di questa scheda
 9bfb24f6	versione del firmware non indicata
 888cdc7f	firmware v{0}.{1}.{2}
@@ -6041,6 +6090,7 @@ c37e6b8b	Mostra il tono ricevuto
 06f13811	Indicatore della batteria
 56af356e	Blocco dei tasti
 c556b943	documentazione pubblicata dall'autore del firmware nicFW (nicsure/nicfw2docs)
+2cc30838	Password
 9435ad5f	Chiamate e tempi
 0a78f6a1	Scansione, risparmio e display
 5047f224	RDTY
@@ -6327,7 +6377,6 @@ bdcd3c94	Password di programmazione
 75c613de	Password che il programma del costruttore chiede prima di leggere o scrivere la radio; vuota = nessuna password. Questo programma legge e scrive la radio anche quando c'è (come CHIRP): qui la vedi, la cambi o la togli, e la modifica arriva alla radio quando la scrivi. Lunghezza e caratteri sono quelli del programma del costruttore (solo cifre).
 9bc8db54	Con una password impostata il programma del costruttore legge e scrive la radio solo se gli si dà la stessa password. Da qui la si può sempre vedere e togliere.
 5655abb1	Il programma del costruttore di questo modello non mostra la casella della password: se ne imposti una, quel programma non leggerà e non scriverà più la radio finché non la togli da qui.
-2cc30838	Password
 660d6fc8	RTV-{0}
 0ba685f5	Funzione di scansione dei canali accesa o spenta.
 96245b83	Blocco della trasmissione con tensione bassa
@@ -6590,6 +6639,7 @@ ec8cdbd9	firmware fino a 0.23: 960 canali
 18734e24	radio da casco
 a0cce57a	banda A
 9fcce3e7	banda B
+56cc953a	due banchi
 9cc1704d	Radioddity GD-77 / GD-77S, Baofeng DM-1801 / RD-5R
 1e48a635	Baofeng DM-1701, TYT MD-UV380 / MD-380 / MD-9600 / MD-2017, Retevis RT3S / RT84
 e3af4e9c	firmware F4HWN Fusion 5.x

@@ -44,9 +44,38 @@ func init() {
 
 // DJ-175: CHIRP cambia un bit da 0x130 a ogni canale scritto (vedi drv_alinco.go);
 // qui quei byte restano quelli dell'immagine di partenza
-func (alincoFam) chirpEncodeFix(m *genModel, base, ref, out []byte) {
+func (f alincoFam) chirpEncodeFix(m *genModel, base, ref, out []byte) {
 	if alincoO(m).dj175 {
 		copy(ref[0x130:0x13D], base[0x130:0x13D])
+	}
+	// 4.52, Jetstream JT220M: CHIRP non cancella i canali (toglie solo il bit dei
+	// canali usati, e il canale continua a comparire); qui il canale cancellato si
+	// azzera: nel confronto si azzera anche nella memoria di CHIRP
+	if alincoO(m).byFreq {
+		for i := 0; i < m.Slots; i++ {
+			r := f.rec(i)
+			if f.Get(m, out, i) == nil && !f.flagUsed(out, i) {
+				r.Fill(ref, 0x00)
+				continue
+			}
+			// canale cancellato e poi riscritto: per CHIRP è ancora quello di prima,
+			// e ne conserva le voci che il canale nuovo non usa
+			if r.F("duplex").Int(out) == 0 && r.F("duplex").Int(ref) == 0 {
+				r.F("offset").SetInt(ref, r.F("offset").Int(out))
+			}
+			if tm := r.F("tmode").Int(out); tm == r.F("tmode").Int(ref) {
+				if tm == 0 || tm == 12 {
+					r.F("rtone").SetInt(ref, r.F("rtone").Int(out))
+				}
+				if tm != 3 {
+					r.F("ctone").SetInt(ref, r.F("ctone").Int(out))
+				}
+				if tm != 12 {
+					r.F("dtcs_tx").SetInt(ref, r.F("dtcs_tx").Int(out))
+					r.F("dtcs_rx").SetInt(ref, r.F("dtcs_rx").Int(out))
+				}
+			}
+		}
 	}
 }
 

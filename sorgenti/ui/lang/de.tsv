@@ -2433,13 +2433,11 @@ bb3e8e20	Schreiben: {0}…
 07fa7a7a	Modulliste zu kurz
 1cbe2277	Modul {0} fehlt in den Daten des Funkgeräts
 65975063	Baofeng DR-1801UV
-a9f47dcd	DMR-Funkgerät (Plattform Auctus A6). Protokoll und Speicher aus dem Herstellerprogramm «DR-1801A6» abgeleitet und mit dessen Originalcode getestet. Hier werden Frequenzen, Name, Leistung, Bandbreite und Töne geändert; bei DMR-Kanälen bleiben Kontakt, Gruppen, Slot und Colour Code wie eingestellt (ein neuer DMR-Kanal erhält die Werte des Programms: erster Kontakt, Slot 1, Colour Code 0). Ein neuer Kanal wird der ersten Zone mit freiem Platz hinzugefügt; ein gelöschter Kanal wird aus Zonen, Suchlisten und Roaming entfernt. Kontakte, Nachrichten und Einstellungen werden nicht angetastet. Ist am Funkgerät ein Programmierpasswort gesetzt, zuerst mit dem Herstellerprogramm entfernen.
 771d2240	ungültige Daten des Funkgeräts
 1c6e4dd8	das Funkgerät hat {0} Kanäle
 6e373654	Kanalspeicher voll
 ab7e4ad9	Zone {0}
 414a1cc6	das Funkgerät ist nicht bereit für die Verbindung
-53f036ab	am Funkgerät ist ein Programmierpasswort gesetzt: mit dem Herstellerprogramm entfernen
 492724ef	Leseanfrage
 464e6547	das Funkgerät hat das Lesen abgelehnt
 33850611	Datenversion {0}, Hardware {1}
@@ -2929,13 +2927,11 @@ e24205e1	STD-M11-
 c4cc45fb	TD-M11 22 FRS (firmware 0.9.4)
 89350fd3	TD-M11 16 PMR (firmware 1.0.3)
 c4430e35	TD-M11 16 PMR (firmware 0.9.5)
-19499929	Funkgerät ohne Kanalnamen. Kopie mit dem Kabel am Mikrofonanschluss, Funkgerät auf einem freien Kanal eingeschaltet und hohe Lautstärke. Ist die Programmierung mit Passwort geschützt, muss es mit dem Herstellerprogramm entfernt werden. Belegtkanalsperre, Frequenzsprung, Kompander und Scrambler bleiben erhalten. CHIRP-Treiber (experimentell).
 76bcef0d	TIDRADIO TD-M11 {0}
 a79d5ce8	22 FRS
 30755601	16 PMR
 d581835d	16 PMR v0.9.5
 2569d0d5	das Funkgerät ist eine {0}: diese Registerkarte wählen
-c4c8a593	die Programmierung des Funkgeräts ist mit Passwort geschützt: mit dem Herstellerprogramm entfernen
 ce3c6aea	Modell des Funkgeräts stimmt nicht überein
 b4eea702	TDXone TD-Q8A
 e5266bbd	128 Kanäle mit Namen aus 6 Zeichen (Ziffern, Großbuchstaben, ? + - *). Das Funkgerät hat nur CTCSS-Subtöne (kein DCS); DTMF und Belegtkanalsperre bleiben erhalten. CHIRP-Treiber (experimentell).
@@ -5541,7 +5537,6 @@ ef18ae1b	Ton {0} vom Funkgerät nicht vorgesehen
 a83256ee	Frequenz {0} MHz außerhalb des vom Funkgerät gemeldeten Bereichs ({1}-{2} MHz)
 e91f6279	falsche Prüfsumme im Block {0}
 d2423b8e	das Funkgerät hat auf den Verbindungsaufbau anders als erwartet geantwortet: es ist nicht das Modell dieser Karte
-73a44ef7	das Funkgerät hat das Passwort nicht angenommen: ist eines gesetzt, entferne es mit dem Herstellerprogramm
 b32af56e	das Funkgerät meldet ein anderes Modell (Index {0}): es ist nicht das dieser Karte
 9bfb24f6	Firmware-Version nicht angegeben
 888cdc7f	firmware v{0}.{1}.{2}
@@ -5757,7 +5752,6 @@ fe1a1ff8	199 Kanäle
 b8f20f9f	16 Kanäle PMR446
 a973430b	Kanäle ohne Namen, 400-470 MHz, 2400 Baud. Protokoll und Daten aus dem Herstellerprogramm {0} abgeleitet und mit einem simulierten Funkgerät erprobt, nicht mit einem echten. Hier änderst du Frequenzen, Töne, Leistung und Bandbreite der Kanäle sowie die allgemeinen Einstellungen (maximale Sendezeit, VOX, Sprachansage, Seitentaste und die anderen im Reiter Einstellungen). Das Funkgerät meldet, für welches Land es gebaut ist: ist es nicht das dieser Karte, bricht das Auslesen ab und nennt die Karte {1}.
 8f4dcbe2	{0} Baud. Gleicher Speicher und gleiche Pakete wie beim CHIRP-Treiber (der dieses Modell seit November 2026 hat), auch mit dem Herstellerprogramm {1} und dessen Konfigurationsdatei verglichen. Hier änderst du Frequenzen, Töne, Leistung, Bandbreite und Namen der Kanäle sowie die allgemeinen Einstellungen.
-71152f6e	Kanäle ohne Namen, 9600 Baud. Protokoll und Speicher stammen aus dem Herstellerprogramm {0} und wurden mit einem simulierten Funkgerät erprobt, nicht mit einem echten. Hier änderst du Frequenzen, Töne, Leistung, Bandbreite und Suchlauf der Kanäle sowie die allgemeinen Einstellungen; Scrambler, Kompander, Sperre bei belegtem Kanal und Frequenzsprung bleiben wie im Kanal. {1}Ist im Funkgerät ein Lesepasswort gesetzt, entferne es zuerst mit dem Herstellerprogramm.
 4ccec7f4	{0} Baud. Protokoll und Speicher stammen aus dem Herstellerprogramm {1} und aus dessen Konfigurationsdatei und wurden mit einem simulierten Funkgerät erprobt, nicht mit einem echten. Hier änderst du Frequenzen, Töne, Leistung, Bandbreite, Suchlauf und Namen der Kanäle sowie die allgemeinen Einstellungen; Sperre bei belegtem Kanal und Priorität bleiben wie im Kanal. {2}
 2346b1b2	{0} Baud. Protokoll und Speicher stammen aus dem Herstellerprogramm {1} und aus dessen Konfigurationsdatei und wurden mit einem simulierten Funkgerät erprobt, nicht mit einem echten. Hier änderst du Frequenzen, Töne, Leistung, Bandbreite und Suchlauf der Kanäle (sie haben keine Namen) sowie die allgemeinen Einstellungen; Sperre bei belegtem Kanal und Priorität bleiben wie im Kanal. {2}
 0c54d822	Zwei Karten: die europäische Version (PMR446, 16 Kanäle) und die amerikanische (FRS, 22 Kanäle), die unterschiedliche Herstellerprogramme haben.
@@ -6640,3 +6634,59 @@ ec266ec8	Watch
 8df88d3f	Chirp
 366d4a07	Quindar
 c34566aa	LED
+d69d536d	Mobilfunkgerät: «Identifizieren» sucht nicht danach, die Karte wird von Hand gewählt. Nicht an einem echten Funkgerät getestet: zuerst nur auslesen.
+f11a6ca2	{0} Ab Firmware 1.06 hat das Funkgerät zwei Bänke mit je 99 Kanälen: dann die Karte «(zwei Bänke)» verwenden; ist die Karte die falsche, meldet das Programm es und liest nicht.{1}
+4935280a	{0} Das JT270MH hat zwei Bänke mit je 99 Kanälen.{1}
+cc903c07	{0} Eine Karte je Band (144, 220, 440 MHz); gilt auch für das TH-9000D Plus.{1}
+9416b4b3	{0} Eine Karte für die VHF-Version und eine für die UHF-Version.{1}
+83cbdb50	{0} Eine Karte je Version (66-88, 136-174, 220-260, 400-490 MHz).{1}
+fa374410	GMRS-Mobilfunkgerät; nicht in CHIRP enthalten. Protokoll und Speicher aus der Herstellersoftware abgeleitet: Kanäle mit Namen, ohne die allgemeinen Einstellungen.{0}
+693a77cc	Mobilfunkgerät: Programmierkabel anschließen, dann das Funkgerät einschalten. 758 Kanäle (1-758). AM, Kompander, Reverse, «Talk Around», PTT-ID, Belegtkanalsperre und Signalisierungen der Kanäle bleiben erhalten; der benutzerdefinierte CTCSS-Ton und der Scrambler eines geänderten Kanals gehen verloren, wie in CHIRP. CHIRP-Treiber (experimentell), mit einem simulierten Funkgerät getestet: zuerst nur auslesen.
+5f83bf89	Mittel 25 W
+52f41a03	Niedrig 10 W
+3b15981a	Minimal 5 W
+ec43d958	Niedrig 4 W
+b5f43f8c	Mobilfunkgerät: Programmierkabel an die Mikrofonbuchse anschließen und das Funkgerät einschalten.
+94643e08	Die übrigen Kanaloptionen (VOX, PTT-ID, DTMF, Kompander oder Scrambler, Belegtkanalsperre) bleiben erhalten. CHIRP-Treiber (experimentell), mit einem simulierten Funkgerät getestet: zuerst nur auslesen.
+f2f905a9	{0}199 Kanäle. {1}
+028f11d8	{0}Zwei Bänke mit je 99 Kanälen: in der Liste zuerst Bank A (1-99), dann Bank B (100-198). {1}
+84553edb	(zwei Bänke)
+87a4945b	GMRS-Mobilfunkgerät (dasselbe Gerät wie das TYT TH-8600). Kabel anschließen und das Funkgerät einschalten. Protokoll aus der Herstellersoftware abgeleitet: 199 Kanäle mit Namen; Frequenzgrenzen und Gerätename werden nie geschrieben. Mit einem Empfangston wechselt die Rauschsperre des Kanals auf «Ton». Nicht an einem echten Funkgerät getestet: zuerst nur auslesen.
+2521d2b1	Hoch 65 W
+19b95f90	Mobilfunkgerät: Programmierkabel anschließen, dann das Funkgerät einschalten. 200 Kanäle (0-199). Bei einer TH-9000 ohne «Plus» beginnt die Verbindung nach etwa fünf Sekunden: zuerst wird die Begrüßung der Plus-Version versucht. Schrittweite, Kompander, Scrambler, Reverse, «Talk Around» und Belegtkanalsperre der Kanäle bleiben erhalten. CHIRP-Treiber (experimentell), mit einem simulierten Funkgerät getestet: zuerst nur auslesen.
+56cc953a	zwei Bänke
+104932a4	Polmar
+4bf00448	Powerwerx
+5aab3f64	Leixen
+f90d44b9	Luiton LT-898UV
+79b9ab4c	Jetstream
+9967b561	TH-9000D Plus
+9e6a9db7	LT-580 VHF
+86cc1812	LT-580 UHF
+6812ae5a	abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ 1234567890-*#
+1c99e054	JET
+b043f0df	Dual Bank
+327d56fd	mode:1, power:1
+6c10f407	Retevis RB86
+188b00ad	ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz0123456789!"#$%&'()*+,-./:;
+3b068788	LT-580_VHF
+9ff833f9	LT-580_UHF
+bf66eaa4	TH-9000 {0}-{1} MHz
+5004b4c4	das Programmierpasswort ist nicht das des Funkgeräts
+f678fc1c	am Funkgerät ist ein Programmierpasswort gesetzt: gib es im Kabelfenster ein
+af2e5d17	DMR-Funkgerät (Plattform Auctus A6). Protokoll und Speicher aus dem Herstellerprogramm «DR-1801A6» abgeleitet und mit dessen Originalcode getestet. Hier werden Frequenzen, Name, Leistung, Bandbreite und Töne geändert; bei DMR-Kanälen bleiben Kontakt, Gruppen, Slot und Colour Code wie eingestellt (ein neuer DMR-Kanal erhält die Werte des Programms: erster Kontakt, Slot 1, Colour Code 0). Ein neuer Kanal wird der ersten Zone mit freiem Platz hinzugefügt; ein gelöschter Kanal wird aus Zonen, Suchlisten und Roaming entfernt. Kontakte, Nachrichten und Einstellungen werden nicht angetastet. Ist am Funkgerät ein Programmierpasswort gesetzt, gib es im Kabelfenster ein.
+14077543	Funkgerät ohne Kanalnamen. Kopie mit dem Kabel am Mikrofonanschluss, Funkgerät auf einem freien Kanal eingeschaltet und hohe Lautstärke. Ist die Programmierung mit Passwort geschützt, gib es im Kabelfenster ein. Belegtkanalsperre, Frequenzsprung, Kompander und Scrambler bleiben erhalten. CHIRP-Treiber (experimentell).
+98c7000e	Kanäle ohne Namen, 9600 Baud. Protokoll und Speicher stammen aus dem Herstellerprogramm {0} und wurden mit einem simulierten Funkgerät erprobt, nicht mit einem echten. Hier änderst du Frequenzen, Töne, Leistung, Bandbreite und Suchlauf der Kanäle sowie die allgemeinen Einstellungen; Scrambler, Kompander, Sperre bei belegtem Kanal und Frequenzsprung bleiben wie im Kanal. {1}Ist im Funkgerät ein Passwort gesetzt, gib es im Kabelfenster ein.
+1d059b43	{0} VHF-Serie (das «G» hat eine eigene Registerkarte).{1}
+85057af0	{0} UHF-Serie (das «G» hat eine eigene Registerkarte).{1}
+54104cc2	{0} Zweiband: 512 Kanäle für die linke Seite und 512 für die rechte.{1}
+9fcf8d22	{0} Es ist dasselbe Funkgerät wie die Retevis RA25 / Radioddity DB20-G.{1}
+93e4a698	{0} Es ist dasselbe Funkgerät wie das AnyTone AT-779UV.{1}
+508687bc	{0} 220-MHz-Mobilgerät der Alinco-DR-135-Familie.{1}
+1340aa69	Das Funkgerät meldet sich als AnyTone AT-779UV.
+23017fe1	Bandversion {0}
+522ede55	Kanäle ohne Namen. {0}Sperre bei belegtem Kanal und Kanalsignalisierung bleiben erhalten; bei jedem Schreiben wird die Tabelle der aktiven Kanäle neu aufgebaut, wie bei CHIRP. CHIRP-Treiber (experimentell).
+6ea9eec9	Mobilfunkgerät. 500 Kanäle mit Namen von 8 Zeichen. {0}Das Funkgerät sendet nur in den Bereichen seiner Version (im Speicher hinterlegt): außerhalb wird der Kanal zu reinem Empfang, wie bei CHIRP. Compander, Rauschunterdrückung, Scrambler und die übrigen Kanaloptionen bleiben erhalten. CHIRP-Treiber (experimentell).
+7e9a9145	Zweiband-Mobilfunkgerät. 512 Kanäle für die linke Seite (1 bis 512) und 512 für die rechte Seite (513 bis 1024), mit Namen von 6 Zeichen. Die Kopie beginnt am Funkgerät: ausschalten, Kabel an die DATA-Buchse anschließen, mit gedrückter linker Taste [V/M] einschalten, mit dem rechten Drehknopf «CLONE START» wählen und [SET] drücken: «CLONE» erscheint. Zum Lesen: Lesen hier starten, dann die linke Taste [V/M] drücken. Zum Schreiben: die linke Taste [LOW] drücken («CLONE -RX-» erscheint), dann das Schreiben hier starten. Der Scan-Übersprung ist für den Kanal mit derselben Nummer auf beiden Seiten gleich, wie bei CHIRP. Die angegebene hohe Leistung gilt für VHF; in UHF ist sie niedriger. Frequenzen werden in Schritten von 5 oder 12,5 kHz gespeichert. {0}
+9a56c265	Jetstream JT220M
+cdb3b36f	Yaesu FT-8800

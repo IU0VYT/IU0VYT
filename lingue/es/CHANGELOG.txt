@@ -7,6 +7,25 @@ completa de las versiones anteriores (1.0 - 4.12) está en el original italiano,
 CHANGELOG.txt, en la carpeta principal del paquete; las principales novedades de cada
 versión también se resumen en LEEME.txt.
 
+4.52.0 (07/12/2026)
+-------------------
+- Móviles con los controladores de CHIRP: AnyTone AT-5888UV (también Intek HR-2040,
+  Polmar DB-50M, Powerwerx DB-750X), Leixen VV-898 / VV-898S / VV-898E y Jetstream
+  JT270M / JT270MH (también con dos bancos de 99 canales), TYT TH-9000 / Luiton LT-580
+  / Retevis RT9000D, Kenwood TK-760 / TK-762 / TK-768 y TK-860 / TK-862 / TK-868, Yaesu
+  FT-8800 (doble banda, 1024 canales), Retevis RA25 / AnyTone AT-779UV / Radioddity
+  DB20-G, Jetstream JT220M
+- Retevis RB86: móvil GMRS que no está en CHIRP: canales y nombres obtenidos del
+  software del fabricante
+- Contraseña de programación desde la ventana del cable: para Retevis RB86, TIDRADIO
+  TD-M11, Retevis C6 / C66, Radioddity Echo y Baofeng DR-1801UV: la escribe el usuario
+  y el programa la envía a la radio como hace el software del fabricante; en la TD-M11
+  también se puede ver, cambiar y quitar entre los ajustes
+- Corrección: mover un canal en las TYT TH-UV88 / TH-UV98, Retevis RT85 / RA89 / P2 /
+  P62 y Explorer QRZ-1 ya no provoca un error del programa (un fallo presente desde la
+  versión 4.2)
+- Galería: 765 modelos de 62 marcas (715 con canales, 646 con ajustes).
+
 4.51.0 (02/12/2026)
 -------------------
 - Móviles Kenwood: TK-760G, TK-762G, TK-768G, TK-860G, TK-862G, TK-868G (canales y 24

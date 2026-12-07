@@ -3,6 +3,26 @@ IU0VYT FLASH - REGISTRO DELLE MODIFICHE
 Copyright (C) 2026 Daniele "IU0VYT" Bonifazi - GNU GPL v3 o successiva
 
 
+4.52.0 (07/12/2026)
+-------------------
+- Veicolari con i driver di CHIRP: AnyTone AT-5888UV (anche Intek HR-2040,
+  Polmar DB-50M, Powerwerx DB-750X), Leixen VV-898 / VV-898S / VV-898E e
+  Jetstream JT270M / JT270MH (anche a due banchi da 99 canali), TYT TH-9000 /
+  Luiton LT-580 / Retevis RT9000D, Kenwood TK-760 / TK-762 / TK-768 e TK-860 /
+  TK-862 / TK-868, Yaesu FT-8800 (bibanda, 1024 canali), Retevis RA25 /
+  AnyTone AT-779UV / Radioddity DB20-G, Jetstream JT220M
+- Retevis RB86: veicolare GMRS non presente in CHIRP: canali e nomi ricavati
+  dal programma del costruttore
+- Password di programmazione dalla finestra del cavo: per Retevis RB86,
+  TIDRADIO TD-M11, Retevis C6 / C66, Radioddity Echo e Baofeng DR-1801UV: la
+  scrive l'utente e il programma la manda alla radio come fa il programma del
+  costruttore; sulla TD-M11 si vede, si cambia e si toglie anche fra le
+  impostazioni
+- Correzione: spostare un canale sulle TYT TH-UV88 / TH-UV98, Retevis RT85 /
+  RA89 / P2 / P62 ed Explorer QRZ-1 non provoca più un errore del programma
+  (difetto presente dalla versione 4.2)
+- Galleria: 765 modelli di 62 marche (715 con canali, 646 con impostazioni).
+
 4.51.0 (02/12/2026)
 -------------------
 - Veicolari Kenwood: TK-760G, TK-762G, TK-768G, TK-860G, TK-862G, TK-868G

@@ -1,6 +1,6 @@
 IU0VYT FLASH - 무전기의 채널, 중계기, 펌웨어
 =====================================================================
-버전 4.51.0 - 실행 파일 하나, 설치 필요 없음, 13개 언어의 인터페이스.
+버전 4.52.0 - 실행 파일 하나, 설치 필요 없음, 13개 언어의 인터페이스.
 작성자: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 웹사이트: https://iu0vyt.github.io/IU0VYT/
 소스 코드와 릴리스: https://github.com/IU0VYT/IU0VYT
@@ -8,6 +8,12 @@ IU0VYT FLASH - 무전기의 채널, 중계기, 펌웨어
 AUTHORS_AND_LICENSES.txt를 보세요.
 이 파일은 LEGGIMI.txt의 한국어 번역입니다(이탈리아어 원문이 기준이 되는 글입니다). 이전 버전의 새 기능은 메인 폴더의 이탈리아어
 CHANGELOG.txt에 있습니다(여기의 CHANGELOG.txt에는 4.13 항목의 번역이 있습니다).
+4.52.0의 새로운 점:
+- CHIRP 드라이버 차량용 무전기: AnyTone AT-5888UV(및 Intek HR-2040, Polmar DB-50M, Powerwerx DB-750X), Leixen VV-898 / VV-898S / VV-898E 및 Jetstream JT270M / JT270MH(99채널 2뱅크 포함), TYT TH-9000 / Luiton LT-580 / Retevis RT9000D, Kenwood TK-760 / TK-762 / TK-768 및 TK-860 / TK-862 / TK-868, Yaesu FT-8800(듀얼 밴드, 1024채널), Retevis RA25 / AnyTone AT-779UV / Radioddity DB20-G, Jetstream JT220M
+- Retevis RB86: CHIRP에 없는 GMRS 차량용 무전기: 채널과 이름은 제조사 소프트웨어에서 가져옴
+- 케이블 창에서 입력하는 프로그래밍 비밀번호: Retevis RB86, TIDRADIO TD-M11, Retevis C6 / C66, Radioddity Echo, Baofeng DR-1801UV용: 사용자가 입력하면 프로그램이 제조사 소프트웨어처럼 무전기로 보냅니다. TD-M11에서는 설정에서도 보고, 바꾸고, 지울 수 있습니다
+- 수정: TYT TH-UV88 / TH-UV98, Retevis RT85 / RA89 / P2 / P62, Explorer QRZ-1에서 채널을 옮겨도 더 이상 프로그램 오류가 나지 않습니다(4.2부터 있던 결함)
+- 갤러리: 62개 브랜드 765개 모델(채널 715, 설정 646).
 4.51.0의 새로운 점:
 - Kenwood 차량용 무전기: TK-760G, TK-762G, TK-768G, TK-860G, TK-862G, TK-868G(채널과 설정 24개) 및 TK-7102, TK-8102, TK-7108, TK-8108(채널과 설정 8개), CHIRP 드라이버 사용
 - Ferrite를 넣은 Radtel RT-950 Pro: 설정 34개를 읽고 씁니다(무전기가 직접 검사). 업데이트 파일 .ffw를 펌웨어 창에서 열 수 있으며 제작자의 서명과 체크섬을 확인합니다

@@ -702,6 +702,7 @@ type tdm11Emu struct {
 	mu    sync.Mutex
 	img   []byte
 	magic string
+	pw    string // 4.52: password di programmazione ("" = nessuna)
 }
 
 func (f tdm11Fam) emu(m *genModel, img []byte) genEmu {
@@ -719,8 +720,14 @@ func (e *tdm11Emu) serve(p Port) error {
 		return err
 	}
 	p.Write([]byte{'A'})
-	if err := emuExpect(p, "\xff\xff\xff\xff\xff\xff"); err != nil {
+	want := []byte("\xff\xff\xff\xff\xff\xff")
+	copy(want, e.pw)
+	got, err := emuRead(p, 6)
+	if err != nil {
 		return err
+	}
+	if string(got) != string(want) {
+		return nil // password sbagliata: la radio non conferma
 	}
 	p.Write([]byte{'A'})
 	for {

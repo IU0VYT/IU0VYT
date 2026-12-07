@@ -1,6 +1,6 @@
 IU0VYT FLASH - SALURAN, PENGULANG DAN PERISIAN TEGAR RADIO PEMANCAR-PENERIMA
 ===========================================================================
-Versi 4.51.0 - satu fail boleh laku sahaja, tanpa pemasangan, antara muka dalam 13 bahasa.
+Versi 4.52.0 - satu fail boleh laku sahaja, tanpa pemasangan, antara muka dalam 13 bahasa.
 Pengarang: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Laman web: https://iu0vyt.github.io/IU0VYT/
 Kod sumber dan keluaran: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,23 @@ SEBARANG JAMINAN): lihat LICENSE.txt dan AUTHORS_AND_LICENSES.txt.
 Ini ialah terjemahan bahasa Melayu bagi LEGGIMI.txt (teks asal bahasa Itali ialah teks
 rujukan). Berita versi terdahulu ada dalam CHANGELOG.txt bahasa Itali dalam folder
 utama (CHANGELOG.txt di sini mengandungi entri 4.14 yang diterjemahkan).
+Baharu dalam 4.52.0:
+- Radio kenderaan dengan pemacu CHIRP: AnyTone AT-5888UV (juga Intek HR-2040, Polmar
+  DB-50M, Powerwerx DB-750X), Leixen VV-898 / VV-898S / VV-898E dan Jetstream JT270M /
+  JT270MH (juga dua bank 99 saluran), TYT TH-9000 / Luiton LT-580 / Retevis RT9000D,
+  Kenwood TK-760 / TK-762 / TK-768 dan TK-860 / TK-862 / TK-868, Yaesu FT-8800
+  (dwi-jalur, 1024 saluran), Retevis RA25 / AnyTone AT-779UV / Radioddity DB20-G,
+  Jetstream JT220M
+- Retevis RB86: radio kenderaan GMRS yang tiada dalam CHIRP: saluran dan nama diambil
+  daripada perisian pengilang
+- Kata laluan pengaturcaraan dari tetingkap kabel: untuk Retevis RB86, TIDRADIO TD-M11,
+  Retevis C6 / C66, Radioddity Echo dan Baofeng DR-1801UV: pengguna menaipnya dan
+  program menghantarnya ke radio seperti perisian pengilang; pada TD-M11 ia juga boleh
+  dilihat, diubah dan dibuang dalam tetapan
+- Pembetulan: mengalih saluran pada TYT TH-UV88 / TH-UV98, Retevis RT85 / RA89 / P2 /
+  P62 dan Explorer QRZ-1 tidak lagi menyebabkan ralat program (kecacatan yang ada sejak
+  versi 4.2)
+- Galeri: 765 model daripada 62 jenama (715 dengan saluran, 646 dengan tetapan).
 Baharu dalam 4.51.0:
 - Radio mudah alih Kenwood: TK-760G, TK-762G, TK-768G, TK-860G, TK-862G, TK-868G
   (saluran dan 24 tetapan) serta TK-7102, TK-8102, TK-7108, TK-8108 (saluran dan 8

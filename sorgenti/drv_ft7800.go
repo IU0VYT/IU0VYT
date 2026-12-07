@@ -47,6 +47,11 @@ type ftxOpt struct {
 	blk   int    // byte per blocco
 	bytes string // disposizione della memoria
 	k89   bool   // FT-8900: nome, salto e scostamento dentro il canale
+	// k88 (4.52, FT-8800, sempre insieme a k89): 512 canali per il lato sinistro e
+	// 512 per il destro, uno dopo l'altro; banda stretta e AM in due bit, passo
+	// nel canale, salto in scansione nella tabella a 0x51C8 (in CHIRP la stessa
+	// voce per il canale N di sinistra e di destra)
+	k88   bool
 	banks bool   // FT-7800: banchi da liberare quando si cancella
 	am    int64  // valore del campo «mode» per l'AM (-1 = la radio non ha l'AM)
 	nfm   int64  // valore del campo «mode» per la banda stretta
@@ -166,6 +171,41 @@ struct {
 } memory[799];
 `
 
+const ftx8800Format = `
+#seekto 0x0948;
+struct {
+  u8 used:1,
+     unknown1:1,
+     wid_nar:1,
+     am:1,
+     unknown2:1,
+     duplex:3;
+  bbcd freq[3];
+  u8 unknown3:1,
+     tune_step:3,
+     power:2,
+     tmode:2;
+  bbcd split[3];
+  u8 nameused:1,
+     unknown5:1,
+     tone:6;
+  u8 namevalid:1,
+     dtcs:7;
+  u8 name[6];
+} memory[1024];
+#seekto 0x4BC8;
+struct {
+   u32 bitmap[16];
+} bank_channels[10];
+#seekto 0x51C8;
+struct {
+  u8 skip0:2,
+     skip1:2,
+     skip2:2,
+     skip3:2;
+} flags[256];
+`
+
 // caratteri della radio nell'ordine dei codici (gli spazi oltre il primo sono
 // simboli che da qui non si scrivono)
 const ftxChars = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ" + "          " + "*+,- /|      [ ] _"
@@ -209,17 +249,36 @@ func init() {
 			"Per leggere: avvia la lettura qui e poi premi il tasto [V/M] di sinistra. Per scrivere: premi il tasto [LOW] di sinistra (compare " +
 			"«CLONE -RX-») e poi avvia la scrittura qui. La potenza alta indicata è quella in VHF; in UHF è più bassa. Le frequenze si memorizzano a passi di 5 o 12,5 kHz. " +
 			chirpNoteCh("FT8900Radio")})
+	// 4.52 (punto 5): FT-8800, la bibanda della stessa serie
+	genRegister(&genModel{ID: "ys-ft8800", Vendor: "Yaesu", Model: "FT-8800", RClass: "FT8800Radio", Name: "Yaesu FT-8800",
+		Slots: 1024, First: 1, Zones: 2, NameMax: 6, Charset: ftxCharset, Powers: mp, Bands: []band{{108000000, 520000000}, {700000000, 990000000}},
+		Narrow: true, HasScan: true, NoTxOff: true, DCS: dtcsCodes, Baud: 9600, Fam: ftxFam{},
+		Opt: &ftxOpt{id: "AH018", size: 22217, blk: 64, bytes: ftx8800Format, k89: true, k88: true, am: 1, nfm: 2, send: "[V/M] di sinistra", recv: "[LOW] di sinistra", name: "FT-8800"},
+		Notes: "Radio veicolare bibanda. 512 canali per il lato sinistro (da 1 a 512) e 512 per il lato destro (da 513 a 1024), con nomi di 6 caratteri. " +
+			"La copia parte dalla radio: spegnila, collega il cavo alla presa DATA, accendila tenendo premuto il tasto [V/M] di sinistra, scegli " +
+			"«CLONE START» con la manopola di destra e premi [SET]: compare «CLONE». Per leggere: avvia la lettura qui e poi premi il tasto [V/M] di " +
+			"sinistra. Per scrivere: premi il tasto [LOW] di sinistra (compare «CLONE -RX-») e poi avvia la scrittura qui. L'esclusione dalla " +
+			"scansione è la stessa per il canale con lo stesso numero dei due lati, come in CHIRP. La potenza alta indicata è quella in VHF; in UHF è " +
+			"più bassa. Le frequenze si memorizzano a passi di 5 o 12,5 kHz. " + chirpNoteCh("FT8800Radio")})
 }
 
 func ftxo(m *genModel) *ftxOpt { return m.Opt.(*ftxOpt) }
 
-func (ftxFam) mem(m *genModel) *bwEl          { return bwMust(ftxo(m).bytes) }
-func (f ftxFam) layout(m *genModel) *bwEl     { return f.mem(m) }
+func (ftxFam) mem(m *genModel) *bwEl { return bwMust(ftxo(m).bytes) }
+func (f ftxFam) layout(m *genModel) *bwEl {
+	if ftxo(m).k88 {
+		// nel confronto con CHIRP: la mappa del lato sinistro (512 canali)
+		return bwMust(strings.Replace(ftx8800Format, "memory[1024]", "memory[512]", 1))
+	}
+	return f.mem(m)
+}
 func (f ftxFam) rec(m *genModel, i int) *bwEl { return f.mem(m).F("memory").I(i) }
 
 // skip: campo del salto in scansione del canale i
 func (f ftxFam) skip(m *genModel, i int) *bwEl {
-	if ftxo(m).k89 {
+	if ftxo(m).k88 {
+		i %= 512
+	} else if ftxo(m).k89 {
 		return f.rec(m, i).F("skip")
 	}
 	return f.mem(m).F("flags").I(i / 4).F(fmt.Sprintf("skip%d", i%4))
@@ -227,6 +286,9 @@ func (f ftxFam) skip(m *genModel, i int) *bwEl {
 
 func (f ftxFam) Rec(m *genModel, img []byte, i int) []byte {
 	out := append([]byte{}, f.rec(m, i).Raw(img)...)
+	if ftxo(m).k88 {
+		return append(out, byte(f.skip(m, i).Int(img)))
+	}
 	if !ftxo(m).k89 {
 		out = append(out, f.mem(m).F("names").I(i).Raw(img)...)
 		out = append(out, byte(f.skip(m, i).Int(img)))
@@ -235,6 +297,13 @@ func (f ftxFam) Rec(m *genModel, img []byte, i int) []byte {
 }
 
 func (f ftxFam) PutRec(m *genModel, img []byte, i int, raw []byte) {
+	if ftxo(m).k88 {
+		if len(raw) == 17 {
+			f.rec(m, i).SetRaw(img, raw[:16])
+			f.skip(m, i).SetInt(img, int64(raw[16]))
+		}
+		return
+	}
 	if ftxo(m).k89 {
 		if len(raw) == 16 {
 			f.rec(m, i).SetRaw(img, raw)
@@ -368,7 +437,11 @@ func (f ftxFam) Get(m *genModel, img []byte, i int) *Chan {
 		c.TxTone, c.RxTone = dcs, dcs
 	}
 	c.Power = m.powerSem(int(r.F("power").Int(img)))
-	c.Narrow = r.F("mode").Int(img) == o.nfm
+	if o.k88 {
+		c.Narrow = !r.F("am").Bool(img) && r.F("wid_nar").Bool(img)
+	} else {
+		c.Narrow = r.F("mode").Int(img) == o.nfm
+	}
 	c.Scan = f.skip(m, i).Int(img) != 1
 	var raw []byte
 	if o.k89 {
@@ -445,7 +518,7 @@ func (f ftxFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 	r := f.rec(m, i)
 	if c == nil {
 		r.F("used").SetBool(img, false)
-		if o.k89 {
+		if o.k89 && !o.k88 {
 			r.F("sub_used").SetBool(img, false)
 		}
 		if o.banks {
@@ -489,7 +562,11 @@ func (f ftxFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 		if int(dcs) >= len(dtcsCodes) {
 			dcs = 0
 		}
-		wasAM = o.am >= 0 && r.F("mode").Int(img) == o.am && ftxDecFreq(r.F("freq").Raw(img)) == c.Rx
+		if o.k88 {
+			wasAM = r.F("am").Bool(img) && ftxDecFreq(r.F("freq").Raw(img)) == c.Rx
+		} else {
+			wasAM = o.am >= 0 && r.F("mode").Int(img) == o.am && ftxDecFreq(r.F("freq").Raw(img)) == c.Rx
+		}
 	}
 	find := func(list []int, v int) (int64, error) {
 		for k, x := range list {
@@ -536,9 +613,14 @@ func (f ftxFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 	case c.Narrow:
 		mode = o.nfm
 	}
-	r.F("mode").SetInt(img, mode)
+	if o.k88 {
+		r.F("am").SetBool(img, mode == o.am)
+		r.F("wid_nar").SetBool(img, mode != o.am && c.Narrow)
+	} else {
+		r.F("mode").SetInt(img, mode)
+	}
 	r.F("dtcs").SetInt(img, dcs)
-	if !o.k89 && !was {
+	if (!o.k89 || o.k88) && !was {
 		r.F("tune_step").SetInt(img, 0)
 	}
 	r.F("duplex").SetInt(img, dup)
@@ -570,8 +652,10 @@ func (f ftxFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 		if dup != 4 {
 			f.setOff89(img, r, offs/50000&0xFF)
 		}
-		r.F("skip").SetInt(img, skip)
-		r.F("sub_used").SetBool(img, c.Rx >= 108000000 && c.Rx <= 480000000)
+		f.skip(m, i).SetInt(img, skip)
+		if !o.k88 {
+			r.F("sub_used").SetBool(img, c.Rx >= 108000000 && c.Rx <= 480000000)
+		}
 		return nil
 	}
 	n := f.mem(m).F("names").I(i)

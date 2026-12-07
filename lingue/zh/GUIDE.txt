@@ -1,11 +1,17 @@
 IU0VYT FLASH - 收发信机电台的信道、中继台与固件
 ================================================
-版本 4.51.0 - 单个可执行文件，无需安装，界面支持 13 种语言。
+版本 4.52.0 - 单个可执行文件，无需安装，界面支持 13 种语言。
 作者：Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 网站：https://iu0vyt.github.io/IU0VYT/
 源代码与发布：https://github.com/IU0VYT/IU0VYT
 许可证：GNU General Public License 第 3 版或更高版本（自由软件，不提供任何担保）：见 LICENSE.txt 和 AUTHORS_AND_LICENSES.txt。
 本文件是 LEGGIMI.txt 的中文译本（以意大利文原文为准）。以前版本的新内容见主文件夹中的意大利文 CHANGELOG.txt（这里的 CHANGELOG.txt 包含 4.13 条目的译文）。
+4.52.0 的新内容：
+- 使用 CHIRP 驱动的车载台：AnyTone AT-5888UV（还有 Intek HR-2040、Polmar DB-50M、Powerwerx DB-750X）、Leixen VV-898 / VV-898S / VV-898E 和 Jetstream JT270M / JT270MH（也支持两个 99 信道的存储区）、TYT TH-9000 / Luiton LT-580 / Retevis RT9000D、Kenwood TK-760 / TK-762 / TK-768 和 TK-860 / TK-862 / TK-868、Yaesu FT-8800（双频，1024 个信道）、Retevis RA25 / AnyTone AT-779UV / Radioddity DB20-G、Jetstream JT220M
+- Retevis RB86：CHIRP 中没有的 GMRS 车载台：信道和名称取自厂商软件
+- 从电缆窗口输入编程密码：适用于 Retevis RB86、TIDRADIO TD-M11、Retevis C6 / C66、Radioddity Echo 和 Baofeng DR-1801UV：由用户输入，程序像厂商软件一样把它发送给电台；在 TD-M11 上还可以在设置中查看、修改和删除
+- 修复：在 TYT TH-UV88 / TH-UV98、Retevis RT85 / RA89 / P2 / P62 和 Explorer QRZ-1 上移动信道不再导致程序错误（自 4.2 版起存在的缺陷）
+- 图库：62 个品牌 765 个型号（715 个支持信道，646 个支持设置）。
 4.51.0 的新内容：
 - Kenwood 车载台：TK-760G, TK-762G, TK-768G, TK-860G, TK-862G, TK-868G（信道和 24 项设置）以及 TK-7102, TK-8102, TK-7108, TK-8108（信道和 8 项设置），使用 CHIRP 的驱动
 - 装有 Ferrite 的 Radtel RT-950 Pro：可读写 34 项设置（由电台自行校验）；可在固件窗口打开 .ffw 更新文件，并校验作者签名和校验和

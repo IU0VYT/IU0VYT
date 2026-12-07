@@ -245,6 +245,29 @@ func TestWltRadio(t *testing.T) {
 		if err == nil || !strings.Contains(err.Error(), "password") {
 			t.Fatalf("%s: radio con password: %v", id, err)
 		}
+		// 4.52: con la password scritta nella finestra del cavo si legge e si scrive;
+		// con quella sbagliata il messaggio lo dice
+		_, done = wltLink(m, locked)
+		_, _, err = m.Fam.Download(withProgPw(context.Background(), "12345"), m, "EMU", np)
+		done()
+		if err == nil || !strings.Contains(err.Error(), "non è quella della radio") {
+			t.Fatalf("%s: password sbagliata: %v", id, err)
+		}
+		_, done = wltLink(m, locked)
+		lk, _, err := m.Fam.Download(withProgPw(context.Background(), "123456"), m, "EMU", np)
+		done()
+		if err != nil || string(lk[o.pwd():o.pwd()+6]) != "123456" {
+			t.Fatalf("%s: lettura con la password: %v", id, err)
+		}
+		_, done = wltLink(m, locked)
+		_, err = m.Fam.Upload(context.Background(), m, "EMU", lk, np) // la password è quella dell'immagine letta
+		done()
+		if err != nil {
+			t.Fatalf("%s: scrittura con la password dell'immagine: %v", id, err)
+		}
+		if m.def().ProgPw != 6 {
+			t.Fatalf("%s: casella della password", id)
+		}
 		// tre agganci falliti: errore
 		e, done = wltLink(m, radio)
 		e.noise = 3

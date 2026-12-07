@@ -11,7 +11,7 @@
 package main
 
 // 4.2: famiglia TYT TH-UV88 (driver th_uv88.py di CHIRP): TYT TH-UV88 e TH-UV98,
-// Retevis RT85, RA89, P2 e P62, Explorer QRZ-1. 200 canali (1-200) di 20 byte da
+// Retevis RT85, RA89, P2 e P62, Explorer QRZ-1. 200 canali (1-200) di 21 byte da
 // 0x0000 (frequenze in decine di Hz, toni a 12 bit, prime 6 lettere del nome),
 // altre 10 lettere del nome da 0x1960, canali in uso e canali in scansione in due
 // mappe di bit (0x1180 e 0x11A0). Memoria di 0x22A0 byte, 57600 baud.
@@ -164,11 +164,16 @@ func (f thuv88Fam) Rec(m *genModel, img []byte, i int) []byte {
 }
 
 func (f thuv88Fam) PutRec(m *genModel, img []byte, i int, raw []byte) {
+	// 4.52: il record è di 21 byte (non 20): con i tagli sbagliati lo spostamento
+	// di un canale finiva in un errore del programma
+	if len(raw) != 32 {
+		return
+	}
 	r, n := f.recs(i)
-	r.SetRaw(img, raw[:20])
-	n.SetRaw(img, raw[20:30])
-	f.setBit(img, "chan_avail", i, raw[30]&1 != 0)
-	f.setBit(img, "chan_skip", i, raw[30]&2 != 0)
+	r.SetRaw(img, raw[:21])
+	n.SetRaw(img, raw[21:31])
+	f.setBit(img, "chan_avail", i, raw[31]&1 != 0)
+	f.setBit(img, "chan_skip", i, raw[31]&2 != 0)
 }
 
 func (f thuv88Fam) Match(m *genModel, img []byte) bool { return false }
