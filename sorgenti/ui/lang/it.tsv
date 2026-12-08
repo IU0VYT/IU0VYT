@@ -2347,6 +2347,15 @@ c52e1b64	FTM-3200
 7a6eea35	FTM-7250
 d32b7c35	Wouxun
 dd267cdc	Sito Wouxun
+6b3a473f	Baojie
+44bfdd31	Zastone
+8feb4c21	Jishitong D9000
+19aa0f29	HRK-2820H
+1eda3f6d	FTM-350R / FTM-350AR
+011eddb3	FTM-350
+a4974933	FTM-350R
+8151db2c	FTM-350AR
+5870b6c3	TH-9800 Plus
 7c9f6115	{0} 128 canali con nomi di 6 caratteri, VHF/UHF.
 e9de9bfc	TH-UV3R 2,5 kHz
 d10461a3	{0} Versione con passo da 2,5 kHz e due potenze.
@@ -2436,7 +2445,6 @@ e0d052c2	{0} 200 canali con nomi di 6 caratteri, tutti i 512 codici DCS.
 d61b57eb	Sito Puxing
 feb0372b	{0} Quadribanda con display a colori, 200 canali con nomi di 8 caratteri.
 d49a8226	{0} Versione Rugged della TYT TH-UVF8: 128 canali con nomi di 7 caratteri.
-6b3a473f	Baojie
 49ed9e82	{0} 128 canali con nomi di 6 caratteri (famiglia UV-5R). In CHIRP la lettura via cavo di questa radio si interrompe per un difetto: qui il protocollo è quello del suo driver, provato con la radio simulata (da verificare con una radio vera).
 493985a5	MTC
 331a538a	{0} Tribanda (come la UV-5X3) con 128 canali e nomi di 7 caratteri.
@@ -2568,7 +2576,6 @@ b83f88c4	MURS
 a2dc83ab	{0}{1} Come in CHIRP la potenza dei canali si legge ma i canali scritti risultano ad alta potenza.
 8c261460	WLN
 cfe752af	È la Retevis RT22. {0}
-44bfdd31	Zastone
 86f39aa5	{0} 4.7: tribanda (VHF, 220 MHz, UHF), 128 canali, nomi di 5 caratteri. Il driver di CHIRP è indicato come sperimentale dai suoi autori: tieni sempre la copia della lettura.
 97bcae89	{0} 200 canali con nome di 10 caratteri, tre potenze (5, 2,5 e 0,5 W).
 84bad829	{0} Piattaforma della TH-UV88 (protocollo «UV98»).
@@ -2881,6 +2888,15 @@ e5d497f5	conferma della password
 3e92924b	conferma della scrittura
 c1ec3c40	, codice di salto {0}
 fca93fde	codice di salto
+d6ec8587	ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz1234567890-
+37530e7e	Baojie BJ-9900
+d1a5dba4	Bassa 20 W
+30689d74	Alta 40 W
+6539ca6e	{0}Veicolare a due lati: i canali 1-128 sono quelli del lato sinistro, 129-256 quelli del lato destro. Spegni la radio, togli il frontalino e collega il cavo dati alla presa del frontalino (non a quella del microfono). {1}
+e491cdca	Driver di CHIRP (sperimentale), provato con una radio simulata: prima la sola lettura.
+cc317405	READ
+c1a108a1	lettura incompleta: {0} byte su {1}
+5d2f96ee	WRIE
 11d1134e	Boblov X3 Plus (radio da casco)
 10e27fd3	Radio da casco per moto e bicicletta: 16 canali UHF senza nomi. Come in CHIRP (driver sperimentale) la potenza dei canali si legge ma non si cambia; blocco del canale occupato, scrambler e compander si conservano.
 9f1fff82	la radio non ha ripetuto i dati inviati (eco)
@@ -2985,6 +3001,8 @@ cc89c73f	Come in CHIRP: fuori dalle frequenze GMRS la trasmissione è spenta, su
 9c420ba2	LUITON
 df9fc81d	{0}{1} Come in CHIRP: sulle frequenze GMRS a 467 MHz la trasmissione è spenta, sui canali dei ponti solo simplex o +5 MHz.
 325f7bba	Come in CHIRP: i canali 1-30 sono quelli GMRS con le loro regole (1-7 bassa potenza, 8-14 solo ricezione, 23-30 ponti a +5 MHz); gli altri canali sono solo in ricezione.
+8da54145	Zastone ZT-D9000
+61a07b54	{0}Veicolare: collega il cavo di programmazione e accendi la radio. Solo subtoni: il DCS e la potenza non si gestiscono (un DCS già nel canale resta com'è). Dopo la scrittura la radio si riavvia e per una decina di secondi non risponde. {1}
 f7582753	Baofeng DM-32UV
 7f3bd9ef	Media 2,5 W
 a12d8ac4	Radio DMR: qui si modificano frequenze, nome, potenza e toni; per i canali DMR contatto, gruppo, slot e color code restano quelli impostati (per cambiarli usa il programma del costruttore o CHIRP). Zone, liste e impostazioni della radio non si toccano; un canale cancellato viene tolto anche dalle zone e dalle liste di scansione. Alcuni cavi con chip CH340 alterano i dati di questa radio: è consigliato un cavo con chip FTDI o CP2102.
@@ -3043,6 +3061,10 @@ ab6b4ce6	lunghezza dei dati non valida ({0})
 4f11a7c5	memoria dei canali diversa da quella prevista ({0} canali da {1} byte)
 b5408213	Richiesta di scrittura
 ac6aeea0	risposta della radio alla fine della scrittura: {0}
+59d7f03f	Alinco DR-735T / DR-735E
+58400e41	ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
+1d62502f	{0}Veicolare: collega il cavo di programmazione e accendi la radio. Subtono in trasmissione, subtono e squelch oppure DCS (senza inversione). Le altre opzioni dei canali si conservano. {1}
+20e2fcd3	la radio non ha questa combinazione di toni
 07d279b5	IU0VYT-FAGCI-R3{0}
 82c10882	fagci R3b0rn
 a7cffaf9	Quansheng UV-K5 / UV-K6 (firmware R3b0rn di fagci)
@@ -3079,7 +3101,6 @@ f6a68064	Veicolare: la copia parte dalla radio. Spegnila, collega il cavo e acce
 fb4ed678	Yaesu FT-1500M
 3cb26e8d	[MHz], [LOW] e [D/MR] insieme
 113e5d7d	la radio non ha i codici DCS
-20e2fcd3	la radio non ha questa combinazione di toni
 d5cacd9c	la radio non ha questa combinazione di toni (un solo subtono e un solo codice DCS per canale, senza inversione)
 9dab44e7	la radio non può memorizzare uno scostamento di {0} Hz (multipli di {1} Hz)
 c7daae08	Yaesu FT-2800M
@@ -3098,7 +3119,6 @@ c70a26e4	Alta 75 W
 f594f56b	Media 30 W
 416d5d03	Se «--WAIT--» non compare, la radio è bloccata: tieni premuto il tasto rosso del blocco e ricomincia. Una sola scheda per FT-2900R, FT-2900E, FT-1900R, FT-1900E e per le radio con la trasmissione estesa: il programma ricorda la versione dichiarata dalla radio in lettura e la usa in scrittura; scrivi in una radio solo la memoria letta da una radio della stessa versione. La potenza alta della FT-1900 è 55 W.
 32edc3b4	risposta della radio non valida ({0})
-c1a108a1	lettura incompleta: {0} byte su {1}
 9ab44350	risposta inattesa della radio ({0}) durante la scrittura
 f4c6bc85	0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz*+-/@
 f76fe334	Yaesu {0}
@@ -3167,6 +3187,8 @@ bbd47d6b	blocco incompleto all'indirizzo {0} ({1} byte su {2})
 68464525	le posizioni da {0} a {1} sono la metà {2} della radio: {3} MHz va nelle posizioni da {4} a {5}
 49707a8c	Yaesu FT-90R
 6e0c27c0	{0}Veicolare: la copia parte dalla radio. Spegnila, collega il microfono e accendila tenendo premuto [ACC] sul microfono (compare «CLONE»); poi al posto del microfono collega il cavo. Per leggere: avvia la lettura qui e poi premi [SET] sulla radio. Per scrivere: premi [DISP/SS] sulla radio (compare «R») e poi avvia la scrittura qui: dura circa un minuto. La potenza alta indicata è quella in VHF; in UHF è più bassa. Driver di CHIRP, provato con una radio simulata: prima la sola lettura.
+3cb4b67a	Yaesu FTM-350
+fad8f032	{0}Veicolare a due lati: i canali 0-500 sono quelli del lato sinistro, 501-1001 quelli del lato destro. La copia parte dalla radio (48000 baud): mettila in modalità «CLONE» come dice il manuale; per leggere avvia la lettura qui e poi l'invio sulla radio, per scrivere metti la radio in ricezione e poi avvia la scrittura qui. {1}
 bbf3eb0e	PROGROMBFHU
 16e6f10c	Baofeng serie H (H-31, H-32, BF-H…)
 9f328973	ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!"#$%&'()~+-,./:;
@@ -3648,6 +3670,9 @@ b0984978	la radio non è entrata in modalità di programmazione dopo 5 tentativi
 6ea9eec9	Radio veicolare. 500 canali con nomi di 8 caratteri. {0}La radio trasmette solo nelle gamme della sua versione (scritta nella memoria): fuori da quelle il canale diventa di sola ricezione, come in CHIRP. Compander, riduzione del rumore, scrambler e le altre opzioni del canale si conservano. Driver di CHIRP (sperimentale).
 1340aa69	La radio si presenta come una AnyTone AT-779UV.
 23017fe1	versione di banda {0}
+1334d522	Retevis RA86
+b7a59bfc	{0}Veicolare GMRS: collega il cavo di programmazione e accendi la radio. I canali «ripetitore» 15-22 della radio (RPTR15…RPTR22) non si mostrano e non si toccano. {1}
+ce27bd36	Driver di CHIRP, provato con una radio simulata: prima la sola lettura.
 772bd7a2	99 canali senza nome, 400-480 MHz (venduta come radio {0} ma programmabile su tutta la gamma: in trasmissione rispetta le bande consentite). Blocco del canale occupato e codifica si conservano. Driver di CHIRP.
 db303bcc	la radio non è entrata in programmazione dopo 5 tentativi: controlla il cavo e riaccendi la radio
 8343f1ff	Retevis RB17P (GMRS)
@@ -4022,6 +4047,12 @@ a9abdf75	identificativo inatteso ({0})
 a49dd69c	TG-UV2+ Radio Program Data
 8bc0654f	TG-UV2+ Radio Program Data v1.0{0}
 59c474b9	risposta inattesa leggendo l'indirizzo 0x{0}
+f487d0fe	TYT TH-7800
+a23d81e0	ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789#*-+
+38123b68	SPECPR
+40716cb0	TYT TH-9800
+e5da44c4	PROGRA
+1146ef3a	800 canali (1-800) con nomi di 6 caratteri. Veicolare: collega il cavo di programmazione e accendi la radio. Un solo subtono o un solo codice DCS per canale. Passo, compander, scrambler, «talk around» e le altre opzioni dei canali si conservano. {0}
 19b95f90	Veicolare: collega il cavo di programmazione, poi accendi la radio. 200 canali (0-199). Con una TH-9000 non «Plus» il collegamento parte dopo circa cinque secondi: prima si prova il saluto della versione Plus. Passo, compander, scrambler, inversione, «talk around» e blocco su canale occupato dei canali si conservano. Driver di CHIRP (sperimentale), provato con una radio simulata: prima la sola lettura.
 3b068788	LT-580_VHF
 9ff833f9	LT-580_UHF
@@ -4061,6 +4092,8 @@ dd733ff8	Quansheng TK11
 9c299967	nome {0}: la radio accetta solo lettere senza accenti
 fe4cfcf0	risposta al collegamento non valida: è una Quansheng TK11?
 66e431eb	Canali senza nome. {0}Blocco del canale occupato, «beat shift», PTT ID e segnalazione dei canali si conservano. Driver di CHIRP (sperimentale).
+e1a6939d	Kenwood TM-D750A / TM-D750E
+1bfe26a6	Veicolare: cavo USB della radio (la radio compare come porta seriale), radio accesa normalmente. Driver sperimentale, provato con una radio simulata: prima la sola lettura.
 7e0d9a2f	Radio DMR collegata via USB in modalità DFU: serve il driver USB del costruttore (pacchetto «DM-1701 CPS», cartella «DM-1701 USB Driver», lo stesso usato dal suo programma: si installa con il pulsante «Installa il driver USB…» della finestra «Leggi dalla radio») oppure il driver generico WinUSB installato con Zadig. Memoria e protocollo come nei programmi liberi dmrconfig e qdmr, confrontati con il codice di dmrconfig. Si modificano frequenze, nomi (16 caratteri), modo (analogico / DMR), potenza, banda, toni e solo ricezione; per i canali DMR color code, slot, contatto e lista dei gruppi restano quelli impostati (i canali DMR nuovi: color code 1, slot 1, senza contatto). Contatti, gruppi, messaggi, rubrica e impostazioni della radio non si toccano. La scrittura cancella e riscrive la memoria dei canali (circa 1 minuto).
 2219008e	TYT MD-UV390 / Retevis RT3S
 1e8c276f	TYT MD-2017 / Retevis RT82

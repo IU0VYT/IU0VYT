@@ -193,7 +193,9 @@ def zoned(r):
 # 4.52: Leixen / Jetstream a due banchi (leixen.py): banco A e banco B, 99 canali l'uno
 FIXED_SUBS = ("ICW32ARadio", "ICW32ERadio", "JetstreamJT270MHRadio", "VV898SDualBank", "VV898EDualBank",
               "FT8800Radio",  # 4.52: Yaesu FT-8800, lato sinistro e lato destro, 512 canali l'uno
-              "FT8100Radio")  # 4.54: Yaesu FT-8100, banda VHF e banda UHF, 99 canali l'una
+              "FT8100Radio",  # 4.54: Yaesu FT-8100, banda VHF e banda UHF, 99 canali l'una
+              "FTM350Radio",  # 4.55: Yaesu FTM-350, lato sinistro e lato destro, 501 canali l'uno (0-500)
+              "BJ9900Radio")  # 4.55: Baojie BJ-9900, lato sinistro e lato destro, 128 canali l'uno
 
 
 VX1_SIZES = (80, 170, 10)
@@ -567,9 +569,10 @@ class SockPipe:
 
 def layout(r):
     out = {}
-    if type(r).__name__ == "FT8800Radio":
+    if type(r).__name__ in ("FT8800Radio", "BJ9900Radio"):
         # 4.52: la mappa dei canali della FT-8800 è nelle due sotto-radio (lato
         # sinistro e lato destro): si confronta quella del lato sinistro
+        # (4.55: lo stesso per la Baojie BJ-9900)
         r = r.get_sub_devices()[0]
 
     def walk(path, el):

@@ -6756,3 +6756,36 @@ c7daae08	Yaesu FT-2800M
 725b2846	0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ +-/?[]_
 7884b60c	Yaesu FT-8100
 49707a8c	Yaesu FT-90R
+ce27bd36	Pilote de CHIRP, testé avec une radio simulée : d'abord la lecture seule.
+e491cdca	Pilote de CHIRP (expérimental), testé avec une radio simulée : d'abord la lecture seule.
+6539ca6e	{0}Poste mobile à deux côtés : les canaux 1-128 sont ceux du côté gauche, 129-256 ceux du côté droit. Éteignez la radio, retirez la façade et branchez le câble de données sur la prise de la façade (pas sur celle du microphone). {1}
+61a07b54	{0}Poste mobile : branchez le câble de programmation et allumez la radio. Tonalités uniquement : le DCS et la puissance ne sont pas gérés (un DCS déjà présent dans le canal reste tel quel). Après l'écriture, la radio redémarre et ne répond pas pendant une dizaine de secondes. {1}
+1d62502f	{0}Poste mobile : branchez le câble de programmation et allumez la radio. Tonalité en émission, tonalité et squelch ou DCS (sans inversion). Les autres options des canaux sont conservées. {1}
+fad8f032	{0}Poste mobile à deux côtés : les canaux 0-500 sont ceux du côté gauche, 501-1001 ceux du côté droit. La copie part de la radio (48000 bauds) : mettez-la en mode « CLONE » comme l'indique le manuel ; pour lire, lancez la lecture ici puis l'envoi sur la radio ; pour écrire, mettez la radio en réception puis lancez l'écriture ici. {1}
+b7a59bfc	{0}Poste mobile GMRS : branchez le câble de programmation et allumez la radio. Les canaux « relais » 15-22 de la radio (RPTR15…RPTR22) ne sont ni affichés ni modifiés. {1}
+1146ef3a	800 canaux (1-800) avec des noms de 6 caractères. Poste mobile : branchez le câble de programmation et allumez la radio. Une seule tonalité ou un seul code DCS par canal. Le pas, le compresseur-expanseur, le brouilleur, le « talk around » et les autres options des canaux sont conservés. {0}
+1bfe26a6	Poste mobile : câble USB de la radio (la radio apparaît comme un port série), radio allumée normalement. Pilote expérimental, testé avec une radio simulée : d'abord la lecture seule.
+d1a5dba4	Basse 20 W
+30689d74	Haute 40 W
+8feb4c21	Jishitong D9000
+19aa0f29	HRK-2820H
+1eda3f6d	FTM-350R / FTM-350AR
+011eddb3	FTM-350
+a4974933	FTM-350R
+8151db2c	FTM-350AR
+5870b6c3	TH-9800 Plus
+d6ec8587	ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz1234567890-
+37530e7e	Baojie BJ-9900
+cc317405	READ
+5d2f96ee	WRIE
+8da54145	Zastone ZT-D9000
+59d7f03f	Alinco DR-735T / DR-735E
+58400e41	ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
+3cb4b67a	Yaesu FTM-350
+1334d522	Retevis RA86
+f487d0fe	TYT TH-7800
+a23d81e0	ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789#*-+
+38123b68	SPECPR
+40716cb0	TYT TH-9800
+e5da44c4	PROGRA
+e1a6939d	Kenwood TM-D750A / TM-D750E

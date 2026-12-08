@@ -6756,3 +6756,36 @@ c7daae08	Yaesu FT-2800M
 725b2846	0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ +-/?[]_
 7884b60c	Yaesu FT-8100
 49707a8c	Yaesu FT-90R
+ce27bd36	Controlador de CHIRP, probado con una radio simulada: primero solo la lectura.
+e491cdca	Controlador de CHIRP (experimental), probado con una radio simulada: primero solo la lectura.
+6539ca6e	{0}Radio móvil de dos lados: los canales 1-128 son los del lado izquierdo, 129-256 los del lado derecho. Apaga la radio, quita el frontal y conecta el cable de datos a la toma del frontal (no a la del micrófono). {1}
+61a07b54	{0}Radio móvil: conecta el cable de programación y enciende la radio. Solo subtonos: el DCS y la potencia no se gestionan (un DCS que ya está en el canal se queda como está). Después de la escritura la radio se reinicia y durante unos diez segundos no responde. {1}
+1d62502f	{0}Radio móvil: conecta el cable de programación y enciende la radio. Subtono en transmisión, subtono y squelch o DCS (sin inversión). Las demás opciones de los canales se conservan. {1}
+fad8f032	{0}Radio móvil de dos lados: los canales 0-500 son los del lado izquierdo, 501-1001 los del lado derecho. La copia parte de la radio (48000 baudios): ponla en modo «CLONE» como indica el manual; para leer inicia la lectura aquí y luego el envío en la radio, para escribir pon la radio en recepción y luego inicia la escritura aquí. {1}
+b7a59bfc	{0}Radio móvil GMRS: conecta el cable de programación y enciende la radio. Los canales «repetidor» 15-22 de la radio (RPTR15…RPTR22) no se muestran ni se tocan. {1}
+1146ef3a	800 canales (1-800) con nombres de 6 caracteres. Radio móvil: conecta el cable de programación y enciende la radio. Un solo subtono o un solo código DCS por canal. El paso, el compander, el scrambler, el «talk around» y las demás opciones de los canales se conservan. {0}
+1bfe26a6	Radio móvil: cable USB de la radio (la radio aparece como puerto serie), radio encendida normalmente. Controlador experimental, probado con una radio simulada: primero solo la lectura.
+d1a5dba4	Baja 20 W
+30689d74	Alta 40 W
+8feb4c21	Jishitong D9000
+19aa0f29	HRK-2820H
+1eda3f6d	FTM-350R / FTM-350AR
+011eddb3	FTM-350
+a4974933	FTM-350R
+8151db2c	FTM-350AR
+5870b6c3	TH-9800 Plus
+d6ec8587	ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz1234567890-
+37530e7e	Baojie BJ-9900
+cc317405	READ
+5d2f96ee	WRIE
+8da54145	Zastone ZT-D9000
+59d7f03f	Alinco DR-735T / DR-735E
+58400e41	ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
+3cb4b67a	Yaesu FTM-350
+1334d522	Retevis RA86
+f487d0fe	TYT TH-7800
+a23d81e0	ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789#*-+
+38123b68	SPECPR
+40716cb0	TYT TH-9800
+e5da44c4	PROGRA
+e1a6939d	Kenwood TM-D750A / TM-D750E

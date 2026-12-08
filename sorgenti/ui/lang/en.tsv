@@ -6756,3 +6756,36 @@ c7daae08	Yaesu FT-2800M
 725b2846	0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ +-/?[]_
 7884b60c	Yaesu FT-8100
 49707a8c	Yaesu FT-90R
+ce27bd36	CHIRP driver, tested with a simulated radio: read only at first.
+e491cdca	CHIRP driver (experimental), tested with a simulated radio: read only at first.
+6539ca6e	{0}Dual-side mobile radio: channels 1-128 belong to the left side, 129-256 to the right side. Switch the radio off, remove the front panel and connect the data cable to the front panel socket (not to the microphone socket). {1}
+61a07b54	{0}Mobile radio: connect the programming cable and switch the radio on. Tones only: DCS and power are not handled (a DCS already in the channel is left as it is). After writing, the radio restarts and does not answer for about ten seconds. {1}
+1d62502f	{0}Mobile radio: connect the programming cable and switch the radio on. Tone on transmit, tone squelch or DCS (without inversion). The other channel options are kept. {1}
+fad8f032	{0}Dual-side mobile radio: channels 0-500 belong to the left side, 501-1001 to the right side. The copy is started from the radio (48000 baud): put it in «CLONE» mode as the manual says; to read, start reading here and then start sending on the radio; to write, set the radio to receive and then start writing here. {1}
+b7a59bfc	{0}GMRS mobile radio: connect the programming cable and switch the radio on. The radio's «repeater» channels 15-22 (RPTR15…RPTR22) are not shown and are not touched. {1}
+1146ef3a	800 channels (1-800) with 6-character names. Mobile radio: connect the programming cable and switch the radio on. One tone or one DCS code per channel. Step, compander, scrambler, «talk around» and the other channel options are kept. {0}
+1bfe26a6	Mobile radio: the radio's USB cable (the radio appears as a serial port), radio switched on normally. Experimental driver, tested with a simulated radio: read only at first.
+d1a5dba4	Low 20 W
+30689d74	High 40 W
+8feb4c21	Jishitong D9000
+19aa0f29	HRK-2820H
+1eda3f6d	FTM-350R / FTM-350AR
+011eddb3	FTM-350
+a4974933	FTM-350R
+8151db2c	FTM-350AR
+5870b6c3	TH-9800 Plus
+d6ec8587	ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz1234567890-
+37530e7e	Baojie BJ-9900
+cc317405	READ
+5d2f96ee	WRIE
+8da54145	Zastone ZT-D9000
+59d7f03f	Alinco DR-735T / DR-735E
+58400e41	ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
+3cb4b67a	Yaesu FTM-350
+1334d522	Retevis RA86
+f487d0fe	TYT TH-7800
+a23d81e0	ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789#*-+
+38123b68	SPECPR
+40716cb0	TYT TH-9800
+e5da44c4	PROGRA
+e1a6939d	Kenwood TM-D750A / TM-D750E

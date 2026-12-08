@@ -6756,3 +6756,36 @@ c7daae08	Yaesu FT-2800M
 725b2846	0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ +-/?[]_
 7884b60c	Yaesu FT-8100
 49707a8c	Yaesu FT-90R
+ce27bd36	CHIRP 驱动，已用模拟电台测试：请先只读取。
+e491cdca	CHIRP 驱动（实验性），已用模拟电台测试：请先只读取。
+6539ca6e	{0}双侧车载台：信道 1-128 属于左侧，129-256 属于右侧。关闭电台，取下面板，把数据线接到面板的接口上（不是话筒接口）。{1}
+61a07b54	{0}车载台：接好写频线并打开电台。仅支持亚音：不处理 DCS 和功率（信道中已有的 DCS 保持不变）。写入后电台会重启，大约十秒内没有响应。{1}
+1d62502f	{0}车载台：接好写频线并打开电台。发射亚音、亚音静噪或 DCS（不支持反相）。信道的其他选项会保留。{1}
+fad8f032	{0}双侧车载台：信道 0-500 属于左侧，501-1001 属于右侧。复制由电台发起（48000 波特）：按说明书让电台进入“CLONE”模式；读取时先在这里开始读取，再在电台上开始发送；写入时先让电台进入接收状态，再在这里开始写入。{1}
+b7a59bfc	{0}GMRS 车载台：接好写频线并打开电台。电台的“中继”信道 15-22（RPTR15…RPTR22）不显示，也不会被改动。{1}
+1146ef3a	800 个信道（1-800），名称 6 个字符。车载台：接好写频线并打开电台。每个信道只有一个亚音或一个 DCS 码。信道的步进、压扩、扰频、“talk around”和其他选项会保留。{0}
+1bfe26a6	车载台：使用电台的 USB 线（电台显示为串口），电台正常开机。实验性驱动，已用模拟电台测试：请先只读取。
+d1a5dba4	低 20 W
+30689d74	高 40 W
+8feb4c21	Jishitong D9000
+19aa0f29	HRK-2820H
+1eda3f6d	FTM-350R / FTM-350AR
+011eddb3	FTM-350
+a4974933	FTM-350R
+8151db2c	FTM-350AR
+5870b6c3	TH-9800 Plus
+d6ec8587	ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz1234567890-
+37530e7e	Baojie BJ-9900
+cc317405	READ
+5d2f96ee	WRIE
+8da54145	Zastone ZT-D9000
+59d7f03f	Alinco DR-735T / DR-735E
+58400e41	ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
+3cb4b67a	Yaesu FTM-350
+1334d522	Retevis RA86
+f487d0fe	TYT TH-7800
+a23d81e0	ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789#*-+
+38123b68	SPECPR
+40716cb0	TYT TH-9800
+e5da44c4	PROGRA
+e1a6939d	Kenwood TM-D750A / TM-D750E

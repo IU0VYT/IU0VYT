@@ -36,6 +36,52 @@ type thd74Opt struct {
 	id   string
 	size int  // byte della memoria (0 = quella della TH-D74)
 	d72  bool // TH-D72: numero del blocco scritto al contrario, RTS attivo in programmazione
+	d750 bool // 4.55: TM-D750: altro elenco dei passi di sintonia (il collegamento è in drv_tmd750.go)
+}
+
+// defStep, maxStep: passo di sintonia di un canale nuovo (5 kHz) e ultimo
+// indice dell'elenco dei passi della radio
+func (o *thd74Opt) defStep() int64 {
+	if o.d750 {
+		return 2
+	}
+	return 0
+}
+
+func (o *thd74Opt) maxStep() int64 {
+	if o.d750 {
+		return 12
+	}
+	return 11
+}
+
+// splitStep: passo di sintonia della frequenza di trasmissione separata
+// (indice nell'elenco della radio, scelto come CHIRP); -1 se la radio non può
+// memorizzarla
+func (o *thd74Opt) splitStep(hz int64) int64 {
+	if !o.d750 {
+		return thd74SplitStep(hz)
+	}
+	// TM-D750: 1, 2,5, 5, 6,25, 8,33, 10, 12,5 kHz…
+	switch {
+	case hz%5000 == 0:
+		return 2
+	case hz%12500 == 0:
+		return 6
+	case hz%6250 == 0:
+		return 3
+	case hz%2500 == 0:
+		return 1
+	case hz%1000 == 0:
+		return 0
+	case hz%500 == 0:
+		return -1
+	}
+	switch hz % 25000 {
+	case 8330, 8333, 16660, 16666:
+		return 4
+	}
+	return -1
 }
 
 func (o *thd74Opt) bytes() int {
@@ -290,7 +336,8 @@ func (f thd74Fam) Set(m *genModel, img []byte, i int, c *Chan) error {
 		return fmt.Errorf("frequenza %s MHz fuori dai limiti della radio", fmtMHz(c.Rx))
 	}
 	// canale nuovo: valori di CHIRP (subtoni 88,5 Hz, DCS 023, scostamento 600 kHz, passo 5 kHz)
-	rtone, ctone, dcs, offs, step, oldMode, oldRx := int64(8), int64(8), int64(0), int64(600000), int64(0), int64(0), int64(0)
+	o := m.Opt.(*thd74Opt)
+	rtone, ctone, dcs, offs, step, oldMode, oldRx := int64(8), int64(8), int64(0), int64(600000), o.defStep(), int64(0), int64(0)
 	var calls []byte
 	code := int64(0)
 	if !wasEmpty {
@@ -303,8 +350,8 @@ func (f thd74Fam) Set(m *genModel, img []byte, i int, c *Chan) error {
 			rtone, ctone, dcs = r.F("rtone").Int(img), r.F("ctone").Int(img), r.F("dtcs_code").Int(img)
 		}
 	}
-	if step > 11 {
-		step = 0
+	if step > o.maxStep() {
+		step = o.defStep()
 	}
 	find := func(list []int, v int) (int64, error) {
 		for k, x := range list {
@@ -341,7 +388,7 @@ func (f thd74Fam) Set(m *genModel, img []byte, i int, c *Chan) error {
 	switch {
 	case d == 0:
 	case d > 70000000 || d < -70000000:
-		if sstep = thd74SplitStep(c.Tx); sstep < 0 || c.Tx > 0xFFFFFFFF {
+		if sstep = o.splitStep(c.Tx); sstep < 0 || c.Tx > 0xFFFFFFFF {
 			return fmt.Errorf("la radio non può memorizzare la frequenza di trasmissione %s MHz", fmtMHz(c.Tx))
 		}
 		split, offs, band = true, c.Tx, c.Tx

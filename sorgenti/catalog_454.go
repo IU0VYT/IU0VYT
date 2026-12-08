@@ -24,9 +24,9 @@ var catalog454 = []catItem{
 		Links: []catLink{info("Sito Yaesu", yaesuWeb)}, Notes: chirpNoteCh("FT2800Radio") + mobCatNote},
 	{ID: "ys-ft-2900", Brand: "Yaesu", Name: "FT-2900R / FT-2900E / FT-1900R / FT-1900E", Aliases: []string{"FT-2900", "FT-2900R", "FT-2900E", "FT-1900", "FT-1900R", "FT-1900E"},
 		Type: "analog", Drivers: []string{"ys-ft2900"},
-		Links: []catLink{info("Sito Yaesu", yaesuWeb)}, Notes: chirpNoteCh("FT2900Radio") + mobCatNote},
+		Links: []catLink{info("Sito Yaesu", yaesuWeb)}, Notes: chirpNote("FT2900Radio") + mobCatNote},
 	{ID: "ys-ft-8100", Brand: "Yaesu", Name: "FT-8100R", Aliases: []string{"FT-8100"}, Type: "analog", Drivers: []string{"ys-ft8100"},
 		Links: []catLink{info("Sito Yaesu", yaesuWeb)}, Notes: chirpNoteCh("FT8100Radio") + mobCatNote},
 	{ID: "ys-ft-90r", Brand: "Yaesu", Name: "FT-90R", Aliases: []string{"FT-90"}, Type: "analog", Drivers: []string{"ys-ft90"},
-		Links: []catLink{info("Sito Yaesu", yaesuWeb)}, Notes: chirpNoteCh("FT90Radio") + mobCatNote},
+		Links: []catLink{info("Sito Yaesu", yaesuWeb)}, Notes: chirpNote("FT90Radio") + mobCatNote},
 }
