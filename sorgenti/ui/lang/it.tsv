@@ -2362,6 +2362,17 @@ d4634755	Baojie318
 bd61606a	AnyTone AT-779
 58adf1a8	KG-1000G Plus
 ad43ec19	KG1000G Plus
+cb088e1c	AT-5888UV III
+e7c6db06	AT-5888UVIII
+c7ffad36	5888UV III
+849df6a4	UV-50X3 Tri-Band
+7be8ef8b	FTM-300DR / FTM-300DE
+af99fcbe	FTM-300D
+5b692784	FTM-300DR
+6a693f21	FTM-300DE
+93267f4e	FTM-300
+c2214ca0	FTM-150E
+3403e4a5	FTM-150
 7c9f6115	{0} 128 canali con nomi di 6 caratteri, VHF/UHF.
 e9de9bfc	TH-UV3R 2,5 kHz
 d10461a3	{0} Versione con passo da 2,5 kHz e due potenze.
@@ -2782,6 +2793,9 @@ c312d135	Alta 50 W
 e8ae8fa2	la radio è un altro modello: apri la scheda «{0}»
 e16f8859	la radio non ha confermato
 81a27bca	la radio non ha confermato il blocco 0x{0}
+b2c9a572	AnyTone AT-5888UV III
+3bb51c4e	ABCDEFGHIJKLMNOPQRSTUVWXYZ 1234567890-
+f4689d9a	{0}Veicolare: collega il cavo di programmazione, poi accendi la radio. {1}
 2ee42f97	Veicolare: collega il cavo di programmazione, poi accendi la radio. 200 canali (1-200); le gamme di frequenza dipendono dal limite di banda impostato nella radio. Il blocco su canale occupato dei canali si conserva. Driver di CHIRP (sperimentale), provato con una radio simulata: prima la sola lettura.
 d1c813a0	ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-
 affaf9f3	Bassa 5 W
@@ -3193,6 +3207,8 @@ bbd47d6b	blocco incompleto all'indirizzo {0} ({1} byte su {2})
 68464525	le posizioni da {0} a {1} sono la metà {2} della radio: {3} MHz va nelle posizioni da {4} a {5}
 49707a8c	Yaesu FT-90R
 6e0c27c0	{0}Veicolare: la copia parte dalla radio. Spegnila, collega il microfono e accendila tenendo premuto [ACC] sul microfono (compare «CLONE»); poi al posto del microfono collega il cavo. Per leggere: avvia la lettura qui e poi premi [SET] sulla radio. Per scrivere: premi [DISP/SS] sulla radio (compare «R») e poi avvia la scrittura qui: dura circa un minuto. La potenza alta indicata è quella in VHF; in UHF è più bassa. Driver di CHIRP, provato con una radio simulata: prima la sola lettura.
+c5c5e56d	Veicolare: collega il cavo di programmazione alla presa DATA (FTM-300DR: SCU-56 o SCU-20, non il cavo USB in dotazione). La copia parte dalla radio: tieni premuto [F(SETUP)] e scegli la copia («CLONE»); per leggere scegli «This → Other», avvia la lettura qui e poi conferma con OK sulla radio; per scrivere scegli «Other → This», conferma con OK sulla radio e avvia subito la scrittura qui (entro 30 secondi). Prima di scrivere salva una copia completa sulla microSD della radio. I canali AM (e C4FM sulla FTM-300DR) restano tali quando li modifichi.
+76501a96	questa radio non permette di disabilitare la trasmissione sul canale
 3cb4b67a	Yaesu FTM-350
 fad8f032	{0}Veicolare a due lati: i canali 0-500 sono quelli del lato sinistro, 501-1001 quelli del lato destro. La copia parte dalla radio (48000 baud): mettila in modalità «CLONE» come dice il manuale; per leggere avvia la lettura qui e poi l'invio sulla radio, per scrivere metti la radio in ricezione e poi avvia la scrittura qui. {1}
 bbf3eb0e	PROGROMBFHU
@@ -3299,7 +3315,6 @@ dba66bd0	Radio GMRS per gli Stati Uniti (in Italia la banda GMRS non è ammessa)
 d38e14ec	Retevis (Ailunce) HA2
 802fdfd1	1024 canali con nomi di 12 caratteri (radio con GPS e APRS). {0}
 07abd687	questa radio non ammette spostamenti oltre 70 MHz (split)
-76501a96	questa radio non permette di disabilitare la trasmissione sul canale
 3e38fa46	il canale {0} è un canale GMRS fisso: non si può cancellare
 5cc79a8a	il canale {0} è una posizione GMRS fissa: non si può riempire
 7a78b651	il canale {0} è il canale GMRS {1} MHz: frequenza non modificabile
@@ -3686,6 +3701,10 @@ b0984978	la radio non è entrata in modalità di programmazione dopo 5 tentativi
 1334d522	Retevis RA86
 b7a59bfc	{0}Veicolare GMRS: collega il cavo di programmazione e accendi la radio. I canali «ripetitore» 15-22 della radio (RPTR15…RPTR22) non si mostrano e non si toccano. {1}
 ce27bd36	Driver di CHIRP, provato con una radio simulata: prima la sola lettura.
+1434d6b5	Retevis RA87
+5f1bacb3	ABCDEFGHIJKLMNOPQRSTUVWXYZ 1234567890-/
+1c3f4014	Bassa 15 W
+429c13ce	Due lati con 100 canali l'uno, in una lista sola: 0-99 il lato sinistro, 100-199 il lato destro; nomi di 6 caratteri. Veicolare: collega il cavo di programmazione, poi accendi la radio. {0}
 772bd7a2	99 canali senza nome, 400-480 MHz (venduta come radio {0} ma programmabile su tutta la gamma: in trasmissione rispetta le bande consentite). Blocco del canale occupato e codifica si conservano. Driver di CHIRP.
 db303bcc	la radio non è entrata in programmazione dopo 5 tentativi: controlla il cavo e riaccendi la radio
 8343f1ff	Retevis RB17P (GMRS)
@@ -3871,7 +3890,6 @@ c7b15fc5	identificativo secondario della radio sconosciuto ({0})
 79e4da26	Controllo dei nomi delle zone…
 c0638f61	nella radio l'area dei nomi delle zone contiene dati che non sono nomi: il firmware della radio potrebbe non avere i nomi delle zone. Nessun dato è stato scritto. Lascia i nomi delle zone come li hai letti dalla radio (o leggi di nuovo la radio), oppure aggiorna il firmware
 87f720e6	Retevis RT98
-3bb51c4e	ABCDEFGHIJKLMNOPQRSTUVWXYZ 1234567890-
 a5ae1852	Alta 15 W
 6c2ffc25	{0}Veicolare: collega il cavo di programmazione, poi accendi la radio. Le gamme di frequenza dipendono dal limite di banda impostato nella radio. Nelle versioni PMR446 e Freenet i primi canali hanno la frequenza fissa, la potenza bassa e la banda stretta, gli altri sono di sola ricezione (come in CHIRP). {1}
 83bc256a	il limite di banda della radio è diverso da quello del file: scrittura non eseguita
@@ -4290,6 +4308,9 @@ e4ff1f00	Letto il gruppo attivo sulla radio: {0} («{1}»).
 4e05eaca	il canale {0} riletto dalla radio non è quello scritto
 214685ca	{0}; il canale di prima è stato rimesso e verificato
 de2cd57c	{0}; NON è stato possibile rimettere il canale di prima: rileggi la radio prima di altre modifiche
+704819bb	BTECH UV-50X3
+07d12833	abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ 1234567890`{|}!"#$%&'()*+,-./:;
+968d8d60	Due lati con 500 canali l'uno, in una lista sola: 0-499 il lato sinistro, 500-999 il lato destro; nomi di 6 caratteri. Veicolare: collega il cavo di programmazione, poi accendi la radio. {0}
 dd137488	0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ ()+-=*/{0}{1}{2}|-?%&_${3}\{4}
 ca929537	0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ ()+-=*/|?%&_$\
 685725cc	Yaesu VX-1R

@@ -1,11 +1,15 @@
 IU0VYT FLASH - 收发信机电台的信道、中继台与固件
 ================================================
-版本 4.56.0 - 单个可执行文件，无需安装，界面支持 13 种语言。
+版本 4.57.0 - 单个可执行文件，无需安装，界面支持 13 种语言。
 作者：Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 网站：https://iu0vyt.github.io/IU0VYT/
 源代码与发布：https://github.com/IU0VYT/IU0VYT
 许可证：GNU General Public License 第 3 版或更高版本（自由软件，不提供任何担保）：见 LICENSE.txt 和 AUTHORS_AND_LICENSES.txt。
 本文件是 LEGGIMI.txt 的中文译本（以意大利文原文为准）。以前版本的新内容见主文件夹中的意大利文 CHANGELOG.txt（这里的 CHANGELOG.txt 包含 4.13 条目的译文）。
+4.57.0 的新内容：
+- 使用 CHIRP 驱动的五款车载台：AnyTone AT-5888UV III（750 个信道）、Retevis RA87（GMRS，左右两侧各 100 个信道）、BTECH UV-50X3（左右两侧各 500 个信道）、Yaesu FTM-300DR 和 FTM-150E（999 个信道，复制由电台发起）
+- 五款电台的设置：采用 CHIRP 的设置项；敏感项目（频段限制、电台遥毙、开机密码）不包含在内
+- 图库：62 个品牌 806 个型号（756 个支持信道，673 个支持设置）。
 4.56.0 的新内容：
 - 使用 CHIRP 驱动的八款车载台：Luiton LT-725UV, Baojie BJ-218 (也包括 Zastone 和 Hesenate) 和 BJ-318 (每个频段 128 个信道), Wouxun KG-UV980P, KG-1000G, KG-1000G Plus 和 KG-UV920P-A (999 个信道), Retevis RT98 (199 个信道，也包括 PMR446 和 Freenet 版本)
 - 其中七款电台的设置：除 Baojie BJ-318 外的全部型号，采用 CHIRP 的设置项；敏感项目（频段限制、电台遥毙、出厂数据）不包含在内

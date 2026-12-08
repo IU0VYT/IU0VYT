@@ -33,6 +33,8 @@ type at778Emu struct {
 	// 4.56, Retevis RT98: memoria più lunga e nessuna lettura iniziale a 0x3B10
 	size    int // 0 = at778Size
 	noPrime bool
+	// 4.57, AnyTone 5888UVIII: i primi byte non si scrivono mai
+	firstWr int
 }
 
 func (at778Fam) emu(m *genModel, img []byte) genEmu {
@@ -138,7 +140,7 @@ func (e *at778Emu) serve(p Port) error {
 			if !primed && !e.noPrime {
 				return fmt.Errorf("scrittura senza la lettura iniziale a 0x3B10")
 			}
-			if a%at778Block != 0 || a+n > e.sz() {
+			if a%at778Block != 0 || a+n > e.sz() || a < e.firstWr {
 				return fmt.Errorf("scrittura fuori dalla memoria (0x%04X)", a)
 			}
 			e.mu.Lock()
@@ -169,4 +171,18 @@ func (rt98Fam) emu(m *genModel, img []byte) genEmu {
 	}
 	return &at778Emu{img: mem, band: mem[rt98Mode], echo: true, size: rt98Size, noPrime: true,
 		model: rt98Kind(mem), ver: string(mem[rt98Type+7 : rt98Type+11])}
+}
+
+// 4.57: AnyTone 5888UVIII (risponde «I588UVP»; i primi 256 byte sono di sola lettura)
+func (at5888iiiFam) emu(m *genModel, img []byte) genEmu {
+	mem := make([]byte, at3Size)
+	if len(img) == at3Size {
+		copy(mem, img)
+	} else {
+		copy(mem[0x40:], "588UVP")
+		for i := 0; i < at3Slots+10; i++ {
+			mem[at3Flags+i] = 0x4A // canale vuoto, nessun gruppo
+		}
+	}
+	return &at778Emu{img: mem, echo: true, size: at3Size, noPrime: true, firstWr: 0x0100, model: "588UVP"}
 }

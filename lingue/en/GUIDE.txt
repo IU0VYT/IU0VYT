@@ -1,6 +1,6 @@
 IU0VYT FLASH - CHANNELS, REPEATERS AND FIRMWARE OF TRANSCEIVER RADIOS
 =====================================================================
-Version 4.56.0 - a single executable file, no installation, interface in 13 languages.
+Version 4.57.0 - a single executable file, no installation, interface in 13 languages.
 Author: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
 Source code and releases: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,14 @@ WARRANTY): see LICENSE.txt and AUTHORS_AND_LICENSES.txt.
 This is the English translation of LEGGIMI.txt (the Italian original is the reference
 text). The news of the earlier versions is in the Italian CHANGELOG.txt in the main
 folder (CHANGELOG.txt here contains the translated 4.13 entry).
+What's new in 4.57.0:
+- Five mobile radios with the CHIRP drivers: AnyTone AT-5888UV III (750 channels),
+  Retevis RA87 (GMRS, two sides of 100 channels), BTECH UV-50X3 (two sides of 500
+  channels), Yaesu FTM-300DR and FTM-150E (999 channels, the copy is started from the
+  radio)
+- Settings for all five: with CHIRP's items; the delicate items (band limits, radio
+  stun / kill, power-on password) are left out
+- Gallery: 806 models of 62 brands (756 with channels, 673 with settings).
 What's new in 4.56.0:
 - Eight mobile radios with the CHIRP drivers: Luiton LT-725UV, Baojie BJ-218 (also
   Zastone and Hesenate) and BJ-318 (128 channels per band), Wouxun KG-UV980P, KG-1000G,
