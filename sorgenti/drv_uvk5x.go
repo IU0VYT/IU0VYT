@@ -388,10 +388,17 @@ func (f uvk5xFam) Rec(m *genModel, img []byte, i int) []byte {
 }
 
 func (f uvk5xFam) PutRec(m *genModel, img []byte, i int, raw []byte) {
+	// 4.54: lunghezze vere dei tre elementi (nel formato Fusion 5.x l'attributo
+	// è di 2 byte, attributo + scanlist: con i tagli fissi 16 / 1 / 16 lo
+	// spostamento di un canale andava in errore)
 	r, a, n := f.recs(i)
-	r.SetRaw(img, raw[:16])
-	a.SetRaw(img, raw[16:17])
-	n.SetRaw(img, raw[17:33])
+	x, y, z := r.ByteLen(), a.ByteLen(), n.ByteLen()
+	if len(raw) < x+y+z {
+		return
+	}
+	r.SetRaw(img, raw[:x])
+	a.SetRaw(img, raw[x:x+y])
+	n.SetRaw(img, raw[x+y:x+y+z])
 }
 
 // Match: le immagini dei firmware liberi si riconoscono dai metadati (versione

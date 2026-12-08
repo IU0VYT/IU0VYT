@@ -1,11 +1,25 @@
 IU0VYT FLASH - CANALI, PONTI E FIRMWARE DELLE RADIO RICETRASMITTENTI
 ====================================================================
-Versione 4.53.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
+Versione 4.54.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
 Autore: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sito web: https://iu0vyt.github.io/IU0VYT/
 Codice sorgente e rilasci: https://github.com/IU0VYT/IU0VYT
 Licenza: GNU General Public License versione 3 o successiva (software libero, SENZA
 ALCUNA GARANZIA): vedi LICENSE.txt e AUTORI_E_LICENZE.txt.
+Novità della 4.54.0:
+- Veicolari Yaesu con i driver di CHIRP: FT-2800M (200 canali), FT-2900 /
+  FT-1900 (200 canali; una sola scheda per le versioni R, E e con la
+  trasmissione estesa: il programma ricorda la versione dichiarata dalla radio
+  in lettura e la usa in scrittura), FT-8100R (99 canali VHF e 99 UHF), FT-90R
+  (180 canali), FTM-3200D e FTM-7250D (199 canali, parte analogica); la copia
+  parte dalla radio
+- Icom IC-2730A / IC-2730E e Wouxun KG-WV50 con i driver di CHIRP: canali
+  della veicolare bibanda Icom e del palmare Wouxun (nomi fino a 12 caratteri,
+  anche in cinese)
+- Correzione: con il firmware F4HWN Fusion 5.x (Quansheng UV-K1 e UV-K5 V3)
+  spostare un canale non causa più un errore del programma (difetto presente
+  dalla 4.15)
+- Galleria: 784 modelli di 62 marche (734 con canali, 650 con impostazioni).
 Novità della 4.53.0:
 - Veicolari Icom con i driver di CHIRP: IC-2100H, IC-2200H, IC-208H, IC-2720H,
   IC-2300H, IC-2820H, ID-800H, ID-4100 e ID-5100: canali, con le impostazioni

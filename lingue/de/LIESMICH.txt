@@ -1,6 +1,6 @@
 IU0VYT FLASH - KANÄLE, RELAIS UND FIRMWARE VON FUNKGERÄTEN
 ==========================================================
-Version 4.53.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
+Version 4.54.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
 Sprachen.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
@@ -11,6 +11,20 @@ Dies ist die deutsche Übersetzung von LEGGIMI.txt (das italienische Original is
 maßgebliche Text). Die Neuerungen früherer Versionen stehen im italienischen
 CHANGELOG.txt im Hauptordner (CHANGELOG.txt hier enthält den übersetzten Eintrag
 4.13).
+Neu in 4.54.0:
+- Yaesu-Mobilgeräte mit den CHIRP-Treibern: FT-2800M (200 Kanäle), FT-2900 / FT-1900
+  (200 Kanäle; eine einzige Karte für die Versionen R, E und mit erweitertem
+  Sendebereich: das Programm merkt sich die beim Lesen vom Funkgerät gemeldete Version
+  und verwendet sie beim Schreiben), FT-8100R (99 VHF- und 99 UHF-Kanäle), FT-90R (180
+  Kanäle), FTM-3200D und FTM-7250D (199 Kanäle, analoger Teil); das Klonen wird am
+  Funkgerät gestartet
+- Icom IC-2730A / IC-2730E und Wouxun KG-WV50 mit den CHIRP-Treibern: Kanäle des
+  Icom-Dualband-Mobilgeräts und des Wouxun-Handfunkgeräts (Namen mit bis zu 12 Zeichen,
+  auch auf Chinesisch)
+- Korrektur: mit der Firmware F4HWN Fusion 5.x (Quansheng UV-K1 und UV-K5 V3) führt das
+  Verschieben eines Kanals nicht mehr zu einem Programmfehler (Fehler seit 4.15
+  vorhanden)
+- Galerie: 784 Modelle von 62 Marken (734 mit Kanälen, 650 mit Einstellungen).
 Neu in 4.53.0:
 - Icom-Mobilgeräte mit den CHIRP-Treibern: IC-2100H, IC-2200H, IC-208H, IC-2720H,
   IC-2300H, IC-2820H, ID-800H, ID-4100 und ID-5100: Kanäle, dazu die Einstellungen des

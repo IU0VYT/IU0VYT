@@ -269,7 +269,7 @@ func (e *yaesuEmu) serve(p Port) error {
 		}
 	}
 	get := func(n int) ([]byte, error) {
-		if e.o.byteEcho && !e.noEcho {
+		if (e.o.byteEcho || e.o.ackLast) && !e.noEcho {
 			// FT-50: ogni byte torna indietro appena arriva
 			var out []byte
 			for len(out) < n {
@@ -302,7 +302,7 @@ func (e *yaesuEmu) serve(p Port) error {
 		for k, n := range lens {
 			p.Write(src[pos : pos+n])
 			pos += n
-			if k == len(lens)-1 {
+			if k == len(lens)-1 && !e.o.ackLast {
 				break
 			}
 			b, err := get(1)
@@ -356,8 +356,13 @@ func (e *yaesuEmu) serve(p Port) error {
 	copy(e.img, buf)
 	e.writes++
 	e.mu.Unlock()
+	if e.o.ackLast {
+		p.Write([]byte{0x06})
+	}
 	return nil
 }
+
+func (f ft81Fam) emu(m *genModel, img []byte) genEmu { return newYaesuEmu(ft81Clone, img) } // 4.54
 
 func (f vxFam) emu(m *genModel, img []byte) genEmu { return newYaesuEmu(f.opt(m).clone, img) }
 
@@ -480,4 +485,273 @@ func (vx150Fam) emu(m *genModel, img []byte) genEmu {
 	// di prova di CHIRP non lo è: CHIRP in lettura non la controlla)
 	mem[o.size-1] = ftxSum(mem)
 	return &ftxEmu{o: o, img: mem}
+}
+
+// ---------------------------------------------------------------- FT-2800M (4.54)
+
+// ft28Emu: Yaesu FT-2800M. Se entro un secondo e mezzo non arriva nulla è la
+// radio a inviare (blocco del sottotipo, poi 240 blocchi da 38 byte, ognuno dopo
+// la conferma); altrimenti riceve. Ogni byte ricevuto torna indietro come eco.
+type ft28Emu struct {
+	mu   sync.Mutex
+	img  []byte
+	id   []byte // blocco del sottotipo che la radio dichiara
+	gotI []byte // blocco del sottotipo ricevuto in scrittura
+	done bool   // chiusura ricevuta
+}
+
+func (f ft28Fam) emu(m *genModel, img []byte) genEmu {
+	mem := make([]byte, ft28Size)
+	copy(mem, img)
+	return &ft28Emu{img: mem, id: ft28Known[0]}
+}
+
+func (e *ft28Emu) image() []byte {
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	return append([]byte{}, e.img...)
+}
+
+func (e *ft28Emu) serve(p Port) error {
+	get := func(n int) ([]byte, error) {
+		var out []byte
+		for len(out) < n {
+			b, err := emuRead(p, 1)
+			if err != nil {
+				return nil, err
+			}
+			p.Write(b)
+			out = append(out, b[0])
+		}
+		return out, nil
+	}
+	ack := func() error {
+		b, err := get(3)
+		if err != nil {
+			return err
+		}
+		if string(b) != string(ft28Ack) {
+			return fmt.Errorf("attesa la conferma, ricevuto % X", b)
+		}
+		return nil
+	}
+	first := make([]byte, 1)
+	if err := p.ReadFull(context.Background(), first, 1500*time.Millisecond); err != nil {
+		if err != errTimeout {
+			return nil
+		}
+		// invio
+		src := e.image()
+		p.Write(e.id)
+		if err := ack(); err != nil {
+			return err
+		}
+		for blk := 0; blk < ft28Size/32; blk++ {
+			d := append([]byte{0x0C, 0x03, 0x00, 0x00, byte(blk)}, src[blk*32:blk*32+32]...)
+			p.Write(append(d, ft28Sum(d)))
+			if err := ack(); err != nil {
+				return err
+			}
+		}
+		p.Write(ft28Trailer)
+		return nil
+	}
+	// ricezione
+	p.Write(first)
+	rest, err := get(7)
+	if err != nil {
+		return err
+	}
+	id := append(first, rest...)
+	if !ft28IDOK(id) {
+		return fmt.Errorf("blocco del sottotipo non valido: % X", id)
+	}
+	e.mu.Lock()
+	e.gotI = id
+	e.mu.Unlock()
+	p.Write(ft28Ack)
+	for blk := 0; ; blk++ {
+		h, err := get(2)
+		if err != nil {
+			return err
+		}
+		if h[1] == 0x02 { // chiusura
+			t, err := get(6)
+			if err != nil {
+				return err
+			}
+			if string(append(h, t...)) != string(ft28Trailer) {
+				return fmt.Errorf("chiusura non valida")
+			}
+			e.mu.Lock()
+			e.done = true
+			e.mu.Unlock()
+			return nil
+		}
+		b, err := get(36)
+		if err != nil {
+			return err
+		}
+		d := append(h, b...)
+		if d[0] != 0x0C || d[1] != 0x03 || int(d[4]) != blk || blk >= ft28Size/32 || ft28Sum(d[:37]) != d[37] {
+			return fmt.Errorf("blocco %d non valido", blk)
+		}
+		e.mu.Lock()
+		copy(e.img[blk*32:], d[5:37])
+		e.mu.Unlock()
+		p.Write(ft28Ack)
+	}
+}
+
+// ---------------------------------------------------------------- FT-2900 / FT-1900 (4.54)
+
+// ft29Emu: Yaesu FT-2900 / FT-1900. Se entro un secondo e mezzo non arriva
+// nulla è la radio a inviare (blocco della versione, conferma, 8000 byte e la
+// somma); altrimenti riceve. Ogni byte ricevuto torna indietro come eco.
+type ft29Emu struct {
+	mu   sync.Mutex
+	img  []byte
+	id   []byte // blocco della versione della radio (accetta solo il suo)
+	done bool   // scrittura completa, con la somma giusta
+}
+
+func (f ft29Fam) emu(m *genModel, img []byte) genEmu {
+	mem := make([]byte, ft29Size)
+	copy(mem, img)
+	return &ft29Emu{img: mem, id: ft29IDs[0]}
+}
+
+func (e *ft29Emu) image() []byte {
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	return append([]byte{}, e.img...)
+}
+
+func (e *ft29Emu) serve(p Port) error {
+	get := func(n int) ([]byte, error) {
+		var out []byte
+		for len(out) < n {
+			b, err := emuRead(p, 1)
+			if err != nil {
+				return nil, err
+			}
+			p.Write(b)
+			out = append(out, b[0])
+		}
+		return out, nil
+	}
+	first := make([]byte, 1)
+	if err := p.ReadFull(context.Background(), first, 1500*time.Millisecond); err != nil {
+		if err != errTimeout {
+			return nil
+		}
+		src := e.image()
+		p.Write(e.id)
+		if b, err := get(1); err != nil || b[0] != 0x06 {
+			return fmt.Errorf("attesa la conferma")
+		}
+		p.Write(src)
+		p.Write([]byte{ft28Sum(e.id) + ft28Sum(src)})
+		return nil
+	}
+	p.Write(first)
+	rest, err := get(9)
+	if err != nil {
+		return err
+	}
+	if id := append(first, rest...); string(id) != string(e.id) {
+		return nil // un'altra versione: la radio non conferma
+	}
+	p.Write([]byte{0x06})
+	buf, err := get(ft29Size + 1)
+	if err != nil {
+		return err
+	}
+	if buf[ft29Size] != ft28Sum(e.id)+ft28Sum(buf[:ft29Size]) {
+		return fmt.Errorf("somma di controllo errata")
+	}
+	e.mu.Lock()
+	copy(e.img, buf[:ft29Size])
+	e.done = true
+	e.mu.Unlock()
+	return nil
+}
+
+// ---------------------------------------------------------------- FT-90R (4.54)
+
+// ft90Emu: Yaesu FT-90R. Se entro un secondo e mezzo non arriva nulla è la radio
+// a inviare (21 blocchi: numero, dati, somma; ognuno aspetta la conferma);
+// altrimenti riceve. Ogni byte ricevuto torna indietro come eco.
+type ft90Emu struct {
+	mu     sync.Mutex
+	img    []byte
+	writes int
+}
+
+func (f ft90Fam) emu(m *genModel, img []byte) genEmu {
+	mem := make([]byte, ft90Size)
+	copy(mem, img)
+	return &ft90Emu{img: mem}
+}
+
+func (e *ft90Emu) image() []byte {
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	return append([]byte{}, e.img...)
+}
+
+func (e *ft90Emu) serve(p Port) error {
+	get := func(n int) ([]byte, error) {
+		var out []byte
+		for len(out) < n {
+			b, err := emuRead(p, 1)
+			if err != nil {
+				return nil, err
+			}
+			p.Write(b)
+			out = append(out, b[0])
+		}
+		return out, nil
+	}
+	first := make([]byte, 1)
+	if err := p.ReadFull(context.Background(), first, 1500*time.Millisecond); err != nil {
+		if err != errTimeout {
+			return nil
+		}
+		src, pos := e.image(), 0
+		for k, n := range ft90Blocks {
+			d := append([]byte{byte(k)}, src[pos:pos+n]...)
+			p.Write(append(d, ft28Sum(src[pos:pos+n])))
+			pos += n
+			if b, err := get(1); err != nil || b[0] != 0x06 {
+				return fmt.Errorf("attesa la conferma del blocco %d", k)
+			}
+		}
+		return nil
+	}
+	p.Write(first)
+	buf := make([]byte, 0, ft90Size)
+	for k, n := range ft90Blocks {
+		num := first
+		if k > 0 {
+			var err error
+			if num, err = get(1); err != nil {
+				return err
+			}
+		}
+		d, err := get(n + 1)
+		if err != nil {
+			return err
+		}
+		if int(num[0]) != k || ft28Sum(d[:n]) != d[n] {
+			return fmt.Errorf("blocco %d non valido", k)
+		}
+		buf = append(buf, d[:n]...)
+		p.Write([]byte{0x06})
+	}
+	e.mu.Lock()
+	copy(e.img, buf)
+	e.writes++
+	e.mu.Unlock()
+	return nil
 }

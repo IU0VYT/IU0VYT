@@ -3,6 +3,22 @@ IU0VYT FLASH - REGISTRO DELLE MODIFICHE
 Copyright (C) 2026 Daniele "IU0VYT" Bonifazi - GNU GPL v3 o successiva
 
 
+4.54.0 (08/12/2026)
+-------------------
+- Veicolari Yaesu con i driver di CHIRP: FT-2800M (200 canali), FT-2900 /
+  FT-1900 (200 canali; una sola scheda per le versioni R, E e con la
+  trasmissione estesa: il programma ricorda la versione dichiarata dalla radio
+  in lettura e la usa in scrittura), FT-8100R (99 canali VHF e 99 UHF), FT-90R
+  (180 canali), FTM-3200D e FTM-7250D (199 canali, parte analogica); la copia
+  parte dalla radio
+- Icom IC-2730A / IC-2730E e Wouxun KG-WV50 con i driver di CHIRP: canali
+  della veicolare bibanda Icom e del palmare Wouxun (nomi fino a 12 caratteri,
+  anche in cinese)
+- Correzione: con il firmware F4HWN Fusion 5.x (Quansheng UV-K1 e UV-K5 V3)
+  spostare un canale non causa più un errore del programma (difetto presente
+  dalla 4.15)
+- Galleria: 784 modelli di 62 marche (734 con canali, 650 con impostazioni).
+
 4.53.0 (07/12/2026)
 -------------------
 - Veicolari Icom con i driver di CHIRP: IC-2100H, IC-2200H, IC-208H, IC-2720H,

@@ -492,7 +492,7 @@ func (a *App) runGenCable(ctx context.Context, j *cableJob, m *genModel, req *ca
 	var note string
 	err := writeAfterBackup(ctx, j, verifyPlanFor(m.Fam), req.Backup, func(prog func(int, int, string)) error {
 		var e error
-		note, e = m.Fam.Upload(withProgPw(context.Background(), req.Password), m, req.Port, payload, prog)
+		note, e = m.Fam.Upload(withImgMeta(withProgPw(context.Background(), req.Password), meta), m, req.Port, payload, prog)
 		return e
 	})
 	if note != "" {

@@ -7,6 +7,21 @@ complet des versions précédentes (1.0 - 4.12) se trouve dans l'original italie
 CHANGELOG.txt, dans le dossier principal du paquet ; les principales nouveautés de
 chaque version sont aussi résumées dans LISEZMOI.txt.
 
+4.54.0 (08/12/2026)
+-------------------
+- Mobiles Yaesu avec les pilotes de CHIRP : FT-2800M (200 canaux), FT-2900 / FT-1900
+  (200 canaux ; une seule fiche pour les versions R, E et à émission étendue : le
+  programme retient la version déclarée par la radio à la lecture et l'utilise à
+  l'écriture), FT-8100R (99 canaux VHF et 99 UHF), FT-90R (180 canaux), FTM-3200D et
+  FTM-7250D (199 canaux, partie analogique) ; la copie part de la radio
+- Icom IC-2730A / IC-2730E et Wouxun KG-WV50 avec les pilotes de CHIRP : canaux du
+  mobile bibande Icom et du portatif Wouxun (noms jusqu'à 12 caractères, également en
+  chinois)
+- Correction : avec le firmware F4HWN Fusion 5.x (Quansheng UV-K1 et UV-K5 V3),
+  déplacer un canal ne provoque plus d'erreur du programme (défaut présent depuis la
+  4.15)
+- Galerie : 784 modèles de 62 marques (734 avec canaux, 650 avec réglages).
+
 4.53.0 (07/12/2026)
 -------------------
 - Mobiles Icom avec les pilotes de CHIRP : IC-2100H, IC-2200H, IC-208H, IC-2720H,

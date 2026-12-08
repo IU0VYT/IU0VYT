@@ -1,6 +1,6 @@
 IU0VYT FLASH - SALURAN, PENGULANG DAN PERISIAN TEGAR RADIO PEMANCAR-PENERIMA
 ===========================================================================
-Versi 4.53.0 - satu fail boleh laku sahaja, tanpa pemasangan, antara muka dalam 13 bahasa.
+Versi 4.54.0 - satu fail boleh laku sahaja, tanpa pemasangan, antara muka dalam 13 bahasa.
 Pengarang: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Laman web: https://iu0vyt.github.io/IU0VYT/
 Kod sumber dan keluaran: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,19 @@ SEBARANG JAMINAN): lihat LICENSE.txt dan AUTHORS_AND_LICENSES.txt.
 Ini ialah terjemahan bahasa Melayu bagi LEGGIMI.txt (teks asal bahasa Itali ialah teks
 rujukan). Berita versi terdahulu ada dalam CHANGELOG.txt bahasa Itali dalam folder
 utama (CHANGELOG.txt di sini mengandungi entri 4.14 yang diterjemahkan).
+Baharu dalam 4.54.0:
+- Radio kenderaan Yaesu dengan pemacu CHIRP: FT-2800M (200 saluran), FT-2900 / FT-1900
+  (200 saluran; satu kad sahaja untuk versi R, E dan versi pemancaran diperluas:
+  program mengingati versi yang diisytiharkan oleh radio semasa membaca dan
+  menggunakannya semasa menulis), FT-8100R (99 saluran VHF dan 99 UHF), FT-90R (180
+  saluran), FTM-3200D dan FTM-7250D (199 saluran, bahagian analog); klon dimulakan dari
+  radio
+- Icom IC-2730A / IC-2730E dan Wouxun KG-WV50 dengan pemacu CHIRP: saluran radio
+  kenderaan dwijalur Icom dan radio genggam Wouxun (nama sehingga 12 aksara, juga dalam
+  bahasa Cina)
+- Pembetulan: dengan perisian tegar F4HWN Fusion 5.x (Quansheng UV-K1 dan UV-K5 V3)
+  mengalihkan saluran tidak lagi menyebabkan ralat program (kecacatan wujud sejak 4.15)
+- Galeri: 784 model daripada 62 jenama (734 dengan saluran, 650 dengan tetapan).
 Baharu dalam 4.53.0:
 - Radio kenderaan Icom dengan pemacu CHIRP: IC-2100H, IC-2200H, IC-208H, IC-2720H,
   IC-2300H, IC-2820H, ID-800H, ID-4100 dan ID-5100: saluran, serta tetapan IC-2300H dan

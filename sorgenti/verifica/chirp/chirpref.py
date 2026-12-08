@@ -192,7 +192,8 @@ def zoned(r):
 
 # 4.52: Leixen / Jetstream a due banchi (leixen.py): banco A e banco B, 99 canali l'uno
 FIXED_SUBS = ("ICW32ARadio", "ICW32ERadio", "JetstreamJT270MHRadio", "VV898SDualBank", "VV898EDualBank",
-              "FT8800Radio")  # 4.52: Yaesu FT-8800, lato sinistro e lato destro, 512 canali l'uno
+              "FT8800Radio",  # 4.52: Yaesu FT-8800, lato sinistro e lato destro, 512 canali l'uno
+              "FT8100Radio")  # 4.54: Yaesu FT-8100, banda VHF e banda UHF, 99 canali l'una
 
 
 VX1_SIZES = (80, 170, 10)

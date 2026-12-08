@@ -809,3 +809,21 @@ func progPw(ctx context.Context) string {
 	pw, _ := ctx.Value(progPwKey{}).(string)
 	return pw
 }
+
+// imgMetaKey, withImgMeta, imgMeta (4.54): i metadati del file aperto (o della
+// lettura appena fatta) viaggiano nel contesto fino alla scrittura. Li usa la
+// Yaesu FT-2800M, che in scrittura vuole indietro il blocco del sottotipo
+// dichiarato in lettura.
+type imgMetaKey struct{}
+
+func withImgMeta(ctx context.Context, meta map[string]interface{}) context.Context {
+	if len(meta) == 0 {
+		return ctx
+	}
+	return context.WithValue(ctx, imgMetaKey{}, meta)
+}
+
+func imgMeta(ctx context.Context) map[string]interface{} {
+	meta, _ := ctx.Value(imgMetaKey{}).(map[string]interface{})
+	return meta
+}

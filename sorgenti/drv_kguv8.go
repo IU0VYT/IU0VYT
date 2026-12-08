@@ -24,6 +24,8 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	"golang.org/x/text/encoding/simplifiedchinese"
 )
 
 type wx8Fam struct{}
@@ -40,6 +42,91 @@ type wx8Opt struct {
 	scrReset bool   // scrambler e compander azzerati a ogni scrittura (KG-UV8D Plus, KG-UV8E)
 	format   string // per la verifica della mappa
 	ident    func(img []byte) bool
+	// 4.54, KG-WV50 (kgwv50.py di CHIRP): il canale 1 sta nella posizione 0, i
+	// nomi sono in GBK e occupano tutti i 12 byte, il bit della larghezza vale
+	// «stretta», si legge a blocchi di 32 byte e si scrive solo la zona
+	// 0x0900-0x7A60 (sopra la radio risponde con un errore), prima di ogni
+	// pacchetto si scarta quello che è rimasto nella porta
+	idx0    bool
+	gbk     bool
+	nfmBit  bool
+	block   int // byte per blocco (0 = 64)
+	wrFrom  int
+	wrTo    int // 0 = tutta la memoria
+	flushIn bool
+}
+
+// wx8WV50Fmt: canali e nomi uno dopo l'altro, senza byte di riserva nei nomi
+const wx8WV50Fmt = `
+struct channel {
+    u32     rxfreq;
+    u32     txfreq;
+    u16     rxtone;
+    u16     txtone;
+    u8      scrambler:4,
+            unknown12:2,
+            power:1,
+            unknown12b:1;
+    u8      unknown13:2,
+            scan_add:1,
+            unknown13b:1,
+            compander:1,
+            mute_mode:2,
+            iswide:1;
+    u16     padding;
+};
+#seekto 0x0900;
+struct channel memory[1000];
+struct {
+    char    name[12];
+} names[1000];
+#seekto 0x7670;
+u8          valid[1000];
+`
+
+// gbkDec / gbkEnc (4.54): nomi in GBK come bytes.decode("gbk", "replace") e
+// str.encode("gbk", "replace") di Python; in scrittura un nome non si taglia
+// mai a metà di un carattere di due byte
+func gbkDec(b []byte) string {
+	s, err := simplifiedchinese.GBK.NewDecoder().Bytes(b)
+	if err != nil {
+		return asciiName(string(b))
+	}
+	return string(s)
+}
+
+func gbkEnc(s string, max int) []byte {
+	enc := simplifiedchinese.GBK.NewEncoder()
+	var out []byte
+	for _, r := range s {
+		b := []byte{byte(r)}
+		if r >= 0x80 {
+			var err error
+			if b, err = enc.Bytes([]byte(string(r))); err != nil || len(b) == 0 {
+				b = []byte{'?'}
+			}
+		}
+		if len(out)+len(b) > max {
+			break
+		}
+		out = append(out, b...)
+	}
+	return out
+}
+
+func (o *wx8Opt) blk() int {
+	if o.block > 0 {
+		return o.block
+	}
+	return 64
+}
+
+// at: posizione nella memoria del canale i (da 0)
+func (o *wx8Opt) at(i int) int {
+	if o.idx0 {
+		return i
+	}
+	return i + 1
 }
 
 const wx8MemFmt = `
@@ -98,6 +185,18 @@ func init() {
 		mk("wx-kguv8dplus", "KG-UV8D Plus", "KGUV8DPlusRadio", &wx8Opt{start: 0x7A, enc: true, model: "KG-UV8D", tBase: 0x4000, tPol: 0x2000,
 			validOff: 0x7670, nameRec: 12, scrReset: true, format: fmt.Sprintf(wx8MemFmt, "scrambler:4,\n            unknown1:2,", "unknown4:1,\n            compander:1,", "u8    unknown[4];", 0x7670),
 			ident: func(img []byte) bool { return bytes.Contains(wx8Lower(img), []byte("kguv8dplus")) }}),
+		// 4.54: KG-WV50 (palmare con rete 4G; la parte analogica è una KG-UV8E)
+		func() *genModel {
+			g := mk("wx-kgwv50", "KG-WV50", "KGWV50Radio", &wx8Opt{start: 0x78, enc: true, model: "KG-UV8D-A", tBase: 0x2800, tPol: 0x8000,
+				validOff: 0x7670, nameRec: 12, scrReset: true, format: wx8WV50Fmt, idx0: true, gbk: true, nfmBit: true,
+				block: 32, wrFrom: 0x0900, wrTo: 0x7A60, flushIn: true,
+				ident: func(img []byte) bool { return false }})
+			g.NameMax, g.Charset, g.Fam = 12, "", wv50Fam{}
+			g.Powers = []genPower{{"Bassa 1 W", 1, 2}, {"Alta 2,5 W", 2.5, 0}}
+			g.Bands = []band{{136000000, 175000000}, {350000000, 480000000}}
+			g.Notes = "Accendi la radio con il cavo collegato (19200 baud). 999 canali con nomi di 12 caratteri. Driver di CHIRP (sperimentale)."
+			return g
+		}(),
 		mk("wx-kguv8e", "KG-UV8E", "KGUV8ERadio", &wx8Opt{start: 0x7B, enc: true, model: "KG-UV8D-A", tBase: 0x2800, tPol: 0x8000,
 			validOff: 0x7670, nameRec: 12, scrReset: true, format: fmt.Sprintf(wx8MemFmt, "scrambler:4,\n            unknown1:2,", "unknown4:1,\n            compander:1,", "u8    unknown[4];", 0x7670),
 			ident: func(img []byte) bool { return bytes.Contains(wx8Lower(img), []byte("kguv8e")) }}),
@@ -106,15 +205,22 @@ func init() {
 
 func wx8o(m *genModel) *wx8Opt { return m.Opt.(*wx8Opt) }
 
+// wv50Fam (4.54): KG-WV50. La stessa famiglia; in «Identifica» si prova dopo
+// tutte le altre radio (ha un saluto suo: le altre ricerche restano com'erano)
+type wv50Fam struct{ wx8Fam }
+
+func (wv50Fam) identLast() {}
+
 func (wx8Fam) mem(m *genModel) *bwEl      { return bwMust(wx8o(m).format) }
 func (f wx8Fam) layout(m *genModel) *bwEl { return f.mem(m) }
 func (f wx8Fam) recs(m *genModel, i int) (*bwEl, *bwEl) {
 	b := f.mem(m)
-	return b.F("memory").I(i + 1), b.F("names").I(i + 1)
+	k := wx8o(m).at(i)
+	return b.F("memory").I(k), b.F("names").I(k)
 }
 func (f wx8Fam) Rec(m *genModel, img []byte, i int) []byte {
 	r, n := f.recs(m, i)
-	return append(append(append([]byte{}, r.Raw(img)...), n.Raw(img)...), img[wx8o(m).validOff+i+1])
+	return append(append(append([]byte{}, r.Raw(img)...), n.Raw(img)...), img[wx8o(m).validOff+wx8o(m).at(i)])
 }
 func (f wx8Fam) PutRec(m *genModel, img []byte, i int, raw []byte) {
 	r, n := f.recs(m, i)
@@ -122,7 +228,7 @@ func (f wx8Fam) PutRec(m *genModel, img []byte, i int, raw []byte) {
 	r.SetRaw(img, raw[:16])
 	if len(raw) >= 16+nl+1 {
 		n.SetRaw(img, raw[16:16+nl])
-		img[wx8o(m).validOff+i+1] = raw[16+nl]
+		img[wx8o(m).validOff+wx8o(m).at(i)] = raw[16+nl]
 	}
 }
 func (f wx8Fam) Match(m *genModel, img []byte) bool { return len(img) == 0x8000 && wx8o(m).ident(img) }
@@ -158,7 +264,7 @@ func wx8ToneDec(v, base, pol int64) string {
 
 func (f wx8Fam) Get(m *genModel, img []byte, i int) *Chan {
 	o := wx8o(m)
-	if int(img[o.validOff+i+1]) != wx8Valid {
+	if int(img[o.validOff+o.at(i)]) != wx8Valid {
 		return nil
 	}
 	r, n := f.recs(m, i)
@@ -175,6 +281,10 @@ func (f wx8Fam) Get(m *genModel, img []byte, i int) *Chan {
 		}
 	}
 	c.Name = strings.TrimRight(string(nm), " \t\n\r\x0b\x0c")
+	if o.gbk {
+		raw, _, _ := bytes.Cut(n.F("name").Raw(img), []byte{0})
+		c.Name = strings.TrimRight(gbkDec(raw), " \t\n\r\x0b\x0c")
+	}
 	c.TxTone = wx8ToneDec(r.F("txtone").Int(img), o.tBase, o.tPol)
 	c.RxTone = wx8ToneDec(r.F("rxtone").Int(img), o.tBase, o.tPol)
 	c.Scan = r.F("scan_add").Int(img) > 0
@@ -183,7 +293,7 @@ func (f wx8Fam) Get(m *genModel, img []byte, i int) *Chan {
 	} else {
 		c.Power = 2
 	}
-	c.Narrow = r.F("iswide").Int(img) == 0
+	c.Narrow = (r.F("iswide").Int(img) == 0) != o.nfmBit
 	return c
 }
 
@@ -192,7 +302,7 @@ func (f wx8Fam) Set(m *genModel, img []byte, i int, c *Chan) error {
 	r, n := f.recs(m, i)
 	if c == nil {
 		r.Fill(img, 0)
-		img[o.validOff+i+1] = 0
+		img[o.validOff+o.at(i)] = 0
 		n.Fill(img, 0)
 		return nil
 	}
@@ -211,7 +321,7 @@ func (f wx8Fam) Set(m *genModel, img []byte, i int, c *Chan) error {
 		r.F("txfreq").SetInt(img, c.Tx/10)
 	}
 	r.F("scan_add").SetBool(img, c.Scan)
-	r.F("iswide").SetBool(img, !c.Narrow)
+	r.F("iswide").SetBool(img, c.Narrow == o.nfmBit)
 	r.F("rxtone").SetInt(img, wx8ToneEnc(rt, o.tBase, o.tPol, o.tInit))
 	r.F("txtone").SetInt(img, wx8ToneEnc(tt, o.tBase, o.tPol, o.tInit))
 	if o.scrReset {
@@ -228,7 +338,10 @@ func (f wx8Fam) Set(m *genModel, img []byte, i int, c *Chan) error {
 		}
 		img[nm.Off+k] = v
 	}
-	img[o.validOff+i+1] = wx8Valid
+	if o.gbk {
+		nm.SetRaw(img, append(gbkEnc(c.Name, nm.ByteLen()), make([]byte, nm.ByteLen())...)[:nm.ByteLen()])
+	}
+	img[o.validOff+o.at(i)] = wx8Valid
 	return nil
 }
 
@@ -273,6 +386,11 @@ func sum8(b []byte) byte {
 }
 
 func (s *rawSess) wx8Write(o *wx8Opt, cmd byte, payload []byte) error {
+	if o.flushIn {
+		// KG-WV50: la radio scarta il primo pacchetto dopo l'apertura della porta
+		// e un trasferimento fallito può lasciare byte in coda (come CHIRP)
+		_ = s.p.Purge()
+	}
 	h := []byte{o.start, cmd, 0xFF, byte(len(payload))}
 	cs := sum8(append(append([]byte{}, h[1:]...), payload...))
 	body := append(append([]byte{}, payload...), cs)
@@ -356,22 +474,23 @@ func (f wx8Fam) dl(ctx context.Context, m *genModel, o *wx8Opt, port string, pro
 		return nil, "", genFail("Identificazione", err)
 	}
 	var data []byte
-	for a := 0; a < 0x8000; a += 64 {
+	bl := o.blk()
+	for a := 0; a < 0x8000; a += bl {
 		if ctx.Err() != nil {
 			return nil, "", errCancelled
 		}
 		prog(a, 0x8000, "Lettura…")
-		if err := s.wx8Write(o, wx8CmdRd, []byte{byte(a >> 8), byte(a), 64}); err != nil {
+		if err := s.wx8Write(o, wx8CmdRd, []byte{byte(a >> 8), byte(a), byte(bl)}); err != nil {
 			return nil, "", err
 		}
 		resp, ok, err := s.wx8Read(o)
 		if err != nil {
 			return nil, "", err
 		}
-		if !ok || len(resp) < 2+64 {
+		if !ok || len(resp) < 2+bl {
 			return nil, "", rErr("errore di trasmissione leggendo il blocco 0x%04X", a)
 		}
-		data = append(data, resp[2:2+64]...)
+		data = append(data, resp[2:2+bl]...)
 	}
 	_ = s.wx8Write(o, wx8CmdEnd, nil)
 	prog(0x8000, 0x8000, "Lettura completata")
@@ -392,9 +511,13 @@ func (f wx8Fam) Upload(ctx context.Context, m *genModel, port string, img []byte
 	if err := s.wx8Ident(m); err != nil {
 		return "", genFail("Identificazione", err)
 	}
-	for a := 0; a < 0x8000; a += 64 {
-		prog(a, 0x8000, "Scrittura…")
-		if err := s.wx8Write(o, wx8CmdWr, append([]byte{byte(a >> 8), byte(a)}, img[a:a+64]...)); err != nil {
+	from, to, bl := o.wrFrom, 0x8000, o.blk()
+	if o.wrTo > 0 {
+		to = o.wrTo
+	}
+	for a := from; a < to; a += bl {
+		prog(a-from, to-from, "Scrittura…")
+		if err := s.wx8Write(o, wx8CmdWr, append([]byte{byte(a >> 8), byte(a)}, img[a:a+bl]...)); err != nil {
 			return "", err
 		}
 		resp, ok, err := s.wx8Read(o)

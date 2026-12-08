@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANAIS, REPETIDORES E FIRMWARE DOS RÁDIOS TRANSCETORES
 =====================================================================
-Versão 4.53.0 - um só ficheiro executável, sem instalação, interface em 13 línguas.
+Versão 4.54.0 - um só ficheiro executável, sem instalação, interface em 13 línguas.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sítio web: https://iu0vyt.github.io/IU0VYT/
 Código-fonte e versões: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,17 @@ QUALQUER GARANTIA): ver LICENSE.txt e AUTORES_E_LICENCAS.txt.
 Esta é a tradução portuguesa de LEGGIMI.txt (o original italiano é o texto de
 referência). As novidades das versões anteriores estão no CHANGELOG.txt italiano da
 pasta principal (CHANGELOG.txt aqui contém a entrada 4.13 traduzida).
+Novidades da 4.54.0:
+- Móveis Yaesu com os controladores do CHIRP: FT-2800M (200 canais), FT-2900 / FT-1900
+  (200 canais; uma só ficha para as versões R, E e com transmissão alargada: o programa
+  memoriza a versão declarada pelo rádio na leitura e usa-a na escrita), FT-8100R (99
+  canais VHF e 99 UHF), FT-90R (180 canais), FTM-3200D e FTM-7250D (199 canais, parte
+  analógica); a cópia parte do rádio
+- Icom IC-2730A / IC-2730E e Wouxun KG-WV50 com os controladores do CHIRP: canais do
+  móvel bibanda Icom e do portátil Wouxun (nomes até 12 caracteres, também em chinês)
+- Correção: com o firmware F4HWN Fusion 5.x (Quansheng UV-K1 e UV-K5 V3) mover um canal
+  já não provoca um erro do programa (defeito presente desde a 4.15)
+- Galeria: 784 modelos de 62 marcas (734 com canais, 650 com definições).
 Novidades da 4.53.0:
 - Móveis Icom com os controladores do CHIRP: IC-2100H, IC-2200H, IC-208H, IC-2720H,
   IC-2300H, IC-2820H, ID-800H, ID-4100 e ID-5100: canais, com as definições do IC-2300H

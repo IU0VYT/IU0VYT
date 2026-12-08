@@ -122,6 +122,7 @@ var chirpTestImage = map[string]string{
 	"bt-mursv1": "BTECH_MURS-V1.img",
 	"bt-mursv2": "BTECH_MURS-V2.img",
 	// 4.15: immagini con la variante nel nome
+	"ys-ftm3200d": "Yaesu_FTM-3200D_R.img", "ys-ftm7250d": "Yaesu_FTM-7250D_R.img", // 4.54
 	"ys-ft1d": "Yaesu_FT-1D_R.img", "ys-ft2d": "Yaesu_FT2D_R.img", "ys-ft2dv2": "Yaesu_FT2D_R.img",
 	"ys-ft3d": "Yaesu_FT3D_R.img", "ys-ft5d": "Yaesu_FT5D_R.img",
 	"kw-thd74": "Kenwood_TH-D74_clone_mode.img", "kw-thd72": "Kenwood_TH-D72_clone_mode.img",

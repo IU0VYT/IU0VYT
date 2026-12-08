@@ -45,6 +45,9 @@ type icomOpt struct {
 	// 4.53 (ID-5100): altre dimensioni della memoria che la radio può mandare
 	// secondo la versione del firmware; la lettura restituisce i byte arrivati
 	sizes []int
+	// 4.54 (IC-2730E): la richiesta del modello porta l'identificativo della
+	// radio con l'ultimo byte a zero; a una richiesta di soli zeri non risponde
+	qmodel bool
 }
 
 // icomPack: dati di un blocco (indirizzo, lunghezza, dati, somma) come viaggiano
@@ -196,7 +199,11 @@ func (s *icomSess) frame(to time.Duration) (cmd byte, payload []byte, ok bool, e
 
 // ident: la radio dichiara il modello
 func (s *icomSess) ident(o *icomOpt) error {
-	if err := s.sendCmd(icomID, []byte{0, 0, 0, 0}); err != nil {
+	q := []byte{0, 0, 0, 0}
+	if o.qmodel {
+		q = []byte{o.model[0], o.model[1], o.model[2], 0}
+	}
+	if err := s.sendCmd(icomID, q); err != nil {
 		return err
 	}
 	cmd, p, ok, err := s.frame(2 * time.Second)

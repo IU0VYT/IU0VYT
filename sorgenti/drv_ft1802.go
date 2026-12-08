@@ -120,25 +120,35 @@ const ft18Chars = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ +-/?()?_"
 
 var ft18Pow = []genPower{{"Minima 5 W", 5, 3}, {"Bassa 10 W", 10, 2}, {"Media 25 W", 25, 1}, {"Alta 50 W", 50, 0}}
 
+// ft18How: come si avvia la copia (FT-1802M, FT-1500M e, dalla 4.54, FT-2900 / FT-1900)
+func ft18How(keys, send string) string {
+	return "Veicolare: la copia parte dalla radio. Spegnila, collega il cavo alla presa del microfono e accendila tenendo premuto " + keys +
+		". Per leggere: avvia la lettura qui e poi premi [MHz(SET)] sulla radio. Per scrivere: premi [D/MR(MW)] sulla radio (compare «--WAIT--») e poi avvia la scrittura qui. " + send +
+		"Il passo di sintonia dei canali si conserva. Driver di CHIRP, provato con una radio simulata: prima la sola lettura."
+}
+
+// yaesuMobHow (4.54): come si avvia la copia di una veicolare Yaesu, con i tasti
+// di ogni modello (una sola frase da tradurre per tutti)
+func yaesuMobHow(hold, send, recv, extra string) string {
+	return "Veicolare: la copia parte dalla radio. Spegnila, collega il cavo e accendila tenendo premuto " + hold +
+		". Per leggere: avvia la lettura qui e poi premi " + send + " sulla radio. Per scrivere: premi " + recv + " sulla radio e poi avvia la scrittura qui. " + extra +
+		"Driver di CHIRP, provato con una radio simulata: prima la sola lettura."
+}
+
 func init() {
-	how := func(keys, send string) string {
-		return "Veicolare: la copia parte dalla radio. Spegnila, collega il cavo alla presa del microfono e accendila tenendo premuto " + keys +
-			". Per leggere: avvia la lettura qui e poi premi [MHz(SET)] sulla radio. Per scrivere: premi [D/MR(MW)] sulla radio (compare «--WAIT--») e poi avvia la scrittura qui. " + send +
-			"Il passo di sintonia dei canali si conserva. Driver di CHIRP, provato con una radio simulata: prima la sola lettura."
-	}
 	genRegister(
 		&genModel{ID: "ys-ft1802", Vendor: "Yaesu", Model: "FT-1802M", RClass: "FT1802Radio", Name: "Yaesu FT-1802M",
 			Slots: 200, First: 0, NameMax: 6, Charset: "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ +-/?()_", Powers: ft18Pow,
 			Bands: []band{{137000000, 174000000}}, Narrow: true, HasScan: true, NoTxOff: true, DCS: dtcsCodes, Baud: 19200, Fam: ft18Fam{},
 			Opt: &ft18Opt{clone: &yaesuOpt{model: "AH023", size: 8011, head: 10, chunk: 8, sums: [][3]int{{0, 8009, 8010}},
 				send: "[MHz(SET)]", recv: "[D/MR(MW)] («--WAIT--»)"}},
-			Notes: yaesuNote(200, 6, 19200) + how("[LOW(A/N)]", "")},
+			Notes: yaesuNote(200, 6, 19200) + ft18How("[LOW(A/N)]", "")},
 		&genModel{ID: "ys-ft1500m", Vendor: "Yaesu", Model: "FT-1500M", RClass: "FT1500Radio", Name: "Yaesu FT-1500M",
 			Slots: 130, First: 0, NameMax: 6, Charset: "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ +-/?()_", Powers: ft18Pow,
 			Bands: []band{{137000000, 174000000}}, Narrow: true, HasScan: true, NoTxOff: true, Baud: 9600, Fam: ft18Fam{},
 			Opt: &ft18Opt{k15: true, clone: &yaesuOpt{model: "AH4N0", size: 3979, head: 10, blocks: []int{10, 16, 3953}, chunk: 8, sums: [][3]int{{0, 3977, 3978}},
 				send: "[MHz(SET)]", recv: "[D/MR(MW)] («--WAIT--»)"}},
-			Notes: yaesuNote(130, 6, 9600) + how("[MHz], [LOW] e [D/MR] insieme", icomNoDCS)},
+			Notes: yaesuNote(130, 6, 9600) + ft18How("[MHz], [LOW] e [D/MR] insieme", icomNoDCS)},
 	)
 }
 

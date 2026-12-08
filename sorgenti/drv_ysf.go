@@ -40,6 +40,13 @@ type ysfOpt struct {
 	ft70   bool // FT-70D: nome di 6 caratteri, nessun modo digitale noto
 	coded  bool // FT1D: i nomi sono scritti con i codici dei caratteri
 	vx8    bool // VX-8: solo analogica, senza banda stretta (vx8.py di CHIRP)
+	// ftm (4.54): veicolari FTM-3200D e FTM-7250D (ftm3200d.py e ftm7250d.py di
+	// CHIRP, sottoclassi di ft1d.py): 199 canali, nomi ASCII, nessun banco, solo
+	// FM larga / stretta (il modo digitale non è nel driver di CHIRP e resta
+	// com'è), potenza 1 bassa, 2 media, 3 alta, toni incrociati (9, 10, 11)
+	ftm bool
+	// nameBit: valore di charsetbits quando il canale ha un nome (FTM-3200D: 0x80)
+	nameBit int64
 }
 
 const ysfFlags = `
@@ -200,6 +207,17 @@ struct {
 } memory[900];
 `
 
+// ftmFormat (4.54): la mappa della FT1D con 199 canali (memnum di CHIRP)
+// (ft1d.MEM_FORMAT di CHIRP: senza banchi e senza VFO)
+var ftmFormat = ft1dFormat[:strings.Index(ft1dFormat, "#seekto 0x054A;")] + `#seekto 0x154A;
+struct {
+    u16 channel[100];
+} bank_members[24];
+struct flagslot flag[199];
+#seekto 0x2D4A;
+struct memslot memory[199];
+`
+
 // caratteri della FT1D nell'ordine dei codici
 // vx8Format: VX-8R, VX-8DR, VX-8GE (vx8.py di CHIRP). Banchi e VFO come nella
 // FT1D (che in CHIRP nasce da questo driver); cambiano gli indirizzi e il canale.
@@ -295,6 +313,25 @@ func init() {
 				send: "[BAND]", recv: "[MODE] («-WAIT-»)"}, format: vx8Format, coded: true, vx8: true},
 			Notes: yaesuNote(900, 16, 38400) + yaesuCloneHow("DATA", "[FW]", "[BAND]", "[MODE]") + ysfNote}
 	}
+	// 4.54: veicolari System Fusion. Differenza voluta da ftm7250d.py: CHIRP
+	// legge la potenza come 1 bassa, 2 media, 3 alta ma la scrive al contrario
+	// (3 − indice, copiato dalla FT1D dove l'elenco è rovesciato); qui si scrive
+	// come si legge, come nella FTM-3200D
+	ftmChars := "0123456789:>=<?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]_abcdefghijklmnopqrstuvwxyz%*+,-/$ "
+	ftm := func(id, model, rclass, name, ident string, lo, hi int64, pw []genPower, bit int64, jack, send string) *genModel {
+		return &genModel{ID: id, Vendor: "Yaesu", Model: model, Variant: "R", RClass: rclass, Name: name,
+			Slots: 199, First: 1, NameMax: 8, Charset: ftmChars, Powers: pw, Bands: []band{{lo, hi}}, Narrow: true, HasScan: true, NoTxOff: true,
+			DCS: dtcsCodes, Baud: 38400, Fam: ysfmFam{},
+			Opt: &ysfOpt{clone: &yaesuOpt{model: ident, size: 65227, head: 10, chunk: 32, sums: vx8Sums,
+				send: send, recv: "[MHz(SETUP)] («-WAIT-»)"}, format: ftmFormat, ftm: true, nameBit: bit},
+			Notes: yaesuNote(199, 8, 38400) + yaesuCloneHow(jack, "[MHz(SETUP)]", send, "[MHz(SETUP)]") + "Driver di CHIRP."}
+	}
+	genRegister(
+		ftm("ys-ftm3200d", "FTM-3200D", "FTM3200Radio", "Yaesu FTM-3200DR / FTM-3200DE", "AH52N", 136000000, 174000000,
+			[]genPower{{"Bassa 5 W", 5, 2}, {"Media 30 W", 30, 1}, {"Alta 65 W", 65, 0}}, 0x80, "DATA", "[REV(DW)]"),
+		ftm("ys-ftm7250d", "FTM-7250D", "FTM7250Radio", "Yaesu FTM-7250DR / FTM-7250DE", "AH75M", 108000000, 580000000,
+			[]genPower{{"Bassa 5 W", 5, 2}, {"Media 25 W", 25, 1}, {"Alta 50 W", 50, 0}}, 0, "MIC", "[GM(AMS)]"),
+	)
 	genRegister(
 		vx8("ys-vx8r", "VX-8R", "VX8Radio", "AH029"),
 		vx8("ys-vx8dr", "VX-8DR", "VX8DRadio", "AH29D"),
@@ -350,6 +387,22 @@ func (f ysfFam) chirpInvalid(m *genModel, c *Chan) bool {
 	return !f.toneOK(t, r)
 }
 
+// ysfmFam (4.54): veicolari FTM-3200D e FTM-7250D. La stessa famiglia, con in
+// più i toni incrociati (DCS solo in trasmissione, subtono / DCS, DCS / subtono)
+type ysfmFam struct{ ysfFam }
+
+func (ysfmFam) toneOK(t, r genTone) bool { return ft60Tmode(t, r) >= 0 }
+
+// chirpInvalid: combinazioni che la radio non ha, più quella che CHIRP scrive
+// in modo diverso (DCS in trasmissione con subtono in ricezione: CHIRP non
+// scrive il subtono)
+func (f ysfmFam) chirpInvalid(m *genModel, c *Chan) bool {
+	t, _ := genToneParse(c.TxTone)
+	r, _ := genToneParse(c.RxTone)
+	k := ft60Tmode(t, r)
+	return k < 0 || k == 7
+}
+
 func (f ysfFam) duplex(img []byte, r *bwEl) (tx int64, kept int64) {
 	rx := yaesuRound(r.F("freq").Int(img) * 1000)
 	kept = r.F("offset").Int(img) * 1000
@@ -383,7 +436,7 @@ func (f ysfFam) Get(m *genModel, img []byte, i int) *Chan {
 		dcs = fmt.Sprintf("D%03dN", dtcsCodes[k])
 	}
 	mode := r.F("mode").Int(img)
-	if !o.ft70 && !o.vx8 {
+	if !o.ft70 && !o.vx8 && !o.ftm {
 		c.Dig = mode == 0 && r.F("digmode").Int(img) != 0
 	}
 	if !c.Dig {
@@ -394,14 +447,35 @@ func (f ysfFam) Get(m *genModel, img []byte, i int) *Chan {
 			c.TxTone, c.RxTone = tone, tone
 		case 3:
 			c.TxTone, c.RxTone = dcs, dcs
+		case 9:
+			if o.ftm {
+				c.TxTone = dcs
+			}
+		case 10:
+			if o.ftm {
+				c.TxTone, c.RxTone = tone, dcs
+			}
+		case 11:
+			if o.ftm {
+				c.TxTone, c.RxTone = dcs, tone
+			}
 		}
 	}
 	p := int(3 - r.F("power").Int(img))
+	if o.ftm {
+		// 1 bassa, 2 media, 3 alta; 0 come CHIRP (l'ultima dell'elenco)
+		if p = int(r.F("power").Int(img)) - 1; p < 0 {
+			p = len(m.Powers) - 1
+		}
+	}
 	if p >= len(m.Powers) {
 		p = len(m.Powers) - 1
 	}
 	c.Power = m.powerSem(p)
 	c.Narrow = mode == 0 && !c.Dig && !o.vx8 && r.F(f.narrow(m)).Bool(img)
+	if o.ftm {
+		c.Narrow = r.F("mode_alt").Bool(img)
+	}
 	c.Scan = !fl.F("skip").Bool(img) && !fl.F("pskip").Bool(img)
 	var sb strings.Builder
 	for _, b := range r.F("label").Raw(img) {
@@ -522,6 +596,12 @@ func (f ysfFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 	fl, r, o := f.flag(m, i), f.rec(m, i), f.opt(m)
 	valid, used := fl.F("valid").Bool(img), fl.F("used").Bool(img)
 	if c == nil {
+		if o.ftm {
+			// senza banchi; la posizione si azzera tutta (come CHIRP)
+			r.Fill(img, 0)
+			fl.F("used").SetBool(img, false)
+			return nil
+		}
 		f.debank(m, img, i)
 		if o.ft70 || o.vx8 {
 			if !(valid && !used) {
@@ -543,11 +623,14 @@ func (f ysfFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 		return err
 	}
 	tmode := ft60Tmode(t, rt)
-	if tmode < 0 || tmode > 4 {
+	if tmode < 0 || (tmode > 4 && !o.ftm) {
 		return fmt.Errorf("la radio non ha questa combinazione di toni (ammessi: subtono in trasmissione, lo stesso subtono nei due versi, lo stesso codice DCS nei due versi)")
 	}
-	if tmode == 4 {
+	switch tmode {
+	case 4:
 		tmode = 3
+	case 5, 6, 7:
+		tmode += 4 // FTM: 9 DCS in trasmissione, 10 subtono / DCS, 11 DCS / subtono
 	}
 	fk, ok := yaesuKHz(c.Rx)
 	if !ok {
@@ -582,6 +665,17 @@ func (f ysfFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 	}
 	if t.Mode == "DTCS" {
 		if dcs, err = find(dtcsCodes, t.Code); err != nil {
+			return err
+		}
+	}
+	// toni incrociati (FTM): un solo subtono e un solo codice per canale
+	if rt.Mode == "Tone" && t.Mode == "DTCS" {
+		if tone, err = find(chirpTones, rt.Hz10); err != nil {
+			return err
+		}
+	}
+	if rt.Mode == "DTCS" && t.Mode == "Tone" {
+		if dcs, err = find(dtcsCodes, rt.Code); err != nil {
 			return err
 		}
 	}
@@ -635,13 +729,19 @@ func (f ysfFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 	fl.F("valid").SetBool(img, true)
 	fl.F("nosubvfo").SetBool(img, c.Rx < 30000000 || c.Rx > 88000000 && c.Rx < 108000000 || c.Rx > 580000000)
 	r.F("power").SetInt(img, 3-int64(m.powerIndex(c.Power)))
+	if o.ftm {
+		r.F("power").SetInt(img, int64(m.powerIndex(c.Power))+1)
+	}
 	r.F("tone").SetInt(img, tone)
 	r.F("tone_mode").SetInt(img, tmode)
 	r.F("dcs").SetInt(img, dcs)
 	r.F("tune_step").SetInt(img, step)
 	r.F("duplex").SetInt(img, dup)
 	r.F(f.narrow(m)).SetBool(img, c.Narrow && mode == 0 && !c.Dig && !o.vx8)
-	if !o.ft70 && !o.vx8 {
+	if o.ftm {
+		r.F("mode_alt").SetBool(img, c.Narrow)
+	}
+	if !o.ft70 && !o.vx8 && !o.ftm {
 		switch dm := r.F("digmode").Int(img); {
 		case !c.Dig:
 			r.F("digmode").SetInt(img, 0)
@@ -649,7 +749,9 @@ func (f ysfFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 			r.F("digmode").SetInt(img, 1) // canale digitale nuovo: AMS
 		}
 	}
-	r.F("mode").SetInt(img, mode)
+	if !o.ftm { // FTM: il campo del modo non è nel driver di CHIRP, resta com'è
+		r.F("mode").SetInt(img, mode)
+	}
 	wasSkip, wasP := was && used && fl.F("skip").Bool(img), was && used && fl.F("pskip").Bool(img)
 	switch {
 	case c.Scan:
@@ -685,6 +787,8 @@ func (f ysfFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 		r.F("display_tag").SetInt(img, 1)
 	} else if o.vx8 {
 		r.F("charsetbits").Fill(img, 0)
+	} else if o.ftm && name != "" {
+		r.F("charsetbits").SetInt(img, o.nameBit)
 	} else {
 		r.F("charsetbits").SetInt(img, 0)
 	}

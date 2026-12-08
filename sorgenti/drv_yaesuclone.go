@@ -41,6 +41,10 @@ type yaesuOpt struct {
 	// byteEcho (4.37, FT-50): in scrittura un byte alla volta, aspettando che la
 	// radio lo rimandi indietro (come fa CHIRP con questa radio)
 	byteEcho bool
+	// ackLast (4.54, FT-8100): si conferma anche l'ultimo blocco, nei due versi;
+	// in scrittura un byte alla volta, ognuno dopo l'eco del precedente, senza
+	// pause (come CHIRP con questa radio)
+	ackLast bool
 }
 
 // blockLens: lunghezze dei blocchi della copia
@@ -188,6 +192,15 @@ func yaesuDownload(ctx context.Context, m *genModel, port string, o *yaesuOpt, p
 		return nil, rErr("lettura incompleta: %d byte su %d", got+len(rest), o.size)
 	}
 	data = append(data, rest[:want]...)
+	if o.ackLast {
+		if err := s.send([]byte{0x06}); err != nil {
+			return nil, err
+		}
+		readUpTo(ctx, s.p, 1, 300*time.Millisecond) // eco del cavo
+		if ctx.Err() != nil {
+			return nil, errCancelled
+		}
+	}
 	if !yaesuSumsOK(o, data) {
 		return nil, rErr("somma di controllo errata: ripeti la lettura")
 	}
@@ -211,6 +224,40 @@ func yaesuUpload(ctx context.Context, m *genModel, port string, o *yaesuOpt, img
 	// 4.37: tutti i blocchi tranne l'ultimo vanno confermati dalla radio
 	lens := o.blockLens()
 	pos := 0
+	if o.ackLast {
+		// 4.54 (FT-8100): un byte alla volta con l'eco, e la conferma dopo ogni blocco
+		for _, n := range lens {
+			for _, c := range img[pos : pos+n] {
+				if err := s.send([]byte{c}); err != nil {
+					return err
+				}
+				b := readUpTo(ctx, s.p, 1, time.Second)
+				if ctx.Err() != nil {
+					return errCancelled
+				}
+				if len(b) == 0 {
+					if pos == 0 {
+						return noAck
+					}
+					return rErr("la radio non rimanda indietro i dati: la scrittura si è fermata")
+				}
+			}
+			b := readUpTo(ctx, s.p, 1, 2*time.Second)
+			if ctx.Err() != nil {
+				return errCancelled
+			}
+			if len(b) == 0 {
+				return noAck
+			}
+			if b[0] != 0x06 {
+				return rErr("risposta inattesa della radio (%02X) durante la scrittura", b[0])
+			}
+			pos += n
+			prog(pos, o.size, "Scrittura…")
+		}
+		prog(o.size, o.size, "Scrittura completata")
+		return nil
+	}
 	for _, n := range lens[:len(lens)-1] {
 		if o.byteEcho {
 			if err := yaesuSendEcho(ctx, s, img[pos:pos+n]); err != nil {

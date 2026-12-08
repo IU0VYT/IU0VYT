@@ -193,7 +193,8 @@ func TestIdentQuickFamilies(t *testing.T) {
 		// 4.53: veicolari Icom
 		"ic2100Fam": true, "ic2200Fam": true, "ic208Fam": true, "ic2720Fam": true, "ic2300Fam": true, "ic2820Fam": true,
 		"id800Fam": true, "id5100Fam": true,
-		"kwlFam": true, "uvk5Fam": true, "uvk5xFam": true, "uvkxFam": true, "rt900Fam": true, "jc8810Fam": true,
+		"ic2730Fam": true, // 4.54
+		"kwlFam":    true, "uvk5Fam": true, "uvk5xFam": true, "uvkxFam": true, "rt900Fam": true, "jc8810Fam": true,
 	}
 	got := map[string]bool{}
 	n := 0

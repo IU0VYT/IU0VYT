@@ -1,6 +1,6 @@
 IU0VYT FLASH - CHANNELS, REPEATERS AND FIRMWARE OF TRANSCEIVER RADIOS
 =====================================================================
-Version 4.53.0 - a single executable file, no installation, interface in 13 languages.
+Version 4.54.0 - a single executable file, no installation, interface in 13 languages.
 Author: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
 Source code and releases: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,18 @@ WARRANTY): see LICENSE.txt and AUTHORS_AND_LICENSES.txt.
 This is the English translation of LEGGIMI.txt (the Italian original is the reference
 text). The news of the earlier versions is in the Italian CHANGELOG.txt in the main
 folder (CHANGELOG.txt here contains the translated 4.13 entry).
+What's new in 4.54.0:
+- Yaesu mobile radios with the CHIRP drivers: FT-2800M (200 channels), FT-2900 / FT-1900
+  (200 channels; a single card for the R, E and extended-transmit versions: the program
+  remembers the version declared by the radio when reading and uses it when writing),
+  FT-8100R (99 VHF and 99 UHF channels), FT-90R (180 channels), FTM-3200D and FTM-7250D
+  (199 channels, analog part); the clone is started from the radio
+- Icom IC-2730A / IC-2730E and Wouxun KG-WV50 with the CHIRP drivers: channels of the
+  Icom dual-band mobile radio and of the Wouxun handheld (names of up to 12 characters,
+  also in Chinese)
+- Fix: with the F4HWN Fusion 5.x firmware (Quansheng UV-K1 and UV-K5 V3) moving a
+  channel no longer causes a program error (defect present since 4.15)
+- Gallery: 784 models of 62 brands (734 with channels, 650 with settings).
 What's new in 4.53.0:
 - Icom mobile radios with the CHIRP drivers: IC-2100H, IC-2200H, IC-208H, IC-2720H,
   IC-2300H, IC-2820H, ID-800H, ID-4100 and ID-5100: channels, plus the settings of the

@@ -7,6 +7,20 @@ history of the earlier versions (1.0 - 4.12) is in the Italian original,
 CHANGELOG.txt, in the main folder of the package; the main news of each version is
 also summarized in GUIDE.txt.
 
+4.54.0 (08/12/2026)
+-------------------
+- Yaesu mobile radios with the CHIRP drivers: FT-2800M (200 channels), FT-2900 / FT-1900
+  (200 channels; a single card for the R, E and extended-transmit versions: the program
+  remembers the version declared by the radio when reading and uses it when writing),
+  FT-8100R (99 VHF and 99 UHF channels), FT-90R (180 channels), FTM-3200D and FTM-7250D
+  (199 channels, analog part); the clone is started from the radio
+- Icom IC-2730A / IC-2730E and Wouxun KG-WV50 with the CHIRP drivers: channels of the
+  Icom dual-band mobile radio and of the Wouxun handheld (names of up to 12 characters,
+  also in Chinese)
+- Fix: with the F4HWN Fusion 5.x firmware (Quansheng UV-K1 and UV-K5 V3) moving a
+  channel no longer causes a program error (defect present since 4.15)
+- Gallery: 784 models of 62 brands (734 with channels, 650 with settings).
+
 4.53.0 (07/12/2026)
 -------------------
 - Icom mobile radios with the CHIRP drivers: IC-2100H, IC-2200H, IC-208H, IC-2720H,

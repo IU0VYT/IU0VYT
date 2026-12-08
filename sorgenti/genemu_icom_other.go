@@ -94,6 +94,10 @@ func (e *icomEmu) serve(p Port) error {
 			}
 			fast = true
 		case icomID:
+			// 4.54 (IC-2730E): risponde solo alla richiesta con il suo identificativo
+			if e.o.qmodel && !bytes.Equal(pl, []byte{e.o.model[0], e.o.model[1], e.o.model[2], 0}) {
+				continue
+			}
 			reply(icomModel, append(append([]byte{}, e.o.model[:]...), 1, 'I', 'U', '0', 'V', 'Y', 'T'))
 		case icomOut:
 			if !bytes.Equal(pl, model) || fast != e.o.fast {

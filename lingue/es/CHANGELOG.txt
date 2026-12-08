@@ -7,6 +7,20 @@ completa de las versiones anteriores (1.0 - 4.12) está en el original italiano,
 CHANGELOG.txt, en la carpeta principal del paquete; las principales novedades de cada
 versión también se resumen en LEEME.txt.
 
+4.54.0 (08/12/2026)
+-------------------
+- Móviles Yaesu con los controladores de CHIRP: FT-2800M (200 canales), FT-2900 /
+  FT-1900 (200 canales; una sola ficha para las versiones R, E y con transmisión
+  ampliada: el programa recuerda la versión declarada por la radio al leer y la usa al
+  escribir), FT-8100R (99 canales VHF y 99 UHF), FT-90R (180 canales), FTM-3200D y
+  FTM-7250D (199 canales, parte analógica); la copia parte de la radio
+- Icom IC-2730A / IC-2730E y Wouxun KG-WV50 con los controladores de CHIRP: canales de
+  la móvil bibanda Icom y del portátil Wouxun (nombres de hasta 12 caracteres, también
+  en chino)
+- Corrección: con el firmware F4HWN Fusion 5.x (Quansheng UV-K1 y UV-K5 V3) mover un
+  canal ya no provoca un error del programa (defecto presente desde la 4.15)
+- Galería: 784 modelos de 62 marcas (734 con canales, 650 con ajustes).
+
 4.53.0 (07/12/2026)
 -------------------
 - Móviles Icom con los controladores de CHIRP: IC-2100H, IC-2200H, IC-208H, IC-2720H,
