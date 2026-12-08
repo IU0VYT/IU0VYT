@@ -1,11 +1,15 @@
 IU0VYT FLASH - 收发信机电台的信道、中继台与固件
 ================================================
-版本 4.55.0 - 单个可执行文件，无需安装，界面支持 13 种语言。
+版本 4.56.0 - 单个可执行文件，无需安装，界面支持 13 种语言。
 作者：Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 网站：https://iu0vyt.github.io/IU0VYT/
 源代码与发布：https://github.com/IU0VYT/IU0VYT
 许可证：GNU General Public License 第 3 版或更高版本（自由软件，不提供任何担保）：见 LICENSE.txt 和 AUTHORS_AND_LICENSES.txt。
 本文件是 LEGGIMI.txt 的中文译本（以意大利文原文为准）。以前版本的新内容见主文件夹中的意大利文 CHANGELOG.txt（这里的 CHANGELOG.txt 包含 4.13 条目的译文）。
+4.56.0 的新内容：
+- 使用 CHIRP 驱动的八款车载台：Luiton LT-725UV, Baojie BJ-218 (也包括 Zastone 和 Hesenate) 和 BJ-318 (每个频段 128 个信道), Wouxun KG-UV980P, KG-1000G, KG-1000G Plus 和 KG-UV920P-A (999 个信道), Retevis RT98 (199 个信道，也包括 PMR446 和 Freenet 版本)
+- 其中七款电台的设置：除 Baojie BJ-318 外的全部型号，采用 CHIRP 的设置项；敏感项目（频段限制、电台遥毙、出厂数据）不包含在内
+- 图库：62 个品牌 801 个型号（751 个支持信道，668 个支持设置）。
 4.55.0 的新内容：
 - 使用 CHIRP 驱动的八款车载台：TYT TH-7800 和 TH-9800（800 个信道）、Kenwood TM-D750（1000 个信道，含 D-STAR）、Yaesu FTM-350（每侧 501 个信道）、Alinco DR-735T / DR-735E（1000 个信道）、Retevis RA86（GMRS，99 个信道）、Baojie BJ-9900（每侧 128 个信道）和 Zastone ZT-D9000（512 个信道）
 - 又有十款电台支持设置：TYT TH-7800 和 TH-9800、Retevis RA86 和 RA25、AnyTone AT-779UV、Radioddity DB20-G、Yaesu FT-8800、FT-90R、FT-2900 / FT-1900 和 FTM-350（APRS 呼号），设置项与 CHIRP 相同

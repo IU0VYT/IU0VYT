@@ -195,7 +195,9 @@ FIXED_SUBS = ("ICW32ARadio", "ICW32ERadio", "JetstreamJT270MHRadio", "VV898SDual
               "FT8800Radio",  # 4.52: Yaesu FT-8800, lato sinistro e lato destro, 512 canali l'uno
               "FT8100Radio",  # 4.54: Yaesu FT-8100, banda VHF e banda UHF, 99 canali l'una
               "FTM350Radio",  # 4.55: Yaesu FTM-350, lato sinistro e lato destro, 501 canali l'uno (0-500)
-              "BJ9900Radio")  # 4.55: Baojie BJ-9900, lato sinistro e lato destro, 128 canali l'uno
+              "BJ9900Radio",  # 4.55: Baojie BJ-9900, lato sinistro e lato destro, 128 canali l'uno
+              # 4.56: Luiton LT-725UV, Baojie BJ-218 e BJ-318: banda superiore e inferiore, 128 canali l'una
+              "LT725UV", "Baojie218", "Baojie318")
 
 
 VX1_SIZES = (80, 170, 10)

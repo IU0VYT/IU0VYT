@@ -38,6 +38,9 @@ func (e *wx8Emu) image() []byte { e.mu.Lock(); defer e.mu.Unlock(); return appen
 func (e *wx8Emu) reply(p Port, cmd byte, payload []byte) error {
 	h := []byte{e.o.start, cmd, 0xFF, byte(len(payload))}
 	cs := sum8(append(append([]byte{}, h[1:]...), payload...))
+	if e.o.csMask != 0 {
+		cs &= e.o.csMask
+	}
 	body := append(append([]byte{}, payload...), cs)
 	if e.o.enc {
 		body = wx8Enc(body)
@@ -67,7 +70,7 @@ func (e *wx8Emu) serve(p Port) error {
 			body = wx8Dec(body)
 		}
 		pl, cs := body[:len(body)-1], body[len(body)-1]
-		if sum8(append(append([]byte{}, h...), pl...)) != cs {
+		if want := sum8(append(append([]byte{}, h...), pl...)); want != cs && (e.o.csMask == 0 || want&e.o.csMask != cs) {
 			return fmt.Errorf("somma del pacchetto errata")
 		}
 		switch h[0] {
@@ -182,3 +185,27 @@ func (kg935Fam) emu(m *genModel, img []byte) genEmu {
 	e.img = e.img[:0x8000]
 	return e
 }
+
+// 4.56: Wouxun KG-UV980P, KG-1000G, KG-1000G Plus (stessi pacchetti, primo byte DA, somma a 4 bit)
+func (kg980Fam) emu(m *genModel, img []byte) genEmu {
+	e := &wx8Emu{img: append([]byte{}, img...), o: kg980Opt}
+	if len(e.img) < 0x8000 {
+		e.img = append(e.img, bytes.Repeat([]byte{0xFF}, 0x8000-len(e.img))...)
+	}
+	e.img = e.img[:0x8000]
+	return e
+}
+
+// 4.56: Wouxun KG-UV920P-A (primo byte 7E, senza cifratura, somma a 4 bit, memoria di 0x6640 byte)
+type kg920Emu struct{ *wx8Emu }
+
+func (kg920Fam) emu(m *genModel, img []byte) genEmu {
+	e := &wx8Emu{img: append([]byte{}, img...), o: kg920Opt}
+	if len(e.img) < 0x8000 {
+		e.img = append(e.img, bytes.Repeat([]byte{0xFF}, 0x8000-len(e.img))...)
+	}
+	e.img = e.img[:0x8000]
+	return kg920Emu{e}
+}
+
+func (e kg920Emu) image() []byte { return e.wx8Emu.image()[:kg920Size] }

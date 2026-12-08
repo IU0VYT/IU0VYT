@@ -1,6 +1,6 @@
 IU0VYT FLASH - 무전기의 채널, 중계기, 펌웨어
 =====================================================================
-버전 4.55.0 - 실행 파일 하나, 설치 필요 없음, 13개 언어의 인터페이스.
+버전 4.56.0 - 실행 파일 하나, 설치 필요 없음, 13개 언어의 인터페이스.
 작성자: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 웹사이트: https://iu0vyt.github.io/IU0VYT/
 소스 코드와 릴리스: https://github.com/IU0VYT/IU0VYT
@@ -8,6 +8,10 @@ IU0VYT FLASH - 무전기의 채널, 중계기, 펌웨어
 AUTHORS_AND_LICENSES.txt를 보세요.
 이 파일은 LEGGIMI.txt의 한국어 번역입니다(이탈리아어 원문이 기준이 되는 글입니다). 이전 버전의 새 기능은 메인 폴더의 이탈리아어
 CHANGELOG.txt에 있습니다(여기의 CHANGELOG.txt에는 4.13 항목의 번역이 있습니다).
+4.56.0의 새로운 점:
+- CHIRP 드라이버 차량용 무전기 8종: Luiton LT-725UV, Baojie BJ-218 (및 Zastone 와 Hesenate) 및 BJ-318 (밴드당 채널 128개), Wouxun KG-UV980P, KG-1000G, KG-1000G Plus 및 KG-UV920P-A (채널 999개), Retevis RT98 (채널 199개, PMR446 및 Freenet 버전 포함)
+- 이 중 7개 무전기의 설정: Baojie BJ-318을 제외한 전부, CHIRP의 항목 사용; 민감한 항목(대역 제한, 무전기 잠금, 공장 데이터)은 제외했습니다
+- 갤러리: 62개 브랜드 801개 모델(채널 751, 설정 668).
 4.55.0의 새로운 점:
 - CHIRP 드라이버 차량용 무전기 8종: TYT TH-7800 및 TH-9800(800채널), Kenwood TM-D750(1000채널, D-STAR 포함), Yaesu FTM-350(한쪽당 501채널), Alinco DR-735T / DR-735E(1000채널), Retevis RA86(GMRS, 99채널), Baojie BJ-9900(한쪽당 128채널), Zastone ZT-D9000(512채널)
 - 무전기 10종에 설정 추가: TYT TH-7800 및 TH-9800, Retevis RA86 및 RA25, AnyTone AT-779UV, Radioddity DB20-G, Yaesu FT-8800, FT-90R, FT-2900 / FT-1900, FTM-350(APRS 호출부호). 항목은 CHIRP와 같습니다

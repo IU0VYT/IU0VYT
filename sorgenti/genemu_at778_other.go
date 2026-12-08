@@ -30,6 +30,9 @@ type at778Emu struct {
 	ver   string
 	band  byte
 	wrote int // blocchi scritti nell'ultima sessione
+	// 4.56, Retevis RT98: memoria più lunga e nessuna lettura iniziale a 0x3B10
+	size    int // 0 = at778Size
+	noPrime bool
 }
 
 func (at778Fam) emu(m *genModel, img []byte) genEmu {
@@ -103,9 +106,9 @@ func (e *at778Emu) serve(p Port) error {
 			if c == 'R' {
 				back(c, h[0], h[1], h[2])
 				d := make([]byte, n)
-				if a == 0x3B10 {
+				if a == 0x3B10 && !e.noPrime {
 					primed = true
-				} else if a%at778Block != 0 || a+n > at778Size {
+				} else if a%at778Block != 0 || a+n > e.sz() {
 					return fmt.Errorf("lettura fuori dalla memoria (0x%04X)", a)
 				} else {
 					e.mu.Lock()
@@ -132,10 +135,10 @@ func (e *at778Emu) serve(p Port) error {
 			if sum != d[n] || d[n+1] != 0x06 {
 				return fmt.Errorf("somma errata nella scrittura a 0x%04X", a)
 			}
-			if !primed {
+			if !primed && !e.noPrime {
 				return fmt.Errorf("scrittura senza la lettura iniziale a 0x3B10")
 			}
-			if a%at778Block != 0 || a+n > at778Size {
+			if a%at778Block != 0 || a+n > e.sz() {
 				return fmt.Errorf("scrittura fuori dalla memoria (0x%04X)", a)
 			}
 			e.mu.Lock()
@@ -147,4 +150,23 @@ func (e *at778Emu) serve(p Port) error {
 			return fmt.Errorf("comando sconosciuto %02X", c)
 		}
 	}
+}
+
+func (e *at778Emu) sz() int {
+	if e.size > 0 {
+		return e.size
+	}
+	return at778Size
+}
+
+// 4.56: Retevis RT98 (tipo, versione e limite di banda presi dai dati di fabbrica dell'immagine)
+func (rt98Fam) emu(m *genModel, img []byte) genEmu {
+	mem := make([]byte, rt98Size)
+	copy(mem, img)
+	if len(img) != rt98Size {
+		copy(mem[rt98Type:], "RT98V\x00\x00V100")
+		mem[rt98Mode] = 1
+	}
+	return &at778Emu{img: mem, band: mem[rt98Mode], echo: true, size: rt98Size, noPrime: true,
+		model: rt98Kind(mem), ver: string(mem[rt98Type+7 : rt98Type+11])}
 }

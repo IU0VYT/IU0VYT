@@ -47,12 +47,14 @@ type wx8Opt struct {
 	// «stretta», si legge a blocchi di 32 byte e si scrive solo la zona
 	// 0x0900-0x7A60 (sopra la radio risponde con un errore), prima di ogni
 	// pacchetto si scarta quello che è rimasto nella porta
-	idx0    bool
-	gbk     bool
-	nfmBit  bool
-	block   int // byte per blocco (0 = 64)
-	wrFrom  int
-	wrTo    int // 0 = tutta la memoria
+	idx0   bool
+	gbk    bool
+	nfmBit bool
+	block  int // byte per blocco (0 = 64)
+	wrFrom int
+	wrTo   int // 0 = tutta la memoria
+	// 4.56, KG-UV980P (kguv980p.py di CHIRP): la somma dei pacchetti è tagliata a 4 bit
+	csMask  byte // 0 = somma intera
 	flushIn bool
 }
 
@@ -393,6 +395,9 @@ func (s *rawSess) wx8Write(o *wx8Opt, cmd byte, payload []byte) error {
 	}
 	h := []byte{o.start, cmd, 0xFF, byte(len(payload))}
 	cs := sum8(append(append([]byte{}, h[1:]...), payload...))
+	if o.csMask != 0 {
+		cs &= o.csMask
+	}
 	body := append(append([]byte{}, payload...), cs)
 	if o.enc {
 		body = wx8Enc(body)
@@ -430,6 +435,9 @@ func (s *rawSess) wx8Read(o *wx8Opt) (data []byte, ok bool, err error) {
 		rcs ^= last
 	}
 	want := byte((int(sum8(h[1:])) + int(sum8(pk))) % 256)
+	if o.csMask != 0 {
+		want &= o.csMask
+	}
 	return pk, rcs == want, nil
 }
 

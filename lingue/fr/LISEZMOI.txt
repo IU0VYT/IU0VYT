@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANAUX, RELAIS ET FIRMWARE DES RADIOS ÉMETTEURS-RÉCEPTEURS
 =========================================================================
-Version 4.55.0 - un seul fichier exécutable, aucune installation, interface en 13
+Version 4.56.0 - un seul fichier exécutable, aucune installation, interface en 13
 langues.
 Auteur : Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Site web : https://iu0vyt.github.io/IU0VYT/
@@ -10,6 +10,15 @@ AUCUNE GARANTIE) : voir LICENSE.txt et AUTEURS_ET_LICENCES.txt.
 Ceci est la traduction française de LEGGIMI.txt (l'original italien est le texte de
 référence). Les nouveautés des versions précédentes se trouvent dans le CHANGELOG.txt
 italien du dossier principal (CHANGELOG.txt ici contient l'entrée 4.13 traduite).
+Nouveautés de la 4.56.0 :
+- Huit mobiles avec les pilotes de CHIRP : Luiton LT-725UV, Baojie BJ-218 (aussi
+  Zastone et Hesenate) et BJ-318 (128 canaux par bande), Wouxun KG-UV980P, KG-1000G,
+  KG-1000G Plus et KG-UV920P-A (999 canaux), Retevis RT98 (199 canaux, aussi dans les
+  versions PMR446 et Freenet)
+- Réglages pour sept de ces radios : toutes sauf la Baojie BJ-318, avec les éléments
+  de CHIRP ; les éléments délicats (limites de bande, blocage de la radio, données
+  d'usine) restent exclus
+- Galerie : 801 modèles de 62 marques (751 avec canaux, 668 avec réglages).
 Nouveautés de la 4.55.0 :
 - Huit mobiles avec les pilotes de CHIRP : TYT TH-7800 et TH-9800 (800 canaux),
   Kenwood TM-D750 (1000 canaux, D-STAR compris), Yaesu FTM-350 (501 canaux par côté),

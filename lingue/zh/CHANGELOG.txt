@@ -4,6 +4,12 @@ Copyright (C) 2026 Daniele "IU0VYT" Bonifazi - GNU GPL v3 或更高版本
 
 本文件是 CHANGELOG.txt 最新条目的中文译本。以前各版本（1.0 - 4.12）的完整历史见软件包主文件夹中的意大利文原文 CHANGELOG.txt；每个版本的主要新内容也在 GUIDE.txt 中有概述。
 
+4.56.0（2026/12/08）
+-------------------
+- 使用 CHIRP 驱动的八款车载台：Luiton LT-725UV, Baojie BJ-218 (也包括 Zastone 和 Hesenate) 和 BJ-318 (每个频段 128 个信道), Wouxun KG-UV980P, KG-1000G, KG-1000G Plus 和 KG-UV920P-A (999 个信道), Retevis RT98 (199 个信道，也包括 PMR446 和 Freenet 版本)
+- 其中七款电台的设置：除 Baojie BJ-318 外的全部型号，采用 CHIRP 的设置项；敏感项目（频段限制、电台遥毙、出厂数据）不包含在内
+- 图库：62 个品牌 801 个型号（751 个支持信道，668 个支持设置）。
+
 4.55.0（2026/12/08）
 -------------------
 - 使用 CHIRP 驱动的八款车载台：TYT TH-7800 和 TH-9800（800 个信道）、Kenwood TM-D750（1000 个信道，含 D-STAR）、Yaesu FTM-350（每侧 501 个信道）、Alinco DR-735T / DR-735E（1000 个信道）、Retevis RA86（GMRS，99 个信道）、Baojie BJ-9900（每侧 128 个信道）和 Zastone ZT-D9000（512 个信道）

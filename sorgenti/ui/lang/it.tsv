@@ -2356,6 +2356,12 @@ dd267cdc	Sito Wouxun
 a4974933	FTM-350R
 8151db2c	FTM-350AR
 5870b6c3	TH-9800 Plus
+0031c0b2	Hesenate BJ-218
+b6f53abe	Baojie218
+d4634755	Baojie318
+bd61606a	AnyTone AT-779
+58adf1a8	KG-1000G Plus
+ad43ec19	KG1000G Plus
 7c9f6115	{0} 128 canali con nomi di 6 caratteri, VHF/UHF.
 e9de9bfc	TH-UV3R 2,5 kHz
 d10461a3	{0} Versione con passo da 2,5 kHz e due potenze.
@@ -3507,17 +3513,21 @@ db4b865f	Accendi la radio con il cavo collegato. 256 canali. Protocollo e memori
 f89ce4d0	Radtel RT-400
 f8a797f5	Accendi la radio con il cavo collegato. Driver di CHIRP della famiglia MML JC-8810 (Radtel RT-470).
 7c5fbfdc	In banda aerea (118-136 MHz) la radio riceve in AM.
+4b526901	?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~N !"#$%&'()*+,-./
+5898c822	Wouxun KG-UV920P-A
+efbff4d1	{0}Collega il cavo di programmazione e accendi la radio. {1}
+cf29d9ea	errore di trasmissione leggendo il blocco 0x{0}
 8cdd78a1	Accendi la radio con il cavo collegato (19200 baud). 999 canali con nomi di 8 caratteri; mute, scrambler, compander e preferito di ogni canale si conservano. Driver di CHIRP (sperimentale).
 c334ba3b	Wouxun {0}
 d3eca899	Media 4,5 W
 ea487aee	Alta 20 W
+395ad849	Unknown4_shft_dir
 81ed0214	Accendi la radio con il cavo collegato (19200 baud). 999 canali con nomi di 8 caratteri. Driver di CHIRP (sperimentale).
 4da54aeb	Alta 2,5 W
 fa55facd	Accendi la radio con il cavo collegato (19200 baud). 999 canali con nomi di 12 caratteri. Driver di CHIRP (sperimentale).
 cc976fbb	intestazione della risposta incompleta
 1b418894	la radio risponde ma non è di questo modello ({0})
 dfcb8681	identificazione non riuscita (somma di controllo errata)
-cf29d9ea	errore di trasmissione leggendo il blocco 0x{0}
 0580b87b	Accendi la radio con il cavo collegato (19200 baud). 999 canali con nomi di 8 caratteri; i canali nella gamma aeronautica (108-136 MHz) si scrivono in AM. Driver di CHIRP (sperimentale).
 4dfcda37	identificazione non riuscita
 1b1666e7	KSUN M6
@@ -3601,6 +3611,9 @@ f2f905a9	{0}199 canali. {1}
 1c99e054	JET
 b043f0df	Dual Bank
 327d56fd	mode:1, power:1
+726cd99d	ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz1234567890`{|}!"#$%&'()*+,-./:;
+ca9d56c8	{0}Veicolare a due bande: i canali 1-128 sono quelli della banda superiore del visore, 129-256 quelli della banda inferiore. Spegni la radio, collega il cavo di programmazione e riaccendila. La radio ignora la potenza scritta nei singoli canali: vale quella scelta sulla radio per tutta la banda. {1}
+79836105	EXIT
 0de6d70b	Alta (massima)
 88a00d13	Media (metà)
 d5db917d	Bassa (un quinto)
@@ -3857,6 +3870,11 @@ c7b15fc5	identificativo secondario della radio sconosciuto ({0})
 9cb120ea	nella radio, dopo il canale 960, ci sono dati che non sono canali: la radio sembra avere il firmware fino a 0.23 (960 canali). Nessun dato è stato scritto. Usa la scheda della versione con 960 canali, oppure aggiorna il firmware della radio
 79e4da26	Controllo dei nomi delle zone…
 c0638f61	nella radio l'area dei nomi delle zone contiene dati che non sono nomi: il firmware della radio potrebbe non avere i nomi delle zone. Nessun dato è stato scritto. Lascia i nomi delle zone come li hai letti dalla radio (o leggi di nuovo la radio), oppure aggiorna il firmware
+87f720e6	Retevis RT98
+3bb51c4e	ABCDEFGHIJKLMNOPQRSTUVWXYZ 1234567890-
+a5ae1852	Alta 15 W
+6c2ffc25	{0}Veicolare: collega il cavo di programmazione, poi accendi la radio. Le gamme di frequenza dipendono dal limite di banda impostato nella radio. Nelle versioni PMR446 e Freenet i primi canali hanno la frequenza fissa, la potenza bassa e la banda stretta, gli altri sono di sola ricezione (come in CHIRP). {1}
+83bc256a	il limite di banda della radio è diverso da quello del file: scrittura non eseguita
 eb85e206	subtono {0} non disponibile su questa radio
 e02dc347	codice DCS D{0} non disponibile su questa radio
 ea46d8f7	0123456789- ABCDEFGHIJKLMNOPQRSTUVWXYZ/_+*
@@ -3879,7 +3897,6 @@ c30a209a	la radio non è entrata in modalità di programmazione: è il modello g
 ddab78cc	Baofeng BF-T8 / BF-U9
 0065cb36	Radio senza nomi dei canali.
 08ca0a39	Baofeng G11S (Retevis RB27)
-3bb51c4e	ABCDEFGHIJKLMNOPQRSTUVWXYZ 1234567890-
 fb750f9b	Baofeng G11S = Retevis RB27 (equivalenza indicata da CHIRP): driver della RB27 di CHIRP; nei file .img compare come Retevis RB27.
 cdeca202	Retevis RB627B (PMR446)
 d5e3db01	Alta 0,5 W
@@ -4232,7 +4249,6 @@ e45bdfd4	scrittura oltre 0x{0} rifiutata: lì c'è il caricatore della radio
 d94d723a	JOAQUIM V0.0.1
 05598926	Firmware libero UV-KX di joaquim.org (la radio risponde «JOAQUIM …»): 230 canali con nomi di 10 caratteri, 115200 baud. Accendi la radio, poi collega il cavo al connettore microfono/altoparlante. Larghezza di banda, squelch e guadagno di ogni canale restano quelli impostati sulla radio; la modulazione resta quella del canale se la frequenza non cambia (AM nella banda aerea per un canale nuovo). La taratura non si scrive mai (il driver per CHIRP la scrive). Dal driver per CHIRP pubblicato con il firmware.
 fa5d724d	TYT UVL-15W
-a5ae1852	Alta 15 W
 660b1278	1000 canali (da 0 a 999) con nomi di 16 caratteri. Accendi la radio con il cavo collegato: alla fine di ogni lettura e scrittura la radio si riavvia. Se sulla radio c'è una password di lettura o scrittura, toglila prima. Si scrive solo un'immagine letta dalla radio (contiene tutta la zona dati). Modulazione AM dei canali che non cambiano frequenza, passo, canale prioritario in scansione, BCL, scrambler, compander, PTT ID e APRS si conservano; un canale cancellato esce dalle zone e dalle liste di scansione. Driver di CHIRP (sperimentale).
 bc528da5	risposta della radio troncata
 b606f39a	la radio ha segnalato un errore: {0}
