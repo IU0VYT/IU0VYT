@@ -7,6 +7,25 @@ das versões anteriores (1.0 - 4.12) está no original italiano, CHANGELOG.txt, 
 principal do pacote; as principais novidades de cada versão estão também resumidas em
 LEIAME.txt.
 
+4.59.0 (09/12/2026)
+-------------------
+- Radtel RT-950 Pro, substituição guiada do firmware: na janela do firmware,
+  «Substituir» acompanha agora passo a passo entre o firmware original e o nicFW950:
+  o que fazer antes do carregamento (guardar canais e definições, cópia completa da
+  memória recomendada, ficheiro .BTF original à mão) e o que fazer depois; o
+  carregamento só arranca com todas as linhas marcadas. A passagem para o Ferrite
+  fica apenas nas versões de teste; a partir do separador Ferrite o firmware só pode
+  ser atualizado, e para voltar atrás o programa remete para o Ferrite Console do
+  autor
+- Listas alternativas de 5 para 10: no arquivo de repetidores os endereços diferentes
+  do de IK2ANE que se podem guardar passam de 5 para 10, na janela «Listas
+  alternativas» e no menu pendente do endereço; os já guardados ficam no seu lugar
+- Yaesu FT-70DR / FT-70DE alinhada com o CHIRP de dezembro de 2026: canais digitais
+  C4FM, tons cruzados (DCS só na transmissão, subtom / DCS, DCS / subtom), nome do
+  canal reescrito só quando muda, bancos geridos como o rádio faz e mais 13
+  definições (51 ao todo)
+- Galeria: 812 modelos de 64 marcas (762 com canais, 676 com definições).
+
 4.58.0 (09/12/2026)
 -------------------
 - Listas alternativas no arquivo de repetidores: em «Importar repetidores para o

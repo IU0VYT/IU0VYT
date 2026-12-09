@@ -6900,3 +6900,22 @@ fdf1f4e4	Weierwei VEV-V8 Plus
 36eecd9e	Weierwei VEV-V6
 100e2fb1	DONE
 59e1e98d	FEIJIE
+fb073b3f	保存信道和设置：关闭此窗口，从此选项卡读取电台并保存文件。信道和设置不会从一个固件带到另一个固件：替换之后，要从新固件的选项卡重新写入。
+21bcc850	建议：同时用下方第 2 步的按钮保存完整的存储器副本，并保留该文件。想把电台恢复到与现在完全一样的状态时会用到它。即使选择不保存而继续，也请勾选此行。
+d548fc27	Save the full memory copy with the button below, at step 2, and keep the file: at its first start Ferrite erases the channels and settings of the previous firmware, and this copy is needed to go back.
+28acf895	请准备并保留本电台的 Radtel 原厂固件 .BTF 文件：返回原固件或补救一次失败的加载时需要它。
+905dfd1c	If the radio has received from the phone an update of the original firmware that is not completed yet, complete it first: otherwise at the next power-on it would be written over Ferrite.
+26a32e45	电池已充电，数据线插牢。如果加载中断，电台并没有损坏：重新进入升级模式再做一次即可。
+70265377	如果结束后电台没有自行重启，请关机后再开机。
+d96c5821	首次启动 nicFW950 时请做它的出厂复位：电台关机，按住最下面的侧键开机，等待完成提示，然后关机再开机。
+4e725a8f	nicFW950 不使用 Radtel 的出厂校准，该校准原样保留在电台中：功率和校准在它的菜单里调整，详见作者的文档。
+6f10ba7f	原厂固件会带着 nicFW950 留在存储器中的数据启动：如果信道或菜单显示不正常，请从电台菜单执行恢复出厂设置。若要完全回到出厂状态，nicFW950 的作者指出应在加载原厂固件之前先恢复完整的存储器副本。
+dd70a74b	Once Ferrite has started, write the parts of the .ffw file with the «Ferrite: write the parts of the .ffw file…» button of the experimental functions.
+251608f6	打开新固件的选项卡，读取电台，再把第一步保存的信道重新写入：用「转换」可以把它们从一个选项卡带到另一个选项卡。
+db9cd04f	在此选项卡中只能更新 Ferrite：要回到 Radtel 固件或换成 nicFW950，需要恢复完整的存储器副本，而本程序尚未以经过验证的方式实现。请使用作者的 Ferrite Console 程序中的「Back to stock」功能。
+19f61a68	这里不提供换成 Ferrite：它需要仍处于试验阶段的功能，只有本程序的测试版本才有。要安装 Ferrite，请使用作者的 Ferrite Console 程序。
+56f85d28	此步骤依照各固件作者的说明编写，但尚未用本程序在真实电台上试过。
+ce7db99d	此文件是{0}。
+5cad3102	引导步骤：加载新固件之前
+3c5d710c	加载之后
+c7c35726	后续步骤

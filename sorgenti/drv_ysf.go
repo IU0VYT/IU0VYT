@@ -143,68 +143,266 @@ struct flagslot flag[900];
 struct memslot memory[900];
 `
 
+// ft70Format: mappa di ft70.py alla revisione aa49ef56 di CHIRP (08/12/2026)
 const ft70Format = `
-#seekto 0x54a;
-struct {
-  u16 in_use;
-} bank_used[24];
-struct bank_aux {
-  u8 unknown1;
-  u8 max_bank;
-  u8 unknown2;
-  u8 unknown3;
-};
-#seekto 0x654;
-struct bank_aux bank_aux1;
-#seekto 0x6D4;
-struct bank_aux bank_aux2;
-#seekto 0x154a;
-struct {
-  u16 channel[100];
-} bank_members[24];
-struct {
-  u8 nosubvfo:1,
-     unknown:3,
-     pskip:1,
-     skip:1,
-     used:1,
-     valid:1;
-} flag[900];
-#seekto 0x2D4A;
-struct {
-  u8 display_tag:1,
-     unknown0:1,
-     deviation:1,
-     clock_shift:1,
-     unknown1:4;
-  u8 mode:2,
-     duplex:2,
-     tune_step:4;
-  bbcd freq[3];
-  u8 power:2,
-     unknown2:1,
-     ams:1,
-     tone_mode:4;
-  u8 charsetbits[2];
-  char label[6];
-  char unknown7[10];
-  bbcd offset[3];
-  u8 unknown5:2,
-     tone:6;
-  u8 unknown6:1,
-     dcs:7;
-  u8 unknown9;
-  u8 ams_on_dn_vw_fm:2,
-     unknown8_3:1,
-     unknown8_4:1,
-     smeter:4;
-  u8 unknown10:2,
-     att:1,
-     auto_step:1,
-     auto_mode:1,
-     unknown11:2,
-     bell:1;
-} memory[900];
+    struct flagslot {
+    u8 nosubvfo:1,
+    unknown:3,
+    pskip:1,
+    skip:1,
+    used:1,
+    valid:1;
+    };
+    struct memslot {
+    u8 display_tag:1,
+    step_manual:1,
+    deviation:1,
+    clock_shift:1,
+    unknown1:4;
+    u8 mode:2,
+    duplex:2,
+    tune_step:4;
+    bbcd freq[3];
+    u8 power:2,
+    digmode:2,
+    tone_mode:4;
+    u8 charsetbits[2];
+    char label[6];
+    char label_tail[10];
+    bbcd offset[3];
+    u8 unknown5:2,
+    tone:6;
+    u8 unknown6:1,
+    dcs:7;
+    u8 dcs_inv:3,
+    pr_freq:5;
+    u8 ams_mode:2,
+    unknown8_3:1,
+    unknown8_4:1,
+    rf_squelch:4;
+    u8 unknown10:2,
+       att:1,
+       auto_step:1,
+       auto_mode:1,
+       bell:3;
+    };
+    #seekto 0x047e;
+    struct {
+    u8 unknown1;
+    u8 flag;
+    u16 charsetbits;
+    char text[6];
+    char text_tail[10];
+    } opening_message;
+    u8 pager_rx[2];
+    u8 pager_tx[2];
+    u8 password_digits[4];
+    struct {
+    u8 unknown0:4,
+    squelch:4;
+    } squelch_settings;
+    #seekto 0x04ba;
+    struct {
+    u8 unknown:3,
+    scan_resume:5;
+    u8 unknown1:3,
+    dw_resume_interval:5;
+    u8 unknown2;
+    u8 unknown3:3,
+    apo:5;
+    u8 unknown4:6,
+    gm_ring:2;
+    u8 unknown5:3,
+    bell_rings:5;
+    } first_settings;
+    struct {
+    u8 unknown1:5,
+    beep_level:3;
+    u8 unknown2:6,
+    beep_select:2;
+    } beep_settings;
+    #seekto 0x04ce;
+    struct {
+    u8 lcd_dimmer;
+    u8 dtmf_delay;
+    u8 unknown0[3];
+    u8 unknown1:4,
+    unknown1_2:4;
+    u8 lamp;
+    u8 lock;
+    u8 unknown2_1;
+    u8 mic_gain;
+    u8 unknown2_3;
+    u8 dw_interval;
+    u8 ptt_delay;
+    u8 rx_save;
+    u8 scan_restart;
+    u8 unknown2_5;
+    u8 unknown2_6;
+    u8 unknown4[5];
+    u8 tot;
+    u8 unknown5[3];
+    u8 vfo_mode:1,
+    unknown7:1,
+    scan_lamp:1,
+    ts_speed:1,
+    ars:1,
+    dtmf_speed:1,
+    sql_exp:1,
+    dtmf_mode:1;
+    u8 unknown8_0:1,
+    ts_mute:1,
+    unknown8_3:1,
+    bclo:1,
+    beep_edge:1,
+    unknown8_6:1,
+    unknown8_7:1,
+    unknown8_8:1;
+    u8 unknown9_1:1,
+    unknown9_2:1,
+    unknown9_3:1,
+    unknown9_4:1,
+    unknown9_5:1,
+    unknown9_0:1,
+    home_rev:1,
+    moni:1;
+    u8 unknown9_6:2,
+    gm_interval:2,
+    unknown10:1,
+    memory_protect:1,
+    unknown10_2:1,
+    mw_mode:1;
+    u8 timed_vol:1,
+    unknown11:2,
+    wx_alert:1,
+    unknown11_2:3,
+    password:1;
+    u8 unknown12:1,
+    unknown12_2:1,
+    unknown12_3:1,
+    unknown12_4:1,
+    home_vfo:1,
+    pager_answer_back:1,
+    unknown12_7:1,
+    dw_rt:1;
+    u8 unknown33;
+    u8 unknown34;
+    u8 unknown35;
+    u8 unknown36;
+    u8 unknown37:7,
+    busy_led:1;
+    u8 unknown38;
+    u8 unknown39;
+    u8 unknown40;
+    u8 unknown41;
+    u8 unknown42;
+    u8 unknown43;
+    u8 unknown44;
+    u8 unknown45;
+    u8 prog_key1;
+    u8 prog_key2;
+    } scan_settings;
+    #seekto 0x54a;
+    struct {
+    u16 in_use;
+    } bank_used[24];
+    #seekto 0x592;
+    struct {
+    u16 in_use;
+    } bank_used_b[24];
+    #seekto 0x05CC;
+    u16 priority;
+    #seekto 0x060C;
+    u16 priority_spare;
+    #seekto 0x0654;
+    struct {
+    u16 bank;
+    u16 offset;
+    } vfo_a_bank;
+    #seekto 0x069A;
+    u8 vfo_scan_width;
+    u8 memory_scan_width;
+    #seekto 0x06B6;
+    struct {
+    u8 unknown1:3,
+    volume:5;
+    } scan_settings_2;
+    #seekto 0x06D4;
+    struct {
+    u16 bank;
+    u16 offset;
+    } vfo_a_bank_spare;
+    #seekto 0x071A;
+    u8 vfo_scan_width_spare;
+    u8 memory_scan_width_spare;
+    #seekto 0x0736;
+    struct {
+    u8 unknown1:3,
+    volume:5;
+    } scan_settings_2_spare;
+    #seekto 0x094a;
+    struct {
+    u8 memory[16];
+    } dtmf[10];
+    #seekto 0x0EFE;
+    struct {
+    u8 unknown[2];
+    u8 name[6];
+    u8 unknown1[10];
+    } bank_info[24];
+    #seekto 0x10CA;
+    struct memslot home[12];
+    #seekto 0x154a;
+    struct {
+    u16 channel[100];
+    } bank_members[24];
+    struct flagslot flag[900];
+    struct flagslot flag_skip[100];
+    struct flagslot flag_pms[100];
+    #seekto 0x2D4A;
+    struct memslot memory[900];
+    struct memslot skip_search[100];
+    struct memslot pms[100];
+    #seekto 0x0cece;
+    struct {
+    u8 unknown:1,
+    dg_id:7;
+    } wires;
+#seekto 0x0ced0;
+    struct {
+    char callsign[10];
+    u16 charset;
+    } my_call;
+    #seekto 0xCF30;
+    struct {
+    u8 unknown0;
+    u8 unknown1;
+    u8 unknown2;
+    u8 unknown3;
+    u8 unknown4;
+    u8 unknown5;
+    u8 unknown6;
+    u8 digital_popup;
+    } digital_settings_more;
+    #seekto 0xCF7C;
+    struct {
+    u8 unknown0:6,
+    ams_tx_mode:2;
+    u8 unknown1;
+    u8 unknown2:7,
+    standby_beep:1;
+    u8 unknown3;
+    u8 unknown4:6,
+    gm_ring:2;
+    u8 unknown5;
+    u8 rx_dg_id;
+    u8 tx_dg_id;
+    u8 unknown6:7,
+    vw_mode:1;
+    u8 unknown7;
+    } digital_settings;
+    #seekto 0xFECA;
+    u8 checksum;
 `
 
 // ftmFormat (4.54): la mappa della FT1D con 199 canali (memnum di CHIRP)
@@ -292,7 +490,7 @@ func init() {
 		&genModel{ID: "ys-ft70d", Vendor: "Yaesu", Model: "FT-70D", RClass: "FT70Radio", Name: "Yaesu FT-70DR / FT-70DE",
 			Slots: 900, First: 1, NameMax: 6, Charset: "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ .,:;*#_-/&()@!?^",
 			Powers: []genPower{{"Alta 5 W", 5, 0}, {"Media 2 W", 2, 1}, {"Bassa 0,5 W", 0.5, 2}},
-			Bands:  bands, Narrow: true, HasScan: true, NoTxOff: true, DCS: dtcsCodes, Baud: 38400, Fam: ysfFam{},
+			Bands:  bands, Narrow: true, HasScan: true, NoTxOff: true, DCS: dtcsCodes, Baud: 38400, Fam: ysf70Fam{}, Digital: "C4FM",
 			Opt: &ysfOpt{clone: &yaesuOpt{model: "AH51G", size: 65227, head: 10, chunk: 32, sums: [][3]int{{0x0000, 0xFEC9, 0xFECA}},
 				send: "[BAND]", recv: "[MODE] («-WAIT-»)"}, format: ft70Format, ft70: true},
 			Notes: "900 canali con nomi di 6 caratteri, cavo dati USB, 38400 baud. La copia parte dalla radio: stacca la batteria e rimettila tenendo premuti " +

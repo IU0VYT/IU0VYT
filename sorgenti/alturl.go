@@ -7,8 +7,9 @@
 
 package main
 
-// 4.58: «Elenchi alternativi» dell'archivio dei ponti. Cinque posizioni
-// numerate in cui l'utente salva l'indirizzo di un elenco diverso da quello
+// 4.58: «Elenchi alternativi» dell'archivio dei ponti. Dieci posizioni
+// numerate (cinque nella 4.58: un file di impostazioni con cinque posizioni
+// si legge com'è, le altre cinque restano libere) in cui l'utente salva l'indirizzo di un elenco diverso da quello
 // di IK2ANE, con un'etichetta facoltativa (lettere, cifre e spazi, al massimo
 // 30 caratteri). Un indirizzo si salva solo se funziona: il programma lo
 // scarica e ci deve trovare almeno un ponte. Una posizione occupata si
@@ -24,7 +25,7 @@ import (
 )
 
 const (
-	altURLSlots    = 5
+	altURLSlots    = 10
 	altURLLabelMax = 30
 )
 
@@ -74,7 +75,7 @@ func altURLCheck(u string) (int, error) {
 func (a *App) apiAltURL(r *http.Request) (interface{}, error) {
 	var req struct {
 		Action    string `json:"action"` // save | delete
-		Pos       int    `json:"pos"`    // 1-5
+		Pos       int    `json:"pos"`    // 1-10
 		URL       string `json:"url"`
 		Label     string `json:"label"`
 		Overwrite bool   `json:"overwrite"`

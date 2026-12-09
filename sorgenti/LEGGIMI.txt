@@ -1,11 +1,29 @@
 IU0VYT FLASH - CANALI, PONTI E FIRMWARE DELLE RADIO RICETRASMITTENTI
 ====================================================================
-Versione 4.58.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
+Versione 4.59.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
 Autore: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sito web: https://iu0vyt.github.io/IU0VYT/
 Codice sorgente e rilasci: https://github.com/IU0VYT/IU0VYT
 Licenza: GNU General Public License versione 3 o successiva (software libero, SENZA
 ALCUNA GARANZIA): vedi LICENSE.txt e AUTORI_E_LICENZE.txt.
+Novità della 4.59.0:
+- Radtel RT-950 Pro, sostituzione del firmware guidata: nella finestra del
+  firmware, «Sostituisci» ora accompagna passo passo fra firmware originale
+  e nicFW950: che cosa fare prima del caricamento (salvare canali e
+  impostazioni, copia intera della memoria consigliata, file .BTF originale
+  a portata di mano) e che cosa fare dopo; l'avvio parte solo con tutte le
+  righe spuntate. Il passaggio a Ferrite resta nelle sole versioni di prova;
+  dalla scheda Ferrite il firmware si può solo aggiornare, e per tornare
+  indietro si rimanda al programma Ferrite Console dell'autore
+- Elenchi Alternativi da 5 a 10: nell'archivio dei ponti gli indirizzi
+  alternativi a quello di IK2ANE che si possono salvare passano da 5 a 10,
+  nella finestra «Elenchi Alternativi» e nel menù a discesa dell'indirizzo;
+  quelli già salvati restano al loro posto
+- Yaesu FT-70DR / FT-70DE allineata al CHIRP di dicembre 2026: canali
+  digitali C4FM, toni incrociati (DCS solo in trasmissione, subtono / DCS,
+  DCS / subtono), nome del canale riscritto solo se cambia, banchi gestiti
+  come fa la radio e 13 impostazioni in più (51 in tutto)
+- Galleria: 812 modelli di 64 marche (762 con canali, 676 con impostazioni).
 Novità della 4.58.0:
 - Elenchi alternativi nell'archivio dei ponti: in «Importa ponti
   nell'archivio» si possono salvare fino a 5 indirizzi diversi da quello di

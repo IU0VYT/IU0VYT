@@ -7,6 +7,26 @@ complet des versions précédentes (1.0 - 4.12) se trouve dans l'original italie
 CHANGELOG.txt, dans le dossier principal du paquet ; les principales nouveautés de
 chaque version sont aussi résumées dans LISEZMOI.txt.
 
+4.59.0 (09/12/2026)
+-------------------
+- Radtel RT-950 Pro, remplacement guidé du firmware : dans la fenêtre du firmware,
+  « Remplacer » accompagne maintenant pas à pas entre le firmware d'origine et
+  nicFW950 : quoi faire avant le chargement (enregistrer canaux et réglages, copie
+  complète de la mémoire conseillée, fichier .BTF d'origine sous la main) et quoi
+  faire après ; le chargement ne démarre que lorsque toutes les lignes sont
+  cochées. Le passage à Ferrite reste réservé aux versions de test ; depuis
+  l'onglet Ferrite, le firmware peut seulement être mis à jour, et pour revenir en
+  arrière le programme renvoie à Ferrite Console de l'auteur
+- Listes alternatives de 5 à 10 : dans l'archive des relais, les adresses autres
+  que celle d'IK2ANE que l'on peut enregistrer passent de 5 à 10, dans la fenêtre «
+  Listes alternatives » et dans le menu déroulant de l'adresse ; celles déjà
+  enregistrées restent à leur place
+- Yaesu FT-70DR / FT-70DE alignée sur le CHIRP de décembre 2026 : canaux numériques
+  C4FM, tonalités croisées (DCS en émission seulement, tonalité / DCS, DCS /
+  tonalité), nom du canal réécrit seulement s'il change, banques gérées comme le
+  fait la radio et 13 réglages de plus (51 en tout)
+- Galerie : 812 modèles de 64 marques (762 avec canaux, 676 avec réglages).
+
 4.58.0 (09/12/2026)
 -------------------
 - Listes alternatives dans l'archive des relais : dans «Importer des relais dans

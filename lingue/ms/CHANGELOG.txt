@@ -6,6 +6,26 @@ Ini ialah terjemahan bahasa Melayu bagi entri terkini CHANGELOG.txt. Sejarah len
 versi terdahulu (1.0 - 4.13) ada dalam teks asal bahasa Itali, CHANGELOG.txt, dalam
 folder utama pakej; berita utama setiap versi juga diringkaskan dalam GUIDE.txt.
 
+4.59.0 (09/12/2026)
+-------------------
+- Radtel RT-950 Pro, penggantian perisian tegar berpandu: dalam tetingkap perisian
+  tegar, «Ganti» kini membimbing langkah demi langkah antara perisian tegar asal
+  dan nicFW950: apa yang perlu dibuat sebelum pemuatan (simpan saluran dan
+  tetapan, salinan penuh memori disyorkan, fail .BTF asal sedia di tangan) dan apa
+  yang perlu dibuat selepasnya; pemuatan hanya bermula apabila semua baris
+  ditandakan. Peralihan kepada Ferrite kekal dalam versi ujian sahaja; dari tab
+  Ferrite perisian tegar hanya boleh dikemas kini, dan untuk kembali program ini
+  merujuk kepada Ferrite Console pengarangnya
+- Senarai Alternatif daripada 5 kepada 10: dalam arkib pengulang, alamat selain
+  alamat IK2ANE yang boleh disimpan bertambah daripada 5 kepada 10, dalam
+  tetingkap «Senarai Alternatif» dan dalam menu juntai bawah alamat; yang sudah
+  disimpan kekal di tempatnya
+- Yaesu FT-70DR / FT-70DE diselaraskan dengan CHIRP Disember 2026: saluran digital
+  C4FM, nada silang (DCS semasa memancar sahaja, nada / DCS, DCS / nada), nama
+  saluran ditulis semula hanya jika berubah, bank diurus seperti yang dilakukan
+  oleh radio dan 13 tetapan tambahan (51 kesemuanya)
+- Galeri: 812 model daripada 64 jenama (762 dengan saluran, 676 dengan tetapan).
+
 4.58.0 (09/12/2026)
 -------------------
 - Senarai alternatif dalam arkib pengulang: dalam «Import pengulang ke dalam

@@ -2,7 +2,7 @@
 
 package main
 
-// 4.58: elenchi alternativi dell'archivio dei ponti (cinque posizioni salvate)
+// 4.58: elenchi alternativi dell'archivio dei ponti (dieci posizioni salvate; cinque nella 4.58)
 
 import (
 	"encoding/json"
@@ -53,7 +53,7 @@ func TestAltURL458(t *testing.T) {
 			t.Fatalf("etichetta %q accettata (%v)", l, err)
 		}
 	}
-	for _, p := range []int{0, 6, -1} {
+	for _, p := range []int{0, altURLSlots + 1, -1} {
 		if _, err := save(p, good, "", false); err == nil || !strings.Contains(err.Error(), "richiesta non valida") {
 			t.Fatalf("posizione %d accettata (%v)", p, err)
 		}
@@ -68,13 +68,13 @@ func TestAltURL458(t *testing.T) {
 	if err != nil || r["ponti"].(float64) != 2 {
 		t.Fatalf("salvataggio: %v %v", r, err)
 	}
-	if _, err := save(5, web.URL+"/altro.csv", l30, false); err != nil {
+	if _, err := save(altURLSlots, web.URL+"/altro.csv", l30, false); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := save(1, web.URL+"/altro.csv", "", false); err != nil {
 		t.Fatal(err)
 	}
-	want := [altURLSlots]AltURL{0: {URL: web.URL + "/altro.csv"}, 2: {URL: good, Label: "Ponti Lazio 2"}, 4: {URL: web.URL + "/altro.csv", Label: l30}}
+	want := [altURLSlots]AltURL{0: {URL: web.URL + "/altro.csv"}, 2: {URL: good, Label: "Ponti Lazio 2"}, altURLSlots - 1: {URL: web.URL + "/altro.csv", Label: l30}}
 	if alt() != want {
 		t.Fatalf("posizioni: %+v", alt())
 	}
@@ -145,5 +145,44 @@ func TestAltURLOldSettings458(t *testing.T) {
 	b, _ := json.Marshal(st.Settings)
 	if !strings.Contains(string(b), `"altUrls":[{"url":"","label":""},`) {
 		t.Fatalf("formato inatteso: %s", b)
+	}
+}
+
+// 4.59: le posizioni sono dieci; un file della 4.58 (cinque posizioni) si
+// legge com'è e le posizioni 6-10 sono libere e utilizzabili
+func TestAltURLDieci459(t *testing.T) {
+	if altURLSlots != 10 {
+		t.Fatalf("posizioni: %d", altURLSlots)
+	}
+	d := t.TempDir()
+	old := `{"url":"http://x/y.xls","modello":"{LOC}","altUrls":[{"url":"http://a/1.csv","label":"Uno"},{"url":"","label":""},{"url":"http://a/3.csv","label":""},{"url":"","label":""},{"url":"http://a/5.csv","label":"Cinque"}]}`
+	if err := os.WriteFile(filepath.Join(d, "impostazioni.json"), []byte(old), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	st, err := openStore(d)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := [altURLSlots]AltURL{0: {URL: "http://a/1.csv", Label: "Uno"}, 2: {URL: "http://a/3.csv"}, 4: {URL: "http://a/5.csv", Label: "Cinque"}}
+	if st.Settings.AltURLs != want {
+		t.Fatalf("lettura del file a cinque posizioni: %+v", st.Settings.AltURLs)
+	}
+	s2 := st.Get()
+	s2.AltURLs[9] = AltURL{URL: "http://a/10.csv", Label: "Dieci"}
+	if err := st.SaveSettings(s2); err != nil {
+		t.Fatal(err)
+	}
+	st2, err := openStore(d)
+	want[9] = AltURL{URL: "http://a/10.csv", Label: "Dieci"}
+	if err != nil || st2.Settings.AltURLs != want {
+		t.Fatalf("rilettura: %v %+v", err, st2.Settings.AltURLs)
+	}
+	// un file con più di dieci posizioni (scritto a mano) non rompe la lettura
+	b, _ := json.Marshal(map[string]interface{}{"altUrls": make([]AltURL, 12)})
+	if err := os.WriteFile(filepath.Join(d, "impostazioni.json"), b, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := openStore(d); err != nil {
+		t.Fatal(err)
 	}
 }

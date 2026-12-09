@@ -99,6 +99,34 @@ const Firmware = {
       nicfw: { name: 'nicFW950', file: 'il file .btf di nicFW950 pubblicato da nicsure (per esempio nicfw950_v6.00.19d.btf)', card: 'RT-950 Pro (firmware nicFW950)' },
       ferrite: { name: 'Ferrite', file: 'il file di aggiornamento .ffw di Ferrite pubblicato dal suo autore', card: 'RT-950 Pro (firmware Ferrite)' },
     };
+    // 4.59: quali sostituzioni si possono fare da una scheda (studio del 09/12/2026, stesse regole di
+    // rt950SwapCheck sul server). Originale <-> nicFW950: sempre, con la procedura guidata qui sotto.
+    // Verso Ferrite: solo nelle versioni di prova (servono funzioni ancora sperimentali). Da Ferrite: mai.
+    const flAllowed = (from, to) => from !== to && from !== 'ferrite' && (to !== 'ferrite' || rt950exp);
+    const flTargets = () => Object.keys(FL).filter(k => flAllowed(cardFlavor, k));
+    const FLS = {
+      save: 'Salva canali e impostazioni: chiudi questa finestra, leggi la radio da questa scheda e salva il file. Canali e impostazioni non passano da un firmware all\'altro: dopo la sostituzione si riscrivono dalla scheda del nuovo firmware.',
+      copy: 'Consigliato: salva anche la copia intera della memoria con il pulsante qui sotto, al passo 2, e conserva il file. Serve a chi vuole riportare la radio esattamente com\'è adesso. Spunta questa riga anche se scegli di proseguire senza.',
+      copyMust: 'Salva la copia intera della memoria con il pulsante qui sotto, al passo 2, e conserva il file: Ferrite al primo avvio cancella canali e impostazioni del firmware precedente, e per tornare indietro serve questa copia.',
+      stock: 'Procurati e conserva il file .BTF del firmware originale di Radtel per questa radio: serve per tornare indietro e per rimediare a un caricamento non riuscito.',
+      pending: 'Se la radio ha ricevuto dal telefono un aggiornamento del firmware originale non ancora completato, completalo prima: altrimenti alla prossima accensione verrebbe scritto sopra Ferrite.',
+      power: 'Batteria carica e cavo ben inserito. Se il caricamento si interrompe la radio non è persa: riportala in modalità di aggiornamento e ripeti.',
+      aOff: 'Se alla fine la radio non si riavvia da sola, spegnila e riaccendila.',
+      aNicReset: 'Al primo avvio di nicFW950 fai il suo azzeramento di fabbrica: radio spenta, accendila tenendo premuto il tasto laterale più in basso e aspetta il messaggio di fine, poi spegni e riaccendi.',
+      aNicCal: 'nicFW950 non usa la taratura di fabbrica di Radtel, che resta nella radio senza essere toccata: potenze e taratura si regolano dal suo menu, come spiega la documentazione dell\'autore.',
+      aOrigData: 'Il firmware originale riparte con i dati lasciati da nicFW950 nella memoria: se canali o menu risultano sbagliati, fai il ripristino di fabbrica dal menu della radio. Per tornare esattamente allo stato di fabbrica l\'autore di nicFW950 indica il ripristino della copia intera della memoria prima di caricare il firmware originale.',
+      aParts: 'Quando Ferrite è partito, scrivi le parti del file .ffw con il pulsante «Ferrite: scrivi le parti del file .ffw…» delle funzioni sperimentali.',
+      aCard: 'Apri la scheda del nuovo firmware, leggi la radio e riscrivi i canali salvati al primo passo: con «Converti» si portano da una scheda all\'altra.',
+      noSwapFerrite: 'Da questa scheda Ferrite si può solo aggiornare: per tornare al firmware di Radtel o passare a nicFW950 serve il ripristino della copia intera della memoria, che il programma non fa ancora in modo provato. Per farlo usa la funzione «Back to stock» del programma Ferrite Console dell\'autore.',
+      noToFerrite: 'Il passaggio a Ferrite non è offerto da qui: richiede funzioni ancora di prova, presenti solo nelle versioni di prova del programma. Per installare Ferrite usa il programma Ferrite Console dell\'autore.',
+      untested: 'Questa procedura segue le indicazioni degli autori dei firmware, ma con questo programma non è ancora stata provata su una radio vera.',
+    };
+    const flSteps = (from, to) => {
+      if (to === 'ferrite') return { before: [FLS.save, FLS.copyMust, FLS.stock, FLS.pending, FLS.power], after: [FLS.aOff, FLS.aParts, FLS.aCard] };
+      if (to === 'nicfw') return { before: [FLS.save, FLS.copy, FLS.stock, FLS.power], after: [FLS.aOff, FLS.aNicReset, FLS.aCard, FLS.aNicCal] };
+      return { before: [FLS.save, FLS.copy, FLS.power], after: [FLS.aOff, FLS.aOrigData, FLS.aCard] };
+    };
+    let flStepsKey = '';
     const cardFlavor = expect !== 'bj9000' ? '' : radioKind === 'rtl-rt950pro-nicfw' ? 'nicfw' : radioKind === 'rtl-rt950pro-ferrite' ? 'ferrite' : cardId === 'rtl-rt-950-pro' ? 'orig' : '';
     const flMode = () => { const r = $('input[name=flmode]:checked', m.el); return r ? r.value : 'update'; };
     const flWanted = () => !cardFlavor ? '' : flMode() === 'update' ? cardFlavor : $('[data-fltarget]', m.el).value;
@@ -109,6 +137,7 @@ const Firmware = {
       if (f === w) return { ok: true, html: `<div class="fwgood">✔ ${flMode() === 'update' ? `Il file è ${FL[w].name}: va bene per aggiornare il firmware di questa scheda.` : `Il file è ${FL[w].name}: va bene per la sostituzione che hai scelto.`}</div>` };
       if (f === 'service') return { ok: true, html: '<div class="note">ℹ Firmware di servizio o di prova di nicsure: non è un firmware per l\'uso normale. Dopo averlo usato, carica di nuovo il firmware della radio.</div>' };
       if (!f) return { ok: true, html: `<div class="fwbad">⚠ Il programma non riconosce di quale firmware si tratta: controlla tu che sia ${FL[w].name} prima di avviare.</div>` };
+      if (FL[f] && f !== cardFlavor && !flAllowed(cardFlavor, f)) return { ok: false, html: `<div class="fwbad">✖ ${esc(`Questo file è ${FL[f].name}.`)} ${esc(cardFlavor === 'ferrite' ? FLS.noSwapFerrite : FLS.noToFerrite)}</div>` };
       return { ok: false, html: `<div class="fwbad">✖ Questo file è ${FL[f].name}, ma qui sopra hai scelto ${flMode() === 'update' ? `di aggiornare ${FL[w].name}` : `di passare a ${FL[w].name}`}. Per caricarlo scegli «Sostituisci» e poi ${FL[f].name}; altrimenti scegli un altro file.</div>` };
     };
     const kind = () => (fw && fw.kind) || expect || '';
@@ -119,8 +148,9 @@ const Firmware = {
           <div class="radiolist" style="margin-top:6px"><div>
             <label><input type="radio" name="flmode" value="update" checked> <b>Aggiorna</b> — carica una versione più recente dello stesso firmware (${esc(FL[cardFlavor].name)})</label>
             <label><input type="radio" name="flmode" value="replace"> <b>Sostituisci</b> — metti nella radio un altro firmware:
-              <select data-fltarget>${Object.keys(FL).filter(k => k !== cardFlavor).map(k => `<option value="${k}">${esc(FL[k].name)}</option>`).join('')}</select></label></div></div>
-          <div class="note" data-flhint style="margin-top:6px"></div></div>` : ''}
+              <select data-fltarget></select></label></div></div>
+          <div class="note" data-flhint style="margin-top:6px"></div>
+          <div data-flsteps class="flsteps" style="display:none"></div></div>` : ''}
         <h4 class="fwh"><span class="num">1</span> Firmware</h4>
         <div class="row"><button class="btn" data-file>📂 File sul PC…</button>
           <span class="note">oppure da Internet:</span>
@@ -378,14 +408,44 @@ const Firmware = {
       const typedOk = !needTyped() || $('[data-typed]', el).value.toUpperCase().replace(/[\s\-_.]/g, '') === want;
       const fl = flCheck();
       $('[data-flres]', el).innerHTML = fl.html;
+      let stepsOk = true;
       if (cardFlavor) {
+        // 4.59: destinazioni ammesse (cambiano quando arriva la risposta su «versione di prova»)
+        const tg = flTargets(), tsel = $('[data-fltarget]', el), rrep = $('input[name=flmode][value=replace]', el);
+        if (tsel.dataset.tg !== tg.join()) {
+          const keep = tsel.value;
+          tsel.innerHTML = tg.map(k => `<option value="${k}">${esc(FL[k].name)}</option>`).join('');
+          if (tg.includes(keep)) tsel.value = keep;
+          tsel.dataset.tg = tg.join();
+        }
+        if (!tg.length && rrep.checked) $('input[name=flmode][value=update]', el).checked = true;
+        rrep.disabled = !tg.length || running;
         const w = flWanted();
+        // procedura guidata della sostituzione: le righe «prima» vanno spuntate tutte
+        const box = $('[data-flsteps]', el), key = flMode() === 'replace' ? cardFlavor + '>' + w : '';
+        if (key !== flStepsKey) {
+          flStepsKey = key;
+          if (!key) box.innerHTML = '';
+          else {
+            const st = flSteps(cardFlavor, w);
+            box.innerHTML = '<b>Procedura guidata: prima di caricare il nuovo firmware</b>' +
+              '<ol>' + st.before.map(t => `<li><label><input type="checkbox" data-flstep> ${esc(t)}</label></li>`).join('') + '</ol>' +
+              '<b>Dopo il caricamento</b><ol>' + st.after.map(t => `<li>${esc(t)}</li>`).join('') + '</ol>' +
+              `<div class="note">${esc(FLS.untested)}</div>`;
+            $$('[data-flstep]', box).forEach(x => x.addEventListener('change', refresh));
+          }
+          box.style.display = key ? '' : 'none';
+        }
+        stepsOk = $$('[data-flstep]', box).every(x => x.checked);
+        $$('[data-flstep]', box).forEach(x => { x.disabled = running; });
         $('[data-fltarget]', el).disabled = flMode() !== 'replace' || running;
         $('[data-flhint]', el).textContent = flMode() === 'update'
           ? `Al passo 1 scegli ${FL[w].file}. Canali e impostazioni restano in questa scheda.`
           : `Al passo 1 scegli ${FL[w].file}. Dopo la sostituzione canali e impostazioni si gestiscono dalla scheda «${FL[w].card}», non più da questa. Prima di sostituire il firmware conviene salvare la copia intera della memoria (al passo 2).`;
+        if (flMode() === 'update' && !tg.length) $('[data-flhint]', el).textContent += ' ' + FLS.noSwapFerrite;
+        else if (flMode() === 'update' && cardFlavor !== 'ferrite' && !rt950exp) $('[data-flhint]', el).textContent += ' ' + FLS.noToFerrite;
       }
-      const ok = fw && fw.valid && fl.ok && sel.value && $('[data-confirm]', el).checked && typedOk && (!fw.warnings || $('[data-acceptwarn]', el).checked) &&
+      const ok = fw && fw.valid && fl.ok && stepsOk && sel.value && $('[data-confirm]', el).checked && typedOk && (!fw.warnings || $('[data-acceptwarn]', el).checked) &&
         (!rt85 || !!$('[data-thpower]', el).value);
       $('[data-ok]', el).disabled = !ok || running;
       $('[data-ident]', el).disabled = !sel.value || running || k === 'dm1701' || k === 'sgl';
@@ -455,6 +515,7 @@ const Firmware = {
       settings = r.settings || {};
       // 4.51: le funzioni sperimentali della RT-950 Pro compaiono solo in una versione di prova
       try { rt950exp = !!(await api('fw/info', {}, { quiet: true })).rt950exp; } catch (e) { rt950exp = false; }
+      refresh(); // 4.59: le destinazioni di «Sostituisci» dipendono da questa risposta
       const cur = sel.value || (kind() === 'anc' ? settings.bajPort : kind() === 'rh5' ? settings.k67Port || settings.genPort : settings.genPort) || settings.bajPort;
       sel.innerHTML = r.ports.map(p => `<option value="${esc(p.name)}">${esc(portLabel(p))}</option>`).join('');
       if (r.ports.some(p => p.name === cur)) sel.value = cur;
@@ -556,6 +617,7 @@ const Firmware = {
         $('[data-phase]', el).textContent = 'Aggiornamento completato';
         fin.innerHTML = '✅ <b>Aggiornamento del firmware completato.</b> Scollega il cavo, spegni e riaccendi la radio e controlla la versione all\'accensione.' +
           (cardFlavor && fw && fw.kind === 'bj9000' && FL[fw.flavor] && fw.flavor !== cardFlavor ? '<br><b>' + esc(`Ora la radio ha ${FL[fw.flavor].name}: per i canali e le impostazioni usa la scheda «${FL[fw.flavor].card}».`) + '</b>' : '') +
+          (cardFlavor && fw && fw.kind === 'bj9000' && FL[fw.flavor] && fw.flavor !== cardFlavor ? '<br><b>Passi successivi</b><ol>' + flSteps(cardFlavor, fw.flavor).after.map(t => `<li>${esc(t)}</li>`).join('') + '</ol>' : '') +
           (st.result && st.result.backup ? '<br><span class="note">Se canali o impostazioni fossero cambiati, scrivi nella radio la copia salvata prima dell\'aggiornamento.</span>' : '');
       } else {
         fin.innerHTML = (st.state === 'cancelled' ? '⏹ ' : '❌ ') + esc(st.error || 'Operazione non riuscita');
@@ -588,7 +650,7 @@ const Firmware = {
       }
       if (running || !fw) return;
       const k = fw.kind;
-      const base = { port: sel.value, sha256: fw.sha256, confirmModel: $('[data-confirm]', el).checked, acceptWarnings: $('[data-acceptwarn]', el).checked };
+      const base = { port: sel.value, card: cardFlavor, sha256: fw.sha256, confirmModel: $('[data-confirm]', el).checked, acceptWarnings: $('[data-acceptwarn]', el).checked };
       let req, how;
       if (k === 'bf') {
         const auto = bfmode() === 'auto';

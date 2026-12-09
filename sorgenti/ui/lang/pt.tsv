@@ -6900,3 +6900,22 @@ fdf1f4e4	Weierwei VEV-V8 Plus
 36eecd9e	Weierwei VEV-V6
 100e2fb1	DONE
 59e1e98d	FEIJIE
+fb073b3f	Guarda os canais e as definições: fecha esta janela, lê o rádio a partir deste separador e guarda o ficheiro. Os canais e as definições não passam de um firmware para outro: depois da substituição voltam a ser escritos a partir do separador do novo firmware.
+21bcc850	Recomendado: guarda também a cópia completa da memória com o botão abaixo, no passo 2, e conserva o ficheiro. Serve a quem quiser repor o rádio exatamente como está agora. Marca esta linha mesmo que decidas continuar sem ela.
+d548fc27	Save the full memory copy with the button below, at step 2, and keep the file: at its first start Ferrite erases the channels and settings of the previous firmware, and this copy is needed to go back.
+28acf895	Arranja e conserva o ficheiro .BTF do firmware original da Radtel para este rádio: serve para voltar atrás e para remediar um carregamento que não correu bem.
+905dfd1c	If the radio has received from the phone an update of the original firmware that is not completed yet, complete it first: otherwise at the next power-on it would be written over Ferrite.
+26a32e45	Bateria carregada e cabo bem ligado. Se o carregamento for interrompido, o rádio não está perdido: volta a colocá-lo em modo de atualização e repete.
+70265377	Se no fim o rádio não reiniciar sozinho, desliga-o e volta a ligá-lo.
+d96c5821	No primeiro arranque do nicFW950 faz a sua reposição de fábrica: com o rádio desligado, liga-o mantendo premida a tecla lateral mais baixa e espera pela mensagem de conclusão; depois desliga e volta a ligar.
+4e725a8f	O nicFW950 não usa a calibração de fábrica da Radtel, que fica no rádio sem ser tocada: as potências e a calibração ajustam-se no seu menu, como explica a documentação do autor.
+6f10ba7f	O firmware original arranca com os dados deixados pelo nicFW950 na memória: se os canais ou os menus parecerem errados, faz a reposição de fábrica a partir do menu do rádio. Para voltar exatamente ao estado de fábrica, o autor do nicFW950 indica o restauro da cópia completa da memória antes de carregar o firmware original.
+dd70a74b	Once Ferrite has started, write the parts of the .ffw file with the «Ferrite: write the parts of the .ffw file…» button of the experimental functions.
+251608f6	Abre o separador do novo firmware, lê o rádio e volta a escrever os canais guardados no primeiro passo: com «Converter» passam-se de um separador para outro.
+db9cd04f	A partir deste separador o Ferrite só pode ser atualizado: para voltar ao firmware da Radtel ou passar para o nicFW950 é preciso restaurar a cópia completa da memória, o que o programa ainda não faz de forma comprovada. Para isso usa a função «Back to stock» do programa Ferrite Console do autor.
+19f61a68	A passagem para o Ferrite não é oferecida aqui: exige funções ainda experimentais, presentes apenas nas versões de teste do programa. Para instalar o Ferrite usa o programa Ferrite Console do autor.
+56f85d28	Este procedimento segue as indicações dos autores dos firmwares, mas com este programa ainda não foi experimentado num rádio real.
+ce7db99d	Este ficheiro é {0}.
+5cad3102	Procedimento guiado: antes de carregar o novo firmware
+3c5d710c	Depois do carregamento
+c7c35726	Passos seguintes

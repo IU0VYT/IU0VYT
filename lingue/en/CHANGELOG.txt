@@ -7,6 +7,24 @@ history of the earlier versions (1.0 - 4.12) is in the Italian original,
 CHANGELOG.txt, in the main folder of the package; the main news of each version is
 also summarized in GUIDE.txt.
 
+4.59.0 (09/12/2026)
+-------------------
+- Radtel RT-950 Pro, guided firmware replacement: in the firmware window, «Replace»
+  now guides you step by step between the original firmware and nicFW950: what to do
+  before loading (save channels and settings, full memory copy recommended, original
+  .BTF file at hand) and what to do afterwards; the load starts only when every line
+  is ticked. Moving to Ferrite stays in the test versions only; from the Ferrite tab
+  the firmware can only be updated, and to go back the program points to the author's
+  Ferrite Console
+- Alternative Lists from 5 to 10: in the repeater archive the addresses other than
+  IK2ANE's that can be saved go from 5 to 10, in the «Alternative Lists» window and
+  in the address drop-down menu; those already saved stay where they are
+- Yaesu FT-70DR / FT-70DE aligned with the December 2026 CHIRP: C4FM digital
+  channels, cross tones (DCS on transmit only, tone / DCS, DCS / tone), channel name
+  rewritten only when it changes, banks handled as the radio does and 13 more
+  settings (51 in all)
+- Gallery: 812 models of 64 brands (762 with channels, 676 with settings).
+
 4.58.0 (09/12/2026)
 -------------------
 - Alternative lists in the repeater archive: in «Import repeaters into the archive»

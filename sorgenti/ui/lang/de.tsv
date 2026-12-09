@@ -6900,3 +6900,22 @@ fdf1f4e4	Weierwei VEV-V8 Plus
 36eecd9e	Weierwei VEV-V6
 100e2fb1	DONE
 59e1e98d	FEIJIE
+fb073b3f	Kanäle und Einstellungen sichern: Schließe dieses Fenster, lies das Funkgerät über diesen Tab aus und speichere die Datei. Kanäle und Einstellungen werden nicht von einer Firmware in die andere übernommen: Nach dem Wechsel schreibt man sie über den Tab der neuen Firmware erneut.
+21bcc850	Empfohlen: Sichere auch die vollständige Speicherkopie mit der Schaltfläche unten bei Schritt 2 und bewahre die Datei auf. Sie dient dazu, das Funkgerät genau in den jetzigen Zustand zurückzuversetzen. Hake diese Zeile auch an, wenn du ohne sie fortfahren möchtest.
+d548fc27	Save the full memory copy with the button below, at step 2, and keep the file: at its first start Ferrite erases the channels and settings of the previous firmware, and this copy is needed to go back.
+28acf895	Besorge dir die .BTF-Datei der Original-Firmware von Radtel für dieses Funkgerät und bewahre sie auf: Sie wird gebraucht, um zurückzukehren und um einen fehlgeschlagenen Ladevorgang zu beheben.
+905dfd1c	If the radio has received from the phone an update of the original firmware that is not completed yet, complete it first: otherwise at the next power-on it would be written over Ferrite.
+26a32e45	Akku geladen und Kabel fest eingesteckt. Wird der Ladevorgang unterbrochen, ist das Funkgerät nicht verloren: Bringe es wieder in den Update-Modus und wiederhole den Vorgang.
+70265377	Startet das Funkgerät am Ende nicht von selbst neu, schalte es aus und wieder ein.
+d96c5821	Führe beim ersten Start von nicFW950 dessen Werksreset aus: Funkgerät aus, dann mit gedrückter unterster Seitentaste einschalten und die Abschlussmeldung abwarten, danach aus- und wieder einschalten.
+4e725a8f	nicFW950 verwendet die Werkskalibrierung von Radtel nicht; sie bleibt unangetastet im Funkgerät: Leistungen und Kalibrierung werden über das Menü der Firmware eingestellt, wie die Dokumentation des Autors erklärt.
+6f10ba7f	Die Original-Firmware startet mit den Daten, die nicFW950 im Speicher hinterlassen hat: Wirken Kanäle oder Menüs falsch, führe den Werksreset über das Menü des Funkgeräts aus. Um genau zum Werkszustand zurückzukehren, nennt der Autor von nicFW950 das Zurückspielen der vollständigen Speicherkopie vor dem Laden der Original-Firmware.
+dd70a74b	Once Ferrite has started, write the parts of the .ffw file with the «Ferrite: write the parts of the .ffw file…» button of the experimental functions.
+251608f6	Öffne den Tab der neuen Firmware, lies das Funkgerät aus und schreibe die im ersten Schritt gesicherten Kanäle erneut: Mit «Konvertieren» überträgt man sie von einem Tab in den anderen.
+db9cd04f	Über diesen Tab lässt sich Ferrite nur aktualisieren: Für die Rückkehr zur Radtel-Firmware oder den Wechsel zu nicFW950 muss die vollständige Speicherkopie zurückgespielt werden, was das Programm noch nicht auf erprobte Weise kann. Verwende dafür die Funktion «Back to stock» des Programms Ferrite Console des Autors.
+19f61a68	Der Wechsel zu Ferrite wird hier nicht angeboten: Er braucht Funktionen, die noch experimentell und nur in den Testversionen des Programms vorhanden sind. Verwende zur Installation von Ferrite das Programm Ferrite Console des Autors.
+56f85d28	Dieses Vorgehen folgt den Angaben der Firmware-Autoren, wurde mit diesem Programm aber noch nicht an einem echten Funkgerät erprobt.
+ce7db99d	Diese Datei ist {0}.
+5cad3102	Geführter Ablauf: vor dem Laden der neuen Firmware
+3c5d710c	Nach dem Laden
+c7c35726	Nächste Schritte

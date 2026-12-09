@@ -640,9 +640,7 @@ func chirpEdits(m *genModel, img []byte) []struct {
 // versione seguita dal programma e che vanno ancora riallineati. Per loro il
 // confronto della lettura resta attivo; quello della scrittura e della mappa
 // è saltato con il motivo, finché il riallineamento non è fatto.
-var chirpPending = map[string]string{
-	"ys-ft70d": "CHIRP ha riscritto ft70.py nel dicembre 2026 (banchi, tipi di squelch, modi DN / VW / AMS, nomi): da seguire nella 4.59; qui la FT-70D si comporta come nella 4.57",
-}
+var chirpPending = map[string]string{}
 
 func TestChirpEncode(t *testing.T) {
 	chirpDir(t)

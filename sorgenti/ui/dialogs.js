@@ -571,8 +571,9 @@ const Dialogs = {
   // ------------------------------------------------------------ importazione
   async importPonti() {
     const st = App.init.settings;
-    // 4.58: il menù a discesa dell'indirizzo contiene gli elenchi alternativi salvati (al massimo 5)
-    const altList = () => { const a = (App.init.settings.altUrls || []).slice(0, 5); while (a.length < 5) a.push({ url: '', label: '' }); return a; };
+    // 4.58: il menù a discesa dell'indirizzo contiene gli elenchi alternativi salvati (al massimo 10; 5 fino alla 4.58)
+    const ALT_SLOTS = 10;
+    const altList = () => { const a = (App.init.settings.altUrls || []).slice(0, ALT_SLOTS); while (a.length < ALT_SLOTS) a.push({ url: '', label: '' }); return a; };
     const altName = (a) => a.label || a.url;
     const altOptions = () => altList().filter(a => a.url).map(a => `<option value="${esc(a.url)}"${a.label ? ` label="${esc(a.label)}"` : ''}>`).join('');
     const m = openModal(`<div class="dialog big"><header>Importa ponti nell'archivio</header>
@@ -615,7 +616,7 @@ const Dialogs = {
     $$('[data-link]', el).forEach(x => x.onclick = (e) => { e.preventDefault(); Info.open(x.dataset.link); });
     $('[data-ik2ane]', el).onclick = () => { $('[data-url]', el).value = App.init.defaultURL; $('input[name=src][value=url]', el).checked = true; };
     $('[data-url]', el).addEventListener('focus', () => { $('input[name=src][value=url]', el).checked = true; });
-    // ---- 4.58: elenchi alternativi (cinque posizioni numerate, salvate nelle impostazioni)
+    // ---- 4.58: elenchi alternativi (dieci posizioni numerate dalla 4.59, salvate nelle impostazioni)
     const altRefresh = (stNew) => { if (stNew) App.init.settings = stNew; $('#url-list', el).innerHTML = altOptions(); };
     const altRows = (name, sel, all) => altList().map((a, i) => `<label class="altrow${a.url ? '' : ' empty'}">
         <input type="radio" name="${name}" value="${i + 1}" ${i + 1 === sel ? 'checked' : ''} ${a.url || all ? '' : 'disabled'}>

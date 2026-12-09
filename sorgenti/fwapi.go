@@ -347,7 +347,10 @@ type fwStartReq struct {
 	ConfirmModel   bool   `json:"confirmModel"`
 	ConfirmText    string `json:"confirmText"`
 	AcceptWarnings bool   `json:"acceptWarnings"`
-	Power          string `json:"power"` // th8600 RT85: 5W | 10W
+	// Card (4.59, Radtel RT-950 Pro): firmware della scheda da cui parte la
+	// richiesta (orig | nicfw | ferrite); vuoto dalle altre finestre
+	Card  string `json:"card"`
+	Power string `json:"power"` // th8600 RT85: 5W | 10W
 }
 
 func normModel(s string) string {
@@ -469,6 +472,12 @@ func (a *App) apiFwStart(r *http.Request) (interface{}, error) {
 	a.fw.mu.Unlock()
 	if err := fwCheckStart(&req, img); err != nil {
 		return nil, err
+	}
+	// 4.59: RT-950 Pro, i passaggi fra firmware diversi ammessi da una scheda
+	if img.Info.Kind == "bj9000" {
+		if err := rt950SwapCheck(req.Card, img.Info.Flavor, a.rt950ExpAllowed()); err != nil {
+			return nil, err
+		}
 	}
 	recovery := req.Mode == "recovery"
 	st := a.store.Get()

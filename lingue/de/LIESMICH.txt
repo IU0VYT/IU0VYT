@@ -1,6 +1,6 @@
 IU0VYT FLASH - KANÄLE, RELAIS UND FIRMWARE VON FUNKGERÄTEN
 ==========================================================
-Version 4.58.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
+Version 4.59.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
 Sprachen.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
@@ -11,6 +11,23 @@ Dies ist die deutsche Übersetzung von LEGGIMI.txt (das italienische Original is
 maßgebliche Text). Die Neuerungen früherer Versionen stehen im italienischen
 CHANGELOG.txt im Hauptordner (CHANGELOG.txt hier enthält den übersetzten Eintrag
 4.13).
+Neu in 4.59.0:
+- Radtel RT-950 Pro, geführter Firmware-Wechsel: im Firmware-Fenster führt «Ersetzen»
+  jetzt Schritt für Schritt zwischen Original-Firmware und nicFW950: was vor dem
+  Laden zu tun ist (Kanäle und Einstellungen sichern, vollständige Speicherkopie
+  empfohlen, Original-.BTF-Datei bereithalten) und was danach; der Ladevorgang
+  startet erst, wenn alle Zeilen abgehakt sind. Der Wechsel zu Ferrite bleibt den
+  Testversionen vorbehalten; über den Ferrite-Tab lässt sich die Firmware nur
+  aktualisieren, und für den Rückweg verweist das Programm auf Ferrite Console des
+  Autors
+- Alternative Listen von 5 auf 10: im Relais-Archiv steigt die Zahl der speicherbaren
+  Adressen neben der von IK2ANE von 5 auf 10, im Fenster «Alternative Listen» und im
+  Auswahlmenü der Adresse; bereits gespeicherte bleiben an ihrem Platz
+- Yaesu FT-70DR / FT-70DE an CHIRP vom Dezember 2026 angeglichen: digitale
+  C4FM-Kanäle, gekreuzte Töne (DCS nur beim Senden, Ton / DCS, DCS / Ton), Kanalname
+  wird nur bei Änderung neu geschrieben, Bänke werden wie vom Funkgerät behandelt und
+  13 Einstellungen mehr (insgesamt 51)
+- Galerie: 812 Modelle von 64 Marken (762 mit Kanälen, 676 mit Einstellungen).
 Neu in 4.58.0:
 - Alternative Listen im Relaisarchiv: in «Relais in das Archiv importieren» lassen
   sich bis zu 5 andere Adressen als die von IK2ANE speichern, jede mit einer

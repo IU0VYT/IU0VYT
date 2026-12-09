@@ -1,0 +1,48 @@
+// IU0VYT Flash — canali, ponti e firmware delle radio ricetrasmittenti
+// Copyright (C) 2026 Daniele "IU0VYT" Bonifazi
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Software libero: GNU General Public License versione 3 o successiva, SENZA
+// ALCUNA GARANZIA. Testo della licenza in LICENSE.txt; autori e licenze di terzi
+// in AUTORI_E_LICENZE.txt.
+
+package main
+
+import "errors"
+
+// 4.59: Radtel RT-950 Pro, sostituzione del firmware da una scheda con un
+// altro firmware. Regole ricavate dallo studio del 09/12/2026 (scheda
+// APPOGGIO\ANALISI_RT950Pro_sostituzione_firmware_2026-12-09.md; fatti presi
+// dalla documentazione pubblica degli autori, nessun codice loro):
+//
+//   - tutti e tre i firmware si caricano con lo stesso caricatore di fabbrica
+//     della radio, che sta nei primi 12 KB del microcontrollore e che nessun
+//     file .btf riscrive: un caricamento interrotto o sbagliato si ripete;
+//   - originale <-> nicFW950: basta il caricatore (è ciò che fanno gli
+//     strumenti dell'autore di nicFW950); nicFW950 scrive i suoi dati in una
+//     zona della memoria esterna lontana dalla taratura di fabbrica. Offerto
+//     in ogni versione, con la procedura guidata della finestra;
+//   - verso Ferrite: oltre al firmware servono la copia intera della memoria
+//     e la scrittura delle parti del file .ffw, funzioni ancora sperimentali
+//     (rt950restore.go, ferrite_parts.go): solo nelle versioni di prova;
+//   - da Ferrite verso un altro firmware: un'immagine di Ferrite oltre 948 KB
+//     copre la pagina del microcontrollore a 0x080F0000 in cui il firmware di
+//     Radtel tiene una sua parola; l'autore di Ferrite, tornando indietro,
+//     allunga l'immagine di fabbrica per far cancellare quella pagina e prima
+//     ripristina la copia intera. Il programma non lo fa ancora: non offerto.
+//
+// rt950SwapCheck: card = firmware della scheda (orig | nicfw | ferrite),
+// file = firmware riconosciuto nel file (fwInfo.Flavor), exp = funzioni
+// sperimentali ammesse. nil = si può caricare.
+func rt950SwapCheck(card, file string, exp bool) error {
+	known := func(s string) bool { return s == "orig" || s == "nicfw" || s == "ferrite" }
+	if !known(card) || !known(file) || card == file {
+		return nil // aggiornamento dello stesso firmware, firmware di servizio, file non riconosciuto, altre finestre
+	}
+	switch {
+	case card == "ferrite":
+		return errors.New("Da questa scheda Ferrite si può solo aggiornare: per tornare al firmware di Radtel o passare a nicFW950 serve il ripristino della copia intera della memoria, che il programma non fa ancora in modo provato. Per farlo usa la funzione «Back to stock» del programma Ferrite Console dell'autore.")
+	case file == "ferrite" && !exp:
+		return errors.New("Il passaggio a Ferrite non è offerto da qui: richiede funzioni ancora di prova, presenti solo nelle versioni di prova del programma. Per installare Ferrite usa il programma Ferrite Console dell'autore.")
+	}
+	return nil
+}

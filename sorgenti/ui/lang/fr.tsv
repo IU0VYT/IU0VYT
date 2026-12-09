@@ -6900,3 +6900,22 @@ fdf1f4e4	Weierwei VEV-V8 Plus
 36eecd9e	Weierwei VEV-V6
 100e2fb1	DONE
 59e1e98d	FEIJIE
+fb073b3f	Enregistre les canaux et les réglages : ferme cette fenêtre, lis la radio depuis cet onglet et enregistre le fichier. Les canaux et les réglages ne passent pas d'un firmware à l'autre : après le remplacement, on les réécrit depuis l'onglet du nouveau firmware.
+21bcc850	Conseillé : enregistre aussi la copie complète de la mémoire avec le bouton ci-dessous, à l'étape 2, et conserve le fichier. Elle sert à qui veut remettre la radio exactement dans son état actuel. Coche cette ligne même si tu choisis de continuer sans.
+d548fc27	Save the full memory copy with the button below, at step 2, and keep the file: at its first start Ferrite erases the channels and settings of the previous firmware, and this copy is needed to go back.
+28acf895	Procure-toi et conserve le fichier .BTF du firmware d'origine de Radtel pour cette radio : il sert à revenir en arrière et à rattraper un chargement qui a échoué.
+905dfd1c	If the radio has received from the phone an update of the original firmware that is not completed yet, complete it first: otherwise at the next power-on it would be written over Ferrite.
+26a32e45	Batterie chargée et câble bien enfoncé. Si le chargement s'interrompt, la radio n'est pas perdue : remets-la en mode de mise à jour et recommence.
+70265377	Si à la fin la radio ne redémarre pas toute seule, éteins-la et rallume-la.
+d96c5821	Au premier démarrage de nicFW950, fais sa remise à zéro d'usine : radio éteinte, allume-la en maintenant la touche latérale la plus basse et attends le message de fin, puis éteins et rallume.
+4e725a8f	nicFW950 n'utilise pas l'étalonnage d'usine de Radtel, qui reste dans la radio sans être touché : puissances et étalonnage se règlent depuis son menu, comme l'explique la documentation de l'auteur.
+6f10ba7f	Le firmware d'origine repart avec les données laissées par nicFW950 dans la mémoire : si les canaux ou les menus semblent faux, fais la réinitialisation d'usine depuis le menu de la radio. Pour revenir exactement à l'état d'usine, l'auteur de nicFW950 indique de restaurer la copie complète de la mémoire avant de charger le firmware d'origine.
+dd70a74b	Once Ferrite has started, write the parts of the .ffw file with the «Ferrite: write the parts of the .ffw file…» button of the experimental functions.
+251608f6	Ouvre l'onglet du nouveau firmware, lis la radio et réécris les canaux enregistrés à la première étape : avec « Convertir », on les porte d'un onglet à l'autre.
+db9cd04f	Depuis cet onglet, Ferrite peut seulement être mis à jour : pour revenir au firmware de Radtel ou passer à nicFW950, il faut restaurer la copie complète de la mémoire, ce que le programme ne fait pas encore de façon éprouvée. Pour cela, utilise la fonction « Back to stock » du programme Ferrite Console de l'auteur.
+19f61a68	Le passage à Ferrite n'est pas proposé ici : il demande des fonctions encore expérimentales, présentes seulement dans les versions de test du programme. Pour installer Ferrite, utilise le programme Ferrite Console de l'auteur.
+56f85d28	Cette procédure suit les indications des auteurs des firmwares, mais avec ce programme elle n'a pas encore été essayée sur une vraie radio.
+ce7db99d	Ce fichier est {0}.
+5cad3102	Procédure guidée : avant de charger le nouveau firmware
+3c5d710c	Après le chargement
+c7c35726	Étapes suivantes

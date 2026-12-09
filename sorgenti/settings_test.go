@@ -145,6 +145,9 @@ func randSetVal(rnd *rand.Rand, d *setDef, cur string) (string, bool) {
 		for i := 0; i < ln; i++ {
 			r = append(r, cs[rnd.Intn(len(cs))])
 		}
+		if d.Key == "mycall.callsign" && len(r) > 0 && (r[0] == '-' || r[0] == '/') {
+			r[0] = 'A' // 4.59: i driver Yaesu di CHIRP rifiutano un nominativo che comincia con - o /
+		}
 		s := strings.TrimRight(string(r), " ")
 		if len([]rune(s)) < d.MinLen {
 			return "", false
@@ -185,9 +188,6 @@ func TestSettingsChirp(t *testing.T) {
 			continue
 		}
 		t.Run(cls, func(t *testing.T) {
-			if cls == "FT70Radio" {
-				t.Skip(chirpPending["ys-ft70d"])
-			}
 			img := chirpImageFor(t, m)
 			tmp := t.TempDir()
 			run := func(args ...string) []byte {

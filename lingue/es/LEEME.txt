@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANALES, REPETIDORES Y FIRMWARE DE LAS RADIOS TRANSCEPTORAS
 ==========================================================================
-Versión 4.58.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
+Versión 4.59.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sitio web: https://iu0vyt.github.io/IU0VYT/
 Código fuente y versiones: https://github.com/IU0VYT/IU0VYT
@@ -10,6 +10,23 @@ Esta es la traducción al español de LEGGIMI.txt (el original italiano es el te
 referencia). Las novedades de las versiones anteriores están en el CHANGELOG.txt
 italiano de la carpeta principal (CHANGELOG.txt aquí contiene la entrada 4.13
 traducida).
+Novedades de la 4.59.0:
+- Radtel RT-950 Pro, sustitución guiada del firmware: en la ventana del firmware,
+  «Sustituir» acompaña ahora paso a paso entre el firmware original y nicFW950: qué
+  hacer antes de la carga (guardar canales y ajustes, copia completa de la memoria
+  recomendada, archivo .BTF original a mano) y qué hacer después; la carga solo
+  empieza con todas las líneas marcadas. El paso a Ferrite queda solo en las
+  versiones de prueba; desde la pestaña Ferrite el firmware solo se puede
+  actualizar, y para volver atrás el programa remite a Ferrite Console del autor
+- Listas alternativas de 5 a 10: en el archivo de repetidores las direcciones
+  distintas de la de IK2ANE que se pueden guardar pasan de 5 a 10, en la ventana
+  «Listas alternativas» y en el menú desplegable de la dirección; las ya guardadas
+  se quedan en su sitio
+- Yaesu FT-70DR / FT-70DE alineada con el CHIRP de diciembre de 2026: canales
+  digitales C4FM, tonos cruzados (DCS solo en transmisión, subtono / DCS, DCS /
+  subtono), nombre del canal reescrito solo si cambia, bancos gestionados como lo
+  hace la radio y 13 ajustes más (51 en total)
+- Galería: 812 modelos de 64 marcas (762 con canales, 676 con ajustes).
 Novedades de la 4.58.0:
 - Listas alternativas en el archivo de repetidores: en «Importar repetidores al
   archivo» se pueden guardar hasta 5 direcciones distintas de la de IK2ANE, cada una

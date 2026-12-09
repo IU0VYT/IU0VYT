@@ -655,10 +655,26 @@ e48ce43e	RT-950 Pro (firmware nicFW950)
 a050b238	Ferrite
 3c8daec0	il file di aggiornamento .ffw di Ferrite pubblicato dal suo autore
 8ca8be58	RT-950 Pro (firmware Ferrite)
+fb073b3f	Salva canali e impostazioni: chiudi questa finestra, leggi la radio da questa scheda e salva il file. Canali e impostazioni non passano da un firmware all'altro: dopo la sostituzione si riscrivono dalla scheda del nuovo firmware.
+21bcc850	Consigliato: salva anche la copia intera della memoria con il pulsante qui sotto, al passo 2, e conserva il file. Serve a chi vuole riportare la radio esattamente com'è adesso. Spunta questa riga anche se scegli di proseguire senza.
+d548fc27	Salva la copia intera della memoria con il pulsante qui sotto, al passo 2, e conserva il file: Ferrite al primo avvio cancella canali e impostazioni del firmware precedente, e per tornare indietro serve questa copia.
+28acf895	Procurati e conserva il file .BTF del firmware originale di Radtel per questa radio: serve per tornare indietro e per rimediare a un caricamento non riuscito.
+905dfd1c	Se la radio ha ricevuto dal telefono un aggiornamento del firmware originale non ancora completato, completalo prima: altrimenti alla prossima accensione verrebbe scritto sopra Ferrite.
+26a32e45	Batteria carica e cavo ben inserito. Se il caricamento si interrompe la radio non è persa: riportala in modalità di aggiornamento e ripeti.
+70265377	Se alla fine la radio non si riavvia da sola, spegnila e riaccendila.
+d96c5821	Al primo avvio di nicFW950 fai il suo azzeramento di fabbrica: radio spenta, accendila tenendo premuto il tasto laterale più in basso e aspetta il messaggio di fine, poi spegni e riaccendi.
+4e725a8f	nicFW950 non usa la taratura di fabbrica di Radtel, che resta nella radio senza essere toccata: potenze e taratura si regolano dal suo menu, come spiega la documentazione dell'autore.
+6f10ba7f	Il firmware originale riparte con i dati lasciati da nicFW950 nella memoria: se canali o menu risultano sbagliati, fai il ripristino di fabbrica dal menu della radio. Per tornare esattamente allo stato di fabbrica l'autore di nicFW950 indica il ripristino della copia intera della memoria prima di caricare il firmware originale.
+dd70a74b	Quando Ferrite è partito, scrivi le parti del file .ffw con il pulsante «Ferrite: scrivi le parti del file .ffw…» delle funzioni sperimentali.
+251608f6	Apri la scheda del nuovo firmware, leggi la radio e riscrivi i canali salvati al primo passo: con «Converti» si portano da una scheda all'altra.
+db9cd04f	Da questa scheda Ferrite si può solo aggiornare: per tornare al firmware di Radtel o passare a nicFW950 serve il ripristino della copia intera della memoria, che il programma non fa ancora in modo provato. Per farlo usa la funzione «Back to stock» del programma Ferrite Console dell'autore.
+19f61a68	Il passaggio a Ferrite non è offerto da qui: richiede funzioni ancora di prova, presenti solo nelle versioni di prova del programma. Per installare Ferrite usa il programma Ferrite Console dell'autore.
+56f85d28	Questa procedura segue le indicazioni degli autori dei firmware, ma con questo programma non è ancora stata provata su una radio vera.
 a813633e	Il file è {0}: va bene per aggiornare il firmware di questa scheda.
 275efd88	Il file è {0}: va bene per la sostituzione che hai scelto.
 0c98169d	ℹ Firmware di servizio o di prova di nicsure: non è un firmware per l'uso normale. Dopo averlo usato, carica di nuovo il firmware della radio.
 1ddf4ffe	⚠ Il programma non riconosce di quale firmware si tratta: controlla tu che sia {0} prima di avviare.
+ce7db99d	Questo file è {0}.
 9f792ffe	✖ Questo file è {0}, ma qui sopra hai scelto {1}. Per caricarlo scegli «Sostituisci» e poi {2}; altrimenti scegli un altro file.
 191017e5	di aggiornare {0}
 1f6ff7a2	di passare a {0}
@@ -829,6 +845,8 @@ b78e6285	Confermo che la radio collegata via USB è una {0} ed è nella modalit�
 59cd47af	Confermo che la radio collegata è una {0}.
 5ab226fd	Scrivi {0}
 5db1d02e	Scrivi il modello indicato dal file
+5cad3102	Procedura guidata: prima di caricare il nuovo firmware
+3c5d710c	Dopo il caricamento
 09e41241	Al passo 1 scegli {0}. Canali e impostazioni restano in questa scheda.
 0b885489	Al passo 1 scegli {0}. Dopo la sostituzione canali e impostazioni si gestiscono dalla scheda «{1}», non più da questa. Prima di sostituire il firmware conviene salvare la copia intera della memoria (al passo 2).
 6cd0505a	Per:
@@ -865,6 +883,7 @@ b7af2088	Aggiornamento completato
 288e81a4	Aggiornamento del firmware completato.
 628ec8fb	Scollega il cavo, spegni e riaccendi la radio e controlla la versione all'accensione.
 c7802fcb	Ora la radio ha {0}: per i canali e le impostazioni usa la scheda «{1}».
+c7c35726	Passi successivi
 36a2cd1f	Se canali o impostazioni fossero cambiati, scrivi nella radio la copia salvata prima dell'aggiornamento.
 2887611c	↩ Torna alle impostazioni
 1fdbee2a	La radio accesa verrà portata nel caricatore
