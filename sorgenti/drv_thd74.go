@@ -427,6 +427,10 @@ func (f thd74Fam) Set(m *genModel, img []byte, i int, c *Chan) error {
 	case band < 400000000:
 		used = 1
 	}
+	if m.Opt.(*thd74Opt).d750 {
+		// TM-D750: 1, 2 e 3 (corretto in CHIRP nel dicembre 2026; prima scriveva 0, 1 e 2 come nei palmari)
+		used++
+	}
 	fl.F("used").SetInt(img, used)
 	r.Fill(img, 0)
 	if wasEmpty {

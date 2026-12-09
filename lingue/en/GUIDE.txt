@@ -1,6 +1,6 @@
 IU0VYT FLASH - CHANNELS, REPEATERS AND FIRMWARE OF TRANSCEIVER RADIOS
 =====================================================================
-Version 4.57.0 - a single executable file, no installation, interface in 13 languages.
+Version 4.58.0 - a single executable file, no installation, interface in 13 languages.
 Author: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
 Source code and releases: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,23 @@ WARRANTY): see LICENSE.txt and AUTHORS_AND_LICENSES.txt.
 This is the English translation of LEGGIMI.txt (the Italian original is the reference
 text). The news of the earlier versions is in the Italian CHANGELOG.txt in the main
 folder (CHANGELOG.txt here contains the translated 4.13 entry).
+What's new in 4.58.0:
+- Alternative lists in the repeater archive: in «Import repeaters into the archive»
+  you can save up to 5 addresses other than IK2ANE's, each with an optional label (30
+  characters) and a numbered position; an address is saved only if it works and a
+  taken position is overwritten only after confirmation. Saved addresses appear in
+  the drop-down menu and in the window of the new «Alternative Lists» button
+- Radtel RT-950 Pro, one firmware per card: each of the three cards (original
+  firmware, nicFW950, Ferrite) has its own «Update the firmware»: you update the
+  card's firmware or replace it with one of the other two, and the program checks
+  that the chosen file is the right one
+- Five handhelds and one mobile with CHIRP drivers: Boristone BR-3, Weierwei VEV-V8
+  Plus and VEV-V6, Kenwood TH-K20, Wouxun KG-UV96G (GMRS) and the BridgeCom BCM-220
+  mobile; settings for the BR-3, KG-UV96G and BCM-220
+- Aligned with the December 2026 CHIRP: Kenwood TM-D750 (channel band written the way
+  the radio expects), Wouxun KG-WV50 (channel positions) and the KG-UV8D family
+  (deleted channels as in factory radios)
+- Gallery: 812 models of 64 brands (762 with channels, 676 with settings).
 What's new in 4.57.0:
 - Five mobile radios with the CHIRP drivers: AnyTone AT-5888UV III (750 channels),
   Retevis RA87 (GMRS, two sides of 100 channels), BTECH UV-50X3 (two sides of 500

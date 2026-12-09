@@ -80,7 +80,7 @@ def read_data(path):
 
 def load(cls, data):
     r = cls(None)
-    if r.NEEDS_COMPAT_SERIAL:
+    if getattr(r, "NEEDS_COMPAT_SERIAL", False):  # tolto da CHIRP nel dicembre 2026
         r._mmap = memmap.MemoryMap(data)
     else:
         r._mmap = memmap.MemoryMapBytes(bytes(data))

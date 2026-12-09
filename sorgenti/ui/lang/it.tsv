@@ -398,9 +398,13 @@ e64dfdd4	Esporta ponti dall'archivio
 480b8658	ponti in
 43babd92	ponti in {0}
 384d6938	Ripristina l'indirizzo dell'elenco di IK2ANE
+04367a26	Scegli uno degli indirizzi alternativi salvati
+16215637	Salva l'indirizzo scritto qui fra gli elenchi alternativi, per riusarlo le prossime volte
 b4d3e936	Cosa fare con i ponti già presenti nell'archivio
 3e7c4a80	Importa ponti nell'archivio
 0bfde33b	Da Internet:
+a5cd29b4	Elenchi Alternativi
+81818b94	Salva indirizzo…
 be39d212	📡 L'elenco dei ponti radio italiani è curato e messo a disposizione gratuitamente da
 655766c6	): grazie a lui per questo servizio alla comunità radioamatoriale.
 1bcd33f8	Da file sul PC (.xls, .xlsx, .csv)
@@ -412,6 +416,28 @@ f3a99cff	Aggiungi solo i ponti nuovi
 98ce9fce	Aggiungi i nuovi e aggiorna quelli già presenti
 7b0e2a3a	Sostituisci tutto l'archivio
 ebaaa88f	Importa
+ad522106	posizione libera
+e541aeb6	Conferma
+a6b5e3ed	Scegli l'elenco da usare e conferma: il suo indirizzo verrà scritto nel campo «Da Internet».
+3fe910f1	Non c'è ancora nessun elenco alternativo salvato. Scrivi un indirizzo nel campo «Da Internet» e usa «Salva indirizzo…».
+2ecc3cf9	Elimina elenco alternativo
+bd380f16	Vuoi eliminare l'elenco salvato nella posizione {0} («{1}»)?
+b02c786a	Elenco alternativo eliminato
+8f1d8248	Salva indirizzo
+85e4375f	Scrivi prima nel campo «Da Internet» l'indirizzo dell'elenco: deve iniziare con http:// o https://
+76eea085	Questo è l'indirizzo predefinito di IK2ANE: è sempre disponibile con il suo pulsante, non serve salvarlo.
+58ebfbd0	Salva fra gli Elenchi Alternativi
+440865ed	Indirizzo
+9d823206	Etichetta
+656381fc	L'etichetta è facoltativa: solo lettere, cifre e spazi, al massimo 30 caratteri. Se la lasci vuota, nell'elenco comparirà l'indirizzo.
+464c418f	Posizione
+33f948d4	Sovrascrivi
+65e891fa	Scegli un'altra posizione
+68fd10da	L'indirizzo viene salvato solo se funziona: prima di salvarlo il programma scarica l'elenco e controlla che contenga dei ponti.
+38f6d1ee	Salva
+a575595f	⚠ La posizione {0} è già occupata da «{1}». Salvando qui, l'elenco che c'è adesso verrà sovrascritto: confermi?
+2ef3a116	Verifica dell'indirizzo…
+65bd1fac	Indirizzo salvato nella posizione {0} degli Elenchi Alternativi ({1} ponti trovati)
 d20f7699	Formato: {0}
 45ca6835	{0} ponti letti
 dbca4f65	Foglio:
@@ -621,6 +647,21 @@ e87039fd	(sotto il PTT) e accendila: il display mostra «UPDATE» (pulsante «Up
 ffbb203c	Secondo Radtel, se la radio non riparte dopo un aggiornamento: ripeti così; se non basta togli la batteria per 10 minuti e riprova
 15325734	la radio accesa viene portata nel caricatore dal programma (pulsante «Update» con la scritta rossa); prima 57600 baud, poi 115200
 5a90cbfa	Velocità come nel programma originale: 57600 baud per la richiesta, 115200 per il firmware. Il caricatore non controlla il modello: serve la conferma scritta.
+9ff0b923	firmware originale di Radtel
+d312c121	il file .BTF pubblicato da Radtel (per esempio RT_950Pro_V0.29_260617.BTF)
+f157bb6f	RT-950 Pro
+fbbdad01	il file .btf di nicFW950 pubblicato da nicsure (per esempio nicfw950_v6.00.19d.btf)
+e48ce43e	RT-950 Pro (firmware nicFW950)
+a050b238	Ferrite
+3c8daec0	il file di aggiornamento .ffw di Ferrite pubblicato dal suo autore
+8ca8be58	RT-950 Pro (firmware Ferrite)
+a813633e	Il file è {0}: va bene per aggiornare il firmware di questa scheda.
+275efd88	Il file è {0}: va bene per la sostituzione che hai scelto.
+0c98169d	ℹ Firmware di servizio o di prova di nicsure: non è un firmware per l'uso normale. Dopo averlo usato, carica di nuovo il firmware della radio.
+1ddf4ffe	⚠ Il programma non riconosce di quale firmware si tratta: controlla tu che sia {0} prima di avviare.
+9f792ffe	✖ Questo file è {0}, ma qui sopra hai scelto {1}. Per caricarlo scegli «Sostituisci» e poi {2}; altrimenti scegli un altro file.
+191017e5	di aggiornare {0}
+1f6ff7a2	di passare a {0}
 dd2bc867	questa radio
 f9ac41b1	https://… (anche link di Google Drive o Dropbox)
 ada9c3e2	Cerca di nuovo le porte
@@ -748,7 +789,6 @@ f7c7e160	: radio spenta, tieni premuti
 24a4c290	e accendila.
 2aef4903	Poi collega il cavo USB (nessun driver da installare: è un dispositivo HID) e premi «Avvia aggiornamento». La radio controlla la chiave del modello prima di cancellare la memoria. Se l'invio si interrompe la radio resta nel caricatore: ripeti l'aggiornamento.
 8a1443b1	Collegamento USB HID (15A2:0073): blocchi da 32 byte con la somma di controllo a ogni KB, confermati dalla radio.
-e541aeb6	Conferma
 2dea72b0	Ho letto le segnalazioni sul firmware
 619c7fdd	e voglio usarlo comunque
 8e508138	Confermo il modello della radio collegata.
@@ -764,6 +804,12 @@ a4b1cd9b	quello del programma originale del costruttore
 c09e63c9	, ricavato dal suo codice
 d4cac513	e verificato con radio simulate.
 35287403	⬆ Avvia aggiornamento
+b5ef553d	Radtel
+cbaff3b1	Radtel RT-950 Pro — scheda con {0}.
+84534364	Da qui gestisci il firmware di questa scheda:
+e90676b9	Aggiorna
+8482c71f	— carica una versione più recente dello stesso firmware ({0})
+050fec9f	— metti nella radio un altro firmware:
 cc7581d4	USB (HID) — RD-5R / DM-1801
 e419a5de	USB (DFU) — DM-1701
 395127b7	Velocità 57600 baud, blocchi da
@@ -783,6 +829,8 @@ b78e6285	Confermo che la radio collegata via USB è una {0} ed è nella modalit�
 59cd47af	Confermo che la radio collegata è una {0}.
 5ab226fd	Scrivi {0}
 5db1d02e	Scrivi il modello indicato dal file
+09e41241	Al passo 1 scegli {0}. Canali e impostazioni restano in questa scheda.
+0b885489	Al passo 1 scegli {0}. Dopo la sostituzione canali e impostazioni si gestiscono dalla scheda «{1}», non più da questa. Prima di sostituire il firmware conviene salvare la copia intera della memoria (al passo 2).
 6cd0505a	Per:
 f88ca3c3	SHA-256 {0}
 0d1af2d8	Attenzione: questo firmware è per {0}, non per {1} (la radio della scheda da cui hai aperto questa finestra).
@@ -816,6 +864,7 @@ f185cf7d	Conserva questo file: è la copia di questa radio e non va usata su un'
 b7af2088	Aggiornamento completato
 288e81a4	Aggiornamento del firmware completato.
 628ec8fb	Scollega il cavo, spegni e riaccendi la radio e controlla la versione all'accensione.
+c7802fcb	Ora la radio ha {0}: per i canali e le impostazioni usa la scheda «{1}».
 36a2cd1f	Se canali o impostazioni fossero cambiati, scrivi nella radio la copia salvata prima dell'aggiornamento.
 2887611c	↩ Torna alle impostazioni
 1fdbee2a	La radio accesa verrà portata nel caricatore
@@ -840,7 +889,6 @@ a5cd0015	(identificazione saltata su tua richiesta)
 4072ca82	Conferma l'aggiornamento del firmware
 de76b6b8	Vuoi installare {0} nella {1} collegata a {2}?
 6dd210d3	Durante l'aggiornamento non spegnere la radio e non scollegare il cavo.
-e90676b9	Aggiorna
 60770a8c	Copia intera della memoria
 dcf24131	Vuoi leggere l'intera memoria (4 MiB) della Radtel RT-950 Pro collegata a {0} e salvarla in un file?
 7674e3a7	Prima carica nella radio, da questa finestra, il firmware di servizio «Backup & Restore» di nicsure (rt950pro_flash_backup_restore.btf) e lascia la radio accesa.
@@ -978,6 +1026,7 @@ bf2b1f6c	Anche: {0}
 ff9d5418	🧭 Aggiornamento guidato…
 82a51330	controllo dei file del pacchetto ufficiale, procedura passo per passo e avvio del programma BTECH
 172d27e5	⬆ Aggiorna il firmware…
+85331f2d	aggiorna il firmware di questa scheda o lo sostituisce con un altro (originale di Radtel, nicFW950, Ferrite)
 7a9dddd6	Programmi e documenti
 fd792aae	Seleziona/deseleziona tutte le righe visibili
 cedf5849	tbody tr[data-i]
@@ -1446,6 +1495,9 @@ db6f7e33	🔁 Converti
 51197016	Identifica Radio
 8b76160e	? Guida
 313ba495	Esci
+a3aa945a	l'indirizzo risponde, ma nell'elenco non c'è nessun ponte importabile
+deb5464b	richiesta non valida
+79cd8526	indirizzo non salvato: {0}
 89522b8f	stato {0}: comando {1} inatteso
 bb5fb163	velocità {0} inattesa
 c87a1b2c	dati non richiesti
@@ -2020,7 +2072,6 @@ efa406d1	UV-S9T (tre bande)
 2d2898ed	Nella tabella dei modelli equivalenti di CHIRP la {0} corrisponde alla {1}: si usa la stessa gestione della {2}. Compatibilità indicata da CHIRP, non dal costruttore.
 f7cfd49b	Firmware: stesso caricatore KDH V1.0 della UV-5RM/UV-5RH (radio del programma del costruttore «T6UV Series CPS», che gestisce anche la 5RH; la K5 Plus e la UV-5RM Plus in CHIRP sono derivate dalla UV-5RM). Baofeng non pubblica firmware .BF: servono i file forniti dal costruttore o dal rivenditore per questa radio. Nella modalità automatica, se la radio non risponde alla richiesta di aggiornamento della UV-5RM, non viene modificata; prima dell'invio si deve scrivere il modello indicato dal nome del file. Se il costruttore fornisce un file .kdhx, la finestra usa il caricatore «Bootloader Pro».
 e8f058d5	Firmware: stesso caricatore «Baofeng Bootloader Pro» della UV-25 Plus (codice di piattaforma H802; la radio usa lo stesso programma del costruttore «BF-UVs Pro CPS» della UV-25 Plus). Baofeng pubblica il firmware .kdhx solo per la UV-25 Plus: per questa radio servono i file forniti dal costruttore o dal rivenditore. Nella modalità automatica la radio si aggiorna solo se risponde come piattaforma H802; prima dell'invio si deve scrivere il modello indicato dal nome del file.
-b5ef553d	Radtel
 2d5d8109	200 canali, cavo SCU-35 nella presa del microfono. A differenza di CHIRP, il simplex scritto dalla radio resta simplex e uno scostamento che non è multiplo del passo della radio diventa una frequenza di trasmissione separata.
 06a3659f	Le radio che dichiarano il sottotipo 3 hanno una scheda a parte: il programma indica quella giusta.
 88465fa6	Yaesu
@@ -2084,14 +2135,11 @@ c69691cf	Programmi Radtel
 4a49f494	RT-880 / RT-880G (firmware nicFW880)
 9ab35be3	RT-880 nicFW
 33526df2	RT-880G nicFW
-e48ce43e	RT-950 Pro (firmware nicFW950)
 429f8f4e	RT-950 Pro nicFW
 34fa366d	Documentazione di nicFW880 / 950 (nicsure)
-8ca8be58	RT-950 Pro (firmware Ferrite)
-a050b238	Ferrite
 07cbe630	RT-950 Pro Ferrite
 696a66d0	Sito di Ferrite
-5e0bb9a9	Firmware libero Ferrite, scritto da zero dal suo autore: non è il firmware di Radtel né nicFW950. Sperimentale: non ancora provato su una radio vera. Il programma legge e scrive i canali; le zone, le impostazioni e l'installazione di Ferrite si fanno con il programma dell'autore.
+f609318f	Firmware libero Ferrite, scritto da zero dal suo autore: non è il firmware di Radtel né nicFW950. Sperimentale: non ancora provato su una radio vera. Il programma legge e scrive i canali e le impostazioni; da questa scheda, con «⬆ Aggiorna il firmware…», si aggiorna Ferrite con il file .ffw dell'autore o lo si sostituisce con un altro firmware.
 40bc82d1	Con il firmware libero OpenGD77 la radio compare come porta seriale USB e usa un altro protocollo: apri la scheda «OpenGD77».
 b11d1334	Dalla 4.16 anche i firmware NUNU di kamilsss655 (memoria di egzumer, 115200 baud), UV-KX di joaquim.org (230 canali) e, con la scheda «OSFW o originale modificato», i firmware originali ritoccati con le bande ampliate (uvmod-kitchen, raccolta di Tunas1337).
 445a11ea	Con il firmware libero OpenGD77 la radio accesa compare come porta seriale USB: 1024 canali analogici o DMR, letti e scritti come nel programma libero qdmr. Si scrivono solo i canali e le zone; contatti, gruppi, impostazioni e taratura non si toccano.
@@ -2373,6 +2421,16 @@ af99fcbe	FTM-300D
 93267f4e	FTM-300
 c2214ca0	FTM-150E
 3403e4a5	FTM-150
+bf8eba1c	Boristone
+c680baf9	Boristone BR3
+7a7df402	Weierwei
+5fca84c5	VEV-V8 Plus
+bd7b8404	VEV V8 Plus
+668eb919	V8 Plus
+a259cd59	VEV-V6
+8e90c9fe	VEV V6
+e06ed4f4	BCM-220
+bdc0f5e1	BridgeCom BCM220
 7c9f6115	{0} 128 canali con nomi di 6 caratteri, VHF/UHF.
 e9de9bfc	TH-UV3R 2,5 kHz
 d10461a3	{0} Versione con passo da 2,5 kHz e due potenze.
@@ -2525,7 +2583,6 @@ e3df0251	Versione con Bluetooth, stessa radio della Bajeton BJ-7700: driver di C
 c96d1ce8	{0} 990 canali in 10 zone da 99 (i canali ausiliari FM/AM/HF non sono gestiti). Il driver di CHIRP è scritto per il firmware V0.18: dalla V0.17 (dicembre 2025) la radio ha 10 zone da 99 canali, prima 960 canali in 15 zone da 64 (programma del costruttore fino a v1.1.2). Con un firmware precedente alla V0.17 aggiorna prima la radio: 4.7, il firmware .anc di Radtel (es. RT920_V0.18_260310.anc) si aggiorna da qui come quello della Bajeton BJ-7800 (stessa radio, stesso protocollo del programma «Radtel ANC Bootloader»).
 dc9bb388	{0} 4.7: 999 canali (protocollo della Baofeng UV-17), potenze 10/5/1 W, banda aerea 108-136 MHz; la pagina di taratura si legge e si conserva nelle copie, ma non si scrive (come CHIRP).
 b5a5a3d8	4.6: la RT-950 (senza «Pro»), con il programma del costruttore «BT-9000_CPS»: la radio si presenta come «BT-9000», quindi non si confonde con la RT-950 Pro. 960 canali (15 zone da 64, anche con il firmware V0.29) oppure un unico elenco; canali e impostazioni generali verificati con il codice originale del programma v1.3.0. 4.7: il firmware .BTF di Radtel si aggiorna da qui con il protocollo del programma «RT-950_EnUPDATE» (lo stesso della BJ-9000; il file della RT-950 ha il codice «BT-9000» e la radio rifiuta quello della Pro).
-f157bb6f	RT-950 Pro
 10cbcdff	Stessa elettronica e stessa gestione della Bajeton BJ-9000, ma è un'altra radio: la scheda e l'identificazione la chiamano RT-950 Pro. Due versioni secondo il firmware: fino a 0.23 960 canali (15 zone da 64, programma Radtel RT-950PRO_CPS fino a v1.2.0), dalla 0.24 990 canali (10 zone da 99, programma v1.2.1 e successivi; verificato con il codice della v1.3.3). La lettura riconosce la versione dai dati della radio e apre la scheda giusta. 4.7: il firmware .BTF di Radtel si aggiorna da qui con il protocollo del programma «RT-950_EnUPDATE» (uguale a «BJ9000_EnUPDATE» della Bajeton).
 3d8c332a	{0} 256 canali, potenze 10/8/4 W. {1}
 0f2fc447	{0} 256 canali. {1}
@@ -2608,7 +2665,6 @@ b6e7fa77	{0} 256 canali con nome di 12 caratteri (anche in cinese, GB2312), band
 881f198c	Socotran
 65ce110b	Jianpai
 267cca13	8800 Plus
-bf8eba1c	Boristone
 e360d765	{0} 16 canali UHF senza nome.
 905fc002	{0} 5 canali VHF senza nome.
 b55d971e	{0} 32 canali senza nome.
@@ -2819,6 +2875,15 @@ f82efb14	la radio non ha indicato il paese atteso ({0}): risposta {1}
 cb38473c	dati letti incompleti ({0} byte)
 c7daaec7	identificativo {0}
 f4360ebf	immagine non adatta a questa radio: leggi prima la radio, modifica i canali e scrivili nella stessa radio
+06d23972	BridgeCom BCM-220
+16e74db8	ABCDEFGHIJKLMNOPQRSTUVWXYZ 1234567890abcdefghijklmnopqrstuvwxyz-/
+28cee59a	Media 20 W
+fcf3782f	Alta 30 W
+4615791e	250 canali con nomi di 16 caratteri (12 nel canale 250). Fra 219 e 220 MHz i canali sono sempre «solo dati»; ricezione e trasmissione devono stare nella stessa banda. {0}
+76501a96	questa radio non permette di disabilitare la trasmissione sul canale
+97eb64c5	la radio non può memorizzare lo scostamento fra ricezione e trasmissione di questo canale
+e1e5afd3	BCM-144
+32d549d8	BCM-440
 a51a5838	Radio senza licenza, senza nomi dei canali; protocollo ricavato dal programma del costruttore. Si leggono e si scrivono i canali (16) e, dopo una lettura dalla radio, le impostazioni che il programma del costruttore mostra. «Identifica» non la distingue da una Baofeng UV-5R: scegli tu questa scheda. Non provata su una radio vera: prima la sola lettura.
 ba06d2c5	Retevis {0}
 ed46c9a1	la radio non è entrata in modalità di programmazione: controlla il cavo e riaccendi la radio
@@ -3188,7 +3253,6 @@ d02a30f9	immagine della memoria non valida per la FT-60
 abc0b1c8	200 canali con nomi di 6 caratteri. La copia parte dalla radio: spegnila, collega il cavo alla presa MIC/SP, accendila tenendo premuto [MONI], scegli «CLONE» nel menu e premi [F]: la radio riparte in modalità «CLONE». Per leggere: avvia la lettura qui e poi tieni premuto [PTT] per un momento (compare «-TX-»). Per scrivere: premi [MONI] sulla radio (compare «-RX-») e poi avvia la scrittura qui. Le frequenze si memorizzano a passi di 5 o 12,5 kHz. {0}
 ac16acb9	Yaesu VX-170
 ad16ae4c	Yaesu VX-177
-28cee59a	Media 20 W
 1c7596bc	Yaesu FT-7800 / FT-7900
 feb017f4	Radio veicolare. 999 canali con nomi di 6 caratteri. La copia parte dalla radio: spegnila, collega il cavo alla presa DATA, accendila tenendo premuto [MHz(PRI)], scegli «F-7 CLONE» con la manopola e tieni premuto [BAND(SET)] finché compare «CLONE». Per leggere: avvia la lettura qui e poi premi [V/M(MW)]. Per scrivere: premi [LOW(ACC)] (compare «--RX--») e poi avvia la scrittura qui. La potenza alta indicata è quella in VHF; in UHF è più bassa. Le frequenze si memorizzano a passi di 5 o 12,5 kHz. {0}
 ef1bb624	Yaesu FT-8900
@@ -3208,7 +3272,6 @@ bbd47d6b	blocco incompleto all'indirizzo {0} ({1} byte su {2})
 49707a8c	Yaesu FT-90R
 6e0c27c0	{0}Veicolare: la copia parte dalla radio. Spegnila, collega il microfono e accendila tenendo premuto [ACC] sul microfono (compare «CLONE»); poi al posto del microfono collega il cavo. Per leggere: avvia la lettura qui e poi premi [SET] sulla radio. Per scrivere: premi [DISP/SS] sulla radio (compare «R») e poi avvia la scrittura qui: dura circa un minuto. La potenza alta indicata è quella in VHF; in UHF è più bassa. Driver di CHIRP, provato con una radio simulata: prima la sola lettura.
 c5c5e56d	Veicolare: collega il cavo di programmazione alla presa DATA (FTM-300DR: SCU-56 o SCU-20, non il cavo USB in dotazione). La copia parte dalla radio: tieni premuto [F(SETUP)] e scegli la copia («CLONE»); per leggere scegli «This → Other», avvia la lettura qui e poi conferma con OK sulla radio; per scrivere scegli «Other → This», conferma con OK sulla radio e avvia subito la scrittura qui (entro 30 secondi). Prima di scrivere salva una copia completa sulla microSD della radio. I canali AM (e C4FM sulla FTM-300DR) restano tali quando li modifichi.
-76501a96	questa radio non permette di disabilitare la trasmissione sul canale
 3cb4b67a	Yaesu FTM-350
 fad8f032	{0}Veicolare a due lati: i canali 0-500 sono quelli del lato sinistro, 501-1001 quelli del lato destro. La copia parte dalla radio (48000 baud): mettila in modalità «CLONE» come dice il manuale; per leggere avvia la lettura qui e poi l'invio sulla radio, per scrivere metti la radio in ricezione e poi avvia la scrittura qui. {1}
 bbf3eb0e	PROGROMBFHU
@@ -3545,6 +3608,8 @@ cc976fbb	intestazione della risposta incompleta
 dfcb8681	identificazione non riuscita (somma di controllo errata)
 0580b87b	Accendi la radio con il cavo collegato (19200 baud). 999 canali con nomi di 8 caratteri; i canali nella gamma aeronautica (108-136 MHz) si scrivono in AM. Driver di CHIRP (sperimentale).
 4dfcda37	identificazione non riuscita
+5652bf91	Wouxun KG-UV96G
+7892aca6	400 canali con nomi di 12 caratteri. Trasmette solo sulle frequenze GMRS; un canale AM della banda aerea resta AM. Collega il cavo alla radio spenta, poi accendila. {0}
 1b1666e7	KSUN M6
 91fb50d3	Accendi la radio con il cavo collegato. 80 canali UHF senza nomi; frequenze a passi di 500 Hz. Salto di frequenza, compander e scrambler di ogni canale si conservano. Driver di CHIRP.
 28a796df	frequenza non valida per questa radio
@@ -4073,6 +4138,8 @@ aae46543	risposta inattesa alla lettura a {0} ({1})
 7aa46675	scrittura a {0}
 b4eea702	TDXone TD-Q8A
 e5266bbd	128 canali con nomi di 6 caratteri (cifre, lettere maiuscole, ? + - *). La radio ha solo i subtoni CTCSS (niente DCS); DTMF e blocco del canale occupato si conservano. Driver di CHIRP (sperimentale).
+3ee6a6bc	Boristone BR-3
+6b26c043	128 canali con nomi di 6 caratteri (cifre, lettere maiuscole, ? + - *). {0}
 0a6230ef	questa radio non ha il DCS: solo subtoni CTCSS
 a9abdf75	identificativo inatteso ({0})
 5e93d142	la radio non ha inviato il blocco 0x{0}
@@ -4103,6 +4170,8 @@ c6a5c2d5	1000 canali (da 0 a 999) con nomi di 16 caratteri, analogici o D-STAR. 
 b831a835	Kenwood TH-D74A / TH-D74E
 e8ad684d	Kenwood TH-D75A / TH-D75E
 274c56f2	0M PROGRAM
+aff3af4e	Kenwood TH-K20
+56bcd99e	200 canali (0-199) con nomi di 6 caratteri. Il DCS non ha la polarità inversa. Durante la copia il display mostra «MCP». {0}
 985a4d56	TYT TH-UV8000D / TH-UV8000E
 cf4bf731	Spegni la radio, collega il cavo, riaccendila con il volume a metà (4800 baud). 128 canali con nomi di 7 caratteri; blocco del canale occupato, VOX, ANI, PTT ID e coda di ogni canale si conservano. Driver di CHIRP.
 23ab44dd	MTC88CUMHS3E7BN-
@@ -4352,6 +4421,12 @@ fa4647fb	Bassa 0,1 W
 d63e5109	0123456789 ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz.,:;!"#$%&'()*+-.=
 b85c20ea	Yaesu VX-7R
 72bd598b	0123456789 ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz.,:;!"#$%&'()*+-=
+fdf1f4e4	Weierwei VEV-V8 Plus
+79472fab	199 canali senza nome e senza DCS; frequenze a passi di 500 Hz. {0}
+36eecd9e	Weierwei VEV-V6
+98379618	128 canali senza nome e senza DCS; passi di 5 o 6,25 kHz, scostamento fino a 25,5 MHz. {0}
+100e2fb1	DONE
+59e1e98d	FEIJIE
 4ccec7f4	{0} baud. Protocollo e memoria ricavati dal programma del costruttore {1} e dal suo file di configurazione, e provati con una radio simulata, non su una radio vera. Qui si modificano frequenze, toni, potenza, banda, scansione e nomi dei canali e le impostazioni generali; blocco su canale occupato e priorità restano quelli del canale. {2}
 2346b1b2	{0} baud. Protocollo e memoria ricavati dal programma del costruttore {1} e dal suo file di configurazione, e provati con una radio simulata, non su una radio vera. Qui si modificano frequenze, toni, potenza, banda e scansione dei canali (non hanno nome) e le impostazioni generali; blocco su canale occupato e priorità restano quelli del canale. {2}
 f55aa366	«UB-15G» (versione del 21/8/2026)
@@ -6661,7 +6736,6 @@ fba79503	CSV non valido alla riga {0}: {1}
 288c78c3	Shift (MHz)
 3f6ffc85	Larghezza
 cd1bb0ab	Avvisi
-464c418f	Posizione
 3b903705	formato {0} non gestito
 7d51779f	{0} (file {1})
 da0804c1	Bajeton BJ-8300 (file .dat per BT-11_CPS v{0})

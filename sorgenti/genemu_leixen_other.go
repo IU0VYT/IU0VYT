@@ -26,6 +26,9 @@ type leixenEmu struct {
 	read  int
 	wrote []int // indirizzi scritti nell'ultima sessione
 	ended bool
+	// 4.58: saluto e risposta di una radio con lo stesso collegamento e un
+	// saluto suo (Weierwei VEV-V8 Plus); vuoti = quelli della famiglia Leixen
+	hello, helloAck []byte
 }
 
 func (leixenFam) emu(m *genModel, img []byte) genEmu {
@@ -47,10 +50,14 @@ func (e *leixenEmu) image() []byte {
 }
 
 func (e *leixenEmu) serve(p Port) error {
-	if err := emuWaitFor(p, string(leixenHello)); err != nil {
+	hello, helloAck := leixenHello, leixenHelloAck
+	if e.hello != nil {
+		hello, helloAck = e.hello, e.helloAck
+	}
+	if err := emuWaitFor(p, string(hello)); err != nil {
 		return nil
 	}
-	p.Write(leixenHelloAck)
+	p.Write(helloAck)
 	if b, err := emuRead(p, 3); err != nil || !bytes.Equal(b, leixenAck) {
 		return fmt.Errorf("conferma del saluto mancante")
 	}

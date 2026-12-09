@@ -7,6 +7,26 @@ completa de las versiones anteriores (1.0 - 4.12) está en el original italiano,
 CHANGELOG.txt, en la carpeta principal del paquete; las principales novedades de cada
 versión también se resumen en LEEME.txt.
 
+4.58.0 (09/12/2026)
+-------------------
+- Listas alternativas en el archivo de repetidores: en «Importar repetidores al
+  archivo» se pueden guardar hasta 5 direcciones distintas de la de IK2ANE, cada una
+  con una etiqueta opcional (30 caracteres) y una posición numerada; una dirección
+  solo se guarda si funciona y una posición ocupada solo se sobrescribe tras la
+  confirmación. Las direcciones guardadas aparecen en el menú desplegable y en la
+  ventana del nuevo botón «Listas alternativas»
+- Radtel RT-950 Pro, un firmware por ficha: las tres fichas (firmware original,
+  nicFW950, Ferrite) tienen cada una «Actualizar el firmware»: se actualiza el
+  firmware de la ficha o se sustituye por uno de los otros dos, y el programa
+  comprueba que el archivo elegido sea el correcto
+- Cinco portátiles y un móvil con los controladores de CHIRP: Boristone BR-3,
+  Weierwei VEV-V8 Plus y VEV-V6, Kenwood TH-K20, Wouxun KG-UV96G (GMRS) y el móvil
+  BridgeCom BCM-220; ajustes para BR-3, KG-UV96G y BCM-220
+- Alineación con el CHIRP de diciembre de 2026: Kenwood TM-D750 (banda del canal
+  escrita como la espera la radio), Wouxun KG-WV50 (posición de los canales) y
+  familia KG-UV8D (canales borrados como en las radios de fábrica)
+- Galería: 812 modelos de 64 marcas (762 con canales, 676 con ajustes).
+
 4.57.0 (09/12/2026)
 -------------------
 - Cinco móviles con los controladores de CHIRP: AnyTone AT-5888UV III (750 canales),

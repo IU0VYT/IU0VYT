@@ -105,11 +105,11 @@ var catalog415 = []catItem{
 		Drivers: []string{"rtl-rt880-nicfw"}, Links: []catLink{info("Documentazione di nicFW880 (nicsure)", nicfw880Docs), info("Sito di nicsure", nicfwSite)},
 		Notes: nicfwCatNote},
 	{ID: "rtl-rt-950-pro-nicfw", Brand: "Radtel", Name: "RT-950 Pro (firmware nicFW950)", Aliases: []string{"nicFW950", "RT-950 Pro nicFW"}, Type: "analog",
-		Drivers: []string{"rtl-rt950pro-nicfw"}, Links: []catLink{info("Documentazione di nicFW880 / 950 (nicsure)", nicfw880Docs), info("Sito di nicsure", nicfwSite)},
+		Drivers: []string{"rtl-rt950pro-nicfw"}, FW: "bj9000", Links: []catLink{info("Documentazione di nicFW880 / 950 (nicsure)", nicfw880Docs), info("Sito di nicsure", nicfwSite)},
 		Notes: nicfwCatNote},
 	// 4.49: firmware Ferrite (collegamento dalla documentazione pubblica dell'autore; nessun codice suo)
 	{ID: "rtl-rt-950-pro-ferrite", Brand: "Radtel", Name: "RT-950 Pro (firmware Ferrite)", Aliases: []string{"Ferrite", "RT-950 Pro Ferrite"}, Type: "analog",
-		Drivers: []string{"rtl-rt950pro-ferrite"}, Links: []catLink{info("Sito di Ferrite", "https://ferritefw.dev/")},
+		Drivers: []string{"rtl-rt950pro-ferrite"}, FW: "bj9000", Links: []catLink{info("Sito di Ferrite", "https://ferritefw.dev/")},
 		Notes: "Firmware libero Ferrite, scritto da zero dal suo autore: non è il firmware di Radtel né nicFW950. Sperimentale: non ancora provato su una radio vera. " +
-			"Il programma legge e scrive i canali; le zone, le impostazioni e l'installazione di Ferrite si fanno con il programma dell'autore."},
+			"Il programma legge e scrive i canali e le impostazioni; da questa scheda, con «⬆ Aggiorna il firmware…», si aggiorna Ferrite con il file .ffw dell'autore o lo si sostituisce con un altro firmware."},
 }

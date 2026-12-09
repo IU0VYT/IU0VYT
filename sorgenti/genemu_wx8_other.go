@@ -209,3 +209,15 @@ func (kg920Fam) emu(m *genModel, img []byte) genEmu {
 }
 
 func (e kg920Emu) image() []byte { return e.wx8Emu.image()[:kg920Size] }
+
+// 4.58: Wouxun KG-UV96G (pacchetti della KG-935G, memoria di 0x3800 byte; la
+// radio si riconosce dal blocco di fabbrica, che deve dire «T3»)
+func (kg96Fam) emu(m *genModel, img []byte) genEmu {
+	e := &wx8Emu{img: make([]byte, kg96Size), o: kg96Opt}
+	if len(img) == kg96Size {
+		copy(e.img, img)
+	} else {
+		copy(e.img[kg96Fact+54:], "T3")
+	}
+	return e
+}

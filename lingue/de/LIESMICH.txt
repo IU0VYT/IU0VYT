@@ -1,6 +1,6 @@
 IU0VYT FLASH - KANÄLE, RELAIS UND FIRMWARE VON FUNKGERÄTEN
 ==========================================================
-Version 4.57.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
+Version 4.58.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
 Sprachen.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
@@ -11,6 +11,24 @@ Dies ist die deutsche Übersetzung von LEGGIMI.txt (das italienische Original is
 maßgebliche Text). Die Neuerungen früherer Versionen stehen im italienischen
 CHANGELOG.txt im Hauptordner (CHANGELOG.txt hier enthält den übersetzten Eintrag
 4.13).
+Neu in 4.58.0:
+- Alternative Listen im Relaisarchiv: in «Relais in das Archiv importieren» lassen
+  sich bis zu 5 andere Adressen als die von IK2ANE speichern, jede mit einer
+  freiwilligen Bezeichnung (30 Zeichen) und einem nummerierten Platz; eine Adresse
+  wird nur gespeichert, wenn sie funktioniert, und ein belegter Platz wird erst nach
+  Bestätigung überschrieben. Die gespeicherten Adressen erscheinen im Auswahlmenü und
+  im Fenster der neuen Schaltfläche «Alternative Listen»
+- Radtel RT-950 Pro, eine Firmware pro Karte: die drei Karten (Original-Firmware,
+  nicFW950, Ferrite) haben jeweils «Firmware aktualisieren»: Man aktualisiert die
+  Firmware der Karte oder ersetzt sie durch eine der beiden anderen, und das Programm
+  prüft, ob die gewählte Datei die richtige ist
+- Fünf Handfunkgeräte und ein Mobilgerät mit den CHIRP-Treibern: Boristone BR-3,
+  Weierwei VEV-V8 Plus und VEV-V6, Kenwood TH-K20, Wouxun KG-UV96G (GMRS) und das
+  Mobilgerät BridgeCom BCM-220; Einstellungen für BR-3, KG-UV96G und BCM-220
+- Angleichung an CHIRP vom Dezember 2026: Kenwood TM-D750 (Band des Kanals so
+  geschrieben, wie das Funkgerät es erwartet), Wouxun KG-WV50 (Position der Kanäle)
+  und KG-UV8D-Familie (gelöschte Kanäle wie bei Geräten ab Werk)
+- Galerie: 812 Modelle von 64 Marken (762 mit Kanälen, 676 mit Einstellungen).
 Neu in 4.57.0:
 - Fünf Mobilgeräte mit den CHIRP-Treibern: AnyTone AT-5888UV III (750 Kanäle),
   Retevis RA87 (GMRS, zwei Seiten mit je 100 Kanälen), BTECH UV-50X3 (zwei Seiten mit

@@ -6389,7 +6389,6 @@ a050b238	Ferrite
 e9b98dce	Radtel RT-950 Pro (perisian tegar Ferrite)
 4379130b	perisian tegar Ferrite
 696a66d0	Laman Ferrite
-5e0bb9a9	Perisian tegar bebas Ferrite, ditulis dari awal oleh pengarangnya: ia bukan perisian tegar Radtel dan bukan nicFW950. Percubaan: belum diuji pada radio sebenar. Program ini membaca dan menulis saluran; zon, tetapan dan pemasangan Ferrite dibuat dengan program pengarangnya.
 4c32a924	RT-950 Pro, «recovery.btf» nicsure: perisian tegar pembaikan, bukan untuk kegunaan biasa. Ia membetulkan radio selepas kemas kini yang dibuat dengan program RMS dengan saluran kekal; pada akhirnya LED hijau berkelip: matikan radio dan muatkan semula nicFW950 atau perisian tegar Radtel
 1803d17a	RT-950 Pro, perisian tegar ujian nicsure, bukan nicFW950 (rt950pro_diagnostic1.btf): ujian mudah penerimaan dan pemancaran
 39095445	RT-950 Pro, perisian tegar ujian nicsure, bukan nicFW950 (rt950pro_diagnostic2.btf): ujian penerimaan dan pemancaran dengan mikrofon aktif
@@ -6826,3 +6825,78 @@ af99fcbe	FTM-300D
 93267f4e	FTM-300
 c2214ca0	FTM-150E
 3403e4a5	FTM-150
+04367a26	Pilih salah satu alamat alternatif yang disimpan
+16215637	Simpan alamat yang ditulis di sini dalam senarai alternatif, untuk digunakan semula kelak
+a5cd29b4	Senarai Alternatif
+81818b94	Simpan alamat…
+ad522106	kedudukan kosong
+a6b5e3ed	Pilih senarai yang hendak digunakan dan sahkan: alamatnya akan ditulis dalam medan «Dari Internet».
+3fe910f1	Belum ada senarai alternatif yang disimpan. Tulis alamat dalam medan «Dari Internet» dan gunakan «Simpan alamat…».
+2ecc3cf9	Padam senarai alternatif
+bd380f16	Adakah anda mahu memadam senarai yang disimpan di kedudukan {0} («{1}»)?
+b02c786a	Senarai alternatif dipadam
+8f1d8248	Simpan alamat
+85e4375f	Tulis dahulu alamat senarai dalam medan «Dari Internet»: ia mesti bermula dengan http:// atau https://
+76eea085	Ini alamat lalai IK2ANE: ia sentiasa tersedia melalui butangnya, tidak perlu disimpan.
+58ebfbd0	Simpan dalam Senarai Alternatif
+440865ed	Alamat
+9d823206	Label
+656381fc	Label adalah pilihan: hanya huruf, angka dan ruang, paling banyak 30 aksara. Jika dibiarkan kosong, senarai akan memaparkan alamat.
+33f948d4	Tulis ganti
+65e891fa	Pilih kedudukan lain
+68fd10da	Alamat disimpan hanya jika ia berfungsi: sebelum menyimpannya, program memuat turun senarai dan memeriksa bahawa ia mengandungi pengulang.
+38f6d1ee	Simpan
+a575595f	⚠ Kedudukan {0} sudah diisi oleh «{1}». Jika disimpan di sini, senarai sedia ada akan ditulis ganti: anda sahkan?
+2ef3a116	Memeriksa alamat…
+65bd1fac	Alamat disimpan di kedudukan {0} Senarai Alternatif ({1} pengulang ditemui)
+9ff0b923	perisian tegar asal Radtel
+d312c121	fail .BTF yang diterbitkan oleh Radtel (contohnya RT_950Pro_V0.29_260617.BTF)
+fbbdad01	fail .btf nicFW950 yang diterbitkan oleh nicsure (contohnya nicfw950_v6.00.19d.btf)
+3c8daec0	fail kemas kini .ffw Ferrite yang diterbitkan oleh pengarangnya
+a813633e	Fail ini ialah {0}: sesuai untuk mengemas kini perisian tegar kad ini.
+275efd88	Fail ini ialah {0}: sesuai untuk penggantian yang anda pilih.
+0c98169d	ℹ Perisian tegar servis atau ujian nicsure: bukan untuk kegunaan biasa. Selepas menggunakannya, muatkan semula perisian tegar radio.
+1ddf4ffe	⚠ Program tidak mengenali perisian tegar ini: semak sendiri bahawa ia ialah {0} sebelum mula.
+9f792ffe	✖ Fail ini ialah {0}, tetapi di atas anda memilih {1}. Untuk memuatkannya pilih «Ganti» kemudian {2}; jika tidak, pilih fail lain.
+191017e5	mengemas kini {0}
+1f6ff7a2	beralih kepada {0}
+cbaff3b1	Radtel RT-950 Pro — kad dengan {0}.
+84534364	Dari sini anda mengurus perisian tegar kad ini:
+8482c71f	— muatkan versi lebih baharu bagi perisian tegar yang sama ({0})
+050fec9f	— masukkan perisian tegar lain ke dalam radio:
+09e41241	Pada langkah 1 pilih {0}. Saluran dan tetapan kekal dalam kad ini.
+0b885489	Pada langkah 1 pilih {0}. Selepas penggantian, saluran dan tetapan diurus dari kad «{1}», bukan lagi dari kad ini. Sebelum menggantikan perisian tegar, elok simpan salinan penuh memori (pada langkah 2).
+c7802fcb	Radio kini mempunyai {0}: untuk saluran dan tetapan gunakan kad «{1}».
+85331f2d	mengemas kini perisian tegar kad ini atau menggantikannya dengan yang lain (asal Radtel, nicFW950, Ferrite)
+a3aa945a	alamat memberi respons, tetapi senarai tidak mengandungi pengulang yang boleh diimport
+deb5464b	permintaan tidak sah
+79cd8526	alamat tidak disimpan: {0}
+f609318f	Perisian tegar bebas Ferrite, ditulis dari awal oleh pengarangnya: bukan perisian tegar Radtel dan bukan nicFW950. Eksperimen: belum dicuba pada radio sebenar. Program membaca dan menulis saluran serta tetapan; dari kad ini, dengan «⬆ Kemas kini perisian tegar…», Ferrite dikemas kini dengan fail .ffw pengarang atau digantikan dengan perisian tegar lain.
+fcf3782f	Tinggi 30 W
+4615791e	250 saluran dengan nama 16 aksara (12 pada saluran 250). Antara 219 dan 220 MHz saluran sentiasa «data sahaja»; terima dan pancar mesti dalam jalur yang sama. {0}
+97eb64c5	radio tidak dapat menyimpan ofset antara terima dan pancar bagi saluran ini
+7892aca6	400 saluran dengan nama 12 aksara. Ia hanya memancar pada frekuensi GMRS; saluran AM jalur udara kekal AM. Sambungkan kabel ke radio yang dimatikan, kemudian hidupkannya. {0}
+6b26c043	128 saluran dengan nama 6 aksara (angka, huruf besar, ? + - *). {0}
+56bcd99e	200 saluran (0-199) dengan nama 6 aksara. DCS tiada kekutuban songsang. Semasa penyalinan paparan menunjukkan «MCP». {0}
+79472fab	199 saluran tanpa nama dan tanpa DCS; frekuensi dalam langkah 500 Hz. {0}
+98379618	128 saluran tanpa nama dan tanpa DCS; langkah 5 atau 6.25 kHz, ofset hingga 25.5 MHz. {0}
+c680baf9	Boristone BR3
+7a7df402	Weierwei
+5fca84c5	VEV-V8 Plus
+bd7b8404	VEV V8 Plus
+668eb919	V8 Plus
+a259cd59	VEV-V6
+8e90c9fe	VEV V6
+e06ed4f4	BCM-220
+bdc0f5e1	BridgeCom BCM220
+06d23972	BridgeCom BCM-220
+16e74db8	ABCDEFGHIJKLMNOPQRSTUVWXYZ 1234567890abcdefghijklmnopqrstuvwxyz-/
+e1e5afd3	BCM-144
+32d549d8	BCM-440
+5652bf91	Wouxun KG-UV96G
+3ee6a6bc	Boristone BR-3
+aff3af4e	Kenwood TH-K20
+fdf1f4e4	Weierwei VEV-V8 Plus
+36eecd9e	Weierwei VEV-V6
+100e2fb1	DONE
+59e1e98d	FEIJIE

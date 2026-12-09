@@ -6389,7 +6389,6 @@ a050b238	Ferrite
 e9b98dce	Radtel RT-950 Pro (firmware Ferrite)
 4379130b	firmware Ferrite
 696a66d0	Site de Ferrite
-5e0bb9a9	Firmware libre Ferrite, écrit de zéro par son auteur : ce n'est ni le firmware de Radtel ni nicFW950. Expérimental : pas encore essayé sur une vraie radio. Le programme lit et écrit les canaux ; les zones, les réglages et l'installation de Ferrite se font avec le programme de l'auteur.
 4c32a924	RT-950 Pro, «recovery.btf» de nicsure : firmware de réparation, pas pour l'usage normal. Il remet la radio en état après une mise à jour faite avec le programme RMS avec les canaux permanents ; à la fin la LED verte clignote : éteins la radio et charge de nouveau nicFW950 ou le firmware de Radtel
 1803d17a	RT-950 Pro, firmware d'essai de nicsure, ce n'est pas nicFW950 (rt950pro_diagnostic1.btf) : essai simple de réception et d'émission
 39095445	RT-950 Pro, firmware d'essai de nicsure, ce n'est pas nicFW950 (rt950pro_diagnostic2.btf) : essai de réception et d'émission avec le microphone actif
@@ -6826,3 +6825,78 @@ af99fcbe	FTM-300D
 93267f4e	FTM-300
 c2214ca0	FTM-150E
 3403e4a5	FTM-150
+04367a26	Choisir l'une des adresses alternatives enregistrées
+16215637	Enregistrer l'adresse écrite ici parmi les listes alternatives, pour la réutiliser les prochaines fois
+a5cd29b4	Listes alternatives
+81818b94	Enregistrer l'adresse…
+ad522106	position libre
+a6b5e3ed	Choisissez la liste à utiliser et confirmez : son adresse sera écrite dans le champ «Depuis Internet».
+3fe910f1	Aucune liste alternative n'est encore enregistrée. Écrivez une adresse dans le champ «Depuis Internet» et utilisez «Enregistrer l'adresse…».
+2ecc3cf9	Supprimer la liste alternative
+bd380f16	Voulez-vous supprimer la liste enregistrée à la position {0} («{1}») ?
+b02c786a	Liste alternative supprimée
+8f1d8248	Enregistrer l'adresse
+85e4375f	Écrivez d'abord l'adresse de la liste dans le champ «Depuis Internet» : elle doit commencer par http:// ou https://
+76eea085	C'est l'adresse par défaut d'IK2ANE : elle est toujours disponible avec son bouton, inutile de l'enregistrer.
+58ebfbd0	Enregistrer parmi les listes alternatives
+440865ed	Adresse
+9d823206	Étiquette
+656381fc	L'étiquette est facultative : uniquement des lettres, des chiffres et des espaces, 30 caractères au maximum. Si vous la laissez vide, la liste affichera l'adresse.
+33f948d4	Écraser
+65e891fa	Choisir une autre position
+68fd10da	L'adresse n'est enregistrée que si elle fonctionne : avant de l'enregistrer, le programme télécharge la liste et vérifie qu'elle contient des relais.
+38f6d1ee	Enregistrer
+a575595f	⚠ La position {0} est déjà occupée par «{1}». En enregistrant ici, la liste actuelle sera écrasée : confirmez-vous ?
+2ef3a116	Vérification de l'adresse…
+65bd1fac	Adresse enregistrée à la position {0} des listes alternatives ({1} relais trouvés)
+9ff0b923	firmware d'origine de Radtel
+d312c121	le fichier .BTF publié par Radtel (par exemple RT_950Pro_V0.29_260617.BTF)
+fbbdad01	le fichier .btf de nicFW950 publié par nicsure (par exemple nicfw950_v6.00.19d.btf)
+3c8daec0	le fichier de mise à jour .ffw de Ferrite publié par son auteur
+a813633e	Le fichier est {0} : il convient pour mettre à jour le firmware de cette fiche.
+275efd88	Le fichier est {0} : il convient pour le remplacement que vous avez choisi.
+0c98169d	ℹ Firmware de service ou de test de nicsure : ce n'est pas un firmware pour l'usage normal. Après l'avoir utilisé, rechargez le firmware de la radio.
+1ddf4ffe	⚠ Le programme ne reconnaît pas de quel firmware il s'agit : vérifiez vous-même qu'il s'agit de {0} avant de lancer.
+9f792ffe	✖ Ce fichier est {0}, mais vous avez choisi ci-dessus {1}. Pour le charger, choisissez «Remplacer» puis {2} ; sinon choisissez un autre fichier.
+191017e5	de mettre à jour {0}
+1f6ff7a2	de passer à {0}
+cbaff3b1	Radtel RT-950 Pro — fiche avec {0}.
+84534364	D'ici vous gérez le firmware de cette fiche :
+8482c71f	— charger une version plus récente du même firmware ({0})
+050fec9f	— mettre un autre firmware dans la radio :
+09e41241	À l'étape 1, choisissez {0}. Les canaux et les réglages restent dans cette fiche.
+0b885489	À l'étape 1, choisissez {0}. Après le remplacement, les canaux et les réglages se gèrent depuis la fiche «{1}», et non plus depuis celle-ci. Avant de remplacer le firmware, il est conseillé d'enregistrer la copie complète de la mémoire (à l'étape 2).
+c7802fcb	La radio a maintenant {0} : pour les canaux et les réglages, utilisez la fiche «{1}».
+85331f2d	met à jour le firmware de cette fiche ou le remplace par un autre (d'origine Radtel, nicFW950, Ferrite)
+a3aa945a	l'adresse répond, mais la liste ne contient aucun relais importable
+deb5464b	requête non valide
+79cd8526	adresse non enregistrée : {0}
+f609318f	Firmware libre Ferrite, écrit de zéro par son auteur : ce n'est ni le firmware de Radtel ni nicFW950. Expérimental : pas encore essayé sur une vraie radio. Le programme lit et écrit les canaux et les réglages ; depuis cette fiche, avec «⬆ Mettre à jour le firmware…», on met à jour Ferrite avec le fichier .ffw de l'auteur ou on le remplace par un autre firmware.
+fcf3782f	Haute 30 W
+4615791e	250 canaux avec des noms de 16 caractères (12 pour le canal 250). Entre 219 et 220 MHz, les canaux sont toujours «données uniquement» ; réception et émission doivent être dans la même bande. {0}
+97eb64c5	la radio ne peut pas mémoriser le décalage entre réception et émission de ce canal
+7892aca6	400 canaux avec des noms de 12 caractères. Elle n'émet que sur les fréquences GMRS ; un canal AM de la bande aviation reste en AM. Branchez le câble sur la radio éteinte, puis allumez-la. {0}
+6b26c043	128 canaux avec des noms de 6 caractères (chiffres, lettres majuscules, ? + - *). {0}
+56bcd99e	200 canaux (0-199) avec des noms de 6 caractères. Le DCS n'a pas de polarité inversée. Pendant la copie, l'écran affiche «MCP». {0}
+79472fab	199 canaux sans nom et sans DCS ; fréquences par pas de 500 Hz. {0}
+98379618	128 canaux sans nom et sans DCS ; pas de 5 ou 6,25 kHz, décalage jusqu'à 25,5 MHz. {0}
+c680baf9	Boristone BR3
+7a7df402	Weierwei
+5fca84c5	VEV-V8 Plus
+bd7b8404	VEV V8 Plus
+668eb919	V8 Plus
+a259cd59	VEV-V6
+8e90c9fe	VEV V6
+e06ed4f4	BCM-220
+bdc0f5e1	BridgeCom BCM220
+06d23972	BridgeCom BCM-220
+16e74db8	ABCDEFGHIJKLMNOPQRSTUVWXYZ 1234567890abcdefghijklmnopqrstuvwxyz-/
+e1e5afd3	BCM-144
+32d549d8	BCM-440
+5652bf91	Wouxun KG-UV96G
+3ee6a6bc	Boristone BR-3
+aff3af4e	Kenwood TH-K20
+fdf1f4e4	Weierwei VEV-V8 Plus
+36eecd9e	Weierwei VEV-V6
+100e2fb1	DONE
+59e1e98d	FEIJIE

@@ -680,8 +680,12 @@ func (thuv8000Fam) emu(m *genModel, img []byte) genEmu {
 }
 
 // 4.9: TDXone TD-Q8A
-func (tdq8aFam) emu(m *genModel, img []byte) genEmu {
-	return newWxEmu(img, 0x2008, func(p Port) error {
+func (f tdq8aFam) emu(m *genModel, img []byte) genEmu {
+	size := 0x2008
+	if f.br3 {
+		size = 0x2000
+	}
+	return newWxEmu(img, size, func(p Port) error {
 		if err := emuWaitFor(p, "\x02PYNCRAM"); err != nil {
 			return err
 		}

@@ -1,11 +1,29 @@
 IU0VYT FLASH - CANALI, PONTI E FIRMWARE DELLE RADIO RICETRASMITTENTI
 ====================================================================
-Versione 4.57.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
+Versione 4.58.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
 Autore: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sito web: https://iu0vyt.github.io/IU0VYT/
 Codice sorgente e rilasci: https://github.com/IU0VYT/IU0VYT
 Licenza: GNU General Public License versione 3 o successiva (software libero, SENZA
 ALCUNA GARANZIA): vedi LICENSE.txt e AUTORI_E_LICENZE.txt.
+Novità della 4.58.0:
+- Elenchi alternativi nell'archivio dei ponti: in «Importa ponti
+  nell'archivio» si possono salvare fino a 5 indirizzi diversi da quello di
+  IK2ANE, ognuno con un'etichetta facoltativa (30 caratteri) e una posizione
+  numerata; un indirizzo si salva solo se funziona e una posizione occupata
+  si sovrascrive solo dopo la conferma. Gli indirizzi salvati compaiono nel
+  menù a discesa e nella finestra del nuovo tasto «Elenchi Alternativi»
+- Radtel RT-950 Pro, un firmware per scheda: le tre schede (firmware
+  originale, nicFW950, Ferrite) hanno ognuna «Aggiorna il firmware»: si
+  aggiorna il firmware della scheda oppure lo si sostituisce con uno degli
+  altri due, e il programma controlla che il file scelto sia quello giusto
+- Cinque palmari e un veicolare con i driver di CHIRP: Boristone BR-3,
+  Weierwei VEV-V8 Plus e VEV-V6, Kenwood TH-K20, Wouxun KG-UV96G (GMRS) e il
+  veicolare BridgeCom BCM-220; impostazioni per BR-3, KG-UV96G e BCM-220
+- Allineamento al CHIRP di dicembre 2026: Kenwood TM-D750 (banda del canale
+  scritta come la vuole la radio), Wouxun KG-WV50 (posizione dei canali) e
+  famiglia KG-UV8D (canali cancellati come nelle radio di fabbrica)
+- Galleria: 812 modelli di 64 marche (762 con canali, 676 con impostazioni).
 Novità della 4.57.0:
 - Cinque veicolari con i driver di CHIRP: AnyTone AT-5888UV III (750 canali),
   Retevis RA87 (GMRS, due lati da 100 canali), BTECH UV-50X3 (due lati da 500

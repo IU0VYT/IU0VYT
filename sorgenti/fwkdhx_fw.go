@@ -259,7 +259,9 @@ func analyzeBJ9000(name, origin string, raw []byte) *fwImage {
 	switch model {
 	case "RT-950":
 		info.Target, info.Confirm = "Bajeton BJ-9000 / Radtel RT-950 Pro", "BJ9000"
-		info.Models = []string{"bj-9000", "bj-9000-960"}
+		// 4.58: anche le due schede della RT-950 Pro con un firmware non originale
+		// (la radio e il caricatore sono gli stessi)
+		info.Models = []string{"bj-9000", "bj-9000-960", "rtl-rt950pro-nicfw", "rtl-rt950pro-ferrite"}
 		if !strings.Contains(up, "9000") && !strings.Contains(up, "950") {
 			add("warn", "Il nome del file non indica la BJ-9000 né la RT-950 Pro: verifica che sia il firmware giusto")
 			info.Warnings = true
@@ -278,8 +280,41 @@ func analyzeBJ9000(name, origin string, raw []byte) *fwImage {
 	}
 	nameVersionDate(info, name)
 	knownKDH2(info, add)
+	if model == "RT-950" {
+		info.Flavor = rt950Flavor(info.Known, name)
+	}
 	info.Valid = true
 	return img
+}
+
+// rt950Flavor (4.58): di quale firmware della RT-950 Pro si tratta. Prima il
+// testo dell'elenco dei file conosciuti, poi il nome del file; vuoto se non si
+// capisce (la finestra lo dice e lascia decidere all'utente).
+func rt950Flavor(known, name string) string {
+	up := strings.ToUpper(known)
+	switch {
+	case known == "":
+	case strings.Contains(up, "FERRITE"):
+		return "ferrite"
+	case strings.Contains(up, "BACKUP & RESTORE"), strings.Contains(up, "RECOVERY.BTF"), strings.Contains(up, "FIRMWARE DI PROVA"):
+		return "service"
+	case strings.Contains(up, "NICFW950 V"):
+		return "nicfw"
+	case strings.Contains(up, "PUBBLICATO DA"), strings.Contains(up, "DI BAJETON"):
+		return "orig"
+	}
+	n := strings.ToUpper(strings.NewReplacer("-", "", "_", "", " ", "").Replace(name))
+	switch {
+	case strings.Contains(n, "FERRITE"):
+		return "ferrite"
+	case strings.Contains(n, "BACKUPRESTORE"), strings.Contains(n, "RECOVERY"), strings.Contains(n, "DIAGNOSTIC"):
+		return "service"
+	case strings.Contains(n, "NICFW"):
+		return "nicfw"
+	case strings.HasPrefix(n, "RT950PROV"), strings.HasPrefix(n, "BJ9000V"):
+		return "orig"
+	}
+	return ""
 }
 
 // analyzeKDH9G controlla un firmware .kdh della UV-9G.

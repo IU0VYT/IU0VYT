@@ -1,11 +1,17 @@
 IU0VYT FLASH - 收发信机电台的信道、中继台与固件
 ================================================
-版本 4.57.0 - 单个可执行文件，无需安装，界面支持 13 种语言。
+版本 4.58.0 - 单个可执行文件，无需安装，界面支持 13 种语言。
 作者：Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 网站：https://iu0vyt.github.io/IU0VYT/
 源代码与发布：https://github.com/IU0VYT/IU0VYT
 许可证：GNU General Public License 第 3 版或更高版本（自由软件，不提供任何担保）：见 LICENSE.txt 和 AUTHORS_AND_LICENSES.txt。
 本文件是 LEGGIMI.txt 的中文译本（以意大利文原文为准）。以前版本的新内容见主文件夹中的意大利文 CHANGELOG.txt（这里的 CHANGELOG.txt 包含 4.13 条目的译文）。
+4.58.0 的新内容：
+- 中继台档案的备用列表：在「向档案导入中继台」中可保存最多 5 个 IK2ANE 以外的地址，每个地址可带一个可选标签（30 个字符）和一个编号位置；只有可用的地址才会保存，已占用的位置须确认后才会覆盖。已保存的地址会出现在下拉菜单和新按钮「备用列表」的窗口中
+- Radtel RT-950 Pro：每张卡片管理自己的固件：三张卡片（原厂固件、nicFW950、Ferrite）各有「升级固件」：可更新该卡片的固件，或替换为另外两种之一，程序会检查所选文件是否正确
+- 五款手持机和一款车载机（CHIRP 驱动）：Boristone BR-3、Weierwei VEV-V8 Plus 和 VEV-V6、Kenwood TH-K20、Wouxun KG-UV96G（GMRS）以及车载机 BridgeCom BCM-220；BR-3、KG-UV96G 和 BCM-220 支持设置
+- 与 2026 年 12 月的 CHIRP 保持一致：Kenwood TM-D750（信道频段按电台要求写入）、Wouxun KG-WV50（信道位置）和 KG-UV8D 系列（删除的信道与出厂电台一致）
+- 图库：64 个品牌 812 个型号（762 个支持信道，676 个支持设置）。
 4.57.0 的新内容：
 - 使用 CHIRP 驱动的五款车载台：AnyTone AT-5888UV III（750 个信道）、Retevis RA87（GMRS，左右两侧各 100 个信道）、BTECH UV-50X3（左右两侧各 500 个信道）、Yaesu FTM-300DR 和 FTM-150E（999 个信道，复制由电台发起）
 - 五款电台的设置：采用 CHIRP 的设置项；敏感项目（频段限制、电台遥毙、开机密码）不包含在内

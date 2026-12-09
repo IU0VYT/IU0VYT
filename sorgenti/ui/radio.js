@@ -622,7 +622,7 @@ class RadioView {
         case 'import': return await this.importFile();
         case 'cread': return await this.cableRead();
         case 'cwrite': return await this.cableWrite();
-        case 'firmware': return Firmware.open(this.def.fw, this.kind);
+        case 'firmware': return Firmware.open(this.def.fw, this.kind, (App.defaultCard(this.kind) || {}).id);
         case 'settings': return await RadioSettings.open(this);
         case 'zonenames': return await this.editZoneNames();
         case 'bulk': return await this.bulkEdit();

@@ -6389,7 +6389,6 @@ a050b238	Ferrite
 e9b98dce	Radtel RT-950 Pro (Ferrite firmware)
 4379130b	Ferrite firmware
 696a66d0	Ferrite website
-5e0bb9a9	Free Ferrite firmware, written from scratch by its author: it is neither Radtel's firmware nor nicFW950. Experimental: not yet tested on a real radio. The program reads and writes the channels; zones, settings and the installation of Ferrite are done with the author's program.
 4c32a924	RT-950 Pro, nicsure's «recovery.btf»: repair firmware, not for normal use. It puts the radio right after an update made with the RMS program with permanent channels; at the end the green LED blinks: switch off the radio and load nicFW950 or Radtel's firmware again
 1803d17a	RT-950 Pro, nicsure's test firmware, not nicFW950 (rt950pro_diagnostic1.btf): simple receive and transmit test
 39095445	RT-950 Pro, nicsure's test firmware, not nicFW950 (rt950pro_diagnostic2.btf): receive and transmit test with the microphone active
@@ -6826,3 +6825,78 @@ af99fcbe	FTM-300D
 93267f4e	FTM-300
 c2214ca0	FTM-150E
 3403e4a5	FTM-150
+04367a26	Choose one of the saved alternative addresses
+16215637	Save the address written here among the alternative lists, to reuse it next time
+a5cd29b4	Alternative Lists
+81818b94	Save address…
+ad522106	free position
+a6b5e3ed	Choose the list to use and confirm: its address will be written in the «From the Internet» field.
+3fe910f1	No alternative list has been saved yet. Write an address in the «From the Internet» field and use «Save address…».
+2ecc3cf9	Delete alternative list
+bd380f16	Do you want to delete the list saved in position {0} («{1}»)?
+b02c786a	Alternative list deleted
+8f1d8248	Save address
+85e4375f	First write the address of the list in the «From the Internet» field: it must start with http:// or https://
+76eea085	This is IK2ANE's default address: it is always available with its button, there is no need to save it.
+58ebfbd0	Save among the Alternative Lists
+440865ed	Address
+9d823206	Label
+656381fc	The label is optional: only letters, digits and spaces, 30 characters at most. If you leave it empty, the list will show the address.
+33f948d4	Overwrite
+65e891fa	Choose another position
+68fd10da	The address is saved only if it works: before saving it, the program downloads the list and checks that it contains repeaters.
+38f6d1ee	Save
+a575595f	⚠ Position {0} is already taken by «{1}». If you save here, the list that is there now will be overwritten: do you confirm?
+2ef3a116	Checking the address…
+65bd1fac	Address saved in position {0} of the Alternative Lists ({1} repeaters found)
+9ff0b923	Radtel's original firmware
+d312c121	the .BTF file published by Radtel (for example RT_950Pro_V0.29_260617.BTF)
+fbbdad01	the nicFW950 .btf file published by nicsure (for example nicfw950_v6.00.19d.btf)
+3c8daec0	the Ferrite .ffw update file published by its author
+a813633e	The file is {0}: it is right for updating this card's firmware.
+275efd88	The file is {0}: it is right for the replacement you chose.
+0c98169d	ℹ nicsure service or test firmware: it is not a firmware for normal use. After using it, load the radio's firmware again.
+1ddf4ffe	⚠ The program cannot tell which firmware this is: check yourself that it is {0} before starting.
+9f792ffe	✖ This file is {0}, but above you chose {1}. To load it choose «Replace» and then {2}; otherwise choose another file.
+191017e5	to update {0}
+1f6ff7a2	to switch to {0}
+cbaff3b1	Radtel RT-950 Pro — card with {0}.
+84534364	From here you manage this card's firmware:
+8482c71f	— load a newer version of the same firmware ({0})
+050fec9f	— put another firmware in the radio:
+09e41241	At step 1 choose {0}. Channels and settings stay in this card.
+0b885489	At step 1 choose {0}. After the replacement, channels and settings are managed from the «{1}» card, no longer from this one. Before replacing the firmware it is wise to save the full copy of the memory (at step 2).
+c7802fcb	The radio now has {0}: for channels and settings use the «{1}» card.
+85331f2d	updates this card's firmware or replaces it with another one (Radtel original, nicFW950, Ferrite)
+a3aa945a	the address answers, but the list contains no repeater that can be imported
+deb5464b	invalid request
+79cd8526	address not saved: {0}
+f609318f	Free Ferrite firmware, written from scratch by its author: it is neither Radtel's firmware nor nicFW950. Experimental: not yet tried on a real radio. The program reads and writes channels and settings; from this card, with «⬆ Update the firmware…», you update Ferrite with the author's .ffw file or replace it with another firmware.
+fcf3782f	High 30 W
+4615791e	250 channels with 16-character names (12 in channel 250). Between 219 and 220 MHz channels are always «data only»; receive and transmit must be in the same band. {0}
+97eb64c5	the radio cannot store the offset between receive and transmit of this channel
+7892aca6	400 channels with 12-character names. It transmits only on GMRS frequencies; an AM airband channel stays AM. Connect the cable to the radio while it is off, then turn it on. {0}
+6b26c043	128 channels with 6-character names (digits, capital letters, ? + - *). {0}
+56bcd99e	200 channels (0-199) with 6-character names. DCS has no inverted polarity. During the copy the display shows «MCP». {0}
+79472fab	199 channels without names and without DCS; frequencies in 500 Hz steps. {0}
+98379618	128 channels without names and without DCS; 5 or 6.25 kHz steps, offset up to 25.5 MHz. {0}
+c680baf9	Boristone BR3
+7a7df402	Weierwei
+5fca84c5	VEV-V8 Plus
+bd7b8404	VEV V8 Plus
+668eb919	V8 Plus
+a259cd59	VEV-V6
+8e90c9fe	VEV V6
+e06ed4f4	BCM-220
+bdc0f5e1	BridgeCom BCM220
+06d23972	BridgeCom BCM-220
+16e74db8	ABCDEFGHIJKLMNOPQRSTUVWXYZ 1234567890abcdefghijklmnopqrstuvwxyz-/
+e1e5afd3	BCM-144
+32d549d8	BCM-440
+5652bf91	Wouxun KG-UV96G
+3ee6a6bc	Boristone BR-3
+aff3af4e	Kenwood TH-K20
+fdf1f4e4	Weierwei VEV-V8 Plus
+36eecd9e	Weierwei VEV-V6
+100e2fb1	DONE
+59e1e98d	FEIJIE

@@ -23,7 +23,10 @@ import (
 	"time"
 )
 
-type tdq8aFam struct{}
+// br3 (4.58): Boristone BR-3 (br3.py di CHIRP), stessa memoria e stesso
+// collegamento; cambiano i bit del canale, il valore di «nessun tono», il DCS
+// (che la TD-Q8A non ha) e gli intervalli scritti
+type tdq8aFam struct{ br3 bool }
 
 const tdq8aFormat = `
 #seekto 0x0010;
@@ -32,11 +35,7 @@ struct {
   lbcd txfreq[4];
   ul16 rxtone;
   ul16 txtone;
-  u8 unknown1:2,
-     dtmf:1,
-     unknown2:1,
-     bcl:1,
-     unknown3:3;
+  %s
   u8 unknown4:1,
      scan:1,
      highpower:1,
@@ -51,6 +50,11 @@ struct {
 } names[128];
 `
 
+const (
+	tdq8aFlags = "u8 unknown1:2,\n     dtmf:1,\n     unknown2:1,\n     bcl:1,\n     unknown3:3;"
+	br3Flags   = "u8 unknown1:4,\n     bcl:1,\n     unknown2:1,\n     dtmf:1,\n     unknown3:1;"
+)
+
 const tdq8aCharset = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ?+-*"
 
 func init() {
@@ -59,9 +63,19 @@ func init() {
 		Bands: []band{{136000000, 174000000}, {400000000, 520000000}}, Narrow: true, HasScan: true, DCS: nil, Baud: 9600,
 		Fam: tdq8aFam{}, Notes: "128 canali con nomi di 6 caratteri (cifre, lettere maiuscole, ? + - *). La radio ha solo i subtoni " +
 			"CTCSS (niente DCS); DTMF e blocco del canale occupato si conservano. Driver di CHIRP (sperimentale)."})
+	// 4.58: Boristone BR-3
+	genRegister(&genModel{ID: "bor-br3", Vendor: "Boristone", Model: "BR-3", RClass: "BoristoneBR3", Name: "Boristone BR-3",
+		Slots: 128, First: 1, NameMax: 6, Charset: tdq8aCharset, Powers: []genPower{{"Alta 5 W", 5, 0}, {"Bassa 1 W", 1, 2}},
+		Bands: []band{{136000000, 174000000}, {400000000, 480000000}}, Narrow: true, HasScan: true, DCS: br3DCS, Baud: 9600,
+		Fam: tdq8aFam{br3: true}, Notes: "128 canali con nomi di 6 caratteri (cifre, lettere maiuscole, ? + - *). " + chirpExpNote})
 }
 
-func (tdq8aFam) mem() *bwEl                 { return bwMust(tdq8aFormat) }
+func (f tdq8aFam) mem() *bwEl {
+	if f.br3 {
+		return bwMust(fmt.Sprintf(tdq8aFormat, br3Flags))
+	}
+	return bwMust(fmt.Sprintf(tdq8aFormat, tdq8aFlags))
+}
 func (f tdq8aFam) layout(m *genModel) *bwEl { return f.mem() }
 func (f tdq8aFam) recs(i int) (*bwEl, *bwEl) {
 	b := f.mem()
@@ -79,16 +93,57 @@ func (f tdq8aFam) PutRec(m *genModel, img []byte, i int, raw []byte) {
 	}
 }
 func (f tdq8aFam) Match(m *genModel, img []byte) bool {
+	if f.br3 {
+		// CHIRP salva la BR-3 senza il nome del modello in coda
+		return len(img) == 0x2000
+	}
 	return len(img) == 0x2008 && bytes.HasPrefix(img[0x2000:], []byte("TD-Q8A"))
 }
 func (tdq8aFam) crossband() bool { return false }
 
+// tdq8aToneDec: modello dei toni «Kenwood» di CHIRP (kenwood_tone.py) con
+// DCS = 0x2800 + codice in ottale e 0x8000 per la polarità inversa
 func tdq8aToneDec(v int64) string {
-	if v == 0 || v == 0xFFFF || v < 0x0258 {
+	switch {
+	case v == 0 || v == 0xFFFF:
 		return ""
+	case v&0x2800 == 0x2800:
+		p := "N"
+		if v&0x8000 != 0 {
+			p = "I"
+		}
+		return fmt.Sprintf("D%03o%s", v&0x7FF, p)
 	}
-	return fmtTone(int(v))
+	return fmtTone(int(v & 0x7FFF))
 }
+
+func tdq8aToneEnc(t genTone, none int64) int64 {
+	switch t.Mode {
+	case "Tone":
+		return int64(t.Hz10)
+	case "DTCS":
+		v := int64(t.Code/100*64+t.Code/10%10*8+t.Code%10) | 0x2800
+		if t.Inv {
+			v += 0x8000
+		}
+		return v
+	}
+	return none
+}
+
+// toneOK: la TD-Q8A ha solo i subtoni; la BR-3 anche il DCS, ma non il DCS
+// in sola trasmissione (CHIRP non lo offre)
+func (f tdq8aFam) toneOK(t, r genTone) bool {
+	for _, g := range []genTone{t, r} {
+		if g.Mode == "DTCS" && (!f.br3 || icomIndex(br3DCS, g.Code) < 0) {
+			return false
+		}
+	}
+	return !(t.Mode == "DTCS" && r.Mode == "")
+}
+func (tdq8aFam) fitBySet() {}
+
+var br3DCS = append(append([]int{}, dtcsCodes...), 645)
 
 func (f tdq8aFam) Get(m *genModel, img []byte, i int) *Chan {
 	r, n := f.recs(i)
@@ -123,8 +178,13 @@ func (f tdq8aFam) Get(m *genModel, img []byte, i int) *Chan {
 
 func (f tdq8aFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 	r, n := f.recs(i)
+	// primo byte dei bit del canale: programmato / vuoto; valore di «nessun tono»
+	def, empty, none := byte(0x9F), byte(0xBF), int64(0)
+	if f.br3 {
+		def, empty, none = 0xFF, 0xFF, 0xFFFF
+	}
 	if c == nil {
-		r.SetRaw(img, append(append(bytes.Repeat([]byte{0xFF}, 12), 0xBF), 0xFF, 0xFF, 0xFF))
+		r.SetRaw(img, append(append(bytes.Repeat([]byte{0xFF}, 12), empty), 0xFF, 0xFF, 0xFF))
 		n.Fill(img, 0xFF)
 		return nil
 	}
@@ -136,14 +196,20 @@ func (f tdq8aFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 	if err != nil {
 		return err
 	}
-	if tt.Mode == "DTCS" || rt.Mode == "DTCS" {
+	if !f.br3 && (tt.Mode == "DTCS" || rt.Mode == "DTCS") {
 		return fmt.Errorf("questa radio non ha il DCS: solo subtoni CTCSS")
 	}
+	if !f.toneOK(tt, rt) {
+		return fmt.Errorf("tono non disponibile su questa radio")
+	}
 	var dtmf, bcl int64 = 0, 1
+	if f.br3 {
+		dtmf = 1
+	}
 	if f.Get(m, img, i) != nil {
 		dtmf, bcl = r.F("dtmf").Int(img), r.F("bcl").Int(img)
 	}
-	r.SetRaw(img, append(append(bytes.Repeat([]byte{0xFF}, 12), 0x9F), 0xFF, 0xFF, 0xFF))
+	r.SetRaw(img, append(append(bytes.Repeat([]byte{0xFF}, 12), def), 0xFF, 0xFF, 0xFF))
 	r.F("rxfreq").SetInt(img, c.Rx/10)
 	if c.TxOff {
 		r.F("txfreq").Fill(img, 0xFF)
@@ -162,15 +228,8 @@ func (f tdq8aFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 		}
 		img[nm.Off+k] = v
 	}
-	tv, rv := int64(0), int64(0)
-	if tt.Mode == "Tone" {
-		tv = int64(tt.Hz10)
-	}
-	if rt.Mode == "Tone" {
-		rv = int64(rt.Hz10)
-	}
-	r.F("txtone").SetInt(img, tv)
-	r.F("rxtone").SetInt(img, rv)
+	r.F("txtone").SetInt(img, tdq8aToneEnc(tt, none))
+	r.F("rxtone").SetInt(img, tdq8aToneEnc(rt, none))
 	r.F("scan").SetBool(img, c.Scan)
 	r.F("wide").SetBool(img, !c.Narrow)
 	r.F("highpower").SetBool(img, m.powerIndex(c.Power) == 0)
@@ -181,13 +240,21 @@ func (f tdq8aFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 
 // ---------------------------------------------------------------- protocollo
 
-func (s *rawSess) tdq8aIdent() error {
+// tries: 2 per la TD-Q8A; 4 per la BR-3, ognuno dopo 200 ms di attesa e con il
+// buffer svuotato (br3.py: senza l'attesa la radio non risponde al saluto)
+func (s *rawSess) tdq8aIdent(tries int, prepare bool) error {
 	var last error
-	for k := 0; k < 2; k++ {
+	for k := 0; k < tries; k++ {
 		if k > 0 {
 			if err := s.sleep(2 * time.Second); err != nil {
 				return err
 			}
+		}
+		if prepare {
+			if err := s.sleep(200 * time.Millisecond); err != nil {
+				return err
+			}
+			_ = s.p.Purge()
 		}
 		if last = s.tdq8aTry(); last == nil || last == errCancelled {
 			return last
@@ -256,7 +323,7 @@ func (f tdq8aFam) Download(ctx context.Context, m *genModel, port string, prog P
 	}
 	defer s.p.Close()
 	prog(0, 0x2000, "Collegamento con la radio…")
-	if err := s.tdq8aIdent(); err != nil {
+	if err := f.ident(s); err != nil {
 		return nil, "", genFail("Identificazione", err)
 	}
 	var data []byte
@@ -269,10 +336,30 @@ func (f tdq8aFam) Download(ctx context.Context, m *genModel, port string, prog P
 		data = append(data, b...)
 	}
 	prog(0x2000, 0x2000, "Lettura completata")
+	if f.br3 {
+		return data, "", nil
+	}
 	return append(data, []byte("TD-Q8A  ")...), "", nil
 }
 
-var tdq8aRanges = [][2]int{{0x0010, 0x0810}, {0x0E20, 0x0E60}, {0x0F10, 0x0F30}, {0x1010, 0x1810}, {0x1F10, 0x1F30}}
+var (
+	tdq8aRanges = [][2]int{{0x0010, 0x0810}, {0x0E20, 0x0E60}, {0x0F10, 0x0F30}, {0x1010, 0x1810}, {0x1F10, 0x1F30}}
+	br3Ranges   = [][2]int{{0x0010, 0x0810}, {0x0E20, 0x0E60}, {0x0F10, 0x0F50}, {0x1010, 0x1810}, {0x1F10, 0x1F30}}
+)
+
+func (f tdq8aFam) ident(s *rawSess) error {
+	if f.br3 {
+		return s.tdq8aIdent(4, true)
+	}
+	return s.tdq8aIdent(2, false)
+}
+
+func (f tdq8aFam) ranges() [][2]int {
+	if f.br3 {
+		return br3Ranges
+	}
+	return tdq8aRanges
+}
 
 func (f tdq8aFam) Upload(ctx context.Context, m *genModel, port string, img []byte, prog Progress) (string, error) {
 	if len(img) < 0x2000 {
@@ -284,14 +371,14 @@ func (f tdq8aFam) Upload(ctx context.Context, m *genModel, port string, img []by
 	}
 	defer s.p.Close()
 	prog(0, 0x2000, "Collegamento con la radio…")
-	if err := s.tdq8aIdent(); err != nil {
+	if err := f.ident(s); err != nil {
 		return "", genFail("Identificazione", err)
 	}
 	// come il programma del costruttore: prima si legge il blocco 0x0F80
 	if _, err := s.tdq8aReadBlock(0x0F80); err != nil {
 		return "", err
 	}
-	for _, rg := range tdq8aRanges {
+	for _, rg := range f.ranges() {
 		for a := rg[0]; a < rg[1]; a += 0x10 {
 			prog(a, 0x2000, "Scrittura…")
 			if err := s.send(append([]byte{'W', byte(a >> 8), byte(a), 0x10}, img[a:a+0x10]...)); err != nil {

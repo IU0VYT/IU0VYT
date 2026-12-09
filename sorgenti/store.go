@@ -23,13 +23,15 @@ import (
 const appDirName = "GestioneCanaliRadio"
 
 type Settings struct {
-	URL       string   `json:"url"`
-	URLs      []string `json:"urls"`
-	Modello   string   `json:"modello"`
-	LastDir   string   `json:"lastDir"`
-	K67Path   string   `json:"k67Path"`
-	BajPath   string   `json:"bajPath"`
-	ShowEmpty bool     `json:"showEmpty"`
+	URL  string   `json:"url"`
+	URLs []string `json:"urls"`
+	// 4.58: elenchi alternativi salvati dall'utente (cinque posizioni numerate)
+	AltURLs   [altURLSlots]AltURL `json:"altUrls"`
+	Modello   string              `json:"modello"`
+	LastDir   string              `json:"lastDir"`
+	K67Path   string              `json:"k67Path"`
+	BajPath   string              `json:"bajPath"`
+	ShowEmpty bool                `json:"showEmpty"`
 	// collegamento via cavo
 	K67Port string `json:"k67Port"`
 	K67Baud int    `json:"k67Baud"`

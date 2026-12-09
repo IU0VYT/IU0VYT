@@ -45,7 +45,7 @@ const Firmware = {
 
   // ------------------------------------------------------------ finestra principale
   // expect: tipo di firmware della radio da cui si apre la finestra ('anc' | 'bf' | 'rh5' | 'kdhx' | 'bj9000' | 'kdh9g' | 'k5' | 'tdh' | 'th8600' | 'btu' | 'rt890' | 'dm1701' | 'sgl'), radioKind: scheda d'origine
-  open(expect, radioKind) {
+  open(expect, radioKind, cardId) {
     const TARGET = { anc: 'Bajeton BJ-8300 / BJ-7800 / BJ-7700', bf: 'Baofeng UV-5RM / UV-5RH e radio con lo stesso caricatore', rh5: 'Baofeng 5RH Pro / K67 Pro',
       kdhx: 'Baofeng UV-25 Plus, Radtel RT-470 / RT-495 / RT-630 e radio con il caricatore «Bootloader Pro»', bj9000: 'Bajeton BJ-9000', kdh9g: 'Baofeng UV-9G',
       k5: 'Quansheng UV-K5 / UV-K5(8) / UV-K6 / UV-5R Plus / UV-K5 V3, Retevis RA79', th8600: 'Retevis RA89 / RT85', tdh: 'TIDRADIO TD-H3 / TD-H8 o Radtel RT-730', rt890: 'Radtel RT-890', dm1701: 'Baofeng DM-1701 / Retevis RT84', sgl: 'Baofeng RD-5R / DM-1801',
@@ -92,10 +92,35 @@ const Firmware = {
     };
     const bfModels = fwModels('bf');
     let fw = null, running = false, timer = null, identified = null, settings = {}, rt950exp = false;
+    // 4.58: Radtel RT-950 Pro, ogni scheda gestisce il proprio firmware (originale, nicFW950, Ferrite):
+    // lo aggiorna (stesso firmware) o lo sostituisce con uno degli altri due
+    const FL = {
+      orig: { name: 'firmware originale di Radtel', file: 'il file .BTF pubblicato da Radtel (per esempio RT_950Pro_V0.29_260617.BTF)', card: 'RT-950 Pro' },
+      nicfw: { name: 'nicFW950', file: 'il file .btf di nicFW950 pubblicato da nicsure (per esempio nicfw950_v6.00.19d.btf)', card: 'RT-950 Pro (firmware nicFW950)' },
+      ferrite: { name: 'Ferrite', file: 'il file di aggiornamento .ffw di Ferrite pubblicato dal suo autore', card: 'RT-950 Pro (firmware Ferrite)' },
+    };
+    const cardFlavor = expect !== 'bj9000' ? '' : radioKind === 'rtl-rt950pro-nicfw' ? 'nicfw' : radioKind === 'rtl-rt950pro-ferrite' ? 'ferrite' : cardId === 'rtl-rt-950-pro' ? 'orig' : '';
+    const flMode = () => { const r = $('input[name=flmode]:checked', m.el); return r ? r.value : 'update'; };
+    const flWanted = () => !cardFlavor ? '' : flMode() === 'update' ? cardFlavor : $('[data-fltarget]', m.el).value;
+    // il file scelto rispetto alla scelta fatta: giusto, di servizio, non riconosciuto oppure di un altro firmware (allora non parte)
+    const flCheck = () => {
+      if (!cardFlavor || !fw || fw.kind !== 'bj9000' || !fw.valid) return { ok: true, html: '' };
+      const w = flWanted(), f = fw.flavor || '';
+      if (f === w) return { ok: true, html: `<div class="fwgood">✔ ${flMode() === 'update' ? `Il file è ${FL[w].name}: va bene per aggiornare il firmware di questa scheda.` : `Il file è ${FL[w].name}: va bene per la sostituzione che hai scelto.`}</div>` };
+      if (f === 'service') return { ok: true, html: '<div class="note">ℹ Firmware di servizio o di prova di nicsure: non è un firmware per l\'uso normale. Dopo averlo usato, carica di nuovo il firmware della radio.</div>' };
+      if (!f) return { ok: true, html: `<div class="fwbad">⚠ Il programma non riconosce di quale firmware si tratta: controlla tu che sia ${FL[w].name} prima di avviare.</div>` };
+      return { ok: false, html: `<div class="fwbad">✖ Questo file è ${FL[f].name}, ma qui sopra hai scelto ${flMode() === 'update' ? `di aggiornare ${FL[w].name}` : `di passare a ${FL[w].name}`}. Per caricarlo scegli «Sostituisci» e poi ${FL[f].name}; altrimenti scegli un altro file.</div>` };
+    };
     const kind = () => (fw && fw.kind) || expect || '';
     const radioName = () => (radioKind && App.defs[radioKind] && App.defs[radioKind].name) || TARGET[expect] || 'questa radio';
-    const m = openModal(`<div class="dialog mid fwdlg"><header>⬆ Aggiornamento del firmware${expect ? ' — ' + esc(TARGET[expect]) : ''}</header><div class="body">
+    const m = openModal(`<div class="dialog mid fwdlg"><header>⬆ Aggiornamento del firmware${expect ? ' — ' + esc(cardFlavor === 'nicfw' || cardFlavor === 'ferrite' ? 'Radtel ' + FL[cardFlavor].card : TARGET[expect]) : ''}</header><div class="body">
       <div data-setup>
+        ${cardFlavor ? `<div data-flavor class="fwbox flbox"><b>Radtel RT-950 Pro — scheda con ${esc(FL[cardFlavor].name)}.</b> Da qui gestisci il firmware di questa scheda:
+          <div class="radiolist" style="margin-top:6px"><div>
+            <label><input type="radio" name="flmode" value="update" checked> <b>Aggiorna</b> — carica una versione più recente dello stesso firmware (${esc(FL[cardFlavor].name)})</label>
+            <label><input type="radio" name="flmode" value="replace"> <b>Sostituisci</b> — metti nella radio un altro firmware:
+              <select data-fltarget>${Object.keys(FL).filter(k => k !== cardFlavor).map(k => `<option value="${k}">${esc(FL[k].name)}</option>`).join('')}</select></label></div></div>
+          <div class="note" data-flhint style="margin-top:6px"></div></div>` : ''}
         <h4 class="fwh"><span class="num">1</span> Firmware</h4>
         <div class="row"><button class="btn" data-file>📂 File sul PC…</button>
           <span class="note">oppure da Internet:</span>
@@ -110,6 +135,7 @@ const Firmware = {
           e <b>.BTU</b> delle Radtel RT-910 e RT-900 e della Bajeton BJ-7700 senza Bluetooth (es. RT910_H1.00G_V0.11_260305.BTU).
           Possono essere anche dentro archivi <b>.zip</b> o <b>.rar</b>, pure uno dentro l'altro.</p>
         <div data-fwcard class="fwcard" style="display:none"></div>
+        <div data-flres></div>
 
         <h4 class="fwh"><span class="num">2</span> Radio</h4>
         <div data-nokind class="note">Scegli prima il file del firmware: le opzioni dipendono dalla radio a cui è destinato.</div>
@@ -350,7 +376,16 @@ const Firmware = {
       const want = (fw && fw.confirm) || (k === 'anc' || !k ? 'BJ8300' : '');
       $('[data-typelabel]', el).textContent = want ? 'Scrivi ' + want : 'Scrivi il modello indicato dal file';
       const typedOk = !needTyped() || $('[data-typed]', el).value.toUpperCase().replace(/[\s\-_.]/g, '') === want;
-      const ok = fw && fw.valid && sel.value && $('[data-confirm]', el).checked && typedOk && (!fw.warnings || $('[data-acceptwarn]', el).checked) &&
+      const fl = flCheck();
+      $('[data-flres]', el).innerHTML = fl.html;
+      if (cardFlavor) {
+        const w = flWanted();
+        $('[data-fltarget]', el).disabled = flMode() !== 'replace' || running;
+        $('[data-flhint]', el).textContent = flMode() === 'update'
+          ? `Al passo 1 scegli ${FL[w].file}. Canali e impostazioni restano in questa scheda.`
+          : `Al passo 1 scegli ${FL[w].file}. Dopo la sostituzione canali e impostazioni si gestiscono dalla scheda «${FL[w].card}», non più da questa. Prima di sostituire il firmware conviene salvare la copia intera della memoria (al passo 2).`;
+      }
+      const ok = fw && fw.valid && fl.ok && sel.value && $('[data-confirm]', el).checked && typedOk && (!fw.warnings || $('[data-acceptwarn]', el).checked) &&
         (!rt85 || !!$('[data-thpower]', el).value);
       $('[data-ok]', el).disabled = !ok || running;
       $('[data-ident]', el).disabled = !sel.value || running || k === 'dm1701' || k === 'sgl';
@@ -359,6 +394,8 @@ const Firmware = {
       $('[data-rt950exp]', el).style.display = rt950exp ? '' : 'none';
       $('[data-frbtn]', el).disabled = !sel.value || running;
       $('[data-fpbtn]', el).disabled = !sel.value || running || !(fw && fw.ffwParts);
+      // 4.58: le parti del file .ffw solo dove c'entra Ferrite (la sua scheda, o il passaggio a Ferrite)
+      $('[data-fpbtn]', el).style.display = cardFlavor && flWanted() !== 'ferrite' ? 'none' : '';
     };
     $$('input,select', el).forEach(x => x.addEventListener('change', refresh));
     // cambiando porta l'esito dell'identificazione precedente non vale più
@@ -518,6 +555,7 @@ const Firmware = {
         $('[data-bar]', el).style.width = '100%';
         $('[data-phase]', el).textContent = 'Aggiornamento completato';
         fin.innerHTML = '✅ <b>Aggiornamento del firmware completato.</b> Scollega il cavo, spegni e riaccendi la radio e controlla la versione all\'accensione.' +
+          (cardFlavor && fw && fw.kind === 'bj9000' && FL[fw.flavor] && fw.flavor !== cardFlavor ? '<br><b>' + esc(`Ora la radio ha ${FL[fw.flavor].name}: per i canali e le impostazioni usa la scheda «${FL[fw.flavor].card}».`) + '</b>' : '') +
           (st.result && st.result.backup ? '<br><span class="note">Se canali o impostazioni fossero cambiati, scrivi nella radio la copia salvata prima dell\'aggiornamento.</span>' : '');
       } else {
         fin.innerHTML = (st.state === 'cancelled' ? '⏹ ' : '❌ ') + esc(st.error || 'Operazione non riuscita');

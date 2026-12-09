@@ -1,6 +1,6 @@
 IU0VYT FLASH - SALURAN, PENGULANG DAN PERISIAN TEGAR RADIO PEMANCAR-PENERIMA
 ===========================================================================
-Versi 4.57.0 - satu fail boleh laku sahaja, tanpa pemasangan, antara muka dalam 13 bahasa.
+Versi 4.58.0 - satu fail boleh laku sahaja, tanpa pemasangan, antara muka dalam 13 bahasa.
 Pengarang: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Laman web: https://iu0vyt.github.io/IU0VYT/
 Kod sumber dan keluaran: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,25 @@ SEBARANG JAMINAN): lihat LICENSE.txt dan AUTHORS_AND_LICENSES.txt.
 Ini ialah terjemahan bahasa Melayu bagi LEGGIMI.txt (teks asal bahasa Itali ialah teks
 rujukan). Berita versi terdahulu ada dalam CHANGELOG.txt bahasa Itali dalam folder
 utama (CHANGELOG.txt di sini mengandungi entri 4.14 yang diterjemahkan).
+Baharu dalam 4.58.0:
+- Senarai alternatif dalam arkib pengulang: dalam «Import pengulang ke dalam
+  arkib» anda boleh menyimpan sehingga 5 alamat selain alamat IK2ANE, setiap satu
+  dengan label pilihan (30 aksara) dan kedudukan bernombor; alamat disimpan hanya
+  jika ia berfungsi dan kedudukan yang telah diisi ditulis ganti hanya selepas
+  pengesahan. Alamat yang disimpan muncul dalam menu juntai bawah dan dalam
+  tetingkap butang baharu «Senarai Alternatif»
+- Radtel RT-950 Pro, satu perisian tegar bagi setiap kad: ketiga-tiga kad
+  (perisian tegar asal, nicFW950, Ferrite) masing-masing mempunyai «Kemas kini
+  perisian tegar»: perisian tegar kad dikemas kini atau digantikan dengan salah
+  satu daripada dua yang lain, dan program memeriksa bahawa fail yang dipilih
+  adalah yang betul
+- Lima radio genggam dan satu radio kenderaan dengan pemacu CHIRP: Boristone BR-3,
+  Weierwei VEV-V8 Plus dan VEV-V6, Kenwood TH-K20, Wouxun KG-UV96G (GMRS) dan
+  radio kenderaan BridgeCom BCM-220; tetapan untuk BR-3, KG-UV96G dan BCM-220
+- Penyelarasan dengan CHIRP Disember 2026: Kenwood TM-D750 (jalur saluran ditulis
+  seperti yang dikehendaki radio), Wouxun KG-WV50 (kedudukan saluran) dan keluarga
+  KG-UV8D (saluran yang dipadam seperti pada radio kilang)
+- Galeri: 812 model daripada 64 jenama (762 dengan saluran, 676 dengan tetapan).
 Baharu dalam 4.57.0:
 - Lima radio kenderaan dengan pemacu CHIRP: AnyTone AT-5888UV III (750 saluran),
   Retevis RA87 (GMRS, dua sisi dengan 100 saluran setiap satu), BTECH UV-50X3 (dua

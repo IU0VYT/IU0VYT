@@ -185,6 +185,9 @@ func TestSettingsChirp(t *testing.T) {
 			continue
 		}
 		t.Run(cls, func(t *testing.T) {
+			if cls == "FT70Radio" {
+				t.Skip(chirpPending["ys-ft70d"])
+			}
 			img := chirpImageFor(t, m)
 			tmp := t.TempDir()
 			run := func(args ...string) []byte {

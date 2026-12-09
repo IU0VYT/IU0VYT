@@ -317,6 +317,7 @@ func ffwDescribe(info *fwInfo, f *ffwFile) {
 		info.Checks = append(info.Checks, fwCheck{Level: level, Text: fmt.Sprintf(text, a...)})
 	}
 	info.Known = fmt.Sprintf("RT-950 Pro, firmware non ufficiale Ferrite %s (%s), dal file di aggiornamento .ffw dell'autore", f.Version, f.Build)
+	info.Flavor = "ferrite"
 	if info.Version == "" {
 		info.Version = f.Version
 	}

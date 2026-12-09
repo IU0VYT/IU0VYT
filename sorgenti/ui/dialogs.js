@@ -571,14 +571,19 @@ const Dialogs = {
   // ------------------------------------------------------------ importazione
   async importPonti() {
     const st = App.init.settings;
-    const urls = Array.from(new Set([App.init.defaultURL].concat(st.urls || [])));
+    // 4.58: il menù a discesa dell'indirizzo contiene gli elenchi alternativi salvati (al massimo 5)
+    const altList = () => { const a = (App.init.settings.altUrls || []).slice(0, 5); while (a.length < 5) a.push({ url: '', label: '' }); return a; };
+    const altName = (a) => a.label || a.url;
+    const altOptions = () => altList().filter(a => a.url).map(a => `<option value="${esc(a.url)}"${a.label ? ` label="${esc(a.label)}"` : ''}>`).join('');
     const m = openModal(`<div class="dialog big"><header>Importa ponti nell'archivio</header>
       <div class="infobar" style="flex-direction:column;align-items:stretch;gap:8px">
         <div class="row" style="margin:0">
           <label><input type="radio" name="src" value="url" checked> Da Internet:</label>
           <input type="text" data-url list="url-list" value="${esc(st.url || App.init.defaultURL)}" style="flex:1;min-width:320px">
-          <datalist id="url-list">${urls.map(u => `<option value="${esc(u)}">`).join('')}</datalist>
+          <datalist id="url-list">${altOptions()}</datalist>
           <button class="btn small" data-ik2ane title="Ripristina l'indirizzo dell'elenco di IK2ANE">IK2ANE</button>
+          <button class="btn small" data-altpick title="Scegli uno degli indirizzi alternativi salvati">Elenchi Alternativi</button>
+          <button class="btn small" data-altsave title="Salva l'indirizzo scritto qui fra gli elenchi alternativi, per riusarlo le prossime volte">Salva indirizzo…</button>
         </div>
         <div class="ik2ane-credit small">📡 L'elenco dei ponti radio italiani è curato e messo a disposizione gratuitamente da <b>IK2ANE</b>
           (<a href="#" data-link="https://www.ik2ane.it">www.ik2ane.it</a>): grazie a lui per questo servizio alla comunità radioamatoriale.</div>
@@ -610,6 +615,72 @@ const Dialogs = {
     $$('[data-link]', el).forEach(x => x.onclick = (e) => { e.preventDefault(); Info.open(x.dataset.link); });
     $('[data-ik2ane]', el).onclick = () => { $('[data-url]', el).value = App.init.defaultURL; $('input[name=src][value=url]', el).checked = true; };
     $('[data-url]', el).addEventListener('focus', () => { $('input[name=src][value=url]', el).checked = true; });
+    // ---- 4.58: elenchi alternativi (cinque posizioni numerate, salvate nelle impostazioni)
+    const altRefresh = (stNew) => { if (stNew) App.init.settings = stNew; $('#url-list', el).innerHTML = altOptions(); };
+    const altRows = (name, sel, all) => altList().map((a, i) => `<label class="altrow${a.url ? '' : ' empty'}">
+        <input type="radio" name="${name}" value="${i + 1}" ${i + 1 === sel ? 'checked' : ''} ${a.url || all ? '' : 'disabled'}>
+        <b>${i + 1}.</b> <span class="altname">${a.url ? esc(altName(a)) : '<i>posizione libera</i>'}</span></label>`).join('');
+    $('[data-altpick]', el).onclick = () => {
+      const first = altList().findIndex(a => a.url) + 1;
+      const d = openModal(`<div class="dialog mid"><header>Elenchi Alternativi</header><div class="body">
+        <p>${first ? 'Scegli l\'elenco da usare e conferma: il suo indirizzo verrà scritto nel campo «Da Internet».' : 'Non c\'è ancora nessun elenco alternativo salvato. Scrivi un indirizzo nel campo «Da Internet» e usa «Salva indirizzo…».'}</p>
+        <div class="altlist" data-rows>${altRows('altsel', first, false)}</div></div>
+        <footer><button class="btn" style="margin-right:auto" data-del ${first ? '' : 'disabled'}>Elimina</button><button class="btn" data-no>Annulla</button><button class="btn primary" data-ok ${first ? '' : 'disabled'}>Conferma</button></footer></div>`);
+      const cur = () => { const r = $('input[name=altsel]:checked', d.el); return r ? +r.value : 0; };
+      $('[data-no]', d.el).onclick = () => d.close();
+      $('[data-ok]', d.el).onclick = () => {
+        const a = altList()[cur() - 1];
+        if (!a || !a.url) return;
+        $('[data-url]', el).value = a.url; $('input[name=src][value=url]', el).checked = true; srcLabel();
+        d.close();
+      };
+      $('[data-del]', d.el).onclick = async () => {
+        const n = cur(), a = altList()[n - 1];
+        if (!a || !a.url) return;
+        if (!(await confirmDlg('Elimina elenco alternativo', `Vuoi eliminare l'elenco salvato nella posizione ${n} («${altName(a)}»)?`, 'Elimina'))) return;
+        try { const r = await api('import/alt', { action: 'delete', pos: n }); altRefresh(r.settings); d.close(); toast('Elenco alternativo eliminato'); } catch (e) { reportError(e); }
+      };
+    };
+    $('[data-altsave]', el).onclick = () => {
+      const url = $('[data-url]', el).value.trim();
+      if (!/^https?:\/\/\S+$/i.test(url)) { alertDlg('Salva indirizzo', 'Scrivi prima nel campo «Da Internet» l\'indirizzo dell\'elenco: deve iniziare con http:// o https://'); return; }
+      if (url === App.init.defaultURL) { alertDlg('Salva indirizzo', 'Questo è l\'indirizzo predefinito di IK2ANE: è sempre disponibile con il suo pulsante, non serve salvarlo.'); return; }
+      const free = altList().findIndex(a => !a.url) + 1;
+      const d = openModal(`<div class="dialog mid"><header>Salva fra gli Elenchi Alternativi</header><div class="body">
+        <div class="row"><label class="l">Indirizzo</label><span class="alturl">${esc(url)}</span></div>
+        <div class="row"><label class="l">Etichetta</label><input type="text" data-label maxlength="30" style="flex:1" autofocus placeholder="facoltativa"></div>
+        <p class="note">L'etichetta è facoltativa: solo lettere, cifre e spazi, al massimo 30 caratteri. Se la lasci vuota, nell'elenco comparirà l'indirizzo.</p>
+        <div class="row"><label class="l">Posizione</label><div class="altlist" data-rows>${altRows('altpos', free || 1, true)}</div></div>
+        <div class="altwarn" data-warn style="display:none"><span data-warntext></span>
+          <span class="altwarnbtn"><button class="btn small" data-ow>Sovrascrivi</button><button class="btn small" data-keep>Scegli un'altra posizione</button></span></div>
+        <p class="note">L'indirizzo viene salvato solo se funziona: prima di salvarlo il programma scarica l'elenco e controlla che contenga dei ponti.</p></div>
+        <footer><button class="btn" data-no>Annulla</button><button class="btn primary" data-ok>Salva</button></footer></div>`);
+      const pos = () => +$('input[name=altpos]:checked', d.el).value;
+      const warn = $('[data-warn]', d.el);
+      const hideWarn = () => { warn.style.display = 'none'; $('[data-ok]', d.el).disabled = false; };
+      const save = async (overwrite) => {
+        const label = $('[data-label]', d.el).value.trim();
+        if (!/^[\p{L}\p{M}\p{Nd} ]*$/u.test(label)) { alertDlg('Salva indirizzo', 'L\'etichetta è facoltativa: solo lettere, cifre e spazi, al massimo 30 caratteri. Se la lasci vuota, nell\'elenco comparirà l\'indirizzo.'); return; }
+        const n = pos(), a = altList()[n - 1];
+        if (a.url && !overwrite) {
+          $('[data-warntext]', d.el).textContent = `⚠ La posizione ${n} è già occupata da «${altName(a)}». Salvando qui, l'elenco che c'è adesso verrà sovrascritto: confermi?`;
+          warn.style.display = ''; $('[data-ok]', d.el).disabled = true;
+          return;
+        }
+        try {
+          const r = await api('import/alt', { action: 'save', pos: n, url, label, overwrite: !!overwrite }, { busyText: 'Verifica dell\'indirizzo…' });
+          if (r.occupied) { altRefresh(Object.assign({}, App.init.settings, { altUrls: altList().map((x, i) => i === n - 1 ? r.current : x) })); $('[data-rows]', d.el).innerHTML = altRows('altpos', n, true); bind(); save(false); return; }
+          altRefresh(r.settings); d.close();
+          toast(`Indirizzo salvato nella posizione ${n} degli Elenchi Alternativi (${r.ponti} ponti trovati)`);
+        } catch (e) { reportError(e); }
+      };
+      const bind = () => $$('input[name=altpos]', d.el).forEach(x => x.addEventListener('change', hideWarn));
+      bind();
+      $('[data-no]', d.el).onclick = () => d.close();
+      $('[data-ok]', d.el).onclick = () => save(false);
+      $('[data-ow]', d.el).onclick = () => { hideWarn(); save(true); };
+      $('[data-keep]', d.el).onclick = hideWarn;
+    };
     const opts = () => ({ modello: $('[data-modello]', el).value.trim() || '{LOC}', toneRx: $('[data-tonerx]', el).checked });
     const show = (r) => {
       result = r.result; label = r.label;

@@ -597,3 +597,14 @@ kbd { background: #f3f5f8; border: 1px solid var(--line); border-bottom-width: 2
 :root:lang(zh) { font-family: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; }
 :root:lang(ja) { font-family: "Segoe UI", "Yu Gothic UI", "Meiryo UI", "Meiryo", "Hiragino Sans", "Noto Sans CJK JP", sans-serif; }
 :root:lang(hi) { font-family: "Segoe UI", "Nirmala UI", "Mangal", "Kohinoor Devanagari", "Noto Sans Devanagari", sans-serif; }
+
+/* 4.58: elenchi alternativi dell'archivio dei ponti */
+.altlist { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+.altrow { display: flex; gap: 6px; align-items: baseline; padding: 4px 6px; border: 1px solid var(--line); border-radius: 4px; cursor: pointer; }
+.altrow.empty { color: #777; }
+.altrow .altname, .alturl { overflow-wrap: anywhere; word-break: break-all; min-width: 0; }
+.altwarn { margin: 8px 0; padding: 8px 10px; background: #fff4d6; border: 1px solid #e0b84a; border-radius: 4px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.altwarn .altwarnbtn { display: flex; gap: 6px; margin-left: auto; }
+/* 4.58: firmware della RT-950 Pro scheda per scheda */
+.flbox select { margin-left: 4px; }
+.fwgood { margin: 6px 0; padding: 6px 10px; background: #e8f7e8; border: 1px solid #8cc48c; border-radius: 4px; }

@@ -42,7 +42,9 @@ type wx8Opt struct {
 	scrReset bool   // scrambler e compander azzerati a ogni scrittura (KG-UV8D Plus, KG-UV8E)
 	format   string // per la verifica della mappa
 	ident    func(img []byte) bool
-	// 4.54, KG-WV50 (kgwv50.py di CHIRP): il canale 1 sta nella posizione 0, i
+	// 4.54, KG-WV50 (kgwv50.py di CHIRP): fino alla 4.57 il canale 1 stava nella
+	// posizione 0; dal dicembre 2026 CHIRP lo mette nella posizione 1, come
+	// nella KG-UV8E (4.58: seguito, «idx0» non è più usato da nessun modello); i
 	// nomi sono in GBK e occupano tutti i 12 byte, il bit della larghezza vale
 	// «stretta», si legge a blocchi di 32 byte e si scrive solo la zona
 	// 0x0900-0x7A60 (sopra la radio risponde con un errore), prima di ogni
@@ -190,7 +192,7 @@ func init() {
 		// 4.54: KG-WV50 (palmare con rete 4G; la parte analogica è una KG-UV8E)
 		func() *genModel {
 			g := mk("wx-kgwv50", "KG-WV50", "KGWV50Radio", &wx8Opt{start: 0x78, enc: true, model: "KG-UV8D-A", tBase: 0x2800, tPol: 0x8000,
-				validOff: 0x7670, nameRec: 12, scrReset: true, format: wx8WV50Fmt, idx0: true, gbk: true, nfmBit: true,
+				validOff: 0x7670, nameRec: 12, scrReset: true, format: wx8WV50Fmt, gbk: true, nfmBit: true,
 				block: 32, wrFrom: 0x0900, wrTo: 0x7A60, flushIn: true,
 				ident: func(img []byte) bool { return false }})
 			g.NameMax, g.Charset, g.Fam = 12, "", wv50Fam{}
@@ -303,7 +305,9 @@ func (f wx8Fam) Set(m *genModel, img []byte, i int, c *Chan) error {
 	o := wx8o(m)
 	r, n := f.recs(m, i)
 	if c == nil {
-		r.Fill(img, 0)
+		// dal dicembre 2026 CHIRP cancella il canale con 0xFF, come le radio
+		// di fabbrica (prima con 0x00); il nome resta a 0x00
+		r.Fill(img, 0xFF)
 		img[o.validOff+o.at(i)] = 0
 		n.Fill(img, 0)
 		return nil

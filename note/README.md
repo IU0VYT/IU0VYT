@@ -4,6 +4,7 @@ The notes of every release, in English on the [release page](https://github.com/
 
 | Version | Release | Translations |
 |---|---|---|
+| 4.58.0 | [V.4.58.0](https://github.com/IU0VYT/IU0VYT/releases/tag/V.4.58.0) | [it](4.58.0/it.md) · [fr](4.58.0/fr.md) · [de](4.58.0/de.md) · [es](4.58.0/es.md) · [pt](4.58.0/pt.md) · [ru](4.58.0/ru.md) · [zh](4.58.0/zh.md) · [ja](4.58.0/ja.md) · [ko](4.58.0/ko.md) · [ar](4.58.0/ar.md) · [ms](4.58.0/ms.md) · [hi](4.58.0/hi.md) |
 | 4.57.0 | [V.4.57.0](https://github.com/IU0VYT/IU0VYT/releases/tag/V.4.57.0) | [it](4.57.0/it.md) · [fr](4.57.0/fr.md) · [de](4.57.0/de.md) · [es](4.57.0/es.md) · [pt](4.57.0/pt.md) · [ru](4.57.0/ru.md) · [zh](4.57.0/zh.md) · [ja](4.57.0/ja.md) · [ko](4.57.0/ko.md) · [ar](4.57.0/ar.md) · [ms](4.57.0/ms.md) · [hi](4.57.0/hi.md) |
 | 4.56.0 | [V.4.56.0](https://github.com/IU0VYT/IU0VYT/releases/tag/V.4.56.0) | [it](4.56.0/it.md) · [fr](4.56.0/fr.md) · [de](4.56.0/de.md) · [es](4.56.0/es.md) · [pt](4.56.0/pt.md) · [ru](4.56.0/ru.md) · [zh](4.56.0/zh.md) · [ja](4.56.0/ja.md) · [ko](4.56.0/ko.md) · [ar](4.56.0/ar.md) · [ms](4.56.0/ms.md) · [hi](4.56.0/hi.md) |
 | 4.55.0 | [V.4.55.0](https://github.com/IU0VYT/IU0VYT/releases/tag/V.4.55.0) | [it](4.55.0/it.md) · [fr](4.55.0/fr.md) · [de](4.55.0/de.md) · [es](4.55.0/es.md) · [pt](4.55.0/pt.md) · [ru](4.55.0/ru.md) · [zh](4.55.0/zh.md) · [ja](4.55.0/ja.md) · [ko](4.55.0/ko.md) · [ar](4.55.0/ar.md) · [ms](4.55.0/ms.md) · [hi](4.55.0/hi.md) |

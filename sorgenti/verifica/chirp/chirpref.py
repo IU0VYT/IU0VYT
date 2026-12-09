@@ -88,7 +88,7 @@ def load(cls, path):
     # 4.14: metadati che cambiano la lettura della memoria (Yaesu FT-65: sottotipo)
     if "ft4_subtype" in meta:
         r._metadata["ft4_subtype"] = meta["ft4_subtype"]
-    if r.NEEDS_COMPAT_SERIAL:
+    if getattr(r, "NEEDS_COMPAT_SERIAL", False):  # tolto da CHIRP nel dicembre 2026
         r._mmap = memmap.MemoryMap(data)
     else:
         r._mmap = memmap.MemoryMapBytes(bytes(data))

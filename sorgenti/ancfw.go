@@ -104,6 +104,11 @@ type fwInfo struct {
 	// FfwParts (4.51): il firmware viene da un file .ffw di Ferrite con questo
 	// numero di parti per la memoria esterna
 	FfwParts int `json:"ffwParts,omitempty"`
+	// Flavor (4.58, Radtel RT-950 Pro): di quale firmware si tratta, perché ogni
+	// scheda della radio gestisce il suo: orig (Radtel / Bajeton) | nicfw
+	// (nicFW950) | ferrite | service (firmware di servizio o di prova di
+	// nicsure); vuoto = non riconosciuto
+	Flavor string `json:"flavor,omitempty"`
 }
 
 // ancFamily: radio Bajeton di riferimento di un firmware .anc (vedi fwInfo.Family)
