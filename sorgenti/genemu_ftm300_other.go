@@ -26,6 +26,7 @@ type ftm300Emu struct {
 	model  string
 	f150   bool // FTM-150E: image() mette a 0x7F la somma del file, come fa la lettura
 	writes int
+	recv   bool // la prossima sessione è una ricezione dichiarata (vedi expectRecv)
 }
 
 func (f ftm300Fam) emu(m *genModel, img []byte) genEmu {
@@ -62,7 +63,16 @@ func (e *ftm300Emu) image() []byte {
 
 func (e *ftm300Emu) serve(p Port) error {
 	first := make([]byte, 1)
-	if err := p.ReadFull(context.Background(), first, 400*time.Millisecond); err != nil {
+	// 4.60: chi sa che la radio deve ricevere (expectRecv) le dà più tempo per il
+	// primo byte; con la macchina carica CHIRP partiva dopo i 400 ms e la radio
+	// simulata cominciava a inviare («pacchetto 0x0000 non confermato»)
+	e.mu.Lock()
+	wait := 400 * time.Millisecond
+	if e.recv {
+		wait, e.recv = 15*time.Second, false
+	}
+	e.mu.Unlock()
+	if err := p.ReadFull(context.Background(), first, wait); err != nil {
 		if err != errTimeout {
 			return nil
 		}
@@ -114,4 +124,11 @@ func (e *ftm300Emu) serve(p Port) error {
 		p.Write([]byte{0x06})
 	}
 	return nil
+}
+
+// expectRecv: la prossima sessione sarà una scrittura nella radio (la radio riceve)
+func (e *ftm300Emu) expectRecv(on bool) {
+	e.mu.Lock()
+	e.recv = on
+	e.mu.Unlock()
 }

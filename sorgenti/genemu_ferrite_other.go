@@ -166,7 +166,7 @@ func ferEmuCRC32(b []byte) uint32 {
 }
 
 func (ferFam) emu(m *genModel, img []byte) genEmu {
-	e := &ferEmu{chans: map[int][]byte{}, proto: 3}
+	e := &ferEmu{chans: map[int][]byte{}, proto: 1}
 	f := ferFam{}
 	if f.Match(m, img) {
 		for i := 0; i < ferMaxChan; i++ {
@@ -258,19 +258,19 @@ func (e *ferEmu) serve(p Port) error {
 		e.log = append(e.log, typ)
 		switch typ {
 		case 0x01: // HELLO
-			if len(d) < 9 || d[0] != e.proto {
+			if len(d) < 9 { // la radio vera non guarda il numero mandato dal programma
 				reply(typ, seq, 3, nil)
 				break
 			}
-			ver := "0.9.0-emu"
+			ver := "v0.9.12" // sette caratteri, come nella risposta vista sulla radio di Daniele (01 F0 01 07)
 			out := []byte{e.proto, 240, 1, byte(len(ver))}
 			out = append(out, ver...)
 			// tipo di compilazione, capacità (un byte), disposizione usata, disposizione
-			// in cui sono i dati, generazione degli elenchi (4 byte)
+			// in cui sono i dati, generazione degli elenchi (2 byte)
 			if e.layOwn == 0 {
 				e.layOwn, e.layFnd = 3, 3
 			}
-			out = append(out, 0, 0x02, e.layOwn, e.layFnd, 1, 0, 0, 0)
+			out = append(out, 0, 0x02, e.layOwn, e.layFnd, 1, 0)
 			reply(typ, seq, 0, out)
 		case 0x10: // READ: cosa, indice, posizione, quanti
 			if len(d) < 6 || d[0] != 1 || d[1] != 0 || d[2] != 0 || e.set == nil {

@@ -3,6 +3,23 @@ IU0VYT FLASH - REGISTRO DELLE MODIFICHE
 Copyright (C) 2026 Daniele "IU0VYT" Bonifazi - GNU GPL v3 o successiva
 
 
+4.60.0 (14/12/2026)
+-------------------
+- Radtel RT-950 Pro con Ferrite 0.9.12: corretto l'errore «versione della
+  radio sconosciuta» che compariva a ogni collegamento dalla scheda Ferrite
+  (canali, impostazioni, parti del file .ffw)
+- RT-950 Pro, ripristino della copia intera della memoria: non finisce più
+  con un errore al primo tentativo. Il firmware di servizio non conferma il
+  salvataggio finale: ora il programma rilegge e controlla tutti i blocchi
+  scritti e conclude da solo (funzione delle versioni di prova)
+- RT-950 Pro, passaggi di firmware nelle versioni di prova: firmware
+  originale, nicFW950 e Ferrite in tutti i versi, con procedura guidata
+  passo passo, piccoli tasti «i» che aprono una breve spiegazione e la copia
+  intera della memoria controllata dal programma prima di ogni passaggio che
+  coinvolge Ferrite. Nelle versioni stabili resta il passaggio fra originale
+  e nicFW950
+- Galleria: 812 modelli di 64 marche (762 con canali, 676 con impostazioni).
+
 4.59.0 (09/12/2026)
 -------------------
 - Radtel RT-950 Pro, sostituzione del firmware guidata: nella finestra del

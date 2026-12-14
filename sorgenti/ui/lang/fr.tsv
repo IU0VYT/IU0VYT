@@ -6919,3 +6919,37 @@ ce7db99d	Ce fichier est {0}.
 5cad3102	Procédure guidée : avant de charger le nouveau firmware
 3c5d710c	Après le chargement
 c7c35726	Étapes suivantes
+ade3d8fb	You need the full memory copy made BEFORE installing Ferrite: point the program to it with “Use a copy you already have…” below, at step 2. Without that copy there is no way back from here.
+5e257e9b	First load: put the radio in update mode, at step 1 choose the “Backup & Restore” service firmware (rt950pro_flash_backup_restore.btf) and load it with the start button.
+06aef7b1	With the service firmware running, press “Restore a full memory copy…” and choose the copy: the program checks that it belongs to this radio and puts the memory back as it was.
+f43e1ec9	Second load: put the radio in update mode again, at step 1 choose the destination firmware and start. The stock firmware file is lengthened by the program, to clean a page that Ferrite may have used.
+a8e43eb3	No full memory copy checked by the program: make the full copy, or point to the one you already have.
+32c7f229	The registered full memory copy is no longer valid: make it again or point to another one.
+00541b30	The full copy holds a pending update of the stock firmware: complete it first with the stock firmware, then make the copy again. The switch to Ferrite will not start.
+f8eb9944	Full copy ready. The restore to the radio is still missing: until it succeeds, the destination firmware will not start.
+f99c1fc4	Full copy restored to the radio: you can now load the destination firmware.
+db4e6b62	Full memory copy checked by the program: ready.
+267f13dc	This service firmware does not restart the radio by itself: switch it off and on yourself.
+70796d65	Update: loads a newer version of the same firmware. Channels and settings stay where they are.
+f825765b	Replace: changes the kind of firmware. It is a more delicate operation: follow the steps one at a time and tick each line only after doing it.
+ec850a2e	The full copy is a snapshot of the whole memory of the radio, factory calibration included. It is the only way to bring the radio back exactly as it was: keep it in a safe place.
+408d6ba6	The restore rewrites the memory of the radio with the full copy. The program compares the calibration: if the copy belongs to another radio it stops without writing anything.
+1aabc60a	Ferrite keeps texts, fonts and logo in a part of the radio's memory: this button writes them from the .ffw file. Without them Ferrite works with its fallback texts.
+36f8a1c3	Update mode: with the radio off, hold the two lower side keys and switch it on; the screen shows “Update”. In this mode the radio always accepts a firmware, even after a failed load.
+e05bf923	Explanation
+184798b8	📁 Use a copy you already have…
+e4476e78	this version of Ferrite is not handled by the program yet (link {0}): for now use Ferrite Console
+ca44127f	the full copy file can no longer be found
+eea1f4cd	the full copy file has changed since it was checked
+cde247b8	this stock firmware file has a shape the program does not know: it will not be loaded
+22655825	Reading the current memory: {0} s; blocks to write {1}, already equal {2}
+44502e21	Block 0x{0}: attempt {1} ({2})
+12aad589	Writing {0} blocks: {1} s; blocks that needed more than one attempt: {2}
+d08e9749	No confirmation of the save: service firmware without “save”; final check of the written blocks
+c1bf3140	Final check of the written blocks…
+269fdeb8	Restore completed in {0} s
+f3afd6c8	Copy not registered: {0}
+7cf2d309	The full memory copy is missing: make it with the “Full memory copy” button, or point the program to the one you already have. Without a copy checked by the program this switch will not start.
+3407668a	The registered full memory copy is no longer valid ({0}): make it again or point to another one.
+84a09903	The full copy holds a pending update of the stock firmware: at the next power-on the bootloader would write it over Ferrite. Complete that update first with the stock firmware, then make the full copy again.
+7adb2fad	Before loading this firmware the full memory copy must be restored: load the “Backup & Restore” service firmware, use “Restore a full memory copy” and then come back here (within 24 hours).

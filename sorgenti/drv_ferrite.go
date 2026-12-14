@@ -35,7 +35,7 @@ import (
 )
 
 const (
-	ferProto   = 3 // versione del collegamento che il programma conosce
+	ferProto   = 1 // versione del collegamento (Ferrite dalla 0.8.5 in poi: 1; il 3 delle versioni precedenti non esiste più)
 	ferHead    = 32
 	ferSlot    = 1 + ferChanLen
 	ferImgSize = ferHead + ferMaxChan*ferSlot // immagine delle versioni 4.49 e 4.50: solo i canali
@@ -343,8 +343,12 @@ func ferOpen(ctx context.Context, m *genModel, port string) (*ferSess, error) {
 	}
 	// risposta: protocollo, dati massimi, «si può proseguire», versione (lunghezza
 	// e testo), tipo di compilazione, due byte di capacità, disposizione
-	if len(d) < 4 || d[0] != ferProto {
-		return fail(rErr("versione della radio sconosciuta (% X)", d[:min(len(d), 4)]))
+	if len(d) < 4 {
+		return fail(rErr("risposta inattesa della radio (% X)", d))
+	}
+	if d[0] != ferProto {
+		// 4.60: un numero diverso è una versione di Ferrite che il programma non conosce
+		return fail(rErr("questa versione di Ferrite non è ancora gestita dal programma (collegamento %d): per ora usa Ferrite Console", int(d[0])))
 	}
 	if d[2] != 1 {
 		return fail(rErr("la radio ha rifiutato la modalità di programmazione"))

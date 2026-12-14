@@ -213,8 +213,9 @@ func TestRT950ExpSwitch451(t *testing.T) {
 
 func spiWaitTest(d time.Duration) func() {
 	old := spiWait
-	spiWait = d
-	return func() { spiWait = old }
+	oldW, oldS := spiWriteWait, spiSaveWait
+	spiWait, spiWriteWait, spiSaveWait = d, d, d
+	return func() { spiWait, spiWriteWait, spiSaveWait = old, oldW, oldS }
 }
 
 func ferReplyWaitTest(d time.Duration) func() {
@@ -425,7 +426,7 @@ func ferPartsRun(t *testing.T, e *ferEmu, f *ffwFile, ctx context.Context) (bool
 func TestFerriteParts451(t *testing.T) {
 	c := ffwTestBase()
 	f := &ffwFile{Version: "0.9.0", Build: c.build, BTF: c.btf, Parts: c.parts}
-	e := &ferEmu{chans: map[int][]byte{}, proto: 3, eraseBusy: 3}
+	e := &ferEmu{chans: map[int][]byte{}, proto: 1, eraseBusy: 3}
 	wr, err := ferPartsRun(t, e, f, context.Background())
 	if err != nil || !wr {
 		t.Fatal(err)
@@ -470,19 +471,19 @@ func TestFerritePartsRefusals451(t *testing.T) {
 	c := ffwTestBase()
 	f := &ffwFile{Version: "0.9.0", Build: c.build, BTF: c.btf, Parts: c.parts}
 	// la radio ha i dati in un'altra disposizione: niente scritto
-	e := &ferEmu{chans: map[int][]byte{}, proto: 3, layOwn: 3, layFnd: 2}
+	e := &ferEmu{chans: map[int][]byte{}, proto: 1, layOwn: 3, layFnd: 2}
 	wr, err := ferPartsRun(t, e, f, context.Background())
 	if err == nil || wr || e.chip != nil && e.programs != 0 {
 		t.Fatalf("disposizione diversa: %v", err)
 	}
 	// una parte diretta alla taratura (file costruito a mano, senza passare da ffwParse): rifiutata prima di aprire la porta
 	evil := &ffwFile{Parts: []ffwPart{{"x.bin", 0x00F000, []byte{1, 2, 3}}}}
-	e = &ferEmu{chans: map[int][]byte{}, proto: 3}
+	e = &ferEmu{chans: map[int][]byte{}, proto: 1}
 	if wr, err := ferPartsRun(t, e, evil, context.Background()); err == nil || wr || len(e.log) != 0 {
 		t.Fatalf("parte sulla taratura: %v, richieste % X", err, e.log)
 	}
 	// la radio simulata rifiuta da sola taratura e zona dell'aggiornamento
-	e = &ferEmu{chans: map[int][]byte{}, proto: 3, layOwn: 3, layFnd: 3}
+	e = &ferEmu{chans: map[int][]byte{}, proto: 1, layOwn: 3, layFnd: 3}
 	for _, a := range []uint32{0x00F000, 0x00FFC0, 0x300000, 0x3FF000} {
 		p := make([]byte, 5)
 		binary.LittleEndian.PutUint32(p[1:], a)
@@ -495,12 +496,12 @@ func TestFerritePartsRefusals451(t *testing.T) {
 		}
 	}
 	// un byte arriva sbagliato nella memoria: il CRC riletto lo scopre, nessun segno finale
-	e = &ferEmu{chans: map[int][]byte{}, proto: 3, spoilProgram: 7}
+	e = &ferEmu{chans: map[int][]byte{}, proto: 1, spoilProgram: 7}
 	if _, err = ferPartsRun(t, e, f, context.Background()); err == nil || !strings.Contains(err.Error(), "verifica") || e.stamps != 0 {
 		t.Fatalf("byte sbagliato nella memoria: %v, segni %d", err, e.stamps)
 	}
 	// la radio smette di rispondere a metà: errore, nessun segno finale; poi si ripete e si completa
-	e = &ferEmu{chans: map[int][]byte{}, proto: 3, dropProgram: 5}
+	e = &ferEmu{chans: map[int][]byte{}, proto: 1, dropProgram: 5}
 	old := ferReplyWaitTest(300 * time.Millisecond)
 	_, err = ferPartsRun(t, e, f, context.Background())
 	old()

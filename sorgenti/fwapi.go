@@ -72,11 +72,12 @@ func (a *App) fwHandlers(mux *http.ServeMux, api func(string, func(*http.Request
 	// 4.51, sperimentali (solo nelle versioni di prova): ripristino della copia
 	// intera e parti di Ferrite
 	api("fw/fullrestore/pick", a.apiFwRestorePick)
+	api("fw/fullcopy/pick", a.apiFwCopyPick)
 	api("fw/fullrestore", a.apiFwRestore)
 	api("fw/ferrite/parts", a.apiFwFerriteParts)
 	api("fw/info", func(r *http.Request) (interface{}, error) {
 		return map[string]interface{}{"settings": a.store.Get(), "firmwareDir": a.fwDir(), "backupDir": a.backupDir(),
-			"rt950exp": a.rt950ExpAllowed()}, nil
+			"rt950exp": a.rt950ExpAllowed(), "rt950copy": a.rt950CopyState()}, nil
 	})
 }
 
@@ -475,8 +476,20 @@ func (a *App) apiFwStart(r *http.Request) (interface{}, error) {
 	}
 	// 4.59: RT-950 Pro, i passaggi fra firmware diversi ammessi da una scheda
 	if img.Info.Kind == "bj9000" {
-		if err := rt950SwapCheck(req.Card, img.Info.Flavor, a.rt950ExpAllowed()); err != nil {
+		if err := rt950SwapCheck(req.Card, img.Info.Flavor, a.rt950ExpAllowed(), a.rt950CopyState()); err != nil {
 			return nil, err
+		}
+		// 4.60: da Ferrite al firmware originale, il file viene allungato fino alla pagina 0x080F0000
+		if req.Card == "ferrite" && img.Info.Flavor == "orig" {
+			raw, err := rt950PadStock(img.Raw)
+			if err != nil {
+				return nil, err
+			}
+			if len(raw) != len(img.Raw) {
+				cp := *img
+				cp.Raw = raw
+				img = &cp
+			}
 		}
 	}
 	recovery := req.Mode == "recovery"

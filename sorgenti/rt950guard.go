@@ -1,0 +1,210 @@
+// IU0VYT Flash — canali, ponti e firmware delle radio ricetrasmittenti
+// Copyright (C) 2026 Daniele "IU0VYT" Bonifazi
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Software libero: GNU General Public License versione 3 o successiva, SENZA
+// ALCUNA GARANZIA. Testo della licenza in LICENSE.txt; autori e licenze di terzi
+// in AUTORI_E_LICENZE.txt.
+
+package main
+
+// Radtel RT-950 Pro: protezioni dei passaggi fra firmware (4.60, decisione di
+// Daniele del 14/12/2026). Tutti i passaggi che coinvolgono Ferrite restano
+// SOLO nelle versioni di prova (rt950ExpAllowed) e chiedono:
+//
+//   - una copia intera della memoria CONTROLLATA DAL PROGRAMMA: fatta da
+//     questo programma oppure scelta dall'utente e riconosciuta valida (4 MiB
+//     esatti, non vuota, con la taratura di fabbrica). Il programma ne ricorda
+//     percorso e impronta e la ricontrolla ogni volta; che sia proprio di quella
+//     radio lo dice il confronto della taratura al momento del ripristino;
+//   - verso Ferrite: nella copia non deve esserci un aggiornamento del firmware
+//     originale in sospeso (segno A5 5A a 0x300000: il caricatore lo scriverebbe
+//     sopra Ferrite alla prossima accensione);
+//   - da Ferrite verso un altro firmware: prima il ripristino della copia intera
+//     riuscito con questo programma (nelle ultime 24 ore), poi il firmware. Il
+//     firmware originale viene allungato con FF fino a coprire la pagina
+//     0x080F0000 del microcontrollore, così il caricatore la cancella (il
+//     firmware di Radtel ci tiene una sua parola, che una vecchia immagine di
+//     Ferrite oltre 948 KB può aver coperto). La parola non viene riscritta: la
+//     pagina torna vuota, come su una radio su cui non è mai stata impostata.
+//
+// Fatti presi dalla documentazione pubblica degli autori (formato dei .btf,
+// zona dell'aggiornamento); nessuna riga del loro codice.
+
+import (
+	"bytes"
+	"crypto/sha256"
+	"encoding/hex"
+	"errors"
+	"fmt"
+	"net/http"
+	"os"
+	"time"
+)
+
+const (
+	rt950PendingAt   = 0x300000 // zona dell'aggiornamento ricevuto dal telefono
+	rt950BtfBlock    = 0x400
+	rt950BtfKeyAt    = 0x400
+	rt950BtfEncFrom  = 0x800
+	rt950MarkerEnd   = 0xED800 // posizione nell'immagine della fine della pagina 0x080F0000 (0x080F07FF + 1 - 0x08003000)
+	rt950RestoreLife = 24 * time.Hour
+)
+
+// rt950Copy: la copia intera che il programma ha controllato per ultima
+type rt950Copy struct {
+	Path string `json:"path"`
+	SHA  string `json:"sha256"`
+	When string `json:"when"`           // quando è stata registrata
+	Made bool   `json:"made,omitempty"` // fatta da questo programma (false: scelta dall'utente)
+}
+
+// rt950CopyInfo: stato della copia per la finestra e per i controlli del server
+type rt950CopyInfo struct {
+	Path     string `json:"path"`
+	When     string `json:"when"`
+	Made     bool   `json:"made"`
+	OK       bool   `json:"ok"`       // il file c'è, è integro ed è una copia plausibile
+	Pending  bool   `json:"pending"`  // contiene un aggiornamento dell'originale in sospeso
+	Restored bool   `json:"restored"` // ripristinata nella radio da meno di 24 ore
+	Why      string `json:"why,omitempty"`
+}
+
+// spiPending: la copia contiene un aggiornamento in sospeso? (i due ordini dei byte)
+func spiPending(img []byte) bool {
+	if len(img) < rt950PendingAt+2 {
+		return false
+	}
+	h := img[rt950PendingAt : rt950PendingAt+2]
+	return (h[0] == 0xA5 && h[1] == 0x5A) || (h[0] == 0x5A && h[1] == 0xA5)
+}
+
+// rt950CopyState ricontrolla la copia registrata (nil = nessuna copia registrata)
+func (a *App) rt950CopyState() *rt950CopyInfo {
+	st := a.store.Get()
+	c := st.RT950Copy
+	if c == nil || c.Path == "" {
+		return nil
+	}
+	out := &rt950CopyInfo{Path: c.Path, When: c.When, Made: c.Made}
+	img, err := os.ReadFile(c.Path)
+	if err != nil {
+		out.Why = "il file della copia intera non si trova più"
+		return out
+	}
+	if sum := sha256.Sum256(img); hex.EncodeToString(sum[:]) != c.SHA {
+		out.Why = "il file della copia intera è cambiato dopo il controllo"
+		return out
+	}
+	if err := spiFileCheck(img); err != nil {
+		out.Why = err.Error()
+		return out
+	}
+	out.OK, out.Pending = true, spiPending(img)
+	if t, err := time.Parse(time.RFC3339, st.RT950Restored); err == nil && st.RT950RestoredSHA == c.SHA {
+		d := time.Since(t)
+		out.Restored = d >= 0 && d < rt950RestoreLife
+	}
+	return out
+}
+
+// rt950RememberCopy registra una copia controllata
+func (a *App) rt950RememberCopy(path string, img []byte, made bool) error {
+	if err := spiFileCheck(img); err != nil {
+		return err
+	}
+	sum := sha256.Sum256(img)
+	st := a.store.Get()
+	st.RT950Copy = &rt950Copy{Path: path, SHA: hex.EncodeToString(sum[:]), When: time.Now().Format(time.RFC3339), Made: made}
+	return a.store.SaveSettings(st)
+}
+
+// rt950RememberRestore: il ripristino di questa copia è riuscito adesso
+func (a *App) rt950RememberRestore(path string, img []byte) {
+	sum := sha256.Sum256(img)
+	sha := hex.EncodeToString(sum[:])
+	st := a.store.Get()
+	if st.RT950Copy == nil || st.RT950Copy.SHA != sha {
+		st.RT950Copy = &rt950Copy{Path: path, SHA: sha, When: time.Now().Format(time.RFC3339)}
+	}
+	st.RT950Restored, st.RT950RestoredSHA = time.Now().Format(time.RFC3339), sha
+	_ = a.store.SaveSettings(st)
+}
+
+// apiFwCopyPick: l'utente indica una copia intera già fatta (per esempio prima
+// di installare Ferrite con un'altra versione del programma); niente radio.
+func (a *App) apiFwCopyPick(r *http.Request) (interface{}, error) {
+	if !a.rt950ExpAllowed() {
+		return nil, errRT950Exp
+	}
+	p, err := a.dialog(false, "Scegli la copia intera della memoria",
+		"Copia intera della RT-950 Pro (*.950spi, *.bin)|*.950spi;*.bin|Tutti i file|*.*", a.backupDir(), "")
+	if err != nil {
+		return nil, err
+	}
+	fi, err := os.Stat(p)
+	if err != nil {
+		return nil, fmt.Errorf("impossibile leggere il file: %v", err)
+	}
+	if fi.Size() != spiSize {
+		return nil, fmt.Errorf("il file non è una copia intera della RT-950 Pro: deve essere di %d byte esatti (questo è di %d)", spiSize, fi.Size())
+	}
+	img, err := os.ReadFile(p)
+	if err != nil {
+		return nil, fmt.Errorf("impossibile leggere il file: %v", err)
+	}
+	if err := a.rt950RememberCopy(p, img, false); err != nil {
+		return nil, err
+	}
+	return a.rt950CopyState(), nil
+}
+
+// rt950KeyExpand: la chiave di un .btf estesa a 128 byte (8 righe da 16: nella
+// riga r i primi otto byte ruotati a sinistra di r bit, gli altri otto a destra)
+func rt950KeyExpand(key []byte) []byte {
+	out := make([]byte, 0, 128)
+	for r := uint(0); r < 8; r++ {
+		for i, b := range key[:16] {
+			if i < 8 {
+				out = append(out, b<<r|b>>(8-r))
+			} else {
+				out = append(out, b>>r|b<<(8-r))
+			}
+		}
+	}
+	return out
+}
+
+// rt950BtfXor cifra o decifra (è la stessa operazione) i byte di un .btf da from
+// a to: XOR con la chiave estesa alla posizione nel file, tranne i byte che
+// valgono 00, FF, il byte della chiave o il suo complemento.
+func rt950BtfXor(f, kx []byte, from, to int) {
+	for off := from; off < to; off++ {
+		k, b := kx[off%128], f[off]
+		if b != 0 && b != 0xFF && b != k && b != ^k {
+			f[off] = b ^ k
+		}
+	}
+}
+
+// rt950PadStock allunga un .btf del firmware originale fino a coprire la pagina
+// 0x080F0000: in un .btf l'ultimo blocco da 1 KB è in chiaro e gli altri (dalla
+// posizione 0x800) cifrati, quindi il vecchio ultimo blocco va cifrato e i
+// blocchi aggiunti, tutti a FF, restano uguali (FF non si cifra). Un file che
+// arriva già fin lì torna com'è.
+func rt950PadStock(raw []byte) ([]byte, error) {
+	want := rt950MarkerEnd + rt950BtfBlock // nel file l'immagine comincia 0x400 più avanti (blocco della chiave)
+	if len(raw) >= want {
+		return raw, nil
+	}
+	if len(raw) < rt950BtfEncFrom+2*rt950BtfBlock || len(raw)%rt950BtfBlock != 0 ||
+		!bytes.Equal(raw[0x3E0:0x3EC], []byte("RT-950      ")) {
+		return nil, errors.New("questo file del firmware originale ha una forma che il programma non conosce: non viene caricato")
+	}
+	out := make([]byte, want)
+	for i := range out {
+		out[i] = 0xFF
+	}
+	copy(out, raw)
+	rt950BtfXor(out, rt950KeyExpand(raw[rt950BtfKeyAt:rt950BtfKeyAt+16]), len(raw)-rt950BtfBlock, len(raw))
+	return out, nil
+}

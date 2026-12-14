@@ -75,6 +75,10 @@ func chirpSession(t *testing.T, m *genModel, e genEmu, op, file string) []byte {
 	var rec *recPort
 	var wg sync.WaitGroup
 	wg.Add(1)
+	// 4.60: le radio simulate che decidono il verso dal primo byte (FTM-300, FTM-150, FTM-350) lo sanno prima
+	if d, ok := e.(interface{ expectRecv(bool) }); ok {
+		d.expectRecv(op == "upload")
+	}
 	addr, stop := serveTCP(func(p Port) error {
 		defer wg.Done()
 		rec = &recPort{Port: p}

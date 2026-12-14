@@ -1,6 +1,6 @@
 IU0VYT FLASH - KANÄLE, RELAIS UND FIRMWARE VON FUNKGERÄTEN
 ==========================================================
-Version 4.59.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
+Version 4.60.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
 Sprachen.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
@@ -11,6 +11,20 @@ Dies ist die deutsche Übersetzung von LEGGIMI.txt (das italienische Original is
 maßgebliche Text). Die Neuerungen früherer Versionen stehen im italienischen
 CHANGELOG.txt im Hauptordner (CHANGELOG.txt hier enthält den übersetzten Eintrag
 4.13).
+Neu in 4.60.0:
+- Radtel RT-950 Pro mit Ferrite 0.9.12: Fehler „unbekannte Version des Funkgeräts“
+  behoben, der bei jeder Verbindung von der Ferrite-Karte aus erschien (Kanäle,
+  Einstellungen, Teile der .ffw-Datei)
+- RT-950 Pro, Wiederherstellung der vollständigen Speicherkopie: sie endet nicht mehr
+  beim ersten Versuch mit einem Fehler. Die Service-Firmware bestätigt das
+  abschließende Speichern nicht: Das Programm liest jetzt alle geschriebenen Blöcke
+  zurück, prüft sie und schließt selbst ab (Funktion der Testversionen)
+- RT-950 Pro, Firmware-Wechsel in den Testversionen: Original-Firmware, nicFW950 und
+  Ferrite in allen Richtungen, mit schrittweise geführtem Ablauf, kleinen
+  „i“-Schaltflächen für eine kurze Erklärung und einer vom Programm geprüften
+  vollständigen Speicherkopie vor jedem Wechsel, an dem Ferrite beteiligt ist. In den
+  stabilen Versionen bleibt der Wechsel zwischen Original und nicFW950
+- Galerie: 812 Modelle von 64 Marken (762 mit Kanälen, 676 mit Einstellungen).
 Neu in 4.59.0:
 - Radtel RT-950 Pro, geführter Firmware-Wechsel: im Firmware-Fenster führt «Ersetzen»
   jetzt Schritt für Schritt zwischen Original-Firmware und nicFW950: was vor dem

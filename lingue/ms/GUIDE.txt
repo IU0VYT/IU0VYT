@@ -1,6 +1,6 @@
 IU0VYT FLASH - SALURAN, PENGULANG DAN PERISIAN TEGAR RADIO PEMANCAR-PENERIMA
 ===========================================================================
-Versi 4.59.0 - satu fail boleh laku sahaja, tanpa pemasangan, antara muka dalam 13 bahasa.
+Versi 4.60.0 - satu fail boleh laku sahaja, tanpa pemasangan, antara muka dalam 13 bahasa.
 Pengarang: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Laman web: https://iu0vyt.github.io/IU0VYT/
 Kod sumber dan keluaran: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,20 @@ SEBARANG JAMINAN): lihat LICENSE.txt dan AUTHORS_AND_LICENSES.txt.
 Ini ialah terjemahan bahasa Melayu bagi LEGGIMI.txt (teks asal bahasa Itali ialah teks
 rujukan). Berita versi terdahulu ada dalam CHANGELOG.txt bahasa Itali dalam folder
 utama (CHANGELOG.txt di sini mengandungi entri 4.14 yang diterjemahkan).
+Baharu dalam 4.60.0:
+- Radtel RT-950 Pro dengan Ferrite 0.9.12: membetulkan ralat “versi radio tidak
+  diketahui” yang muncul pada setiap sambungan daripada kad Ferrite (saluran,
+  tetapan, bahagian fail .ffw)
+- RT-950 Pro, pemulihan salinan penuh memori: tidak lagi berakhir dengan ralat
+  pada percubaan pertama. Firmware servis tidak mengesahkan penyimpanan terakhir:
+  kini program membaca semula dan menyemak semua blok yang ditulis lalu
+  menamatkannya sendiri (fungsi versi ujian)
+- RT-950 Pro, pertukaran firmware dalam versi ujian: firmware asal, nicFW950 dan
+  Ferrite ke semua arah, dengan prosedur berpandu langkah demi langkah, butang “i”
+  kecil yang membuka penerangan ringkas dan salinan penuh memori yang disemak oleh
+  program sebelum setiap pertukaran yang melibatkan Ferrite. Versi stabil
+  mengekalkan pertukaran antara firmware asal dan nicFW950
+- Galeri: 812 model daripada 64 jenama (762 dengan saluran, 676 dengan tetapan).
 Baharu dalam 4.59.0:
 - Radtel RT-950 Pro, penggantian perisian tegar berpandu: dalam tetingkap perisian
   tegar, «Ganti» kini membimbing langkah demi langkah antara perisian tegar asal

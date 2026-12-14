@@ -39,7 +39,7 @@ func ferSetOpen(e *ferEmu) func() {
 func TestFerriteSettings451(t *testing.T) {
 	m := genByID["rtl-rt950pro-ferrite"]
 	f := m.Fam.(ferFam)
-	e := &ferEmu{chans: map[int][]byte{}, proto: 3, set: ferSetTestRec(414)}
+	e := &ferEmu{chans: map[int][]byte{}, proto: 1, set: ferSetTestRec(414)}
 	defer ferSetOpen(e)()
 	img, _, err := f.Download(context.Background(), m, "EMU", noProg)
 	if err != nil {
@@ -109,7 +109,7 @@ func TestFerriteSettingsVersions451(t *testing.T) {
 	m := genByID["rtl-rt950pro-ferrite"]
 	f := m.Fam.(ferFam)
 	// record più lungo (versione più nuova del firmware): compaiono anche le voci in coda... ma solo quelle note
-	e := &ferEmu{chans: map[int][]byte{}, proto: 3, set: ferSetTestRec(425)}
+	e := &ferEmu{chans: map[int][]byte{}, proto: 1, set: ferSetTestRec(425)}
 	restore := ferSetOpen(e)
 	defer restore()
 	img, _, err := f.Download(context.Background(), m, "EMU", noProg)
@@ -129,7 +129,7 @@ func TestFerriteSettingsVersions451(t *testing.T) {
 		t.Fatalf("versione diversa: %v, nota %q, record scritti %d, canali %d", err, note, e.setWrite, len(e.chans))
 	}
 	// radio che non dà il record: l'immagine resta senza impostazioni e la tabella non compare
-	e2 := &ferEmu{chans: map[int][]byte{}, proto: 3}
+	e2 := &ferEmu{chans: map[int][]byte{}, proto: 1}
 	restore()
 	defer ferSetOpen(e2)()
 	img2, _, err := f.Download(context.Background(), m, "EMU", noProg)

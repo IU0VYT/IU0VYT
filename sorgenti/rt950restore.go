@@ -92,7 +92,7 @@ func spiWriteBlock(s *rawSess, addr int, data []byte) error {
 		return err
 	}
 	b := make([]byte, 2)
-	if err := s.p.ReadFull(s.ctx, b, spiWait); err != nil {
+	if err := s.p.ReadFull(s.ctx, b, spiWriteWait); err != nil {
 		return errTimeout
 	}
 	if b[0] != 0xAA || b[1] != 0x20 {
@@ -105,12 +105,28 @@ type spiRestoreRes struct {
 	Written int    `json:"written"` // blocchi scritti
 	Same    int    `json:"same"`    // blocchi già uguali
 	Before  string `json:"before"`  // copia della memoria fatta prima di scrivere
+	NoSave  bool   `json:"noSave"`  // il firmware di servizio non ha «salva» e «riavvia»: la radio va spenta e riaccesa a mano
+	Retries int    `json:"retries"` // blocchi che hanno avuto bisogno di più di un tentativo
 }
+
+// Attese della scrittura (variabili solo per le prove). 4.60: dieci secondi come
+// nella pagina dell'autore (erano cinque: un'attesa più lunga non toglie niente).
+var (
+	spiWriteWait = 10 * time.Second
+	spiSaveWait  = 10 * time.Second
+)
 
 // spiRestore riporta nella radio la copia img. save riceve la memoria letta
 // dalla radio prima di qualunque scrittura e deve salvarla (se fallisce non si
 // scrive niente). force: prosegui anche se la taratura è diversa.
 func spiRestore(ctx context.Context, port string, img []byte, force bool, save func([]byte) (string, error), writing func(), prog Progress) (*spiRestoreRes, error) {
+	return spiRestoreLog(ctx, port, img, force, save, writing, prog, func(string, ...interface{}) {})
+}
+
+// spiRestoreLog: come spiRestore, con il registro dei tempi e dei tentativi
+// (4.60: serve per avere misure dalle prove sulla radio vera).
+func spiRestoreLog(ctx context.Context, port string, img []byte, force bool, save func([]byte) (string, error), writing func(), prog Progress, logf func(string, ...interface{})) (*spiRestoreRes, error) {
+	t0 := time.Now()
 	if err := spiFileCheck(img); err != nil {
 		return nil, err
 	}
@@ -154,6 +170,7 @@ func spiRestore(ctx context.Context, port string, img []byte, force bool, save f
 			todo = append(todo, a)
 		}
 	}
+	logf("Lettura della memoria attuale: %d s; blocchi da scrivere %d, già uguali %d", int(time.Since(t0).Seconds()), len(todo), res.Same)
 	if len(todo) == 0 {
 		prog(spiSize, spiSize, "La radio contiene già questa copia")
 		return res, nil
@@ -167,11 +184,18 @@ func spiRestore(ctx context.Context, port string, img []byte, force bool, save f
 	fail := func(addr int, err error) (*spiRestoreRes, error) {
 		return res, fmt.Errorf("ripristino interrotto al blocco 0x%06X (%v). La radio ha ancora il firmware di servizio: lasciala accesa e ripeti il ripristino. La memoria di prima è salvata in %s", addr, err, res.Before)
 	}
+	t1 := time.Now()
 	for k, a := range todo {
 		prog(spiSize/2+(k*spiSize/2)/len(todo), spiSize, "Scrittura e verifica…")
 		var last error
 		ok := false
 		for try := 0; try < spiWriteTries && !ok; try++ {
+			if try == 1 {
+				res.Retries++
+			}
+			if try > 0 {
+				logf("Blocco 0x%06X: tentativo %d (%v)", a, try+1, last)
+			}
 			if last = spiWriteBlock(s, a, img[a:a+spiBlock]); last != nil {
 				_ = s.p.Purge()
 				continue
@@ -193,15 +217,35 @@ func spiRestore(ctx context.Context, port string, img []byte, force bool, save f
 		}
 		res.Written++
 	}
-	// 4. salva; il riavvio non ha conferma
+	logf("Scrittura di %d blocchi: %d s; blocchi con più di un tentativo: %d", len(todo), int(time.Since(t1).Seconds()), res.Retries)
+	// 4. salva; il riavvio non ha conferma.
+	// 4.60: il firmware di servizio pubblico (deposito dell'autore, 25/10/2026) non
+	// ha i comandi «salva» e «riavvia»: scrive ogni blocco subito e a 48 non
+	// risponde. Con la 4.59 questo era un errore a scrittura già finita (il secondo
+	// tentativo non trovava più niente da scrivere e riusciva). Ora il silenzio non
+	// è un errore SE tutti i blocchi scritti, riletti un'altra volta, sono giusti.
 	if err := s.send([]byte{0xAA, 0x48}); err != nil {
 		return fail(spiSize, err)
 	}
-	b := make([]byte, 2)
-	if err := s.p.ReadFull(s.ctx, b, spiWait); err != nil || b[0] != 0xAA || b[1] != 0x48 {
+	if b := readUpTo(s.ctx, s.p, 2, spiSaveWait); len(b) == 0 {
+		res.NoSave = true
+		logf("Nessuna conferma del salvataggio: firmware di servizio senza «salva»; controllo finale dei blocchi scritti")
+		_ = s.p.Purge()
+		for k, a := range todo {
+			prog(spiSize/2+(k*spiSize/2)/len(todo), spiSize, "Controllo finale dei blocchi scritti…")
+			back, err := spiReadBlock(s, a)
+			if err != nil {
+				return fail(a, err)
+			}
+			if !bytes.Equal(back, img[a:a+spiBlock]) {
+				return fail(a, rErr("verifica dopo la scrittura non riuscita"))
+			}
+		}
+	} else if len(b) != 2 || b[0] != 0xAA || b[1] != 0x48 {
 		return fail(spiSize, rErr("la radio non ha confermato il salvataggio"))
 	}
 	_ = s.send([]byte{0xAA, 0x50})
+	logf("Ripristino completato in %d s", int(time.Since(t0).Seconds()))
 	prog(spiSize, spiSize, "Ripristino completato")
 	return res, nil
 }
@@ -275,18 +319,19 @@ func (a *App) apiFwRestore(r *http.Request) (interface{}, error) {
 	}
 	return a.startJob("fullrestore", true, func(ctx context.Context, j *cableJob) (interface{}, error) {
 		j.set("Lettura della radio", true)
-		res, err := spiRestore(ctx, req.Port, img, force,
+		res, err := spiRestoreLog(ctx, req.Port, img, force,
 			func(now []byte) (string, error) { return spiSave(a.backupDir(), now, time.Now()) },
 			func() {
 				j.set("Scrittura nella radio: non spegnere e non scollegare", false)
 				j.logf("Scrittura dei blocchi diversi, ognuno riletto e confrontato")
-			}, j.prog)
+			}, j.prog, j.logf)
 		if res != nil && res.Before != "" {
 			j.logf("Memoria di prima salvata in %s", res.Before)
 		}
 		if err != nil {
 			return nil, err
 		}
+		a.rt950RememberRestore(req.Path, img) // 4.60: da qui si può caricare il firmware di arrivo
 		return map[string]interface{}{"fullRestore": res}, nil
 	})
 }

@@ -91,7 +91,7 @@ const Firmware = {
       return [...seen].map(([id, name]) => ({ id, name }));
     };
     const bfModels = fwModels('bf');
-    let fw = null, running = false, timer = null, identified = null, settings = {}, rt950exp = false;
+    let fw = null, running = false, timer = null, identified = null, settings = {}, rt950exp = false, rt950copy = null;
     // 4.58: Radtel RT-950 Pro, ogni scheda gestisce il proprio firmware (originale, nicFW950, Ferrite):
     // lo aggiorna (stesso firmware) o lo sostituisce con uno degli altri due
     const FL = {
@@ -102,7 +102,8 @@ const Firmware = {
     // 4.59: quali sostituzioni si possono fare da una scheda (studio del 09/12/2026, stesse regole di
     // rt950SwapCheck sul server). Originale <-> nicFW950: sempre, con la procedura guidata qui sotto.
     // Verso Ferrite: solo nelle versioni di prova (servono funzioni ancora sperimentali). Da Ferrite: mai.
-    const flAllowed = (from, to) => from !== to && from !== 'ferrite' && (to !== 'ferrite' || rt950exp);
+    // 4.60: nelle versioni di prova tutti i passaggi (anche da Ferrite), con la copia intera controllata dal programma
+    const flAllowed = (from, to) => from !== to && (rt950exp || (from !== 'ferrite' && to !== 'ferrite'));
     const flTargets = () => Object.keys(FL).filter(k => flAllowed(cardFlavor, k));
     const FLS = {
       save: 'Salva canali e impostazioni: chiudi questa finestra, leggi la radio da questa scheda e salva il file. Canali e impostazioni non passano da un firmware all\'altro: dopo la sostituzione si riscrivono dalla scheda del nuovo firmware.',
@@ -119,9 +120,42 @@ const Firmware = {
       aCard: 'Apri la scheda del nuovo firmware, leggi la radio e riscrivi i canali salvati al primo passo: con «Converti» si portano da una scheda all\'altra.',
       noSwapFerrite: 'Da questa scheda Ferrite si può solo aggiornare: per tornare al firmware di Radtel o passare a nicFW950 serve il ripristino della copia intera della memoria, che il programma non fa ancora in modo provato. Per farlo usa la funzione «Back to stock» del programma Ferrite Console dell\'autore.',
       noToFerrite: 'Il passaggio a Ferrite non è offerto da qui: richiede funzioni ancora di prova, presenti solo nelle versioni di prova del programma. Per installare Ferrite usa il programma Ferrite Console dell\'autore.',
+      fCopy: 'Serve la copia intera della memoria fatta PRIMA di installare Ferrite: indicala al programma con «Usa una copia già fatta…» qui sotto, al passo 2. Senza quella copia da qui non si torna indietro.',
+      fService: 'Primo caricamento: metti la radio in modalità di aggiornamento, al passo 1 scegli il firmware di servizio «Backup & Restore» (rt950pro_flash_backup_restore.btf) e caricalo con il pulsante di avvio.',
+      fRestore: 'Con il firmware di servizio acceso premi «Ripristina una copia intera della memoria…» e scegli la copia: il programma controlla che sia di questa radio e riporta la memoria com\'era.',
+      fLoad: 'Secondo caricamento: rimetti la radio in modalità di aggiornamento, al passo 1 scegli il firmware di arrivo e avvia. Il file del firmware originale viene allungato dal programma, per ripulire una pagina che Ferrite può aver usato.',
+      cNone: 'Nessuna copia intera controllata dal programma: fai la copia intera oppure indica quella che hai già.',
+      cBad: 'La copia intera registrata non è più valida: falla di nuovo o indicane un\'altra.',
+      cPending: 'Nella copia intera c\'è un aggiornamento del firmware originale in sospeso: completalo prima con il firmware originale, poi rifai la copia. Verso Ferrite non si parte.',
+      cNeedRestore: 'Copia intera pronta. Manca il ripristino nella radio: finché non è riuscito, il firmware di arrivo non parte.',
+      cRestored: 'Copia intera ripristinata nella radio: ora puoi caricare il firmware di arrivo.',
+      cOk: 'Copia intera controllata dal programma: pronta.',
+      noReboot: 'Questo firmware di servizio non riavvia la radio da solo: spegnila e riaccendila tu.',
       untested: 'Questa procedura segue le indicazioni degli autori dei firmware, ma con questo programma non è ancora stata provata su una radio vera.',
     };
+    // 4.60: piccole spiegazioni (tasto «i») per chi non è esperto
+    const FLI = {
+      update: 'Aggiorna: carica una versione più nuova dello stesso firmware. Canali e impostazioni restano dove sono.',
+      replace: 'Sostituisci: cambia il tipo di firmware. È un\'operazione più delicata: segui i passi uno alla volta e spunta ogni riga solo dopo averla fatta.',
+      copy: 'La copia intera è la fotografia di tutta la memoria della radio, taratura di fabbrica compresa. È l\'unico modo per riportare la radio esattamente com\'era: conservala in un posto sicuro.',
+      restore: 'Il ripristino riscrive la memoria della radio con la copia intera. Il programma confronta la taratura: se la copia è di un\'altra radio si ferma senza scrivere niente.',
+      parts: 'Ferrite tiene testi, caratteri e logo in una parte della memoria della radio: questo pulsante li scrive dal file .ffw. Senza, Ferrite funziona con i testi di riserva.',
+      bootmode: 'Modalità di aggiornamento: radio spenta, tieni premuti i due tasti laterali in basso e accendila; sullo schermo compare «Update». In questa modalità la radio accetta sempre un firmware, anche dopo un caricamento non riuscito.',
+    };
+    const ib = k => ` <button type="button" class="ibtn" data-i="${k}" title="Spiegazione">i</button>`;
+    const FLSI = new Map([[FLS.fService, 'bootmode'], [FLS.fLoad, 'bootmode'], [FLS.power, 'bootmode'], [FLS.copy, 'copy'], [FLS.copyMust, 'copy'], [FLS.fCopy, 'copy'], [FLS.fRestore, 'restore'], [FLS.aParts, 'parts']]);
+    // la copia intera rispetto al passaggio scelto: si può partire?
+    const flCopyGate = (from, to) => {
+      if (from === to || (from !== 'ferrite' && to !== 'ferrite')) return { ok: true, text: '' };
+      const c = rt950copy;
+      if (!c) return { ok: false, text: FLS.cNone };
+      if (!c.ok) return { ok: false, text: FLS.cBad };
+      if (to === 'ferrite' && c.pending) return { ok: false, text: FLS.cPending };
+      if (from === 'ferrite') return c.restored ? { ok: true, text: FLS.cRestored } : { ok: false, text: FLS.cNeedRestore };
+      return { ok: true, text: FLS.cOk };
+    };
     const flSteps = (from, to) => {
+      if (from === 'ferrite') return { before: [FLS.save, FLS.fCopy].concat(to === 'orig' ? [FLS.stock] : [], [FLS.power, FLS.fService, FLS.fRestore, FLS.fLoad]), after: to === 'nicfw' ? [FLS.aOff, FLS.aNicReset, FLS.aCard, FLS.aNicCal] : [FLS.aOff, FLS.aCard] };
       if (to === 'ferrite') return { before: [FLS.save, FLS.copyMust, FLS.stock, FLS.pending, FLS.power], after: [FLS.aOff, FLS.aParts, FLS.aCard] };
       if (to === 'nicfw') return { before: [FLS.save, FLS.copy, FLS.stock, FLS.power], after: [FLS.aOff, FLS.aNicReset, FLS.aCard, FLS.aNicCal] };
       return { before: [FLS.save, FLS.copy, FLS.power], after: [FLS.aOff, FLS.aOrigData, FLS.aCard] };
@@ -134,6 +168,8 @@ const Firmware = {
     const flCheck = () => {
       if (!cardFlavor || !fw || fw.kind !== 'bj9000' || !fw.valid) return { ok: true, html: '' };
       const w = flWanted(), f = fw.flavor || '';
+      const gate = flMode() === 'replace' && f === w ? flCopyGate(cardFlavor, w) : { ok: true, text: '' };
+      if (f === w && !gate.ok) return { ok: false, html: `<div class="fwbad">✖ ${esc(gate.text)}</div>` };
       if (f === w) return { ok: true, html: `<div class="fwgood">✔ ${flMode() === 'update' ? `Il file è ${FL[w].name}: va bene per aggiornare il firmware di questa scheda.` : `Il file è ${FL[w].name}: va bene per la sostituzione che hai scelto.`}</div>` };
       if (f === 'service') return { ok: true, html: '<div class="note">ℹ Firmware di servizio o di prova di nicsure: non è un firmware per l\'uso normale. Dopo averlo usato, carica di nuovo il firmware della radio.</div>' };
       if (!f) return { ok: true, html: `<div class="fwbad">⚠ Il programma non riconosce di quale firmware si tratta: controlla tu che sia ${FL[w].name} prima di avviare.</div>` };
@@ -146,9 +182,9 @@ const Firmware = {
       <div data-setup>
         ${cardFlavor ? `<div data-flavor class="fwbox flbox"><b>Radtel RT-950 Pro — scheda con ${esc(FL[cardFlavor].name)}.</b> Da qui gestisci il firmware di questa scheda:
           <div class="radiolist" style="margin-top:6px"><div>
-            <label><input type="radio" name="flmode" value="update" checked> <b>Aggiorna</b> — carica una versione più recente dello stesso firmware (${esc(FL[cardFlavor].name)})</label>
+            <label><input type="radio" name="flmode" value="update" checked> <b>Aggiorna</b> — carica una versione più recente dello stesso firmware (${esc(FL[cardFlavor].name)})</label>${ib('update')}<br>
             <label><input type="radio" name="flmode" value="replace"> <b>Sostituisci</b> — metti nella radio un altro firmware:
-              <select data-fltarget></select></label></div></div>
+              <select data-fltarget></select></label>${ib('replace')}</div></div>
           <div class="note" data-flhint style="margin-top:6px"></div>
           <div data-flsteps class="flsteps" style="display:none"></div></div>` : ''}
         <h4 class="fwh"><span class="num">1</span> Firmware</h4>
@@ -174,11 +210,13 @@ const Firmware = {
             <button class="btn" data-refresh title="Cerca di nuovo le porte">🔄 Aggiorna</button></div>
           <div data-fullcopy class="fwbox" style="display:none"><b>Radtel RT-950 Pro: copia intera della memoria.</b>
             Salva in un file tutta la memoria della radio (4 MiB), taratura compresa: serve per tornare al firmware di Radtel dopo aver provato un firmware non originale. Non scrive niente nella radio.
-            <div style="margin-top:6px"><button class="btn" data-fcbtn disabled>💾 Copia intera della memoria (4 MiB)…</button></div>
+            <div style="margin-top:6px"><button class="btn" data-fcbtn disabled>💾 Copia intera della memoria (4 MiB)…</button>${ib('copy')}</div>
             <div data-rt950exp style="display:none;margin-top:8px;border-top:1px dashed #b60;padding-top:6px"><b>⚠ Funzioni sperimentali (solo nelle versioni di prova): non ancora provate su una radio vera.</b>
               Scrivono direttamente nella memoria della radio: usale solo se sai che cosa stai facendo.
-              <div style="margin-top:6px"><button class="btn" data-frbtn disabled>♻ Ripristina una copia intera della memoria…</button>
-                <button class="btn" data-fpbtn disabled>🧩 Ferrite: scrivi le parti del file .ffw…</button></div></div></div>
+              <div style="margin-top:6px"><button class="btn" data-frbtn disabled>♻ Ripristina una copia intera della memoria…</button>${ib('restore')}
+                <button class="btn" data-fpbtn disabled>🧩 Ferrite: scrivi le parti del file .ffw…</button><span data-fpi>${ib('parts')}</span>
+                <button class="btn" data-cpbtn>📁 Usa una copia già fatta…</button></div>
+              <div class="note" style="margin-top:6px"><span data-cpstat></span> <span data-cppath></span></div></div></div>
         </div>
         <div data-panel="anc" style="display:none">
           <div class="row radiolist"><label class="l">Stato della radio</label><div>
@@ -429,14 +467,15 @@ const Firmware = {
           else {
             const st = flSteps(cardFlavor, w);
             box.innerHTML = '<b>Procedura guidata: prima di caricare il nuovo firmware</b>' +
-              '<ol>' + st.before.map(t => `<li><label><input type="checkbox" data-flstep> ${esc(t)}</label></li>`).join('') + '</ol>' +
+              '<ol>' + st.before.map(t => `<li><label><input type="checkbox" data-flstep> ${esc(t)}</label>${FLSI.has(t) ? ib(FLSI.get(t)) : ''}</li>`).join('') + '</ol>' +
               '<b>Dopo il caricamento</b><ol>' + st.after.map(t => `<li>${esc(t)}</li>`).join('') + '</ol>' +
               `<div class="note">${esc(FLS.untested)}</div>`;
             $$('[data-flstep]', box).forEach(x => x.addEventListener('change', refresh));
           }
           box.style.display = key ? '' : 'none';
         }
-        stepsOk = $$('[data-flstep]', box).every(x => x.checked);
+        // 4.60: il firmware di servizio si carica durante la procedura, prima che le righe siano tutte spuntate
+        stepsOk = (fw && fw.flavor === 'service') || $$('[data-flstep]', box).every(x => x.checked);
         $$('[data-flstep]', box).forEach(x => { x.disabled = running; });
         $('[data-fltarget]', el).disabled = flMode() !== 'replace' || running;
         $('[data-flhint]', el).textContent = flMode() === 'update'
@@ -456,6 +495,11 @@ const Firmware = {
       $('[data-fpbtn]', el).disabled = !sel.value || running || !(fw && fw.ffwParts);
       // 4.58: le parti del file .ffw solo dove c'entra Ferrite (la sua scheda, o il passaggio a Ferrite)
       $('[data-fpbtn]', el).style.display = cardFlavor && flWanted() !== 'ferrite' ? 'none' : '';
+      $('[data-fpi]', el).style.display = $('[data-fpbtn]', el).style.display;
+      // 4.60: stato della copia intera controllata dal programma
+      $('[data-cpbtn]', el).disabled = running;
+      $('[data-cpstat]', el).textContent = !rt950copy ? FLS.cNone : !rt950copy.ok ? FLS.cBad : rt950copy.pending && cardFlavor !== 'ferrite' ? FLS.cPending : rt950copy.restored ? FLS.cRestored : FLS.cOk;
+      $('[data-cppath]', el).textContent = rt950copy ? rt950copy.path : '';
     };
     $$('input,select', el).forEach(x => x.addEventListener('change', refresh));
     // cambiando porta l'esito dell'identificazione precedente non vale più
@@ -510,11 +554,14 @@ const Firmware = {
     };
     $('[data-url]', el).addEventListener('keydown', e => { if (e.key === 'Enter') $('[data-down]', el).click(); });
 
+    const loadInfo = async () => {
+      try { const i = await api('fw/info', {}, { quiet: true }); rt950exp = !!i.rt950exp; rt950copy = i.rt950copy || null; } catch (e) { rt950exp = false; rt950copy = null; }
+    };
     const loadPorts = async () => {
       const r = await api('cable/ports', {}, { quiet: true });
       settings = r.settings || {};
       // 4.51: le funzioni sperimentali della RT-950 Pro compaiono solo in una versione di prova
-      try { rt950exp = !!(await api('fw/info', {}, { quiet: true })).rt950exp; } catch (e) { rt950exp = false; }
+      await loadInfo();
       refresh(); // 4.59: le destinazioni di «Sostituisci» dipendono da questa risposta
       const cur = sel.value || (kind() === 'anc' ? settings.bajPort : kind() === 'rh5' ? settings.k67Port || settings.genPort : settings.genPort) || settings.bajPort;
       sel.innerHTML = r.ports.map(p => `<option value="${esc(p.name)}">${esc(portLabel(p))}</option>`).join('');
@@ -600,7 +647,9 @@ const Firmware = {
         $('[data-bar]', el).style.width = '100%';
         $('[data-phase]', el).textContent = 'Ripristino completato';
         fin.innerHTML = '✅ <b>Copia intera riportata nella radio.</b> ' + esc('Blocchi scritti e verificati: ' + fr.written + '; già uguali: ' + fr.same + '.') +
-          '<br><span class="note">' + esc('La memoria che c\'era prima è salvata in: ' + fr.before) + '<br>Ora carica di nuovo nella radio il firmware normale.</span>';
+          '<br><span class="note">' + esc('La memoria che c\'era prima è salvata in: ' + fr.before) + '<br>Ora carica di nuovo nella radio il firmware normale.</span>' +
+          (fr.noSave ? '<br><b>' + esc(FLS.noReboot) + '</b>' : '');
+        loadInfo().then(refresh);
       } else if (ok && st.result && st.result.ferriteParts) {
         // 4.51 (sperimentale): parti di Ferrite nella memoria esterna
         $('[data-bar]', el).style.width = '100%';
@@ -612,6 +661,7 @@ const Firmware = {
         $('[data-phase]', el).textContent = 'Copia completata';
         fin.innerHTML = '✅ <b>Copia intera della memoria salvata.</b> ' + esc('File: ' + st.result.fullCopy) +
           '<br><span class="note">Conserva questo file: è la copia di questa radio e non va usata su un\'altra. Ora carica di nuovo nella radio il firmware normale.</span>';
+        loadInfo().then(refresh);
       } else if (ok) {
         $('[data-bar]', el).style.width = '100%';
         $('[data-phase]', el).textContent = 'Aggiornamento completato';
@@ -768,6 +818,22 @@ const Firmware = {
         refresh();
         reportError(e);
       }
+    };
+    // 4.60: tasto «i»: apre e chiude una breve spiegazione sotto la riga
+    el.addEventListener('click', ev => {
+      const b = ev.target.closest && ev.target.closest('[data-i]');
+      if (!b) return;
+      ev.preventDefault();
+      const host = b.closest('li') || b.parentElement, old = $('.ibanner', host);
+      if (old) { old.remove(); return; }
+      const d = document.createElement('div');
+      d.className = 'ibanner';
+      d.textContent = FLI[b.dataset.i] || '';
+      host.appendChild(d);
+    });
+    $('[data-cpbtn]', el).onclick = async () => {
+      if (running) return;
+      try { rt950copy = await api('fw/fullcopy/pick', {}, { quiet: true }); refresh(); } catch (e) { reportError(e); }
     };
     $('[data-frbtn]', el).onclick = async () => {
       if (running || !sel.value) return;

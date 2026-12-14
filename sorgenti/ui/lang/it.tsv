@@ -669,7 +669,25 @@ dd70a74b	Quando Ferrite è partito, scrivi le parti del file .ffw con il pulsant
 251608f6	Apri la scheda del nuovo firmware, leggi la radio e riscrivi i canali salvati al primo passo: con «Converti» si portano da una scheda all'altra.
 db9cd04f	Da questa scheda Ferrite si può solo aggiornare: per tornare al firmware di Radtel o passare a nicFW950 serve il ripristino della copia intera della memoria, che il programma non fa ancora in modo provato. Per farlo usa la funzione «Back to stock» del programma Ferrite Console dell'autore.
 19f61a68	Il passaggio a Ferrite non è offerto da qui: richiede funzioni ancora di prova, presenti solo nelle versioni di prova del programma. Per installare Ferrite usa il programma Ferrite Console dell'autore.
+ade3d8fb	Serve la copia intera della memoria fatta PRIMA di installare Ferrite: indicala al programma con «Usa una copia già fatta…» qui sotto, al passo 2. Senza quella copia da qui non si torna indietro.
+5e257e9b	Primo caricamento: metti la radio in modalità di aggiornamento, al passo 1 scegli il firmware di servizio «Backup & Restore» (rt950pro_flash_backup_restore.btf) e caricalo con il pulsante di avvio.
+06aef7b1	Con il firmware di servizio acceso premi «Ripristina una copia intera della memoria…» e scegli la copia: il programma controlla che sia di questa radio e riporta la memoria com'era.
+f43e1ec9	Secondo caricamento: rimetti la radio in modalità di aggiornamento, al passo 1 scegli il firmware di arrivo e avvia. Il file del firmware originale viene allungato dal programma, per ripulire una pagina che Ferrite può aver usato.
+a8e43eb3	Nessuna copia intera controllata dal programma: fai la copia intera oppure indica quella che hai già.
+32c7f229	La copia intera registrata non è più valida: falla di nuovo o indicane un'altra.
+00541b30	Nella copia intera c'è un aggiornamento del firmware originale in sospeso: completalo prima con il firmware originale, poi rifai la copia. Verso Ferrite non si parte.
+f8eb9944	Copia intera pronta. Manca il ripristino nella radio: finché non è riuscito, il firmware di arrivo non parte.
+f99c1fc4	Copia intera ripristinata nella radio: ora puoi caricare il firmware di arrivo.
+db4e6b62	Copia intera controllata dal programma: pronta.
+267f13dc	Questo firmware di servizio non riavvia la radio da solo: spegnila e riaccendila tu.
 56f85d28	Questa procedura segue le indicazioni degli autori dei firmware, ma con questo programma non è ancora stata provata su una radio vera.
+70796d65	Aggiorna: carica una versione più nuova dello stesso firmware. Canali e impostazioni restano dove sono.
+f825765b	Sostituisci: cambia il tipo di firmware. È un'operazione più delicata: segui i passi uno alla volta e spunta ogni riga solo dopo averla fatta.
+ec850a2e	La copia intera è la fotografia di tutta la memoria della radio, taratura di fabbrica compresa. È l'unico modo per riportare la radio esattamente com'era: conservala in un posto sicuro.
+408d6ba6	Il ripristino riscrive la memoria della radio con la copia intera. Il programma confronta la taratura: se la copia è di un'altra radio si ferma senza scrivere niente.
+1aabc60a	Ferrite tiene testi, caratteri e logo in una parte della memoria della radio: questo pulsante li scrive dal file .ffw. Senza, Ferrite funziona con i testi di riserva.
+36f8a1c3	Modalità di aggiornamento: radio spenta, tieni premuti i due tasti laterali in basso e accendila; sullo schermo compare «Update». In questa modalità la radio accetta sempre un firmware, anche dopo un caricamento non riuscito.
+e05bf923	Spiegazione
 a813633e	Il file è {0}: va bene per aggiornare il firmware di questa scheda.
 275efd88	Il file è {0}: va bene per la sostituzione che hai scelto.
 0c98169d	ℹ Firmware di servizio o di prova di nicsure: non è un firmware per l'uso normale. Dopo averlo usato, carica di nuovo il firmware della radio.
@@ -708,6 +726,7 @@ bb031a0f	della Retevis RT85 (RT85-Firmware-V1.53.hex)
 f23d9db0	Scrivono direttamente nella memoria della radio: usale solo se sai che cosa stai facendo.
 0600e6e7	♻ Ripristina una copia intera della memoria…
 ff72261e	🧩 Ferrite: scrivi le parti del file .ffw…
+184798b8	📁 Usa una copia già fatta…
 2ff01ba1	Stato della radio
 d3ee40ff	Funziona normalmente
 ff7f6c0e	— viene identificata e portata in modalità aggiornamento
@@ -3193,7 +3212,7 @@ e9b98dce	Radtel RT-950 Pro (firmware Ferrite)
 e81f6d3a	Radtel RT-950 Pro con il firmware libero Ferrite: 4000 canali con nomi fino a 16 caratteri. Cavo di programmazione della radio, 115200 baud, radio accesa. Sperimentale: non ancora provato su una radio vera; prima leggi la radio e conserva la copia. Il programma consegna i canali alla radio, che li controlla e li salva lei: taratura e zone non vengono mai scritte; le impostazioni si leggono e, se le cambi, le controlla e le applica la radio; prima di scrivere il programma rilegge la radio e manda solo i canali cambiati.
 cb8d52a4	canale {0}: valori che la radio non accetta
 665b771a	la radio ha rifiutato la scrittura ({0})
-23a23be9	versione della radio sconosciuta ({0})
+e4476e78	questa versione di Ferrite non è ancora gestita dal programma (collegamento {0}): per ora usa Ferrite Console
 7ad0e453	Le impostazioni non sono state scritte: il firmware della radio è di una versione diversa da quella del file. Leggi la radio e modificale di nuovo.
 7d04058b	la radio non ha confermato la scrittura
 9cece778	0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ +-/?()?_
@@ -3694,6 +3713,7 @@ adf62e1b	la memoria della radio è piena
 fb5fd5d7	Canali senza nome. {0}Blocco del canale occupato e «beat shift» si conservano; la segnalazione DTMF / 2 toni dei canali viene azzerata a ogni scrittura, come fa CHIRP. Driver di CHIRP (sperimentale).
 ec4724db	ABCDEFGHIJKLMNOPQRSTUVWXYZ 1234567890_-*()/\+=
 1bbcb671	Canali con nomi di 8 caratteri. {0}Gruppo del canale, compander, blocco del canale occupato e «beat shift» si conservano; i canali nuovi vanno nel gruppo 1. A ogni modifica dei canali le tabelle dei gruppi vengono ricostruite e la segnalazione DTMF / 2 toni dei canali azzerata, come fa CHIRP. Driver di CHIRP (sperimentale).
+23a23be9	versione della radio sconosciuta ({0})
 47b188ff	questa versione della radio ha {0} canali
 522ede55	Canali senza nome. {0}Blocco del canale occupato e segnalazioni del canale si conservano; a ogni scrittura la tabella dei canali attivi viene ricostruita, come fa CHIRP. Driver di CHIRP (sperimentale).
 2df201f8	KYD NC-630A (Plant-Tours MT-700)
@@ -5239,26 +5259,40 @@ a573d488	trasmissione disattivata nel file CHIRP (Duplex=off): impostata isofreq
 44b96f21	modo toni CHIRP "{0}" non gestito: toni OFF
 f79ad19c	tono DCS {0} non gestito: impostato OFF
 c534cf06	modulazione AM
+ca44127f	il file della copia intera non si trova più
+eea1f4cd	il file della copia intera è cambiato dopo il controllo
+2d29f5b4	Scegli la copia intera della memoria
+90a1da59	Copia intera della RT-950 Pro (*.950spi, *.bin)|*.950spi;*.bin|Tutti i file|*.*
+6b34e1e8	il file non è una copia intera della RT-950 Pro: deve essere di {0} byte esatti (questo è di {1})
+cde247b8	questo file del firmware originale ha una forma che il programma non conosce: non viene caricato
 2a3fae90	RIPRISTINA
 010c841d	TARATURA DIVERSA
 14f94c69	funzione sperimentale: disponibile solo nelle versioni di prova
-6b34e1e8	il file non è una copia intera della RT-950 Pro: deve essere di {0} byte esatti (questo è di {1})
 b8be8935	il file è vuoto: non è la copia di una radio
 caa81d06	nel file la taratura di fabbrica è vuota: non è la copia di una radio funzionante
 33c36ae8	la taratura di fabbrica della radio è diversa da quella del file: la copia non sembra di questa radio. Non è stato scritto niente
 9b60e58e	Lettura della memoria attuale…
 b8b3ed01	copia della memoria attuale non salvata, niente è stato scritto: {0}
+22655825	Lettura della memoria attuale: {0} s; blocchi da scrivere {1}, già uguali {2}
 3de40f3c	La radio contiene già questa copia
 adf3fe31	ripristino interrotto al blocco 0x{0} ({1}). La radio ha ancora il firmware di servizio: lasciala accesa e ripeti il ripristino. La memoria di prima è salvata in {2}
 a6de7148	Scrittura e verifica…
+44502e21	Blocco 0x{0}: tentativo {1} ({2})
+12aad589	Scrittura di {0} blocchi: {1} s; blocchi con più di un tentativo: {2}
+d08e9749	Nessuna conferma del salvataggio: firmware di servizio senza «salva»; controllo finale dei blocchi scritti
+c1bf3140	Controllo finale dei blocchi scritti…
 e8ac160a	la radio non ha confermato il salvataggio
-2d29f5b4	Scegli la copia intera della memoria
-90a1da59	Copia intera della RT-950 Pro (*.950spi, *.bin)|*.950spi;*.bin|Tutti i file|*.*
+269fdeb8	Ripristino completato in {0} s
 c6e55fba	il file è cambiato dopo il controllo: sceglilo di nuovo
 956f76cf	Scrittura dei blocchi diversi, ognuno riletto e confrontato
 c14cf1ca	Memoria di prima salvata in {0}
+f3afd6c8	Copia non registrata: {0}
 ea350271	Radtel_RT-950_Pro_copia_intera_{0}.950spi
 8aa253d3	impossibile salvare la copia di sicurezza
+7cf2d309	Manca la copia intera della memoria: falla con il pulsante «Copia intera della memoria» oppure indica al programma quella che hai già. Senza una copia controllata dal programma questo passaggio non parte.
+3407668a	La copia intera della memoria registrata non è più valida ({0}): falla di nuovo o indicane un'altra.
+84a09903	Nella copia intera c'è un aggiornamento del firmware originale in sospeso: alla prossima accensione il caricatore lo scriverebbe sopra Ferrite. Completa prima quell'aggiornamento con il firmware originale, poi rifai la copia intera.
+7adb2fad	Prima di caricare questo firmware va ripristinata la copia intera della memoria: carica il firmware di servizio «Backup & Restore», usa «Ripristina una copia intera della memoria» e poi torna qui (entro 24 ore).
 accc4e88	porte seriali non disponibili su questo sistema
 c923cd08	la porta {0} è già in uso (chiudi il programma originale o altri programmi che la usano)
 fb72002d	la porta {0} non esiste: controlla che il cavo sia collegato

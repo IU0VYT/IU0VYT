@@ -192,6 +192,10 @@ func (a *App) apiFwFullCopy(r *http.Request) (interface{}, error) {
 		if err != nil {
 			return nil, err
 		}
+		// 4.60: è la copia controllata dal programma per i passaggi fra firmware
+		if err := a.rt950RememberCopy(p, img, true); err != nil {
+			j.logf("Copia non registrata: %v", err)
+		}
 		sum := sha256.Sum256(img)
 		j.logf("SHA-256 %s", hex.EncodeToString(sum[:]))
 		return map[string]interface{}{"fullCopy": p, "sha256": hex.EncodeToString(sum[:])}, nil

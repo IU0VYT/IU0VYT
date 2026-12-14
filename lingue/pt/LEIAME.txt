@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANAIS, REPETIDORES E FIRMWARE DOS RÁDIOS TRANSCETORES
 =====================================================================
-Versão 4.59.0 - um só ficheiro executável, sem instalação, interface em 13 línguas.
+Versão 4.60.0 - um só ficheiro executável, sem instalação, interface em 13 línguas.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sítio web: https://iu0vyt.github.io/IU0VYT/
 Código-fonte e versões: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,20 @@ QUALQUER GARANTIA): ver LICENSE.txt e AUTORES_E_LICENCAS.txt.
 Esta é a tradução portuguesa de LEGGIMI.txt (o original italiano é o texto de
 referência). As novidades das versões anteriores estão no CHANGELOG.txt italiano da
 pasta principal (CHANGELOG.txt aqui contém a entrada 4.13 traduzida).
+Novidades da 4.60.0:
+- Radtel RT-950 Pro com Ferrite 0.9.12: corrigido o erro «versão do rádio
+  desconhecida» que aparecia em cada ligação a partir da ficha Ferrite (canais,
+  definições, partes do ficheiro .ffw)
+- RT-950 Pro, restauro da cópia completa da memória: já não termina com um erro na
+  primeira tentativa. O firmware de serviço não confirma a gravação final: agora o
+  programa volta a ler e verifica todos os blocos escritos e conclui sozinho (função
+  das versões de teste)
+- RT-950 Pro, trocas de firmware nas versões de teste: firmware original, nicFW950 e
+  Ferrite em todos os sentidos, com procedimento guiado passo a passo, pequenos
+  botões «i» que abrem uma breve explicação e a cópia completa da memória verificada
+  pelo programa antes de cada troca que envolva o Ferrite. Nas versões estáveis
+  mantém-se a troca entre original e nicFW950
+- Galeria: 812 modelos de 64 marcas (762 com canais, 676 com definições).
 Novidades da 4.59.0:
 - Radtel RT-950 Pro, substituição guiada do firmware: na janela do firmware,
   «Substituir» acompanha agora passo a passo entre o firmware original e o nicFW950:

@@ -7,7 +7,10 @@
 
 package main
 
-import "errors"
+import (
+	"errors"
+	"fmt"
+)
 
 // 4.59: Radtel RT-950 Pro, sostituzione del firmware da una scheda con un
 // altro firmware. Regole ricavate dallo studio del 09/12/2026 (scheda
@@ -24,25 +27,40 @@ import "errors"
 //   - verso Ferrite: oltre al firmware servono la copia intera della memoria
 //     e la scrittura delle parti del file .ffw, funzioni ancora sperimentali
 //     (rt950restore.go, ferrite_parts.go): solo nelle versioni di prova;
-//   - da Ferrite verso un altro firmware: un'immagine di Ferrite oltre 948 KB
-//     copre la pagina del microcontrollore a 0x080F0000 in cui il firmware di
-//     Radtel tiene una sua parola; l'autore di Ferrite, tornando indietro,
-//     allunga l'immagine di fabbrica per far cancellare quella pagina e prima
-//     ripristina la copia intera. Il programma non lo fa ancora: non offerto.
+//   - da Ferrite verso un altro firmware (4.60, solo nelle versioni di prova):
+//     prima il ripristino della copia intera con il firmware di servizio, poi il
+//     firmware; quello originale viene allungato per far cancellare la pagina
+//     0x080F0000 del microcontrollore (rt950guard.go).
 //
 // rt950SwapCheck: card = firmware della scheda (orig | nicfw | ferrite),
 // file = firmware riconosciuto nel file (fwInfo.Flavor), exp = funzioni
-// sperimentali ammesse. nil = si può caricare.
-func rt950SwapCheck(card, file string, exp bool) error {
+// sperimentali ammesse, cp = stato della copia intera controllata dal programma
+// (nil = nessuna). nil = si può caricare.
+func rt950SwapCheck(card, file string, exp bool, cp *rt950CopyInfo) error {
 	known := func(s string) bool { return s == "orig" || s == "nicfw" || s == "ferrite" }
 	if !known(card) || !known(file) || card == file {
 		return nil // aggiornamento dello stesso firmware, firmware di servizio, file non riconosciuto, altre finestre
 	}
-	switch {
-	case card == "ferrite":
-		return errors.New("Da questa scheda Ferrite si può solo aggiornare: per tornare al firmware di Radtel o passare a nicFW950 serve il ripristino della copia intera della memoria, che il programma non fa ancora in modo provato. Per farlo usa la funzione «Back to stock» del programma Ferrite Console dell'autore.")
-	case file == "ferrite" && !exp:
+	if card != "ferrite" && file != "ferrite" {
+		return nil // originale <-> nicFW950: basta il caricatore
+	}
+	if !exp {
+		if card == "ferrite" {
+			return errors.New("Da questa scheda Ferrite si può solo aggiornare: per tornare al firmware di Radtel o passare a nicFW950 serve il ripristino della copia intera della memoria, che il programma non fa ancora in modo provato. Per farlo usa la funzione «Back to stock» del programma Ferrite Console dell'autore.")
+		}
 		return errors.New("Il passaggio a Ferrite non è offerto da qui: richiede funzioni ancora di prova, presenti solo nelle versioni di prova del programma. Per installare Ferrite usa il programma Ferrite Console dell'autore.")
+	}
+	if cp == nil {
+		return errors.New("Manca la copia intera della memoria: falla con il pulsante «Copia intera della memoria» oppure indica al programma quella che hai già. Senza una copia controllata dal programma questo passaggio non parte.")
+	}
+	if !cp.OK {
+		return fmt.Errorf("La copia intera della memoria registrata non è più valida (%s): falla di nuovo o indicane un'altra.", cp.Why)
+	}
+	if file == "ferrite" && cp.Pending {
+		return errors.New("Nella copia intera c'è un aggiornamento del firmware originale in sospeso: alla prossima accensione il caricatore lo scriverebbe sopra Ferrite. Completa prima quell'aggiornamento con il firmware originale, poi rifai la copia intera.")
+	}
+	if card == "ferrite" && !cp.Restored {
+		return errors.New("Prima di caricare questo firmware va ripristinata la copia intera della memoria: carica il firmware di servizio «Backup & Restore», usa «Ripristina una copia intera della memoria» e poi torna qui (entro 24 ore).")
 	}
 	return nil
 }

@@ -26,11 +26,15 @@ type spiEmu struct {
 	deaf   bool   // radio con un altro firmware: non risponde a niente
 	other  []byte // comandi diversi dalla lettura e dal cambio di velocità (non devono essercene)
 	// 4.51: scrittura (ripristino della copia intera)
-	writes   []int // indirizzi dei blocchi scritti, nell'ordine
-	saved    int   // comandi «salva» ricevuti
-	reboots  int
-	spoil    map[int]int // blocco → quante scritture arrivano rovinate nella memoria
-	deadFrom int         // dalla scrittura numero N (1 = la prima) la radio non conferma più (0 = mai)
+	writes  []int // indirizzi dei blocchi scritti, nell'ordine
+	saved   int   // comandi «salva» ricevuti
+	reboots int
+	// 4.60: il firmware di servizio pubblico (deposito dell'autore, 25/10/2026) non
+	// ha i comandi «salva» (48) e «riavvia» (50): li ignora, senza conferma
+	noSave    bool
+	lateSpoil int         // con noSave: al «salva» questo blocco perde un bit (dati non rimasti nella radio)
+	spoil     map[int]int // blocco → quante scritture arrivano rovinate nella memoria
+	deadFrom  int         // dalla scrittura numero N (1 = la prima) la radio non conferma più (0 = mai)
 }
 
 func (e *spiEmu) serve(p Port) error {
@@ -115,8 +119,14 @@ func (e *spiEmu) serve(p Port) error {
 		case 0x48:
 			e.mu.Lock()
 			e.saved++
+			quiet := e.noSave
+			if quiet && e.lateSpoil > 0 {
+				e.mem[e.lateSpoil+3] ^= 1
+			}
 			e.mu.Unlock()
-			p.Write([]byte{0xAA, 0x48})
+			if !quiet {
+				p.Write([]byte{0xAA, 0x48})
+			}
 		case 0x50:
 			e.mu.Lock()
 			e.reboots++
