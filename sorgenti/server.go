@@ -33,7 +33,7 @@ import (
 //go:embed ui
 var uiFiles embed.FS
 
-const appVersion = "4.61.0"
+const appVersion = "4.62.0"
 
 var errNeedPath = errors.New("needPath")
 var errCancel = errors.New("annullato")
@@ -170,6 +170,7 @@ func (a *App) handler() http.Handler {
 	api("dirty", a.apiDirty)
 	api("radio/card", a.apiRadioCard)
 	api("cable/ports", a.apiCablePorts)
+	api("backup/export", a.apiBackupExport) // 4.62
 	api("cable/start", a.apiCableStart)
 	api("cable/status", a.apiCableStatus)
 	api("cable/cancel", a.apiCableCancel)

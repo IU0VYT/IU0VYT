@@ -305,6 +305,7 @@ b3853b93	{0}, poi
 d76061ba	accendi la radio
 2c650e8f	Porta del cavo
 cf6ad828	🔄 Aggiorna
+8ef9c2c6	📤 Esporta una copia di sicurezza…
 286fc58b	Mostra i canali della radio
 19afb327	Collega il
 ac216d00	cavo USB
@@ -665,7 +666,7 @@ d548fc27	Salva la copia intera della memoria con il pulsante qui sotto, al passo
 d96c5821	Al primo avvio di nicFW950 fai il suo azzeramento di fabbrica: radio spenta, accendila tenendo premuto il tasto laterale più in basso e aspetta il messaggio di fine, poi spegni e riaccendi.
 4e725a8f	nicFW950 non usa la taratura di fabbrica di Radtel, che resta nella radio senza essere toccata: potenze e taratura si regolano dal suo menu, come spiega la documentazione dell'autore.
 6f10ba7f	Il firmware originale riparte con i dati lasciati da nicFW950 nella memoria: se canali o menu risultano sbagliati, fai il ripristino di fabbrica dal menu della radio. Per tornare esattamente allo stato di fabbrica l'autore di nicFW950 indica il ripristino della copia intera della memoria prima di caricare il firmware originale.
-dd70a74b	Quando Ferrite è partito, scrivi le parti del file .ffw con il pulsante «Ferrite: scrivi le parti del file .ffw…» delle funzioni sperimentali.
+0432216d	Quando Ferrite è partito, scrivi le parti del file .ffw con il pulsante «Ferrite: scrivi le parti del file .ffw…» del passo 2.
 251608f6	Apri la scheda del nuovo firmware, leggi la radio e riscrivi i canali salvati al primo passo: con «Converti» si portano da una scheda all'altra.
 db9cd04f	Da questa scheda Ferrite si può solo aggiornare: per tornare al firmware di Radtel o passare a nicFW950 serve il ripristino della copia intera della memoria, che il programma non fa ancora in modo provato. Per farlo usa la funzione «Back to stock» del programma Ferrite Console dell'autore.
 19f61a68	Il passaggio a Ferrite non è offerto da qui: richiede funzioni ancora di prova, presenti solo nelle versioni di prova del programma. Per installare Ferrite usa il programma Ferrite Console dell'autore.
@@ -697,7 +698,13 @@ f4e1ed1b	pagina delle versioni su GitHub
 d9c83836	deposito pubblico di nicsure su GitHub (file rt950pro_flash_backup_restore.btf)
 9a82b941	Copia il registro
 3687cc89	Registro copiato
-56f85d28	Questa procedura segue le indicazioni degli autori dei firmware, ma con questo programma non è ancora stata provata su una radio vera.
+35e1b4e2	Questa procedura è stata provata dal vero a dicembre 2026 su una Radtel RT-950 Pro (firmware originale V0.30, nicFW950, Ferrite 0.9.12). Resta un'operazione delicata: segui i passi uno alla volta.
+18285762	Questo pulsante si abilita solo dopo aver scelto al passo 1 il file .ffw di Ferrite: le parti da scrivere il programma le prende da quel file.
+2bc0e6ca	Non caricare il firmware di servizio se non ti serve la copia intera o il ripristino: con lui la radio non funziona come radio. Se dopo averlo caricato non riesci a rimettere direttamente il firmware originale di Radtel, carica prima nicFW950 (oppure Ferrite) e poi il firmware originale: è il rimedio trovato nelle prove dal vero.
+1df711cf	Operazioni che scrivono direttamente nella memoria della radio
+201a8e83	Sono state provate dal vero su una RT-950 Pro, ma restano delicate: usale seguendo la procedura guidata e conserva sempre la copia intera.
+c137ebe5	Ripristino della copia intera
+8cb9c552	Ferrite: parti del file .ffw
 70796d65	Aggiorna: carica una versione più nuova dello stesso firmware. Canali e impostazioni restano dove sono.
 f825765b	Sostituisci: cambia il tipo di firmware. È un'operazione più delicata: segui i passi uno alla volta e spunta ogni riga solo dopo averla fatta.
 ec850a2e	La copia intera è la fotografia di tutta la memoria della radio, taratura di fabbrica compresa. È l'unico modo per riportare la radio esattamente com'era: conservala in un posto sicuro.
@@ -742,8 +749,6 @@ bb031a0f	della Retevis RT85 (RT85-Firmware-V1.53.hex)
 08de0a78	Radtel RT-950 Pro: copia intera della memoria.
 16e07b6e	Salva in un file tutta la memoria della radio (4 MiB), taratura compresa: serve per tornare al firmware di Radtel dopo aver provato un firmware non originale. Non scrive niente nella radio.
 82ff2292	💾 Copia intera della memoria (4 MiB)…
-4d645415	⚠ Funzioni sperimentali (solo nelle versioni di prova): non ancora provate su una radio vera.
-f23d9db0	Scrivono direttamente nella memoria della radio: usale solo se sai che cosa stai facendo.
 0600e6e7	♻ Ripristina una copia intera della memoria…
 ff72261e	🧩 Ferrite: scrivi le parti del file .ffw…
 184798b8	📁 Usa una copia già fatta…
@@ -952,12 +957,10 @@ dcf24131	Vuoi leggere l'intera memoria (4 MiB) della Radtel RT-950 Pro collegata
 7674e3a7	Prima carica nella radio, da questa finestra, il firmware di servizio «Backup & Restore» di nicsure (rt950pro_flash_backup_restore.btf) e lascia la radio accesa.
 6e69d87d	La copia dura alcuni minuti e non scrive niente nella radio. Alla fine carica di nuovo il firmware normale.
 1ff87fe1	Avvia la copia
-530f46cf	Ripristino della copia intera (sperimentale)
 131432ac	Stai per riscrivere TUTTA la memoria della Radtel RT-950 Pro collegata a {0}, taratura di fabbrica compresa, con il file: {1}
 09909b10	La radio deve avere caricato il firmware di servizio «Backup & Restore» di nicsure ed essere accesa.
 9767594c	Usa SOLO la copia fatta da questa stessa radio: con la copia di un'altra radio la radio resta starata o non parte.
 6f3718ca	Prima di scrivere il programma salva la memoria che c'è ora; poi scrive solo i blocchi diversi e li rilegge uno per uno. Durante la scrittura non spegnere, non scollegare e non chiudere il programma.
-535c03ba	Funzione non ancora provata su una radio vera: la usi a tuo rischio.
 a743d018	Continua
 a0270454	Per confermare scrivi
 b10f53f6	Per confermare scrivi {0}
@@ -965,9 +968,8 @@ b10f53f6	Per confermare scrivi {0}
 90fef4c4	Solo se sei sicuro che la copia è di QUESTA radio e la taratura è stata cambiata da un altro firmware, puoi chiedere di proseguire lo stesso.
 0d446dd3	Fermati se la taratura è diversa
 a252be3f	Prosegui anche con la taratura diversa…
-8b41f91e	Ferrite: parti del file .ffw (sperimentale)
 9817af40	Stai per scrivere nella memoria esterna della Radtel RT-950 Pro collegata a {0} le {1} parti del file di aggiornamento di Ferrite (testi, logo, caratteri).
-7a6f2fa8	Prima carica il firmware di Ferrite con «Avvia l'aggiornamento» e aspetta che la radio sia ripartita con Ferrite: il programma la aspetta fino a 45 secondi.
+cb429715	Prima carica il firmware di Ferrite con «Avvia aggiornamento» e aspetta che la radio sia ripartita con Ferrite: il programma la aspetta fino a 45 secondi.
 a4bf4cc6	Si scrivono solo le zone previste per le parti, mai la taratura; ogni parte viene riletta e confrontata. Durante la scrittura non spegnere e non scollegare.
 8a4328c3	Per confermare scrivi FERRITE
 f27d056f	Con il CPS della radio salva il codeplug in un file: l'aggiornamento cancella la programmazione.
@@ -1661,6 +1663,15 @@ f0bec433	attiva prima l'identificazione automatica nella scheda «Identifica»
 e09c1757	Salva la diagnosi
 fb81b3e0	File di testo (*.txt)|*.txt
 28f1898f	impossibile salvare: {0}
+c9941176	Scegli la copia di sicurezza da esportare
+242fe4ee	Tutti i file|*.*
+8b29852c	scegli un file della cartella delle copie di sicurezza
+d5809185	impossibile leggere il file scelto
+b9308243	Esporta la copia di sicurezza
+c7b27930	scegli una cartella diversa da quella delle copie di sicurezza
+54c0471b	impossibile leggere il file: {0}
+6f54b5f0	impossibile salvare il file: {0}
+28c74758	il file esportato non è uguale all'originale: riprova in un'altra cartella
 8ba4358b	UV-5RM/5RH, chip BK4819, V0.14 del 23/11/2023 (5RH_BK_V0.14_231123.BF)
 7517c977	UV-5RM/5RH, chip BK4819, V0.13 del 20/11/2023 (5RH_BK_V0.13_231120.BF)
 d956edd8	UV-5RM/5RH, chip BK4819, V0.12 cinese tradizionale del 27/10/2023 (5RH_BK_Fangti_V0.12_231027.BF)
@@ -2197,7 +2208,7 @@ c69691cf	Programmi Radtel
 34fa366d	Documentazione di nicFW880 / 950 (nicsure)
 07cbe630	RT-950 Pro Ferrite
 696a66d0	Sito di Ferrite
-f609318f	Firmware libero Ferrite, scritto da zero dal suo autore: non è il firmware di Radtel né nicFW950. Sperimentale: non ancora provato su una radio vera. Il programma legge e scrive i canali e le impostazioni; da questa scheda, con «⬆ Aggiorna il firmware…», si aggiorna Ferrite con il file .ffw dell'autore o lo si sostituisce con un altro firmware.
+6927a216	Firmware Ferrite, scritto da zero dal suo autore (sorgente pubblico, licenza PolyForm Noncommercial: uso non commerciale): non è il firmware di Radtel né nicFW950. Provato dal vero su una RT-950 Pro a dicembre 2026 con Ferrite 0.9.12. I firmware derivati da Ferrite e non ufficiali, per esempio Hiram, si gestiscono da questa scheda per i soli canali. Il programma legge e scrive i canali e le impostazioni; da questa scheda, con «⬆ Aggiorna il firmware…», si aggiorna Ferrite con il file .ffw dell'autore o lo si sostituisce con un altro firmware.
 40bc82d1	Con il firmware libero OpenGD77 la radio compare come porta seriale USB e usa un altro protocollo: apri la scheda «OpenGD77».
 b11d1334	Dalla 4.16 anche i firmware NUNU di kamilsss655 (memoria di egzumer, 115200 baud), UV-KX di joaquim.org (230 canali) e, con la scheda «OSFW o originale modificato», i firmware originali ritoccati con le bande ampliate (uvmod-kitchen, raccolta di Tunas1337).
 445a11ea	Con il firmware libero OpenGD77 la radio accesa compare come porta seriale USB: 1024 canali analogici o DMR, letti e scritti come nel programma libero qdmr. Si scrivono solo i canali e le zone; contatti, gruppi, impostazioni e taratura non si toccano.
@@ -2767,7 +2778,6 @@ b17821a9	{0}: potenza Media non disponibile sul K67, impostata Alta
 54001d65	{0}: {1} MHz non rappresentabile nel file del K67
 93d2d3b8	il file base scelto non è un {0}
 7f33942c	Tutti i formati (*.xlc, *.dat, *.img, *.csv, *.xlsx, *.xls)|*.xlc;*.dat;*.img;*.csv;*.xlsx;*.xls;*.txt|Baofeng K67 Pro (*.xlc)|*.xlc|Bajeton BJ-8300 (*.dat)|*.dat|Immagini delle radio, anche di CHIRP (*.img)|*.img|CSV di CHIRP o tabella CSV (*.csv)|*.csv|Excel (*.xlsx, *.xls)|*.xlsx;*.xls|Tutti i file|*.*
-54c0471b	impossibile leggere il file: {0}
 fa436aeb	Converti: scegli il file di partenza
 b442843f	nessun canale da convertire
 a6dd1fd5	scegli il formato di destinazione
@@ -3229,8 +3239,9 @@ b212ef93	Firmware della radio: {0}
 fd9f6464	Accendi la radio con il cavo collegato. 99 canali senza nomi, senza potenza e banda per canale (sono impostazioni generali); blocco del canale occupato e scrambler si conservano. Driver di CHIRP (sperimentale).
 1886d1b4	la radio non è entrata in modalità di programmazione: controlla il cavo e la radio, poi riprova
 e9b98dce	Radtel RT-950 Pro (firmware Ferrite)
-e81f6d3a	Radtel RT-950 Pro con il firmware libero Ferrite: 4000 canali con nomi fino a 16 caratteri. Cavo di programmazione della radio, 115200 baud, radio accesa. Sperimentale: non ancora provato su una radio vera; prima leggi la radio e conserva la copia. Il programma consegna i canali alla radio, che li controlla e li salva lei: taratura e zone non vengono mai scritte; le impostazioni si leggono e, se le cambi, le controlla e le applica la radio; prima di scrivere il programma rilegge la radio e manda solo i canali cambiati.
+83b806e6	Radtel RT-950 Pro con il firmware Ferrite: 4000 canali con nomi fino a 16 caratteri. Cavo di programmazione della radio, 115200 baud, radio accesa. Prima leggi la radio e conserva la copia. Il programma consegna i canali alla radio, che li controlla e li salva lei: taratura e zone non vengono mai scritte; le impostazioni si leggono e, se le cambi, le controlla e le applica la radio; prima di scrivere il programma rilegge la radio e manda solo i canali cambiati.
 cb8d52a4	canale {0}: valori che la radio non accetta
+ffc4ea83	La radio ha un firmware derivato da Ferrite e non ufficiale (per esempio Hiram): il programma gestisce solo i canali. Le impostazioni non vengono lette né scritte, perché in un firmware derivato possono stare in posizioni diverse.
 665b771a	la radio ha rifiutato la scrittura ({0})
 e4476e78	questa versione di Ferrite non è ancora gestita dal programma (collegamento {0}): per ora usa Ferrite Console
 7ad0e453	Le impostazioni non sono state scritte: il firmware della radio è di una versione diversa da quella del file. Leggi la radio e modificale di nuovo.
@@ -4590,7 +4601,7 @@ d98b02d7	la taratura di fabbrica
 b95ea68f	chiave di controllo della firma non valida
 1a89c981	trusted comment:
 2c86458d	la firma del file non è nel formato atteso
-5fdff755	il file è firmato con una chiave diversa da quella di rilascio dell'autore
+fe035d07	il file è firmato con una chiave diversa da quella di rilascio dell'autore di Ferrite: è un firmware derivato (per esempio Hiram) o una compilazione fatta in proprio, e da qui non si carica
 7be2c120	la firma non corrisponde al contenuto: file modificato o rovinato
 448207a2	file di aggiornamento non valido ({0})
 7d241032	file di aggiornamento di un formato più nuovo, che questa versione del programma non conosce ({0})
@@ -4603,8 +4614,8 @@ ab3b56f6	file di aggiornamento rovinato: l'impronta di «{0}» non corrisponde
 314cb361	File di aggiornamento di Ferrite controllato per intero: firma dell'autore valida, impronte SHA-256 di tutti i file uguali a quelle del manifesto
 46fe09b1	Ferrite non è il firmware di Radtel: al primo avvio cancella canali e impostazioni del firmware di Radtel (la taratura di fabbrica resta). Prima di caricarlo fai la «Copia intera della memoria (4 MiB)» da questa finestra: senza quella copia non si torna al firmware di Radtel
 a2cc423c	Solo per la Radtel RT-950 Pro: l'autore non lo ha fatto per la Bajeton BJ-9000 né per la RT-950 senza «Pro»
-04624d77	Da qui si carica solo il firmware: le {0} parti della memoria esterna (testi, logo, caratteri) non vengono scritte con «Avvia l'aggiornamento» e Ferrite parte con i testi di riserva. Per installarle usa il programma dell'autore
-86d721a0	Per tornare da Ferrite al firmware di Radtel usa il programma dell'autore di Ferrite: rimette a posto anche una zona del microcontrollore che il firmware di Radtel usa e che Ferrite può occupare. Da qui quel passo non è stato ancora provato
+cd026436	Il firmware si carica con «Avvia aggiornamento»; le {0} parti della memoria esterna (testi, logo, caratteri) si scrivono dopo, quando Ferrite è partito, con il pulsante «Ferrite: scrivi le parti del file .ffw…» del passo 2. Senza le parti Ferrite funziona con i testi di riserva
+4da04583	Per tornare da Ferrite al firmware di Radtel usa «Sostituisci» dalla scheda «RT-950 Pro (firmware Ferrite)»: la procedura guidata ripristina la copia intera della memoria e ripulisce anche la pagina del microcontrollore che Ferrite può aver occupato
 7d1f2e82	{0} canali fissi della radio non si possono cancellare: restano al loro posto
 fdabd829	modo di inserimento sconosciuto
 1e8b6e2e	«{0}» ({1} MHz)
@@ -4858,6 +4869,7 @@ e6cb1155	Firmware IJV {0}: i file IJV si preparano e si installano di solito con
 fc9a2868	dimensione del firmware non valida
 b5fab864	In attesa della radio nel caricatore (radio spenta, accesa tenendo premuto il PTT: torcia accesa, schermo spento)…
 6ad2316d	la radio non si è presentata nel caricatore entro {0} secondi: spegnila, tieni premuto il PTT e riaccendila (la torcia si accende, lo schermo resta spento)
+839bccda	questa radio ha un caricatore della serie 5, che accetta solo un trasferimento cifrato: il programma non lo gestisce e non ha inviato niente. Usa il programma di aggiornamento di Quansheng
 7851f196	Caricatore della radio: versione {0}
 c3c6dda7	la radio non ha risposto alla versione del firmware
 65ed3e2f	il firmware (versione {0}, per {1}) non è per questa radio: il suo caricatore è il {2} ({3}). La radio non è stata modificata

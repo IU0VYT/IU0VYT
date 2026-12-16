@@ -290,6 +290,35 @@ https://github.com/nicsure/nicFW880_950_Docs). Tiada kod, program atau perisian 
 nicsure disertakan: drv_nicfw.go dan settings_nicfw.go ditulis dari awal. Program bebas,
 tidak bergabung dengan nicsure.
 
+PERISIAN TEGAR BUKAN ASAL UNTUK RADTEL RT-950 PRO (4.49 - 4.62): tiada perisian tegar,
+program atau baris kod daripada projek di bawah disertakan dalam pakej atau dalam
+sumber: IU0VYT Flash hanya mengandungi kod yang ditulis dari awal, yang menggunakan
+fakta teknikal yang diperlukan untuk saling kendali (arahan sambungan, kedudukan memori,
+format fail). Fail perisian tegar dipilih dan dimuat turun oleh pengguna dari halaman
+pengarangnya; fail itu kekal milik pengarangnya, di bawah lesen mereka. nicFW950 dan
+perisian tegar servis «Backup & Restore» (salinan penuh memori dan pemulihan) ialah
+hasil nicsure (https://nicsure.co.uk): fakta daripada dokumentasi awam pengarang
+(nicFW880_950_Docs, RT-950-Pro-Web-Flasher) dan, hanya untuk arahan yang diterima oleh
+perisian tegar servis, daripada pemeriksaan fail yang diterbitkan pengarang, dibuat
+untuk saling kendali; repositori RT-950-Pro-Web-Flasher tidak menyatakan lesen, maka
+tiada apa-apa daripadanya disalin atau diedarkan semula, dan butang «Muat turun perisian
+tegar servis di sini» mengambil fail itu, atas permintaan pengguna, terus dari
+repositori pengarang. Ferrite: Copyright 2026 Alex Harvey (https://ferritefw.dev), lesen
+PolyForm Noncommercial 1.0.0 (kegunaan bukan komersial: bukan perisian bebas dalam erti
+GPL); hanya fakta sambungan, fail kemas kini .ffw dan format fail .btf yang diambil,
+tiada kod, teks atau imej; nama «Ferrite» digunakan hanya untuk menyatakan perisian
+tegar yang disokong program, logonya tidak digunakan. Hiram (https://hiramfirmware.org,
+Matt NQ6N) ialah perisian tegar tidak rasmi terbitan Ferrite, di bawah lesen yang sama:
+program mengenalinya sebagai «binaan tidak rasmi» dan mengurus saluran sahaja. Perisian
+tegar asal ialah milik Radtel (https://www.radtels.com) dan tidak disertakan. Program
+bebas, tidak bergabung dengan nicsure, Ferrite, Hiram atau Radtel.
+
+PEMUAT BUT QUANSHENG: K5TOOL (4.62): K5TOOL oleh qrp73 (https://github.com/qrp73/K5TOOL,
+GNU GPL v3) dirujuk sebagai dokumentasi pemuat but Quansheng UV-K5. Satu fakta sahaja
+diambil daripadanya: radio dengan pemuat but siri 5 mengumumkan dirinya dengan paket
+0x057A; program mengenalinya dan berhenti dengan mesej. Pemindahan tersulit pemuat but
+itu dan kuncinya tidak disertakan. Tiada kod K5TOOL disertakan.
+
 OPENGD77 DAN PERISIAN TEGAR UV-K5 YANG LAIN (4.16): OpenGD77 ialah hasil Roger Clark
 VK3KYY dan lain-lain; sambungan dan susun atur memori diambil daripada program bebas
 qdmr oleh Hannes Matuschek DM3MAT (GNU GPL v3). Perisian tegar NUNU oleh kamilsss655 dan

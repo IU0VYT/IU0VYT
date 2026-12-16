@@ -353,6 +353,12 @@ func k5Update(ctx context.Context, port string, ver, fw []byte, prog Progress, l
 		if err == nil && len(f) >= 0x14 && f[0] == 0x18 && f[1] == 0x05 {
 			beacon = f
 		}
+		// 4.62: caricatore 5.x (annuncio 0x057A invece di 0x0518, fatto documentato
+		// dal programma libero K5TOOL di qrp73): il trasferimento è cifrato con
+		// chiavi del costruttore, che questo programma per scelta non contiene
+		if err == nil && len(f) >= 2 && f[0] == 0x7A && f[1] == 0x05 {
+			return 0, rErr("questa radio ha un caricatore della serie 5, che accetta solo un trasferimento cifrato: il programma non lo gestisce e non ha inviato niente. Usa il programma di aggiornamento di Quansheng")
+		}
 	}
 	bl := k5BootVersion(beacon)
 	logf(fmt.Sprintf("Caricatore della radio: versione %s", bl))

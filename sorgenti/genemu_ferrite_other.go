@@ -34,6 +34,7 @@ type ferEmu struct {
 	// finché non arriva il segno finale
 	chip           []byte
 	layOwn, layFnd byte
+	build          byte  // 4.62: tipo di compilazione nella risposta al saluto (0x40 = non ufficiale)
 	eraseBusy      int   // risposte «occupato» dopo ogni cancellazione
 	pending        int   // «occupato» ancora da dare
 	refused        []int // indirizzi rifiutati
@@ -270,7 +271,7 @@ func (e *ferEmu) serve(p Port) error {
 			if e.layOwn == 0 {
 				e.layOwn, e.layFnd = 3, 3
 			}
-			out = append(out, 0, 0x02, e.layOwn, e.layFnd, 1, 0)
+			out = append(out, e.build, 0x02, e.layOwn, e.layFnd, 1, 0)
 			reply(typ, seq, 0, out)
 		case 0x10: // READ: cosa, indice, posizione, quanti
 			if len(d) < 6 || d[0] != 1 || d[1] != 0 || d[2] != 0 || e.set == nil {

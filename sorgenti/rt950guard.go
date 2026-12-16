@@ -8,8 +8,9 @@
 package main
 
 // Radtel RT-950 Pro: protezioni dei passaggi fra firmware (4.60, decisione di
-// Daniele del 14/12/2026). Tutti i passaggi che coinvolgono Ferrite restano
-// SOLO nelle versioni di prova (rt950ExpAllowed) e chiedono:
+// Daniele del 14/12/2026). Fino alla 4.61 i passaggi che coinvolgono Ferrite
+// erano solo nelle versioni di prova; dalla 4.62 (prove dal vero superate il
+// 15/12/2026) sono in ogni versione (rt950ExpAllowed). Chiedono sempre:
 //
 //   - una copia intera della memoria CONTROLLATA DAL PROGRAMMA: fatta da
 //     questo programma oppure scelta dall'utente e riconosciuta valida (4 MiB

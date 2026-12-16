@@ -1,6 +1,6 @@
 IU0VYT FLASH - KANÄLE, RELAIS UND FIRMWARE VON FUNKGERÄTEN
 ==========================================================
-Version 4.61.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
+Version 4.62.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
 Sprachen.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
@@ -11,6 +11,30 @@ Dies ist die deutsche Übersetzung von LEGGIMI.txt (das italienische Original is
 maßgebliche Text). Die Neuerungen früherer Versionen stehen im italienischen
 CHANGELOG.txt im Hauptordner (CHANGELOG.txt hier enthält den übersetzten Eintrag
 4.13).
+Neu in 4.62.0:
+- RT-950 Pro, alle Firmwares auch in der stabilen Version: vollständige Speicherkopie
+  und Wiederherstellung, der Wechsel zwischen Original-Firmware, nicFW950 und Ferrite
+  sowie das Schreiben der Teile der .ffw-Datei sind keine Testfunktionen mehr: der
+  Autor hat sie am 15.12.2026 an einem echten RT-950 Pro erprobt, alle gelangen beim
+  ersten Versuch
+- Firmware-Fenster des RT-950 Pro: Erklärung neben der Schaltfläche für die Teile von
+  Ferrite (sie wird nach der Wahl der .ffw-Datei aktiv), Warnung zur Service-Firmware
+  «Backup & Restore» (nicht ohne Bedarf laden, und wie man Abhilfe schafft),
+  aktualisierte Hinweise zur .ffw-Datei
+- Von Ferrite abgeleitete Firmwares (zum Beispiel Hiram): das Funkgerät wird als
+  «inoffizieller Build» erkannt und nur die Kanäle werden verwaltet; Einstellungen
+  werden weder gelesen noch geschrieben, weil sie an anderen Stellen liegen können.
+  Eine nicht vom Autor von Ferrite signierte .ffw-Datei wird nicht geladen
+- Sicherungskopien: neue Schaltfläche «Sicherungskopie exportieren…» im Kabelfenster:
+  sie speichert ein Duplikat einer Kopie an einem Ort deiner Wahl, zurückgelesen und
+  verglichen; das Original bleibt in seinem Ordner
+- Übersetzungen und Lizenzen: alle Texte des Firmware-Fensters des RT-950 Pro sind
+  jetzt in die 12 Sprachen übersetzt; AUTOREN_UND_LIZENZEN sagt genau, was aus den
+  Projekten nicFW950, Ferrite, Hiram und K5TOOL stammt (nur technische Fakten, kein
+  Code) und dass Ferrite unter der Lizenz PolyForm Noncommercial steht. Quansheng:
+  ein Funkgerät mit einem Bootloader der Serie 5 wird erkannt und das Programm hält
+  mit einer klaren Meldung an
+- Galerie: 812 Modelle von 64 Marken (762 mit Kanälen, 676 mit Einstellungen).
 Neu in 4.61.0:
 - RT-950 Pro, Wiederherstellung der vollständigen Speicherkopie: sie gelingt beim
   ersten Versuch. Die Schlusskontrolle der Blöcke erfolgt jetzt direkt nach dem

@@ -1,6 +1,6 @@
 IU0VYT FLASH - SALURAN, PENGULANG DAN PERISIAN TEGAR RADIO PEMANCAR-PENERIMA
 ===========================================================================
-Versi 4.61.0 - satu fail boleh laku sahaja, tanpa pemasangan, antara muka dalam 13 bahasa.
+Versi 4.62.0 - satu fail boleh laku sahaja, tanpa pemasangan, antara muka dalam 13 bahasa.
 Pengarang: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Laman web: https://iu0vyt.github.io/IU0VYT/
 Kod sumber dan keluaran: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,30 @@ SEBARANG JAMINAN): lihat LICENSE.txt dan AUTHORS_AND_LICENSES.txt.
 Ini ialah terjemahan bahasa Melayu bagi LEGGIMI.txt (teks asal bahasa Itali ialah teks
 rujukan). Berita versi terdahulu ada dalam CHANGELOG.txt bahasa Itali dalam folder
 utama (CHANGELOG.txt di sini mengandungi entri 4.14 yang diterjemahkan).
+Baharu dalam 4.62.0:
+- RT-950 Pro, semua perisian tegar kini dalam versi stabil juga: salinan penuh
+  memori dan pemulihannya, peralihan antara perisian tegar asal, nicFW950 dan
+  Ferrite, serta penulisan bahagian fail .ffw bukan lagi fungsi ujian: pengarang
+  telah mencubanya pada RT-950 Pro sebenar pada 15/12/2026 dan semuanya berjaya
+  pada percubaan pertama
+- Tetingkap perisian tegar RT-950 Pro: penjelasan di sebelah butang bahagian
+  Ferrite (ia aktif selepas memilih fail .ffw), amaran tentang perisian tegar
+  servis «Backup & Restore» (jangan muatkan jika tidak perlu, dan cara
+  mengatasinya), amaran fail .ffw dikemas kini
+- Perisian tegar terbitan Ferrite (contohnya Hiram): radio dikenali sebagai
+  «binaan tidak rasmi» dan hanya saluran diurus; tetapan tidak dibaca dan tidak
+  ditulis, kerana kedudukannya mungkin berbeza. Fail .ffw yang tidak
+  ditandatangani oleh pengarang Ferrite tidak dimuatkan
+- Salinan sandaran: butang baharu «Eksport salinan sandaran…» dalam tetingkap
+  kabel: ia menyimpan pendua sesuatu salinan di mana-mana yang anda mahu, dibaca
+  semula dan dibandingkan; yang asal kekal dalam foldernya
+- Terjemahan dan lesen: semua teks tetingkap perisian tegar RT-950 Pro kini
+  diterjemahkan ke 12 bahasa; AUTHORS_AND_LICENSES menyatakan dengan tepat apa
+  yang diambil daripada projek nicFW950, Ferrite, Hiram dan K5TOOL (fakta
+  teknikal sahaja, tiada kod) dan bahawa Ferrite berlesen PolyForm Noncommercial.
+  Quansheng: radio dengan pemuat but siri 5 dikenali dan program berhenti dengan
+  mesej yang jelas
+- Galeri: 812 model daripada 64 jenama (762 dengan saluran, 676 dengan tetapan).
 Baharu dalam 4.61.0:
 - RT-950 Pro, pemulihan salinan penuh memori: berjaya pada percubaan pertama.
   Semakan akhir blok kini dibuat sejurus selepas penulisan: sebelum ini ia dibuat

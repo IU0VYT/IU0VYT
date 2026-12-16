@@ -69,7 +69,7 @@ func (a *App) fwHandlers(mux *http.ServeMux, api func(string, func(*http.Request
 	api("fw/identify", a.apiFwIdentify)
 	api("fw/start", a.apiFwStart)
 	api("fw/fullcopy", a.apiFwFullCopy)
-	// 4.51, sperimentali (solo nelle versioni di prova): ripristino della copia
+	// 4.51 (dalla 4.62 in ogni versione): ripristino della copia
 	// intera e parti di Ferrite
 	api("fw/fullrestore/pick", a.apiFwRestorePick)
 	api("fw/fullcopy/pick", a.apiFwCopyPick)

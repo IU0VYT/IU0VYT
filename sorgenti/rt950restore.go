@@ -8,8 +8,8 @@
 package main
 
 // Radtel RT-950 Pro: ripristino della copia intera della memoria (4.51).
-// FUNZIONE SPERIMENTALE, visibile solo nelle versioni di prova (vedi
-// rt950ExpAllowed): riscrive la memoria esterna della radio, taratura compresa.
+// Fino alla 4.61 visibile solo nelle versioni di prova (rt950ExpAllowed); dalla
+// 4.62 in ogni versione, dopo le prove dal vero del 15/12/2026. Riscrive la memoria esterna della radio, taratura compresa.
 //
 // Scritto da zero dalla scheda APPOGGIO\ANALISI_RT950Pro_copia_intera.md (comandi
 // del firmware di servizio «Backup & Restore» di nicsure, dal documento pubblico
@@ -38,11 +38,15 @@ import (
 )
 
 // rt950RestoreProven: secondo interruttore, indipendente dal merge su main
-// (decisione di Daniele del 02/12/2026). Finché è false, il ripristino della
-// copia intera e l'installazione completa di Ferrite compaiono solo in una
-// versione di prova (numero più alto dell'ultima stabile). Diventa true solo
-// quando Daniele dice che la prova dal vero sulla RT-950 Pro è superata.
-const rt950RestoreProven = false
+// (decisione di Daniele del 02/12/2026). Finché era false, il ripristino della
+// copia intera e l'installazione completa di Ferrite comparivano solo in una
+// versione di prova (numero più alto dell'ultima stabile).
+// 4.62: true. Il 15/12/2026 Daniele ha superato dal vero, sulla sua RT-950 Pro
+// (firmware originale V0.30, cavo della Bajeton 9000), tutte le prove della
+// scheda «Prove_RT-950_Pro_4.61.pdf»: originale <-> nicFW950, originale <->
+// Ferrite, copia intera e ripristino al primo tentativo; il 16/12 ha chiesto
+// di togliere Ferrite dalla fase sperimentale.
+const rt950RestoreProven = true
 
 const (
 	spiCalAddr     = 0x00F000 // taratura di fabbrica (un blocco)

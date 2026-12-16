@@ -110,6 +110,6 @@ var catalog415 = []catItem{
 	// 4.49: firmware Ferrite (collegamento dalla documentazione pubblica dell'autore; nessun codice suo)
 	{ID: "rtl-rt-950-pro-ferrite", Brand: "Radtel", Name: "RT-950 Pro (firmware Ferrite)", Aliases: []string{"Ferrite", "RT-950 Pro Ferrite"}, Type: "analog",
 		Drivers: []string{"rtl-rt950pro-ferrite"}, FW: "bj9000", Links: []catLink{info("Sito di Ferrite", "https://ferritefw.dev/")},
-		Notes: "Firmware libero Ferrite, scritto da zero dal suo autore: non è il firmware di Radtel né nicFW950. Sperimentale: non ancora provato su una radio vera. " +
+		Notes: "Firmware Ferrite, scritto da zero dal suo autore (sorgente pubblico, licenza PolyForm Noncommercial: uso non commerciale): non è il firmware di Radtel né nicFW950. Provato dal vero su una RT-950 Pro a dicembre 2026 con Ferrite 0.9.12. I firmware derivati da Ferrite e non ufficiali, per esempio Hiram, si gestiscono da questa scheda per i soli canali. " +
 			"Il programma legge e scrive i canali e le impostazioni; da questa scheda, con «⬆ Aggiorna il firmware…», si aggiorna Ferrite con il file .ffw dell'autore o lo si sostituisce con un altro firmware."},
 }

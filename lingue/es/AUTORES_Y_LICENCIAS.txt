@@ -295,6 +295,37 @@ No se incluye ningún código, programa ni firmware de nicsure: drv_nicfw.go y
 settings_nicfw.go están escritos desde cero. Programa independiente, no afiliado a
 nicsure.
 
+FIRMWARES NO ORIGINALES DE LA RADTEL RT-950 PRO (4.49 - 4.62): ningún firmware, programa
+ni línea de código de los proyectos siguientes está incluido en el paquete ni en las
+fuentes: IU0VYT Flash solo contiene código escrito desde cero, que usa los hechos
+técnicos necesarios para la interoperabilidad (comandos del enlace, posiciones en
+memoria, formatos de archivo). Los archivos de firmware los elige y descarga el usuario
+desde las páginas de sus autores; siguen siendo de sus autores, con sus licencias.
+nicFW950 y el firmware de servicio «Backup & Restore» (copia completa de la memoria y
+restauración) son de nicsure (https://nicsure.co.uk): hechos tomados de la documentación
+pública del autor (nicFW880_950_Docs, RT-950-Pro-Web-Flasher) y, solo para los comandos
+que acepta el firmware de servicio, del examen del archivo que publica el autor, hecho
+para la interoperabilidad; el repositorio RT-950-Pro-Web-Flasher no declara ninguna
+licencia, por eso nada suyo se copia ni se redistribuye, y el botón «Descargar aquí el
+firmware de servicio» obtiene el archivo, a petición del usuario, directamente del
+repositorio del autor. Ferrite: Copyright 2026 Alex Harvey (https://ferritefw.dev),
+licencia PolyForm Noncommercial 1.0.0 (uso no comercial: no es software libre en el
+sentido de la GPL); solo se tomaron los hechos del enlace, del archivo de actualización
+.ffw y del formato de los archivos .btf, ningún código, texto ni imagen; el nombre
+«Ferrite» se usa solo para indicar con qué firmware funciona el programa, el logotipo no
+se usa. Hiram (https://hiramfirmware.org, Matt NQ6N) es un firmware no oficial derivado
+de Ferrite, con la misma licencia: el programa lo reconoce como «compilación no oficial»
+y gestiona solo los canales. El firmware original es de Radtel (https://www.radtels.com)
+y no está incluido. Programa independiente, no afiliado a nicsure, Ferrite, Hiram ni
+Radtel.
+
+CARGADOR DE LAS QUANSHENG: K5TOOL (4.62): K5TOOL de qrp73
+(https://github.com/qrp73/K5TOOL, GNU GPL v3) se consultó como documentación de los
+cargadores de las Quansheng UV-K5. De ahí procede un solo hecho: una radio con un
+cargador de la serie 5 se anuncia con el paquete 0x057A; el programa la reconoce y se
+detiene con un mensaje. La transferencia cifrada de ese cargador y sus claves no están
+incluidas. No se incluye ningún código de K5TOOL.
+
 OPENGD77 Y OTROS FIRMWARES DE LA UV-K5 (4.16): OpenGD77 es de Roger Clark VK3KYY y
 otros; el enlace y la disposición de la memoria proceden del programa libre qdmr de
 Hannes Matuschek DM3MAT (GNU GPL v3). Firmware NUNU de kamilsss655 y firmware UV-KX de

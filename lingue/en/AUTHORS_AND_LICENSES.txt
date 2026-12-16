@@ -289,6 +289,34 @@ https://github.com/nicsure/nicFW880_950_Docs). No code, program or firmware by n
 is included: drv_nicfw.go and settings_nicfw.go are written from scratch. Independent
 program, not affiliated with nicsure.
 
+NON-ORIGINAL FIRMWARES OF THE RADTEL RT-950 PRO (4.49 - 4.62): no firmware, program or
+line of code from the projects below is included in the package or in the sources:
+IU0VYT Flash only contains code written from scratch, using the technical facts needed
+for interoperability (link commands, memory positions, file formats). The firmware files
+are chosen and downloaded by the user from their authors' pages and remain their
+authors', under their licenses. nicFW950 and the «Backup & Restore» service firmware
+(full memory copy and restore) are by nicsure (https://nicsure.co.uk): facts from the
+author's public documentation (nicFW880_950_Docs, RT-950-Pro-Web-Flasher) and, only for
+the commands the service firmware accepts, from examining the file the author publishes,
+done for interoperability; the RT-950-Pro-Web-Flasher repository declares no license, so
+nothing of it is copied or redistributed, and the «Download the service firmware here»
+button fetches the file, at the user's request, straight from the author's repository.
+Ferrite: Copyright 2026 Alex Harvey (https://ferritefw.dev), PolyForm Noncommercial
+License 1.0.0 (noncommercial use: it is not free software in the GPL sense); only the
+facts of the link, of the .ffw update file and of the .btf file format were taken, no
+code, text or image; the name «Ferrite» is used only to say which firmware the program
+works with, the logo is not used. Hiram (https://hiramfirmware.org, Matt NQ6N) is an
+unofficial firmware derived from Ferrite, under the same license: the program recognises
+it as an «unofficial build» and handles the channels only. The original firmware is
+Radtel's (https://www.radtels.com) and is not included. Independent program, not
+affiliated with nicsure, Ferrite, Hiram or Radtel.
+
+QUANSHENG BOOTLOADER: K5TOOL (4.62): K5TOOL by qrp73 (https://github.com/qrp73/K5TOOL,
+GNU GPL v3) was consulted as documentation of the Quansheng UV-K5 bootloaders. One fact
+comes from it: a radio with a series 5 bootloader announces itself with packet 0x057A;
+the program recognises it and stops with a message. That bootloader's encrypted transfer
+and its keys are not included. No K5TOOL code is included.
+
 OPENGD77 AND OTHER UV-K5 FIRMWARES (4.16): OpenGD77 is by Roger Clark VK3KYY and others;
 link and memory layout come from the free program qdmr by Hannes Matuschek DM3MAT (GNU
 GPL v3). NUNU firmware by kamilsss655 and UV-KX firmware by joaquim.org (Apache 2.0):

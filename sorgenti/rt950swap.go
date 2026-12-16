@@ -25,9 +25,10 @@ import (
 //     zona della memoria esterna lontana dalla taratura di fabbrica. Offerto
 //     in ogni versione, con la procedura guidata della finestra;
 //   - verso Ferrite: oltre al firmware servono la copia intera della memoria
-//     e la scrittura delle parti del file .ffw, funzioni ancora sperimentali
-//     (rt950restore.go, ferrite_parts.go): solo nelle versioni di prova;
-//   - da Ferrite verso un altro firmware (4.60, solo nelle versioni di prova):
+//     e la scrittura delle parti del file .ffw (rt950restore.go,
+//     ferrite_parts.go): fino alla 4.61 solo nelle versioni di prova, dalla
+//     4.62 in ogni versione (prove dal vero superate il 15/12/2026);
+//   - da Ferrite verso un altro firmware (4.60; dalla 4.62 in ogni versione):
 //     prima il ripristino della copia intera con il firmware di servizio, poi il
 //     firmware; quello originale viene allungato per far cancellare la pagina
 //     0x080F0000 del microcontrollore (rt950guard.go).

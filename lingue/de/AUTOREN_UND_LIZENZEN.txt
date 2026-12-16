@@ -296,6 +296,38 @@ Kein Code, Programm oder Firmware von nicsure ist enthalten: drv_nicfw.go und
 settings_nicfw.go sind von Grund auf neu geschrieben. Unabhängiges Programm, nicht mit
 nicsure verbunden.
 
+NICHT ORIGINALE FIRMWARES DES RADTEL RT-950 PRO (4.49 - 4.62): Keine Firmware, kein
+Programm und keine Codezeile der folgenden Projekte ist im Paket oder in den Quellen
+enthalten: IU0VYT Flash enthält nur von Grund auf geschriebenen Code, der die für die
+Interoperabilität nötigen technischen Fakten nutzt (Befehle der Verbindung,
+Speicherpositionen, Dateiformate). Die Firmware-Dateien wählt und lädt der Benutzer von
+den Seiten ihrer Autoren; sie bleiben Eigentum ihrer Autoren, unter deren Lizenzen.
+nicFW950 und die Service-Firmware «Backup & Restore» (vollständige Speicherkopie und
+Wiederherstellung) stammen von nicsure (https://nicsure.co.uk): Fakten aus der
+öffentlichen Dokumentation des Autors (nicFW880_950_Docs, RT-950-Pro-Web-Flasher) und,
+nur für die Befehle, die die Service-Firmware annimmt, aus der Untersuchung der vom
+Autor veröffentlichten Datei zum Zweck der Interoperabilität; das Repository RT-950-Pro-
+Web-Flasher nennt keine Lizenz, deshalb wird nichts daraus kopiert oder
+weiterverbreitet, und die Schaltfläche «Service-Firmware hier herunterladen» holt die
+Datei auf Wunsch des Benutzers direkt aus dem Repository des Autors. Ferrite: Copyright
+2026 Alex Harvey (https://ferritefw.dev), PolyForm Noncommercial License 1.0.0
+(nichtkommerzielle Nutzung: keine freie Software im Sinne der GPL); übernommen wurden
+nur die Fakten der Verbindung, der Aktualisierungsdatei .ffw und des Formats der .btf-
+Dateien, kein Code, kein Text, kein Bild; der Name «Ferrite» dient nur dazu anzugeben,
+mit welcher Firmware das Programm arbeitet, das Logo wird nicht verwendet. Hiram
+(https://hiramfirmware.org, Matt NQ6N) ist eine inoffizielle, von Ferrite abgeleitete
+Firmware unter derselben Lizenz: das Programm erkennt sie als «inoffiziellen Build» und
+verwaltet nur die Kanäle. Die Original-Firmware stammt von Radtel
+(https://www.radtels.com) und ist nicht enthalten. Unabhängiges Programm, nicht
+verbunden mit nicsure, Ferrite, Hiram oder Radtel.
+
+BOOTLOADER DER QUANSHENG: K5TOOL (4.62): K5TOOL von qrp73
+(https://github.com/qrp73/K5TOOL, GNU GPL v3) wurde als Dokumentation der Bootloader der
+Quansheng UV-K5 herangezogen. Daraus stammt eine einzige Tatsache: ein Funkgerät mit
+einem Bootloader der Serie 5 meldet sich mit dem Paket 0x057A; das Programm erkennt es
+und hält mit einer Meldung an. Die verschlüsselte Übertragung dieses Bootloaders und
+ihre Schlüssel sind nicht enthalten. Kein Code von K5TOOL ist enthalten.
+
 OPENGD77 UND WEITERE FIRMWARES DES UV-K5 (4.16): OpenGD77 stammt von Roger Clark VK3KYY
 und anderen; Verbindung und Speicheraufbau stammen aus dem freien Programm qdmr von
 Hannes Matuschek DM3MAT (GNU GPL v3). Firmware NUNU von kamilsss655 und Firmware UV-KX

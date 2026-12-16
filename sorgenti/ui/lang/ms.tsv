@@ -6479,99 +6479,89 @@ cdc64aad	Kenwood TM-471A / TM-471E
 93b6c7cd	Kenwood TM-V71A / TM-V71E
 6c9ccca5	Kenwood TM-D710A / TM-D710E
 26d8ebf5	Kenwood TM-D710GA / TM-D710GE
-4d645415	⚠ Experimental functions (test versions only): not yet tried on a real radio.
-f23d9db0	They write straight into the radio's memory: use them only if you know what you are doing.
-0600e6e7	♻ Restore a full memory copy…
-ff72261e	🧩 Ferrite: write the parts of the .ffw file…
-13a4c698	Restore completed
-7cfdb1e5	Full copy written back to the radio.
-c33186b8	Blocks written and verified: 
-a6e8895a	Blocks written and verified: {0}; already equal: {1}.
-d1b78088	; already equal: 
-5dfd9424	; already equal: {0}.
-bbe6d829	The memory that was there before is saved in: 
-2eeb8107	The memory that was there before is saved in: {0}
-f9d079a5	Now load the normal firmware into the radio again.
-d79ae1b1	Parts written
-54a83738	Ferrite parts written and verified.
-dd849bc1	The radio restarts by itself with its texts and its logo.
-530f46cf	Restore of the full copy (experimental)
-131432ac	You are about to rewrite ALL the memory of the Radtel RT-950 Pro connected to {0}, factory calibration included, with the file: {1}
-09909b10	The radio must be running nicsure's «Backup & Restore» service firmware and be switched on.
-9767594c	Use ONLY the copy made from this very radio: with the copy of another radio the radio ends up out of calibration or does not start.
-6f3718ca	Before writing, the program saves the memory that is there now; then it writes only the blocks that differ and reads each one back. While writing, do not switch off, do not unplug and do not close the program.
-535c03ba	Function not yet tried on a real radio: you use it at your own risk.
-a743d018	Continue
-a0270454	To confirm, type 
-b10f53f6	To confirm, type {0}
-4142a80e	If the radio's factory calibration differs from the one in the file, the restore stops without writing anything (it is the sign that the copy is not from this radio).
-90fef4c4	Only if you are sure that the copy is from THIS radio and the calibration was changed by another firmware, you can ask to go on anyway.
-0d446dd3	Stop if the calibration differs
-a252be3f	Go on even if the calibration differs…
-8b41f91e	Ferrite: parts of the .ffw file (experimental)
-9817af40	You are about to write into the external memory of the Radtel RT-950 Pro connected to {0} the {1} parts of the Ferrite update file (texts, logo, fonts).
-7a6f2fa8	First load the Ferrite firmware with «Avvia l'aggiornamento» and wait until the radio has restarted with Ferrite: the program waits for it up to 45 seconds.
-a4bf4cc6	Only the areas meant for the parts are written, never the calibration; each part is read back and compared. While writing, do not switch off and do not unplug.
-8a4328c3	To confirm, type FERRITE
-96144bf2	update file refused: {0}
-d1f034d4	the update file has no parts to write into the external memory
-303b2235	the radio uses a memory layout ({0}, data in {1}) different from the file's: complete the update with the program of the author of Ferrite
-51181612	Writing the parts…
-328feb53	verification after writing failed
-9586568f	Parts written: the radio restarts
-cdf0ff50	writing of the parts interrupted ({0}: {1}). The firmware works anyway, with its fallback texts; the radio may stay waiting on the update page: leave it on and repeat the operation
-ff327856	to confirm, type {0}
-5f2db371	load the Ferrite .ffw update file first
-73aee2d5	Waiting for the radio with Ferrite
-99282df6	Writing to the radio: do not switch off and do not unplug
-d98b02d7	the factory calibration
-4959035d	the update area
-38208d15	the layout header
-0ac10466	the migration mark
-61542fc3	{0}: invalid address or size
-6c269bfc	{0}: {1} bytes, more than the {2} allowed
-4368cc19	{0}: aimed at an area that is never written ({1})
-16a43c16	{0}: address 0x{1} is not the start of a sector
-3042ac6e	{0}: 0x{1}-0x{2} is outside the allowed areas
-b95ea68f	invalid signature verification key
-2c86458d	the file's signature is not in the expected format
-5fdff755	the file is signed with a key different from the author's release key
-7be2c120	the signature does not match the content: file modified or damaged
-448207a2	invalid update file ({0})
-7d241032	update file in a newer format, which this version of the program does not know ({0})
-21c69776	the update file is not signed by the author: it is not used
-d29a5148	the update file is for another radio ({0})
-4cb7a9fd	the update file asks for a memory layout that this version of the program does not know ({0})
-ab3b56f6	damaged update file: the checksum of «{0}» does not match
-270c902a	RT-950 Pro, unofficial firmware Ferrite {0} ({1}), from the author's .ffw update file
-314cb361	Ferrite update file checked in full: valid author's signature, SHA-256 checksums of all files equal to those in the manifest
-46fe09b1	Ferrite is not Radtel's firmware: at its first start it erases the channels and settings of Radtel's firmware (the factory calibration stays). Before loading it, make the «Copia intera della memoria (4 MiB)» from this window: without that copy there is no way back to Radtel's firmware
-a2cc423c	Only for the Radtel RT-950 Pro: the author did not make it for the Bajeton BJ-9000 nor for the RT-950 without «Pro»
-04624d77	From here only the firmware is loaded: the {0} parts of the external memory (texts, logo, fonts) are not written with «Avvia l'aggiornamento» and Ferrite starts with its fallback texts. To install them use the author's program
-86d721a0	To go back from Ferrite to Radtel's firmware use the program of the author of Ferrite: it also puts back an area of the microcontroller that Radtel's firmware uses and that Ferrite can occupy. From here that step has not been tried yet
-14f94c69	experimental function: available only in test versions
-6b34e1e8	the file is not a full copy of the RT-950 Pro: it must be exactly {0} bytes (this one is {1})
-b8be8935	the file is empty: it is not the copy of a radio
-caa81d06	in the file the factory calibration is empty: it is not the copy of a working radio
-33c36ae8	the radio's factory calibration differs from the one in the file: the copy does not seem to be from this radio. Nothing has been written
-9b60e58e	Reading the current memory…
-b8b3ed01	copy of the current memory not saved, nothing has been written: {0}
-3de40f3c	The radio already holds this copy
-adf3fe31	restore interrupted at block 0x{0} ({1}). The radio still has the service firmware: leave it on and repeat the restore. The previous memory is saved in {2}
-a6de7148	Writing and verifying…
-e8ac160a	the radio did not confirm the save
-2d29f5b4	Choose the full memory copy
-90a1da59	Full copy of the RT-950 Pro (*.950spi, *.bin)|*.950spi;*.bin|All files|*.*
-c6e55fba	the file changed after the check: choose it again
-956f76cf	Writing the blocks that differ, each one read back and compared
-c14cf1ca	Previous memory saved in {0}
-e81f6d3a	Radtel RT-950 Pro with the free firmware Ferrite: 4000 channels with names up to 16 characters. The radio's programming cable, 115200 baud, radio switched on. Experimental: not yet tried on a real radio; read the radio first and keep the copy. The program hands the channels to the radio, which checks and saves them itself: calibration and zones are never written; the settings are read and, if you change them, the radio checks and applies them; before writing, the program reads the radio again and sends only the channels that changed. 
-7ef05507	documentation and public repository of the author of Ferrite (facts only)
+0600e6e7	♻ Pulihkan salinan penuh memori…
+ff72261e	🧩 Ferrite: tulis bahagian fail .ffw…
+13a4c698	Pemulihan selesai
+7cfdb1e5	Salinan penuh telah ditulis semula ke radio.
+c33186b8	Blok ditulis dan disahkan:
+a6e8895a	Blok ditulis dan disahkan: {0}; sudah sama: {1}.
+d1b78088	; sudah sama:
+5dfd9424	; sudah sama: {0}.
+bbe6d829	Memori yang ada sebelum ini disimpan dalam:
+2eeb8107	Memori yang ada sebelum ini disimpan dalam: {0}
+f9d079a5	Sekarang muatkan semula perisian tegar biasa ke dalam radio.
+d79ae1b1	Bahagian ditulis
+54a83738	Bahagian Ferrite ditulis dan disahkan.
+dd849bc1	Radio bermula semula dengan sendirinya bersama teks dan logonya.
+131432ac	Anda akan menulis semula SEMUA memori Radtel RT-950 Pro yang disambungkan ke {0}, termasuk penentukuran kilang, dengan fail: {1}
+09909b10	Radio mesti menjalankan perisian tegar servis «Backup & Restore» oleh nicsure dan dihidupkan.
+9767594c	Gunakan HANYA salinan yang dibuat daripada radio yang sama ini: dengan salinan radio lain, radio akan tersasar penentukurannya atau tidak dapat dimulakan.
+6f3718ca	Sebelum menulis, program menyimpan memori yang ada sekarang; kemudian ia menulis hanya blok yang berbeza dan membaca semula setiap satu. Semasa menulis, jangan matikan, jangan cabut kabel dan jangan tutup program.
+a743d018	Teruskan
+a0270454	Untuk mengesahkan, taip
+b10f53f6	Untuk mengesahkan, taip {0}
+4142a80e	Jika penentukuran kilang radio berbeza daripada yang ada dalam fail, pemulihan berhenti tanpa menulis apa-apa (itu tanda bahawa salinan bukan milik radio ini).
+90fef4c4	Hanya jika anda pasti salinan itu milik radio INI dan penentukuran telah diubah oleh perisian tegar lain, anda boleh meminta untuk meneruskan juga.
+0d446dd3	Berhenti jika penentukuran berbeza
+a252be3f	Teruskan walaupun penentukuran berbeza…
+9817af40	Anda akan menulis ke dalam memori luaran Radtel RT-950 Pro yang disambungkan ke {0} sebanyak {1} bahagian fail kemas kini Ferrite (teks, logo, fon).
+a4bf4cc6	Hanya kawasan yang dikhaskan untuk bahagian ditulis, tidak sekali-kali penentukuran; setiap bahagian dibaca semula dan dibandingkan. Semasa menulis, jangan matikan dan jangan cabut kabel.
+8a4328c3	Untuk mengesahkan, taip FERRITE
+96144bf2	fail kemas kini ditolak: {0}
+d1f034d4	fail kemas kini tidak mempunyai bahagian untuk ditulis ke dalam memori luaran
+303b2235	radio menggunakan susun atur memori ({0}, data dalam {1}) yang berbeza daripada fail: selesaikan kemas kini dengan program pengarang Ferrite
+51181612	Menulis bahagian…
+328feb53	pengesahan selepas penulisan gagal
+9586568f	Bahagian ditulis: radio bermula semula
+cdf0ff50	penulisan bahagian terganggu ({0}: {1}). Perisian tegar tetap berfungsi, dengan teks simpanannya; radio mungkin kekal menunggu di halaman kemas kini: biarkan ia hidup dan ulang operasi
+ff327856	untuk mengesahkan, taip {0}
+5f2db371	muatkan dahulu fail kemas kini .ffw Ferrite
+73aee2d5	Menunggu radio dengan Ferrite
+99282df6	Menulis ke radio: jangan matikan dan jangan cabut kabel
+d98b02d7	penentukuran kilang
+4959035d	kawasan kemas kini
+38208d15	pengepala susun atur
+0ac10466	tanda migrasi
+61542fc3	{0}: alamat atau saiz tidak sah
+6c269bfc	{0}: {1} bait, melebihi {2} yang dibenarkan
+4368cc19	{0}: menyasarkan kawasan yang tidak pernah ditulis ({1})
+16a43c16	{0}: alamat 0x{1} bukan permulaan sektor
+3042ac6e	{0}: 0x{1}-0x{2} berada di luar kawasan yang dibenarkan
+b95ea68f	kunci pengesahan tandatangan tidak sah
+2c86458d	tandatangan fail bukan dalam format yang dijangka
+7be2c120	tandatangan tidak sepadan dengan kandungan: fail diubah suai atau rosak
+448207a2	fail kemas kini tidak sah ({0})
+7d241032	fail kemas kini dalam format lebih baharu yang tidak dikenali oleh versi program ini ({0})
+21c69776	fail kemas kini tidak ditandatangani oleh pengarang: ia tidak digunakan
+d29a5148	fail kemas kini adalah untuk radio lain ({0})
+4cb7a9fd	fail kemas kini meminta susun atur memori yang tidak dikenali oleh versi program ini ({0})
+ab3b56f6	fail kemas kini rosak: hasil tambah semak «{0}» tidak sepadan
+270c902a	RT-950 Pro, perisian tegar tidak rasmi Ferrite {0} ({1}), daripada fail kemas kini .ffw pengarang
+314cb361	Fail kemas kini Ferrite disemak sepenuhnya: tandatangan pengarang sah, hasil tambah semak SHA-256 semua fail sama dengan yang ada dalam manifes
+46fe09b1	Ferrite bukan perisian tegar Radtel: pada permulaan pertama ia memadam saluran dan tetapan perisian tegar Radtel (penentukuran kilang kekal). Sebelum memuatkannya, buat «Salinan penuh memori (4 MiB)» dari tetingkap ini: tanpa salinan itu tiada jalan kembali ke perisian tegar Radtel
+a2cc423c	Hanya untuk Radtel RT-950 Pro: pengarang tidak membuatnya untuk Bajeton BJ-9000 atau RT-950 tanpa «Pro»
+14f94c69	fungsi percubaan: tersedia hanya dalam versi ujian
+6b34e1e8	fail ini bukan salinan penuh RT-950 Pro: ia mesti tepat {0} bait (fail ini {1})
+b8be8935	fail kosong: ia bukan salinan sebuah radio
+caa81d06	dalam fail, penentukuran kilang kosong: ia bukan salinan radio yang berfungsi
+33c36ae8	penentukuran kilang radio berbeza daripada yang ada dalam fail: salinan nampaknya bukan milik radio ini. Tiada apa-apa ditulis
+9b60e58e	Membaca memori semasa…
+b8b3ed01	salinan memori semasa tidak disimpan, tiada apa-apa ditulis: {0}
+3de40f3c	Radio sudah mengandungi salinan ini
+adf3fe31	pemulihan terganggu pada blok 0x{0} ({1}). Radio masih mempunyai perisian tegar servis: biarkan ia hidup dan ulang pemulihan. Memori sebelumnya disimpan dalam {2}
+a6de7148	Menulis dan mengesahkan…
+e8ac160a	radio tidak mengesahkan penyimpanan
+2d29f5b4	Pilih salinan penuh memori
+90a1da59	Salinan penuh RT-950 Pro (*.950spi, *.bin)|*.950spi;*.bin|Semua fail|*.*
+c6e55fba	fail berubah selepas semakan: pilih semula
+956f76cf	Menulis blok yang berbeza, setiap satu dibaca semula dan dibandingkan
+c14cf1ca	Memori sebelumnya disimpan dalam {0}
+7ef05507	dokumentasi dan repositori awam pengarang Ferrite (fakta sahaja)
 7ad0e453	Tetapan tidak ditulis: perisian tegar radio adalah versi yang berbeza daripada fail. Baca radio dan ubah semula.
 4d48b9bc	jawapan tidak dijangka kepada PASSSTA ({0})
 123f7e93	kata laluan pengaturcaraan ditetapkan pada radio dan radio tidak meneruskan: buang dengan perisian pengeluar
 66e431eb	Saluran tanpa nama. {0}Kunci saluran sibuk, «beat shift», PTT ID dan pengisyaratan saluran dikekalkan. Pemacu CHIRP (percubaan).
-42fe4e77	Firmware or archive (*.anc, *.BF, *.dat, *.kdhx, *.kdh, *.Firmware, *.bin, *.zip, *.rar)|*.anc;*.bf;*.dat;*.kdhx;*.kdh;*.firmware;*.btf;*.ffw;*.bin;*.zip;*.rar|
+42fe4e77	Perisian tegar atau arkib (*.anc, *.BF, *.dat, *.kdhx, *.kdh, *.Firmware, *.bin, *.zip, *.rar)|*.anc;*.bf;*.dat;*.kdhx;*.kdh;*.firmware;*.btf;*.ffw;*.bin;*.zip;*.rar|
 16f40fb5	Format masa
 74147cb2	12 jam
 36796b8a	Masa daripada GPS
@@ -6618,7 +6608,7 @@ b786fb78	FERRITE
 2a3fae90	RIPRISTINA
 010c841d	TARATURA DIVERSA
 3e435df3	FAIR
-1a89c981	trusted comment: 
+1a89c981	ulasan dipercayai:
 70edffbc	{0} › firmware.btf
 ec266ec8	Watch
 43e3e8e4	Single + scope
@@ -6871,7 +6861,6 @@ c7802fcb	Radio kini mempunyai {0}: untuk saluran dan tetapan gunakan kad «{1}»
 a3aa945a	alamat memberi respons, tetapi senarai tidak mengandungi pengulang yang boleh diimport
 deb5464b	permintaan tidak sah
 79cd8526	alamat tidak disimpan: {0}
-f609318f	Perisian tegar bebas Ferrite, ditulis dari awal oleh pengarangnya: bukan perisian tegar Radtel dan bukan nicFW950. Eksperimen: belum dicuba pada radio sebenar. Program membaca dan menulis saluran serta tetapan; dari kad ini, dengan «⬆ Kemas kini perisian tegar…», Ferrite dikemas kini dengan fail .ffw pengarang atau digantikan dengan perisian tegar lain.
 fcf3782f	Tinggi 30 W
 4615791e	250 saluran dengan nama 16 aksara (12 pada saluran 250). Antara 219 dan 220 MHz saluran sentiasa «data sahaja»; terima dan pancar mesti dalam jalur yang sama. {0}
 97eb64c5	radio tidak dapat menyimpan ofset antara terima dan pancar bagi saluran ini
@@ -6902,77 +6891,100 @@ fdf1f4e4	Weierwei VEV-V8 Plus
 59e1e98d	FEIJIE
 fb073b3f	Simpan saluran dan tetapan: tutup tetingkap ini, baca radio dari tab ini dan simpan failnya. Saluran dan tetapan tidak dibawa dari satu perisian tegar ke perisian tegar yang lain: selepas penggantian, ia ditulis semula dari tab perisian tegar baharu.
 21bcc850	Disyorkan: simpan juga salinan penuh memori dengan butang di bawah, pada langkah 2, dan simpan failnya. Ia berguna bagi sesiapa yang mahu mengembalikan radio tepat seperti keadaannya sekarang. Tandakan baris ini walaupun anda memilih untuk meneruskan tanpanya.
-d548fc27	Save the full memory copy with the button below, at step 2, and keep the file: at its first start Ferrite erases the channels and settings of the previous firmware, and this copy is needed to go back.
+d548fc27	Simpan salinan penuh memori dengan butang di bawah, pada langkah 2, dan simpan fail itu: pada permulaan pertama Ferrite memadam saluran dan tetapan perisian tegar sebelumnya, dan salinan ini diperlukan untuk berpatah balik.
 28acf895	Dapatkan dan simpan fail .BTF perisian tegar asal Radtel untuk radio ini: ia diperlukan untuk kembali semula dan untuk membetulkan pemuatan yang tidak berjaya.
-905dfd1c	If the radio has received from the phone an update of the original firmware that is not completed yet, complete it first: otherwise at the next power-on it would be written over Ferrite.
+905dfd1c	Jika radio telah menerima kemas kini perisian tegar asal daripada telefon yang belum selesai, selesaikan dahulu: jika tidak, apabila dihidupkan semula ia akan ditulis di atas Ferrite.
 26a32e45	Bateri dicas dan kabel dipasang kemas. Jika pemuatan terganggu, radio tidak rosak: letakkannya semula dalam mod kemas kini dan ulang.
 70265377	Jika pada akhirnya radio tidak dimulakan semula dengan sendirinya, matikan dan hidupkannya semula.
 d96c5821	Pada permulaan pertama nicFW950 lakukan tetapan semula kilangnya: dengan radio dimatikan, hidupkannya sambil menahan kekunci sisi paling bawah dan tunggu mesej selesai, kemudian matikan dan hidupkan semula.
 4e725a8f	nicFW950 tidak menggunakan penentukuran kilang Radtel, yang kekal dalam radio tanpa disentuh: kuasa dan penentukuran dilaraskan dari menunya, seperti yang diterangkan dalam dokumentasi pengarang.
 6f10ba7f	Perisian tegar asal bermula semula dengan data yang ditinggalkan oleh nicFW950 dalam memori: jika saluran atau menu kelihatan salah, lakukan tetapan semula kilang dari menu radio. Untuk kembali tepat kepada keadaan kilang, pengarang nicFW950 menyatakan supaya salinan penuh memori dipulihkan sebelum memuatkan perisian tegar asal.
-dd70a74b	Once Ferrite has started, write the parts of the .ffw file with the «Ferrite: write the parts of the .ffw file…» button of the experimental functions.
 251608f6	Buka tab perisian tegar baharu, baca radio dan tulis semula saluran yang disimpan pada langkah pertama: dengan «Tukar» ia dibawa dari satu tab ke tab yang lain.
 db9cd04f	Dari tab ini Ferrite hanya boleh dikemas kini: untuk kembali kepada perisian tegar Radtel atau beralih kepada nicFW950, salinan penuh memori perlu dipulihkan, dan program ini belum melakukannya dengan cara yang terbukti. Untuk itu gunakan fungsi «Back to stock» dalam program Ferrite Console pengarangnya.
 19f61a68	Peralihan kepada Ferrite tidak ditawarkan dari sini: ia memerlukan fungsi yang masih dalam percubaan, yang hanya ada dalam versi ujian program ini. Untuk memasang Ferrite gunakan program Ferrite Console pengarangnya.
-56f85d28	Prosedur ini mengikut petunjuk pengarang perisian tegar, tetapi dengan program ini ia belum dicuba pada radio sebenar.
 ce7db99d	Fail ini ialah {0}.
 5cad3102	Prosedur berpandu: sebelum memuatkan perisian tegar baharu
 3c5d710c	Selepas pemuatan
 c7c35726	Langkah seterusnya
-ade3d8fb	You need the full memory copy made BEFORE installing Ferrite: point the program to it with “Use a copy you already have…” below, at step 2. Without that copy there is no way back from here.
-5e257e9b	First load: put the radio in update mode, at step 1 choose the “Backup & Restore” service firmware (rt950pro_flash_backup_restore.btf) and load it with the start button.
-06aef7b1	With the service firmware running, press “Restore a full memory copy…” and choose the copy: the program checks that it belongs to this radio and puts the memory back as it was.
-f43e1ec9	Second load: put the radio in update mode again, at step 1 choose the destination firmware and start. The stock firmware file is lengthened by the program, to clean a page that Ferrite may have used.
-a8e43eb3	No full memory copy checked by the program: make the full copy, or point to the one you already have.
-32c7f229	The registered full memory copy is no longer valid: make it again or point to another one.
-00541b30	The full copy holds a pending update of the stock firmware: complete it first with the stock firmware, then make the copy again. The switch to Ferrite will not start.
-f8eb9944	Full copy ready. The restore to the radio is still missing: until it succeeds, the destination firmware will not start.
-f99c1fc4	Full copy restored to the radio: you can now load the destination firmware.
-db4e6b62	Full memory copy checked by the program: ready.
-267f13dc	This service firmware does not restart the radio by itself: switch it off and on yourself.
-70796d65	Update: loads a newer version of the same firmware. Channels and settings stay where they are.
-f825765b	Replace: changes the kind of firmware. It is a more delicate operation: follow the steps one at a time and tick each line only after doing it.
-ec850a2e	The full copy is a snapshot of the whole memory of the radio, factory calibration included. It is the only way to bring the radio back exactly as it was: keep it in a safe place.
-408d6ba6	The restore rewrites the memory of the radio with the full copy. The program compares the calibration: if the copy belongs to another radio it stops without writing anything.
-1aabc60a	Ferrite keeps texts, fonts and logo in a part of the radio's memory: this button writes them from the .ffw file. Without them Ferrite works with its fallback texts.
-36f8a1c3	Update mode: with the radio off, hold the two lower side keys and switch it on; the screen shows “Update”. In this mode the radio always accepts a firmware, even after a failed load.
-e05bf923	Explanation
-184798b8	📁 Use a copy you already have…
-e4476e78	this version of Ferrite is not handled by the program yet (link {0}): for now use Ferrite Console
-ca44127f	the full copy file can no longer be found
-eea1f4cd	the full copy file has changed since it was checked
-cde247b8	this stock firmware file has a shape the program does not know: it will not be loaded
-22655825	Reading the current memory: {0} s; blocks to write {1}, already equal {2}
-44502e21	Block 0x{0}: attempt {1} ({2})
-12aad589	Writing {0} blocks: {1} s; blocks that needed more than one attempt: {2}
-c1bf3140	Final check of the written blocks…
-269fdeb8	Restore completed in {0} s
-f3afd6c8	Copy not registered: {0}
-7cf2d309	The full memory copy is missing: make it with the “Full memory copy” button, or point the program to the one you already have. Without a copy checked by the program this switch will not start.
-3407668a	The registered full memory copy is no longer valid ({0}): make it again or point to another one.
-84a09903	The full copy holds a pending update of the stock firmware: at the next power-on the bootloader would write it over Ferrite. Complete that update first with the stock firmware, then make the full copy again.
-7adb2fad	Before loading this firmware the full memory copy must be restored: load the “Backup & Restore” service firmware, use “Restore a full memory copy” and then come back here (within 24 hours).
-aa88f77b	The full copy is made with the “Backup & Restore” service firmware: put it in the radio as the “Service firmware” box below explains, make the copy with the button at step 2, then put the radio back in update mode and carry on from here.
-350ffb85	“Backup & Restore” service firmware: when it is needed and how to use it
-dc47003c	The full copy of the memory and its restore cannot be done with the radio's normal firmware (original, nicFW950 or Ferrite): they need nicsure's “Backup & Restore” service firmware, file rt950pro_flash_backup_restore.btf. It is loaded like any firmware and stays in the radio until you load another one.
-82a99d6e	Put the radio in update mode, at step 1 choose the service firmware file and press «Start update». This works from every RT-950 Pro tab, whatever is selected between “Update” and “Replace”: the program recognises it by itself.
-aba9fc70	When the radio screen shows “BACKUP & RESTORE”, use the buttons at step 2: “Full copy of the memory” or “Restore a full memory copy”.
-34d0235c	The service firmware does nothing else: at the end put the radio back in update mode and load the firmware you want to use.
-e4e40eae	For the full copy and for the restore the radio must be running the “Backup & Restore” service firmware (the screen reads “BACKUP & RESTORE”): with the normal firmware the radio does not answer.
-f7473e8a	Download the service firmware here
-16e3ff90	Where to download the firmware: always check that you have the latest version
-3f67579f	The links open in the browser and lead to the authors' pages. Download the file, then choose it at step 1 with “File on the PC…”.
-c94db28a	Radtel's download page, item “Radtel RT-950 PRO Upgrading firmware” (.BTF file inside the zip)
-655e84d5	nicsure's page on Patreon, collection “nicFW RT-950 Pro Releases” (.btf file)
-7af367be	the author's site, with the .ffw update file
-f4e1ed1b	releases page on GitHub
-d9c83836	nicsure's public repository on GitHub (file rt950pro_flash_backup_restore.btf)
-9a82b941	Copy the log
-3687cc89	Log copied
-3dfdfb6c	The “Backup & Restore” service firmware is a small program by nicsure that can do only two things: read the whole memory of the radio and write it back. While it is running the radio neither transmits nor receives. It erases nothing: when you have finished, load the normal firmware again.
-6271d503	Radtel original firmware
-f2805a38	“Backup & Restore” service firmware
-f06ce5b4	Final check: {0} blocks read back, all equal to the copy
-f7fddde6	No confirmation of the save: this is normal with the service firmware, which writes each block at once
-27206f20	the radio does not answer the service firmware commands. For the full copy and for the restore the radio must be running the “Backup & Restore” service firmware (file rt950pro_flash_backup_restore.btf): put the radio in update mode, load it from step 1 of this window, wait for “BACKUP & RESTORE” to appear on the screen and try again. If the service firmware is already running, check cable and port
-b8be417f	USB-SERIAL CH340 (COM17) - simulated RT-950 Pro with the service firmware
+ade3d8fb	Salinan penuh memori yang dibuat SEBELUM memasang Ferrite diperlukan: tunjukkan kepada program dengan «Guna salinan yang sudah ada…» di bawah, pada langkah 2. Tanpa salinan itu tiada jalan kembali dari sini.
+5e257e9b	Muatan pertama: letakkan radio dalam mod kemas kini, pada langkah 1 pilih perisian tegar servis «Backup & Restore» (rt950pro_flash_backup_restore.btf) dan muatkannya dengan butang mula.
+06aef7b1	Semasa perisian tegar servis berjalan, tekan «Pulihkan salinan penuh memori…» dan pilih salinan itu: program memeriksa bahawa ia milik radio ini dan mengembalikan memori seperti asal.
+f43e1ec9	Muatan kedua: letakkan semula radio dalam mod kemas kini, pada langkah 1 pilih perisian tegar tujuan dan mulakan. Fail perisian tegar asal dipanjangkan oleh program untuk membersihkan satu halaman yang mungkin digunakan oleh Ferrite.
+a8e43eb3	Tiada salinan penuh yang disemak oleh program: buat salinan penuh atau tunjukkan salinan yang anda sudah ada.
+32c7f229	Salinan penuh yang didaftarkan tidak lagi sah: buat semula atau tunjukkan yang lain.
+00541b30	Dalam salinan penuh ada kemas kini perisian tegar asal yang tertangguh: selesaikan dahulu dengan perisian tegar asal, kemudian buat semula salinan. Peralihan ke Ferrite tidak akan bermula.
+f8eb9944	Salinan penuh sedia. Pemulihan ke radio belum dibuat: selagi belum berjaya, perisian tegar tujuan tidak akan dimuatkan.
+f99c1fc4	Salinan penuh telah dipulihkan ke radio: kini anda boleh memuatkan perisian tegar tujuan.
+db4e6b62	Salinan penuh disemak oleh program: sedia.
+267f13dc	Perisian tegar servis ini tidak memulakan semula radio dengan sendirinya: matikan dan hidupkannya sendiri.
+70796d65	Kemas kini: memuatkan versi lebih baharu bagi perisian tegar yang sama. Saluran dan tetapan kekal di tempatnya.
+f825765b	Ganti: menukar jenis perisian tegar. Ini operasi yang lebih rumit: ikut langkah satu demi satu dan tandakan setiap baris hanya selepas melakukannya.
+ec850a2e	Salinan penuh ialah gambaran seluruh memori radio, termasuk penentukuran kilang. Ia satu-satunya cara untuk mengembalikan radio tepat seperti asal: simpan di tempat yang selamat.
+408d6ba6	Pemulihan menulis semula memori radio dengan salinan penuh. Program membandingkan penentukuran: jika salinan itu milik radio lain, ia berhenti tanpa menulis apa-apa.
+1aabc60a	Ferrite menyimpan teks, fon dan logo dalam sebahagian memori radio: butang ini menulisnya daripada fail .ffw. Tanpanya, Ferrite berfungsi dengan teks simpanannya.
+36f8a1c3	Mod kemas kini: dengan radio dimatikan, tahan dua kekunci sisi bawah dan hidupkannya; skrin memaparkan «Update». Dalam mod ini radio sentiasa menerima perisian tegar, walaupun selepas muatan yang gagal.
+e05bf923	Penjelasan
+184798b8	📁 Guna salinan yang sudah ada…
+e4476e78	versi Ferrite ini belum disokong oleh program (sambungan {0}): buat masa ini gunakan Ferrite Console
+ca44127f	fail salinan penuh tidak lagi ditemui
+eea1f4cd	fail salinan penuh telah berubah sejak ia disemak
+cde247b8	fail perisian tegar asal ini mempunyai bentuk yang tidak dikenali program: ia tidak dimuatkan
+22655825	Membaca memori semasa: {0} s; blok untuk ditulis {1}, sudah sama {2}
+44502e21	Blok 0x{0}: percubaan {1} ({2})
+12aad589	Menulis {0} blok: {1} s; blok yang memerlukan lebih daripada satu percubaan: {2}
+c1bf3140	Semakan akhir blok yang ditulis…
+269fdeb8	Pemulihan selesai dalam {0} s
+f3afd6c8	Salinan tidak didaftarkan: {0}
+7cf2d309	Salinan penuh memori tiada: buat dengan butang «Salinan penuh memori» atau tunjukkan kepada program salinan yang anda sudah ada. Tanpa salinan yang disemak oleh program, peralihan ini tidak akan bermula.
+3407668a	Salinan penuh memori yang didaftarkan tidak lagi sah ({0}): buat semula atau tunjukkan yang lain.
+84a09903	Dalam salinan penuh ada kemas kini perisian tegar asal yang tertangguh: apabila dihidupkan semula, pemuat but akan menulisnya di atas Ferrite. Selesaikan dahulu kemas kini itu dengan perisian tegar asal, kemudian buat semula salinan penuh.
+7adb2fad	Sebelum memuatkan perisian tegar ini, salinan penuh memori mesti dipulihkan: muatkan perisian tegar servis «Backup & Restore», gunakan «Pulihkan salinan penuh memori» dan kemudian kembali ke sini (dalam masa 24 jam).
+aa88f77b	Salinan penuh dibuat dengan perisian tegar servis «Backup & Restore»: masukkannya ke dalam radio seperti yang diterangkan dalam kotak «Perisian tegar servis» di bawah, buat salinan dengan butang langkah 2, kemudian letakkan semula radio dalam mod kemas kini dan teruskan dari sini.
+350ffb85	Perisian tegar servis «Backup & Restore»: bila diperlukan dan cara menggunakannya
+dc47003c	Salinan penuh memori dan pemulihannya tidak boleh dibuat dengan perisian tegar biasa radio (asal, nicFW950 atau Ferrite): perisian tegar servis «Backup & Restore» oleh nicsure diperlukan, fail rt950pro_flash_backup_restore.btf. Ia dimuatkan seperti mana-mana perisian tegar dan kekal dalam radio sehingga anda memuatkan yang lain.
+82a99d6e	Letakkan radio dalam mod kemas kini, pada langkah 1 pilih fail perisian tegar servis dan tekan «Mulakan kemas kini». Ini boleh dibuat dari mana-mana tab RT-950 Pro, apa pun pilihan antara «Kemas kini» dan «Ganti»: program mengenalinya sendiri.
+aba9fc70	Apabila skrin radio memaparkan «BACKUP & RESTORE», gunakan butang langkah 2: «Salinan penuh memori» atau «Pulihkan salinan penuh memori».
+34d0235c	Perisian tegar servis tidak melakukan perkara lain: pada akhirnya letakkan semula radio dalam mod kemas kini dan muatkan perisian tegar yang anda mahu gunakan.
+e4e40eae	Untuk salinan penuh dan pemulihan, radio mesti menjalankan perisian tegar servis «Backup & Restore» (skrin memaparkan «BACKUP & RESTORE»): dengan perisian tegar biasa radio tidak menjawab.
+f7473e8a	Muat turun perisian tegar servis di sini
+16e3ff90	Tempat memuat turun perisian tegar: sentiasa pastikan anda mempunyai versi terkini
+3f67579f	Pautan dibuka dalam pelayar dan membawa ke halaman pengarang. Muat turun fail, kemudian pilihnya pada langkah 1 dengan «Fail pada PC…».
+c94db28a	halaman muat turun Radtel, item «Radtel RT-950 PRO Upgrading firmware» (fail .BTF dalam zip)
+655e84d5	halaman nicsure di Patreon, koleksi «nicFW RT-950 Pro Releases» (fail .btf)
+7af367be	laman pengarang, dengan fail kemas kini .ffw
+f4e1ed1b	halaman keluaran di GitHub
+d9c83836	repositori awam nicsure di GitHub (fail rt950pro_flash_backup_restore.btf)
+9a82b941	Salin log
+3687cc89	Log disalin
+3dfdfb6c	Perisian tegar servis «Backup & Restore» ialah program kecil oleh nicsure yang hanya boleh melakukan dua perkara: membaca seluruh memori radio dan menulisnya semula. Semasa ia berjalan radio tidak memancar dan tidak menerima. Ia tidak memadam apa-apa: apabila selesai, muatkan semula perisian tegar biasa.
+6271d503	Perisian tegar asal Radtel
+f2805a38	Perisian tegar servis «Backup & Restore»
+f06ce5b4	Semakan akhir: {0} blok dibaca semula, semuanya sama dengan salinan
+f7fddde6	Tiada pengesahan penyimpanan: ini biasa dengan perisian tegar servis, yang menulis setiap blok serta-merta
+27206f20	radio tidak menjawab arahan perisian tegar servis. Untuk salinan penuh dan pemulihan, radio mesti menjalankan perisian tegar servis «Backup & Restore» (fail rt950pro_flash_backup_restore.btf): letakkan radio dalam mod kemas kini, muatkannya dari langkah 1 tetingkap ini, tunggu sehingga «BACKUP & RESTORE» muncul pada skrin dan cuba lagi. Jika perisian tegar servis sudah berjalan, periksa kabel dan port
+b8be417f	USB-SERIAL CH340 (COM17) - RT-950 Pro simulasi dengan perisian tegar servis
+0432216d	Apabila Ferrite telah bermula, tulis bahagian fail .ffw dengan butang «Ferrite: tulis bahagian fail .ffw…» pada langkah 2.
+35e1b4e2	Prosedur ini telah dicuba pada radio sebenar pada Disember 2026, pada Radtel RT-950 Pro (perisian tegar asal V0.30, nicFW950, Ferrite 0.9.12). Ia tetap operasi yang rumit: ikut langkah satu demi satu.
+18285762	Butang ini hanya aktif selepas anda memilih fail .ffw Ferrite pada langkah 1: program mengambil bahagian yang hendak ditulis daripada fail itu.
+2bc0e6ca	Jangan muatkan perisian tegar servis jika anda tidak memerlukan salinan penuh atau pemulihan: dengannya radio tidak berfungsi sebagai radio. Jika selepas memuatkannya anda tidak dapat terus memasang semula perisian tegar asal Radtel, muatkan dahulu nicFW950 (atau Ferrite) dan kemudian perisian tegar asal: itulah penyelesaian yang ditemui dalam ujian pada radio sebenar.
+1df711cf	Operasi yang menulis terus ke dalam memori radio
+201a8e83	Ia telah dicuba pada RT-950 Pro sebenar, tetapi tetap rumit: gunakannya dengan mengikut prosedur berpandu dan sentiasa simpan salinan penuh.
+c137ebe5	Pemulihan salinan penuh
+8cb9c552	Ferrite: bahagian fail .ffw
+6927a216	Perisian tegar Ferrite, ditulis dari awal oleh pengarangnya (sumber awam, lesen PolyForm Noncommercial: kegunaan bukan komersial): ia bukan perisian tegar Radtel dan bukan nicFW950. Dicuba pada RT-950 Pro sebenar pada Disember 2026 dengan Ferrite 0.9.12. Perisian tegar tidak rasmi terbitan Ferrite, contohnya Hiram, diurus dari tab ini untuk saluran sahaja. Program membaca dan menulis saluran serta tetapan; dari tab ini, dengan «⬆ Kemas kini perisian tegar…», Ferrite dikemas kini dengan fail .ffw pengarang atau digantikan dengan perisian tegar lain.
+83b806e6	Radtel RT-950 Pro dengan perisian tegar Ferrite: 4000 saluran dengan nama sehingga 16 aksara. Kabel pengaturcaraan radio, 115200 baud, radio dihidupkan. Baca radio dahulu dan simpan salinannya. Program menyerahkan saluran kepada radio, yang menyemak dan menyimpannya sendiri: penentukuran dan zon tidak pernah ditulis; tetapan dibaca dan, jika anda mengubahnya, radio yang menyemak dan menggunakannya; sebelum menulis, program membaca semula radio dan menghantar hanya saluran yang berubah.
+ffc4ea83	Radio mempunyai perisian tegar tidak rasmi terbitan Ferrite (contohnya Hiram): program mengurus saluran sahaja. Tetapan tidak dibaca dan tidak ditulis, kerana dalam perisian tegar terbitan ia mungkin berada di kedudukan yang berbeza.
+839bccda	radio ini mempunyai pemuat but siri 5, yang hanya menerima pemindahan tersulit: program tidak menyokongnya dan tidak menghantar apa-apa. Gunakan program kemas kini Quansheng
+8ef9c2c6	📤 Eksport salinan sandaran…
+cb429715	Muatkan dahulu perisian tegar Ferrite dengan «Mulakan kemas kini» dan tunggu sehingga radio bermula semula dengan Ferrite: program menunggunya sehingga 45 saat.
+c9941176	Pilih salinan sandaran untuk dieksport
+242fe4ee	Semua fail|*.*
+8b29852c	pilih fail daripada folder salinan sandaran
+d5809185	fail yang dipilih tidak dapat dibaca
+b9308243	Eksport salinan sandaran
+c7b27930	pilih folder selain folder salinan sandaran
+6f54b5f0	fail tidak dapat disimpan: {0}
+28c74758	fail yang dieksport tidak sama dengan yang asal: cuba lagi dalam folder lain
+fe035d07	fail ditandatangani dengan kunci yang berbeza daripada kunci keluaran pengarang Ferrite: ia perisian tegar terbitan (contohnya Hiram) atau binaan sendiri, dan tidak dimuatkan dari sini
+cd026436	Perisian tegar dimuatkan dengan «Mulakan kemas kini»; {0} bahagian memori luaran (teks, logo, fon) ditulis selepas itu, apabila Ferrite telah bermula, dengan butang «Ferrite: tulis bahagian fail .ffw…» pada langkah 2. Tanpa bahagian itu Ferrite berfungsi dengan teks simpanannya
+4da04583	Untuk kembali daripada Ferrite ke perisian tegar Radtel, gunakan «Ganti» dari tab «RT-950 Pro (perisian tegar Ferrite)»: prosedur berpandu memulihkan salinan penuh memori dan turut membersihkan halaman mikropengawal yang mungkin diduduki Ferrite

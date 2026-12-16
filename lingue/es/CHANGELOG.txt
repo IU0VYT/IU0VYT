@@ -7,6 +7,32 @@ completa de las versiones anteriores (1.0 - 4.12) está en el original italiano,
 CHANGELOG.txt, en la carpeta principal del paquete; las principales novedades de cada
 versión también se resumen en LEEME.txt.
 
+4.62.0 (16/12/2026)
+-------------------
+- RT-950 Pro, todos los firmware también en la versión estable: la copia completa
+  de la memoria y su restauración, los pasos entre el firmware original, nicFW950 y
+  Ferrite y la escritura de las partes del archivo .ffw ya no son funciones de
+  prueba: el autor las probó en una RT-950 Pro real el 15/12/2026 y todas salieron
+  bien al primer intento
+- Ventana del firmware de la RT-950 Pro: explicación junto al botón de las partes
+  de Ferrite (se activa tras elegir el archivo .ffw), aviso sobre el firmware de
+  servicio «Backup & Restore» (no cargarlo si no hace falta, y cómo remediarlo),
+  avisos del archivo .ffw actualizados
+- Firmware derivados de Ferrite (por ejemplo Hiram): la radio se reconoce como
+  «compilación no oficial» y solo se gestionan los canales; los ajustes no se leen
+  ni se escriben, porque pueden estar en posiciones distintas. Un archivo .ffw no
+  firmado por el autor de Ferrite no se carga
+- Copias de seguridad: nuevo botón «Exportar una copia de seguridad…» en la ventana
+  del cable: guarda donde quieras un duplicado de una copia, releído y comparado;
+  el original se queda en su carpeta
+- Traducciones y licencias: todos los textos de la ventana del firmware de la
+  RT-950 Pro están ahora traducidos a los 12 idiomas; AUTORES_Y_LICENCIAS indica
+  con precisión qué procede de los proyectos nicFW950, Ferrite, Hiram y K5TOOL
+  (solo hechos técnicos, ningún código) y que Ferrite tiene licencia PolyForm
+  Noncommercial. Quansheng: una radio con un cargador de la serie 5 se reconoce y
+  el programa se detiene con un mensaje claro
+- Galería: 812 modelos de 64 marcas (762 con canales, 676 con ajustes).
+
 4.61.0 (15/12/2026)
 -------------------
 - RT-950 Pro, restauración de la copia completa de la memoria: funciona al primer

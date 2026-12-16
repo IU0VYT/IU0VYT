@@ -224,6 +224,10 @@ RADTEL RT-950 PRO、BAJETON BJ-9000 和 RADTEL RT-950（4.6、4.7）
 
 NICFW 固件（4.15）：nicFW 由 nicsure 开发（https://nicsure.co.uk）。为实现互操作，信道存储、设置和连接命令均取自作者公布的文档（https://github.com/nicsure/nicfw2docs, https://github.com/nicsure/nicFW880_950_Docs）。未包含 nicsure 的任何代码、程序或固件：drv_nicfw.go 和 settings_nicfw.go 均从零编写。本程序为独立程序，与 nicsure 无关联。
 
+RADTEL RT-950 PRO 的非原厂固件（4.49 - 4.62）：软件包和源代码中不包含以下项目的任何固件、程序或代码行：IU0VYT Flash 只包含从零编写的代码，仅使用互操作所必需的技术事实（连接命令、存储位置、文件格式）。固件文件由用户自行从其作者的页面选择并下载，仍归其作者所有，并适用其各自的许可证。nicFW950 和服务固件“Backup & Restore”（完整存储备份与恢复）由 nicsure 开发（https://nicsure.co.uk）：事实取自作者的公开文档（nicFW880_950_Docs、RT-950-Pro-Web-Flasher），仅就服务固件接受哪些命令这一点，还出于互操作目的检查了作者发布的文件；RT-950-Pro-Web-Flasher 仓库未声明许可证，因此不复制也不再分发其中任何内容，“在此下载服务固件”按钮应用户请求直接从作者的仓库获取该文件。Ferrite：Copyright 2026 Alex Harvey（https://ferritefw.dev），PolyForm Noncommercial 1.0.0 许可证（非商业使用：不是 GPL 意义上的自由软件）；只采用了连接、.ffw 更新文件和 .btf 文件格式的事实，没有任何代码、文字或图像；“Ferrite”名称仅用于说明本程序支持哪种固件，不使用其标志。Hiram（https://hiramfirmware.org，Matt NQ6N）是由 Ferrite 派生的非官方固件，采用相同许可证：程序将其识别为“非官方构建”，只管理信道。原厂固件归 Radtel 所有（https://www.radtels.com），未包含在内。本程序独立开发，与 nicsure、Ferrite、Hiram 或 Radtel 无关联。
+
+QUANSHENG 引导程序：K5TOOL（4.62）：qrp73 的 K5TOOL（https://github.com/qrp73/K5TOOL，GNU GPL v3）被用作 Quansheng UV-K5 引导程序的文档。只取用了一个事实：带 5 系列引导程序的电台以数据包 0x057A 宣告自己；程序识别后给出提示并停止。该引导程序的加密传输及其密钥未包含在内。不包含 K5TOOL 的任何代码。
+
 OPENGD77 和 UV-K5 的其他固件（4.16）：OpenGD77 由 Roger Clark VK3KYY 等人开发；连接方式和存储结构取自 Hannes Matuschek DM3MAT 的自由软件 qdmr（GNU GPL v3）。kamilsss655 的 NUNU 固件和 joaquim.org 的 UV-KX 固件（Apache 2.0）：存储结构和写入方式与其作者发布的 CHIRP 驱动相同（源自 Jacek Lipkowski SQ5BPF 的 uvk5.py，GNU GPL v2 或更高版本）。未包含这些作者的任何固件或程序；drv_ogd77.go 和 drv_uvkx.go 在 IU0VYT Flash 中编写。本程序为独立程序，与他们无关联（https://www.opengd77.com, https://github.com/hmatuschek/qdmr, https://github.com/kamilsss655/uv-k5-firmware-custom, https://github.com/joaquimorg/UV-KX）。
 
 KENWOOD TH-F6/F7、TH-G71、TH-D7、TH-K2 和 TK 手持机（4.17）：drv_kwlive.go 使用 CHIRP 的 kenwood_live.py 和 kenwood_d7.py 驱动的命令（Copyright 2010 Dan Smith）；drv_kwtk60.go 和 drv_kwtk_var.go 源自 CHIRP 的 tk270.py 和 tk760g.py（Copyright 2016 Pavel Milanes CO7WT），GNU GPL v3。Radtel RT-860 的目录条目来自与厂商软件的比对，未包含该软件的任何内容。

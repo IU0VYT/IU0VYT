@@ -6479,99 +6479,89 @@ cdc64aad	Kenwood TM-471A / TM-471E
 93b6c7cd	Kenwood TM-V71A / TM-V71E
 6c9ccca5	Kenwood TM-D710A / TM-D710E
 26d8ebf5	Kenwood TM-D710GA / TM-D710GE
-4d645415	⚠ Experimental functions (test versions only): not yet tried on a real radio.
-f23d9db0	They write straight into the radio's memory: use them only if you know what you are doing.
-0600e6e7	♻ Restore a full memory copy…
-ff72261e	🧩 Ferrite: write the parts of the .ffw file…
-13a4c698	Restore completed
-7cfdb1e5	Full copy written back to the radio.
-c33186b8	Blocks written and verified: 
-a6e8895a	Blocks written and verified: {0}; already equal: {1}.
-d1b78088	; already equal: 
-5dfd9424	; already equal: {0}.
-bbe6d829	The memory that was there before is saved in: 
-2eeb8107	The memory that was there before is saved in: {0}
-f9d079a5	Now load the normal firmware into the radio again.
-d79ae1b1	Parts written
-54a83738	Ferrite parts written and verified.
-dd849bc1	The radio restarts by itself with its texts and its logo.
-530f46cf	Restore of the full copy (experimental)
-131432ac	You are about to rewrite ALL the memory of the Radtel RT-950 Pro connected to {0}, factory calibration included, with the file: {1}
-09909b10	The radio must be running nicsure's «Backup & Restore» service firmware and be switched on.
-9767594c	Use ONLY the copy made from this very radio: with the copy of another radio the radio ends up out of calibration or does not start.
-6f3718ca	Before writing, the program saves the memory that is there now; then it writes only the blocks that differ and reads each one back. While writing, do not switch off, do not unplug and do not close the program.
-535c03ba	Function not yet tried on a real radio: you use it at your own risk.
-a743d018	Continue
-a0270454	To confirm, type 
-b10f53f6	To confirm, type {0}
-4142a80e	If the radio's factory calibration differs from the one in the file, the restore stops without writing anything (it is the sign that the copy is not from this radio).
-90fef4c4	Only if you are sure that the copy is from THIS radio and the calibration was changed by another firmware, you can ask to go on anyway.
-0d446dd3	Stop if the calibration differs
-a252be3f	Go on even if the calibration differs…
-8b41f91e	Ferrite: parts of the .ffw file (experimental)
-9817af40	You are about to write into the external memory of the Radtel RT-950 Pro connected to {0} the {1} parts of the Ferrite update file (texts, logo, fonts).
-7a6f2fa8	First load the Ferrite firmware with «Avvia l'aggiornamento» and wait until the radio has restarted with Ferrite: the program waits for it up to 45 seconds.
-a4bf4cc6	Only the areas meant for the parts are written, never the calibration; each part is read back and compared. While writing, do not switch off and do not unplug.
-8a4328c3	To confirm, type FERRITE
-96144bf2	update file refused: {0}
-d1f034d4	the update file has no parts to write into the external memory
-303b2235	the radio uses a memory layout ({0}, data in {1}) different from the file's: complete the update with the program of the author of Ferrite
-51181612	Writing the parts…
-328feb53	verification after writing failed
-9586568f	Parts written: the radio restarts
-cdf0ff50	writing of the parts interrupted ({0}: {1}). The firmware works anyway, with its fallback texts; the radio may stay waiting on the update page: leave it on and repeat the operation
-ff327856	to confirm, type {0}
-5f2db371	load the Ferrite .ffw update file first
-73aee2d5	Waiting for the radio with Ferrite
-99282df6	Writing to the radio: do not switch off and do not unplug
-d98b02d7	the factory calibration
-4959035d	the update area
-38208d15	the layout header
-0ac10466	the migration mark
-61542fc3	{0}: invalid address or size
-6c269bfc	{0}: {1} bytes, more than the {2} allowed
-4368cc19	{0}: aimed at an area that is never written ({1})
-16a43c16	{0}: address 0x{1} is not the start of a sector
-3042ac6e	{0}: 0x{1}-0x{2} is outside the allowed areas
-b95ea68f	invalid signature verification key
-2c86458d	the file's signature is not in the expected format
-5fdff755	the file is signed with a key different from the author's release key
-7be2c120	the signature does not match the content: file modified or damaged
-448207a2	invalid update file ({0})
-7d241032	update file in a newer format, which this version of the program does not know ({0})
-21c69776	the update file is not signed by the author: it is not used
-d29a5148	the update file is for another radio ({0})
-4cb7a9fd	the update file asks for a memory layout that this version of the program does not know ({0})
-ab3b56f6	damaged update file: the checksum of «{0}» does not match
-270c902a	RT-950 Pro, unofficial firmware Ferrite {0} ({1}), from the author's .ffw update file
-314cb361	Ferrite update file checked in full: valid author's signature, SHA-256 checksums of all files equal to those in the manifest
-46fe09b1	Ferrite is not Radtel's firmware: at its first start it erases the channels and settings of Radtel's firmware (the factory calibration stays). Before loading it, make the «Copia intera della memoria (4 MiB)» from this window: without that copy there is no way back to Radtel's firmware
-a2cc423c	Only for the Radtel RT-950 Pro: the author did not make it for the Bajeton BJ-9000 nor for the RT-950 without «Pro»
-04624d77	From here only the firmware is loaded: the {0} parts of the external memory (texts, logo, fonts) are not written with «Avvia l'aggiornamento» and Ferrite starts with its fallback texts. To install them use the author's program
-86d721a0	To go back from Ferrite to Radtel's firmware use the program of the author of Ferrite: it also puts back an area of the microcontroller that Radtel's firmware uses and that Ferrite can occupy. From here that step has not been tried yet
-14f94c69	experimental function: available only in test versions
-6b34e1e8	the file is not a full copy of the RT-950 Pro: it must be exactly {0} bytes (this one is {1})
-b8be8935	the file is empty: it is not the copy of a radio
-caa81d06	in the file the factory calibration is empty: it is not the copy of a working radio
-33c36ae8	the radio's factory calibration differs from the one in the file: the copy does not seem to be from this radio. Nothing has been written
-9b60e58e	Reading the current memory…
-b8b3ed01	copy of the current memory not saved, nothing has been written: {0}
-3de40f3c	The radio already holds this copy
-adf3fe31	restore interrupted at block 0x{0} ({1}). The radio still has the service firmware: leave it on and repeat the restore. The previous memory is saved in {2}
-a6de7148	Writing and verifying…
-e8ac160a	the radio did not confirm the save
-2d29f5b4	Choose the full memory copy
-90a1da59	Full copy of the RT-950 Pro (*.950spi, *.bin)|*.950spi;*.bin|All files|*.*
-c6e55fba	the file changed after the check: choose it again
-956f76cf	Writing the blocks that differ, each one read back and compared
-c14cf1ca	Previous memory saved in {0}
-e81f6d3a	Radtel RT-950 Pro with the free firmware Ferrite: 4000 channels with names up to 16 characters. The radio's programming cable, 115200 baud, radio switched on. Experimental: not yet tried on a real radio; read the radio first and keep the copy. The program hands the channels to the radio, which checks and saves them itself: calibration and zones are never written; the settings are read and, if you change them, the radio checks and applies them; before writing, the program reads the radio again and sends only the channels that changed. 
-7ef05507	documentation and public repository of the author of Ferrite (facts only)
+0600e6e7	♻ 메모리 전체 복사본 복원…
+ff72261e	🧩 Ferrite: .ffw 파일의 파트 기록…
+13a4c698	복원 완료
+7cfdb1e5	전체 복사본을 무전기에 다시 기록했습니다.
+c33186b8	기록하고 검증한 블록:
+a6e8895a	기록하고 검증한 블록: {0}; 이미 같음: {1}.
+d1b78088	; 이미 같음:
+5dfd9424	; 이미 같음: {0}.
+bbe6d829	이전에 있던 메모리의 저장 위치:
+2eeb8107	이전에 있던 메모리의 저장 위치: {0}
+f9d079a5	이제 일반 펌웨어를 무전기에 다시 기록하세요.
+d79ae1b1	파트 기록 완료
+54a83738	Ferrite의 파트를 기록하고 검증했습니다.
+dd849bc1	무전기가 문구와 로고를 갖춘 채 스스로 다시 시작합니다.
+131432ac	{0}에 연결된 Radtel RT-950 Pro의 메모리 전체를 공장 교정값까지 포함해 다음 파일로 다시 기록하려고 합니다: {1}
+09909b10	무전기에서 nicsure의 서비스 펌웨어 «Backup & Restore»가 실행 중이고 전원이 켜져 있어야 합니다.
+9767594c	반드시 바로 이 무전기에서 만든 복사본만 사용하세요. 다른 무전기의 복사본을 쓰면 교정이 틀어지거나 시작되지 않습니다.
+6f3718ca	기록하기 전에 프로그램이 현재 메모리를 저장합니다. 그런 다음 다른 블록만 기록하고 하나씩 다시 읽어 확인합니다. 기록하는 동안 전원을 끄거나 케이블을 뽑거나 프로그램을 닫지 마세요.
+a743d018	계속
+a0270454	확인하려면 다음을 입력하세요:
+b10f53f6	확인하려면 {0}을(를) 입력하세요
+4142a80e	무전기의 공장 교정값이 파일의 것과 다르면 복원은 아무것도 기록하지 않고 멈춥니다(복사본이 이 무전기의 것이 아니라는 표시입니다).
+90fef4c4	복사본이 바로 이 무전기의 것이고 교정값이 다른 펌웨어에 의해 바뀐 것이 확실한 경우에만 그래도 계속하도록 요청할 수 있습니다.
+0d446dd3	교정값이 다르면 중지
+a252be3f	교정값이 달라도 계속…
+9817af40	{0}에 연결된 Radtel RT-950 Pro의 외부 메모리에 Ferrite 업데이트 파일의 파트 {1}개(문구, 로고, 글꼴)를 기록하려고 합니다.
+a4bf4cc6	파트용으로 정해진 영역만 기록하며 교정값은 절대 기록하지 않습니다. 각 파트는 다시 읽어 비교합니다. 기록하는 동안 전원을 끄거나 케이블을 뽑지 마세요.
+8a4328c3	확인하려면 FERRITE를 입력하세요
+96144bf2	업데이트 파일이 거부되었습니다: {0}
+d1f034d4	업데이트 파일에 외부 메모리에 기록할 파트가 없습니다
+303b2235	무전기가 파일과 다른 메모리 배치({0}, 데이터는 {1})를 사용합니다. Ferrite 제작자의 프로그램으로 업데이트를 완료하세요
+51181612	파트 기록 중…
+328feb53	기록 후 검증에 실패했습니다
+9586568f	파트 기록 완료: 무전기가 다시 시작합니다
+cdf0ff50	파트 기록이 중단되었습니다({0}: {1}). 펌웨어는 예비 문구로 그대로 동작합니다. 무전기가 업데이트 화면에서 대기할 수 있습니다. 켜 둔 채로 작업을 다시 하세요
+ff327856	확인하려면 {0}을(를) 입력하세요
+5f2db371	먼저 Ferrite의 .ffw 업데이트 파일을 불러오세요
+73aee2d5	Ferrite가 실행된 무전기를 기다리는 중
+99282df6	무전기에 기록 중: 전원을 끄거나 케이블을 뽑지 마세요
+d98b02d7	공장 교정값
+4959035d	업데이트 영역
+38208d15	배치 헤더
+0ac10466	이전 표시
+61542fc3	{0}: 주소 또는 크기가 올바르지 않습니다
+6c269bfc	{0}: {1}바이트로, 허용된 {2}보다 큽니다
+4368cc19	{0}: 절대 기록하지 않는 영역을 가리킵니다({1})
+16a43c16	{0}: 주소 0x{1}은(는) 섹터의 시작이 아닙니다
+3042ac6e	{0}: 0x{1}-0x{2}은(는) 허용된 영역 밖입니다
+b95ea68f	서명 검증 키가 올바르지 않습니다
+2c86458d	파일의 서명이 예상한 형식이 아닙니다
+7be2c120	서명이 내용과 일치하지 않습니다: 파일이 수정되었거나 손상되었습니다
+448207a2	업데이트 파일이 올바르지 않습니다({0})
+7d241032	업데이트 파일이 이 버전의 프로그램이 알지 못하는 더 새로운 형식입니다({0})
+21c69776	업데이트 파일에 제작자의 서명이 없습니다: 사용하지 않습니다
+d29a5148	업데이트 파일이 다른 무전기용입니다({0})
+4cb7a9fd	업데이트 파일이 이 버전의 프로그램이 알지 못하는 메모리 배치를 요구합니다({0})
+ab3b56f6	업데이트 파일이 손상되었습니다: «{0}»의 체크섬이 일치하지 않습니다
+270c902a	RT-950 Pro, 비공식 펌웨어 Ferrite {0}({1}), 제작자의 .ffw 업데이트 파일에서
+314cb361	Ferrite 업데이트 파일을 전부 확인했습니다: 제작자의 서명이 유효하고 모든 파일의 SHA-256 체크섬이 매니페스트와 같습니다
+46fe09b1	Ferrite는 Radtel의 펌웨어가 아닙니다. 처음 시작할 때 Radtel 펌웨어의 채널과 설정을 지웁니다(공장 교정값은 남습니다). 기록하기 전에 이 창에서 «메모리 전체 복사(4 MiB)»를 하세요. 그 복사본이 없으면 Radtel의 펌웨어로 돌아갈 수 없습니다
+a2cc423c	Radtel RT-950 Pro 전용: 제작자는 Bajeton BJ-9000이나 «Pro»가 없는 RT-950용으로 만들지 않았습니다
+14f94c69	실험적 기능: 테스트 버전에서만 사용할 수 있습니다
+6b34e1e8	이 파일은 RT-950 Pro의 전체 복사본이 아닙니다: 정확히 {0}바이트여야 합니다(이 파일은 {1})
+b8be8935	파일이 비어 있습니다: 무전기의 복사본이 아닙니다
+caa81d06	파일의 공장 교정값이 비어 있습니다: 정상 동작하는 무전기의 복사본이 아닙니다
+33c36ae8	무전기의 공장 교정값이 파일의 것과 다릅니다: 복사본이 이 무전기의 것이 아닌 것 같습니다. 아무것도 기록하지 않았습니다
+9b60e58e	현재 메모리를 읽는 중…
+b8b3ed01	현재 메모리의 복사본을 저장하지 못했습니다. 아무것도 기록하지 않았습니다: {0}
+3de40f3c	무전기에 이미 이 복사본이 들어 있습니다
+adf3fe31	복원이 블록 0x{0}에서 중단되었습니다({1}). 무전기에는 아직 서비스 펌웨어가 있습니다. 켜 둔 채로 복원을 다시 하세요. 이전 메모리는 {2}에 저장되어 있습니다
+a6de7148	기록하고 검증하는 중…
+e8ac160a	무전기가 저장을 확인하지 않았습니다
+2d29f5b4	메모리 전체 복사본 선택
+90a1da59	RT-950 Pro 전체 복사본 (*.950spi, *.bin)|*.950spi;*.bin|모든 파일|*.*
+c6e55fba	확인 이후 파일이 바뀌었습니다: 다시 선택하세요
+956f76cf	다른 블록을 기록하고, 각각 다시 읽어 비교하는 중
+c14cf1ca	이전 메모리를 {0}에 저장했습니다
+7ef05507	Ferrite 제작자의 문서와 공개 저장소(사실만)
 7ad0e453	설정이 기록되지 않았습니다. 무전기 펌웨어 버전이 파일의 버전과 다릅니다. 무전기를 읽은 뒤 다시 변경하세요.
 4d48b9bc	PASSSTA에 대한 예기치 않은 응답 ({0})
 123f7e93	무전기에 프로그래밍 암호가 설정되어 있어 진행되지 않습니다. 제조사 프로그램으로 해제하세요
 66e431eb	이름 없는 채널. {0}채널의 통화 중 잠금, «beat shift», PTT ID, 신호 방식은 유지됩니다. CHIRP 드라이버(실험적).
-42fe4e77	Firmware or archive (*.anc, *.BF, *.dat, *.kdhx, *.kdh, *.Firmware, *.bin, *.zip, *.rar)|*.anc;*.bf;*.dat;*.kdhx;*.kdh;*.firmware;*.btf;*.ffw;*.bin;*.zip;*.rar|
+42fe4e77	펌웨어 또는 압축 파일 (*.anc, *.BF, *.dat, *.kdhx, *.kdh, *.Firmware, *.bin, *.zip, *.rar)|*.anc;*.bf;*.dat;*.kdhx;*.kdh;*.firmware;*.btf;*.ffw;*.bin;*.zip;*.rar|
 16f40fb5	시간 형식
 74147cb2	12시간
 36796b8a	GPS에서 시간 받기
@@ -6618,7 +6608,7 @@ b786fb78	FERRITE
 2a3fae90	RIPRISTINA
 010c841d	TARATURA DIVERSA
 3e435df3	FAIR
-1a89c981	trusted comment: 
+1a89c981	신뢰된 주석:
 70edffbc	{0} › firmware.btf
 ec266ec8	Watch
 43e3e8e4	Single + scope
@@ -6871,7 +6861,6 @@ c7802fcb	이제 무전기에는 {0}이(가) 들어 있습니다. 채널과 설�
 a3aa945a	주소는 응답하지만 목록에 가져올 수 있는 중계기가 없습니다
 deb5464b	잘못된 요청
 79cd8526	주소가 저장되지 않았습니다: {0}
-f609318f	자유 펌웨어 Ferrite. 제작자가 처음부터 새로 작성한 것으로, Radtel 펌웨어도 nicFW950도 아닙니다. 실험적: 아직 실제 무전기에서 시험하지 않았습니다. 프로그램은 채널과 설정을 읽고 씁니다. 이 카드의 «⬆ 펌웨어 업데이트…»에서 제작자의 .ffw 파일로 Ferrite를 업데이트하거나 다른 펌웨어로 교체할 수 있습니다.
 fcf3782f	높음 30 W
 4615791e	이름 16자(250번 채널은 12자)의 채널 250개. 219~220 MHz의 채널은 항상 «데이터 전용»이며, 수신과 송신은 같은 밴드에 있어야 합니다. {0}
 97eb64c5	무전기가 이 채널의 수신과 송신 사이의 오프셋을 저장할 수 없습니다
@@ -6902,77 +6891,100 @@ fdf1f4e4	Weierwei VEV-V8 Plus
 59e1e98d	FEIJIE
 fb073b3f	채널과 설정을 저장하세요: 이 창을 닫고 이 탭에서 무전기를 읽은 다음 파일을 저장합니다. 채널과 설정은 펌웨어 사이에 그대로 넘어가지 않습니다. 교체한 뒤 새 펌웨어의 탭에서 다시 기록합니다.
 21bcc850	권장: 아래 2단계의 버튼으로 메모리 전체 사본도 저장하고 파일을 보관하세요. 무전기를 지금과 똑같은 상태로 되돌리려는 경우에 필요합니다. 사본 없이 계속하기로 하더라도 이 줄에 체크하세요.
-d548fc27	Save the full memory copy with the button below, at step 2, and keep the file: at its first start Ferrite erases the channels and settings of the previous firmware, and this copy is needed to go back.
+d548fc27	아래 2단계의 버튼으로 메모리 전체 복사본을 저장하고 파일을 보관하세요. Ferrite는 처음 시작할 때 이전 펌웨어의 채널과 설정을 지우므로, 되돌리려면 이 복사본이 필요합니다.
 28acf895	이 무전기용 Radtel 정품 펌웨어 .BTF 파일을 구해 보관하세요. 되돌아갈 때와 실패한 로드를 복구할 때 필요합니다.
-905dfd1c	If the radio has received from the phone an update of the original firmware that is not completed yet, complete it first: otherwise at the next power-on it would be written over Ferrite.
+905dfd1c	무전기가 휴대폰에서 순정 펌웨어 업데이트를 받았는데 아직 완료되지 않았다면 먼저 완료하세요. 그렇지 않으면 다음에 전원을 켤 때 Ferrite 위에 기록됩니다.
 26a32e45	배터리를 충전하고 케이블을 단단히 꽂으세요. 로드가 중단되어도 무전기를 못 쓰게 되는 것은 아닙니다. 다시 업데이트 모드로 넣고 반복하세요.
 70265377	끝난 뒤 무전기가 스스로 다시 시작하지 않으면 껐다가 다시 켜세요.
 d96c5821	nicFW950을 처음 시작할 때 공장 초기화를 하세요: 무전기를 끈 상태에서 맨 아래 측면 키를 누른 채 켜고 완료 메시지를 기다린 다음, 껐다가 다시 켭니다.
 4e725a8f	nicFW950은 Radtel의 공장 교정값을 사용하지 않으며, 그 값은 손대지 않은 채 무전기에 남습니다. 출력과 교정은 제작자의 문서에 설명된 대로 해당 메뉴에서 조정합니다.
 6f10ba7f	정품 펌웨어는 nicFW950이 메모리에 남긴 데이터를 가진 채 시작됩니다. 채널이나 메뉴가 이상하면 무전기 메뉴에서 공장 초기화를 하세요. 공장 상태로 정확히 돌아가려면 정품 펌웨어를 로드하기 전에 메모리 전체 사본을 복원하라고 nicFW950 제작자는 안내합니다.
-dd70a74b	Once Ferrite has started, write the parts of the .ffw file with the «Ferrite: write the parts of the .ffw file…» button of the experimental functions.
 251608f6	새 펌웨어의 탭을 열고 무전기를 읽은 다음, 첫 단계에서 저장한 채널을 다시 기록하세요. «변환»으로 한 탭에서 다른 탭으로 옮길 수 있습니다.
 db9cd04f	이 탭에서는 Ferrite를 업데이트만 할 수 있습니다. Radtel 펌웨어로 돌아가거나 nicFW950으로 바꾸려면 메모리 전체 사본의 복원이 필요한데, 이 프로그램은 아직 검증된 방식으로 지원하지 않습니다. 제작자의 Ferrite Console 프로그램에 있는 «Back to stock» 기능을 사용하세요.
 19f61a68	여기서는 Ferrite로의 전환을 제공하지 않습니다. 아직 시험 단계인 기능이 필요하며, 그 기능은 이 프로그램의 테스트 버전에만 있습니다. Ferrite를 설치하려면 제작자의 Ferrite Console 프로그램을 사용하세요.
-56f85d28	이 절차는 펌웨어 제작자들의 안내를 따르지만, 이 프로그램으로는 아직 실제 무전기에서 시험하지 않았습니다.
 ce7db99d	이 파일은 {0}입니다.
 5cad3102	안내 절차: 새 펌웨어를 로드하기 전에
 3c5d710c	로드한 뒤
 c7c35726	다음 단계
-ade3d8fb	You need the full memory copy made BEFORE installing Ferrite: point the program to it with “Use a copy you already have…” below, at step 2. Without that copy there is no way back from here.
-5e257e9b	First load: put the radio in update mode, at step 1 choose the “Backup & Restore” service firmware (rt950pro_flash_backup_restore.btf) and load it with the start button.
-06aef7b1	With the service firmware running, press “Restore a full memory copy…” and choose the copy: the program checks that it belongs to this radio and puts the memory back as it was.
-f43e1ec9	Second load: put the radio in update mode again, at step 1 choose the destination firmware and start. The stock firmware file is lengthened by the program, to clean a page that Ferrite may have used.
-a8e43eb3	No full memory copy checked by the program: make the full copy, or point to the one you already have.
-32c7f229	The registered full memory copy is no longer valid: make it again or point to another one.
-00541b30	The full copy holds a pending update of the stock firmware: complete it first with the stock firmware, then make the copy again. The switch to Ferrite will not start.
-f8eb9944	Full copy ready. The restore to the radio is still missing: until it succeeds, the destination firmware will not start.
-f99c1fc4	Full copy restored to the radio: you can now load the destination firmware.
-db4e6b62	Full memory copy checked by the program: ready.
-267f13dc	This service firmware does not restart the radio by itself: switch it off and on yourself.
-70796d65	Update: loads a newer version of the same firmware. Channels and settings stay where they are.
-f825765b	Replace: changes the kind of firmware. It is a more delicate operation: follow the steps one at a time and tick each line only after doing it.
-ec850a2e	The full copy is a snapshot of the whole memory of the radio, factory calibration included. It is the only way to bring the radio back exactly as it was: keep it in a safe place.
-408d6ba6	The restore rewrites the memory of the radio with the full copy. The program compares the calibration: if the copy belongs to another radio it stops without writing anything.
-1aabc60a	Ferrite keeps texts, fonts and logo in a part of the radio's memory: this button writes them from the .ffw file. Without them Ferrite works with its fallback texts.
-36f8a1c3	Update mode: with the radio off, hold the two lower side keys and switch it on; the screen shows “Update”. In this mode the radio always accepts a firmware, even after a failed load.
-e05bf923	Explanation
-184798b8	📁 Use a copy you already have…
-e4476e78	this version of Ferrite is not handled by the program yet (link {0}): for now use Ferrite Console
-ca44127f	the full copy file can no longer be found
-eea1f4cd	the full copy file has changed since it was checked
-cde247b8	this stock firmware file has a shape the program does not know: it will not be loaded
-22655825	Reading the current memory: {0} s; blocks to write {1}, already equal {2}
-44502e21	Block 0x{0}: attempt {1} ({2})
-12aad589	Writing {0} blocks: {1} s; blocks that needed more than one attempt: {2}
-c1bf3140	Final check of the written blocks…
-269fdeb8	Restore completed in {0} s
-f3afd6c8	Copy not registered: {0}
-7cf2d309	The full memory copy is missing: make it with the “Full memory copy” button, or point the program to the one you already have. Without a copy checked by the program this switch will not start.
-3407668a	The registered full memory copy is no longer valid ({0}): make it again or point to another one.
-84a09903	The full copy holds a pending update of the stock firmware: at the next power-on the bootloader would write it over Ferrite. Complete that update first with the stock firmware, then make the full copy again.
-7adb2fad	Before loading this firmware the full memory copy must be restored: load the “Backup & Restore” service firmware, use “Restore a full memory copy” and then come back here (within 24 hours).
-aa88f77b	The full copy is made with the “Backup & Restore” service firmware: put it in the radio as the “Service firmware” box below explains, make the copy with the button at step 2, then put the radio back in update mode and carry on from here.
-350ffb85	“Backup & Restore” service firmware: when it is needed and how to use it
-dc47003c	The full copy of the memory and its restore cannot be done with the radio's normal firmware (original, nicFW950 or Ferrite): they need nicsure's “Backup & Restore” service firmware, file rt950pro_flash_backup_restore.btf. It is loaded like any firmware and stays in the radio until you load another one.
-82a99d6e	Put the radio in update mode, at step 1 choose the service firmware file and press «Start update». This works from every RT-950 Pro tab, whatever is selected between “Update” and “Replace”: the program recognises it by itself.
-aba9fc70	When the radio screen shows “BACKUP & RESTORE”, use the buttons at step 2: “Full copy of the memory” or “Restore a full memory copy”.
-34d0235c	The service firmware does nothing else: at the end put the radio back in update mode and load the firmware you want to use.
-e4e40eae	For the full copy and for the restore the radio must be running the “Backup & Restore” service firmware (the screen reads “BACKUP & RESTORE”): with the normal firmware the radio does not answer.
-f7473e8a	Download the service firmware here
-16e3ff90	Where to download the firmware: always check that you have the latest version
-3f67579f	The links open in the browser and lead to the authors' pages. Download the file, then choose it at step 1 with “File on the PC…”.
-c94db28a	Radtel's download page, item “Radtel RT-950 PRO Upgrading firmware” (.BTF file inside the zip)
-655e84d5	nicsure's page on Patreon, collection “nicFW RT-950 Pro Releases” (.btf file)
-7af367be	the author's site, with the .ffw update file
-f4e1ed1b	releases page on GitHub
-d9c83836	nicsure's public repository on GitHub (file rt950pro_flash_backup_restore.btf)
-9a82b941	Copy the log
-3687cc89	Log copied
-3dfdfb6c	The “Backup & Restore” service firmware is a small program by nicsure that can do only two things: read the whole memory of the radio and write it back. While it is running the radio neither transmits nor receives. It erases nothing: when you have finished, load the normal firmware again.
-6271d503	Radtel original firmware
-f2805a38	“Backup & Restore” service firmware
-f06ce5b4	Final check: {0} blocks read back, all equal to the copy
-f7fddde6	No confirmation of the save: this is normal with the service firmware, which writes each block at once
-27206f20	the radio does not answer the service firmware commands. For the full copy and for the restore the radio must be running the “Backup & Restore” service firmware (file rt950pro_flash_backup_restore.btf): put the radio in update mode, load it from step 1 of this window, wait for “BACKUP & RESTORE” to appear on the screen and try again. If the service firmware is already running, check cable and port
-b8be417f	USB-SERIAL CH340 (COM17) - simulated RT-950 Pro with the service firmware
+ade3d8fb	Ferrite를 설치하기 전에 만든 메모리 전체 복사본이 필요합니다. 아래 2단계의 «이미 만든 복사본 사용…»으로 프로그램에 지정하세요. 그 복사본이 없으면 여기서 되돌릴 수 없습니다.
+5e257e9b	첫 번째 기록: 무전기를 업데이트 모드로 두고, 1단계에서 서비스 펌웨어 «Backup & Restore»(rt950pro_flash_backup_restore.btf)를 선택한 뒤 시작 버튼으로 기록하세요.
+06aef7b1	서비스 펌웨어가 실행 중일 때 «메모리 전체 복사본 복원…»을 누르고 복사본을 선택하세요. 프로그램이 이 무전기의 것인지 확인하고 메모리를 원래대로 되돌립니다.
+f43e1ec9	두 번째 기록: 무전기를 다시 업데이트 모드로 두고, 1단계에서 대상 펌웨어를 선택해 시작하세요. 순정 펌웨어 파일은 Ferrite가 사용했을 수 있는 페이지를 지우기 위해 프로그램이 길이를 늘립니다.
+a8e43eb3	프로그램이 확인한 전체 복사본이 없습니다. 전체 복사본을 만들거나 이미 가지고 있는 것을 지정하세요.
+32c7f229	등록된 전체 복사본이 더 이상 유효하지 않습니다. 다시 만들거나 다른 것을 지정하세요.
+00541b30	전체 복사본에 보류 중인 순정 펌웨어 업데이트가 있습니다. 먼저 순정 펌웨어로 완료한 다음 복사본을 다시 만드세요. Ferrite로의 전환은 시작되지 않습니다.
+f8eb9944	전체 복사본이 준비되었습니다. 무전기로의 복원이 아직 남았습니다. 복원이 성공할 때까지 대상 펌웨어는 기록되지 않습니다.
+f99c1fc4	전체 복사본을 무전기에 복원했습니다. 이제 대상 펌웨어를 기록할 수 있습니다.
+db4e6b62	프로그램이 확인한 전체 복사본: 준비됨.
+267f13dc	이 서비스 펌웨어는 무전기를 스스로 다시 시작하지 않습니다. 직접 껐다가 켜세요.
+70796d65	업데이트: 같은 펌웨어의 새 버전을 기록합니다. 채널과 설정은 그대로 남습니다.
+f825765b	교체: 펌웨어의 종류를 바꿉니다. 더 조심해야 하는 작업입니다. 단계를 하나씩 따르고, 실행한 뒤에만 각 줄에 표시하세요.
+ec850a2e	전체 복사본은 공장 교정값을 포함한 무전기 메모리 전체의 사본입니다. 무전기를 정확히 원래대로 되돌리는 유일한 방법이니 안전한 곳에 보관하세요.
+408d6ba6	복원은 전체 복사본으로 무전기의 메모리를 다시 기록합니다. 프로그램은 교정값을 비교하여, 복사본이 다른 무전기의 것이면 아무것도 기록하지 않고 멈춥니다.
+1aabc60a	Ferrite는 문구, 글꼴, 로고를 무전기 메모리의 일부에 보관합니다. 이 버튼은 .ffw 파일에서 그것들을 기록합니다. 없어도 Ferrite는 예비 문구로 동작합니다.
+36f8a1c3	업데이트 모드: 무전기를 끈 상태에서 아래쪽 측면 키 두 개를 누른 채 전원을 켜면 화면에 «Update»가 나타납니다. 이 모드에서는 기록에 실패한 뒤에도 무전기가 항상 펌웨어를 받아들입니다.
+e05bf923	설명
+184798b8	📁 이미 만든 복사본 사용…
+e4476e78	이 버전의 Ferrite는 아직 프로그램에서 지원하지 않습니다(연결 {0}). 당분간 Ferrite Console을 사용하세요
+ca44127f	전체 복사본 파일을 더 이상 찾을 수 없습니다
+eea1f4cd	전체 복사본 파일이 확인 이후 바뀌었습니다
+cde247b8	이 순정 펌웨어 파일은 프로그램이 알지 못하는 형태입니다: 기록하지 않습니다
+22655825	현재 메모리 읽기: {0}초; 기록할 블록 {1}, 이미 같음 {2}
+44502e21	블록 0x{0}: {1}번째 시도({2})
+12aad589	블록 {0}개 기록: {1}초; 두 번 이상 시도가 필요했던 블록: {2}
+c1bf3140	기록한 블록의 최종 확인 중…
+269fdeb8	복원이 {0}초 만에 완료되었습니다
+f3afd6c8	복사본을 등록하지 못했습니다: {0}
+7cf2d309	메모리 전체 복사본이 없습니다. «메모리 전체 복사» 버튼으로 만들거나 이미 가지고 있는 것을 프로그램에 지정하세요. 프로그램이 확인한 복사본이 없으면 이 전환은 시작되지 않습니다.
+3407668a	등록된 메모리 전체 복사본이 더 이상 유효하지 않습니다({0}). 다시 만들거나 다른 것을 지정하세요.
+84a09903	전체 복사본에 보류 중인 순정 펌웨어 업데이트가 있습니다. 다음에 전원을 켤 때 부트로더가 그것을 Ferrite 위에 기록하게 됩니다. 먼저 순정 펌웨어로 그 업데이트를 완료한 다음 전체 복사본을 다시 만드세요.
+7adb2fad	이 펌웨어를 기록하기 전에 메모리 전체 복사본을 복원해야 합니다. 서비스 펌웨어 «Backup & Restore»를 기록하고 «메모리 전체 복사본 복원»을 사용한 다음 여기로 돌아오세요(24시간 이내).
+aa88f77b	전체 복사본은 서비스 펌웨어 «Backup & Restore»로 만듭니다. 아래 «서비스 펌웨어» 상자의 설명대로 무전기에 기록하고, 2단계의 버튼으로 복사본을 만든 다음, 무전기를 다시 업데이트 모드로 두고 여기서 계속하세요.
+350ffb85	서비스 펌웨어 «Backup & Restore»: 언제 필요하고 어떻게 쓰는가
+dc47003c	메모리 전체 복사와 복원은 무전기의 일반 펌웨어(순정, nicFW950, Ferrite)로는 할 수 없습니다. nicsure의 서비스 펌웨어 «Backup & Restore»(파일 rt950pro_flash_backup_restore.btf)가 필요합니다. 다른 펌웨어처럼 기록하며, 다른 펌웨어를 기록할 때까지 무전기에 남아 있습니다.
+82a99d6e	무전기를 업데이트 모드로 두고, 1단계에서 서비스 펌웨어 파일을 선택한 뒤 «업데이트 시작»을 누르세요. RT-950 Pro의 어느 탭에서든, «업데이트»와 «교체» 중 무엇이 선택되어 있든 가능합니다. 프로그램이 스스로 인식합니다.
+aba9fc70	무전기 화면에 «BACKUP & RESTORE»가 나타나면 2단계의 버튼 «메모리 전체 복사» 또는 «메모리 전체 복사본 복원»을 사용하세요.
+34d0235c	서비스 펌웨어는 그 밖의 일은 하지 않습니다. 끝나면 무전기를 다시 업데이트 모드로 두고 사용할 펌웨어를 기록하세요.
+e4e40eae	전체 복사와 복원을 하려면 무전기에서 서비스 펌웨어 «Backup & Restore»가 실행 중이어야 합니다(화면에 «BACKUP & RESTORE»가 표시됩니다). 일반 펌웨어에서는 무전기가 응답하지 않습니다.
+f7473e8a	서비스 펌웨어를 여기서 내려받기
+16e3ff90	펌웨어를 내려받는 곳: 항상 최신 버전인지 확인하세요
+3f67579f	링크는 브라우저에서 열리며 제작자의 페이지로 연결됩니다. 파일을 내려받은 다음 1단계에서 «PC의 파일…»로 선택하세요.
+c94db28a	Radtel의 다운로드 페이지, «Radtel RT-950 PRO Upgrading firmware» 항목(zip 안의 .BTF 파일)
+655e84d5	Patreon의 nicsure 페이지, «nicFW RT-950 Pro Releases» 모음(.btf 파일)
+7af367be	제작자의 사이트(.ffw 업데이트 파일 제공)
+f4e1ed1b	GitHub의 릴리스 페이지
+d9c83836	GitHub의 nicsure 공개 저장소(파일 rt950pro_flash_backup_restore.btf)
+9a82b941	로그 복사
+3687cc89	로그를 복사했습니다
+3dfdfb6c	서비스 펌웨어 «Backup & Restore»는 nicsure가 만든 작은 프로그램으로, 무전기의 메모리 전체를 읽는 것과 다시 기록하는 것 두 가지만 할 수 있습니다. 실행 중에는 무전기가 송신도 수신도 하지 않습니다. 아무것도 지우지 않습니다. 끝나면 일반 펌웨어를 다시 기록하세요.
+6271d503	Radtel 순정 펌웨어
+f2805a38	서비스 펌웨어 «Backup & Restore»
+f06ce5b4	최종 확인: 블록 {0}개를 다시 읽었고 모두 복사본과 같습니다
+f7fddde6	저장 확인 응답 없음: 각 블록을 바로 기록하는 서비스 펌웨어에서는 정상입니다
+27206f20	무전기가 서비스 펌웨어의 명령에 응답하지 않습니다. 전체 복사와 복원을 하려면 무전기에서 서비스 펌웨어 «Backup & Restore»(파일 rt950pro_flash_backup_restore.btf)가 실행 중이어야 합니다. 무전기를 업데이트 모드로 두고, 이 창의 1단계에서 기록한 뒤, 화면에 «BACKUP & RESTORE»가 나타날 때까지 기다렸다가 다시 시도하세요. 서비스 펌웨어가 이미 실행 중이라면 케이블과 포트를 확인하세요
+b8be417f	USB-SERIAL CH340 (COM17) - 서비스 펌웨어가 든 모의 RT-950 Pro
+0432216d	Ferrite가 시작되면 2단계의 «Ferrite: .ffw 파일의 파트 기록…» 버튼으로 .ffw 파일의 파트를 기록하세요.
+35e1b4e2	이 절차는 2026년 12월에 실제 Radtel RT-950 Pro(순정 펌웨어 V0.30, nicFW950, Ferrite 0.9.12)에서 시험했습니다. 그래도 조심해야 하는 작업입니다. 단계를 하나씩 따르세요.
+18285762	이 버튼은 1단계에서 Ferrite의 .ffw 파일을 선택한 뒤에만 활성화됩니다. 기록할 파트는 프로그램이 그 파일에서 가져옵니다.
+2bc0e6ca	전체 복사나 복원이 필요하지 않다면 서비스 펌웨어를 기록하지 마세요. 서비스 펌웨어 상태에서는 무전기가 무전기로 동작하지 않습니다. 기록한 뒤 Radtel 순정 펌웨어를 바로 되돌릴 수 없다면, 먼저 nicFW950(또는 Ferrite)을 기록한 다음 순정 펌웨어를 기록하세요. 실제 무전기 시험에서 찾은 해결 방법입니다.
+1df711cf	무전기의 메모리에 직접 기록하는 작업
+201a8e83	실제 RT-950 Pro에서 시험했지만 여전히 조심해야 합니다. 안내 절차에 따라 사용하고 전체 복사본을 항상 보관하세요.
+c137ebe5	전체 복사본 복원
+8cb9c552	Ferrite: .ffw 파일의 파트
+6927a216	Ferrite 펌웨어. 제작자가 처음부터 새로 작성했습니다(소스 공개, PolyForm Noncommercial 라이선스: 비상업적 사용). Radtel의 펌웨어도 nicFW950도 아닙니다. 2026년 12월에 실제 RT-950 Pro에서 Ferrite 0.9.12로 시험했습니다. Ferrite에서 파생된 비공식 펌웨어(예: Hiram)는 이 탭에서 채널만 다룹니다. 프로그램은 채널과 설정을 읽고 기록합니다. 이 탭에서 «⬆ 펌웨어 업데이트…»로 제작자의 .ffw 파일을 사용해 Ferrite를 업데이트하거나 다른 펌웨어로 교체합니다.
+83b806e6	Ferrite 펌웨어가 든 Radtel RT-950 Pro: 채널 4000개, 이름은 최대 16자. 무전기의 프로그래밍 케이블, 115200보, 무전기 전원 켬. 먼저 무전기를 읽고 복사본을 보관하세요. 프로그램이 채널을 무전기에 전달하면 무전기가 직접 확인하고 저장합니다. 교정값과 구역은 절대 기록하지 않습니다. 설정은 읽어 오며, 바꾸면 무전기가 확인하고 적용합니다. 기록하기 전에 프로그램은 무전기를 다시 읽고 바뀐 채널만 보냅니다.
+ffc4ea83	무전기에 Ferrite에서 파생된 비공식 펌웨어(예: Hiram)가 들어 있습니다. 프로그램은 채널만 다룹니다. 파생 펌웨어에서는 설정의 위치가 다를 수 있으므로 설정은 읽지도 기록하지도 않습니다.
+839bccda	이 무전기의 부트로더는 5 시리즈로, 암호화된 전송만 받아들입니다. 프로그램은 이를 지원하지 않으며 아무것도 보내지 않았습니다. Quansheng의 업데이트 프로그램을 사용하세요
+8ef9c2c6	📤 백업 복사본 내보내기…
+cb429715	먼저 «업데이트 시작»으로 Ferrite 펌웨어를 기록하고 무전기가 Ferrite로 다시 시작될 때까지 기다리세요. 프로그램은 최대 45초 동안 기다립니다.
+c9941176	내보낼 백업 복사본 선택
+242fe4ee	모든 파일|*.*
+8b29852c	백업 복사본 폴더에 있는 파일을 선택하세요
+d5809185	선택한 파일을 읽을 수 없습니다
+b9308243	백업 복사본 내보내기
+c7b27930	백업 복사본 폴더가 아닌 다른 폴더를 선택하세요
+6f54b5f0	파일을 저장할 수 없습니다: {0}
+28c74758	내보낸 파일이 원본과 같지 않습니다: 다른 폴더에서 다시 시도하세요
+fe035d07	파일이 Ferrite 제작자의 릴리스 키가 아닌 다른 키로 서명되어 있습니다. 파생 펌웨어(예: Hiram)이거나 직접 만든 빌드이며, 여기서는 기록할 수 없습니다
+cd026436	펌웨어는 «업데이트 시작»으로 기록합니다. 외부 메모리의 파트 {0}개(문구, 로고, 글꼴)는 Ferrite가 시작된 뒤에 2단계의 «Ferrite: .ffw 파일의 파트 기록…» 버튼으로 기록합니다. 파트가 없어도 Ferrite는 예비 문구로 동작합니다
+4da04583	Ferrite에서 Radtel의 펌웨어로 돌아가려면 «RT-950 Pro(Ferrite 펌웨어)» 탭에서 «교체»를 사용하세요. 안내 절차가 메모리 전체 복사본을 복원하고 Ferrite가 사용했을 수 있는 마이크로컨트롤러 페이지도 지웁니다

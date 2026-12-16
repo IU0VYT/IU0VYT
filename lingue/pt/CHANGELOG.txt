@@ -7,6 +7,32 @@ das versões anteriores (1.0 - 4.12) está no original italiano, CHANGELOG.txt, 
 principal do pacote; as principais novidades de cada versão estão também resumidas em
 LEIAME.txt.
 
+4.62.0 (16/12/2026)
+-------------------
+- RT-950 Pro, todos os firmwares também na versão estável: a cópia completa da
+  memória e o seu restauro, as passagens entre o firmware original, o nicFW950 e o
+  Ferrite e a escrita das partes do ficheiro .ffw já não são funções de teste: o
+  autor testou-as num RT-950 Pro real em 15/12/2026 e todas resultaram à primeira
+  tentativa
+- Janela do firmware do RT-950 Pro: explicação junto ao botão das partes do Ferrite
+  (fica ativo depois de escolher o ficheiro .ffw), aviso sobre o firmware de serviço
+  «Backup & Restore» (não o carregar sem necessidade, e como remediar), avisos do
+  ficheiro .ffw atualizados
+- Firmwares derivados do Ferrite (por exemplo o Hiram): o rádio é reconhecido como
+  «compilação não oficial» e só os canais são geridos; as definições não são lidas
+  nem escritas, porque podem estar em posições diferentes. Um ficheiro .ffw não
+  assinado pelo autor do Ferrite não é carregado
+- Cópias de segurança: novo botão «Exportar uma cópia de segurança…» na janela do
+  cabo: guarda onde quiseres um duplicado de uma cópia, relido e comparado; o
+  original fica na sua pasta
+- Traduções e licenças: todos os textos da janela do firmware do RT-950 Pro estão
+  agora traduzidos nas 12 línguas; AUTORES_E_LICENCAS indica com precisão o que vem
+  dos projetos nicFW950, Ferrite, Hiram e K5TOOL (apenas factos técnicos, nenhum
+  código) e que o Ferrite tem licença PolyForm Noncommercial. Quansheng: um rádio
+  com um carregador da série 5 é reconhecido e o programa para com uma mensagem
+  clara
+- Galeria: 812 modelos de 64 marcas (762 com canais, 676 com definições).
+
 4.61.0 (15/12/2026)
 -------------------
 - RT-950 Pro, restauro da cópia completa da memória: funciona à primeira tentativa.

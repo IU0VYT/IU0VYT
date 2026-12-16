@@ -47,13 +47,16 @@ const (
 	ferImgFull  = ferSetBase + ferSetMax
 	ferImgMagic = "IU0VYT-FERRITE\x00\x01"
 
-	ferHello    = 0x01
-	ferDelete   = 0x12
-	ferBegin    = 0x13
-	ferEnd      = 0x14
-	ferUsed     = 0x15
-	ferReadMany = 0x17
-	ferWrMany   = 0x18
+	ferHello = 0x01
+	// 4.62: bit 6 del tipo di compilazione nella risposta al saluto = non è una
+	// versione ufficiale di Ferrite (fatto della documentazione pubblica)
+	ferUnofficial = 0x40
+	ferDelete     = 0x12
+	ferBegin      = 0x13
+	ferEnd        = 0x14
+	ferUsed       = 0x15
+	ferReadMany   = 0x17
+	ferWrMany     = 0x18
 
 	ferWhatChan = 2
 	ferPerFrame = 5 // canali per pacchetto (un record con indice e lunghezza occupa 44 byte)
@@ -78,8 +81,8 @@ func init() {
 		Name: "Radtel RT-950 Pro (firmware Ferrite)", Slots: ferMaxChan, First: 1, NameMax: ferNameLen, Charset: charsetASCII,
 		Powers: []genPower{{"Alta", 0, 0}, {"Media", 0, 1}, {"Bassa", 0, 2}},
 		Bands:  []band{{nicfwMinHz, nicfwMaxHz}}, Narrow: true, NoChirp: true, DCS: dtcsCodes, Baud: 115200, Fam: ferFam{},
-		Notes: "Radtel RT-950 Pro con il firmware libero Ferrite: 4000 canali con nomi fino a 16 caratteri. Cavo di programmazione della radio, " +
-			"115200 baud, radio accesa. Sperimentale: non ancora provato su una radio vera; prima leggi la radio e conserva la copia. " +
+		Notes: "Radtel RT-950 Pro con il firmware Ferrite: 4000 canali con nomi fino a 16 caratteri. Cavo di programmazione della radio, " +
+			"115200 baud, radio accesa. Prima leggi la radio e conserva la copia. " +
 			"Il programma consegna i canali alla radio, che li controlla e li salva lei: taratura e zone non vengono mai scritte; " +
 			"le impostazioni si leggono e, se le cambi, le controlla e le applica la radio; " +
 			"prima di scrivere il programma rilegge la radio e manda solo i canali cambiati. "})
@@ -225,6 +228,9 @@ func (f ferFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 	return nil
 }
 
+// ferUnofficialNote: avviso per i firmware derivati da Ferrite (4.62)
+const ferUnofficialNote = "La radio ha un firmware derivato da Ferrite e non ufficiale (per esempio Hiram): il programma gestisce solo i canali. Le impostazioni non vengono lette né scritte, perché in un firmware derivato possono stare in posizioni diverse."
+
 // ---------------------------------------------------------------- collegamento
 
 type ferSess struct {
@@ -236,6 +242,11 @@ type ferSess struct {
 	// versione del firmware come la scrive la radio
 	layOwn, layFound int
 	version          string
+	// 4.62: compilazione non ufficiale (bit 6 del tipo di compilazione): un
+	// firmware derivato da Ferrite, per esempio Hiram. Stesso collegamento e
+	// stessi canali; il record delle impostazioni può avere voci in posizioni
+	// diverse, quindi non si legge e non si scrive
+	unofficial bool
 	// attesa e tentativi per «occupato» (0 = quelli normali): la scrittura
 	// diretta usa pause più corte per più tempo
 	busyWait  time.Duration
@@ -375,6 +386,7 @@ func ferOpen(ctx context.Context, m *genModel, port string) (*ferSess, error) {
 	if n := 4 + int(d[3]); len(d) > n+1 {
 		s.caps = d[n+1]
 		s.version = ferText(d[4:n])
+		s.unofficial = d[n]&ferUnofficial != 0
 		if len(d) > n+3 {
 			s.layOwn, s.layFound = int(d[n+2]), int(d[n+3])
 		}
@@ -458,6 +470,11 @@ func (f ferFam) Download(ctx context.Context, m *genModel, port string, prog Pro
 		return nil, "", err
 	}
 	// 4.51: il record delle impostazioni; una radio che non lo dà resta senza
+	// 4.62: da un firmware derivato (non ufficiale) si leggono solo i canali
+	if s.unofficial {
+		prog(1, 1, "Lettura completata")
+		return img, ferUnofficialNote, nil
+	}
 	rec, err := s.readSettings()
 	if _, refused := err.(ferRefusal); err != nil && !refused {
 		return nil, "", err
@@ -498,7 +515,9 @@ func (f ferFam) Upload(ctx context.Context, m *genModel, port string, img []byte
 	// il record ha la stessa lunghezza (stessa versione del firmware); la radio le
 	// controlla, corregge i valori fuori posto e tiene per sé quelle protette
 	note := ""
-	if want := ferGetSettings(img); len(want) > 0 {
+	if want := ferGetSettings(img); len(want) > 0 && s.unofficial {
+		note = ferUnofficialNote
+	} else if len(want) > 0 {
 		have, err := s.readSettings()
 		switch _, refused := err.(ferRefusal); {
 		case err != nil && !refused:

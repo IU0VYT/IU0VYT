@@ -6479,8 +6479,6 @@ cdc64aad	Kenwood TM-471A / TM-471E
 93b6c7cd	Kenwood TM-V71A / TM-V71E
 6c9ccca5	Kenwood TM-D710A / TM-D710E
 26d8ebf5	Kenwood TM-D710GA / TM-D710GE
-4d645415	⚠ Experimental functions (test versions only): not yet tried on a real radio.
-f23d9db0	They write straight into the radio's memory: use them only if you know what you are doing.
 0600e6e7	♻ Restore a full memory copy…
 ff72261e	🧩 Ferrite: write the parts of the .ffw file…
 13a4c698	Restore completed
@@ -6495,12 +6493,10 @@ f9d079a5	Now load the normal firmware into the radio again.
 d79ae1b1	Parts written
 54a83738	Ferrite parts written and verified.
 dd849bc1	The radio restarts by itself with its texts and its logo.
-530f46cf	Restore of the full copy (experimental)
 131432ac	You are about to rewrite ALL the memory of the Radtel RT-950 Pro connected to {0}, factory calibration included, with the file: {1}
-09909b10	The radio must be running nicsure's «Backup & Restore» service firmware and be switched on.
+09909b10	The radio must be running nicsure's “Backup & Restore” service firmware and be switched on.
 9767594c	Use ONLY the copy made from this very radio: with the copy of another radio the radio ends up out of calibration or does not start.
 6f3718ca	Before writing, the program saves the memory that is there now; then it writes only the blocks that differ and reads each one back. While writing, do not switch off, do not unplug and do not close the program.
-535c03ba	Function not yet tried on a real radio: you use it at your own risk.
 a743d018	Continue
 a0270454	To confirm, type 
 b10f53f6	To confirm, type {0}
@@ -6508,9 +6504,7 @@ b10f53f6	To confirm, type {0}
 90fef4c4	Only if you are sure that the copy is from THIS radio and the calibration was changed by another firmware, you can ask to go on anyway.
 0d446dd3	Stop if the calibration differs
 a252be3f	Go on even if the calibration differs…
-8b41f91e	Ferrite: parts of the .ffw file (experimental)
 9817af40	You are about to write into the external memory of the Radtel RT-950 Pro connected to {0} the {1} parts of the Ferrite update file (texts, logo, fonts).
-7a6f2fa8	First load the Ferrite firmware with «Avvia l'aggiornamento» and wait until the radio has restarted with Ferrite: the program waits for it up to 45 seconds.
 a4bf4cc6	Only the areas meant for the parts are written, never the calibration; each part is read back and compared. While writing, do not switch off and do not unplug.
 8a4328c3	To confirm, type FERRITE
 96144bf2	update file refused: {0}
@@ -6535,7 +6529,6 @@ d98b02d7	the factory calibration
 3042ac6e	{0}: 0x{1}-0x{2} is outside the allowed areas
 b95ea68f	invalid signature verification key
 2c86458d	the file's signature is not in the expected format
-5fdff755	the file is signed with a key different from the author's release key
 7be2c120	the signature does not match the content: file modified or damaged
 448207a2	invalid update file ({0})
 7d241032	update file in a newer format, which this version of the program does not know ({0})
@@ -6545,10 +6538,8 @@ d29a5148	the update file is for another radio ({0})
 ab3b56f6	damaged update file: the checksum of «{0}» does not match
 270c902a	RT-950 Pro, unofficial firmware Ferrite {0} ({1}), from the author's .ffw update file
 314cb361	Ferrite update file checked in full: valid author's signature, SHA-256 checksums of all files equal to those in the manifest
-46fe09b1	Ferrite is not Radtel's firmware: at its first start it erases the channels and settings of Radtel's firmware (the factory calibration stays). Before loading it, make the «Copia intera della memoria (4 MiB)» from this window: without that copy there is no way back to Radtel's firmware
+46fe09b1	Ferrite is not Radtel's firmware: at its first start it erases the channels and settings of Radtel's firmware (the factory calibration stays). Before loading it, make the “Full copy of the memory (4 MiB)” from this window: without that copy there is no way back to Radtel's firmware
 a2cc423c	Only for the Radtel RT-950 Pro: the author did not make it for the Bajeton BJ-9000 nor for the RT-950 without «Pro»
-04624d77	From here only the firmware is loaded: the {0} parts of the external memory (texts, logo, fonts) are not written with «Avvia l'aggiornamento» and Ferrite starts with its fallback texts. To install them use the author's program
-86d721a0	To go back from Ferrite to Radtel's firmware use the program of the author of Ferrite: it also puts back an area of the microcontroller that Radtel's firmware uses and that Ferrite can occupy. From here that step has not been tried yet
 14f94c69	experimental function: available only in test versions
 6b34e1e8	the file is not a full copy of the RT-950 Pro: it must be exactly {0} bytes (this one is {1})
 b8be8935	the file is empty: it is not the copy of a radio
@@ -6565,7 +6556,6 @@ e8ac160a	the radio did not confirm the save
 c6e55fba	the file changed after the check: choose it again
 956f76cf	Writing the blocks that differ, each one read back and compared
 c14cf1ca	Previous memory saved in {0}
-e81f6d3a	Radtel RT-950 Pro with the free firmware Ferrite: 4000 channels with names up to 16 characters. The radio's programming cable, 115200 baud, radio switched on. Experimental: not yet tried on a real radio; read the radio first and keep the copy. The program hands the channels to the radio, which checks and saves them itself: calibration and zones are never written; the settings are read and, if you change them, the radio checks and applies them; before writing, the program reads the radio again and sends only the channels that changed. 
 7ef05507	documentation and public repository of the author of Ferrite (facts only)
 7ad0e453	The settings were not written: the radio's firmware is a different version from the file's. Read the radio and change them again.
 4d48b9bc	unexpected reply to PASSSTA ({0})
@@ -6871,7 +6861,6 @@ c7802fcb	The radio now has {0}: for channels and settings use the «{1}» card.
 a3aa945a	the address answers, but the list contains no repeater that can be imported
 deb5464b	invalid request
 79cd8526	address not saved: {0}
-f609318f	Free Ferrite firmware, written from scratch by its author: it is neither Radtel's firmware nor nicFW950. Experimental: not yet tried on a real radio. The program reads and writes channels and settings; from this card, with «⬆ Update the firmware…», you update Ferrite with the author's .ffw file or replace it with another firmware.
 fcf3782f	High 30 W
 4615791e	250 channels with 16-character names (12 in channel 250). Between 219 and 220 MHz channels are always «data only»; receive and transmit must be in the same band. {0}
 97eb64c5	the radio cannot store the offset between receive and transmit of this channel
@@ -6910,11 +6899,9 @@ d548fc27	Save the full memory copy with the button below, at step 2, and keep th
 d96c5821	At the first start of nicFW950 do its factory reset: with the radio off, switch it on while holding the lowest side key and wait for the completion message, then switch off and on again.
 4e725a8f	nicFW950 does not use Radtel's factory calibration, which stays in the radio untouched: power levels and calibration are adjusted from its menu, as the author's documentation explains.
 6f10ba7f	The original firmware starts again with the data left by nicFW950 in the memory: if channels or menus look wrong, do the factory reset from the radio menu. To go back exactly to the factory state, the author of nicFW950 indicates restoring the full memory copy before loading the original firmware.
-dd70a74b	Once Ferrite has started, write the parts of the .ffw file with the «Ferrite: write the parts of the .ffw file…» button of the experimental functions.
 251608f6	Open the tab of the new firmware, read the radio and write again the channels saved at the first step: with «Convert» they are carried from one tab to the other.
 db9cd04f	From this tab Ferrite can only be updated: going back to the Radtel firmware or moving to nicFW950 needs the restore of the full memory copy, which the program does not do yet in a proven way. To do it, use the «Back to stock» function of the author's Ferrite Console program.
 19f61a68	Moving to Ferrite is not offered from here: it needs functions that are still experimental, present only in the test versions of the program. To install Ferrite use the author's Ferrite Console program.
-56f85d28	This procedure follows the indications of the firmware authors, but with this program it has not been tried on a real radio yet.
 ce7db99d	This file is {0}.
 5cad3102	Guided procedure: before loading the new firmware
 3c5d710c	After loading
@@ -6955,7 +6942,7 @@ f3afd6c8	Copy not registered: {0}
 aa88f77b	The full copy is made with the “Backup & Restore” service firmware: put it in the radio as the “Service firmware” box below explains, make the copy with the button at step 2, then put the radio back in update mode and carry on from here.
 350ffb85	“Backup & Restore” service firmware: when it is needed and how to use it
 dc47003c	The full copy of the memory and its restore cannot be done with the radio's normal firmware (original, nicFW950 or Ferrite): they need nicsure's “Backup & Restore” service firmware, file rt950pro_flash_backup_restore.btf. It is loaded like any firmware and stays in the radio until you load another one.
-82a99d6e	Put the radio in update mode, at step 1 choose the service firmware file and press «Start update». This works from every RT-950 Pro tab, whatever is selected between “Update” and “Replace”: the program recognises it by itself.
+82a99d6e	Put the radio in update mode, at step 1 choose the service firmware file and press “Start update”. This works from every RT-950 Pro tab, whatever is selected between “Update” and “Replace”: the program recognises it by itself.
 aba9fc70	When the radio screen shows “BACKUP & RESTORE”, use the buttons at step 2: “Full copy of the memory” or “Restore a full memory copy”.
 34d0235c	The service firmware does nothing else: at the end put the radio back in update mode and load the firmware you want to use.
 e4e40eae	For the full copy and for the restore the radio must be running the “Backup & Restore” service firmware (the screen reads “BACKUP & RESTORE”): with the normal firmware the radio does not answer.
@@ -6976,3 +6963,28 @@ f06ce5b4	Final check: {0} blocks read back, all equal to the copy
 f7fddde6	No confirmation of the save: this is normal with the service firmware, which writes each block at once
 27206f20	the radio does not answer the service firmware commands. For the full copy and for the restore the radio must be running the “Backup & Restore” service firmware (file rt950pro_flash_backup_restore.btf): put the radio in update mode, load it from step 1 of this window, wait for “BACKUP & RESTORE” to appear on the screen and try again. If the service firmware is already running, check cable and port
 b8be417f	USB-SERIAL CH340 (COM17) - simulated RT-950 Pro with the service firmware
+0432216d	When Ferrite has started, write the parts of the .ffw file with the “Ferrite: write the parts of the .ffw file…” button at step 2.
+35e1b4e2	This procedure was tried on a real radio in December 2026, on a Radtel RT-950 Pro (stock firmware V0.30, nicFW950, Ferrite 0.9.12). It is still a delicate operation: follow the steps one at a time.
+18285762	This button is enabled only after you choose Ferrite's .ffw file at step 1: the program takes the parts to write from that file.
+2bc0e6ca	Do not load the service firmware unless you need the full copy or the restore: with it the radio does not work as a radio. If after loading it you cannot put Radtel's stock firmware back directly, load nicFW950 (or Ferrite) first and then the stock firmware: that is the remedy found in the tests on a real radio.
+1df711cf	Operations that write directly into the radio's memory
+201a8e83	They have been tried on a real RT-950 Pro, but they are still delicate: use them by following the guided procedure and always keep the full copy.
+c137ebe5	Restore of the full copy
+8cb9c552	Ferrite: parts of the .ffw file
+6927a216	Ferrite firmware, written from scratch by its author (public source, PolyForm Noncommercial license: noncommercial use): it is neither Radtel's firmware nor nicFW950. Tried on a real RT-950 Pro in December 2026 with Ferrite 0.9.12. Unofficial firmwares derived from Ferrite, for example Hiram, are handled from this tab for the channels only. The program reads and writes channels and settings; from this tab, with “⬆ Update the firmware…”, you update Ferrite with the author's .ffw file or replace it with another firmware.
+83b806e6	Radtel RT-950 Pro with the Ferrite firmware: 4000 channels with names up to 16 characters. The radio's programming cable, 115200 baud, radio switched on. First read the radio and keep the copy. The program hands the channels to the radio, which checks and saves them itself: calibration and zones are never written; the settings are read and, if you change them, the radio checks and applies them; before writing, the program reads the radio again and sends only the channels that changed.
+ffc4ea83	The radio has an unofficial firmware derived from Ferrite (for example Hiram): the program handles the channels only. The settings are neither read nor written, because in a derived firmware they may be in different positions.
+839bccda	this radio has a series 5 bootloader, which only accepts an encrypted transfer: the program does not handle it and has sent nothing. Use Quansheng's update program
+8ef9c2c6	📤 Export a backup copy…
+cb429715	First load the Ferrite firmware with “Start update” and wait until the radio has restarted with Ferrite: the program waits for it up to 45 seconds.
+c9941176	Choose the backup copy to export
+242fe4ee	All files|*.*
+8b29852c	choose a file from the backup copies folder
+d5809185	cannot read the chosen file
+b9308243	Export the backup copy
+c7b27930	choose a folder other than the backup copies folder
+6f54b5f0	cannot save the file: {0}
+28c74758	the exported file is not equal to the original: try again in another folder
+fe035d07	the file is signed with a key different from the release key of the author of Ferrite: it is a derived firmware (for example Hiram) or a self-made build, and it cannot be loaded from here
+cd026436	The firmware is loaded with “Start update”; the {0} parts of the external memory (texts, logo, fonts) are written afterwards, when Ferrite has started, with the “Ferrite: write the parts of the .ffw file…” button at step 2. Without the parts Ferrite works with its fallback texts
+4da04583	To go back from Ferrite to Radtel's firmware use “Replace” from the “RT-950 Pro (Ferrite firmware)” tab: the guided procedure restores the full memory copy and also cleans the microcontroller page that Ferrite may have occupied

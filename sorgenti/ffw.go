@@ -143,7 +143,7 @@ func ffwVerifySig(pubKey string, manifest, sig []byte) error {
 		return fmt.Errorf("la firma del file non è nel formato atteso")
 	}
 	if !bytes.Equal(raw[2:10], pk[2:10]) {
-		return fmt.Errorf("il file è firmato con una chiave diversa da quella di rilascio dell'autore")
+		return fmt.Errorf("il file è firmato con una chiave diversa da quella di rilascio dell'autore di Ferrite: è un firmware derivato (per esempio Hiram) o una compilazione fatta in proprio, e da qui non si carica")
 	}
 	msg := manifest
 	switch string(raw[:2]) {
@@ -325,8 +325,9 @@ func ffwDescribe(info *fwInfo, f *ffwFile) {
 	add("warn", "Ferrite non è il firmware di Radtel: al primo avvio cancella canali e impostazioni del firmware di Radtel (la taratura di fabbrica resta). Prima di caricarlo fai la «Copia intera della memoria (4 MiB)» da questa finestra: senza quella copia non si torna al firmware di Radtel")
 	add("warn", "Solo per la Radtel RT-950 Pro: l'autore non lo ha fatto per la Bajeton BJ-9000 né per la RT-950 senza «Pro»")
 	if len(f.Parts) > 0 {
-		add("warn", "Da qui si carica solo il firmware: le %d parti della memoria esterna (testi, logo, caratteri) non vengono scritte con «Avvia l'aggiornamento» e Ferrite parte con i testi di riserva. Per installarle usa il programma dell'autore", len(f.Parts))
-		add("warn", "Per tornare da Ferrite al firmware di Radtel usa il programma dell'autore di Ferrite: rimette a posto anche una zona del microcontrollore che il firmware di Radtel usa e che Ferrite può occupare. Da qui quel passo non è stato ancora provato")
+		// 4.62: dopo le prove dal vero del 15/12/2026 le parti e il ritorno da Ferrite si fanno da questa finestra
+		add("warn", "Il firmware si carica con «Avvia aggiornamento»; le %d parti della memoria esterna (testi, logo, caratteri) si scrivono dopo, quando Ferrite è partito, con il pulsante «Ferrite: scrivi le parti del file .ffw…» del passo 2. Senza le parti Ferrite funziona con i testi di riserva", len(f.Parts))
+		add("warn", "Per tornare da Ferrite al firmware di Radtel usa «Sostituisci» dalla scheda «RT-950 Pro (firmware Ferrite)»: la procedura guidata ripristina la copia intera della memoria e ripulisce anche la pagina del microcontrollore che Ferrite può aver occupato")
 	}
 	info.FfwParts = len(f.Parts)
 	info.Warnings, info.Typed = true, true

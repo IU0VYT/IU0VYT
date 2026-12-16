@@ -9,7 +9,8 @@ package main
 
 // Radtel RT-950 Pro con Ferrite: installazione completa, cioè la scrittura delle
 // parti «spi/» del file .ffw nella memoria esterna (4.51). FUNZIONE
-// SPERIMENTALE, visibile solo nelle versioni di prova (rt950ExpAllowed).
+// Fino alla 4.61 visibile solo nelle versioni di prova (rt950ExpAllowed); dalla
+// 4.62 in ogni versione, dopo le prove dal vero del 15/12/2026.
 //
 // Scritto da zero dalla scheda APPOGGIO\ANALISI_Ferrite_RT950Pro_ffw_e_installazione_2026-12-02.md
 // (solo i fatti del collegamento; nessuna riga del codice dell'autore). È

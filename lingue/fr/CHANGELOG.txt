@@ -7,6 +7,32 @@ complet des versions précédentes (1.0 - 4.12) se trouve dans l'original italie
 CHANGELOG.txt, dans le dossier principal du paquet ; les principales nouveautés de
 chaque version sont aussi résumées dans LISEZMOI.txt.
 
+4.62.0 (16/12/2026)
+-------------------
+- RT-950 Pro, tous les firmwares aussi dans la version stable : la copie complète
+  de la mémoire et sa restauration, les passages entre le firmware d'origine,
+  nicFW950 et Ferrite et l'écriture des parties du fichier .ffw ne sont plus des
+  fonctions d'essai : l'auteur les a essayées sur une vraie RT-950 Pro le
+  15/12/2026 et toutes ont réussi du premier coup
+- Fenêtre du firmware de la RT-950 Pro : explication à côté du bouton des parties
+  de Ferrite (il s'active après le choix du fichier .ffw), avertissement sur le
+  firmware de service « Backup & Restore » (ne pas le charger sans besoin, et
+  comment y remédier), avertissements du fichier .ffw mis à jour
+- Firmwares dérivés de Ferrite (par exemple Hiram) : la radio est reconnue comme «
+  compilation non officielle » et seuls les canaux sont gérés ; les réglages ne
+  sont ni lus ni écrits, car ils peuvent se trouver à d'autres positions. Un
+  fichier .ffw non signé par l'auteur de Ferrite n'est pas chargé
+- Copies de sauvegarde : nouveau bouton « Exporter une copie de sauvegarde… » dans
+  la fenêtre du câble : il enregistre où tu veux un double d'une copie, relu et
+  comparé ; l'original reste dans son dossier
+- Traductions et licences : tous les textes de la fenêtre du firmware de la RT-950
+  Pro sont maintenant traduits dans les 12 langues ; AUTEURS_ET_LICENCES précise ce
+  qui vient des projets nicFW950, Ferrite, Hiram et K5TOOL (faits techniques
+  uniquement, aucun code) et que Ferrite est sous licence PolyForm Noncommercial.
+  Quansheng : une radio dotée d'un chargeur de la série 5 est reconnue et le
+  programme s'arrête avec un message clair
+- Galerie : 812 modèles de 64 marques (762 avec canaux, 676 avec réglages).
+
 4.61.0 (15/12/2026)
 -------------------
 - RT-950 Pro, restauration de la copie complète de la mémoire : elle réussit à la

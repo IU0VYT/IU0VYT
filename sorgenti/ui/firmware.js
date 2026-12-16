@@ -116,7 +116,7 @@ const Firmware = {
       aNicReset: 'Al primo avvio di nicFW950 fai il suo azzeramento di fabbrica: radio spenta, accendila tenendo premuto il tasto laterale più in basso e aspetta il messaggio di fine, poi spegni e riaccendi.',
       aNicCal: 'nicFW950 non usa la taratura di fabbrica di Radtel, che resta nella radio senza essere toccata: potenze e taratura si regolano dal suo menu, come spiega la documentazione dell\'autore.',
       aOrigData: 'Il firmware originale riparte con i dati lasciati da nicFW950 nella memoria: se canali o menu risultano sbagliati, fai il ripristino di fabbrica dal menu della radio. Per tornare esattamente allo stato di fabbrica l\'autore di nicFW950 indica il ripristino della copia intera della memoria prima di caricare il firmware originale.',
-      aParts: 'Quando Ferrite è partito, scrivi le parti del file .ffw con il pulsante «Ferrite: scrivi le parti del file .ffw…» delle funzioni sperimentali.',
+      aParts: 'Quando Ferrite è partito, scrivi le parti del file .ffw con il pulsante «Ferrite: scrivi le parti del file .ffw…» del passo 2.',
       aCard: 'Apri la scheda del nuovo firmware, leggi la radio e riscrivi i canali salvati al primo passo: con «Converti» si portano da una scheda all\'altra.',
       noSwapFerrite: 'Da questa scheda Ferrite si può solo aggiornare: per tornare al firmware di Radtel o passare a nicFW950 serve il ripristino della copia intera della memoria, che il programma non fa ancora in modo provato. Per farlo usa la funzione «Back to stock» del programma Ferrite Console dell\'autore.',
       noToFerrite: 'Il passaggio a Ferrite non è offerto da qui: richiede funzioni ancora di prova, presenti solo nelle versioni di prova del programma. Per installare Ferrite usa il programma Ferrite Console dell\'autore.',
@@ -149,7 +149,14 @@ const Firmware = {
       lSvc: 'deposito pubblico di nicsure su GitHub (file rt950pro_flash_backup_restore.btf)',
       logCopy: 'Copia il registro',
       logCopied: 'Registro copiato',
-      untested: 'Questa procedura segue le indicazioni degli autori dei firmware, ma con questo programma non è ancora stata provata su una radio vera.',
+      untested: 'Questa procedura è stata provata dal vero a dicembre 2026 su una Radtel RT-950 Pro (firmware originale V0.30, nicFW950, Ferrite 0.9.12). Resta un\'operazione delicata: segui i passi uno alla volta.',
+      // 4.62: dalle prove dal vero del 15/12/2026
+      partsNeed: 'Questo pulsante si abilita solo dopo aver scelto al passo 1 il file .ffw di Ferrite: le parti da scrivere il programma le prende da quel file.',
+      svcWarn: 'Non caricare il firmware di servizio se non ti serve la copia intera o il ripristino: con lui la radio non funziona come radio. Se dopo averlo caricato non riesci a rimettere direttamente il firmware originale di Radtel, carica prima nicFW950 (oppure Ferrite) e poi il firmware originale: è il rimedio trovato nelle prove dal vero.',
+      wTitle: 'Operazioni che scrivono direttamente nella memoria della radio',
+      wNote: 'Sono state provate dal vero su una RT-950 Pro, ma restano delicate: usale seguendo la procedura guidata e conserva sempre la copia intera.',
+      dlgRestore: 'Ripristino della copia intera',
+      dlgParts: 'Ferrite: parti del file .ffw',
     };
     // 4.60: piccole spiegazioni (tasto «i») per chi non è esperto
     const FLI = {
@@ -218,6 +225,7 @@ const Firmware = {
           <div class="flsvc"><b>🛟 ${esc(FLS.svcTitle)}</b>${ib('service')}
             <div>${esc(FLS.svcWhat)}</div>
             <ol><li>${esc(FLS.svc1)}${ib('bootmode')}</li><li>${esc(FLS.svc2)}</li><li>${esc(FLS.svc3)}</li></ol>
+            <div class="note"><b>${esc(FLS.svcWarn)}</b></div>
             <button type="button" class="btn" data-svcget>⬇ ${esc(FLS.svcGet)}</button></div>
           <div class="flsvc"><b>🌐 ${esc(FLS.linksTitle)}</b>
             <ul>${FLLINKS.map(l => `<li><a href="${l[1]}" data-ext>${esc(l[0])}</a> — <span>${esc(l[2])}</span></li>`).join('')}</ul>
@@ -247,11 +255,12 @@ const Firmware = {
             Salva in un file tutta la memoria della radio (4 MiB), taratura compresa: serve per tornare al firmware di Radtel dopo aver provato un firmware non originale. Non scrive niente nella radio.
             <div class="note" style="margin-top:4px"><b>${esc(FLS.svcNeed)}</b></div>
             <div style="margin-top:6px"><button class="btn" data-fcbtn disabled>💾 Copia intera della memoria (4 MiB)…</button>${ib('copy')}</div>
-            <div data-rt950exp style="display:none;margin-top:8px;border-top:1px dashed #b60;padding-top:6px"><b>⚠ Funzioni sperimentali (solo nelle versioni di prova): non ancora provate su una radio vera.</b>
-              Scrivono direttamente nella memoria della radio: usale solo se sai che cosa stai facendo.
+            <div data-rt950exp style="display:none;margin-top:8px;border-top:1px dashed #b60;padding-top:6px"><b>${esc(FLS.wTitle)}</b>
+              <span>${esc(FLS.wNote)}</span>
               <div style="margin-top:6px"><button class="btn" data-frbtn disabled>♻ Ripristina una copia intera della memoria…</button>${ib('restore')}
                 <button class="btn" data-fpbtn disabled>🧩 Ferrite: scrivi le parti del file .ffw…</button><span data-fpi>${ib('parts')}</span>
                 <button class="btn" data-cpbtn>📁 Usa una copia già fatta…</button></div>
+              <div class="note" data-fpneed style="display:none;margin-top:6px">${esc(FLS.partsNeed)}</div>
               <div class="note" style="margin-top:6px"><span data-cpstat></span> <span data-cppath></span></div></div></div>
         </div>
         <div data-panel="anc" style="display:none">
@@ -540,6 +549,8 @@ const Firmware = {
       // 4.58: le parti del file .ffw solo dove c'entra Ferrite (la sua scheda, o il passaggio a Ferrite)
       $('[data-fpbtn]', el).style.display = cardFlavor && flWanted() !== 'ferrite' ? 'none' : '';
       $('[data-fpi]', el).style.display = $('[data-fpbtn]', el).style.display;
+      // 4.62: perché il pulsante delle parti è spento (prova D.2 del 15/12/2026)
+      $('[data-fpneed]', el).style.display = $('[data-fpbtn]', el).style.display !== 'none' && !(fw && fw.ffwParts) ? '' : 'none';
       // 4.60: stato della copia intera controllata dal programma
       $('[data-cpbtn]', el).disabled = running;
       $('[data-cpstat]', el).textContent = !rt950copy ? FLS.cNone : !rt950copy.ok ? FLS.cBad : rt950copy.pending && cardFlavor !== 'ferrite' ? FLS.cPending : rt950copy.restored ? FLS.cRestored : FLS.cOk;
@@ -907,38 +918,36 @@ const Firmware = {
       let pick;
       try { pick = await api('fw/fullrestore/pick', {}, { busyText: 'Lettura del file…' }); } catch (e) { reportError(e); return; }
       if (!pick || !pick.path) return;
-      const c = await chooseDlg('Ripristino della copia intera (sperimentale)',
+      const c = await chooseDlg(FLS.dlgRestore,
         `Stai per riscrivere TUTTA la memoria della Radtel RT-950 Pro collegata a ${sel.value}, taratura di fabbrica compresa, con il file:\n${pick.path}\n` +
         'La radio deve avere caricato il firmware di servizio «Backup & Restore» di nicsure ed essere accesa.\n' +
         'Usa SOLO la copia fatta da questa stessa radio: con la copia di un\'altra radio la radio resta starata o non parte.\n' +
-        'Prima di scrivere il programma salva la memoria che c\'è ora; poi scrive solo i blocchi diversi e li rilegge uno per uno. Durante la scrittura non spegnere, non scollegare e non chiudere il programma.\n' +
-        'Funzione non ancora provata su una radio vera: la usi a tuo rischio.',
+        'Prima di scrivere il programma salva la memoria che c\'è ora; poi scrive solo i blocchi diversi e li rilegge uno per uno. Durante la scrittura non spegnere, non scollegare e non chiudere il programma.',
         [{ id: 'no', label: 'Annulla', primary: true }, { id: 'ok', label: 'Continua' }]);
       if (c !== 'ok') return;
-      const typed = await promptDlg('Ripristino della copia intera (sperimentale)', 'Per confermare scrivi ' + pick.word, '');
+      const typed = await promptDlg(FLS.dlgRestore, 'Per confermare scrivi ' + pick.word, '');
       if (typed == null) return;
       let force = '';
-      const f = await chooseDlg('Ripristino della copia intera (sperimentale)',
+      const f = await chooseDlg(FLS.dlgRestore,
         'Se la taratura di fabbrica della radio è diversa da quella del file, il ripristino si ferma senza scrivere niente (è il segno che la copia non è di questa radio).\n' +
         'Solo se sei sicuro che la copia è di QUESTA radio e la taratura è stata cambiata da un altro firmware, puoi chiedere di proseguire lo stesso.',
         [{ id: 'stop', label: 'Fermati se la taratura è diversa', primary: true }, { id: 'force', label: 'Prosegui anche con la taratura diversa…' }]);
       if (f == null) return;
       if (f === 'force') {
-        force = await promptDlg('Ripristino della copia intera (sperimentale)', 'Per confermare scrivi ' + pick.forceWord, '');
+        force = await promptDlg(FLS.dlgRestore, 'Per confermare scrivi ' + pick.forceWord, '');
         if (force == null) return;
       }
       runExp('fw/fullrestore', { port: sel.value, path: pick.path, sha256: pick.sha256, typed, force });
     };
     $('[data-fpbtn]', el).onclick = async () => {
       if (running || !sel.value || !(fw && fw.ffwParts)) return;
-      const c = await chooseDlg('Ferrite: parti del file .ffw (sperimentale)',
+      const c = await chooseDlg(FLS.dlgParts,
         `Stai per scrivere nella memoria esterna della Radtel RT-950 Pro collegata a ${sel.value} le ${fw.ffwParts} parti del file di aggiornamento di Ferrite (testi, logo, caratteri).\n` +
-        'Prima carica il firmware di Ferrite con «Avvia l\'aggiornamento» e aspetta che la radio sia ripartita con Ferrite: il programma la aspetta fino a 45 secondi.\n' +
-        'Si scrivono solo le zone previste per le parti, mai la taratura; ogni parte viene riletta e confrontata. Durante la scrittura non spegnere e non scollegare.\n' +
-        'Funzione non ancora provata su una radio vera: la usi a tuo rischio.',
+        'Prima carica il firmware di Ferrite con «Avvia aggiornamento» e aspetta che la radio sia ripartita con Ferrite: il programma la aspetta fino a 45 secondi.\n' +
+        'Si scrivono solo le zone previste per le parti, mai la taratura; ogni parte viene riletta e confrontata. Durante la scrittura non spegnere e non scollegare.',
         [{ id: 'no', label: 'Annulla', primary: true }, { id: 'ok', label: 'Continua' }]);
       if (c !== 'ok') return;
-      const typed = await promptDlg('Ferrite: parti del file .ffw (sperimentale)', 'Per confermare scrivi FERRITE', '');
+      const typed = await promptDlg(FLS.dlgParts, 'Per confermare scrivi FERRITE', '');
       if (typed == null) return;
       runExp('fw/ferrite/parts', { port: sel.value, typed });
     };

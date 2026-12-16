@@ -341,6 +341,7 @@ const Dialogs = {
           <div class="row" ${usb ? 'style="display:none"' : ''}><label class="l">Porta del cavo</label><select data-port style="min-width:330px"></select>
             <button class="btn" data-refresh title="Cerca di nuovo le porte (dopo aver collegato il cavo)">🔄 Aggiorna</button></div>
           <div class="row note" data-portnote style="margin-top:-6px"></div>
+          <div class="row"><button type="button" class="btn" data-bkexport>📤 Esporta una copia di sicurezza…</button></div>
           ${k67 ? `<div class="row"><label class="l">Velocità</label><select data-baud><option value="19200">19200 baud (predefinita)</option><option value="115200">115200 baud</option></select>
             <span class="note">come nel programma originale: la radio può passare da sola a 115200</span></div>
           <div class="row"><label class="l">Password radio</label><input type="text" data-pwd maxlength="8" style="width:120px" autocomplete="off">
@@ -372,6 +373,13 @@ const Dialogs = {
       const close = () => { clearTimeout(timer); m.close(); resolve(finished ? result : null); };
       const sel = $('[data-port]', el);
       let settings = {};
+      // 4.62: esporta dove vuoi un duplicato di una copia di sicurezza (l'originale resta nella sua cartella)
+      $('[data-bkexport]', el).onclick = async () => {
+        try {
+          const r = await api('backup/export', {});
+          if (r && r.to) toast('Esportato: ' + r.to);
+        } catch (e) { reportError(e); }
+      };
 
       const usbDrv = async () => {
         const d = await api('usb/driver', { action: 'status' }, { quiet: true });

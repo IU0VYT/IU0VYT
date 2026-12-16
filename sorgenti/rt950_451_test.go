@@ -181,32 +181,32 @@ func TestRT950RestoreNoStop451(t *testing.T) {
 }
 
 func TestRT950ExpSwitch451(t *testing.T) {
-	if rt950RestoreProven {
-		t.Fatal("rt950RestoreProven è true: va messo a true solo quando Daniele dice che la prova dal vero è superata")
+	// 4.62: l'interruttore è stato aperto dopo le prove dal vero di Daniele del
+	// 15/12/2026: ripristino della copia intera e parti di Ferrite sono offerti
+	// in ogni versione, qualunque sia l'ultima stabile vista
+	if !rt950RestoreProven {
+		t.Fatal("rt950RestoreProven è false: dalla 4.62 le funzioni della RT-950 Pro sono offerte anche nella versione stabile")
 	}
 	store, err := openStore(t.TempDir())
 	if err != nil {
 		t.Fatal(err)
 	}
 	a := newApp(store)
-	for stable, want := range map[string]bool{"": false, appVersion: false, "99.0.0": false, "1.0.0": true} {
+	for _, stable := range []string{"", appVersion, "99.0.0", "1.0.0"} {
 		st := a.store.Get()
 		st.LastStable = stable
 		if err := a.store.SaveSettings(st); err != nil {
 			t.Fatal(err)
 		}
-		if got := a.rt950ExpAllowed(); got != want {
-			t.Errorf("ultima stabile %q: sperimentale %v, atteso %v", stable, got, want)
+		if !a.rt950ExpAllowed() {
+			t.Errorf("ultima stabile %q: funzioni della RT-950 Pro non offerte", stable)
 		}
 	}
-	// con la versione stabile le tre funzioni rifiutano, qualunque cosa mandi l'interfaccia
-	st := a.store.Get()
-	st.LastStable = appVersion
-	_ = a.store.SaveSettings(st)
-	for path, h := range map[string]func(*http.Request) (interface{}, error){"fw/fullrestore": a.apiFwRestore, "fw/ferrite/parts": a.apiFwFerriteParts, "fw/fullrestore/pick": a.apiFwRestorePick} {
-		req := httptest.NewRequest("POST", "/api/"+path, strings.NewReader(`{"port":"COM1","typed":"RIPRISTINA","path":"x","sha256":"y"}`))
-		if _, err := h(req); err != errRT950Exp {
-			t.Errorf("%s nella versione stabile: %v", path, err)
+	// le protezioni restano: senza la parola di conferma giusta le funzioni rifiutano
+	for path, h := range map[string]func(*http.Request) (interface{}, error){"fw/fullrestore": a.apiFwRestore, "fw/ferrite/parts": a.apiFwFerriteParts} {
+		req := httptest.NewRequest("POST", "/api/"+path, strings.NewReader(`{"port":"COM1","typed":"no","path":"x","sha256":"y"}`))
+		if _, err := h(req); err == nil || err == errRT950Exp {
+			t.Errorf("%s con la conferma sbagliata: %v", path, err)
 		}
 	}
 }

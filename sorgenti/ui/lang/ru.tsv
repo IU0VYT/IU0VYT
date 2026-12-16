@@ -6479,99 +6479,89 @@ cdc64aad	Kenwood TM-471A / TM-471E
 93b6c7cd	Kenwood TM-V71A / TM-V71E
 6c9ccca5	Kenwood TM-D710A / TM-D710E
 26d8ebf5	Kenwood TM-D710GA / TM-D710GE
-4d645415	⚠ Experimental functions (test versions only): not yet tried on a real radio.
-f23d9db0	They write straight into the radio's memory: use them only if you know what you are doing.
-0600e6e7	♻ Restore a full memory copy…
-ff72261e	🧩 Ferrite: write the parts of the .ffw file…
-13a4c698	Restore completed
-7cfdb1e5	Full copy written back to the radio.
-c33186b8	Blocks written and verified: 
-a6e8895a	Blocks written and verified: {0}; already equal: {1}.
-d1b78088	; already equal: 
-5dfd9424	; already equal: {0}.
-bbe6d829	The memory that was there before is saved in: 
-2eeb8107	The memory that was there before is saved in: {0}
-f9d079a5	Now load the normal firmware into the radio again.
-d79ae1b1	Parts written
-54a83738	Ferrite parts written and verified.
-dd849bc1	The radio restarts by itself with its texts and its logo.
-530f46cf	Restore of the full copy (experimental)
-131432ac	You are about to rewrite ALL the memory of the Radtel RT-950 Pro connected to {0}, factory calibration included, with the file: {1}
-09909b10	The radio must be running nicsure's «Backup & Restore» service firmware and be switched on.
-9767594c	Use ONLY the copy made from this very radio: with the copy of another radio the radio ends up out of calibration or does not start.
-6f3718ca	Before writing, the program saves the memory that is there now; then it writes only the blocks that differ and reads each one back. While writing, do not switch off, do not unplug and do not close the program.
-535c03ba	Function not yet tried on a real radio: you use it at your own risk.
-a743d018	Continue
-a0270454	To confirm, type 
-b10f53f6	To confirm, type {0}
-4142a80e	If the radio's factory calibration differs from the one in the file, the restore stops without writing anything (it is the sign that the copy is not from this radio).
-90fef4c4	Only if you are sure that the copy is from THIS radio and the calibration was changed by another firmware, you can ask to go on anyway.
-0d446dd3	Stop if the calibration differs
-a252be3f	Go on even if the calibration differs…
-8b41f91e	Ferrite: parts of the .ffw file (experimental)
-9817af40	You are about to write into the external memory of the Radtel RT-950 Pro connected to {0} the {1} parts of the Ferrite update file (texts, logo, fonts).
-7a6f2fa8	First load the Ferrite firmware with «Avvia l'aggiornamento» and wait until the radio has restarted with Ferrite: the program waits for it up to 45 seconds.
-a4bf4cc6	Only the areas meant for the parts are written, never the calibration; each part is read back and compared. While writing, do not switch off and do not unplug.
-8a4328c3	To confirm, type FERRITE
-96144bf2	update file refused: {0}
-d1f034d4	the update file has no parts to write into the external memory
-303b2235	the radio uses a memory layout ({0}, data in {1}) different from the file's: complete the update with the program of the author of Ferrite
-51181612	Writing the parts…
-328feb53	verification after writing failed
-9586568f	Parts written: the radio restarts
-cdf0ff50	writing of the parts interrupted ({0}: {1}). The firmware works anyway, with its fallback texts; the radio may stay waiting on the update page: leave it on and repeat the operation
-ff327856	to confirm, type {0}
-5f2db371	load the Ferrite .ffw update file first
-73aee2d5	Waiting for the radio with Ferrite
-99282df6	Writing to the radio: do not switch off and do not unplug
-d98b02d7	the factory calibration
-4959035d	the update area
-38208d15	the layout header
-0ac10466	the migration mark
-61542fc3	{0}: invalid address or size
-6c269bfc	{0}: {1} bytes, more than the {2} allowed
-4368cc19	{0}: aimed at an area that is never written ({1})
-16a43c16	{0}: address 0x{1} is not the start of a sector
-3042ac6e	{0}: 0x{1}-0x{2} is outside the allowed areas
-b95ea68f	invalid signature verification key
-2c86458d	the file's signature is not in the expected format
-5fdff755	the file is signed with a key different from the author's release key
-7be2c120	the signature does not match the content: file modified or damaged
-448207a2	invalid update file ({0})
-7d241032	update file in a newer format, which this version of the program does not know ({0})
-21c69776	the update file is not signed by the author: it is not used
-d29a5148	the update file is for another radio ({0})
-4cb7a9fd	the update file asks for a memory layout that this version of the program does not know ({0})
-ab3b56f6	damaged update file: the checksum of «{0}» does not match
-270c902a	RT-950 Pro, unofficial firmware Ferrite {0} ({1}), from the author's .ffw update file
-314cb361	Ferrite update file checked in full: valid author's signature, SHA-256 checksums of all files equal to those in the manifest
-46fe09b1	Ferrite is not Radtel's firmware: at its first start it erases the channels and settings of Radtel's firmware (the factory calibration stays). Before loading it, make the «Copia intera della memoria (4 MiB)» from this window: without that copy there is no way back to Radtel's firmware
-a2cc423c	Only for the Radtel RT-950 Pro: the author did not make it for the Bajeton BJ-9000 nor for the RT-950 without «Pro»
-04624d77	From here only the firmware is loaded: the {0} parts of the external memory (texts, logo, fonts) are not written with «Avvia l'aggiornamento» and Ferrite starts with its fallback texts. To install them use the author's program
-86d721a0	To go back from Ferrite to Radtel's firmware use the program of the author of Ferrite: it also puts back an area of the microcontroller that Radtel's firmware uses and that Ferrite can occupy. From here that step has not been tried yet
-14f94c69	experimental function: available only in test versions
-6b34e1e8	the file is not a full copy of the RT-950 Pro: it must be exactly {0} bytes (this one is {1})
-b8be8935	the file is empty: it is not the copy of a radio
-caa81d06	in the file the factory calibration is empty: it is not the copy of a working radio
-33c36ae8	the radio's factory calibration differs from the one in the file: the copy does not seem to be from this radio. Nothing has been written
-9b60e58e	Reading the current memory…
-b8b3ed01	copy of the current memory not saved, nothing has been written: {0}
-3de40f3c	The radio already holds this copy
-adf3fe31	restore interrupted at block 0x{0} ({1}). The radio still has the service firmware: leave it on and repeat the restore. The previous memory is saved in {2}
-a6de7148	Writing and verifying…
-e8ac160a	the radio did not confirm the save
-2d29f5b4	Choose the full memory copy
-90a1da59	Full copy of the RT-950 Pro (*.950spi, *.bin)|*.950spi;*.bin|All files|*.*
-c6e55fba	the file changed after the check: choose it again
-956f76cf	Writing the blocks that differ, each one read back and compared
-c14cf1ca	Previous memory saved in {0}
-e81f6d3a	Radtel RT-950 Pro with the free firmware Ferrite: 4000 channels with names up to 16 characters. The radio's programming cable, 115200 baud, radio switched on. Experimental: not yet tried on a real radio; read the radio first and keep the copy. The program hands the channels to the radio, which checks and saves them itself: calibration and zones are never written; the settings are read and, if you change them, the radio checks and applies them; before writing, the program reads the radio again and sends only the channels that changed. 
-7ef05507	documentation and public repository of the author of Ferrite (facts only)
+0600e6e7	♻ Восстановить полную копию памяти…
+ff72261e	🧩 Ferrite: записать части файла .ffw…
+13a4c698	Восстановление завершено
+7cfdb1e5	Полная копия возвращена в рацию.
+c33186b8	Записано и проверено блоков:
+a6e8895a	Записано и проверено блоков: {0}; уже совпадали: {1}.
+d1b78088	; уже совпадали:
+5dfd9424	; уже совпадали: {0}.
+bbe6d829	Память, которая была раньше, сохранена в:
+2eeb8107	Память, которая была раньше, сохранена в: {0}
+f9d079a5	Теперь снова загрузите в рацию обычную прошивку.
+d79ae1b1	Части записаны
+54a83738	Части Ferrite записаны и проверены.
+dd849bc1	Рация сама перезапускается со своими текстами и логотипом.
+131432ac	Вы собираетесь перезаписать ВСЮ память Radtel RT-950 Pro, подключённой к {0}, включая заводскую калибровку, файлом: {1}
+09909b10	В рации должна работать сервисная прошивка «Backup & Restore» от nicsure, и рация должна быть включена.
+9767594c	Используйте ТОЛЬКО копию, сделанную с этой же рации: с копией от другой рации рация останется раскалиброванной или не запустится.
+6f3718ca	Перед записью программа сохраняет память, которая есть сейчас; затем записывает только отличающиеся блоки и перечитывает каждый. Во время записи не выключайте рацию, не отсоединяйте кабель и не закрывайте программу.
+a743d018	Продолжить
+a0270454	Для подтверждения введите
+b10f53f6	Для подтверждения введите {0}
+4142a80e	Если заводская калибровка рации отличается от калибровки в файле, восстановление останавливается, ничего не записав (это признак того, что копия не от этой рации).
+90fef4c4	Только если вы уверены, что копия от ЭТОЙ рации и калибровку изменила другая прошивка, можно потребовать продолжить всё равно.
+0d446dd3	Остановиться, если калибровка отличается
+a252be3f	Продолжить даже при отличающейся калибровке…
+9817af40	Вы собираетесь записать во внешнюю память Radtel RT-950 Pro, подключённой к {0}, {1} частей файла обновления Ferrite (тексты, логотип, шрифты).
+a4bf4cc6	Записываются только области, предназначенные для частей, калибровка — никогда; каждая часть перечитывается и сравнивается. Во время записи не выключайте рацию и не отсоединяйте кабель.
+8a4328c3	Для подтверждения введите FERRITE
+96144bf2	файл обновления отклонён: {0}
+d1f034d4	в файле обновления нет частей для записи во внешнюю память
+303b2235	рация использует раскладку памяти ({0}, данные в {1}), отличную от раскладки файла: завершите обновление программой автора Ferrite
+51181612	Запись частей…
+328feb53	проверка после записи не пройдена
+9586568f	Части записаны: рация перезапускается
+cdf0ff50	запись частей прервана ({0}: {1}). Прошивка всё равно работает, с резервными текстами; рация может остаться в ожидании на странице обновления: оставьте её включённой и повторите операцию
+ff327856	для подтверждения введите {0}
+5f2db371	сначала загрузите файл обновления .ffw от Ferrite
+73aee2d5	Ожидание рации с Ferrite
+99282df6	Запись в рацию: не выключайте и не отсоединяйте кабель
+d98b02d7	заводская калибровка
+4959035d	область обновления
+38208d15	заголовок раскладки
+0ac10466	метка миграции
+61542fc3	{0}: недопустимый адрес или размер
+6c269bfc	{0}: {1} байт, больше допустимых {2}
+4368cc19	{0}: нацелено на область, которая никогда не записывается ({1})
+16a43c16	{0}: адрес 0x{1} не является началом сектора
+3042ac6e	{0}: 0x{1}-0x{2} вне разрешённых областей
+b95ea68f	недопустимый ключ проверки подписи
+2c86458d	подпись файла не в ожидаемом формате
+7be2c120	подпись не соответствует содержимому: файл изменён или повреждён
+448207a2	недопустимый файл обновления ({0})
+7d241032	файл обновления в более новом формате, которого эта версия программы не знает ({0})
+21c69776	файл обновления не подписан автором: он не используется
+d29a5148	файл обновления предназначен для другой рации ({0})
+4cb7a9fd	файл обновления требует раскладку памяти, которой эта версия программы не знает ({0})
+ab3b56f6	файл обновления повреждён: контрольная сумма «{0}» не совпадает
+270c902a	RT-950 Pro, неофициальная прошивка Ferrite {0} ({1}), из файла обновления .ffw автора
+314cb361	Файл обновления Ferrite проверен полностью: подпись автора действительна, контрольные суммы SHA-256 всех файлов совпадают с указанными в манифесте
+46fe09b1	Ferrite — не прошивка Radtel: при первом запуске она стирает каналы и настройки прошивки Radtel (заводская калибровка остаётся). Перед загрузкой сделайте в этом окне «Полная копия памяти (4 МиБ)»: без этой копии вернуться к прошивке Radtel нельзя
+a2cc423c	Только для Radtel RT-950 Pro: автор не делал её ни для Bajeton BJ-9000, ни для RT-950 без «Pro»
+14f94c69	экспериментальная функция: доступна только в тестовых версиях
+6b34e1e8	файл не является полной копией RT-950 Pro: он должен быть ровно {0} байт (этот — {1})
+b8be8935	файл пуст: это не копия рации
+caa81d06	в файле заводская калибровка пуста: это не копия работающей рации
+33c36ae8	заводская калибровка рации отличается от калибровки в файле: похоже, копия не от этой рации. Ничего не записано
+9b60e58e	Чтение текущей памяти…
+b8b3ed01	копия текущей памяти не сохранена, ничего не записано: {0}
+3de40f3c	В рации уже находится эта копия
+adf3fe31	восстановление прервано на блоке 0x{0} ({1}). В рации по-прежнему сервисная прошивка: оставьте её включённой и повторите восстановление. Прежняя память сохранена в {2}
+a6de7148	Запись и проверка…
+e8ac160a	рация не подтвердила сохранение
+2d29f5b4	Выберите полную копию памяти
+90a1da59	Полная копия RT-950 Pro (*.950spi, *.bin)|*.950spi;*.bin|Все файлы|*.*
+c6e55fba	файл изменился после проверки: выберите его снова
+956f76cf	Запись отличающихся блоков, каждый перечитывается и сравнивается
+c14cf1ca	Прежняя память сохранена в {0}
+7ef05507	документация и публичный репозиторий автора Ferrite (только факты)
 7ad0e453	Настройки не записаны: версия прошивки радиостанции отличается от версии файла. Считайте радиостанцию и измените их заново.
 4d48b9bc	неожиданный ответ на PASSSTA ({0})
 123f7e93	на радиостанции задан пароль программирования, и она не продолжает: снимите его программой производителя
 66e431eb	Каналы без названий. {0}Блокировка при занятом канале, «beat shift», PTT ID и сигнализация каналов сохраняются. Драйвер CHIRP (экспериментальный).
-42fe4e77	Firmware or archive (*.anc, *.BF, *.dat, *.kdhx, *.kdh, *.Firmware, *.bin, *.zip, *.rar)|*.anc;*.bf;*.dat;*.kdhx;*.kdh;*.firmware;*.btf;*.ffw;*.bin;*.zip;*.rar|
+42fe4e77	Прошивка или архив (*.anc, *.BF, *.dat, *.kdhx, *.kdh, *.Firmware, *.bin, *.zip, *.rar)|*.anc;*.bf;*.dat;*.kdhx;*.kdh;*.firmware;*.btf;*.ffw;*.bin;*.zip;*.rar|
 16f40fb5	Формат времени
 74147cb2	12 часов
 36796b8a	Время от GPS
@@ -6618,7 +6608,7 @@ b786fb78	FERRITE
 2a3fae90	RIPRISTINA
 010c841d	TARATURA DIVERSA
 3e435df3	FAIR
-1a89c981	trusted comment: 
+1a89c981	доверенный комментарий:
 70edffbc	{0} › firmware.btf
 ec266ec8	Watch
 43e3e8e4	Single + scope
@@ -6871,7 +6861,6 @@ c7802fcb	Теперь в радиостанции {0}: для каналов и 
 a3aa945a	адрес отвечает, но в списке нет ни одного ретранслятора, пригодного для импорта
 deb5464b	недопустимый запрос
 79cd8526	адрес не сохранён: {0}
-f609318f	Свободная прошивка Ferrite, написанная автором с нуля: это не прошивка Radtel и не nicFW950. Экспериментально: ещё не проверено на настоящей радиостанции. Программа читает и записывает каналы и настройки; из этой карточки через «⬆ Обновить прошивку…» Ferrite обновляется файлом .ffw автора или заменяется другой прошивкой.
 fcf3782f	Высокая 30 Вт
 4615791e	250 каналов с именами по 16 символов (12 в канале 250). Между 219 и 220 МГц каналы всегда «только данные»; приём и передача должны быть в одном диапазоне. {0}
 97eb64c5	радиостанция не может сохранить разнос между приёмом и передачей этого канала
@@ -6902,77 +6891,100 @@ fdf1f4e4	Weierwei VEV-V8 Plus
 59e1e98d	FEIJIE
 fb073b3f	Сохраните каналы и настройки: закройте это окно, прочитайте радиостанцию с этой вкладки и сохраните файл. Каналы и настройки не переносятся из одной прошивки в другую: после замены их записывают заново с вкладки новой прошивки.
 21bcc850	Рекомендуется: сохраните также полную копию памяти кнопкой ниже, на шаге 2, и сберегите файл. Она нужна тем, кто захочет вернуть радиостанцию точно в нынешнее состояние. Отметьте эту строку, даже если решите продолжить без копии.
-d548fc27	Save the full memory copy with the button below, at step 2, and keep the file: at its first start Ferrite erases the channels and settings of the previous firmware, and this copy is needed to go back.
+d548fc27	Сохраните полную копию памяти кнопкой ниже, на шаге 2, и сберегите файл: при первом запуске Ferrite стирает каналы и настройки предыдущей прошивки, и для возврата нужна именно эта копия.
 28acf895	Найдите и сохраните файл .BTF оригинальной прошивки Radtel для этой радиостанции: он нужен, чтобы вернуться назад и исправить неудавшуюся загрузку.
-905dfd1c	If the radio has received from the phone an update of the original firmware that is not completed yet, complete it first: otherwise at the next power-on it would be written over Ferrite.
+905dfd1c	Если рация получила с телефона обновление оригинальной прошивки, которое ещё не завершено, сначала завершите его: иначе при следующем включении оно будет записано поверх Ferrite.
 26a32e45	Аккумулятор заряжен, кабель вставлен плотно. Если загрузка прервётся, радиостанция не потеряна: снова переведите её в режим обновления и повторите.
 70265377	Если в конце радиостанция не перезапустится сама, выключите её и включите снова.
 d96c5821	При первом запуске nicFW950 выполните её заводской сброс: при выключенной радиостанции включите её, удерживая самую нижнюю боковую кнопку, дождитесь сообщения о завершении, затем выключите и включите снова.
 4e725a8f	nicFW950 не использует заводскую калибровку Radtel, которая остаётся в радиостанции нетронутой: мощности и калибровка настраиваются из её меню, как объясняет документация автора.
 6f10ba7f	Оригинальная прошивка запускается с данными, оставленными nicFW950 в памяти: если каналы или меню выглядят неправильно, выполните заводской сброс из меню радиостанции. Чтобы вернуться точно к заводскому состоянию, автор nicFW950 указывает восстановить полную копию памяти перед загрузкой оригинальной прошивки.
-dd70a74b	Once Ferrite has started, write the parts of the .ffw file with the «Ferrite: write the parts of the .ffw file…» button of the experimental functions.
 251608f6	Откройте вкладку новой прошивки, прочитайте радиостанцию и запишите заново каналы, сохранённые на первом шаге: с помощью «Конвертировать» их переносят с одной вкладки на другую.
 db9cd04f	С этой вкладки Ferrite можно только обновить: для возврата к прошивке Radtel или перехода на nicFW950 нужно восстановление полной копии памяти, которое программа пока не выполняет проверенным способом. Для этого используйте функцию «Back to stock» программы Ferrite Console от автора.
 19f61a68	Переход на Ferrite отсюда не предлагается: он требует функций, которые пока экспериментальны и есть только в тестовых версиях программы. Для установки Ferrite используйте программу Ferrite Console от автора.
-56f85d28	Эта процедура следует указаниям авторов прошивок, но с этой программой она ещё не проверялась на настоящей радиостанции.
 ce7db99d	Этот файл — {0}.
 5cad3102	Пошаговая процедура: перед загрузкой новой прошивки
 3c5d710c	После загрузки
 c7c35726	Следующие шаги
-ade3d8fb	You need the full memory copy made BEFORE installing Ferrite: point the program to it with “Use a copy you already have…” below, at step 2. Without that copy there is no way back from here.
-5e257e9b	First load: put the radio in update mode, at step 1 choose the “Backup & Restore” service firmware (rt950pro_flash_backup_restore.btf) and load it with the start button.
-06aef7b1	With the service firmware running, press “Restore a full memory copy…” and choose the copy: the program checks that it belongs to this radio and puts the memory back as it was.
-f43e1ec9	Second load: put the radio in update mode again, at step 1 choose the destination firmware and start. The stock firmware file is lengthened by the program, to clean a page that Ferrite may have used.
-a8e43eb3	No full memory copy checked by the program: make the full copy, or point to the one you already have.
-32c7f229	The registered full memory copy is no longer valid: make it again or point to another one.
-00541b30	The full copy holds a pending update of the stock firmware: complete it first with the stock firmware, then make the copy again. The switch to Ferrite will not start.
-f8eb9944	Full copy ready. The restore to the radio is still missing: until it succeeds, the destination firmware will not start.
-f99c1fc4	Full copy restored to the radio: you can now load the destination firmware.
-db4e6b62	Full memory copy checked by the program: ready.
-267f13dc	This service firmware does not restart the radio by itself: switch it off and on yourself.
-70796d65	Update: loads a newer version of the same firmware. Channels and settings stay where they are.
-f825765b	Replace: changes the kind of firmware. It is a more delicate operation: follow the steps one at a time and tick each line only after doing it.
-ec850a2e	The full copy is a snapshot of the whole memory of the radio, factory calibration included. It is the only way to bring the radio back exactly as it was: keep it in a safe place.
-408d6ba6	The restore rewrites the memory of the radio with the full copy. The program compares the calibration: if the copy belongs to another radio it stops without writing anything.
-1aabc60a	Ferrite keeps texts, fonts and logo in a part of the radio's memory: this button writes them from the .ffw file. Without them Ferrite works with its fallback texts.
-36f8a1c3	Update mode: with the radio off, hold the two lower side keys and switch it on; the screen shows “Update”. In this mode the radio always accepts a firmware, even after a failed load.
-e05bf923	Explanation
-184798b8	📁 Use a copy you already have…
-e4476e78	this version of Ferrite is not handled by the program yet (link {0}): for now use Ferrite Console
-ca44127f	the full copy file can no longer be found
-eea1f4cd	the full copy file has changed since it was checked
-cde247b8	this stock firmware file has a shape the program does not know: it will not be loaded
-22655825	Reading the current memory: {0} s; blocks to write {1}, already equal {2}
-44502e21	Block 0x{0}: attempt {1} ({2})
-12aad589	Writing {0} blocks: {1} s; blocks that needed more than one attempt: {2}
-c1bf3140	Final check of the written blocks…
-269fdeb8	Restore completed in {0} s
-f3afd6c8	Copy not registered: {0}
-7cf2d309	The full memory copy is missing: make it with the “Full memory copy” button, or point the program to the one you already have. Without a copy checked by the program this switch will not start.
-3407668a	The registered full memory copy is no longer valid ({0}): make it again or point to another one.
-84a09903	The full copy holds a pending update of the stock firmware: at the next power-on the bootloader would write it over Ferrite. Complete that update first with the stock firmware, then make the full copy again.
-7adb2fad	Before loading this firmware the full memory copy must be restored: load the “Backup & Restore” service firmware, use “Restore a full memory copy” and then come back here (within 24 hours).
-aa88f77b	The full copy is made with the “Backup & Restore” service firmware: put it in the radio as the “Service firmware” box below explains, make the copy with the button at step 2, then put the radio back in update mode and carry on from here.
-350ffb85	“Backup & Restore” service firmware: when it is needed and how to use it
-dc47003c	The full copy of the memory and its restore cannot be done with the radio's normal firmware (original, nicFW950 or Ferrite): they need nicsure's “Backup & Restore” service firmware, file rt950pro_flash_backup_restore.btf. It is loaded like any firmware and stays in the radio until you load another one.
-82a99d6e	Put the radio in update mode, at step 1 choose the service firmware file and press «Start update». This works from every RT-950 Pro tab, whatever is selected between “Update” and “Replace”: the program recognises it by itself.
-aba9fc70	When the radio screen shows “BACKUP & RESTORE”, use the buttons at step 2: “Full copy of the memory” or “Restore a full memory copy”.
-34d0235c	The service firmware does nothing else: at the end put the radio back in update mode and load the firmware you want to use.
-e4e40eae	For the full copy and for the restore the radio must be running the “Backup & Restore” service firmware (the screen reads “BACKUP & RESTORE”): with the normal firmware the radio does not answer.
-f7473e8a	Download the service firmware here
-16e3ff90	Where to download the firmware: always check that you have the latest version
-3f67579f	The links open in the browser and lead to the authors' pages. Download the file, then choose it at step 1 with “File on the PC…”.
-c94db28a	Radtel's download page, item “Radtel RT-950 PRO Upgrading firmware” (.BTF file inside the zip)
-655e84d5	nicsure's page on Patreon, collection “nicFW RT-950 Pro Releases” (.btf file)
-7af367be	the author's site, with the .ffw update file
-f4e1ed1b	releases page on GitHub
-d9c83836	nicsure's public repository on GitHub (file rt950pro_flash_backup_restore.btf)
-9a82b941	Copy the log
-3687cc89	Log copied
-3dfdfb6c	The “Backup & Restore” service firmware is a small program by nicsure that can do only two things: read the whole memory of the radio and write it back. While it is running the radio neither transmits nor receives. It erases nothing: when you have finished, load the normal firmware again.
-6271d503	Radtel original firmware
-f2805a38	“Backup & Restore” service firmware
-f06ce5b4	Final check: {0} blocks read back, all equal to the copy
-f7fddde6	No confirmation of the save: this is normal with the service firmware, which writes each block at once
-27206f20	the radio does not answer the service firmware commands. For the full copy and for the restore the radio must be running the “Backup & Restore” service firmware (file rt950pro_flash_backup_restore.btf): put the radio in update mode, load it from step 1 of this window, wait for “BACKUP & RESTORE” to appear on the screen and try again. If the service firmware is already running, check cable and port
-b8be417f	USB-SERIAL CH340 (COM17) - simulated RT-950 Pro with the service firmware
+ade3d8fb	Нужна полная копия памяти, сделанная ДО установки Ferrite: укажите её программе кнопкой «Использовать готовую копию…» ниже, на шаге 2. Без этой копии вернуться назад отсюда нельзя.
+5e257e9b	Первая загрузка: переведите рацию в режим обновления, на шаге 1 выберите сервисную прошивку «Backup & Restore» (rt950pro_flash_backup_restore.btf) и загрузите её кнопкой запуска.
+06aef7b1	При работающей сервисной прошивке нажмите «Восстановить полную копию памяти…» и выберите копию: программа проверит, что она от этой рации, и вернёт память в прежнее состояние.
+f43e1ec9	Вторая загрузка: снова переведите рацию в режим обновления, на шаге 1 выберите целевую прошивку и запустите. Файл оригинальной прошивки программа удлиняет, чтобы очистить страницу, которую мог использовать Ferrite.
+a8e43eb3	Нет полной копии, проверенной программой: сделайте полную копию или укажите уже имеющуюся.
+32c7f229	Зарегистрированная полная копия больше не действительна: сделайте её заново или укажите другую.
+00541b30	В полной копии есть незавершённое обновление оригинальной прошивки: сначала завершите его с оригинальной прошивкой, затем сделайте копию заново. Переход на Ferrite не начнётся.
+f8eb9944	Полная копия готова. Не хватает восстановления в рацию: пока оно не выполнено, целевая прошивка не запускается.
+f99c1fc4	Полная копия восстановлена в рацию: теперь можно загрузить целевую прошивку.
+db4e6b62	Полная копия, проверенная программой: готова.
+267f13dc	Эта сервисная прошивка не перезапускает рацию сама: выключите и включите её вручную.
+70796d65	Обновить: загружает более новую версию той же прошивки. Каналы и настройки остаются на месте.
+f825765b	Заменить: меняет тип прошивки. Это более деликатная операция: выполняйте шаги по одному и отмечайте каждую строку только после её выполнения.
+ec850a2e	Полная копия — это снимок всей памяти рации, включая заводскую калибровку. Это единственный способ вернуть рацию точно в прежнее состояние: храните её в надёжном месте.
+408d6ba6	Восстановление перезаписывает память рации полной копией. Программа сравнивает калибровку: если копия от другой рации, она останавливается, ничего не записав.
+1aabc60a	Ferrite хранит тексты, шрифты и логотип в части памяти рации: эта кнопка записывает их из файла .ffw. Без них Ferrite работает с резервными текстами.
+36f8a1c3	Режим обновления: при выключенной рации удерживайте две нижние боковые кнопки и включите её; на экране появится «Update». В этом режиме рация всегда принимает прошивку, даже после неудачной загрузки.
+e05bf923	Пояснение
+184798b8	📁 Использовать готовую копию…
+e4476e78	эта версия Ferrite пока не поддерживается программой (связь {0}): пока используйте Ferrite Console
+ca44127f	файл полной копии больше не найден
+eea1f4cd	файл полной копии изменился с момента проверки
+cde247b8	этот файл оригинальной прошивки имеет вид, который программа не знает: он не будет загружен
+22655825	Чтение текущей памяти: {0} с; блоков к записи {1}, уже совпадают {2}
+44502e21	Блок 0x{0}: попытка {1} ({2})
+12aad589	Запись {0} блоков: {1} с; блоков, потребовавших более одной попытки: {2}
+c1bf3140	Итоговая проверка записанных блоков…
+269fdeb8	Восстановление завершено за {0} с
+f3afd6c8	Копия не зарегистрирована: {0}
+7cf2d309	Нет полной копии памяти: сделайте её кнопкой «Полная копия памяти» или укажите программе уже имеющуюся. Без копии, проверенной программой, этот переход не начнётся.
+3407668a	Зарегистрированная полная копия памяти больше не действительна ({0}): сделайте её заново или укажите другую.
+84a09903	В полной копии есть незавершённое обновление оригинальной прошивки: при следующем включении загрузчик записал бы его поверх Ferrite. Сначала завершите это обновление с оригинальной прошивкой, затем сделайте полную копию заново.
+7adb2fad	Перед загрузкой этой прошивки нужно восстановить полную копию памяти: загрузите сервисную прошивку «Backup & Restore», используйте «Восстановить полную копию памяти» и затем вернитесь сюда (в течение 24 часов).
+aa88f77b	Полная копия делается с сервисной прошивкой «Backup & Restore»: загрузите её в рацию, как объясняет блок «Сервисная прошивка» ниже, сделайте копию кнопкой шага 2, затем снова переведите рацию в режим обновления и продолжайте отсюда.
+350ffb85	Сервисная прошивка «Backup & Restore»: когда она нужна и как ею пользоваться
+dc47003c	Полную копию памяти и её восстановление нельзя сделать с обычной прошивкой рации (оригинальной, nicFW950 или Ferrite): нужна сервисная прошивка «Backup & Restore» от nicsure, файл rt950pro_flash_backup_restore.btf. Она загружается как любая прошивка и остаётся в рации, пока вы не загрузите другую.
+82a99d6e	Переведите рацию в режим обновления, на шаге 1 выберите файл сервисной прошивки и нажмите «Начать обновление». Это работает с любой вкладки RT-950 Pro, что бы ни было выбрано между «Обновить» и «Заменить»: программа распознаёт её сама.
+aba9fc70	Когда на экране рации появится «BACKUP & RESTORE», используйте кнопки шага 2: «Полная копия памяти» или «Восстановить полную копию памяти».
+34d0235c	Больше сервисная прошивка ничего не делает: в конце снова переведите рацию в режим обновления и загрузите прошивку, которой хотите пользоваться.
+e4e40eae	Для полной копии и для восстановления в рации должна работать сервисная прошивка «Backup & Restore» (на экране написано «BACKUP & RESTORE»): с обычной прошивкой рация не отвечает.
+f7473e8a	Скачать сервисную прошивку здесь
+16e3ff90	Где скачать прошивки: всегда проверяйте, что у вас последняя версия
+3f67579f	Ссылки открываются в браузере и ведут на страницы авторов. Скачайте файл, затем выберите его на шаге 1 кнопкой «Файл на ПК…».
+c94db28a	страница загрузок Radtel, пункт «Radtel RT-950 PRO Upgrading firmware» (файл .BTF внутри zip)
+655e84d5	страница nicsure на Patreon, коллекция «nicFW RT-950 Pro Releases» (файл .btf)
+7af367be	сайт автора, с файлом обновления .ffw
+f4e1ed1b	страница версий на GitHub
+d9c83836	публичный репозиторий nicsure на GitHub (файл rt950pro_flash_backup_restore.btf)
+9a82b941	Скопировать журнал
+3687cc89	Журнал скопирован
+3dfdfb6c	Сервисная прошивка «Backup & Restore» — небольшая программа от nicsure, которая умеет только две вещи: прочитать всю память рации и записать её обратно. Пока она работает, рация не передаёт и не принимает. Она ничего не стирает: закончив, загрузите обычную прошивку снова.
+6271d503	Оригинальная прошивка Radtel
+f2805a38	Сервисная прошивка «Backup & Restore»
+f06ce5b4	Итоговая проверка: перечитано блоков {0}, все совпадают с копией
+f7fddde6	Подтверждения сохранения нет: это нормально для сервисной прошивки, которая записывает каждый блок сразу
+27206f20	рация не отвечает на команды сервисной прошивки. Для полной копии и для восстановления в рации должна работать сервисная прошивка «Backup & Restore» (файл rt950pro_flash_backup_restore.btf): переведите рацию в режим обновления, загрузите её с шага 1 этого окна, дождитесь появления «BACKUP & RESTORE» на экране и повторите попытку. Если сервисная прошивка уже работает, проверьте кабель и порт
+b8be417f	USB-SERIAL CH340 (COM17) - имитация RT-950 Pro с сервисной прошивкой
+0432216d	Когда Ferrite запустится, запишите части файла .ffw кнопкой «Ferrite: записать части файла .ffw…» на шаге 2.
+35e1b4e2	Эта процедура проверена на настоящей рации в декабре 2026 года, на Radtel RT-950 Pro (оригинальная прошивка V0.30, nicFW950, Ferrite 0.9.12). Она остаётся деликатной операцией: выполняйте шаги по одному.
+18285762	Эта кнопка становится активной только после выбора на шаге 1 файла .ffw от Ferrite: части для записи программа берёт из этого файла.
+2bc0e6ca	Не загружайте сервисную прошивку, если вам не нужна полная копия или восстановление: с ней рация не работает как рация. Если после её загрузки не удаётся напрямую вернуть оригинальную прошивку Radtel, сначала загрузите nicFW950 (или Ferrite), а затем оригинальную прошивку: это средство найдено при испытаниях на настоящей рации.
+1df711cf	Операции, которые пишут прямо в память рации
+201a8e83	Они проверены на настоящей RT-950 Pro, но остаются деликатными: пользуйтесь ими, следуя пошаговой процедуре, и всегда храните полную копию.
+c137ebe5	Восстановление полной копии
+8cb9c552	Ferrite: части файла .ffw
+6927a216	Прошивка Ferrite, написанная автором с нуля (открытый исходный код, лицензия PolyForm Noncommercial: некоммерческое использование): это не прошивка Radtel и не nicFW950. Проверена на настоящей RT-950 Pro в декабре 2026 года с Ferrite 0.9.12. Неофициальные прошивки, производные от Ferrite, например Hiram, обслуживаются с этой вкладки только в части каналов. Программа читает и записывает каналы и настройки; с этой вкладки кнопкой «⬆ Обновить прошивку…» можно обновить Ferrite файлом .ffw автора или заменить её другой прошивкой.
+83b806e6	Radtel RT-950 Pro с прошивкой Ferrite: 4000 каналов с именами до 16 символов. Кабель программирования рации, 115200 бод, рация включена. Сначала прочитайте рацию и сохраните копию. Программа передаёт каналы рации, которая сама их проверяет и сохраняет: калибровка и зоны никогда не записываются; настройки читаются и, если вы их меняете, рация сама их проверяет и применяет; перед записью программа перечитывает рацию и отправляет только изменённые каналы.
+ffc4ea83	В рации неофициальная прошивка, производная от Ferrite (например, Hiram): программа работает только с каналами. Настройки не читаются и не записываются, потому что в производной прошивке они могут находиться в других позициях.
+839bccda	у этой рации загрузчик серии 5, который принимает только шифрованную передачу: программа его не поддерживает и ничего не отправила. Используйте программу обновления Quansheng
+8ef9c2c6	📤 Экспортировать резервную копию…
+cb429715	Сначала загрузите прошивку Ferrite кнопкой «Начать обновление» и дождитесь перезапуска рации с Ferrite: программа ждёт её до 45 секунд.
+c9941176	Выберите резервную копию для экспорта
+242fe4ee	Все файлы|*.*
+8b29852c	выберите файл из папки резервных копий
+d5809185	не удаётся прочитать выбранный файл
+b9308243	Экспорт резервной копии
+c7b27930	выберите папку, отличную от папки резервных копий
+6f54b5f0	не удаётся сохранить файл: {0}
+28c74758	экспортированный файл не совпадает с оригиналом: попробуйте снова в другой папке
+fe035d07	файл подписан ключом, отличным от ключа выпуска автора Ferrite: это производная прошивка (например, Hiram) или собственная сборка, и отсюда она не загружается
+cd026436	Прошивка загружается кнопкой «Начать обновление»; {0} частей внешней памяти (тексты, логотип, шрифты) записываются после, когда Ferrite запустится, кнопкой «Ferrite: записать части файла .ffw…» на шаге 2. Без частей Ferrite работает с резервными текстами
+4da04583	Чтобы вернуться с Ferrite на прошивку Radtel, используйте «Заменить» на вкладке «RT-950 Pro (прошивка Ferrite)»: пошаговая процедура восстанавливает полную копию памяти и очищает страницу микроконтроллера, которую мог занять Ferrite
