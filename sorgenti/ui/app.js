@@ -209,7 +209,10 @@ async function start() {
   // a ogni avvio si parte dalla schermata iniziale
   App.showTab('home');
   // controllo automatico degli aggiornamenti a ogni avvio (in silenzio se non c'è connessione)
-  setTimeout(() => Updates.check({ auto: true }).catch(() => {}), 1200);
+  // 4.63: il controllo all'avvio si può spegnere dalla scheda «Info» (privacy: è l'unico collegamento che parte da solo)
+  let noAuto = false;
+  try { noAuto = localStorage.getItem('iu0vyt-noautoupd') === '1'; } catch (e) { /* */ }
+  if (!noAuto) setTimeout(() => Updates.check({ auto: true }).catch(() => {}), 1200);
   AutoIdent.start();
 
   document.addEventListener('keydown', e => {

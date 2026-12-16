@@ -499,7 +499,7 @@ type identRunKey struct{}
 // porta in una ricerca avviata a mano. Se la porta non si apre mai, la ricerca
 // si ferma subito con il motivo, invece di passare tutti i tentativi in un
 // istante e finire con «Nessuna radio riconosciuta dopo 175 tentativi (0 s)»
-// (segnalazione di K4EET del 30/11/2026: cavo su un hub USB, «Unable to open COM5»)
+// (segnalazione di un utente del 30/11/2026: cavo su un hub USB, «Unable to open COM5»)
 type identOpenKey struct{}
 
 type identOpenStat struct {
@@ -1545,7 +1545,7 @@ func (a *App) runIdentify(ctx context.Context, j *cableJob, req *identReq) (*ide
 	// 4.50: l'attesa della porta si può interrompere. Prima, se un'altra ricerca
 	// sulla stessa porta restava ferma (porta che non risponde, hub USB), la
 	// ricerca avviata a mano aspettava qui senza fine e «Interrompi» rispondeva
-	// «la scrittura non si può interrompere» (segnalazione di K4EET, 30/11/2026)
+	// «la scrittura non si può interrompere» (segnalazione di un utente, 30/11/2026)
 	j.set("In attesa che la porta sia libera", true)
 	l := identPortLock(req.Port)
 	for !l.TryLock() {
@@ -2273,8 +2273,8 @@ func (a *App) startIdentify(req *identReq, auto bool) (*cableJob, error) {
 	// caso normale di «nessuna radio riconosciuta»)
 	// 4.53: anche nella ricerca automatica (prima una porta che non si apriva
 	// veniva riprovata ogni 0,3 s: il registro della diagnosi si riempiva in
-	// pochi secondi e lo stato diceva «In ascolto»; segnalazione di George
-	// Yaremchuk del 03/12/2026, cavo Prolific senza driver)
+	// pochi secondi e lo stato diceva «In ascolto»; segnalazione di un
+	// utente del 03/12/2026, cavo Prolific senza driver)
 	if !strings.EqualFold(strings.TrimSpace(req.Port), "USB") {
 		ctx = context.WithValue(ctx, identOpenKey{}, &identOpenStat{})
 	}

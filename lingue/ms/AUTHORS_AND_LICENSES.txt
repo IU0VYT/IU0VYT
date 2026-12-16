@@ -313,11 +313,16 @@ program mengenalinya sebagai «binaan tidak rasmi» dan mengurus saluran sahaja.
 tegar asal ialah milik Radtel (https://www.radtels.com) dan tidak disertakan. Program
 bebas, tidak bergabung dengan nicsure, Ferrite, Hiram atau Radtel.
 
-PEMUAT BUT QUANSHENG: K5TOOL (4.62): K5TOOL oleh qrp73 (https://github.com/qrp73/K5TOOL,
-GNU GPL v3) dirujuk sebagai dokumentasi pemuat but Quansheng UV-K5. Satu fakta sahaja
-diambil daripadanya: radio dengan pemuat but siri 5 mengumumkan dirinya dengan paket
-0x057A; program mengenalinya dan berhenti dengan mesej. Pemindahan tersulit pemuat but
-itu dan kuncinya tidak disertakan. Tiada kod K5TOOL disertakan.
+PEMUAT BUT QUANSHENG: K5TOOL (4.62, 4.63): Pemuat but siri 5 Quansheng UV-K5 (pengumuman
+0x057A, blok disulitkan dengan AES-128-CBC) ditulis dari awal dalam Go mengikut protokol
+yang diterbitkan oleh K5TOOL oleh qrp73 (https://github.com/qrp73/K5TOOL, GNU GPL v3,
+lesen yang sama dengan program ini). Pasangan kunci / vektor nombor 0 pemuat but,
+satu-satunya yang diperlukan, juga datang daripada K5TOOL. Tiada fail K5TOOL disertakan.
+
+PERISIAN TEGAR TERBITAN FERRITE (4.63): Bagi perisian tegar tidak rasmi terbitan Ferrite
+seperti Hiram, mulai 4.63 program juga mengurus tetapan yang dikongsi dengan Ferrite dan
+menerima fail .ffw tanpa tandatangan mereka, dengan amaran. Kedudukan ialah fakta
+daripada sumber awam; tiada kod atau fail Hiram disertakan.
 
 OPENGD77 DAN PERISIAN TEGAR UV-K5 YANG LAIN (4.16): OpenGD77 ialah hasil Roger Clark
 VK3KYY dan lain-lain; sambungan dan susun atur memori diambil daripada program bebas

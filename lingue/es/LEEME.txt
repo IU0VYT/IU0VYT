@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANALES, REPETIDORES Y FIRMWARE DE LAS RADIOS TRANSCEPTORAS
 ==========================================================================
-Versión 4.62.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
+Versión 4.63.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sitio web: https://iu0vyt.github.io/IU0VYT/
 Código fuente y versiones: https://github.com/IU0VYT/IU0VYT
@@ -10,6 +10,26 @@ Esta es la traducción al español de LEGGIMI.txt (el original italiano es el te
 referencia). Las novedades de las versiones anteriores están en el CHANGELOG.txt
 italiano de la carpeta principal (CHANGELOG.txt aquí contiene la entrada 4.13
 traducida).
+Novedades de la 4.63.0:
+- RT-950 Pro, nueva opción «Recargar»: en la ventana del firmware, junto a
+  «Actualizar» y «Sustituir», «Recargar» vuelve a poner el firmware de la pestaña
+  (original, nicFW950 o Ferrite), incluso en la misma versión: es la forma de salir
+  del firmware de servicio «Backup & Restore» cargado por error o de arreglar una
+  carga fallida
+- Ventanas del firmware más sencillas: explicaciones y leyendas más cortas, notas
+  técnicas y frases repetidas eliminadas, recuadros del firmware de servicio y de
+  los enlaces plegables
+- Hiram y firmwares derivados de Ferrite: además de los canales se gestionan los
+  ajustes comunes con Ferrite; el archivo .ffw sin firma (hiram-tx.ffw) se carga
+  desde la pestaña Ferrite, con un aviso y las mismas comprobaciones de huellas y
+  zonas de memoria
+- Quansheng UV-K5 con el cargador de la serie 5: actualización del firmware con la
+  transferencia cifrada, según el protocolo publicado por el programa libre K5TOOL
+  (GNU GPL v3)
+- Privacidad: nota en la pestaña «Info» y archivo PRIVACY.md: el programa no recoge
+  datos; la búsqueda de actualizaciones al inicio se puede desactivar; se han
+  quitado de los comentarios del código los nombres de quienes avisaron de fallos
+- Galería: 812 modelos de 64 marcas (762 con canales, 676 con ajustes).
 Novedades de la 4.62.0:
 - RT-950 Pro, todos los firmware también en la versión estable: la copia completa
   de la memoria y su restauración, los pasos entre el firmware original, nicFW950 y

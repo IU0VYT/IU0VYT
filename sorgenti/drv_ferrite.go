@@ -228,8 +228,20 @@ func (f ferFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 	return nil
 }
 
-// ferUnofficialNote: avviso per i firmware derivati da Ferrite (4.62)
-const ferUnofficialNote = "La radio ha un firmware derivato da Ferrite e non ufficiale (per esempio Hiram): il programma gestisce solo i canali. Le impostazioni non vengono lette né scritte, perché in un firmware derivato possono stare in posizioni diverse."
+// ferUnofficialNote: avviso per i firmware derivati da Ferrite. 4.62: solo i
+// canali. 4.63: anche le impostazioni comuni: nei sorgenti pubblici di Hiram
+// (derivato da Ferrite 0.9.8) le voci della tabella di questo programma stanno
+// tutte nelle stesse posizioni di Ferrite (le differenze cominciano più avanti
+// nel record); cambia solo l'elenco dei temi, che non ha «Colour».
+const ferUnofficialNote = "La radio ha un firmware derivato da Ferrite e non ufficiale (per esempio Hiram): il programma gestisce i canali e le impostazioni in comune con Ferrite."
+
+// ferMixNote: file e radio con firmware diversi (uno ufficiale, uno derivato)
+const ferMixNote = "Le impostazioni non sono state scritte: il file viene da un firmware diverso da quello della radio (Ferrite ufficiale e firmware derivato). Leggi la radio e modificale di nuovo."
+
+// ferDerivedAt: byte dell'intestazione dell'immagine, 1 = letta da un firmware derivato
+const ferDerivedAt = 18
+
+func ferDerived(img []byte) bool { return len(img) == ferImgFull && img[ferDerivedAt] == 1 }
 
 // ---------------------------------------------------------------- collegamento
 
@@ -470,17 +482,17 @@ func (f ferFam) Download(ctx context.Context, m *genModel, port string, prog Pro
 		return nil, "", err
 	}
 	// 4.51: il record delle impostazioni; una radio che non lo dà resta senza
-	// 4.62: da un firmware derivato (non ufficiale) si leggono solo i canali
-	if s.unofficial {
-		prog(1, 1, "Lettura completata")
-		return img, ferUnofficialNote, nil
-	}
 	rec, err := s.readSettings()
 	if _, refused := err.(ferRefusal); err != nil && !refused {
 		return nil, "", err
 	}
 	ferPutSettings(img, rec)
 	prog(1, 1, "Lettura completata")
+	// 4.63: un firmware derivato (non ufficiale) resta segnato nell'immagine
+	if s.unofficial {
+		img[ferDerivedAt] = 1
+		return img, ferUnofficialNote, nil
+	}
 	return img, "", nil
 }
 
@@ -515,8 +527,9 @@ func (f ferFam) Upload(ctx context.Context, m *genModel, port string, img []byte
 	// il record ha la stessa lunghezza (stessa versione del firmware); la radio le
 	// controlla, corregge i valori fuori posto e tiene per sé quelle protette
 	note := ""
-	if want := ferGetSettings(img); len(want) > 0 && s.unofficial {
-		note = ferUnofficialNote
+	if want := ferGetSettings(img); len(want) > 0 && s.unofficial != ferDerived(img) {
+		// 4.63: le impostazioni lette da Ferrite non si scrivono in un firmware derivato, né il contrario
+		note = ferMixNote
 	} else if len(want) > 0 {
 		have, err := s.readSettings()
 		switch _, refused := err.(ferRefusal); {

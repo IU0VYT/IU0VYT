@@ -7,6 +7,28 @@ vollständige Geschichte der früheren Versionen (1.0 - 4.12) steht im italienis
 Original CHANGELOG.txt im Hauptordner des Pakets; die wichtigsten Neuerungen jeder
 Version sind auch in LIESMICH.txt zusammengefasst.
 
+4.63.0 (17.12.2026)
+-------------------
+- RT-950 Pro, neue Auswahl «Neu laden»: im Firmware-Fenster spielt «Neu laden», neben
+  «Aktualisieren» und «Ersetzen», die Firmware des Reiters wieder ein (Original,
+  nicFW950 oder Ferrite), auch in derselben Version: so verlässt man die
+  versehentlich geladene Service-Firmware «Backup & Restore» oder behebt ein
+  fehlgeschlagenes Laden
+- Einfachere Firmware-Fenster: kürzere Erklärungen und Beschriftungen, technische
+  Hinweise und wiederholte Sätze entfernt, einklappbare Kästen für Service-Firmware
+  und Links
+- Hiram und von Ferrite abgeleitete Firmware: neben den Kanälen werden die mit
+  Ferrite gemeinsamen Einstellungen verwaltet; die unsignierte .ffw-Datei
+  (hiram-tx.ffw) lässt sich über den Ferrite-Reiter laden, mit Warnung und denselben
+  Prüfungen von Prüfsummen und Speicherbereichen
+- Quansheng UV-K5 mit dem Bootloader der Serie 5: Firmware-Update mit verschlüsselter
+  Übertragung, nach dem vom freien Programm K5TOOL (GNU GPL v3) veröffentlichten
+  Protokoll
+- Datenschutz: Hinweis im Reiter «Info» und Datei PRIVACY.md: das Programm sammelt
+  keine Daten; die Update-Prüfung beim Start lässt sich abschalten; die Namen der
+  Fehlermelder wurden aus den Code-Kommentaren entfernt
+- Galerie: 812 Modelle von 64 Marken (762 mit Kanälen, 676 mit Einstellungen).
+
 4.62.0 (16.12.2026)
 -------------------
 - RT-950 Pro, alle Firmwares auch in der stabilen Version: vollständige Speicherkopie

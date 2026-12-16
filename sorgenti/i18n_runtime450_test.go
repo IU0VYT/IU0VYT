@@ -7,7 +7,7 @@
 
 package main
 
-// 4.50: testi con le ultime parti variabili vuote (segnalazione di K4EET del
+// 4.50: testi con le ultime parti variabili vuote (segnalazione di un utente del
 // 30/11/2026: «No radio recognised after 175 attempts (0 s). La radio non ha
 // risposto a nessun protocollo.»). In nessuna lingua deve restare dell'italiano.
 

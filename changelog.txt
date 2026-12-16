@@ -3,6 +3,29 @@ IU0VYT FLASH - REGISTRO DELLE MODIFICHE
 Copyright (C) 2026 Daniele "IU0VYT" Bonifazi - GNU GPL v3 o successiva
 
 
+4.63.0 (17/12/2026)
+-------------------
+- RT-950 Pro, nuova scelta «Ricarica»: nella finestra del firmware, accanto
+  ad «Aggiorna» e «Sostituisci», «Ricarica» rimette il firmware della scheda
+  (originale, nicFW950 o Ferrite), anche nella stessa versione: è il modo
+  per uscire dal firmware di servizio «Backup & Restore» caricato per errore
+  o per rimediare a un caricamento non riuscito
+- Finestre del firmware più semplici: spiegazioni e didascalie accorciate,
+  note tecniche e frasi ripetute tolte, riquadri del firmware di servizio e
+  dei collegamenti richiudibili
+- Hiram e firmware derivati da Ferrite: oltre ai canali si gestiscono le
+  impostazioni in comune con Ferrite; il file .ffw senza firma
+  (hiram-tx.ffw) si carica dalla scheda Ferrite, con un avviso e con gli
+  stessi controlli su impronte e zone della memoria
+- Quansheng UV-K5 con il caricatore della serie 5: aggiornamento del
+  firmware con il trasferimento cifrato, secondo il protocollo pubblicato
+  dal programma libero K5TOOL (GNU GPL v3)
+- Privacy: nota nella scheda «Info» e file PRIVACY.md: il programma non
+  raccoglie dati; il controllo degli aggiornamenti all'avvio si può
+  spegnere; tolti dai commenti del codice i nominativi di chi ha segnalato
+  difetti
+- Galleria: 812 modelli di 64 marche (762 con canali, 676 con impostazioni).
+
 4.62.0 (16/12/2026)
 -------------------
 - RT-950 Pro, tutti i firmware anche nella versione stabile: copia intera

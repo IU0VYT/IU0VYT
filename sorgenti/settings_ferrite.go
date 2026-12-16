@@ -88,22 +88,29 @@ var ferSetDefs = []rtvSet{
 
 // ferSetTable: tabella per un record lungo n byte (le voci oltre la fine del
 // record, aggiunte dall'autore in versioni più nuove, non si offrono)
-func ferSetTable(n int) *setTable {
+func ferSetTable(n int, derived bool) *setTable {
 	var defs []rtvSet
 	for _, d := range ferSetDefs {
 		if d.off < n {
+			if derived && d.key == "theme" {
+				// 4.63: i firmware derivati (Hiram) non hanno il tema «Colour»
+				d.vals, d.opts = rtvSeq(4), d.opts[:4]
+			}
 			d.off += ferSetBase
 			defs = append(defs, d)
 		}
 	}
 	t := rtvBuildTable("rtl-rt950pro-ferrite", ferImgFull, "documentazione e deposito pubblico dell'autore di Ferrite (solo i fatti)", defs)
 	t.Class = fmt.Sprintf("%s-%d", t.Class, n)
+	if derived {
+		t.Class += "-d"
+	}
 	return t
 }
 
 var (
 	ferSetMu     sync.Mutex
-	ferSetTables = map[int]*setTable{}
+	ferSetTables = map[[2]int]*setTable{}
 )
 
 func init() {
@@ -116,10 +123,14 @@ func init() {
 			}
 			ferSetMu.Lock()
 			defer ferSetMu.Unlock()
-			t := ferSetTables[len(rec)]
+			k := [2]int{len(rec), 0}
+			if ferDerived(img) {
+				k[1] = 1
+			}
+			t := ferSetTables[k]
 			if t == nil {
-				t = ferSetTable(len(rec))
-				ferSetTables[len(rec)] = t
+				t = ferSetTable(len(rec), k[1] == 1)
+				ferSetTables[k] = t
 			}
 			return t
 		},

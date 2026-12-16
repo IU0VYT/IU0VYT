@@ -344,7 +344,6 @@ e37cc617	depois de escrever, voltar a ler o rádio e verificar os canais
 26783d96	Juntamente com os canais são escritas também as definições gerais contidas no ficheiro aberto{0}. Para não as alterar, leia primeiro o rádio (ou abra o ficheiro guardado a partir dele) e depois altere os canais.
 a92f9ab2	(menus, zonas, teclas…)
 97387fd5	(menus, VFO, DTMF…)
-3d2d5155	Protocolo do controlador do CHIRP para este rádio, verificado byte a byte com o CHIRP em rádios simulados.
 24374c05	Enviar e escrever
 680facac	Verificação do controlador disponível apenas no Windows.
 33d3f4f2	Rádio não encontrado: ligue-o com o cabo USB e ligue-o, depois prima Atualizar.
@@ -472,7 +471,6 @@ fbab5094	, carregador «Baofeng Bootloader Pro», plataforma H802). A Baofeng pu
 aeede3d5	(ficheiro .Firmware) com os seus carregadores.
 685545a9	5RH Pro / K67 Pro
 ac1fc04d	«BF_5RH»): o rádio tem de estar em modo de atualização; declara a sua eletrónica (V1 ou V2) e, se o ficheiro for para a outra, a atualização não começa.
-d4e6c015	Os protocolos são os dos programas originais dos fabricantes, comparados byte a byte com o seu código em rádios simulados.
 dd3df312	Atualização do firmware Quansheng
 f5304994	UV-K5, UV-K5(8), UV-K6, UV-5R Plus
 2737fb07	da Quansheng): desligue o rádio, volte a ligá-lo mantendo premido o PTT (lanterna acesa, ecrã apagado) e inicie a atualização. Se o firmware não for para o tipo de carregador do rádio, o rádio não é tocado.
@@ -541,7 +539,6 @@ c36e402b	«📻 Enviar para o rádio» escreve os repetidores marcados (ou, se n
 c6d292c0	Antes de escrever verifica-se que os repetidores são compatíveis com o rádio escolhido: frequências dentro das gamas do rádio, nenhum repetidor de radioamador num aparelho PMR446 / de uso livre ou GMRS, nenhum repetidor só digital (DMR, C4FM, D-Star, NXDN) num rádio só analógico (nos rádios DMR os repetidores só DMR passam a canais DMR). Se algo estiver mal aparece um aviso: pode anular, escolher outro rádio ou, se parte dos repetidores for compatível, enviar só essa parte. Os rádios vendidos como PMR446 / uso livre ou GMRS que aceitam também as frequências de radioamador (gamas do controlador obtidas do programa do fabricante) recebem um aviso amarelo em vez do bloqueio: pode escrever na mesma os repetidores, quer com «Enviar para o rádio», quer a partir do separador do rádio. Respeite as normas: em Itália transmitir nas frequências de radioamador requer licença e um aparelho PMR446 homologado não deve ser modificado.
 96949b1e	Canais digitais (DMR no DM-32UV, digitais cifrados nos PMR da série D): coluna «Modo»; os subtons só valem para os canais analógicos e os canais digitais não se copiam para os rádios só analógicos.
 9d362095	O arquivo guarda-se sozinho em:
-6111070f	IU0VYT Flash, versão {0} (verificação de atualizações no separador «ℹ Info»; licença GNU GPL v3 ou posterior) · os formatos dos ficheiros e os protocolos por cabo foram reconstruídos a partir dos programas originais dos fabricantes e verificados com rádios simulados: guarde sempre as cópias de segurança.
 41cb87c4	Excel (.xlsx)
 6e8a5ae2	Excel 97-2003 (.xls)
 9b300327	CSV para Excel (separador ;)
@@ -585,40 +582,22 @@ a22201e5	Radtel RT-890
 798a0a43	Baofeng DM-1701 / Retevis RT84
 e2b5d970	Baofeng RD-5R / DM-1801
 456cf04b	Radtel RT-910 / RT-900 e Bajeton BJ-7700 sem Bluetooth
-487e0d71	o do programa original «BinTe ANC Bootloader» V1.1
-4e184046	o do programa original «BF Upgrade Tool for TFT 330L Series» (KDH Bootloader V1.0)
-6558cb0c	o do programa original de atualização do 5RH Pro (Radio.exe)
-6572ea09	o do programa original «Baofeng Bootloader Pro» (para os Radtel «JJCC Bootloader Pro», mesmo programa com a plataforma JJCC)
-3812da4f	o do programa original «BJ9000_EnUPDATE» (BJ9000_UPDATE_V02)
-659a5179	o do programa original «Bootloader_BaudRate38400» do UV-9G
-431b4f17	o do programa original «Radtel Bootload Tools» (carregador KDH V1.0, apresentação «PROGRAMBT80U»)
-06d232d2	o do carregador do UV-K5 documentado pelos programas livres k5prog e uvtools, reescrito de raiz
-34740069	o do programa original «RA89-update-software» da Retevis («TH8600-UpDAta Soft» 2.3)
-2f5f3ba9	o do programa original «RT85 10W_5W_UpData» da Retevis («TH8600-UpDAta Soft» 2.1)
-6aac3eba	o dos programas originais «H8_IAP» da TIDRADIO e «RT730 Update tool» da Radtel (documentado por nicsure, TD-H3-Engineering), reescrito de raiz
-d478bf4c	o do carregador do RT-890 documentado pelo programa livre «rt_890_flasher» de JuantAldea, reescrito de raiz
-fc07903e	o do carregador DFU do DM-1701 usado pelo programa livre «radio_tool» (testado por esse projeto em rádios reais), reescrito de raiz
-9aaa9b60	o do carregador da família GD-77 usado pelo «FirmwareLoader» do OpenGD77 e pelo radio_tool, reescrito de raiz
 3f8058b0	rádio desligado: mantenha premidas
 9e557939	(as duas teclas por baixo do PTT; nos Radtel RT-470 / RT-495 / RT-630 as
 ed479a5e	teclas laterais 2 e 3
 fe832c0d	) e ligue-o; o indicador fica verde. É o procedimento indicado pela Baofeng para o UV-25 Plus e pela Radtel (para os outros rádios siga as instruções fornecidas com o firmware)
 2df7db8e	o programa coloca o rádio ligado no carregador (botão «自动升级»); primeiro 9600 baud, depois 115200
-d28d1ae0	Velocidade como no programa original: 9600 baud para o pedido, 115200 para o firmware.
 6ff9339b	rádio desligado: mantenha premidas as
 5a799a04	teclas laterais 3 e 4
 bbb187b4	e ligue-o; aparece o ecrã «Update» (botão «Flashing Mode»)
 4494ccc2	o programa coloca o rádio ligado no carregador (botão «Upgrade Mode»)
-c909e539	Velocidade fixa de 115200 baud, como no programa original. O rádio verifica que o firmware é para o seu modelo antes de apagar a memória.
 40fa01e4	teclas 12 e 13
 1d33e7b8	e ligue-o; a lanterna acende-se. É o procedimento indicado pela Baofeng
 c33f8c64	o programa coloca o rádio ligado no carregador (primeiro 9600 baud, depois 38400)
-b3bc201b	Velocidade como no programa original: 38400 baud para o firmware.
 e4e88b7c	duas teclas laterais
 e87039fd	(por baixo do PTT) e ligue-o: o ecrã mostra «UPDATE» (botão «Update» com a escrita preta do programa original).
 ffbb203c	Segundo a Radtel, se o rádio não voltar a arrancar depois de uma atualização: repita assim; se não bastar, retire a bateria durante 10 minutos e tente novamente
 15325734	o programa coloca o rádio ligado no carregador (botão «Update» com a escrita vermelha); primeiro 57600 baud, depois 115200
-5a90cbfa	Velocidade como no programa original: 57600 baud para o pedido, 115200 para o firmware. O carregador não verifica o modelo: é necessária a confirmação escrita.
 dd2bc867	este rádio
 f9ac41b1	https://… (também ligações do Google Drive ou Dropbox)
 ada9c3e2	Procurar novamente as portas
@@ -627,28 +606,13 @@ ada9c3e2	Procurar novamente as portas
 1b7da3ca	📂 Ficheiro no PC…
 3c267576	ou da Internet:
 162bf790	🌐 Descarregar
-39b7a18f	Firmwares reconhecidos:
-fd8a2e4d	dos Bajeton BJ-8300, BJ-7800 e BJ-7700 com Bluetooth (ex. BJ8300_V0.12_20251112.anc, BJ7700PRO_V0.06_251124.anc),
-deb2d495	do Bajeton BJ-9000 (BJ9000_V0.27_260313.Firmware),
-b34c60a4	dos Baofeng UV-5RM/UV-5RH (ex. 5RH_BK_V0.14_231123.BF),
-05493114	do Baofeng 5RH Pro (ex. BF_5RH_501_v2_0_9.dat),
-6cf05aec	do UV-25 Plus (UV25Pro_NRF_401+_V0.23_250522.kdhx) e dos Radtel RT-470 / RT-495 / RT-630,
-ecd9a153	do UV-9G (T52GMRS_M8_V02_231004.kdh)
-371f08fb	dos Quansheng UV-K5, UV-K5(8), UV-K6, UV-5R Plus e UV-K5 V3 e do Retevis RA79 (ex. k5_v2.01.26_publish.bin, RA79 V3.bin),
-129b146d	do Retevis RA89 (Eng_RA89_Upadat_20250524_B91.38.bin),
-bb031a0f	do Retevis RT85 (RT85-Firmware-V1.53.hex)
-7e344dfb	dos TIDRADIO TD-H3 / TD-H8 e Radtel RT-730 (ex. 730Step improvement.BIN) e
-9b52ec73	dos Radtel RT-910 e RT-900 e do Bajeton BJ-7700 sem Bluetooth (ex. RT910_H1.00G_V0.11_260305.BTU). Também podem estar dentro de arquivos
-01cdac06	, mesmo um dentro do outro.
 5675f954	Rádio
 4f32c0ec	Escolha primeiro o ficheiro do firmware: as opções dependem do rádio a que se destina.
 2ff01ba1	Estado do rádio
 d3ee40ff	Funciona normalmente
 ff7f6c0e	— é identificado e colocado em modo de atualização
-db1fd0e6	(botão «Update» do programa original)
 efcaf2b9	Não arranca
 3f1515ff	ou uma atualização anterior foi interrompida — modo de recuperação
-69722997	(botão «Click Here If Your Radio Can't Work»)
 a0753d3c	Identificação
 3019ae13	🔍 Identificar o rádio
 4fe79b1a	o rádio é identificado de qualquer forma ao iniciar a atualização
@@ -664,18 +628,15 @@ e8909194	Prima «Iniciar atualização».
 aff23bd0	velocidade da transferência dos dados
 6889851f	Ligado normalmente
 923863a4	— o programa coloca-o no carregador
-27a21f9c	(botão «自动升级», atualização automática)
 4e89a2d2	Já no carregador
 e987c8d8	: desligado e novamente ligado mantendo premido o
 9c2b6b8f	PTT
 ef82c9db	(ecrã apagado) — também para um rádio que não arranca
-0f3c65d4	(botão «手动升级», atualização manual)
 b1ebd1c8	primeiro leia o rádio e guarde uma cópia dos canais (.img) como
 46015f4d	Modo manual.
 d2e86ebf	Desligue o rádio e ligue o cabo.
 ac09147a	Volte a ligá-lo mantendo premido o
 412af2aa	: o ecrã fica apagado (procedimento do UV-5RM/5RH; para os outros rádios siga as instruções fornecidas com o firmware).
-2e8a9db8	Velocidade fixa de 115200 baud, como no programa original.
 6a6966c0	Coloque o rádio em modo de atualização
 2ca29501	como indicado pelo fabricante (normalmente: rádio desligado, ligá-lo mantendo premidas as teclas laterais e o PTT; o ecrã fica apagado), ligue o cabo e depois prima «Iniciar atualização». O rádio declara a sua eletrónica (V1 ou V2): se não for a do firmware escolhido, a atualização não começa.
 1c9be808	115200 baud (predefinida)
@@ -691,8 +652,6 @@ ddb6b46a	Volte a ligá-lo
 0286d1c5	mantendo premido o PTT
 bdcee342	: a lanterna acende-se e o ecrã fica apagado.
 1b8319f9	Prima «Iniciar atualização» (o programa espera pelo rádio durante 30 segundos).
-46bd6b4c	Antes de escrever o programa verifica que o carregador é do tipo do firmware (2 = UV-K5, 3 = UV-K5(8)/UV-K6, 4 = UV-5R Plus, 7 = UV-K5 V3 / UV-K1 / Retevis RA79 V3, com a mesma versão principal do carregador, ex. 7.00): caso contrário o rádio não é tocado. Canais, definições e calibração não são apagados.
-7051753c	Velocidade fixa de 38400 baud. Carregador 7.x (4.4): protocolo conforme publicado pelo quansheng_toolkit e pelo Multi-UVTools, reescrito de raiz e testado com um rádio simulado.
 5768718d	Coloque o rádio em modo de atualização
 219c6360	como indicado pela Retevis (rádio desligado, ligado mantendo premidas as teclas indicadas: o indicador fica verde), ligue o cabo e prima «Iniciar atualização». O ficheiro está cifrado e o rádio não verifica o modelo: por isso é preciso escrever o modelo.
 375df8bd	Se o envio for interrompido não ligue o rádio normalmente
@@ -709,24 +668,20 @@ f58aa906	O ficheiro está cifrado e o rádio não verifica o modelo: por isso é
 c1e47d4d	Potência do RT85
 b3523f40	— escolha —
 e5cfd461	como no programa da Retevis («5W» / «10W»): o rádio só responde à escolha certa, caso contrário não é tocado. O RT85 descrito no site da Retevis é o de 5 W (como o TYT TH-UV88).
-0e91705e	Velocidade de 57600 baud, blocos de 128 bytes confirmados pelo rádio um a um, como no programa da Retevis (comparado byte a byte com o seu código).
 6940df89	(procedimento da TIDRADIO e da Radtel):
 2446cb1c	Ligue o cabo de programação ao rádio desligado.
 dc2e3291	Prima «Iniciar atualização»: o programa espera pelo rádio durante 60 segundos.
 a15f565a	Ligue o rádio
 2b821166	: o envio começa sozinho.
 926a4c14	O carregador não verifica o modelo do firmware (TD-H3, TD-H8 e RT-730 têm ficheiros diferentes): por isso é preciso escrever o modelo. Se o envio for interrompido o rádio fica no carregador: volte a ligá-lo mantendo premido o PTT e repita a atualização.
-e1a53f31	Velocidade fixa de 115200 baud, blocos de 32 bytes confirmados pelo rádio um a um.
 6084120e	mantendo premidas as duas teclas laterais
 4c6aec7c	(o ecrã fica apagado).
 01331fd8	Prima «Iniciar atualização» (o programa espera pelo rádio durante 60 segundos).
 4138fd54	O carregador não verifica o modelo do firmware: por isso é preciso escrever o modelo. As placas PCB 2.0 e PCB 2.1 (RT-890 II) usam firmwares diferentes. Se o envio for interrompido o rádio fica no carregador: volte a ligá-lo mantendo premidas as duas teclas laterais e repita a atualização. Depois de um firmware livre (M7OCM) os canais gerem-se com o separador «Radtel RT-890 (firmware M7OCM)».
-f730fa1c	Velocidade fixa de 115200 baud: apagamento da memória do programa, depois blocos de 128 bytes confirmados pelo rádio um a um.
 b022403f	o PTT e a tecla acima do PTT
 a35bd14f	e ligue-o (o indicador pisca, o ecrã fica apagado).
 de9a9430	Ligue o cabo USB de programação (é necessário o controlador USB do DM-1701, como para os canais).
 2496a744	Só a memória do programa é escrita: o carregador do rádio fica intacto, por isso se o envio for interrompido basta voltar a ligar o rádio no carregador e repetir a atualização. As partes do ficheiro para a memória SPI (tipos de letra, imagens) não são escritas.
-f8ce2013	Ligação USB DFU (STMicroelectronics 0483:DF11): setores apagados antes da escrita, blocos de 1024 bytes.
 7f673eee	Coloque o rádio em modo de atualização
 9b2be364	(o ecrã fica apagado, o indicador acende-se ou pisca):
 42322b88	: rádio desligado, mantenha premida a tecla
@@ -738,7 +693,6 @@ f7c7e160	: rádio desligado, mantenha premidas
 94a4e4f0	as duas teclas pequenas por baixo do PTT
 24a4c290	e ligue-o.
 2aef4903	Depois ligue o cabo USB (não há controlador a instalar: é um dispositivo HID) e prima «Iniciar atualização». O rádio verifica a chave do modelo antes de apagar a memória. Se o envio for interrompido o rádio fica no carregador: repita a atualização.
-8a1443b1	Ligação USB HID (15A2:0073): blocos de 32 bytes com a soma de controlo a cada KB, confirmados pelo rádio.
 e541aeb6	Confirmação
 2dea72b0	Li os avisos sobre o firmware
 619c7fdd	e quero usá-lo mesmo assim
@@ -750,17 +704,9 @@ e541aeb6	Confirmação
 6500494a	confirmação necessária quando o programa não consegue verificar o modelo do rádio
 cf01719a	⚠ Durante a atualização
 4a6a4dc0	não desligue o rádio nem retire o cabo
-0d7f0db1	; use uma bateria carregada. O fabricante não documenta o procedimento: o protocolo é
-a4b1cd9b	o do programa original do fabricante
-c09e63c9	, obtido a partir do seu código
-d4cac513	e verificado com rádios simulados.
 35287403	⬆ Iniciar atualização
 cc7581d4	USB (HID) — RD-5R / DM-1801
 e419a5de	USB (DFU) — DM-1701
-395127b7	Velocidade de 57600 baud, blocos de
-1e8fd6eb	64 bytes (4 linhas do ficheiro .hex com a sua soma)
-a1099408	128 bytes
-981a9c7f	confirmados pelo rádio um a um, como no programa da Retevis (comparado byte a byte com o seu código).
 93904792	Confirmo que o rádio ligado é um {0}{1}: o seu carregador não verifica o firmware que recebe.
 1ba98b2d	Confirmo que o rádio ligado é um {0}{1} e que este firmware é o adequado.
 cef41a78	com chip de rádio
@@ -6397,7 +6343,6 @@ e9b98dce	Radtel RT-950 Pro (firmware Ferrite)
 ea350271	Radtel_RT-950_Pro_copia_intera_{0}.950spi
 14f6e185	Ficheiro: {0}
 08de0a78	Radtel RT-950 Pro: cópia completa da memória.
-16e07b6e	Guarda num ficheiro toda a memória do rádio (4 MiB), calibração incluída: serve para voltar ao firmware da Radtel depois de experimentar um firmware não original. Não escreve nada no rádio.
 82ff2292	💾 Cópia completa da memória (4 MiB)…
 394ea44d	Cópia concluída
 849f09f4	Cópia completa da memória guardada.
@@ -6532,7 +6477,6 @@ b95ea68f	chave de verificação da assinatura inválida
 7be2c120	a assinatura não corresponde ao conteúdo: ficheiro alterado ou danificado
 448207a2	ficheiro de atualização inválido ({0})
 7d241032	ficheiro de atualização num formato mais recente, que esta versão do programa não conhece ({0})
-21c69776	o ficheiro de atualização não está assinado pelo autor: não é usado
 d29a5148	o ficheiro de atualização é para outro rádio ({0})
 4cb7a9fd	o ficheiro de atualização pede uma disposição da memória que esta versão do programa não conhece ({0})
 ab3b56f6	ficheiro de atualização danificado: a soma de verificação de «{0}» não coincide
@@ -6855,7 +6799,6 @@ cbaff3b1	Radtel RT-950 Pro — ficha com {0}.
 8482c71f	— carrega uma versão mais recente do mesmo firmware ({0})
 050fec9f	— coloca outro firmware no rádio:
 09e41241	No passo 1 escolha {0}. Os canais e as definições continuam nesta ficha.
-0b885489	No passo 1 escolha {0}. Depois da substituição, os canais e as definições gerem-se a partir da ficha «{1}», já não desta. Antes de substituir o firmware convém guardar a cópia integral da memória (no passo 2).
 c7802fcb	Agora o rádio tem {0}: para os canais e as definições use a ficha «{1}».
 85331f2d	atualiza o firmware desta ficha ou substitui-o por outro (original da Radtel, nicFW950, Ferrite)
 a3aa945a	o endereço responde, mas na lista não há nenhum repetidor importável
@@ -6889,27 +6832,15 @@ fdf1f4e4	Weierwei VEV-V8 Plus
 36eecd9e	Weierwei VEV-V6
 100e2fb1	DONE
 59e1e98d	FEIJIE
-fb073b3f	Guarda os canais e as definições: fecha esta janela, lê o rádio a partir deste separador e guarda o ficheiro. Os canais e as definições não passam de um firmware para outro: depois da substituição voltam a ser escritos a partir do separador do novo firmware.
-21bcc850	Recomendado: guarda também a cópia completa da memória com o botão abaixo, no passo 2, e conserva o ficheiro. Serve a quem quiser repor o rádio exatamente como está agora. Marca esta linha mesmo que decidas continuar sem ela.
-d548fc27	Guarda a cópia completa da memória com o botão abaixo, no passo 2, e conserva o ficheiro: no primeiro arranque o Ferrite apaga os canais e as definições do firmware anterior, e para voltar atrás é precisa esta cópia.
-28acf895	Arranja e conserva o ficheiro .BTF do firmware original da Radtel para este rádio: serve para voltar atrás e para remediar um carregamento que não correu bem.
 905dfd1c	Se o rádio recebeu do telemóvel uma atualização do firmware original ainda não concluída, conclui-a primeiro: caso contrário, na próxima vez que for ligado ela seria escrita por cima do Ferrite.
-26a32e45	Bateria carregada e cabo bem ligado. Se o carregamento for interrompido, o rádio não está perdido: volta a colocá-lo em modo de atualização e repete.
 70265377	Se no fim o rádio não reiniciar sozinho, desliga-o e volta a ligá-lo.
 d96c5821	No primeiro arranque do nicFW950 faz a sua reposição de fábrica: com o rádio desligado, liga-o mantendo premida a tecla lateral mais baixa e espera pela mensagem de conclusão; depois desliga e volta a ligar.
-4e725a8f	O nicFW950 não usa a calibração de fábrica da Radtel, que fica no rádio sem ser tocada: as potências e a calibração ajustam-se no seu menu, como explica a documentação do autor.
-6f10ba7f	O firmware original arranca com os dados deixados pelo nicFW950 na memória: se os canais ou os menus parecerem errados, faz a reposição de fábrica a partir do menu do rádio. Para voltar exatamente ao estado de fábrica, o autor do nicFW950 indica o restauro da cópia completa da memória antes de carregar o firmware original.
-251608f6	Abre o separador do novo firmware, lê o rádio e volta a escrever os canais guardados no primeiro passo: com «Converter» passam-se de um separador para outro.
 db9cd04f	A partir deste separador o Ferrite só pode ser atualizado: para voltar ao firmware da Radtel ou passar para o nicFW950 é preciso restaurar a cópia completa da memória, o que o programa ainda não faz de forma comprovada. Para isso usa a função «Back to stock» do programa Ferrite Console do autor.
 19f61a68	A passagem para o Ferrite não é oferecida aqui: exige funções ainda experimentais, presentes apenas nas versões de teste do programa. Para instalar o Ferrite usa o programa Ferrite Console do autor.
 ce7db99d	Este ficheiro é {0}.
 5cad3102	Procedimento guiado: antes de carregar o novo firmware
 3c5d710c	Depois do carregamento
 c7c35726	Passos seguintes
-ade3d8fb	É precisa a cópia completa da memória feita ANTES de instalar o Ferrite: indica-a ao programa com «Usar uma cópia já feita…» aqui abaixo, no passo 2. Sem essa cópia não se volta atrás a partir daqui.
-5e257e9b	Primeiro carregamento: põe o rádio em modo de atualização, no passo 1 escolhe o firmware de serviço «Backup & Restore» (rt950pro_flash_backup_restore.btf) e carrega-o com o botão de início.
-06aef7b1	Com o firmware de serviço a funcionar, prime «Restaurar uma cópia completa da memória…» e escolhe a cópia: o programa verifica que é deste rádio e repõe a memória como estava.
-f43e1ec9	Segundo carregamento: volta a pôr o rádio em modo de atualização, no passo 1 escolhe o firmware de destino e inicia. O ficheiro do firmware original é alongado pelo programa, para limpar uma página que o Ferrite pode ter usado.
 a8e43eb3	Nenhuma cópia completa verificada pelo programa: faz a cópia completa ou indica a que já tens.
 32c7f229	A cópia completa registada já não é válida: fá-la de novo ou indica outra.
 00541b30	Na cópia completa há uma atualização do firmware original pendente: conclui-a primeiro com o firmware original e depois repete a cópia. A passagem para o Ferrite não arranca.
@@ -6939,16 +6870,9 @@ f3afd6c8	Cópia não registada: {0}
 3407668a	A cópia completa da memória registada já não é válida ({0}): fá-la de novo ou indica outra.
 84a09903	Na cópia completa há uma atualização do firmware original pendente: na próxima vez que o rádio for ligado, o carregador escrevê-la-ia por cima do Ferrite. Conclui primeiro essa atualização com o firmware original e depois repete a cópia completa.
 7adb2fad	Antes de carregar este firmware é preciso restaurar a cópia completa da memória: carrega o firmware de serviço «Backup & Restore», usa «Restaurar uma cópia completa da memória» e depois volta aqui (no prazo de 24 horas).
-aa88f77b	A cópia completa faz-se com o firmware de serviço «Backup & Restore»: coloca-o no rádio como explica a caixa «Firmware de serviço» abaixo, faz a cópia com o botão do passo 2, depois volta a pôr o rádio em modo de atualização e continua a partir daqui.
-350ffb85	Firmware de serviço «Backup & Restore»: quando é preciso e como se usa
-dc47003c	A cópia completa da memória e o seu restauro não se fazem com o firmware normal do rádio (original, nicFW950 ou Ferrite): é preciso o firmware de serviço «Backup & Restore» de nicsure, ficheiro rt950pro_flash_backup_restore.btf. Carrega-se como qualquer firmware e fica no rádio até carregares outro.
-82a99d6e	Põe o rádio em modo de atualização, no passo 1 escolhe o ficheiro do firmware de serviço e prime «Iniciar atualização». Vale a partir de qualquer separador do RT-950 Pro, seja qual for a escolha entre «Atualizar» e «Substituir»: o programa reconhece-o sozinho.
 aba9fc70	Quando no ecrã do rádio aparecer «BACKUP & RESTORE», usa os botões do passo 2: «Cópia completa da memória» ou «Restaurar uma cópia completa da memória».
-34d0235c	O firmware de serviço não faz mais nada: no fim volta a pôr o rádio em modo de atualização e carrega o firmware que queres usar.
 e4e40eae	Para a cópia completa e para o restauro, o rádio tem de estar a correr o firmware de serviço «Backup & Restore» (no ecrã lê-se «BACKUP & RESTORE»): com o firmware normal o rádio não responde.
 f7473e8a	Descarregar aqui o firmware de serviço
-16e3ff90	Onde descarregar os firmwares: verifica sempre que tens a última versão
-3f67579f	As ligações abrem-se no navegador e levam às páginas dos autores. Descarrega o ficheiro e depois escolhe-o no passo 1 com «Ficheiro no PC…».
 c94db28a	página de transferências da Radtel, item «Radtel RT-950 PRO Upgrading firmware» (ficheiro .BTF dentro do zip)
 655e84d5	página de nicsure no Patreon, coleção «nicFW RT-950 Pro Releases» (ficheiro .btf)
 7af367be	site do autor, com o ficheiro de atualização .ffw
@@ -6964,17 +6888,12 @@ f7fddde6	Sem confirmação da gravação: é normal com o firmware de serviço, 
 27206f20	o rádio não responde aos comandos do firmware de serviço. Para a cópia completa e para o restauro, o rádio tem de estar a correr o firmware de serviço «Backup & Restore» (ficheiro rt950pro_flash_backup_restore.btf): põe o rádio em modo de atualização, carrega-o a partir do passo 1 desta janela, espera que no ecrã apareça «BACKUP & RESTORE» e tenta de novo. Se o firmware de serviço já estiver a funcionar, verifica o cabo e a porta
 b8be417f	USB-SERIAL CH340 (COM17) - RT-950 Pro simulado com o firmware de serviço
 0432216d	Quando o Ferrite tiver arrancado, escreve as partes do ficheiro .ffw com o botão «Ferrite: escrever as partes do ficheiro .ffw…» do passo 2.
-35e1b4e2	Este procedimento foi testado num rádio real em dezembro de 2026, num Radtel RT-950 Pro (firmware original V0.30, nicFW950, Ferrite 0.9.12). Continua a ser uma operação delicada: segue os passos um de cada vez.
 18285762	Este botão só fica ativo depois de escolheres no passo 1 o ficheiro .ffw do Ferrite: o programa vai buscar a esse ficheiro as partes a escrever.
-2bc0e6ca	Não carregues o firmware de serviço se não precisares da cópia completa ou do restauro: com ele o rádio não funciona como rádio. Se depois de o carregares não conseguires repor diretamente o firmware original da Radtel, carrega primeiro o nicFW950 (ou o Ferrite) e depois o firmware original: é a solução encontrada nos testes com um rádio real.
 1df711cf	Operações que escrevem diretamente na memória do rádio
-201a8e83	Foram testadas num RT-950 Pro real, mas continuam a ser delicadas: usa-as seguindo o procedimento guiado e conserva sempre a cópia completa.
 c137ebe5	Restauro da cópia completa
 8cb9c552	Ferrite: partes do ficheiro .ffw
 6927a216	Firmware Ferrite, escrito de raiz pelo seu autor (código-fonte público, licença PolyForm Noncommercial: uso não comercial): não é o firmware da Radtel nem o nicFW950. Testado num RT-950 Pro real em dezembro de 2026 com o Ferrite 0.9.12. Os firmwares não oficiais derivados do Ferrite, por exemplo o Hiram, gerem-se a partir deste separador apenas para os canais. O programa lê e escreve os canais e as definições; a partir deste separador, com «⬆ Atualizar o firmware…», atualiza-se o Ferrite com o ficheiro .ffw do autor ou substitui-se por outro firmware.
 83b806e6	Radtel RT-950 Pro com o firmware Ferrite: 4000 canais com nomes até 16 caracteres. Cabo de programação do rádio, 115200 baud, rádio ligado. Primeiro lê o rádio e conserva a cópia. O programa entrega os canais ao rádio, que os verifica e guarda ele próprio: a calibração e as zonas nunca são escritas; as definições são lidas e, se as alterares, é o rádio que as verifica e aplica; antes de escrever, o programa relê o rádio e envia só os canais alterados.
-ffc4ea83	O rádio tem um firmware não oficial derivado do Ferrite (por exemplo o Hiram): o programa gere apenas os canais. As definições não são lidas nem escritas, porque num firmware derivado podem estar em posições diferentes.
-839bccda	este rádio tem um carregador da série 5, que só aceita uma transferência cifrada: o programa não o gere e não enviou nada. Usa o programa de atualização da Quansheng
 8ef9c2c6	📤 Exportar uma cópia de segurança…
 cb429715	Primeiro carrega o firmware do Ferrite com «Iniciar atualização» e espera que o rádio tenha reiniciado com o Ferrite: o programa espera por ele até 45 segundos.
 c9941176	Escolhe a cópia de segurança a exportar
@@ -6987,4 +6906,43 @@ c7b27930	escolhe uma pasta diferente da das cópias de segurança
 28c74758	o ficheiro exportado não é igual ao original: tenta de novo noutra pasta
 fe035d07	o ficheiro está assinado com uma chave diferente da chave de publicação do autor do Ferrite: é um firmware derivado (por exemplo o Hiram) ou uma compilação própria, e não se carrega a partir daqui
 cd026436	O firmware carrega-se com «Iniciar atualização»; as {0} partes da memória externa (textos, logótipo, tipos de letra) escrevem-se depois, quando o Ferrite tiver arrancado, com o botão «Ferrite: escrever as partes do ficheiro .ffw…» do passo 2. Sem as partes, o Ferrite funciona com os textos de reserva
-4da04583	Para voltar do Ferrite ao firmware da Radtel usa «Substituir» a partir do separador «RT-950 Pro (firmware Ferrite)»: o procedimento guiado restaura a cópia completa da memória e limpa também a página do microcontrolador que o Ferrite pode ter ocupado
+96662824	IU0VYT Flash, versão {0} (verificação de atualizações no separador «ℹ Info»; licença GNU GPL v3 ou posterior). Guarda sempre as cópias de segurança.
+52d879da	Lê o rádio a partir deste separador e guarda o ficheiro: canais e definições não passam de um firmware para outro.
+3e1cfbd3	Recomendado: faz a cópia completa da memória (passo 2) e guarda o ficheiro.
+7c83f873	Faz a cópia completa da memória (passo 2) e guarda o ficheiro: sem ela não se volta atrás a partir do Ferrite.
+b92287b3	Tem à mão o ficheiro .BTF do firmware original da Radtel: serve para voltar atrás.
+b5ba02e4	Bateria carregada e cabo bem ligado. Se o carregamento for interrompido, volta a pôr o rádio em modo de atualização e repete.
+b1c61bca	As potências e a calibração do nicFW950 regulam-se no seu menu: a calibração de fábrica da Radtel fica intacta.
+a8d0dc7e	Se os canais ou os menus aparecerem errados, faz a reposição de fábrica no menu do rádio.
+0c7df60a	Abre o separador do novo firmware, lê o rádio e volta a escrever os canais guardados.
+3ddc8b3c	Indica a cópia completa feita ANTES de instalar o Ferrite com «Usar uma cópia já feita…» (passo 2).
+ee764bb9	Rádio em modo de atualização: carrega o firmware de serviço «Backup & Restore» (passo 1).
+46176fa7	Prime «Restaurar uma cópia completa da memória…» e escolhe a cópia.
+02d1725a	De novo em modo de atualização: no passo 1 escolhe o firmware de destino e inicia.
+bf8911e6	A cópia completa precisa do firmware de serviço «Backup & Restore»: vê a caixa abaixo.
+fe3b3403	Serve apenas para a cópia completa da memória e para o seu restauro.
+782239b4	Rádio em modo de atualização: no passo 1 escolhe o ficheiro do firmware de serviço e inicia.
+8f71e09b	No fim, volta ao firmware normal com «Recarregar», aqui em cima.
+e6feede4	Onde descarregar os firmwares
+1da59fed	site do autor, ligação «Download .ffw» (firmware derivado do Ferrite, sem assinatura)
+c881c11d	Recarregar
+c11d3a4c	repõe o firmware deste separador: para sair do firmware de serviço ou depois de um carregamento falhado
+d2186fb0	Põe o rádio em modo de atualização, no passo 1 escolhe o ficheiro do firmware deste separador e inicia.
+54d3d106	Guarda num ficheiro toda a memória do rádio (4 MiB), calibração incluída. Não escreve nada no rádio.
+cd25c01d	Recarregar: repõe no rádio o firmware deste separador, mesmo na mesma versão. Serve para sair do firmware de serviço «Backup & Restore» ou para remediar um carregamento falhado.
+3cf5f80c	Se o firmware não for para este rádio, o programa não escreve nada. Canais e definições mantêm-se.
+e1ba094c	; usa uma bateria carregada.
+e45b61d9	No passo 1 escolhe {0}. Depois da substituição, o rádio gere-se a partir do separador «{1}».
+ab8d905d	Procurar atualizações em cada arranque
+6cec0dd6	O programa não recolhe nem envia dados pessoais: canais, definições e cópias dos rádios ficam neste PC. Liga-se à Internet apenas para procurar atualizações no GitHub e para descarregar os ficheiros que pedes (firmware, listas de repetidores): o site contactado recebe o endereço IP do PC, como em qualquer página web.
+ebc4267f	O rádio tem um firmware derivado do Ferrite e não oficial (por exemplo Hiram): o programa gere os canais e as definições comuns com o Ferrite.
+11f58f5e	As definições não foram escritas: o ficheiro vem de um firmware diferente do do rádio (Ferrite oficial e firmware derivado). Lê o rádio e altera-as de novo.
+25fad345	RT-950 Pro, firmware derivado do Ferrite e sem assinatura (por exemplo Hiram), base {0} ({1}), do ficheiro de atualização .ffw
+f33cafff	Ficheiro de atualização verificado: as impressões SHA-256 de todos os ficheiros são iguais às do manifesto
+f63bb3dd	O ficheiro não tem a assinatura do autor do Ferrite: é um firmware derivado (por exemplo Hiram) ou compilado por conta própria, e o programa não consegue verificar quem o fez. Usa-o apenas se o descarregaste do site do seu autor
+88b3c4f2	UV-K5 com o carregador da série 5
+e899e4f4	Carregador da série 5: transferência cifrada
+b9928baa	o rádio recusou o bloco 0x{0} (resultado {1})
+7f1a90f4	bloco {0} fora de ordem ou antes da versão
+af685662	Hiram
+ebfa87e7	Privacy

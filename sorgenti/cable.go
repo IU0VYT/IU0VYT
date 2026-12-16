@@ -561,7 +561,7 @@ func verifyPlanFor(fam interface{}) verifyPlan {
 // writeAfterBackup (4.48): scrittura dopo la copia di sicurezza. Alcune radio si
 // riavviano alla fine di OGNI collegamento, anche dopo la sola lettura (Baofeng
 // UV-5R III con firmware HN5RV011 e UV-5R5 con N5R2407BFB297: segnalazioni di
-// VA7XHB e K4EET del 24-29/11/2026, riavvio di circa 3 secondi): la scrittura
+// due utenti del 24-29/11/2026, riavvio di circa 3 secondi): la scrittura
 // partiva mentre la radio era spenta e finiva con «la radio non risponde». Se
 // la scrittura fallisce prima che la radio abbia accettato qualcosa (nessun
 // avanzamento segnalato dal driver), si aspetta e si riprova con le attese

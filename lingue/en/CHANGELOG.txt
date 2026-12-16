@@ -7,6 +7,25 @@ history of the earlier versions (1.0 - 4.12) is in the Italian original,
 CHANGELOG.txt, in the main folder of the package; the main news of each version is
 also summarized in GUIDE.txt.
 
+4.63.0 (17/12/2026)
+-------------------
+- RT-950 Pro, new “Reload” choice: in the firmware window, next to “Update” and
+  “Replace”, “Reload” puts the tab's firmware back (original, nicFW950 or Ferrite),
+  even in the same version: it is the way out of the “Backup & Restore” service
+  firmware loaded by mistake, or the remedy after a failed load
+- Simpler firmware windows: shorter explanations and captions, technical notes and
+  repeated sentences removed, collapsible boxes for the service firmware and the
+  download links
+- Hiram and firmware derived from Ferrite: besides the channels, the settings shared
+  with Ferrite are handled; the unsigned .ffw file (hiram-tx.ffw) can be loaded from
+  the Ferrite tab, with a warning and the same checks on hashes and memory areas
+- Quansheng UV-K5 with the series 5 bootloader: firmware update with the encrypted
+  transfer, following the protocol published by the free program K5TOOL (GNU GPL v3)
+- Privacy: note in the “Info” tab and PRIVACY.md file: the program collects no data;
+  the update check at start-up can be turned off; the names of people who reported
+  bugs were removed from code comments
+- Gallery: 812 models of 64 brands (762 with channels, 676 with settings).
+
 4.62.0 (16/12/2026)
 -------------------
 - RT-950 Pro, all firmwares in the stable version too: full memory copy and restore,

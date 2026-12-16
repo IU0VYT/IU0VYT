@@ -7,7 +7,7 @@
 
 package main
 
-// 4.48: italiano rimasto nelle altre lingue (segnalazioni di VA7XHB e K4EET,
+// 4.48: italiano rimasto nelle altre lingue (segnalazioni di due utenti,
 // 11/2026: «Type nella radios — Baofeng UV-5R», «Identificazione: the radio does
 // not answer», «Lettura… 90%»). La traduzione a runtime (ui/i18n.js) perdeva i
 // testi con un simbolo davanti, con la percentuale in coda e i titoli «testo —

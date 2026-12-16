@@ -226,7 +226,9 @@ NICFW 固件（4.15）：nicFW 由 nicsure 开发（https://nicsure.co.uk）。�
 
 RADTEL RT-950 PRO 的非原厂固件（4.49 - 4.62）：软件包和源代码中不包含以下项目的任何固件、程序或代码行：IU0VYT Flash 只包含从零编写的代码，仅使用互操作所必需的技术事实（连接命令、存储位置、文件格式）。固件文件由用户自行从其作者的页面选择并下载，仍归其作者所有，并适用其各自的许可证。nicFW950 和服务固件“Backup & Restore”（完整存储备份与恢复）由 nicsure 开发（https://nicsure.co.uk）：事实取自作者的公开文档（nicFW880_950_Docs、RT-950-Pro-Web-Flasher），仅就服务固件接受哪些命令这一点，还出于互操作目的检查了作者发布的文件；RT-950-Pro-Web-Flasher 仓库未声明许可证，因此不复制也不再分发其中任何内容，“在此下载服务固件”按钮应用户请求直接从作者的仓库获取该文件。Ferrite：Copyright 2026 Alex Harvey（https://ferritefw.dev），PolyForm Noncommercial 1.0.0 许可证（非商业使用：不是 GPL 意义上的自由软件）；只采用了连接、.ffw 更新文件和 .btf 文件格式的事实，没有任何代码、文字或图像；“Ferrite”名称仅用于说明本程序支持哪种固件，不使用其标志。Hiram（https://hiramfirmware.org，Matt NQ6N）是由 Ferrite 派生的非官方固件，采用相同许可证：程序将其识别为“非官方构建”，只管理信道。原厂固件归 Radtel 所有（https://www.radtels.com），未包含在内。本程序独立开发，与 nicsure、Ferrite、Hiram 或 Radtel 无关联。
 
-QUANSHENG 引导程序：K5TOOL（4.62）：qrp73 的 K5TOOL（https://github.com/qrp73/K5TOOL，GNU GPL v3）被用作 Quansheng UV-K5 引导程序的文档。只取用了一个事实：带 5 系列引导程序的电台以数据包 0x057A 宣告自己；程序识别后给出提示并停止。该引导程序的加密传输及其密钥未包含在内。不包含 K5TOOL 的任何代码。
+QUANSHENG 引导程序：K5TOOL（4.62、4.63）：Quansheng UV-K5 的 5 系列引导程序（通告 0x057A，数据块以 AES-128-CBC 加密）按照 qrp73 的 K5TOOL（https://github.com/qrp73/K5TOOL，GNU GPL v3，与本程序相同的许可证）公开的协议用 Go 从零编写。引导程序的 0 号密钥/向量对（唯一需要的一对）也来自 K5TOOL。未包含 K5TOOL 的任何文件。
+
+基于 FERRITE 的衍生固件（4.63）：对于 Hiram 等基于 Ferrite 的非官方衍生固件，自 4.63 起程序还管理与 Ferrite 共有的设置，并在提示警告后接受其无签名的 .ffw 文件。相关位置是取自公开源代码的事实；未包含 Hiram 的任何代码或文件。
 
 OPENGD77 和 UV-K5 的其他固件（4.16）：OpenGD77 由 Roger Clark VK3KYY 等人开发；连接方式和存储结构取自 Hannes Matuschek DM3MAT 的自由软件 qdmr（GNU GPL v3）。kamilsss655 的 NUNU 固件和 joaquim.org 的 UV-KX 固件（Apache 2.0）：存储结构和写入方式与其作者发布的 CHIRP 驱动相同（源自 Jacek Lipkowski SQ5BPF 的 uvk5.py，GNU GPL v2 或更高版本）。未包含这些作者的任何固件或程序；drv_ogd77.go 和 drv_uvkx.go 在 IU0VYT Flash 中编写。本程序为独立程序，与他们无关联（https://www.opengd77.com, https://github.com/hmatuschek/qdmr, https://github.com/kamilsss655/uv-k5-firmware-custom, https://github.com/joaquimorg/UV-KX）。
 

@@ -619,3 +619,7 @@ kbd { background: #f3f5f8; border: 1px solid var(--line); border-bottom-width: 2
 .ibanner { margin: 4px 0 6px; padding: 6px 8px; border-left: 3px solid #2a7; background: rgba(40, 160, 110, .10); border-radius: 3px; font-size: 12.5px; }
 .altlist { max-height: 46vh; overflow-y: auto; }
 .fwgood { margin: 6px 0; padding: 6px 10px; background: #e8f7e8; border: 1px solid #8cc48c; border-radius: 4px; }
+
+/* 4.63: riquadri della RT-950 Pro che si aprono con un clic */
+details.flsvc > summary { cursor: pointer; }
+details.flsvc[open] > summary { margin-bottom: 4px; }

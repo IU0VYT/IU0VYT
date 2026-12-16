@@ -344,7 +344,6 @@ e37cc617	nach dem Schreiben das Funkgerät erneut lesen und die Kanäle prüfen
 26783d96	Zusammen mit den Kanälen werden auch die allgemeinen Einstellungen der geöffneten Datei geschrieben{0}. Um sie nicht zu ändern, zuerst das Funkgerät lesen (oder die von ihm gespeicherte Datei öffnen) und dann die Kanäle bearbeiten.
 a92f9ab2	(Menüs, Zonen, Tasten…)
 97387fd5	(Menüs, VFO, DTMF…)
-3d2d5155	Protokoll des CHIRP-Treibers für dieses Funkgerät, Byte für Byte mit CHIRP an simulierten Funkgeräten geprüft.
 24374c05	Weitergeben und schreiben
 680facac	Treiberprüfung nur unter Windows verfügbar.
 33d3f4f2	Funkgerät nicht gefunden: mit dem USB-Kabel anschließen und einschalten, dann auf Aktualisieren drücken.
@@ -472,7 +471,6 @@ fbab5094	, Lader «Baofeng Bootloader Pro», Plattform H802). Baofeng veröffent
 aeede3d5	(.Firmware-Datei) mit ihren Ladern.
 685545a9	5RH Pro / K67 Pro
 ac1fc04d	«BF_5RH»): Das Funkgerät muss im Aktualisierungsmodus sein; es meldet seine Elektronik (V1 oder V2), und ist die Datei für die andere, startet die Aktualisierung nicht.
-d4e6c015	Die Protokolle sind die der Originalprogramme der Hersteller, Byte für Byte mit deren Code an simulierten Funkgeräten verglichen.
 dd3df312	Quansheng-Firmware-Aktualisierung
 f5304994	UV-K5, UV-K5(8), UV-K6, UV-5R Plus
 2737fb07	von Quansheng): Funkgerät ausschalten, mit gedrückter PTT wieder einschalten (Taschenlampe an, Display aus) und die Aktualisierung starten. Passt die Firmware nicht zum Ladertyp des Funkgeräts, wird das Funkgerät nicht verändert.
@@ -541,7 +539,6 @@ c36e402b	«📻 An das Funkgerät weitergeben» schreibt die angehakten Relais (
 c6d292c0	Vor dem Schreiben wird geprüft, ob die Relais mit dem gewählten Funkgerät kompatibel sind: Frequenzen innerhalb der Bereiche des Funkgeräts, kein Amateurfunkrelais auf einem PMR446- / Jedermannfunk- oder GMRS-Gerät, kein rein digitales Relais (DMR, C4FM, D-Star, NXDN) auf einem rein analogen Funkgerät (bei DMR-Funkgeräten werden reine DMR-Relais zu DMR-Kanälen). Stimmt etwas nicht, erscheint ein Hinweis: Man kann abbrechen, ein anderes Funkgerät wählen oder, wenn ein Teil der Relais kompatibel ist, nur diesen senden. Als PMR446 / Jedermannfunk oder GMRS verkaufte Funkgeräte, die auch Amateurfunkfrequenzen annehmen (Treiberbereiche aus dem Herstellerprogramm), erhalten statt einer Sperre einen gelben Hinweis: Die Relais lassen sich trotzdem schreiben, sowohl mit «An das Funkgerät weitergeben» als auch aus der Registerkarte des Funkgeräts. Halten Sie die Vorschriften ein: In Italien erfordert das Senden auf Amateurfunkfrequenzen eine Lizenz, und ein zugelassenes PMR446-Gerät darf nicht verändert werden.
 96949b1e	Digitale Kanäle (DMR bei der DM-32UV, verschlüsselt digital bei den PMR-Geräten der D-Serie): Spalte «Modus»; Subtöne gelten nur für analoge Kanäle, und digitale Kanäle werden nicht auf rein analoge Funkgeräte kopiert.
 9d362095	Das Archiv speichert sich selbst in:
-6111070f	IU0VYT Flash, Version {0} (Prüfung auf Aktualisierungen in der Registerkarte «ℹ Info»; Lizenz GNU GPL v3 oder später) · die Dateiformate und Kabelprotokolle wurden aus den Originalprogrammen der Hersteller rekonstruiert und mit simulierten Funkgeräten geprüft: Bewahren Sie immer die Sicherungskopien auf.
 41cb87c4	Excel (.xlsx)
 6e8a5ae2	Excel 97-2003 (.xls)
 9b300327	CSV für Excel (Trennzeichen ;)
@@ -585,40 +582,22 @@ a22201e5	Radtel RT-890
 798a0a43	Baofeng DM-1701 / Retevis RT84
 e2b5d970	Baofeng RD-5R / DM-1801
 456cf04b	Radtel RT-910 / RT-900 und Bajeton BJ-7700 ohne Bluetooth
-487e0d71	das des Originalprogramms «BinTe ANC Bootloader» V1.1
-4e184046	das des Originalprogramms «BF Upgrade Tool for TFT 330L Series» (KDH Bootloader V1.0)
-6558cb0c	das des originalen Aktualisierungsprogramms der 5RH Pro (Radio.exe)
-6572ea09	das des Originalprogramms «Baofeng Bootloader Pro» (für die Radtel «JJCC Bootloader Pro», dasselbe Programm mit der Plattform JJCC)
-3812da4f	das des Originalprogramms «BJ9000_EnUPDATE» (BJ9000_UPDATE_V02)
-659a5179	das des Originalprogramms «Bootloader_BaudRate38400» der UV-9G
-431b4f17	das des Originalprogramms «Radtel Bootload Tools» (KDH-Lader V1.0, Kennung «PROGRAMBT80U»)
-06d232d2	das des UV-K5-Laders, dokumentiert von den freien Programmen k5prog und uvtools, von Grund auf neu geschrieben
-34740069	das des Originalprogramms «RA89-update-software» von Retevis («TH8600-UpDAta Soft» 2.3)
-2f5f3ba9	das des Originalprogramms «RT85 10W_5W_UpData» von Retevis («TH8600-UpDAta Soft» 2.1)
-6aac3eba	das der Originalprogramme «H8_IAP» von TIDRADIO und «RT730 Update tool» von Radtel (dokumentiert von nicsure, TD-H3-Engineering), von Grund auf neu geschrieben
-d478bf4c	das des RT-890-Laders, dokumentiert vom freien Programm «rt_890_flasher» von JuantAldea, von Grund auf neu geschrieben
-fc07903e	das des DFU-Laders der DM-1701, verwendet vom freien Programm «radio_tool» (von diesem Projekt an echten Funkgeräten getestet), von Grund auf neu geschrieben
-9aaa9b60	das des Laders der GD-77-Familie, verwendet vom «FirmwareLoader» von OpenGD77 und von radio_tool, von Grund auf neu geschrieben
 3f8058b0	Funkgerät ausgeschaltet: gedrückt halten
 9e557939	(die beiden Tasten unter der PTT; bei den Radtel RT-470 / RT-495 / RT-630 die
 ed479a5e	Seitentasten 2 und 3
 fe832c0d	) und es einschalten; die Anzeige wird grün. Das ist das von Baofeng für die UV-25 Plus und von Radtel angegebene Verfahren (bei den anderen Funkgeräten den Anweisungen zur Firmware folgen)
 2df7db8e	das eingeschaltete Funkgerät wird vom Programm in den Lader gebracht (Schaltfläche «自动升级»); zuerst 9600 Baud, dann 115200
-d28d1ae0	Geschwindigkeit wie im Originalprogramm: 9600 Baud für die Anfrage, 115200 für die Firmware.
 6ff9339b	Funkgerät ausgeschaltet: gedrückt halten die
 5a799a04	Seitentasten 3 und 4
 bbb187b4	und es einschalten; der Bildschirm «Update» erscheint (Schaltfläche «Flashing Mode»)
 4494ccc2	das eingeschaltete Funkgerät wird vom Programm in den Lader gebracht (Schaltfläche «Upgrade Mode»)
-c909e539	Feste Geschwindigkeit 115200 Baud, wie im Originalprogramm. Das Funkgerät prüft vor dem Löschen des Speichers, ob die Firmware für sein Modell ist.
 40fa01e4	Tasten 12 und 13
 1d33e7b8	und es einschalten; die Taschenlampe geht an. Das ist das von Baofeng angegebene Verfahren
 c33f8c64	das eingeschaltete Funkgerät wird vom Programm in den Lader gebracht (zuerst 9600 Baud, dann 38400)
-b3bc201b	Geschwindigkeit wie im Originalprogramm: 38400 Baud für die Firmware.
 e4e88b7c	zwei Seitentasten
 e87039fd	(unter der PTT) und es einschalten: Das Display zeigt «UPDATE» (Schaltfläche «Update» mit schwarzer Schrift im Originalprogramm).
 ffbb203c	Laut Radtel, wenn das Funkgerät nach einer Aktualisierung nicht wieder startet: so wiederholen; reicht das nicht, den Akku 10 Minuten entfernen und erneut versuchen
 15325734	das eingeschaltete Funkgerät wird vom Programm in den Lader gebracht (Schaltfläche «Update» mit roter Schrift); zuerst 57600 Baud, dann 115200
-5a90cbfa	Geschwindigkeit wie im Originalprogramm: 57600 Baud für die Anfrage, 115200 für die Firmware. Der Lader prüft das Modell nicht: Eine schriftliche Bestätigung ist nötig.
 dd2bc867	dieses Funkgerät
 f9ac41b1	https://… (auch Google-Drive- oder Dropbox-Links)
 ada9c3e2	Anschlüsse erneut suchen
@@ -627,28 +606,13 @@ ada9c3e2	Anschlüsse erneut suchen
 1b7da3ca	📂 Datei auf dem PC…
 3c267576	oder aus dem Internet:
 162bf790	🌐 Herunterladen
-39b7a18f	Erkannte Firmwares:
-fd8a2e4d	der Bajeton BJ-8300, BJ-7800 und BJ-7700 mit Bluetooth (z. B. BJ8300_V0.12_20251112.anc, BJ7700PRO_V0.06_251124.anc),
-deb2d495	der Bajeton BJ-9000 (BJ9000_V0.27_260313.Firmware),
-b34c60a4	der Baofeng UV-5RM/UV-5RH (z. B. 5RH_BK_V0.14_231123.BF),
-05493114	der Baofeng 5RH Pro (z. B. BF_5RH_501_v2_0_9.dat),
-6cf05aec	der UV-25 Plus (UV25Pro_NRF_401+_V0.23_250522.kdhx) und der Radtel RT-470 / RT-495 / RT-630,
-ecd9a153	der UV-9G (T52GMRS_M8_V02_231004.kdh)
-371f08fb	der Quansheng UV-K5, UV-K5(8), UV-K6, UV-5R Plus und UV-K5 V3 und der Retevis RA79 (z. B. k5_v2.01.26_publish.bin, RA79 V3.bin),
-129b146d	der Retevis RA89 (Eng_RA89_Upadat_20250524_B91.38.bin),
-bb031a0f	der Retevis RT85 (RT85-Firmware-V1.53.hex)
-7e344dfb	der TIDRADIO TD-H3 / TD-H8 und Radtel RT-730 (z. B. 730Step improvement.BIN) und
-9b52ec73	der Radtel RT-910 und RT-900 und der Bajeton BJ-7700 ohne Bluetooth (z. B. RT910_H1.00G_V0.11_260305.BTU). Sie können auch in Archiven liegen
-01cdac06	, auch ineinander verschachtelt.
 5675f954	Funkgerät
 4f32c0ec	Zuerst die Firmware-Datei wählen: Die Optionen hängen vom Funkgerät ab, für das sie bestimmt ist.
 2ff01ba1	Zustand des Funkgeräts
 d3ee40ff	Funktioniert normal
 ff7f6c0e	— es wird identifiziert und in den Aktualisierungsmodus gebracht
-db1fd0e6	(Schaltfläche «Update» des Originalprogramms)
 efcaf2b9	Startet nicht
 3f1515ff	oder eine frühere Aktualisierung wurde unterbrochen — Wiederherstellungsmodus
-69722997	(Schaltfläche «Click Here If Your Radio Can't Work»)
 a0753d3c	Identifizierung
 3019ae13	🔍 Funkgerät identifizieren
 4fe79b1a	das Funkgerät wird beim Start der Aktualisierung ohnehin identifiziert
@@ -664,18 +628,15 @@ e8909194	«Aktualisierung starten» drücken.
 aff23bd0	Geschwindigkeit der Datenübertragung
 6889851f	Normal eingeschaltet
 923863a4	— das Programm bringt es in den Lader
-27a21f9c	(Schaltfläche «自动升级», automatische Aktualisierung)
 4e89a2d2	Bereits im Lader
 e987c8d8	: aus- und wieder eingeschaltet mit gedrückter
 9c2b6b8f	PTT
 ef82c9db	(Display aus) — auch für ein Funkgerät, das nicht startet
-0f3c65d4	(Schaltfläche «手动升级», manuelle Aktualisierung)
 b1ebd1c8	zuerst das Funkgerät lesen und eine Kopie der Kanäle (.img) speichern als
 46015f4d	Manueller Modus.
 d2e86ebf	Funkgerät ausschalten und Kabel anschließen.
 ac09147a	Mit gedrückter
 412af2aa	wieder einschalten: Das Display bleibt aus (Verfahren der UV-5RM/5RH; bei den anderen Funkgeräten den Anweisungen zur Firmware folgen).
-2e8a9db8	Feste Geschwindigkeit 115200 Baud, wie im Originalprogramm.
 6a6966c0	Funkgerät in den Aktualisierungsmodus bringen
 2ca29501	wie vom Hersteller angegeben (meist: Funkgerät aus, mit gedrückten Seitentasten und PTT einschalten; das Display bleibt aus), Kabel anschließen und dann «Aktualisierung starten» drücken. Das Funkgerät meldet seine Elektronik (V1 oder V2): Passt sie nicht zur gewählten Firmware, startet die Aktualisierung nicht.
 1c9be808	115200 Baud (Standard)
@@ -691,8 +652,6 @@ ddb6b46a	Wieder einschalten
 0286d1c5	mit gedrückter PTT
 bdcee342	: Die Taschenlampe geht an, das Display bleibt aus.
 1b8319f9	«Aktualisierung starten» drücken (das Programm wartet 30 Sekunden auf das Funkgerät).
-46bd6b4c	Vor dem Schreiben prüft das Programm, ob der Lader zum Typ der Firmware passt (2 = UV-K5, 3 = UV-K5(8)/UV-K6, 4 = UV-5R Plus, 7 = UV-K5 V3 / UV-K1 / Retevis RA79 V3, mit derselben Hauptversion des Laders, z. B. 7.00): sonst wird das Funkgerät nicht verändert. Kanäle, Einstellungen und Kalibrierung werden nicht gelöscht.
-7051753c	Feste Geschwindigkeit 38400 Baud. Lader 7.x (4.4): Protokoll wie von quansheng_toolkit und Multi-UVTools veröffentlicht, von Grund auf neu geschrieben und mit einem simulierten Funkgerät getestet.
 5768718d	Funkgerät in den Aktualisierungsmodus bringen
 219c6360	wie von Retevis angegeben (Funkgerät aus, mit den angegebenen Tasten gedrückt einschalten: die Anzeige wird grün), Kabel anschließen und «Aktualisierung starten» drücken. Die Datei ist verschlüsselt und das Funkgerät prüft das Modell nicht: Deshalb muss das Modell eingetippt werden.
 375df8bd	Bricht die Übertragung ab, das Funkgerät nicht normal einschalten
@@ -709,24 +668,20 @@ f58aa906	Die Datei ist verschlüsselt und das Funkgerät prüft das Modell nicht
 c1e47d4d	Leistung der RT85
 b3523f40	— wählen —
 e5cfd461	wie im Retevis-Programm («5W» / «10W»): Das Funkgerät antwortet nur auf die richtige Wahl, sonst wird es nicht verändert. Die auf der Retevis-Website beschriebene RT85 ist die 5-W-Version (wie die TYT TH-UV88).
-0e91705e	Geschwindigkeit 57600 Baud, 128-Byte-Blöcke, die das Funkgerät einzeln bestätigt, wie im Retevis-Programm (Byte für Byte mit dessen Code verglichen).
 6940df89	(Verfahren von TIDRADIO und Radtel):
 2446cb1c	Programmierkabel an das ausgeschaltete Funkgerät anschließen.
 dc2e3291	«Aktualisierung starten» drücken: Das Programm wartet 60 Sekunden auf das Funkgerät.
 a15f565a	Funkgerät einschalten
 2b821166	: Die Übertragung beginnt von selbst.
 926a4c14	Der Lader prüft das Modell der Firmware nicht (TD-H3, TD-H8 und RT-730 haben verschiedene Dateien): Deshalb muss das Modell eingetippt werden. Bricht die Übertragung ab, bleibt das Funkgerät im Lader: mit gedrückter PTT wieder einschalten und die Aktualisierung wiederholen.
-e1a53f31	Feste Geschwindigkeit 115200 Baud, 32-Byte-Blöcke, die das Funkgerät einzeln bestätigt.
 6084120e	mit den beiden gedrückten Seitentasten
 4c6aec7c	(das Display bleibt aus).
 01331fd8	«Aktualisierung starten» drücken (das Programm wartet 60 Sekunden auf das Funkgerät).
 4138fd54	Der Lader prüft das Modell der Firmware nicht: Deshalb muss das Modell eingetippt werden. Die Platinen PCB 2.0 und PCB 2.1 (RT-890 II) verwenden unterschiedliche Firmware. Bricht die Übertragung ab, bleibt das Funkgerät im Lader: mit den beiden gedrückten Seitentasten wieder einschalten und die Aktualisierung wiederholen. Nach einer freien Firmware (M7OCM) werden die Kanäle mit der Registerkarte «Radtel RT-890 (Firmware M7OCM)» verwaltet.
-f730fa1c	Feste Geschwindigkeit 115200 Baud: Löschen des Programmspeichers, dann 128-Byte-Blöcke, die das Funkgerät einzeln bestätigt.
 b022403f	die PTT und die Taste über der PTT
 a35bd14f	und es einschalten (die Anzeige blinkt, das Display bleibt aus).
 de9a9430	USB-Programmierkabel anschließen (der USB-Treiber der DM-1701 ist nötig, wie für die Kanäle).
 2496a744	Es wird nur der Programmspeicher geschrieben: Der Lader des Funkgeräts bleibt unversehrt; bricht die Übertragung ab, genügt es, das Funkgerät wieder im Lader einzuschalten und die Aktualisierung zu wiederholen. Die Teile der Datei für den SPI-Speicher (Schriften, Bilder) werden nicht geschrieben.
-f8ce2013	USB-DFU-Verbindung (STMicroelectronics 0483:DF11): Sektoren werden vor dem Schreiben gelöscht, 1024-Byte-Blöcke.
 7f673eee	Funkgerät in den Aktualisierungsmodus bringen
 9b2be364	(das Display bleibt aus, die Anzeige leuchtet oder blinkt):
 42322b88	: Funkgerät aus, gedrückt halten die Taste
@@ -738,7 +693,6 @@ f7c7e160	: Funkgerät aus, gedrückt halten
 94a4e4f0	die beiden kleinen Tasten unter der PTT
 24a4c290	und es einschalten.
 2aef4903	Dann das USB-Kabel anschließen (kein Treiber nötig: es ist ein HID-Gerät) und «Aktualisierung starten» drücken. Das Funkgerät prüft vor dem Löschen des Speichers den Modellschlüssel. Bricht die Übertragung ab, bleibt das Funkgerät im Lader: die Aktualisierung wiederholen.
-8a1443b1	USB-HID-Verbindung (15A2:0073): 32-Byte-Blöcke mit Prüfsumme nach jedem KB, vom Funkgerät bestätigt.
 e541aeb6	Bestätigung
 2dea72b0	Ich habe die Hinweise zur Firmware gelesen
 619c7fdd	und möchte sie trotzdem verwenden
@@ -750,17 +704,9 @@ e541aeb6	Bestätigung
 6500494a	Bestätigung erforderlich, wenn das Programm das Modell des Funkgeräts nicht prüfen kann
 cf01719a	⚠ Während der Aktualisierung
 4a6a4dc0	das Funkgerät nicht ausschalten und das Kabel nicht trennen
-0d7f0db1	; einen geladenen Akku verwenden. Der Hersteller dokumentiert das Verfahren nicht: Das Protokoll ist
-a4b1cd9b	das des Originalprogramms des Herstellers
-c09e63c9	, aus dessen Code abgeleitet
-d4cac513	und mit simulierten Funkgeräten geprüft.
 35287403	⬆ Aktualisierung starten
 cc7581d4	USB (HID) — RD-5R / DM-1801
 e419a5de	USB (DFU) — DM-1701
-395127b7	Geschwindigkeit 57600 Baud, Blöcke zu
-1e8fd6eb	64 Byte (4 Zeilen der .hex-Datei mit ihrer Prüfsumme)
-a1099408	128 Byte
-981a9c7f	, die das Funkgerät einzeln bestätigt, wie im Retevis-Programm (Byte für Byte mit dessen Code verglichen).
 93904792	Ich bestätige, dass das angeschlossene Funkgerät ein {0}{1} ist: Sein Lader prüft die empfangene Firmware nicht.
 1ba98b2d	Ich bestätige, dass das angeschlossene Funkgerät ein {0}{1} ist und diese Firmware die richtige ist.
 cef41a78	mit Funkchip
@@ -6397,7 +6343,6 @@ e9b98dce	Radtel RT-950 Pro (Firmware Ferrite)
 ea350271	Radtel_RT-950_Pro_copia_intera_{0}.950spi
 14f6e185	Datei: {0}
 08de0a78	Radtel RT-950 Pro: vollständige Kopie des Speichers.
-16e07b6e	Speichert den gesamten Speicher des Funkgeräts (4 MiB) in einer Datei, einschließlich Abgleich: Du brauchst sie, um nach dem Ausprobieren einer nicht originalen Firmware zur Firmware von Radtel zurückzukehren. Es wird nichts in das Funkgerät geschrieben.
 82ff2292	💾 Vollständige Kopie des Speichers (4 MiB)…
 394ea44d	Kopie abgeschlossen
 849f09f4	Vollständige Kopie des Speichers gespeichert.
@@ -6532,7 +6477,6 @@ b95ea68f	ungültiger Schlüssel zur Prüfung der Signatur
 7be2c120	die Signatur passt nicht zum Inhalt: Datei verändert oder beschädigt
 448207a2	ungültige Aktualisierungsdatei ({0})
 7d241032	Aktualisierungsdatei in einem neueren Format, das diese Programmversion nicht kennt ({0})
-21c69776	die Aktualisierungsdatei ist nicht vom Autor signiert: sie wird nicht verwendet
 d29a5148	die Aktualisierungsdatei ist für ein anderes Funkgerät ({0})
 4cb7a9fd	die Aktualisierungsdatei verlangt eine Speicheraufteilung, die diese Programmversion nicht kennt ({0})
 ab3b56f6	beschädigte Aktualisierungsdatei: die Prüfsumme von «{0}» stimmt nicht
@@ -6855,7 +6799,6 @@ cbaff3b1	Radtel RT-950 Pro — Karte mit {0}.
 8482c71f	— eine neuere Version derselben Firmware laden ({0})
 050fec9f	— eine andere Firmware in das Funkgerät laden:
 09e41241	Wählen Sie in Schritt 1 {0}. Kanäle und Einstellungen bleiben in dieser Karte.
-0b885489	Wählen Sie in Schritt 1 {0}. Nach dem Austausch werden Kanäle und Einstellungen über die Karte «{1}» verwaltet, nicht mehr über diese. Vor dem Austausch der Firmware empfiehlt es sich, die vollständige Kopie des Speichers zu sichern (in Schritt 2).
 c7802fcb	Das Funkgerät hat jetzt {0}: Verwenden Sie für Kanäle und Einstellungen die Karte «{1}».
 85331f2d	aktualisiert die Firmware dieser Karte oder ersetzt sie durch eine andere (Radtel-Original, nicFW950, Ferrite)
 a3aa945a	die Adresse antwortet, aber die Liste enthält kein importierbares Relais
@@ -6889,27 +6832,15 @@ fdf1f4e4	Weierwei VEV-V8 Plus
 36eecd9e	Weierwei VEV-V6
 100e2fb1	DONE
 59e1e98d	FEIJIE
-fb073b3f	Kanäle und Einstellungen sichern: Schließe dieses Fenster, lies das Funkgerät über diesen Tab aus und speichere die Datei. Kanäle und Einstellungen werden nicht von einer Firmware in die andere übernommen: Nach dem Wechsel schreibt man sie über den Tab der neuen Firmware erneut.
-21bcc850	Empfohlen: Sichere auch die vollständige Speicherkopie mit der Schaltfläche unten bei Schritt 2 und bewahre die Datei auf. Sie dient dazu, das Funkgerät genau in den jetzigen Zustand zurückzuversetzen. Hake diese Zeile auch an, wenn du ohne sie fortfahren möchtest.
-d548fc27	Speichere die vollständige Speicherkopie mit der Schaltfläche unten, bei Schritt 2, und bewahre die Datei auf: beim ersten Start löscht Ferrite die Kanäle und Einstellungen der vorherigen Firmware, und für den Rückweg wird diese Kopie gebraucht.
-28acf895	Besorge dir die .BTF-Datei der Original-Firmware von Radtel für dieses Funkgerät und bewahre sie auf: Sie wird gebraucht, um zurückzukehren und um einen fehlgeschlagenen Ladevorgang zu beheben.
 905dfd1c	Wenn das Funkgerät vom Telefon eine Aktualisierung der Original-Firmware erhalten hat, die noch nicht abgeschlossen ist, schließe sie zuerst ab: sonst würde sie beim nächsten Einschalten über Ferrite geschrieben.
-26a32e45	Akku geladen und Kabel fest eingesteckt. Wird der Ladevorgang unterbrochen, ist das Funkgerät nicht verloren: Bringe es wieder in den Update-Modus und wiederhole den Vorgang.
 70265377	Startet das Funkgerät am Ende nicht von selbst neu, schalte es aus und wieder ein.
 d96c5821	Führe beim ersten Start von nicFW950 dessen Werksreset aus: Funkgerät aus, dann mit gedrückter unterster Seitentaste einschalten und die Abschlussmeldung abwarten, danach aus- und wieder einschalten.
-4e725a8f	nicFW950 verwendet die Werkskalibrierung von Radtel nicht; sie bleibt unangetastet im Funkgerät: Leistungen und Kalibrierung werden über das Menü der Firmware eingestellt, wie die Dokumentation des Autors erklärt.
-6f10ba7f	Die Original-Firmware startet mit den Daten, die nicFW950 im Speicher hinterlassen hat: Wirken Kanäle oder Menüs falsch, führe den Werksreset über das Menü des Funkgeräts aus. Um genau zum Werkszustand zurückzukehren, nennt der Autor von nicFW950 das Zurückspielen der vollständigen Speicherkopie vor dem Laden der Original-Firmware.
-251608f6	Öffne den Tab der neuen Firmware, lies das Funkgerät aus und schreibe die im ersten Schritt gesicherten Kanäle erneut: Mit «Konvertieren» überträgt man sie von einem Tab in den anderen.
 db9cd04f	Über diesen Tab lässt sich Ferrite nur aktualisieren: Für die Rückkehr zur Radtel-Firmware oder den Wechsel zu nicFW950 muss die vollständige Speicherkopie zurückgespielt werden, was das Programm noch nicht auf erprobte Weise kann. Verwende dafür die Funktion «Back to stock» des Programms Ferrite Console des Autors.
 19f61a68	Der Wechsel zu Ferrite wird hier nicht angeboten: Er braucht Funktionen, die noch experimentell und nur in den Testversionen des Programms vorhanden sind. Verwende zur Installation von Ferrite das Programm Ferrite Console des Autors.
 ce7db99d	Diese Datei ist {0}.
 5cad3102	Geführter Ablauf: vor dem Laden der neuen Firmware
 3c5d710c	Nach dem Laden
 c7c35726	Nächste Schritte
-ade3d8fb	Nötig ist die vollständige Speicherkopie, die VOR der Installation von Ferrite gemacht wurde: gib sie dem Programm mit «Vorhandene Kopie verwenden…» unten, bei Schritt 2, an. Ohne diese Kopie gibt es von hier keinen Weg zurück.
-5e257e9b	Erstes Laden: versetze das Funkgerät in den Aktualisierungsmodus, wähle bei Schritt 1 die Service-Firmware «Backup & Restore» (rt950pro_flash_backup_restore.btf) und lade sie mit der Startschaltfläche.
-06aef7b1	Drücke bei laufender Service-Firmware «Vollständige Speicherkopie wiederherstellen…» und wähle die Kopie: das Programm prüft, ob sie von diesem Funkgerät stammt, und stellt den Speicher wieder her, wie er war.
-f43e1ec9	Zweites Laden: versetze das Funkgerät wieder in den Aktualisierungsmodus, wähle bei Schritt 1 die Ziel-Firmware und starte. Die Datei der Original-Firmware wird vom Programm verlängert, um eine Seite zu bereinigen, die Ferrite benutzt haben kann.
 a8e43eb3	Keine vom Programm geprüfte vollständige Kopie: mache die vollständige Kopie oder gib die an, die du schon hast.
 32c7f229	Die registrierte vollständige Kopie ist nicht mehr gültig: mache sie erneut oder gib eine andere an.
 00541b30	Die vollständige Kopie enthält eine ausstehende Aktualisierung der Original-Firmware: schließe sie zuerst mit der Original-Firmware ab und mache dann die Kopie erneut. Der Wechsel zu Ferrite startet nicht.
@@ -6939,16 +6870,9 @@ f3afd6c8	Kopie nicht registriert: {0}
 3407668a	Die registrierte vollständige Speicherkopie ist nicht mehr gültig ({0}): mache sie erneut oder gib eine andere an.
 84a09903	Die vollständige Kopie enthält eine ausstehende Aktualisierung der Original-Firmware: beim nächsten Einschalten würde der Bootloader sie über Ferrite schreiben. Schließe diese Aktualisierung zuerst mit der Original-Firmware ab und mache dann die vollständige Kopie erneut.
 7adb2fad	Vor dem Laden dieser Firmware muss die vollständige Speicherkopie wiederhergestellt werden: lade die Service-Firmware «Backup & Restore», benutze «Vollständige Speicherkopie wiederherstellen» und komm dann hierher zurück (innerhalb von 24 Stunden).
-aa88f77b	Die vollständige Kopie wird mit der Service-Firmware «Backup & Restore» gemacht: bringe sie ins Funkgerät, wie es der Kasten «Service-Firmware» unten erklärt, mache die Kopie mit der Schaltfläche von Schritt 2, versetze dann das Funkgerät wieder in den Aktualisierungsmodus und fahre hier fort.
-350ffb85	Service-Firmware «Backup & Restore»: wann sie gebraucht wird und wie man sie benutzt
-dc47003c	Die vollständige Speicherkopie und ihre Wiederherstellung gehen nicht mit der normalen Firmware des Funkgeräts (Original, nicFW950 oder Ferrite): dafür braucht man die Service-Firmware «Backup & Restore» von nicsure, Datei rt950pro_flash_backup_restore.btf. Sie wird wie jede Firmware geladen und bleibt im Funkgerät, bis du eine andere lädst.
-82a99d6e	Versetze das Funkgerät in den Aktualisierungsmodus, wähle bei Schritt 1 die Datei der Service-Firmware und drücke «Aktualisierung starten». Das gilt von jeder Registerkarte des RT-950 Pro aus, egal was zwischen «Aktualisieren» und «Ersetzen» gewählt ist: das Programm erkennt sie von selbst.
 aba9fc70	Wenn auf dem Bildschirm des Funkgeräts «BACKUP & RESTORE» erscheint, benutze die Schaltflächen von Schritt 2: «Vollständige Kopie des Speichers» oder «Vollständige Speicherkopie wiederherstellen».
-34d0235c	Die Service-Firmware kann sonst nichts: versetze das Funkgerät am Ende wieder in den Aktualisierungsmodus und lade die Firmware, die du benutzen willst.
 e4e40eae	Für die vollständige Kopie und für die Wiederherstellung muss im Funkgerät die Service-Firmware «Backup & Restore» laufen (auf dem Bildschirm steht «BACKUP & RESTORE»): mit der normalen Firmware antwortet das Funkgerät nicht.
 f7473e8a	Service-Firmware hier herunterladen
-16e3ff90	Wo man die Firmwares herunterlädt: prüfe immer, ob du die neueste Version hast
-3f67579f	Die Links öffnen sich im Browser und führen zu den Seiten der Autoren. Lade die Datei herunter und wähle sie dann bei Schritt 1 mit «Datei auf dem PC…».
 c94db28a	Download-Seite von Radtel, Eintrag «Radtel RT-950 PRO Upgrading firmware» (.BTF-Datei im Zip)
 655e84d5	Seite von nicsure auf Patreon, Sammlung «nicFW RT-950 Pro Releases» (.btf-Datei)
 7af367be	Website des Autors, mit der Aktualisierungsdatei .ffw
@@ -6964,17 +6888,12 @@ f7fddde6	Keine Bestätigung des Speicherns: das ist normal bei der Service-Firmw
 27206f20	das Funkgerät antwortet nicht auf die Befehle der Service-Firmware. Für die vollständige Kopie und für die Wiederherstellung muss im Funkgerät die Service-Firmware «Backup & Restore» laufen (Datei rt950pro_flash_backup_restore.btf): versetze das Funkgerät in den Aktualisierungsmodus, lade sie über Schritt 1 dieses Fensters, warte, bis auf dem Bildschirm «BACKUP & RESTORE» erscheint, und versuche es erneut. Läuft die Service-Firmware bereits, prüfe Kabel und Anschluss
 b8be417f	USB-SERIAL CH340 (COM17) - simuliertes RT-950 Pro mit der Service-Firmware
 0432216d	Wenn Ferrite gestartet ist, schreibe die Teile der .ffw-Datei mit der Schaltfläche «Ferrite: Teile der .ffw-Datei schreiben…» von Schritt 2.
-35e1b4e2	Dieses Verfahren wurde im Dezember 2026 an einem echten Radtel RT-950 Pro erprobt (Original-Firmware V0.30, nicFW950, Ferrite 0.9.12). Es bleibt ein heikler Vorgang: befolge die Schritte einzeln.
 18285762	Diese Schaltfläche wird erst aktiv, nachdem du bei Schritt 1 die .ffw-Datei von Ferrite gewählt hast: die zu schreibenden Teile nimmt das Programm aus dieser Datei.
-2bc0e6ca	Lade die Service-Firmware nicht, wenn du die vollständige Kopie oder die Wiederherstellung nicht brauchst: mit ihr arbeitet das Funkgerät nicht als Funkgerät. Wenn du nach dem Laden die Original-Firmware von Radtel nicht direkt zurückspielen kannst, lade zuerst nicFW950 (oder Ferrite) und dann die Original-Firmware: das ist die Abhilfe, die bei den Tests am echten Gerät gefunden wurde.
 1df711cf	Vorgänge, die direkt in den Speicher des Funkgeräts schreiben
-201a8e83	Sie wurden an einem echten RT-950 Pro erprobt, bleiben aber heikel: benutze sie nach dem geführten Verfahren und bewahre immer die vollständige Kopie auf.
 c137ebe5	Wiederherstellung der vollständigen Kopie
 8cb9c552	Ferrite: Teile der .ffw-Datei
 6927a216	Firmware Ferrite, von ihrem Autor von Grund auf geschrieben (öffentlicher Quelltext, Lizenz PolyForm Noncommercial: nichtkommerzielle Nutzung): weder die Firmware von Radtel noch nicFW950. Im Dezember 2026 an einem echten RT-950 Pro mit Ferrite 0.9.12 erprobt. Inoffizielle, von Ferrite abgeleitete Firmwares, zum Beispiel Hiram, werden von dieser Registerkarte aus nur für die Kanäle verwaltet. Das Programm liest und schreibt Kanäle und Einstellungen; von dieser Registerkarte aus wird Ferrite mit «⬆ Firmware aktualisieren…» mit der .ffw-Datei des Autors aktualisiert oder durch eine andere Firmware ersetzt.
 83b806e6	Radtel RT-950 Pro mit der Firmware Ferrite: 4000 Kanäle mit Namen bis zu 16 Zeichen. Programmierkabel des Funkgeräts, 115200 Baud, Funkgerät eingeschaltet. Lies zuerst das Funkgerät aus und bewahre die Kopie auf. Das Programm übergibt die Kanäle dem Funkgerät, das sie selbst prüft und speichert: Kalibrierung und Zonen werden nie geschrieben; die Einstellungen werden gelesen und, wenn du sie änderst, vom Funkgerät geprüft und angewendet; vor dem Schreiben liest das Programm das Funkgerät erneut und sendet nur die geänderten Kanäle.
-ffc4ea83	Das Funkgerät hat eine inoffizielle, von Ferrite abgeleitete Firmware (zum Beispiel Hiram): das Programm verwaltet nur die Kanäle. Die Einstellungen werden weder gelesen noch geschrieben, weil sie in einer abgeleiteten Firmware an anderen Stellen liegen können.
-839bccda	dieses Funkgerät hat einen Bootloader der Serie 5, der nur eine verschlüsselte Übertragung annimmt: das Programm unterstützt ihn nicht und hat nichts gesendet. Benutze das Aktualisierungsprogramm von Quansheng
 8ef9c2c6	📤 Sicherungskopie exportieren…
 cb429715	Lade zuerst die Firmware von Ferrite mit «Aktualisierung starten» und warte, bis das Funkgerät mit Ferrite neu gestartet ist: das Programm wartet bis zu 45 Sekunden darauf.
 c9941176	Wähle die zu exportierende Sicherungskopie
@@ -6987,4 +6906,43 @@ c7b27930	wähle einen anderen Ordner als den der Sicherungskopien
 28c74758	die exportierte Datei ist nicht gleich dem Original: versuche es in einem anderen Ordner erneut
 fe035d07	die Datei ist mit einem anderen Schlüssel signiert als dem Veröffentlichungsschlüssel des Autors von Ferrite: es ist eine abgeleitete Firmware (zum Beispiel Hiram) oder ein selbst erstellter Build und wird von hier nicht geladen
 cd026436	Die Firmware wird mit «Aktualisierung starten» geladen; die {0} Teile des externen Speichers (Texte, Logo, Schriften) werden danach geschrieben, wenn Ferrite gestartet ist, mit der Schaltfläche «Ferrite: Teile der .ffw-Datei schreiben…» von Schritt 2. Ohne die Teile arbeitet Ferrite mit seinen Ersatztexten
-4da04583	Um von Ferrite zur Firmware von Radtel zurückzukehren, benutze «Ersetzen» in der Registerkarte «RT-950 Pro (Firmware Ferrite)»: das geführte Verfahren stellt die vollständige Speicherkopie wieder her und bereinigt auch die Seite des Mikrocontrollers, die Ferrite belegt haben kann
+96662824	IU0VYT Flash, Version {0} (Update-Prüfung im Reiter «ℹ Info»; Lizenz GNU GPL v3 oder neuer). Bewahre deine Sicherungskopien immer auf.
+52d879da	Lies das Funkgerät von diesem Reiter aus und speichere die Datei: Kanäle und Einstellungen gehen nicht von einer Firmware zur anderen über.
+3e1cfbd3	Empfohlen: Mach die vollständige Speicherkopie (Schritt 2) und bewahre die Datei auf.
+7c83f873	Mach die vollständige Speicherkopie (Schritt 2) und bewahre die Datei auf: ohne sie gibt es von Ferrite kein Zurück.
+b92287b3	Halte die .BTF-Datei der Original-Firmware von Radtel bereit: du brauchst sie für den Rückweg.
+b5ba02e4	Akku geladen und Kabel fest eingesteckt. Bricht das Laden ab, bring das Funkgerät wieder in den Aktualisierungsmodus und wiederhole.
+b1c61bca	Leistungen und Abgleich von nicFW950 stellst du in dessen Menü ein: der Werksabgleich von Radtel bleibt unberührt.
+a8d0dc7e	Wenn Kanäle oder Menüs falsch aussehen, mach den Werksreset im Menü des Funkgeräts.
+0c7df60a	Öffne den Reiter der neuen Firmware, lies das Funkgerät und schreib die gespeicherten Kanäle zurück.
+3ddc8b3c	Gib mit «Vorhandene Kopie verwenden…» (Schritt 2) die vollständige Kopie an, die VOR der Installation von Ferrite gemacht wurde.
+ee764bb9	Funkgerät im Aktualisierungsmodus: Lade die Service-Firmware «Backup & Restore» (Schritt 1).
+46176fa7	Drück «Vollständige Speicherkopie wiederherstellen…» und wähle die Kopie.
+02d1725a	Wieder im Aktualisierungsmodus: Wähle in Schritt 1 die Ziel-Firmware und starte.
+bf8911e6	Die vollständige Kopie braucht die Service-Firmware «Backup & Restore»: siehe Kasten unten.
+fe3b3403	Sie dient nur der vollständigen Speicherkopie und ihrer Wiederherstellung.
+782239b4	Funkgerät im Aktualisierungsmodus: Wähle in Schritt 1 die Datei der Service-Firmware und starte.
+8f71e09b	Am Ende kehrst du mit «Neu laden» (oben) zur normalen Firmware zurück.
+e6feede4	Wo man die Firmware herunterlädt
+1da59fed	Seite des Autors, Link «Download .ffw» (von Ferrite abgeleitete Firmware, nicht signiert)
+c881c11d	Neu laden
+c11d3a4c	spiel die Firmware dieses Reiters wieder ein: um die Service-Firmware zu verlassen oder nach einem fehlgeschlagenen Laden
+d2186fb0	Bring das Funkgerät in den Aktualisierungsmodus, wähle in Schritt 1 die Firmware-Datei dieses Reiters und starte.
+54d3d106	Speichert den gesamten Speicher des Funkgeräts (4 MiB) samt Abgleich in einer Datei. Schreibt nichts ins Funkgerät.
+cd25c01d	Neu laden: spielt die Firmware dieses Reiters wieder ins Funkgerät, auch in derselben Version. Damit verlässt du die Service-Firmware «Backup & Restore» oder behebst ein fehlgeschlagenes Laden.
+3cf5f80c	Ist die Firmware nicht für dieses Funkgerät, schreibt das Programm nichts. Kanäle und Einstellungen bleiben erhalten.
+e1ba094c	; verwende einen geladenen Akku.
+e45b61d9	Wähle in Schritt 1 {0}. Nach dem Ersetzen wird das Funkgerät über den Reiter «{1}» verwaltet.
+ab8d905d	Bei jedem Start nach Updates suchen
+6cec0dd6	Das Programm sammelt und sendet keine personenbezogenen Daten: Kanäle, Einstellungen und Kopien der Funkgeräte bleiben auf diesem PC. Es verbindet sich nur mit dem Internet, um auf GitHub nach Updates zu suchen und die von dir gewünschten Dateien herunterzuladen (Firmware, Relaislisten): die kontaktierte Seite erhält die IP-Adresse des PCs, wie bei jeder Webseite.
+ebc4267f	Das Funkgerät hat eine inoffizielle, von Ferrite abgeleitete Firmware (zum Beispiel Hiram): das Programm verwaltet die Kanäle und die mit Ferrite gemeinsamen Einstellungen.
+11f58f5e	Die Einstellungen wurden nicht geschrieben: die Datei stammt von einer anderen Firmware als der des Funkgeräts (offizielles Ferrite und abgeleitete Firmware). Lies das Funkgerät und ändere sie erneut.
+25fad345	RT-950 Pro, von Ferrite abgeleitete, nicht signierte Firmware (zum Beispiel Hiram), Basis {0} ({1}), aus der Update-Datei .ffw
+f33cafff	Update-Datei geprüft: die SHA-256-Prüfsummen aller Dateien stimmen mit dem Manifest überein
+f63bb3dd	Die Datei trägt nicht die Signatur des Ferrite-Autors: es ist eine abgeleitete Firmware (zum Beispiel Hiram) oder ein eigener Build, und das Programm kann nicht prüfen, wer sie erstellt hat. Verwende sie nur, wenn du sie von der Seite ihres Autors geladen hast
+88b3c4f2	UV-K5 mit dem Bootloader der Serie 5
+e899e4f4	Bootloader der Serie 5: verschlüsselte Übertragung
+b9928baa	das Funkgerät hat den Block 0x{0} abgelehnt (Ergebnis {1})
+7f1a90f4	Block {0} außer der Reihe oder vor der Version
+af685662	Hiram
+ebfa87e7	Privacy

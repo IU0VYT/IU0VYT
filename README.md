@@ -28,7 +28,7 @@
 <img src="https://img.shields.io/badge/languages-13-orange" alt="13 languages">
 </p>
 
-**Version 4.62.0** · Windows · interface in 13 languages (italiano, English, Français, Deutsch, Español, Português, Русский, 中文, 日本語, 한국어, العربية, Bahasa Melayu, हिन्दी) · a single executable file, no installation
+**Version 4.63.0** · Windows · interface in 13 languages (italiano, English, Français, Deutsch, Español, Português, Русский, 中文, 日本語, 한국어, العربية, Bahasa Melayu, हिन्दी) · a single executable file, no installation
 
 A program for radio amateurs and users of transceivers of **64 brands** (**Baofeng**, **Bajeton**, **Quansheng**, **Retevis**, **Radtel**, **Radioddity**, **TIDRADIO**, **TYT**, **Hiroyasu**, Talkpod, Anysecu, MaxTalker, Abbree, Intek, Maverick, BTECH, WLN, Zastone, Luiton, TID, Explorer, MMLradio, JJCC, Socotran, Jianpai, Boristone, HamGeek, SenhaiX, Cignus, Puxing, Feidaxin, KYD, KSUN, Lanchonlh, Boblov, Wouxun, AnyTone, QYT, Rugged, Baojie, MTC, Zartek, Ruyage, TDXone, Yaesu, Icom, Kenwood, Alinco, AOR): it reads and writes channels, frequencies and settings via the programming cable, manages an archive of Italian repeaters and updates the firmware of the supported radios.
 
@@ -87,6 +87,10 @@ The libraries are included in the `vendor` folder.
 - [IK2ANE](https://www.ik2ane.it), who makes the list of Italian repeaters available to everyone, free of charge.
 
 Authors and licenses of the components: [`AUTHORS_AND_LICENSES.txt`](lingue/en/AUTHORS_AND_LICENSES.txt).
+
+## Privacy
+
+The program collects and sends no personal data: everything stays on your PC. It connects to the Internet only to check for updates on GitHub (can be turned off in the "Info" tab) and to download the files you ask for. Details in [PRIVACY.md](https://github.com/IU0VYT/IU0VYT/blob/main/PRIVACY.md).
 
 ## License
 

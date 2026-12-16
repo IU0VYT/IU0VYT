@@ -149,8 +149,11 @@ const Info = {
         <button class="btn primary big" data-check>🔄 Verifica aggiornamenti</button>
         <div class="note">Il programma controlla da solo a ogni avvio se esiste una versione più recente di quella in uso (${esc(d.version)}).
           Il controllo legge solo il numero di versione pubblicato: il programma nuovo si scarica solo se è più recente e solo quando lo chiedi.</div>
+        <div style="margin-top:6px"><label><input type="checkbox" data-autoupd> Controlla gli aggiornamenti a ogni avvio</label></div>
       </div>
       <div data-res class="infores note" style="display:none"></div>
+      <h3>Privacy</h3>
+      <p class="note">Il programma non raccoglie e non invia dati personali: canali, impostazioni e copie delle radio restano su questo PC. Si collega a Internet solo per controllare gli aggiornamenti su GitHub e per scaricare i file che chiedi tu (firmware, elenchi dei ponti): il sito contattato riceve l'indirizzo IP del PC, come per ogni pagina web.</p>
       <h3>Note legali</h3>
       <p class="note">Copyright © 2026 ${esc(d.author)}. Questo programma è software libero: puoi ridistribuirlo e/o modificarlo secondo i termini della
         GNU General Public License pubblicata dalla Free Software Foundation, versione 3 o (a tua scelta) successiva. È distribuito nella speranza che sia utile,
@@ -164,6 +167,10 @@ const Info = {
     </div></div>`;
     $$('[data-link]', page).forEach(a => a.onclick = (e) => { e.preventDefault(); this.open(a.dataset.link); });
     $('[data-check]', page).onclick = () => this.check(page);
+    // 4.63: controllo automatico all'avvio, acceso finché l'utente non lo spegne
+    const au = $('[data-autoupd]', page);
+    try { au.checked = localStorage.getItem('iu0vyt-noautoupd') !== '1'; } catch (e) { au.checked = true; }
+    au.onchange = () => { try { if (au.checked) localStorage.removeItem('iu0vyt-noautoupd'); else localStorage.setItem('iu0vyt-noautoupd', '1'); } catch (e) { /* */ } };
     this.contact(page);
     $('[data-folder]', page).onclick = async () => {
       try { const r = await api('contact', { action: 'folder' }, { quiet: true }); if (!r.opened) toast('Impossibile aprire la cartella.', true); } catch (e) { reportError(e); }

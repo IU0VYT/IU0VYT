@@ -263,7 +263,13 @@ NICFW 펌웨어(4.15): nicFW는 nicsure(https://nicsure.co.uk)의 것입니다. 
 
 RADTEL RT-950 PRO의 비순정 펌웨어(4.49 - 4.62): 아래 프로젝트의 펌웨어, 프로그램, 코드는 패키지에도 소스에도 전혀 포함되어 있지 않습니다. IU0VYT Flash에는 처음부터 새로 작성한 코드만 들어 있으며, 상호 운용에 필요한 기술적 사실(연결 명령, 메모리 위치, 파일 형식)만 사용합니다. 펌웨어 파일은 사용자가 각 제작자의 페이지에서 직접 골라 내려받으며, 각 제작자의 소유로 남고 해당 라이선스가 적용됩니다. nicFW950과 서비스 펌웨어 «Backup & Restore»(메모리 전체 복사와 복원)는 nicsure가 만들었습니다(https://nicsure.co.uk). 사실은 제작자의 공개 문서(nicFW880_950_Docs, RT-950-Pro-Web-Flasher)에서 얻었고, 서비스 펌웨어가 받아들이는 명령에 한해서는 상호 운용을 위해 제작자가 공개한 파일을 살펴보았습니다. RT-950-Pro-Web-Flasher 저장소에는 라이선스 표시가 없으므로 그 내용은 복사하거나 재배포하지 않으며, «서비스 펌웨어를 여기서 내려받기» 버튼은 사용자의 요청에 따라 제작자의 저장소에서 파일을 직접 가져옵니다. Ferrite: Copyright 2026 Alex Harvey(https://ferritefw.dev), PolyForm Noncommercial 1.0.0 라이선스(비상업적 사용: GPL에서 말하는 자유 소프트웨어가 아닙니다). 연결, 업데이트 파일 .ffw, .btf 파일 형식에 관한 사실만 사용했으며 코드, 글, 이미지는 전혀 쓰지 않았습니다. «Ferrite»라는 이름은 프로그램이 어떤 펌웨어와 동작하는지 알리는 데만 쓰고, 로고는 쓰지 않습니다. Hiram(https://hiramfirmware.org, Matt NQ6N)은 Ferrite에서 파생된 비공식 펌웨어로 같은 라이선스를 따릅니다. 프로그램은 이를 «비공식 빌드»로 인식하고 채널만 다룹니다. 순정 펌웨어는 Radtel의 것이며(https://www.radtels.com) 포함되어 있지 않습니다. 독립적인 프로그램이며 nicsure, Ferrite, Hiram, Radtel과 제휴 관계가 없습니다.
 
-QUANSHENG 부트로더: K5TOOL(4.62): qrp73의 K5TOOL(https://github.com/qrp73/K5TOOL, GNU GPL v3)을 Quansheng UV-K5 부트로더의 문서로 참고했습니다. 거기서 가져온 사실은 하나뿐입니다. 5 시리즈 부트로더가 있는 무전기는 패킷 0x057A로 자신을 알립니다. 프로그램은 이를 인식하고 메시지를 띄운 뒤 멈춥니다. 그 부트로더의 암호화 전송과 키는 포함되어 있지 않습니다. K5TOOL의 코드는 포함되어 있지 않습니다.
+QUANSHENG 부트로더: K5TOOL (4.62, 4.63): Quansheng UV-K5의 시리즈 5 부트로더(알림 0x057A, AES-128-CBC로
+암호화한 블록)는 qrp73의 K5TOOL(https://github.com/qrp73/K5TOOL, GNU GPL v3, 이 프로그램과 같은 라이선스)이
+공개한 프로토콜에 따라 Go로 처음부터 작성했습니다. 부트로더의 키/벡터 쌍 0번(필요한 유일한 쌍)도 K5TOOL에서 왔습니다. K5TOOL의 파일은
+포함되어 있지 않습니다.
+
+FERRITE 파생 펌웨어 (4.63): Hiram처럼 Ferrite에서 파생된 비공식 펌웨어에 대해 4.63부터 프로그램은 Ferrite와 공통인 설정도
+관리하고, 서명 없는 .ffw 파일을 경고와 함께 받아들입니다. 위치는 공개 소스에서 얻은 사실이며, Hiram의 코드나 파일은 포함되어 있지 않습니다.
 
 OPENGD77 및 UV-K5의 다른 펌웨어(4.16): OpenGD77은 Roger Clark VK3KYY 등이 만들었습니다. 연결과 메모리 구조는 Hannes Matuschek DM3MAT의 자유 프로그램 qdmr(GNU GPL v3)에서 가져왔습니다. kamilsss655의 NUNU 펌웨어와 joaquim.org의 UV-KX 펌웨어(Apache 2.0): 메모리와 쓰기는 작성자가 공개한 CHIRP용 드라이버(Jacek Lipkowski SQ5BPF의 uvk5.py에서 파생, GNU GPL v2 이상)와 같습니다. 이 작성자들의 펌웨어나 프로그램은 포함되어 있지 않습니다. drv_ogd77.go와 drv_uvkx.go는 IU0VYT Flash에서 작성했습니다. 독립적인 프로그램이며 그들과 관련이 없습니다(https://www.opengd77.com, https://github.com/hmatuschek/qdmr, https://github.com/kamilsss655/uv-k5-firmware-custom, https://github.com/joaquimorg/UV-KX).
 

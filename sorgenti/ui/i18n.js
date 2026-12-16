@@ -88,7 +88,7 @@ const I18N = {
         // perché gli spazi in coda si tolgono. Prima il testo intero non veniva
         // riconosciuto e restava metà in italiano («No radio recognised after 175
         // attempts (0 s). La radio non ha risposto a nessun protocollo.»:
-        // segnalazione di K4EET, 30/11/2026)
+        // segnalazione di un utente, 30/11/2026)
         const restBlank = parts.slice(i + 1).every((x, k) => k % 2 === 0 || !/\S/.test(x));
         if (i > 0 && restBlank && /\s$/.test(parts[i])) re += reEsc(parts[i].replace(/\s+$/, '')) + ' ?';
         else re += reEsc(parts[i]);
@@ -148,7 +148,7 @@ const I18N = {
     // 4.48: simbolo davanti («❌ Identificazione: …», «📻 Scrivi nella radio — …») e
     // percentuale in coda («Lettura… 90%»): si traduce il testo senza di loro. Prima
     // restavano metà in italiano («Type nella radios», «Identificazione: the radio
-    // does not answer», «Lettura… 90%»: segnalazioni di VA7XHB e K4EET, 11/2026)
+    // does not answer», «Lettura… 90%»: segnalazioni di due utenti, 11/2026)
     if (res === undefined) {
       const m = /^((?:[\p{Extended_Pictographic}\p{So}\uFE0F\u200D]+\s)+)(.*\p{L}.*)$/su.exec(n);
       // non se un testo con parti variabili comincia già con quel simbolo

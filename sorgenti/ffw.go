@@ -81,6 +81,9 @@ type ffwFile struct {
 	Build, Version, Kind string
 	BTF                  []byte
 	Parts                []ffwPart
+	// 4.63: file senza la firma dell'autore di Ferrite (firmware derivati come
+	// Hiram, che pubblica il suo .ffw senza firma, o compilazioni proprie)
+	Unsigned bool
 }
 
 type ffwManifest struct {
@@ -231,12 +234,14 @@ func ffwParse(data []byte, pubKey string) (*ffwFile, error) {
 	if m.Format != ffwFormat {
 		return nil, fmt.Errorf("file di aggiornamento di un formato più nuovo, che questa versione del programma non conosce (%s)", m.Format)
 	}
-	sig, ok := ent["manifest.minisig"]
-	if !ok {
-		return nil, fmt.Errorf("il file di aggiornamento non è firmato dall'autore: non si usa")
-	}
-	if err := ffwVerifySig(pubKey, mb, sig); err != nil {
-		return nil, err
+	// 4.63: un file senza firma si accetta come firmware derivato, con un avviso
+	// e gli stessi controlli (impronte, zone della memoria); una firma presente
+	// ma non valida resta un rifiuto
+	sig, signed := ent["manifest.minisig"]
+	if signed {
+		if err := ffwVerifySig(pubKey, mb, sig); err != nil {
+			return nil, err
+		}
 	}
 	if m.Model != ffwModel {
 		return nil, fmt.Errorf("il file di aggiornamento è per un'altra radio (%s)", ferText([]byte(m.Model)))
@@ -244,7 +249,7 @@ func ffwParse(data []byte, pubKey string) (*ffwFile, error) {
 	if m.Layout != ffwLayout {
 		return nil, fmt.Errorf("il file di aggiornamento chiede una disposizione della memoria che questa versione del programma non conosce (%d)", m.Layout)
 	}
-	out := &ffwFile{Build: ferText([]byte(m.Build)), Version: ferText([]byte(m.Version)), Kind: ferText([]byte(m.Kind))}
+	out := &ffwFile{Build: ferText([]byte(m.Build)), Version: ferText([]byte(m.Version)), Kind: ferText([]byte(m.Kind)), Unsigned: !signed}
 	seen := map[string]bool{}
 	for _, f := range m.Files {
 		b, ok := ent[f.File]
@@ -321,13 +326,18 @@ func ffwDescribe(info *fwInfo, f *ffwFile) {
 	if info.Version == "" {
 		info.Version = f.Version
 	}
-	add("ok", "File di aggiornamento di Ferrite controllato per intero: firma dell'autore valida, impronte SHA-256 di tutti i file uguali a quelle del manifesto")
+	if f.Unsigned {
+		info.Known = fmt.Sprintf("RT-950 Pro, firmware derivato da Ferrite e senza firma (per esempio Hiram), base %s (%s), dal file di aggiornamento .ffw", f.Version, f.Build)
+		add("ok", "File di aggiornamento controllato: impronte SHA-256 di tutti i file uguali a quelle del manifesto")
+		add("warn", "Il file non ha la firma dell'autore di Ferrite: è un firmware derivato (per esempio Hiram) o compilato in proprio, e il programma non può verificare chi l'ha fatto. Usalo solo se l'hai scaricato dal sito del suo autore")
+	} else {
+		add("ok", "File di aggiornamento di Ferrite controllato per intero: firma dell'autore valida, impronte SHA-256 di tutti i file uguali a quelle del manifesto")
+	}
 	add("warn", "Ferrite non è il firmware di Radtel: al primo avvio cancella canali e impostazioni del firmware di Radtel (la taratura di fabbrica resta). Prima di caricarlo fai la «Copia intera della memoria (4 MiB)» da questa finestra: senza quella copia non si torna al firmware di Radtel")
 	add("warn", "Solo per la Radtel RT-950 Pro: l'autore non lo ha fatto per la Bajeton BJ-9000 né per la RT-950 senza «Pro»")
 	if len(f.Parts) > 0 {
 		// 4.62: dopo le prove dal vero del 15/12/2026 le parti e il ritorno da Ferrite si fanno da questa finestra
 		add("warn", "Il firmware si carica con «Avvia aggiornamento»; le %d parti della memoria esterna (testi, logo, caratteri) si scrivono dopo, quando Ferrite è partito, con il pulsante «Ferrite: scrivi le parti del file .ffw…» del passo 2. Senza le parti Ferrite funziona con i testi di riserva", len(f.Parts))
-		add("warn", "Per tornare da Ferrite al firmware di Radtel usa «Sostituisci» dalla scheda «RT-950 Pro (firmware Ferrite)»: la procedura guidata ripristina la copia intera della memoria e ripulisce anche la pagina del microcontrollore che Ferrite può aver occupato")
 	}
 	info.FfwParts = len(f.Parts)
 	info.Warnings, info.Typed = true, true

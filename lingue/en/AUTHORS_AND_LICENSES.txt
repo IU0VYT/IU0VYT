@@ -311,11 +311,17 @@ it as an «unofficial build» and handles the channels only. The original firmwa
 Radtel's (https://www.radtels.com) and is not included. Independent program, not
 affiliated with nicsure, Ferrite, Hiram or Radtel.
 
-QUANSHENG BOOTLOADER: K5TOOL (4.62): K5TOOL by qrp73 (https://github.com/qrp73/K5TOOL,
-GNU GPL v3) was consulted as documentation of the Quansheng UV-K5 bootloaders. One fact
-comes from it: a radio with a series 5 bootloader announces itself with packet 0x057A;
-the program recognises it and stops with a message. That bootloader's encrypted transfer
-and its keys are not included. No K5TOOL code is included.
+QUANSHENG BOOTLOADER: K5TOOL (4.62, 4.63): The series 5 bootloader of the Quansheng
+UV-K5 (announcement 0x057A, blocks encrypted with AES-128-CBC) is written from scratch
+in Go following the protocol published by K5TOOL by qrp73
+(https://github.com/qrp73/K5TOOL, GNU GPL v3, the same licence as this program). Key /
+vector pair number 0 of the bootloader, the only one needed, also comes from K5TOOL. No
+K5TOOL file is included.
+
+FIRMWARE DERIVED FROM FERRITE (4.63): For unofficial firmware derived from Ferrite, such
+as Hiram, from 4.63 the program also handles the settings shared with Ferrite and
+accepts their unsigned .ffw file, with a warning. The positions are facts taken from the
+public sources; no Hiram code or file is included.
 
 OPENGD77 AND OTHER UV-K5 FIRMWARES (4.16): OpenGD77 is by Roger Clark VK3KYY and others;
 link and memory layout come from the free program qdmr by Hannes Matuschek DM3MAT (GNU

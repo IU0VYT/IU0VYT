@@ -344,7 +344,6 @@ e37cc617	selepas menulis, baca semula radio dan semak saluran
 26783d96	Bersama saluran, tetapan umum yang terkandung dalam fail terbuka turut ditulis{0}. Untuk mengekalkannya tanpa perubahan, baca radio dahulu (atau buka fail yang disimpan daripadanya) dan kemudian edit saluran.
 a92f9ab2	(menu, zon, kekunci…)
 97387fd5	(menu, VFO, DTMF…)
-3d2d5155	Protokol pemacu CHIRP untuk radio ini, disemak bait demi bait dengan CHIRP pada radio simulasi.
 24374c05	Majukan dan tulis
 680facac	Semakan pemacu hanya tersedia pada Windows.
 33d3f4f2	Radio tidak ditemui: sambungkan dengan kabel USB dan hidupkannya, kemudian tekan Muat semula.
@@ -472,7 +471,6 @@ fbab5094	, pemuat «Baofeng Bootloader Pro», platform H802). Baofeng menerbitka
 aeede3d5	(fail .Firmware) dengan pemuat masing-masing.
 685545a9	5RH Pro / K67 Pro
 ac1fc04d	«BF_5RH»): radio mesti berada dalam mod kemas kini; ia mengisytiharkan elektroniknya (V1 atau V2) dan, jika fail itu untuk yang satu lagi, kemas kini tidak bermula.
-d4e6c015	Protokolnya ialah protokol program asal pengeluar, dibandingkan bait demi bait dengan kod mereka pada radio simulasi.
 dd3df312	Kemas kini perisian tegar Quansheng
 f5304994	UV-K5, UV-K5(8), UV-K6, UV-5R Plus
 2737fb07	daripada Quansheng): matikan radio, hidupkan semula sambil menekan PTT (lampu suluh menyala, skrin padam) dan mulakan kemas kini. Jika perisian tegar bukan untuk jenis pemuat radio itu, radio tidak disentuh.
@@ -541,7 +539,6 @@ c36e402b	«📻 Majukan ke radio» menulis pengulang yang ditanda (atau, jika ti
 c6d292c0	Sebelum menulis, program menyemak bahawa pengulang serasi dengan radio yang dipilih: frekuensi dalam julat radio, tiada pengulang amatur pada peranti PMR446 / tanpa lesen atau GMRS, tiada pengulang digital sahaja (DMR, C4FM, D-Star, NXDN) pada radio analog sahaja (pada radio DMR, pengulang DMR sahaja menjadi saluran DMR). Jika ada yang tidak kena, amaran muncul: anda boleh membatalkan, memilih radio lain atau, jika sebahagian pengulang serasi, menghantar bahagian itu sahaja. Radio yang dijual sebagai PMR446 / tanpa lesen atau GMRS yang juga menerima frekuensi amatur (julat pemacu diambil daripada program pengeluar) mendapat amaran kuning dan bukannya sekatan: anda masih boleh menulis pengulang, sama ada dengan «Majukan ke radio» atau dari tab radio. Patuhi peraturan: di Itali, memancar pada frekuensi amatur memerlukan lesen dan peranti PMR446 yang diluluskan tidak boleh diubah suai.
 96949b1e	Saluran digital (DMR pada DM-32UV, digital tersulit pada radio PMR siri D): lajur «Mod»; subton hanya terpakai pada saluran analog dan saluran digital tidak disalin ke radio analog sahaja.
 9d362095	Arkib disimpan sendiri di:
-6111070f	IU0VYT Flash, versi {0} (semakan kemas kini dalam tab «ℹ Maklumat»; lesen GNU GPL v3 atau lebih baharu) · format fail dan protokol kabel dibina semula daripada program asal pengeluar dan disemak dengan radio simulasi: sentiasa simpan salinan sandaran.
 41cb87c4	Excel (.xlsx)
 6e8a5ae2	Excel 97-2003 (.xls)
 9b300327	CSV untuk Excel (pemisah ;)
@@ -585,40 +582,22 @@ a22201e5	Radtel RT-890
 798a0a43	Baofeng DM-1701 / Retevis RT84
 e2b5d970	Baofeng RD-5R / DM-1801
 456cf04b	Radtel RT-910 / RT-900 dan Bajeton BJ-7700 tanpa Bluetooth
-487e0d71	protokol program asal «BinTe ANC Bootloader» V1.1
-4e184046	protokol program asal «BF Upgrade Tool for TFT 330L Series» (KDH Bootloader V1.0)
-6558cb0c	protokol program kemas kini asal 5RH Pro (Radio.exe)
-6572ea09	protokol program asal «Baofeng Bootloader Pro» (untuk radio Radtel «JJCC Bootloader Pro», program yang sama dengan platform JJCC)
-3812da4f	protokol program asal «BJ9000_EnUPDATE» (BJ9000_UPDATE_V02)
-659a5179	protokol program asal UV-9G «Bootloader_BaudRate38400»
-431b4f17	protokol program asal «Radtel Bootload Tools» (pemuat KDH V1.0, salam «PROGRAMBT80U»)
-06d232d2	protokol pemuat UV-K5 yang didokumenkan oleh program bebas k5prog dan uvtools, ditulis semula dari awal
-34740069	protokol program asal Retevis «RA89-update-software» («TH8600-UpDAta Soft» 2.3)
-2f5f3ba9	protokol program asal Retevis «RT85 10W_5W_UpData» («TH8600-UpDAta Soft» 2.1)
-6aac3eba	protokol program asal TIDRADIO «H8_IAP» dan «RT730 Update tool» Radtel (didokumenkan oleh nicsure, TD-H3-Engineering), ditulis semula dari awal
-d478bf4c	protokol pemuat RT-890 yang didokumenkan oleh program bebas «rt_890_flasher» oleh JuantAldea, ditulis semula dari awal
-fc07903e	protokol pemuat DFU DM-1701 yang digunakan oleh program bebas «radio_tool» (diuji oleh projek itu pada radio sebenar), ditulis semula dari awal
-9aaa9b60	protokol pemuat keluarga GD-77 yang digunakan oleh «FirmwareLoader» OpenGD77 dan oleh radio_tool, ditulis semula dari awal
 3f8058b0	radio dimatikan: tekan dan tahan
 9e557939	(dua kekunci di bawah PTT; pada Radtel RT-470 / RT-495 / RT-630,
 ed479a5e	kekunci sisi 2 dan 3
 fe832c0d	) dan hidupkannya; penunjuk bertukar hijau. Ini prosedur yang ditunjukkan oleh Baofeng untuk UV-25 Plus dan oleh Radtel (untuk radio lain ikut arahan yang dibekalkan bersama perisian tegar)
 2df7db8e	radio yang dihidupkan dimasukkan ke dalam pemuat oleh program (butang «自动升级»); mula-mula 9600 baud, kemudian 115200
-d28d1ae0	Kelajuan seperti dalam program asal: 9600 baud untuk permintaan, 115200 untuk perisian tegar.
 6ff9339b	radio dimatikan: tekan dan tahan
 5a799a04	kekunci sisi 3 dan 4
 bbb187b4	dan hidupkannya; skrin «Update» muncul (butang «Flashing Mode»)
 4494ccc2	radio yang dihidupkan dimasukkan ke dalam pemuat oleh program (butang «Upgrade Mode»)
-c909e539	Kelajuan tetap 115200 baud, seperti dalam program asal. Radio menyemak bahawa perisian tegar adalah untuk modelnya sebelum memadam memori.
 40fa01e4	kekunci 12 dan 13
 1d33e7b8	dan hidupkannya; lampu suluh menyala. Ini prosedur yang ditunjukkan oleh Baofeng
 c33f8c64	radio yang dihidupkan dimasukkan ke dalam pemuat oleh program (mula-mula 9600 baud, kemudian 38400)
-b3bc201b	Kelajuan seperti dalam program asal: 38400 baud untuk perisian tegar.
 e4e88b7c	dua kekunci sisi
 e87039fd	(di bawah PTT) dan hidupkannya: paparan menunjukkan «UPDATE» (butang «Update» dengan tulisan hitam dalam program asal).
 ffbb203c	Menurut Radtel, jika radio tidak dimulakan semula selepas kemas kini: ulangi dengan cara ini; jika masih tidak berjaya, tanggalkan bateri selama 10 minit dan cuba lagi
 15325734	radio yang dihidupkan dimasukkan ke dalam pemuat oleh program (butang «Update» dengan tulisan merah); mula-mula 57600 baud, kemudian 115200
-5a90cbfa	Kelajuan seperti dalam program asal: 57600 baud untuk permintaan, 115200 untuk perisian tegar. Pemuat tidak menyemak model: pengesahan bertulis diperlukan.
 dd2bc867	radio ini
 f9ac41b1	https://… (juga pautan Google Drive atau Dropbox)
 ada9c3e2	Cari port semula
@@ -627,28 +606,13 @@ ada9c3e2	Cari port semula
 1b7da3ca	📂 Fail pada PC…
 3c267576	atau dari Internet:
 162bf790	🌐 Muat turun
-39b7a18f	Perisian tegar yang dikenali:
-fd8a2e4d	bagi Bajeton BJ-8300, BJ-7800 dan BJ-7700 dengan Bluetooth (cth. BJ8300_V0.12_20251112.anc, BJ7700PRO_V0.06_251124.anc),
-deb2d495	bagi Bajeton BJ-9000 (BJ9000_V0.27_260313.Firmware),
-b34c60a4	bagi Baofeng UV-5RM/UV-5RH (cth. 5RH_BK_V0.14_231123.BF),
-05493114	bagi Baofeng 5RH Pro (cth. BF_5RH_501_v2_0_9.dat),
-6cf05aec	bagi UV-25 Plus (UV25Pro_NRF_401+_V0.23_250522.kdhx) dan Radtel RT-470 / RT-495 / RT-630,
-ecd9a153	bagi UV-9G (T52GMRS_M8_V02_231004.kdh)
-371f08fb	bagi Quansheng UV-K5, UV-K5(8), UV-K6, UV-5R Plus dan UV-K5 V3 serta Retevis RA79 (cth. k5_v2.01.26_publish.bin, RA79 V3.bin),
-129b146d	bagi Retevis RA89 (Eng_RA89_Upadat_20250524_B91.38.bin),
-bb031a0f	bagi Retevis RT85 (RT85-Firmware-V1.53.hex)
-7e344dfb	bagi TIDRADIO TD-H3 / TD-H8 dan Radtel RT-730 (cth. 730Step improvement.BIN) dan
-9b52ec73	bagi Radtel RT-910 dan RT-900 serta Bajeton BJ-7700 tanpa Bluetooth (cth. RT910_H1.00G_V0.11_260305.BTU). Ia juga boleh berada di dalam arkib
-01cdac06	, malah satu di dalam yang lain.
 5675f954	Radio
 4f32c0ec	Pilih fail perisian tegar dahulu: pilihan bergantung pada radio yang dimaksudkan.
 2ff01ba1	Status radio
 d3ee40ff	Berfungsi seperti biasa
 ff7f6c0e	— ia dikenal pasti dan dimasukkan ke mod kemas kini
-db1fd0e6	(butang «Update» dalam program asal)
 efcaf2b9	Tidak dapat dihidupkan
 3f1515ff	atau kemas kini sebelum ini terganggu — mod pemulihan
-69722997	(butang «Click Here If Your Radio Can't Work»)
 a0753d3c	Pengenalpastian
 3019ae13	🔍 Kenal pasti radio
 4fe79b1a	radio tetap dikenal pasti apabila kemas kini bermula
@@ -664,18 +628,15 @@ e8909194	Tekan «Mulakan kemas kini».
 aff23bd0	kelajuan pemindahan data
 6889851f	Dihidupkan seperti biasa
 923863a4	— program memasukkannya ke dalam pemuat
-27a21f9c	(butang «自动升级», kemas kini automatik)
 4e89a2d2	Sudah dalam pemuat
 e987c8d8	: dimatikan dan dihidupkan semula sambil menekan
 9c2b6b8f	PTT
 ef82c9db	(skrin padam) — juga untuk radio yang tidak dapat dihidupkan
-0f3c65d4	(butang «手动升级», kemas kini manual)
 b1ebd1c8	baca radio dahulu dan simpan salinan saluran (.img) sebagai
 46015f4d	Mod manual.
 d2e86ebf	Matikan radio dan sambungkan kabel.
 ac09147a	Hidupkan semula sambil menekan
 412af2aa	: skrin kekal padam (prosedur UV-5RM/5RH; untuk radio lain ikut arahan yang dibekalkan bersama perisian tegar).
-2e8a9db8	Kelajuan tetap 115200 baud, seperti dalam program asal.
 6a6966c0	Masukkan radio ke mod kemas kini
 2ca29501	seperti yang ditunjukkan oleh pengeluar (biasanya: radio dimatikan, hidupkan sambil menekan kekunci sisi dan PTT; skrin kekal padam), sambungkan kabel dan kemudian tekan «Mulakan kemas kini». Radio mengisytiharkan elektroniknya (V1 atau V2): jika tidak sama dengan perisian tegar yang dipilih, kemas kini tidak bermula.
 1c9be808	115200 baud (lalai)
@@ -691,8 +652,6 @@ ddb6b46a	Hidupkan semula
 0286d1c5	sambil menekan PTT
 bdcee342	: lampu suluh menyala dan skrin kekal padam.
 1b8319f9	Tekan «Mulakan kemas kini» (program menunggu radio selama 30 saat).
-46bd6b4c	Sebelum menulis, program menyemak bahawa pemuat adalah daripada jenis perisian tegar itu (2 = UV-K5, 3 = UV-K5(8)/UV-K6, 4 = UV-5R Plus, 7 = UV-K5 V3 / UV-K1 / Retevis RA79 V3, dengan versi utama pemuat yang sama, cth. 7.00): jika tidak, radio tidak disentuh. Saluran, tetapan dan penentukuran tidak dipadam.
-7051753c	Kelajuan tetap 38400 baud. Pemuat 7.x (4.4): protokol seperti yang diterbitkan oleh quansheng_toolkit dan Multi-UVTools, ditulis semula dari awal dan diuji dengan radio simulasi.
 5768718d	Masukkan radio ke mod kemas kini
 219c6360	seperti yang ditunjukkan oleh Retevis (radio dimatikan, dihidupkan sambil menekan kekunci yang ditunjukkan: penunjuk bertukar hijau), sambungkan kabel dan tekan «Mulakan kemas kini». Fail ini disulitkan dan radio tidak menyemak model: sebab itulah model mesti ditaip.
 375df8bd	Jika penghantaran terganggu, jangan hidupkan radio seperti biasa
@@ -709,24 +668,20 @@ f58aa906	Fail ini disulitkan dan radio tidak menyemak model: sebab itulah model 
 c1e47d4d	Kuasa RT85
 b3523f40	— pilih —
 e5cfd461	seperti dalam program Retevis («5W» / «10W»): radio hanya bertindak balas kepada pilihan yang betul, jika tidak ia tidak disentuh. RT85 yang diterangkan di laman web Retevis ialah yang 5 W (seperti TYT TH-UV88).
-0e91705e	Kelajuan 57600 baud, blok 128 bait disahkan oleh radio satu demi satu, seperti dalam program Retevis (dibandingkan bait demi bait dengan kodnya).
 6940df89	(prosedur TIDRADIO dan Radtel):
 2446cb1c	Sambungkan kabel pengaturcaraan ke radio yang dimatikan.
 dc2e3291	Tekan «Mulakan kemas kini»: program menunggu radio selama 60 saat.
 a15f565a	Hidupkan radio
 2b821166	: penghantaran bermula dengan sendirinya.
 926a4c14	Pemuat tidak menyemak model perisian tegar (TD-H3, TD-H8 dan RT-730 mempunyai fail berbeza): sebab itulah model mesti ditaip. Jika penghantaran terganggu, radio kekal dalam pemuat: hidupkan semula sambil menekan PTT dan ulangi kemas kini.
-e1a53f31	Kelajuan tetap 115200 baud, blok 32 bait disahkan oleh radio satu demi satu.
 6084120e	sambil menekan dua kekunci sisi
 4c6aec7c	(skrin kekal padam).
 01331fd8	Tekan «Mulakan kemas kini» (program menunggu radio selama 60 saat).
 4138fd54	Pemuat tidak menyemak model perisian tegar: sebab itulah model mesti ditaip. Papan PCB 2.0 dan PCB 2.1 (RT-890 II) menggunakan perisian tegar berbeza. Jika penghantaran terganggu, radio kekal dalam pemuat: hidupkan semula sambil menekan dua kekunci sisi dan ulangi kemas kini. Selepas perisian tegar bebas (M7OCM), saluran diurus dengan tab «Radtel RT-890 (perisian tegar M7OCM)».
-f730fa1c	Kelajuan tetap 115200 baud: pemadaman memori program, kemudian blok 128 bait disahkan oleh radio satu demi satu.
 b022403f	PTT dan kekunci di atas PTT
 a35bd14f	dan hidupkannya (penunjuk berkelip, skrin kekal padam).
 de9a9430	Sambungkan kabel pengaturcaraan USB (pemacu USB DM-1701 diperlukan, seperti untuk saluran).
 2496a744	Hanya memori program ditulis: pemuat radio kekal utuh, jadi jika penghantaran terganggu, cukup hidupkan semula radio dalam pemuat dan ulangi kemas kini. Bahagian fail untuk memori SPI (fon, imej) tidak ditulis.
-f8ce2013	Sambungan USB DFU (STMicroelectronics 0483:DF11): sektor dipadam sebelum penulisan, blok 1024 bait.
 7f673eee	Masukkan radio ke mod kemas kini
 9b2be364	(skrin kekal padam, penunjuk menyala atau berkelip):
 42322b88	: radio dimatikan, tekan dan tahan
@@ -738,7 +693,6 @@ f7c7e160	: radio dimatikan, tekan dan tahan
 94a4e4f0	dua kekunci kecil di bawah PTT
 24a4c290	dan hidupkannya.
 2aef4903	Kemudian sambungkan kabel USB (tiada pemacu perlu dipasang: ia peranti HID) dan tekan «Mulakan kemas kini». Radio menyemak kunci model sebelum memadam memori. Jika penghantaran terganggu, radio kekal dalam pemuat: ulangi kemas kini.
-8a1443b1	Sambungan USB HID (15A2:0073): blok 32 bait dengan hasil tambah semak pada setiap KB, disahkan oleh radio.
 e541aeb6	Pengesahan
 2dea72b0	Saya telah membaca laporan tentang perisian tegar ini
 619c7fdd	dan saya tetap mahu menggunakannya
@@ -750,17 +704,9 @@ e541aeb6	Pengesahan
 6500494a	pengesahan diperlukan apabila program tidak dapat menyemak model radio
 cf01719a	⚠ Semasa kemas kini
 4a6a4dc0	jangan matikan radio dan jangan cabut kabel
-0d7f0db1	; gunakan bateri yang dicas penuh. Pengeluar tidak mendokumenkan prosedur ini: protokolnya ialah
-a4b1cd9b	protokol program asal pengeluar
-c09e63c9	, diperoleh daripada kodnya
-d4cac513	dan disemak dengan radio simulasi.
 35287403	⬆ Mulakan kemas kini
 cc7581d4	USB (HID) — RD-5R / DM-1801
 e419a5de	USB (DFU) — DM-1701
-395127b7	Kelajuan 57600 baud, blok
-1e8fd6eb	64 bait (4 baris fail .hex dengan hasil tambah semaknya)
-a1099408	128 bait
-981a9c7f	disahkan oleh radio satu demi satu, seperti dalam program Retevis (dibandingkan bait demi bait dengan kodnya).
 93904792	Saya mengesahkan bahawa radio yang disambungkan ialah {0}{1}: pemuatnya tidak menyemak perisian tegar yang diterimanya.
 1ba98b2d	Saya mengesahkan bahawa radio yang disambungkan ialah {0}{1} dan perisian tegar ini adalah yang betul.
 cef41a78	dengan cip radio
@@ -6397,7 +6343,6 @@ e9b98dce	Radtel RT-950 Pro (perisian tegar Ferrite)
 ea350271	Radtel_RT-950_Pro_copia_intera_{0}.950spi
 14f6e185	Fail: {0}
 08de0a78	Radtel RT-950 Pro: salinan penuh memori.
-16e07b6e	Menyimpan seluruh memori radio (4 MiB) ke dalam fail, termasuk penentukuran: ia diperlukan untuk kembali kepada perisian tegar Radtel selepas mencuba perisian tegar bukan asal. Tiada apa-apa ditulis ke radio.
 82ff2292	💾 Salinan penuh memori (4 MiB)…
 394ea44d	Salinan selesai
 849f09f4	Salinan penuh memori disimpan.
@@ -6532,7 +6477,6 @@ b95ea68f	kunci pengesahan tandatangan tidak sah
 7be2c120	tandatangan tidak sepadan dengan kandungan: fail diubah suai atau rosak
 448207a2	fail kemas kini tidak sah ({0})
 7d241032	fail kemas kini dalam format lebih baharu yang tidak dikenali oleh versi program ini ({0})
-21c69776	fail kemas kini tidak ditandatangani oleh pengarang: ia tidak digunakan
 d29a5148	fail kemas kini adalah untuk radio lain ({0})
 4cb7a9fd	fail kemas kini meminta susun atur memori yang tidak dikenali oleh versi program ini ({0})
 ab3b56f6	fail kemas kini rosak: hasil tambah semak «{0}» tidak sepadan
@@ -6855,7 +6799,6 @@ cbaff3b1	Radtel RT-950 Pro — kad dengan {0}.
 8482c71f	— muatkan versi lebih baharu bagi perisian tegar yang sama ({0})
 050fec9f	— masukkan perisian tegar lain ke dalam radio:
 09e41241	Pada langkah 1 pilih {0}. Saluran dan tetapan kekal dalam kad ini.
-0b885489	Pada langkah 1 pilih {0}. Selepas penggantian, saluran dan tetapan diurus dari kad «{1}», bukan lagi dari kad ini. Sebelum menggantikan perisian tegar, elok simpan salinan penuh memori (pada langkah 2).
 c7802fcb	Radio kini mempunyai {0}: untuk saluran dan tetapan gunakan kad «{1}».
 85331f2d	mengemas kini perisian tegar kad ini atau menggantikannya dengan yang lain (asal Radtel, nicFW950, Ferrite)
 a3aa945a	alamat memberi respons, tetapi senarai tidak mengandungi pengulang yang boleh diimport
@@ -6889,27 +6832,15 @@ fdf1f4e4	Weierwei VEV-V8 Plus
 36eecd9e	Weierwei VEV-V6
 100e2fb1	DONE
 59e1e98d	FEIJIE
-fb073b3f	Simpan saluran dan tetapan: tutup tetingkap ini, baca radio dari tab ini dan simpan failnya. Saluran dan tetapan tidak dibawa dari satu perisian tegar ke perisian tegar yang lain: selepas penggantian, ia ditulis semula dari tab perisian tegar baharu.
-21bcc850	Disyorkan: simpan juga salinan penuh memori dengan butang di bawah, pada langkah 2, dan simpan failnya. Ia berguna bagi sesiapa yang mahu mengembalikan radio tepat seperti keadaannya sekarang. Tandakan baris ini walaupun anda memilih untuk meneruskan tanpanya.
-d548fc27	Simpan salinan penuh memori dengan butang di bawah, pada langkah 2, dan simpan fail itu: pada permulaan pertama Ferrite memadam saluran dan tetapan perisian tegar sebelumnya, dan salinan ini diperlukan untuk berpatah balik.
-28acf895	Dapatkan dan simpan fail .BTF perisian tegar asal Radtel untuk radio ini: ia diperlukan untuk kembali semula dan untuk membetulkan pemuatan yang tidak berjaya.
 905dfd1c	Jika radio telah menerima kemas kini perisian tegar asal daripada telefon yang belum selesai, selesaikan dahulu: jika tidak, apabila dihidupkan semula ia akan ditulis di atas Ferrite.
-26a32e45	Bateri dicas dan kabel dipasang kemas. Jika pemuatan terganggu, radio tidak rosak: letakkannya semula dalam mod kemas kini dan ulang.
 70265377	Jika pada akhirnya radio tidak dimulakan semula dengan sendirinya, matikan dan hidupkannya semula.
 d96c5821	Pada permulaan pertama nicFW950 lakukan tetapan semula kilangnya: dengan radio dimatikan, hidupkannya sambil menahan kekunci sisi paling bawah dan tunggu mesej selesai, kemudian matikan dan hidupkan semula.
-4e725a8f	nicFW950 tidak menggunakan penentukuran kilang Radtel, yang kekal dalam radio tanpa disentuh: kuasa dan penentukuran dilaraskan dari menunya, seperti yang diterangkan dalam dokumentasi pengarang.
-6f10ba7f	Perisian tegar asal bermula semula dengan data yang ditinggalkan oleh nicFW950 dalam memori: jika saluran atau menu kelihatan salah, lakukan tetapan semula kilang dari menu radio. Untuk kembali tepat kepada keadaan kilang, pengarang nicFW950 menyatakan supaya salinan penuh memori dipulihkan sebelum memuatkan perisian tegar asal.
-251608f6	Buka tab perisian tegar baharu, baca radio dan tulis semula saluran yang disimpan pada langkah pertama: dengan «Tukar» ia dibawa dari satu tab ke tab yang lain.
 db9cd04f	Dari tab ini Ferrite hanya boleh dikemas kini: untuk kembali kepada perisian tegar Radtel atau beralih kepada nicFW950, salinan penuh memori perlu dipulihkan, dan program ini belum melakukannya dengan cara yang terbukti. Untuk itu gunakan fungsi «Back to stock» dalam program Ferrite Console pengarangnya.
 19f61a68	Peralihan kepada Ferrite tidak ditawarkan dari sini: ia memerlukan fungsi yang masih dalam percubaan, yang hanya ada dalam versi ujian program ini. Untuk memasang Ferrite gunakan program Ferrite Console pengarangnya.
 ce7db99d	Fail ini ialah {0}.
 5cad3102	Prosedur berpandu: sebelum memuatkan perisian tegar baharu
 3c5d710c	Selepas pemuatan
 c7c35726	Langkah seterusnya
-ade3d8fb	Salinan penuh memori yang dibuat SEBELUM memasang Ferrite diperlukan: tunjukkan kepada program dengan «Guna salinan yang sudah ada…» di bawah, pada langkah 2. Tanpa salinan itu tiada jalan kembali dari sini.
-5e257e9b	Muatan pertama: letakkan radio dalam mod kemas kini, pada langkah 1 pilih perisian tegar servis «Backup & Restore» (rt950pro_flash_backup_restore.btf) dan muatkannya dengan butang mula.
-06aef7b1	Semasa perisian tegar servis berjalan, tekan «Pulihkan salinan penuh memori…» dan pilih salinan itu: program memeriksa bahawa ia milik radio ini dan mengembalikan memori seperti asal.
-f43e1ec9	Muatan kedua: letakkan semula radio dalam mod kemas kini, pada langkah 1 pilih perisian tegar tujuan dan mulakan. Fail perisian tegar asal dipanjangkan oleh program untuk membersihkan satu halaman yang mungkin digunakan oleh Ferrite.
 a8e43eb3	Tiada salinan penuh yang disemak oleh program: buat salinan penuh atau tunjukkan salinan yang anda sudah ada.
 32c7f229	Salinan penuh yang didaftarkan tidak lagi sah: buat semula atau tunjukkan yang lain.
 00541b30	Dalam salinan penuh ada kemas kini perisian tegar asal yang tertangguh: selesaikan dahulu dengan perisian tegar asal, kemudian buat semula salinan. Peralihan ke Ferrite tidak akan bermula.
@@ -6939,16 +6870,9 @@ f3afd6c8	Salinan tidak didaftarkan: {0}
 3407668a	Salinan penuh memori yang didaftarkan tidak lagi sah ({0}): buat semula atau tunjukkan yang lain.
 84a09903	Dalam salinan penuh ada kemas kini perisian tegar asal yang tertangguh: apabila dihidupkan semula, pemuat but akan menulisnya di atas Ferrite. Selesaikan dahulu kemas kini itu dengan perisian tegar asal, kemudian buat semula salinan penuh.
 7adb2fad	Sebelum memuatkan perisian tegar ini, salinan penuh memori mesti dipulihkan: muatkan perisian tegar servis «Backup & Restore», gunakan «Pulihkan salinan penuh memori» dan kemudian kembali ke sini (dalam masa 24 jam).
-aa88f77b	Salinan penuh dibuat dengan perisian tegar servis «Backup & Restore»: masukkannya ke dalam radio seperti yang diterangkan dalam kotak «Perisian tegar servis» di bawah, buat salinan dengan butang langkah 2, kemudian letakkan semula radio dalam mod kemas kini dan teruskan dari sini.
-350ffb85	Perisian tegar servis «Backup & Restore»: bila diperlukan dan cara menggunakannya
-dc47003c	Salinan penuh memori dan pemulihannya tidak boleh dibuat dengan perisian tegar biasa radio (asal, nicFW950 atau Ferrite): perisian tegar servis «Backup & Restore» oleh nicsure diperlukan, fail rt950pro_flash_backup_restore.btf. Ia dimuatkan seperti mana-mana perisian tegar dan kekal dalam radio sehingga anda memuatkan yang lain.
-82a99d6e	Letakkan radio dalam mod kemas kini, pada langkah 1 pilih fail perisian tegar servis dan tekan «Mulakan kemas kini». Ini boleh dibuat dari mana-mana tab RT-950 Pro, apa pun pilihan antara «Kemas kini» dan «Ganti»: program mengenalinya sendiri.
 aba9fc70	Apabila skrin radio memaparkan «BACKUP & RESTORE», gunakan butang langkah 2: «Salinan penuh memori» atau «Pulihkan salinan penuh memori».
-34d0235c	Perisian tegar servis tidak melakukan perkara lain: pada akhirnya letakkan semula radio dalam mod kemas kini dan muatkan perisian tegar yang anda mahu gunakan.
 e4e40eae	Untuk salinan penuh dan pemulihan, radio mesti menjalankan perisian tegar servis «Backup & Restore» (skrin memaparkan «BACKUP & RESTORE»): dengan perisian tegar biasa radio tidak menjawab.
 f7473e8a	Muat turun perisian tegar servis di sini
-16e3ff90	Tempat memuat turun perisian tegar: sentiasa pastikan anda mempunyai versi terkini
-3f67579f	Pautan dibuka dalam pelayar dan membawa ke halaman pengarang. Muat turun fail, kemudian pilihnya pada langkah 1 dengan «Fail pada PC…».
 c94db28a	halaman muat turun Radtel, item «Radtel RT-950 PRO Upgrading firmware» (fail .BTF dalam zip)
 655e84d5	halaman nicsure di Patreon, koleksi «nicFW RT-950 Pro Releases» (fail .btf)
 7af367be	laman pengarang, dengan fail kemas kini .ffw
@@ -6964,17 +6888,12 @@ f7fddde6	Tiada pengesahan penyimpanan: ini biasa dengan perisian tegar servis, y
 27206f20	radio tidak menjawab arahan perisian tegar servis. Untuk salinan penuh dan pemulihan, radio mesti menjalankan perisian tegar servis «Backup & Restore» (fail rt950pro_flash_backup_restore.btf): letakkan radio dalam mod kemas kini, muatkannya dari langkah 1 tetingkap ini, tunggu sehingga «BACKUP & RESTORE» muncul pada skrin dan cuba lagi. Jika perisian tegar servis sudah berjalan, periksa kabel dan port
 b8be417f	USB-SERIAL CH340 (COM17) - RT-950 Pro simulasi dengan perisian tegar servis
 0432216d	Apabila Ferrite telah bermula, tulis bahagian fail .ffw dengan butang «Ferrite: tulis bahagian fail .ffw…» pada langkah 2.
-35e1b4e2	Prosedur ini telah dicuba pada radio sebenar pada Disember 2026, pada Radtel RT-950 Pro (perisian tegar asal V0.30, nicFW950, Ferrite 0.9.12). Ia tetap operasi yang rumit: ikut langkah satu demi satu.
 18285762	Butang ini hanya aktif selepas anda memilih fail .ffw Ferrite pada langkah 1: program mengambil bahagian yang hendak ditulis daripada fail itu.
-2bc0e6ca	Jangan muatkan perisian tegar servis jika anda tidak memerlukan salinan penuh atau pemulihan: dengannya radio tidak berfungsi sebagai radio. Jika selepas memuatkannya anda tidak dapat terus memasang semula perisian tegar asal Radtel, muatkan dahulu nicFW950 (atau Ferrite) dan kemudian perisian tegar asal: itulah penyelesaian yang ditemui dalam ujian pada radio sebenar.
 1df711cf	Operasi yang menulis terus ke dalam memori radio
-201a8e83	Ia telah dicuba pada RT-950 Pro sebenar, tetapi tetap rumit: gunakannya dengan mengikut prosedur berpandu dan sentiasa simpan salinan penuh.
 c137ebe5	Pemulihan salinan penuh
 8cb9c552	Ferrite: bahagian fail .ffw
 6927a216	Perisian tegar Ferrite, ditulis dari awal oleh pengarangnya (sumber awam, lesen PolyForm Noncommercial: kegunaan bukan komersial): ia bukan perisian tegar Radtel dan bukan nicFW950. Dicuba pada RT-950 Pro sebenar pada Disember 2026 dengan Ferrite 0.9.12. Perisian tegar tidak rasmi terbitan Ferrite, contohnya Hiram, diurus dari tab ini untuk saluran sahaja. Program membaca dan menulis saluran serta tetapan; dari tab ini, dengan «⬆ Kemas kini perisian tegar…», Ferrite dikemas kini dengan fail .ffw pengarang atau digantikan dengan perisian tegar lain.
 83b806e6	Radtel RT-950 Pro dengan perisian tegar Ferrite: 4000 saluran dengan nama sehingga 16 aksara. Kabel pengaturcaraan radio, 115200 baud, radio dihidupkan. Baca radio dahulu dan simpan salinannya. Program menyerahkan saluran kepada radio, yang menyemak dan menyimpannya sendiri: penentukuran dan zon tidak pernah ditulis; tetapan dibaca dan, jika anda mengubahnya, radio yang menyemak dan menggunakannya; sebelum menulis, program membaca semula radio dan menghantar hanya saluran yang berubah.
-ffc4ea83	Radio mempunyai perisian tegar tidak rasmi terbitan Ferrite (contohnya Hiram): program mengurus saluran sahaja. Tetapan tidak dibaca dan tidak ditulis, kerana dalam perisian tegar terbitan ia mungkin berada di kedudukan yang berbeza.
-839bccda	radio ini mempunyai pemuat but siri 5, yang hanya menerima pemindahan tersulit: program tidak menyokongnya dan tidak menghantar apa-apa. Gunakan program kemas kini Quansheng
 8ef9c2c6	📤 Eksport salinan sandaran…
 cb429715	Muatkan dahulu perisian tegar Ferrite dengan «Mulakan kemas kini» dan tunggu sehingga radio bermula semula dengan Ferrite: program menunggunya sehingga 45 saat.
 c9941176	Pilih salinan sandaran untuk dieksport
@@ -6987,4 +6906,43 @@ c7b27930	pilih folder selain folder salinan sandaran
 28c74758	fail yang dieksport tidak sama dengan yang asal: cuba lagi dalam folder lain
 fe035d07	fail ditandatangani dengan kunci yang berbeza daripada kunci keluaran pengarang Ferrite: ia perisian tegar terbitan (contohnya Hiram) atau binaan sendiri, dan tidak dimuatkan dari sini
 cd026436	Perisian tegar dimuatkan dengan «Mulakan kemas kini»; {0} bahagian memori luaran (teks, logo, fon) ditulis selepas itu, apabila Ferrite telah bermula, dengan butang «Ferrite: tulis bahagian fail .ffw…» pada langkah 2. Tanpa bahagian itu Ferrite berfungsi dengan teks simpanannya
-4da04583	Untuk kembali daripada Ferrite ke perisian tegar Radtel, gunakan «Ganti» dari tab «RT-950 Pro (perisian tegar Ferrite)»: prosedur berpandu memulihkan salinan penuh memori dan turut membersihkan halaman mikropengawal yang mungkin diduduki Ferrite
+96662824	IU0VYT Flash, versi {0} (semakan kemas kini dalam tab «ℹ Info»; lesen GNU GPL v3 atau lebih baharu). Sentiasa simpan salinan sandaran anda.
+52d879da	Baca radio dari tab ini dan simpan fail: saluran dan tetapan tidak berpindah dari satu perisian tegar ke yang lain.
+3e1cfbd3	Disyorkan: buat salinan penuh memori (langkah 2) dan simpan failnya.
+7c83f873	Buat salinan penuh memori (langkah 2) dan simpan failnya: tanpanya tiada jalan kembali dari Ferrite.
+b92287b3	Sediakan fail .BTF perisian tegar asal Radtel: ia diperlukan untuk kembali.
+b5ba02e4	Bateri dicas dan kabel dipasang kemas. Jika pemuatan terganggu, letakkan semula radio dalam mod kemas kini dan ulang.
+b1c61bca	Kuasa dan penentukuran nicFW950 dilaraskan dari menunya: penentukuran kilang Radtel kekal tidak disentuh.
+a8d0dc7e	Jika saluran atau menu kelihatan salah, buat tetapan semula kilang dari menu radio.
+0c7df60a	Buka tab perisian tegar baharu, baca radio dan tulis semula saluran yang disimpan.
+3ddc8b3c	Tunjukkan salinan penuh yang dibuat SEBELUM memasang Ferrite dengan «Guna salinan yang sudah ada…» (langkah 2).
+ee764bb9	Radio dalam mod kemas kini: muatkan perisian tegar servis «Backup & Restore» (langkah 1).
+46176fa7	Tekan «Pulihkan salinan penuh memori…» dan pilih salinan.
+02d1725a	Sekali lagi dalam mod kemas kini: pada langkah 1 pilih perisian tegar tujuan dan mulakan.
+bf8911e6	Salinan penuh memerlukan perisian tegar servis «Backup & Restore»: lihat kotak di bawah.
+fe3b3403	Ia hanya diperlukan untuk salinan penuh memori dan pemulihannya.
+782239b4	Radio dalam mod kemas kini: pada langkah 1 pilih fail perisian tegar servis dan mulakan.
+8f71e09b	Apabila selesai, kembali ke perisian tegar biasa dengan «Muat semula», di atas.
+e6feede4	Tempat memuat turun perisian tegar
+1da59fed	laman pengarang, pautan «Download .ffw» (perisian tegar terbitan Ferrite, tanpa tandatangan)
+c881c11d	Muat semula
+c11d3a4c	masukkan semula perisian tegar tab ini: untuk keluar dari perisian tegar servis atau selepas pemuatan gagal
+d2186fb0	Letakkan radio dalam mod kemas kini, pada langkah 1 pilih fail perisian tegar tab ini dan mulakan.
+54d3d106	Menyimpan seluruh memori radio (4 MiB) ke dalam fail, termasuk penentukuran. Tidak menulis apa-apa ke radio.
+cd25c01d	Muat semula: memasukkan semula perisian tegar tab ini ke radio, walaupun versi yang sama. Gunakannya untuk keluar dari perisian tegar servis «Backup & Restore» atau membaiki pemuatan yang gagal.
+3cf5f80c	Jika perisian tegar bukan untuk radio ini, program tidak menulis apa-apa. Saluran dan tetapan kekal.
+e1ba094c	; gunakan bateri yang dicas penuh.
+e45b61d9	Pada langkah 1 pilih {0}. Selepas penggantian, radio diurus dari tab «{1}».
+ab8d905d	Semak kemas kini setiap kali dimulakan
+6cec0dd6	Program ini tidak mengumpul atau menghantar data peribadi: saluran, tetapan dan salinan radio kekal pada PC ini. Ia bersambung ke Internet hanya untuk menyemak kemas kini di GitHub dan memuat turun fail yang anda minta (perisian tegar, senarai pengulang): laman yang dihubungi menerima alamat IP PC, seperti mana-mana halaman web.
+ebc4267f	Radio mempunyai perisian tegar tidak rasmi terbitan Ferrite (contohnya Hiram): program mengurus saluran dan tetapan yang dikongsi dengan Ferrite.
+11f58f5e	Tetapan tidak ditulis: fail datang daripada perisian tegar yang berbeza daripada radio (Ferrite rasmi dan perisian tegar terbitan). Baca radio dan ubah semula.
+25fad345	RT-950 Pro, perisian tegar terbitan Ferrite tanpa tandatangan (contohnya Hiram), asas {0} ({1}), daripada fail kemas kini .ffw
+f33cafff	Fail kemas kini disemak: cincangan SHA-256 semua fail sepadan dengan manifes
+f63bb3dd	Fail ini tiada tandatangan pengarang Ferrite: ia perisian tegar terbitan (contohnya Hiram) atau binaan sendiri, dan program tidak dapat mengesahkan siapa pembuatnya. Gunakannya hanya jika dimuat turun dari laman pengarangnya
+88b3c4f2	UV-K5 dengan pemuat but siri 5
+e899e4f4	Pemuat but siri 5: pemindahan tersulit
+b9928baa	radio menolak blok 0x{0} (keputusan {1})
+7f1a90f4	blok {0} di luar turutan atau sebelum versi
+af685662	Hiram
+ebfa87e7	Privacy

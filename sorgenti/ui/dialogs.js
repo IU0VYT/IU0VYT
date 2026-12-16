@@ -358,7 +358,6 @@ const Dialogs = {
             <p class="note">Insieme ai canali vengono scritte anche le impostazioni generali contenute nel file aperto${k67 ? ' (menu, zone, tasti…)' : ' (menu, VFO, DTMF…)'}.
             Per non cambiarle, prima leggi la radio (o apri il file salvato da essa) e poi modifica i canali.</p>` : ''}
           ${view.def.generic && view.def.notes ? `<p class="note">${esc(view.def.notes)}</p>` : ''}
-          ${view.def.generic ? '<p class="note">Protocollo del driver di CHIRP per questa radio, verificato byte per byte con CHIRP su radio simulate.</p>' : ''}
         </div>
         <div data-run style="display:none">
           <div style="font-weight:600;margin-bottom:6px" data-phase></div>
@@ -839,7 +838,6 @@ const Dialogs = {
           e il modello indicato dal nome del file va scritto per confermare. <b>UV-9G</b> (file .kdh) e <b>Bajeton BJ-9000</b> (file .Firmware) con i loro caricatori.</li>
         <li><b>5RH Pro / K67 Pro</b> (file <b>.dat</b> «BF_5RH»): la radio deve essere in modalità aggiornamento; dichiara la sua elettronica (V1 o V2) e, se il file
           è per l'altra, l'aggiornamento non parte.</li>
-        <li>I protocolli sono quelli dei programmi originali dei costruttori, confrontati byte per byte con il loro codice su radio simulate.</li>
       </ul>
       <h4>Aggiornamento del firmware Quansheng</h4><ul>
         <li><b>UV-K5, UV-K5(8), UV-K6, UV-5R Plus</b> (file <b>.bin</b> di Quansheng): spegni la radio, riaccendila tenendo premuto il PTT (torcia accesa,
@@ -930,7 +928,7 @@ const Dialogs = {
           digitali non si copiano sulle radio solo analogiche.</li>
         <li>L'archivio si salva da solo in: <span class="note">${esc(App.init.archivePath)}</span></li>
       </ul>
-      <p class="note">IU0VYT Flash, versione ${esc(App.init.version)} (verifica degli aggiornamenti nella scheda «ℹ Info»; licenza GNU GPL v3 o successiva) · i formati dei file e i protocolli via cavo sono stati ricostruiti dai programmi originali dei costruttori e verificati con radio simulate: conserva sempre le copie di sicurezza.</p>
+      <p class="note">IU0VYT Flash, versione ${esc(App.init.version)} (verifica degli aggiornamenti nella scheda «ℹ Info»; licenza GNU GPL v3 o successiva). Conserva sempre le copie di sicurezza.</p>
       </div><footer><button class="btn primary" data-ok>Chiudi</button></footer></div>`);
     $('[data-ok]', m.el).onclick = () => m.close();
   },

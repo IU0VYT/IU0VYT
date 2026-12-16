@@ -344,7 +344,6 @@ e37cc617	après l'écriture, relire la radio et vérifier les canaux
 26783d96	Avec les canaux, les réglages généraux contenus dans le fichier ouvert sont aussi écrits{0}. Pour ne pas les changer, lisez d'abord la radio (ou ouvrez le fichier enregistré depuis elle) puis modifiez les canaux.
 a92f9ab2	(menus, zones, touches…)
 97387fd5	(menus, VFO, DTMF…)
-3d2d5155	Protocole du pilote CHIRP de cette radio, vérifié octet par octet avec CHIRP sur des radios simulées.
 24374c05	Transférer et écrire
 680facac	Vérification du pilote disponible seulement sous Windows.
 33d3f4f2	Radio introuvable : branchez-la avec le câble USB et allumez-la, puis appuyez sur Actualiser.
@@ -472,7 +471,6 @@ fbab5094	, chargeur « Baofeng Bootloader Pro », plateforme H802). Baofeng ne p
 aeede3d5	(fichier .Firmware) avec leurs chargeurs.
 685545a9	5RH Pro / K67 Pro
 ac1fc04d	« BF_5RH ») : la radio doit être en mode mise à jour ; elle déclare son électronique (V1 ou V2) et, si le fichier est pour l'autre, la mise à jour ne démarre pas.
-d4e6c015	Les protocoles sont ceux des programmes d'origine des constructeurs, comparés octet par octet avec leur code sur des radios simulées.
 dd3df312	Mise à jour du firmware Quansheng
 f5304994	UV-K5, UV-K5(8), UV-K6, UV-5R Plus
 2737fb07	de Quansheng) : éteignez la radio, rallumez-la en maintenant le PTT (lampe allumée, écran éteint) et lancez la mise à jour. Si le firmware n'est pas pour le type de chargeur de la radio, la radio n'est pas touchée.
@@ -541,7 +539,6 @@ c36e402b	« 📻 Transférer vers la radio » écrit les relais cochés (ou, si 
 c6d292c0	Avant l'écriture, le programme vérifie que les relais sont compatibles avec la radio choisie : fréquences dans les gammes de la radio, aucun relais radioamateur sur un appareil PMR446 / d'usage libre ou GMRS, aucun relais uniquement numérique (DMR, C4FM, D-Star, NXDN) sur une radio uniquement analogique (sur les radios DMR, les relais uniquement DMR deviennent des canaux DMR). En cas de problème un avertissement apparaît : vous pouvez annuler, choisir une autre radio ou, si une partie des relais est compatible, n'envoyer que celle-ci. Les radios vendues comme PMR446 / usage libre ou GMRS qui acceptent aussi les fréquences radioamateurs (gammes du pilote tirées du programme du constructeur) reçoivent un avertissement jaune au lieu d'un blocage : vous pouvez quand même écrire les relais, avec « Transférer vers la radio » comme depuis l'onglet de la radio. Respectez la réglementation : en Italie, émettre sur les fréquences radioamateurs nécessite une licence et un appareil PMR446 homologué ne doit pas être modifié.
 96949b1e	Canaux numériques (DMR sur la DM-32UV, numériques chiffrés sur les PMR de la série D) : colonne « Mode » ; les sous-tons ne valent que pour les canaux analogiques et les canaux numériques ne se copient pas sur les radios uniquement analogiques.
 9d362095	L'archive s'enregistre d'elle-même dans :
-6111070f	IU0VYT Flash, version {0} (vérification des mises à jour dans l'onglet « ℹ Info » ; licence GNU GPL v3 ou ultérieure) · les formats de fichiers et les protocoles par câble ont été reconstitués à partir des programmes d'origine des constructeurs et vérifiés avec des radios simulées : conservez toujours les copies de sécurité.
 41cb87c4	Excel (.xlsx)
 6e8a5ae2	Excel 97-2003 (.xls)
 9b300327	CSV pour Excel (séparateur ;)
@@ -585,40 +582,22 @@ a22201e5	Radtel RT-890
 798a0a43	Baofeng DM-1701 / Retevis RT84
 e2b5d970	Baofeng RD-5R / DM-1801
 456cf04b	Radtel RT-910 / RT-900 et Bajeton BJ-7700 sans Bluetooth
-487e0d71	celui du programme d'origine « BinTe ANC Bootloader » V1.1
-4e184046	celui du programme d'origine « BF Upgrade Tool for TFT 330L Series » (KDH Bootloader V1.0)
-6558cb0c	celui du programme de mise à jour d'origine de la 5RH Pro (Radio.exe)
-6572ea09	celui du programme d'origine « Baofeng Bootloader Pro » (pour les Radtel « JJCC Bootloader Pro », même programme avec la plateforme JJCC)
-3812da4f	celui du programme d'origine « BJ9000_EnUPDATE » (BJ9000_UPDATE_V02)
-659a5179	celui du programme d'origine « Bootloader_BaudRate38400 » de la UV-9G
-431b4f17	celui du programme d'origine « Radtel Bootload Tools » (chargeur KDH V1.0, présentation « PROGRAMBT80U »)
-06d232d2	celui du chargeur de la UV-K5 documenté par les programmes libres k5prog et uvtools, réécrit de zéro
-34740069	celui du programme d'origine « RA89-update-software » de Retevis (« TH8600-UpDAta Soft » 2.3)
-2f5f3ba9	celui du programme d'origine « RT85 10W_5W_UpData » de Retevis (« TH8600-UpDAta Soft » 2.1)
-6aac3eba	celui des programmes d'origine « H8_IAP » de TIDRADIO et « RT730 Update tool » de Radtel (documenté par nicsure, TD-H3-Engineering), réécrit de zéro
-d478bf4c	celui du chargeur de la RT-890 documenté par le programme libre « rt_890_flasher » de JuantAldea, réécrit de zéro
-fc07903e	celui du chargeur DFU de la DM-1701 utilisé par le programme libre « radio_tool » (testé par ce projet sur de vraies radios), réécrit de zéro
-9aaa9b60	celui du chargeur de la famille GD-77 utilisé par le « FirmwareLoader » d'OpenGD77 et par radio_tool, réécrit de zéro
 3f8058b0	radio éteinte : maintenez enfoncées
 9e557939	(les deux touches sous le PTT ; sur les Radtel RT-470 / RT-495 / RT-630 les
 ed479a5e	touches latérales 2 et 3
 fe832c0d	) et allumez-la ; le voyant devient vert. C'est la procédure indiquée par Baofeng pour la UV-25 Plus et par Radtel (pour les autres radios, suivez les instructions fournies avec le firmware)
 2df7db8e	la radio allumée est mise dans le chargeur par le programme (bouton « 自动升级 ») ; d'abord 9600 bauds, puis 115200
-d28d1ae0	Vitesse comme dans le programme d'origine : 9600 bauds pour la demande, 115200 pour le firmware.
 6ff9339b	radio éteinte : maintenez enfoncées les
 5a799a04	touches latérales 3 et 4
 bbb187b4	et allumez-la ; l'écran « Update » apparaît (bouton « Flashing Mode »)
 4494ccc2	la radio allumée est mise dans le chargeur par le programme (bouton « Upgrade Mode »)
-c909e539	Vitesse fixe 115200 bauds, comme dans le programme d'origine. La radio vérifie que le firmware est pour son modèle avant d'effacer la mémoire.
 40fa01e4	touches 12 et 13
 1d33e7b8	et allumez-la ; la lampe s'allume. C'est la procédure indiquée par Baofeng
 c33f8c64	la radio allumée est mise dans le chargeur par le programme (d'abord 9600 bauds, puis 38400)
-b3bc201b	Vitesse comme dans le programme d'origine : 38400 bauds pour le firmware.
 e4e88b7c	deux touches latérales
 e87039fd	(sous le PTT) et allumez-la : l'écran affiche « UPDATE » (bouton « Update » à l'inscription noire du programme d'origine).
 ffbb203c	Selon Radtel, si la radio ne redémarre pas après une mise à jour : recommencez ainsi ; si cela ne suffit pas, retirez la batterie pendant 10 minutes et réessayez
 15325734	la radio allumée est mise dans le chargeur par le programme (bouton « Update » à l'inscription rouge) ; d'abord 57600 bauds, puis 115200
-5a90cbfa	Vitesse comme dans le programme d'origine : 57600 bauds pour la demande, 115200 pour le firmware. Le chargeur ne vérifie pas le modèle : une confirmation écrite est nécessaire.
 dd2bc867	cette radio
 f9ac41b1	https://… (aussi des liens Google Drive ou Dropbox)
 ada9c3e2	Rechercher à nouveau les ports
@@ -627,28 +606,13 @@ ada9c3e2	Rechercher à nouveau les ports
 1b7da3ca	📂 Fichier sur le PC…
 3c267576	ou depuis Internet :
 162bf790	🌐 Télécharger
-39b7a18f	Firmwares reconnus :
-fd8a2e4d	des Bajeton BJ-8300, BJ-7800 et BJ-7700 avec Bluetooth (ex. BJ8300_V0.12_20251112.anc, BJ7700PRO_V0.06_251124.anc),
-deb2d495	de la Bajeton BJ-9000 (BJ9000_V0.27_260313.Firmware),
-b34c60a4	des Baofeng UV-5RM/UV-5RH (ex. 5RH_BK_V0.14_231123.BF),
-05493114	de la Baofeng 5RH Pro (ex. BF_5RH_501_v2_0_9.dat),
-6cf05aec	de la UV-25 Plus (UV25Pro_NRF_401+_V0.23_250522.kdhx) et des Radtel RT-470 / RT-495 / RT-630,
-ecd9a153	de la UV-9G (T52GMRS_M8_V02_231004.kdh)
-371f08fb	des Quansheng UV-K5, UV-K5(8), UV-K6, UV-5R Plus et UV-K5 V3 et de la Retevis RA79 (ex. k5_v2.01.26_publish.bin, RA79 V3.bin),
-129b146d	de la Retevis RA89 (Eng_RA89_Upadat_20250524_B91.38.bin),
-bb031a0f	de la Retevis RT85 (RT85-Firmware-V1.53.hex)
-7e344dfb	des TIDRADIO TD-H3 / TD-H8 et Radtel RT-730 (ex. 730Step improvement.BIN) et
-9b52ec73	des Radtel RT-910 et RT-900 et de la Bajeton BJ-7700 sans Bluetooth (ex. RT910_H1.00G_V0.11_260305.BTU). Ils peuvent aussi être dans des archives
-01cdac06	, même l'une dans l'autre.
 5675f954	Radio
 4f32c0ec	Choisissez d'abord le fichier du firmware : les options dépendent de la radio à laquelle il est destiné.
 2ff01ba1	État de la radio
 d3ee40ff	Fonctionne normalement
 ff7f6c0e	— elle est identifiée et mise en mode mise à jour
-db1fd0e6	(bouton « Update » du programme d'origine)
 efcaf2b9	Ne démarre pas
 3f1515ff	ou une mise à jour précédente s'est interrompue — mode de récupération
-69722997	(bouton « Click Here If Your Radio Can't Work »)
 a0753d3c	Identification
 3019ae13	🔍 Identifier la radio
 4fe79b1a	la radio est de toute façon identifiée au lancement de la mise à jour
@@ -664,18 +628,15 @@ e8909194	Appuyez sur « Lancer la mise à jour ».
 aff23bd0	vitesse du transfert des données
 6889851f	Allumée normalement
 923863a4	— le programme la met dans le chargeur
-27a21f9c	(bouton « 自动升级 », mise à jour automatique)
 4e89a2d2	Déjà dans le chargeur
 e987c8d8	: éteinte et rallumée en maintenant le
 9c2b6b8f	PTT
 ef82c9db	(écran éteint) — aussi pour une radio qui ne démarre pas
-0f3c65d4	(bouton « 手动升级 », mise à jour manuelle)
 b1ebd1c8	lisez d'abord la radio et enregistrez une copie des canaux (.img) en tant que
 46015f4d	Mode manuel.
 d2e86ebf	Éteignez la radio et branchez le câble.
 ac09147a	Rallumez-la en maintenant le
 412af2aa	: l'écran reste éteint (procédure de la UV-5RM/5RH ; pour les autres radios suivez les instructions fournies avec le firmware).
-2e8a9db8	Vitesse fixe 115200 bauds, comme dans le programme d'origine.
 6a6966c0	Mettez la radio en mode mise à jour
 2ca29501	comme indiqué par le constructeur (en général : radio éteinte, l'allumer en maintenant les touches latérales et le PTT ; l'écran reste éteint), branchez le câble puis appuyez sur « Lancer la mise à jour ». La radio déclare son électronique (V1 ou V2) : si ce n'est pas celle du firmware choisi, la mise à jour ne démarre pas.
 1c9be808	115200 bauds (par défaut)
@@ -691,8 +652,6 @@ ddb6b46a	Rallumez-la
 0286d1c5	en maintenant le PTT
 bdcee342	: la lampe s'allume et l'écran reste éteint.
 1b8319f9	Appuyez sur « Lancer la mise à jour » (le programme attend la radio pendant 30 secondes).
-46bd6b4c	Avant d'écrire, le programme vérifie que le chargeur est du type du firmware (2 = UV-K5, 3 = UV-K5(8)/UV-K6, 4 = UV-5R Plus, 7 = UV-K5 V3 / UV-K1 / Retevis RA79 V3, avec la même version principale du chargeur, ex. 7.00) : sinon la radio n'est pas touchée. Canaux, réglages et étalonnage ne sont pas effacés.
-7051753c	Vitesse fixe 38400 bauds. Chargeur 7.x (4.4) : protocole tel que publié par quansheng_toolkit et Multi-UVTools, réécrit de zéro et testé avec une radio simulée.
 5768718d	Mettez la radio en mode mise à jour
 219c6360	comme indiqué par Retevis (radio éteinte, allumée en maintenant les touches indiquées : le voyant devient vert), branchez le câble et appuyez sur « Lancer la mise à jour ». Le fichier est chiffré et la radio ne vérifie pas le modèle : c'est pourquoi il faut saisir le modèle.
 375df8bd	Si l'envoi s'interrompt, n'allumez pas la radio normalement
@@ -709,24 +668,20 @@ f58aa906	Le fichier est chiffré et la radio ne vérifie pas le modèle : c'est 
 c1e47d4d	Puissance de la RT85
 b3523f40	— choisir —
 e5cfd461	comme dans le programme de Retevis (« 5W » / « 10W ») : la radio ne répond qu'au bon choix, sinon elle n'est pas touchée. La RT85 décrite sur le site de Retevis est celle de 5 W (comme la TYT TH-UV88).
-0e91705e	Vitesse 57600 bauds, blocs de 128 octets confirmés un par un par la radio, comme dans le programme de Retevis (comparé octet par octet avec son code).
 6940df89	(procédure de TIDRADIO et Radtel) :
 2446cb1c	Branchez le câble de programmation à la radio éteinte.
 dc2e3291	Appuyez sur « Lancer la mise à jour » : le programme attend la radio pendant 60 secondes.
 a15f565a	Allumez la radio
 2b821166	: l'envoi démarre tout seul.
 926a4c14	Le chargeur ne vérifie pas le modèle du firmware (TD-H3, TD-H8 et RT-730 ont des fichiers différents) : c'est pourquoi il faut saisir le modèle. Si l'envoi s'interrompt, la radio reste dans le chargeur : rallumez-la en maintenant le PTT et recommencez la mise à jour.
-e1a53f31	Vitesse fixe 115200 bauds, blocs de 32 octets confirmés un par un par la radio.
 6084120e	en maintenant les deux touches latérales
 4c6aec7c	(l'écran reste éteint).
 01331fd8	Appuyez sur « Lancer la mise à jour » (le programme attend la radio pendant 60 secondes).
 4138fd54	Le chargeur ne vérifie pas le modèle du firmware : c'est pourquoi il faut saisir le modèle. Les cartes PCB 2.0 et PCB 2.1 (RT-890 II) utilisent des firmwares différents. Si l'envoi s'interrompt, la radio reste dans le chargeur : rallumez-la en maintenant les deux touches latérales et recommencez la mise à jour. Après un firmware libre (M7OCM), les canaux se gèrent avec l'onglet « Radtel RT-890 (firmware M7OCM) ».
-f730fa1c	Vitesse fixe 115200 bauds : effacement de la mémoire du programme, puis blocs de 128 octets confirmés un par un par la radio.
 b022403f	le PTT et la touche au-dessus du PTT
 a35bd14f	et allumez-la (le voyant clignote, l'écran reste éteint).
 de9a9430	Branchez le câble USB de programmation (le pilote USB de la DM-1701 est nécessaire, comme pour les canaux).
 2496a744	Seule la mémoire du programme est écrite : le chargeur de la radio reste intact, donc si l'envoi s'interrompt il suffit de rallumer la radio dans le chargeur et de recommencer la mise à jour. Les parties du fichier destinées à la mémoire SPI (polices, images) ne sont pas écrites.
-f8ce2013	Connexion USB DFU (STMicroelectronics 0483:DF11) : secteurs effacés avant l'écriture, blocs de 1024 octets.
 7f673eee	Mettez la radio en mode mise à jour
 9b2be364	(l'écran reste éteint, le voyant s'allume ou clignote) :
 42322b88	: radio éteinte, maintenez enfoncée la touche
@@ -738,7 +693,6 @@ f7c7e160	: radio éteinte, maintenez enfoncées
 94a4e4f0	les deux petites touches sous le PTT
 24a4c290	et allumez-la.
 2aef4903	Puis branchez le câble USB (aucun pilote à installer : c'est un périphérique HID) et appuyez sur « Lancer la mise à jour ». La radio vérifie la clé du modèle avant d'effacer la mémoire. Si l'envoi s'interrompt, la radio reste dans le chargeur : recommencez la mise à jour.
-8a1443b1	Connexion USB HID (15A2:0073) : blocs de 32 octets avec la somme de contrôle à chaque Ko, confirmés par la radio.
 e541aeb6	Confirmation
 2dea72b0	J'ai lu les signalements sur le firmware
 619c7fdd	et je veux l'utiliser quand même
@@ -750,17 +704,9 @@ e541aeb6	Confirmation
 6500494a	confirmation demandée quand le programme ne peut pas vérifier le modèle de la radio
 cf01719a	⚠ Pendant la mise à jour
 4a6a4dc0	n'éteignez pas la radio et ne débranchez pas le câble
-0d7f0db1	; utilisez une batterie chargée. Le fabricant ne documente pas la procédure : le protocole est
-a4b1cd9b	celui du programme d'origine du constructeur
-c09e63c9	, tiré de son code
-d4cac513	et vérifié avec des radios simulées.
 35287403	⬆ Lancer la mise à jour
 cc7581d4	USB (HID) — RD-5R / DM-1801
 e419a5de	USB (DFU) — DM-1701
-395127b7	Vitesse 57600 bauds, blocs de
-1e8fd6eb	64 octets (4 lignes du fichier .hex avec leur somme)
-a1099408	128 octets
-981a9c7f	confirmés un par un par la radio, comme dans le programme de Retevis (comparé octet par octet avec son code).
 93904792	Je confirme que la radio branchée est une {0}{1} : son chargeur ne vérifie pas le firmware qu'il reçoit.
 1ba98b2d	Je confirme que la radio branchée est une {0}{1} et que ce firmware est le bon.
 cef41a78	avec puce radio
@@ -6397,7 +6343,6 @@ e9b98dce	Radtel RT-950 Pro (firmware Ferrite)
 ea350271	Radtel_RT-950_Pro_copia_intera_{0}.950spi
 14f6e185	Fichier : {0}
 08de0a78	Radtel RT-950 Pro : copie complète de la mémoire.
-16e07b6e	Enregistre dans un fichier toute la mémoire de la radio (4 Mio), étalonnage compris : elle sert à revenir au firmware de Radtel après avoir essayé un firmware non original. Rien n'est écrit dans la radio.
 82ff2292	💾 Copie complète de la mémoire (4 Mio)…
 394ea44d	Copie terminée
 849f09f4	Copie complète de la mémoire enregistrée.
@@ -6532,7 +6477,6 @@ b95ea68f	clé de vérification de la signature non valide
 7be2c120	la signature ne correspond pas au contenu : fichier modifié ou endommagé
 448207a2	fichier de mise à jour non valide ({0})
 7d241032	fichier de mise à jour dans un format plus récent, que cette version du programme ne connaît pas ({0})
-21c69776	le fichier de mise à jour n'est pas signé par l'auteur : il n'est pas utilisé
 d29a5148	le fichier de mise à jour est pour une autre radio ({0})
 4cb7a9fd	le fichier de mise à jour demande une disposition de la mémoire que cette version du programme ne connaît pas ({0})
 ab3b56f6	fichier de mise à jour endommagé : l'empreinte de « {0} » ne correspond pas
@@ -6855,7 +6799,6 @@ cbaff3b1	Radtel RT-950 Pro — fiche avec {0}.
 8482c71f	— charger une version plus récente du même firmware ({0})
 050fec9f	— mettre un autre firmware dans la radio :
 09e41241	À l'étape 1, choisissez {0}. Les canaux et les réglages restent dans cette fiche.
-0b885489	À l'étape 1, choisissez {0}. Après le remplacement, les canaux et les réglages se gèrent depuis la fiche «{1}», et non plus depuis celle-ci. Avant de remplacer le firmware, il est conseillé d'enregistrer la copie complète de la mémoire (à l'étape 2).
 c7802fcb	La radio a maintenant {0} : pour les canaux et les réglages, utilisez la fiche «{1}».
 85331f2d	met à jour le firmware de cette fiche ou le remplace par un autre (d'origine Radtel, nicFW950, Ferrite)
 a3aa945a	l'adresse répond, mais la liste ne contient aucun relais importable
@@ -6889,27 +6832,15 @@ fdf1f4e4	Weierwei VEV-V8 Plus
 36eecd9e	Weierwei VEV-V6
 100e2fb1	DONE
 59e1e98d	FEIJIE
-fb073b3f	Enregistre les canaux et les réglages : ferme cette fenêtre, lis la radio depuis cet onglet et enregistre le fichier. Les canaux et les réglages ne passent pas d'un firmware à l'autre : après le remplacement, on les réécrit depuis l'onglet du nouveau firmware.
-21bcc850	Conseillé : enregistre aussi la copie complète de la mémoire avec le bouton ci-dessous, à l'étape 2, et conserve le fichier. Elle sert à qui veut remettre la radio exactement dans son état actuel. Coche cette ligne même si tu choisis de continuer sans.
-d548fc27	Enregistre la copie complète de la mémoire avec le bouton ci-dessous, à l'étape 2, et conserve le fichier : à son premier démarrage Ferrite efface les canaux et les réglages du firmware précédent, et cette copie est nécessaire pour revenir en arrière.
-28acf895	Procure-toi et conserve le fichier .BTF du firmware d'origine de Radtel pour cette radio : il sert à revenir en arrière et à rattraper un chargement qui a échoué.
 905dfd1c	Si la radio a reçu du téléphone une mise à jour du firmware d'origine qui n'est pas encore terminée, termine-la d'abord : sinon, au prochain allumage, elle serait écrite par-dessus Ferrite.
-26a32e45	Batterie chargée et câble bien enfoncé. Si le chargement s'interrompt, la radio n'est pas perdue : remets-la en mode de mise à jour et recommence.
 70265377	Si à la fin la radio ne redémarre pas toute seule, éteins-la et rallume-la.
 d96c5821	Au premier démarrage de nicFW950, fais sa remise à zéro d'usine : radio éteinte, allume-la en maintenant la touche latérale la plus basse et attends le message de fin, puis éteins et rallume.
-4e725a8f	nicFW950 n'utilise pas l'étalonnage d'usine de Radtel, qui reste dans la radio sans être touché : puissances et étalonnage se règlent depuis son menu, comme l'explique la documentation de l'auteur.
-6f10ba7f	Le firmware d'origine repart avec les données laissées par nicFW950 dans la mémoire : si les canaux ou les menus semblent faux, fais la réinitialisation d'usine depuis le menu de la radio. Pour revenir exactement à l'état d'usine, l'auteur de nicFW950 indique de restaurer la copie complète de la mémoire avant de charger le firmware d'origine.
-251608f6	Ouvre l'onglet du nouveau firmware, lis la radio et réécris les canaux enregistrés à la première étape : avec « Convertir », on les porte d'un onglet à l'autre.
 db9cd04f	Depuis cet onglet, Ferrite peut seulement être mis à jour : pour revenir au firmware de Radtel ou passer à nicFW950, il faut restaurer la copie complète de la mémoire, ce que le programme ne fait pas encore de façon éprouvée. Pour cela, utilise la fonction « Back to stock » du programme Ferrite Console de l'auteur.
 19f61a68	Le passage à Ferrite n'est pas proposé ici : il demande des fonctions encore expérimentales, présentes seulement dans les versions de test du programme. Pour installer Ferrite, utilise le programme Ferrite Console de l'auteur.
 ce7db99d	Ce fichier est {0}.
 5cad3102	Procédure guidée : avant de charger le nouveau firmware
 3c5d710c	Après le chargement
 c7c35726	Étapes suivantes
-ade3d8fb	Il faut la copie complète de la mémoire faite AVANT d'installer Ferrite : indique-la au programme avec « Utiliser une copie déjà faite… » ci-dessous, à l'étape 2. Sans cette copie, on ne revient pas en arrière depuis ici.
-5e257e9b	Premier chargement : mets la radio en mode de mise à jour, à l'étape 1 choisis le firmware de service « Backup & Restore » (rt950pro_flash_backup_restore.btf) et charge-le avec le bouton de démarrage.
-06aef7b1	Avec le firmware de service en marche, appuie sur « Restaurer une copie complète de la mémoire… » et choisis la copie : le programme vérifie qu'elle est bien de cette radio et remet la mémoire comme elle était.
-f43e1ec9	Second chargement : remets la radio en mode de mise à jour, à l'étape 1 choisis le firmware d'arrivée et lance. Le fichier du firmware d'origine est allongé par le programme, pour nettoyer une page que Ferrite peut avoir utilisée.
 a8e43eb3	Aucune copie complète vérifiée par le programme : fais la copie complète ou indique celle que tu as déjà.
 32c7f229	La copie complète enregistrée n'est plus valide : refais-la ou indiques-en une autre.
 00541b30	La copie complète contient une mise à jour du firmware d'origine en attente : termine-la d'abord avec le firmware d'origine, puis refais la copie. Le passage à Ferrite ne démarre pas.
@@ -6939,16 +6870,9 @@ f3afd6c8	Copie non enregistrée : {0}
 3407668a	La copie complète de la mémoire enregistrée n'est plus valide ({0}) : refais-la ou indiques-en une autre.
 84a09903	La copie complète contient une mise à jour du firmware d'origine en attente : au prochain allumage le chargeur l'écrirait par-dessus Ferrite. Termine d'abord cette mise à jour avec le firmware d'origine, puis refais la copie complète.
 7adb2fad	Avant de charger ce firmware, il faut restaurer la copie complète de la mémoire : charge le firmware de service « Backup & Restore », utilise « Restaurer une copie complète de la mémoire » puis reviens ici (dans les 24 heures).
-aa88f77b	La copie complète se fait avec le firmware de service « Backup & Restore » : mets-le dans la radio comme l'explique l'encadré « Firmware de service » ci-dessous, fais la copie avec le bouton de l'étape 2, puis remets la radio en mode de mise à jour et continue d'ici.
-350ffb85	Firmware de service « Backup & Restore » : quand il sert et comment l'utiliser
-dc47003c	La copie complète de la mémoire et sa restauration ne se font pas avec le firmware normal de la radio (d'origine, nicFW950 ou Ferrite) : il faut le firmware de service « Backup & Restore » de nicsure, fichier rt950pro_flash_backup_restore.btf. Il se charge comme n'importe quel firmware et reste dans la radio jusqu'à ce que tu en charges un autre.
-82a99d6e	Mets la radio en mode de mise à jour, à l'étape 1 choisis le fichier du firmware de service et appuie sur « Lancer la mise à jour ». Cela vaut depuis chaque onglet de la RT-950 Pro, quel que soit le choix entre « Mettre à jour » et « Remplacer » : le programme le reconnaît tout seul.
 aba9fc70	Quand l'écran de la radio affiche « BACKUP & RESTORE », utilise les boutons de l'étape 2 : « Copie complète de la mémoire » ou « Restaurer une copie complète de la mémoire ».
-34d0235c	Le firmware de service ne fait rien d'autre : à la fin, remets la radio en mode de mise à jour et charge le firmware que tu veux utiliser.
 e4e40eae	Pour la copie complète et pour la restauration, la radio doit faire tourner le firmware de service « Backup & Restore » (l'écran affiche « BACKUP & RESTORE ») : avec le firmware normal la radio ne répond pas.
 f7473e8a	Télécharger ici le firmware de service
-16e3ff90	Où télécharger les firmwares : vérifie toujours que tu as la dernière version
-3f67579f	Les liens s'ouvrent dans le navigateur et mènent aux pages des auteurs. Télécharge le fichier, puis choisis-le à l'étape 1 avec « Fichier sur le PC… ».
 c94db28a	page des téléchargements de Radtel, rubrique « Radtel RT-950 PRO Upgrading firmware » (fichier .BTF dans le zip)
 655e84d5	page de nicsure sur Patreon, collection « nicFW RT-950 Pro Releases » (fichier .btf)
 7af367be	site de l'auteur, avec le fichier de mise à jour .ffw
@@ -6964,17 +6888,12 @@ f7fddde6	Aucune confirmation de l'enregistrement : c'est normal avec le firmware
 27206f20	la radio ne répond pas aux commandes du firmware de service. Pour la copie complète et pour la restauration, la radio doit faire tourner le firmware de service « Backup & Restore » (fichier rt950pro_flash_backup_restore.btf) : mets la radio en mode de mise à jour, charge-le depuis l'étape 1 de cette fenêtre, attends que « BACKUP & RESTORE » apparaisse à l'écran et réessaie. Si le firmware de service tourne déjà, vérifie le câble et le port
 b8be417f	USB-SERIAL CH340 (COM17) - RT-950 Pro simulée avec le firmware de service
 0432216d	Quand Ferrite a démarré, écris les parties du fichier .ffw avec le bouton « Ferrite : écrire les parties du fichier .ffw… » de l'étape 2.
-35e1b4e2	Cette procédure a été essayée sur une vraie radio en décembre 2026, sur une Radtel RT-950 Pro (firmware d'origine V0.30, nicFW950, Ferrite 0.9.12). Elle reste une opération délicate : suis les étapes une à une.
 18285762	Ce bouton ne s'active qu'après avoir choisi à l'étape 1 le fichier .ffw de Ferrite : le programme prend dans ce fichier les parties à écrire.
-2bc0e6ca	Ne charge pas le firmware de service si tu n'as pas besoin de la copie complète ou de la restauration : avec lui la radio ne fonctionne pas comme une radio. Si, après l'avoir chargé, tu n'arrives pas à remettre directement le firmware d'origine de Radtel, charge d'abord nicFW950 (ou Ferrite) puis le firmware d'origine : c'est le remède trouvé lors des essais sur une vraie radio.
 1df711cf	Opérations qui écrivent directement dans la mémoire de la radio
-201a8e83	Elles ont été essayées sur une vraie RT-950 Pro, mais restent délicates : utilise-les en suivant la procédure guidée et conserve toujours la copie complète.
 c137ebe5	Restauration de la copie complète
 8cb9c552	Ferrite : parties du fichier .ffw
 6927a216	Firmware Ferrite, écrit de zéro par son auteur (source publique, licence PolyForm Noncommercial : usage non commercial) : ce n'est ni le firmware de Radtel ni nicFW950. Essayé sur une vraie RT-950 Pro en décembre 2026 avec Ferrite 0.9.12. Les firmwares non officiels dérivés de Ferrite, par exemple Hiram, se gèrent depuis cet onglet pour les canaux uniquement. Le programme lit et écrit les canaux et les réglages ; depuis cet onglet, avec « ⬆ Mettre à jour le firmware… », on met à jour Ferrite avec le fichier .ffw de l'auteur ou on le remplace par un autre firmware.
 83b806e6	Radtel RT-950 Pro avec le firmware Ferrite : 4000 canaux avec des noms jusqu'à 16 caractères. Câble de programmation de la radio, 115200 bauds, radio allumée. Lis d'abord la radio et conserve la copie. Le programme remet les canaux à la radio, qui les vérifie et les enregistre elle-même : la calibration et les zones ne sont jamais écrites ; les réglages sont lus et, si tu les modifies, c'est la radio qui les vérifie et les applique ; avant d'écrire, le programme relit la radio et n'envoie que les canaux modifiés.
-ffc4ea83	La radio a un firmware non officiel dérivé de Ferrite (par exemple Hiram) : le programme ne gère que les canaux. Les réglages ne sont ni lus ni écrits, car dans un firmware dérivé ils peuvent se trouver à d'autres positions.
-839bccda	cette radio a un chargeur de la série 5, qui n'accepte qu'un transfert chiffré : le programme ne le gère pas et n'a rien envoyé. Utilise le programme de mise à jour de Quansheng
 8ef9c2c6	📤 Exporter une copie de sauvegarde…
 cb429715	Charge d'abord le firmware de Ferrite avec « Lancer la mise à jour » et attends que la radio ait redémarré avec Ferrite : le programme l'attend jusqu'à 45 secondes.
 c9941176	Choisis la copie de sauvegarde à exporter
@@ -6987,4 +6906,43 @@ c7b27930	choisis un dossier autre que celui des copies de sauvegarde
 28c74758	le fichier exporté n'est pas identique à l'original : réessaie dans un autre dossier
 fe035d07	le fichier est signé avec une clé différente de la clé de publication de l'auteur de Ferrite : c'est un firmware dérivé (par exemple Hiram) ou une compilation personnelle, et il ne se charge pas d'ici
 cd026436	Le firmware se charge avec « Lancer la mise à jour » ; les {0} parties de la mémoire externe (textes, logo, polices) s'écrivent ensuite, quand Ferrite a démarré, avec le bouton « Ferrite : écrire les parties du fichier .ffw… » de l'étape 2. Sans les parties, Ferrite fonctionne avec ses textes de secours
-4da04583	Pour revenir de Ferrite au firmware de Radtel, utilise « Remplacer » depuis l'onglet « RT-950 Pro (firmware Ferrite) » : la procédure guidée restaure la copie complète de la mémoire et nettoie aussi la page du microcontrôleur que Ferrite peut avoir occupée
+96662824	IU0VYT Flash, version {0} (vérification des mises à jour dans l'onglet « ℹ Info » ; licence GNU GPL v3 ou ultérieure). Conserve toujours tes copies de sécurité.
+52d879da	Lis la radio depuis cet onglet et enregistre le fichier : canaux et réglages ne passent pas d'un firmware à l'autre.
+3e1cfbd3	Conseillé : fais la copie complète de la mémoire (étape 2) et conserve le fichier.
+7c83f873	Fais la copie complète de la mémoire (étape 2) et conserve le fichier : sans elle, pas de retour en arrière depuis Ferrite.
+b92287b3	Garde sous la main le fichier .BTF du firmware d'origine de Radtel : il sert à revenir en arrière.
+b5ba02e4	Batterie chargée et câble bien enfoncé. Si le chargement s'interrompt, remets la radio en mode de mise à jour et recommence.
+b1c61bca	Les puissances et l'étalonnage de nicFW950 se règlent depuis son menu : l'étalonnage d'usine de Radtel reste intact.
+a8d0dc7e	Si les canaux ou les menus sont incorrects, fais la réinitialisation d'usine depuis le menu de la radio.
+0c7df60a	Ouvre l'onglet du nouveau firmware, lis la radio et réécris les canaux enregistrés.
+3ddc8b3c	Indique la copie complète faite AVANT d'installer Ferrite avec « Utiliser une copie déjà faite… » (étape 2).
+ee764bb9	Radio en mode de mise à jour : charge le firmware de service « Backup & Restore » (étape 1).
+46176fa7	Appuie sur « Restaurer une copie complète de la mémoire… » et choisis la copie.
+02d1725a	De nouveau en mode de mise à jour : à l'étape 1, choisis le firmware d'arrivée et lance.
+bf8911e6	La copie complète demande le firmware de service « Backup & Restore » : voir l'encadré ci-dessous.
+fe3b3403	Il sert uniquement à la copie complète de la mémoire et à sa restauration.
+782239b4	Radio en mode de mise à jour : à l'étape 1, choisis le fichier du firmware de service et lance.
+8f71e09b	À la fin, reviens au firmware normal avec « Recharger », ci-dessus.
+e6feede4	Où télécharger les firmwares
+1da59fed	site de l'auteur, lien « Download .ffw » (firmware dérivé de Ferrite, non signé)
+c881c11d	Recharger
+c11d3a4c	remets le firmware de cet onglet : pour quitter le firmware de service ou après un chargement raté
+d2186fb0	Mets la radio en mode de mise à jour, à l'étape 1 choisis le fichier du firmware de cet onglet et lance.
+54d3d106	Enregistre dans un fichier toute la mémoire de la radio (4 Mio), étalonnage compris. N'écrit rien dans la radio.
+cd25c01d	Recharger : remet dans la radio le firmware de cet onglet, même dans la même version. Sert à quitter le firmware de service « Backup & Restore » ou à réparer un chargement raté.
+3cf5f80c	Si le firmware n'est pas pour cette radio, le programme n'écrit rien. Canaux et réglages restent en place.
+e1ba094c	 ; utilise une batterie chargée.
+e45b61d9	À l'étape 1, choisis {0}. Après le remplacement, la radio se gère depuis l'onglet « {1} ».
+ab8d905d	Vérifier les mises à jour à chaque démarrage
+6cec0dd6	Le programme ne collecte et n'envoie aucune donnée personnelle : canaux, réglages et copies des radios restent sur ce PC. Il se connecte à Internet uniquement pour vérifier les mises à jour sur GitHub et pour télécharger les fichiers que tu demandes (firmwares, listes de relais) : le site contacté reçoit l'adresse IP du PC, comme pour toute page web.
+ebc4267f	La radio a un firmware dérivé de Ferrite et non officiel (par exemple Hiram) : le programme gère les canaux et les réglages communs avec Ferrite.
+11f58f5e	Les réglages n'ont pas été écrits : le fichier vient d'un firmware différent de celui de la radio (Ferrite officiel et firmware dérivé). Lis la radio et modifie-les de nouveau.
+25fad345	RT-950 Pro, firmware dérivé de Ferrite et non signé (par exemple Hiram), base {0} ({1}), depuis le fichier de mise à jour .ffw
+f33cafff	Fichier de mise à jour vérifié : les empreintes SHA-256 de tous les fichiers sont celles du manifeste
+f63bb3dd	Le fichier ne porte pas la signature de l'auteur de Ferrite : c'est un firmware dérivé (par exemple Hiram) ou compilé soi-même, et le programme ne peut pas vérifier qui l'a fait. Ne l'utilise que si tu l'as téléchargé sur le site de son auteur
+88b3c4f2	UV-K5 avec le chargeur de la série 5
+e899e4f4	Chargeur de la série 5 : transfert chiffré
+b9928baa	la radio a refusé le bloc 0x{0} (résultat {1})
+7f1a90f4	bloc {0} hors séquence ou avant la version
+af685662	Hiram
+ebfa87e7	Privacy

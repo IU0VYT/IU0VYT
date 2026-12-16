@@ -1,11 +1,32 @@
 IU0VYT FLASH - CANALI, PONTI E FIRMWARE DELLE RADIO RICETRASMITTENTI
 ====================================================================
-Versione 4.62.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
+Versione 4.63.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
 Autore: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sito web: https://iu0vyt.github.io/IU0VYT/
 Codice sorgente e rilasci: https://github.com/IU0VYT/IU0VYT
 Licenza: GNU General Public License versione 3 o successiva (software libero, SENZA
 ALCUNA GARANZIA): vedi LICENSE.txt e AUTORI_E_LICENZE.txt.
+Novità della 4.63.0:
+- RT-950 Pro, nuova scelta «Ricarica»: nella finestra del firmware, accanto
+  ad «Aggiorna» e «Sostituisci», «Ricarica» rimette il firmware della scheda
+  (originale, nicFW950 o Ferrite), anche nella stessa versione: è il modo
+  per uscire dal firmware di servizio «Backup & Restore» caricato per errore
+  o per rimediare a un caricamento non riuscito
+- Finestre del firmware più semplici: spiegazioni e didascalie accorciate,
+  note tecniche e frasi ripetute tolte, riquadri del firmware di servizio e
+  dei collegamenti richiudibili
+- Hiram e firmware derivati da Ferrite: oltre ai canali si gestiscono le
+  impostazioni in comune con Ferrite; il file .ffw senza firma
+  (hiram-tx.ffw) si carica dalla scheda Ferrite, con un avviso e con gli
+  stessi controlli su impronte e zone della memoria
+- Quansheng UV-K5 con il caricatore della serie 5: aggiornamento del
+  firmware con il trasferimento cifrato, secondo il protocollo pubblicato
+  dal programma libero K5TOOL (GNU GPL v3)
+- Privacy: nota nella scheda «Info» e file PRIVACY.md: il programma non
+  raccoglie dati; il controllo degli aggiornamenti all'avvio si può
+  spegnere; tolti dai commenti del codice i nominativi di chi ha segnalato
+  difetti
+- Galleria: 812 modelli di 64 marche (762 con canali, 676 con impostazioni).
 Novità della 4.62.0:
 - RT-950 Pro, tutti i firmware anche nella versione stabile: copia intera
   della memoria e ripristino, passaggi fra firmware originale, nicFW950 e

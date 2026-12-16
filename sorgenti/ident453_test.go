@@ -9,7 +9,7 @@
 
 package main
 
-// 4.53: segnalazione di George Yaremchuk (03/12/2026, cavo Prolific senza
+// 4.53: segnalazione di un utente (03/12/2026, cavo Prolific senza
 // driver, porta COM3 che non si apre) con l'identificazione automatica:
 //   - la ricerca ripartiva ogni 0,3 s e il registro della diagnosi si riempiva
 //     in pochi secondi (le righe più vecchie si perdevano);

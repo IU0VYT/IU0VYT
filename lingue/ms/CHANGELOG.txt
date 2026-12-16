@@ -6,6 +6,28 @@ Ini ialah terjemahan bahasa Melayu bagi entri terkini CHANGELOG.txt. Sejarah len
 versi terdahulu (1.0 - 4.13) ada dalam teks asal bahasa Itali, CHANGELOG.txt, dalam
 folder utama pakej; berita utama setiap versi juga diringkaskan dalam GUIDE.txt.
 
+4.63.0 (17/12/2026)
+-------------------
+- RT-950 Pro, pilihan baharu «Muat semula»: dalam tetingkap perisian tegar, di
+  sebelah «Kemas kini» dan «Ganti», «Muat semula» memasukkan semula perisian
+  tegar tab (asal, nicFW950 atau Ferrite), walaupun versi yang sama: inilah cara
+  keluar dari perisian tegar servis «Backup & Restore» yang termuat secara tidak
+  sengaja atau membaiki pemuatan yang gagal
+- Tetingkap perisian tegar yang lebih ringkas: penerangan dan kapsyen
+  dipendekkan, nota teknikal dan ayat berulang dibuang, kotak perisian tegar
+  servis dan pautan boleh dilipat
+- Hiram dan perisian tegar terbitan Ferrite: selain saluran, tetapan yang
+  dikongsi dengan Ferrite turut diurus; fail .ffw tanpa tandatangan
+  (hiram-tx.ffw) boleh dimuatkan dari tab Ferrite, dengan amaran dan semakan
+  cincangan serta kawasan memori yang sama
+- Quansheng UV-K5 dengan pemuat but siri 5: kemas kini perisian tegar dengan
+  pemindahan tersulit, mengikut protokol yang diterbitkan oleh program bebas
+  K5TOOL (GNU GPL v3)
+- Privasi: nota dalam tab «Info» dan fail PRIVACY.md: program tidak mengumpul
+  data; semakan kemas kini semasa mula boleh dimatikan; nama pelapor kecacatan
+  dibuang daripada komen kod
+- Galeri: 812 model daripada 64 jenama (762 dengan saluran, 676 dengan tetapan).
+
 4.62.0 (16/12/2026)
 -------------------
 - RT-950 Pro, semua perisian tegar kini dalam versi stabil juga: salinan penuh

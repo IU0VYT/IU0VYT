@@ -9,6 +9,7 @@ package main
 import (
 	"bytes"
 	"context"
+	"strings"
 	"testing"
 )
 
@@ -21,41 +22,62 @@ func TestFerriteDerivati462(t *testing.T) {
 	f := m.Fam.(ferFam)
 	rec := ferSetTestRec(414)
 	e := &ferEmu{chans: map[int][]byte{}, proto: 1, set: append([]byte(nil), rec...), build: 0x41}
-	defer ferSetOpen(e)()
+	undoE := ferSetOpen(e)
 	img, note, err := f.Download(context.Background(), m, "EMU", noProg)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if note != ferUnofficialNote {
-		t.Errorf("avviso del firmware derivato assente: %q", note)
+	if note != ferUnofficialNote || !ferDerived(img) {
+		t.Errorf("firmware derivato non segnalato: %q", note)
 	}
-	if len(ferGetSettings(img)) != 0 || settingsFor(m.ID, img) != nil {
-		t.Fatal("da un firmware derivato le impostazioni non vanno lette né offerte")
+	// 4.63: le impostazioni in comune si leggono; il tema ha quattro scelte
+	tab := settingsFor(m.ID, img)
+	if len(ferGetSettings(img)) != 414 || tab == nil || !strings.HasSuffix(tab.Class, "-414-d") {
+		t.Fatalf("impostazioni del firmware derivato non offerte (%v)", tab)
 	}
+	themes := 0
+	for _, it := range tab.Settings {
+		if it.Key == "theme" {
+			themes = len(it.Options)
+		}
+	}
+	if themes != 4 {
+		t.Fatalf("temi del firmware derivato: %d invece di 4", themes)
+	}
+	// modifica di una voce in comune e scrittura sulla stessa radio: arriva
+	r := append([]byte(nil), ferGetSettings(img)...)
+	r[75] ^= 0x01 // formato dell'ora
+	ferPutSettings(img, r)
+	if wnote, err := f.Upload(context.Background(), m, "EMU", img, noProg); err != nil || wnote == ferMixNote {
+		t.Fatalf("scrittura sul firmware derivato: %v %q", err, wnote)
+	}
+	if !bytes.Equal(e.set, r) {
+		t.Fatal("le impostazioni in comune non sono arrivate al firmware derivato")
+	}
+	undoE()
 	// un file letto da un Ferrite ufficiale, con le impostazioni cambiate, scritto
 	// su una radio con il firmware derivato: il record della radio non cambia
 	e2 := &ferEmu{chans: map[int][]byte{}, proto: 1, set: append([]byte(nil), rec...)}
 	undo := ferSetOpen(e2)
 	off, _, err := f.Download(context.Background(), m, "EMU", noProg)
-	undo()
 	if err != nil {
 		t.Fatal(err)
 	}
-	r := ferGetSettings(off)
-	if len(r) != 414 {
-		t.Fatal("record ufficiale non letto")
+	if t2 := settingsFor(m.ID, off); ferDerived(off) || t2 == nil || strings.HasSuffix(t2.Class, "-d") {
+		t.Fatal("un Ferrite ufficiale preso per derivato")
 	}
-	r2 := append([]byte(nil), r...)
-	r2[100] ^= 0x01
+	r2 := append([]byte(nil), ferGetSettings(off)...)
+	r2[75] ^= 0x01
 	ferPutSettings(off, r2)
-	wnote, err := f.Upload(context.Background(), m, "EMU", off, noProg)
-	if err != nil {
-		t.Fatal(err)
+	// file derivato su radio ufficiale: non scritto
+	before := append([]byte(nil), e2.set...)
+	if wnote, err := f.Upload(context.Background(), m, "EMU", img, noProg); err != nil || wnote != ferMixNote || !bytes.Equal(e2.set, before) {
+		t.Fatalf("file derivato su Ferrite ufficiale: %v %q", err, wnote)
 	}
-	if wnote != ferUnofficialNote {
-		t.Errorf("avviso in scrittura assente: %q", wnote)
-	}
-	if !bytes.Equal(e.set, rec) {
-		t.Fatal("le impostazioni sono state scritte in un firmware derivato")
+	undo()
+	e3 := &ferEmu{chans: map[int][]byte{}, proto: 1, set: append([]byte(nil), rec...), build: 0x41}
+	defer ferSetOpen(e3)()
+	if wnote, err := f.Upload(context.Background(), m, "EMU", off, noProg); err != nil || wnote != ferMixNote || !bytes.Equal(e3.set, rec) {
+		t.Fatalf("file ufficiale su firmware derivato: %v %q", err, wnote)
 	}
 }

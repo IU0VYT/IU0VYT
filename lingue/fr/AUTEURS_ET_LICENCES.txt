@@ -318,12 +318,17 @@ compilation non officielle » et ne gère que les canaux. Le firmware d'origine 
 Radtel (https://www.radtels.com) et n'est pas inclus. Programme indépendant, non affilié
 à nicsure, Ferrite, Hiram ni Radtel.
 
-CHARGEUR DES QUANSHENG : K5TOOL (4.62) : K5TOOL de qrp73
-(https://github.com/qrp73/K5TOOL, GNU GPL v3) a été consulté comme documentation des
-chargeurs des Quansheng UV-K5. Un seul fait en vient : une radio dotée d'un chargeur de
-la série 5 s'annonce avec le paquet 0x057A ; le programme la reconnaît et s'arrête avec
-un message. Le transfert chiffré de ce chargeur et ses clés ne sont pas inclus. Aucun
-code de K5TOOL n'est inclus.
+CHARGEUR DES QUANSHENG : K5TOOL (4.62, 4.63) : Le chargeur de la série 5 des Quansheng
+UV-K5 (annonce 0x057A, blocs chiffrés en AES-128-CBC) est écrit de zéro en Go d'après le
+protocole publié par K5TOOL de qrp73 (https://github.com/qrp73/K5TOOL, GNU GPL v3, la
+même licence que ce programme). La paire clé / vecteur numéro 0 du chargeur, la seule
+nécessaire, vient aussi de K5TOOL. Aucun fichier de K5TOOL n'est inclus.
+
+FIRMWARES DÉRIVÉS DE FERRITE (4.63) : Pour les firmwares non officiels dérivés de
+Ferrite, comme Hiram, à partir de la 4.63 le programme gère aussi les réglages communs
+avec Ferrite et accepte leur fichier .ffw non signé, avec un avertissement. Les
+positions sont des faits tirés des sources publiques ; aucun code ni fichier de Hiram
+n'est inclus.
 
 OPENGD77 ET AUTRES FIRMWARES DE LA UV-K5 (4.16) : OpenGD77 est de Roger Clark VK3KYY et
 d'autres ; la liaison et la disposition de la mémoire viennent du logiciel libre qdmr de

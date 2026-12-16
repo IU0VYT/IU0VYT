@@ -9,7 +9,7 @@
 
 package main
 
-// 4.50: segnalazioni di K4EET (RadioReference, 30/11 e 01/12/2026).
+// 4.50: segnalazioni di un utente (RadioReference, 30/11 e 01/12/2026).
 //   - porta che non si apre (cavo su un hub USB): la ricerca passava tutti i
 //     tentativi in un istante e finiva con «Nessuna radio riconosciuta dopo 175
 //     tentativi (0 s)»; ora si ferma subito e dice perché;

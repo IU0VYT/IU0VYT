@@ -1,6 +1,6 @@
 IU0VYT FLASH - KANÄLE, RELAIS UND FIRMWARE VON FUNKGERÄTEN
 ==========================================================
-Version 4.62.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
+Version 4.63.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
 Sprachen.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
@@ -11,6 +11,26 @@ Dies ist die deutsche Übersetzung von LEGGIMI.txt (das italienische Original is
 maßgebliche Text). Die Neuerungen früherer Versionen stehen im italienischen
 CHANGELOG.txt im Hauptordner (CHANGELOG.txt hier enthält den übersetzten Eintrag
 4.13).
+Neu in 4.63.0:
+- RT-950 Pro, neue Auswahl «Neu laden»: im Firmware-Fenster spielt «Neu laden», neben
+  «Aktualisieren» und «Ersetzen», die Firmware des Reiters wieder ein (Original,
+  nicFW950 oder Ferrite), auch in derselben Version: so verlässt man die
+  versehentlich geladene Service-Firmware «Backup & Restore» oder behebt ein
+  fehlgeschlagenes Laden
+- Einfachere Firmware-Fenster: kürzere Erklärungen und Beschriftungen, technische
+  Hinweise und wiederholte Sätze entfernt, einklappbare Kästen für Service-Firmware
+  und Links
+- Hiram und von Ferrite abgeleitete Firmware: neben den Kanälen werden die mit
+  Ferrite gemeinsamen Einstellungen verwaltet; die unsignierte .ffw-Datei
+  (hiram-tx.ffw) lässt sich über den Ferrite-Reiter laden, mit Warnung und denselben
+  Prüfungen von Prüfsummen und Speicherbereichen
+- Quansheng UV-K5 mit dem Bootloader der Serie 5: Firmware-Update mit verschlüsselter
+  Übertragung, nach dem vom freien Programm K5TOOL (GNU GPL v3) veröffentlichten
+  Protokoll
+- Datenschutz: Hinweis im Reiter «Info» und Datei PRIVACY.md: das Programm sammelt
+  keine Daten; die Update-Prüfung beim Start lässt sich abschalten; die Namen der
+  Fehlermelder wurden aus den Code-Kommentaren entfernt
+- Galerie: 812 Modelle von 64 Marken (762 mit Kanälen, 676 mit Einstellungen).
 Neu in 4.62.0:
 - RT-950 Pro, alle Firmwares auch in der stabilen Version: vollständige Speicherkopie
   und Wiederherstellung, der Wechsel zwischen Original-Firmware, nicFW950 und Ferrite

@@ -342,7 +342,16 @@ func TestFfwParse451(t *testing.T) {
 			t.Errorf("%s: %v (atteso «%s»)", name, err, want)
 		}
 	}
-	bad("non firmato", "non è firmato", func(c *ffwTest) { c.noSig = true }, nil)
+	// 4.63: senza firma = firmware derivato, accettato con l'avviso (stessi controlli)
+	{
+		c := ffwTestBase()
+		c.noSig = true
+		file, pub := c.make(t)
+		f, err := ffwParse(file, pub)
+		if err != nil || !f.Unsigned {
+			t.Errorf("file senza firma: %v", err)
+		}
+	}
 	bad("commento della firma cambiato", "firma non corrisponde", func(c *ffwTest) { c.spoilTC = true }, nil)
 	bad("un byte del manifesto cambiato", "firma non corrisponde", func(c *ffwTest) { c.spoilM = true }, nil)
 	bad("archivio rovinato", "non valido", nil, func(b []byte) []byte {
@@ -401,7 +410,7 @@ func TestFfwExpander451(t *testing.T) {
 	}
 	info := &fwInfo{}
 	ffwDescribe(info, &ffwFile{Version: "0.9.0", Build: "abc1234", Parts: c.parts})
-	if !info.Typed || !info.Warnings || len(info.Checks) != 5 || info.FfwParts != 2 {
+	if !info.Typed || !info.Warnings || len(info.Checks) != 4 || info.FfwParts != 2 {
 		t.Fatalf("avvisi: %+v", info)
 	}
 }

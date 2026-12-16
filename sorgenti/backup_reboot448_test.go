@@ -10,7 +10,7 @@
 package main
 
 // 4.48: radio che si riavviano dopo OGNI collegamento, anche dopo la sola
-// lettura (Baofeng UV-5R III e UV-5R5, segnalazioni di VA7XHB e K4EET del
+// lettura (Baofeng UV-5R III e UV-5R5, segnalazioni di due utenti del
 // 24-29/11/2026): con «prima leggi la radio e salva una copia di sicurezza» la
 // scrittura partiva mentre la radio si stava riavviando e finiva subito con
 // «la radio non risponde». Ora la scrittura, se dopo la copia di sicurezza la

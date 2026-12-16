@@ -7,6 +7,27 @@ das versões anteriores (1.0 - 4.12) está no original italiano, CHANGELOG.txt, 
 principal do pacote; as principais novidades de cada versão estão também resumidas em
 LEIAME.txt.
 
+4.63.0 (17/12/2026)
+-------------------
+- RT-950 Pro, nova opção «Recarregar»: na janela do firmware, ao lado de «Atualizar»
+  e «Substituir», «Recarregar» repõe o firmware do separador (original, nicFW950 ou
+  Ferrite), mesmo na mesma versão: é a forma de sair do firmware de serviço «Backup
+  & Restore» carregado por engano ou de remediar um carregamento falhado
+- Janelas do firmware mais simples: explicações e legendas mais curtas, notas
+  técnicas e frases repetidas removidas, caixas do firmware de serviço e das
+  ligações recolhíveis
+- Hiram e firmwares derivados do Ferrite: além dos canais, gerem-se as definições
+  comuns com o Ferrite; o ficheiro .ffw sem assinatura (hiram-tx.ffw) carrega-se a
+  partir do separador Ferrite, com um aviso e as mesmas verificações de impressões e
+  zonas de memória
+- Quansheng UV-K5 com o carregador da série 5: atualização do firmware com a
+  transferência cifrada, segundo o protocolo publicado pelo programa livre K5TOOL
+  (GNU GPL v3)
+- Privacidade: nota no separador «Info» e ficheiro PRIVACY.md: o programa não
+  recolhe dados; a procura de atualizações no arranque pode ser desligada; os nomes
+  de quem comunicou defeitos foram retirados dos comentários do código
+- Galeria: 812 modelos de 64 marcas (762 com canais, 676 com definições).
+
 4.62.0 (16/12/2026)
 -------------------
 - RT-950 Pro, todos os firmwares também na versão estável: a cópia completa da

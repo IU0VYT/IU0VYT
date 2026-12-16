@@ -28,7 +28,7 @@
 <img src="https://img.shields.io/badge/languages-13-orange" alt="13 languages">
 </p>
 
-**Versione 4.62.0** · Windows · interfaccia in 13 lingue (italiano, English, Français, Deutsch, Español, Português, Русский, 中文, 日本語, 한국어, العربية, Bahasa Melayu, हिन्दी) · un solo file eseguibile, nessuna installazione
+**Versione 4.63.0** · Windows · interfaccia in 13 lingue (italiano, English, Français, Deutsch, Español, Português, Русский, 中文, 日本語, 한국어, العربية, Bahasa Melayu, हिन्दी) · un solo file eseguibile, nessuna installazione
 
 Programma per radioamatori e utenti di ricetrasmettitori di **64 marche** (**Baofeng**, **Bajeton**, **Quansheng**, **Retevis**, **Radtel**, **Radioddity**, **TIDRADIO**, **TYT**, **Hiroyasu**, Talkpod, Anysecu, MaxTalker, Abbree, Intek, Maverick, BTECH, WLN, Zastone, Luiton, TID, Explorer, MMLradio, JJCC, Socotran, Jianpai, Boristone, HamGeek, SenhaiX, Cignus, Puxing, Feidaxin, KYD, KSUN, Lanchonlh, Boblov, Wouxun, AnyTone, QYT, Rugged, Baojie, MTC, Zartek, Ruyage, TDXone, Yaesu, Icom, Kenwood, Alinco, AOR): legge e scrive canali, frequenze e impostazioni via cavo di programmazione, gestisce un archivio dei ponti radio italiani e aggiorna il firmware delle radio supportate.
 
@@ -85,6 +85,10 @@ Le librerie sono incluse nella cartella `vendor`.
 - [IK2ANE](https://www.ik2ane.it), che mette a disposizione di tutti, gratuitamente, l'elenco dei ponti radio italiani.
 
 Autori e licenze dei componenti: `AUTORI_E_LICENZE.txt`.
+
+## Privacy
+
+Il programma non raccoglie e non invia dati personali: tutto resta sul tuo PC. Si collega a Internet solo per controllare gli aggiornamenti su GitHub (si può spegnere dalla scheda «Info») e per scaricare i file che chiedi tu. Dettagli in [PRIVACY.md](https://github.com/IU0VYT/IU0VYT/blob/main/PRIVACY.md).
 
 ## Licenza
 

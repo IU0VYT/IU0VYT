@@ -326,16 +326,22 @@ dalle pagine dei loro autori; restano dei loro autori, con le loro licenze.
   licenza: IU0VYT Flash non la cambia e non la estende.
 - Hiram (https://hiramfirmware.org, Matt NQ6N): firmware derivato da Ferrite, non
   ufficiale, stessa licenza PolyForm Noncommercial 1.0.0. Usa lo stesso collegamento:
-  il programma lo riconosce come «compilazione non ufficiale» e gestisce solo i canali.
+  il programma lo riconosce come «compilazione non ufficiale» (vedi più sotto, 4.63).
 - Firmware originale: di Radtel (https://www.radtels.com); non è incluso.
 Programma indipendente, non affiliato a nicsure, a Ferrite, a Hiram né a Radtel.
 
-CARICATORE DELLE QUANSHENG: K5TOOL (4.62)
-K5TOOL di qrp73 (https://github.com/qrp73/K5TOOL, GNU GPL v3) è stato consultato come
-documentazione dei caricatori delle Quansheng UV-K5. Da lì viene un solo fatto: una
-radio con il caricatore della serie 5 si annuncia con il pacchetto 0x057A; il
-programma la riconosce e si ferma con un messaggio. Il trasferimento cifrato di quel
-caricatore e le sue chiavi non sono inclusi. Nessun codice di K5TOOL è incluso.
+CARICATORE DELLE QUANSHENG: K5TOOL (4.62, 4.63)
+Il caricatore della serie 5 delle Quansheng UV-K5 (annuncio 0x057A, blocchi cifrati in
+AES-128-CBC) è scritto da zero in Go seguendo il protocollo pubblicato da K5TOOL di
+qrp73 (https://github.com/qrp73/K5TOOL, GNU GPL v3, la stessa licenza di questo
+programma). Da K5TOOL viene anche la coppia chiave / vettore numero 0 del caricatore,
+l'unica che serve. Nessun file di K5TOOL è incluso.
+
+FIRMWARE DERIVATI DA FERRITE (4.63)
+Per i firmware derivati da Ferrite e non ufficiali, come Hiram, dalla 4.63 il programma
+gestisce anche le impostazioni in comune con Ferrite e accetta il loro file .ffw senza
+firma, con un avviso. Le posizioni sono fatti ricavati dai sorgenti pubblici; nessun
+codice e nessun file di Hiram è incluso.
 
 OPENGD77 E ALTRI FIRMWARE DELLA UV-K5 (4.16)
 OpenGD77 è di Roger Clark VK3KYY e altri (https://www.opengd77.com). Il collegamento e

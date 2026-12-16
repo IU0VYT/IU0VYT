@@ -50,34 +50,18 @@ const Firmware = {
       kdhx: 'Baofeng UV-25 Plus, Radtel RT-470 / RT-495 / RT-630 e radio con il caricatore «Bootloader Pro»', bj9000: 'Bajeton BJ-9000', kdh9g: 'Baofeng UV-9G',
       k5: 'Quansheng UV-K5 / UV-K5(8) / UV-K6 / UV-5R Plus / UV-K5 V3, Retevis RA79', th8600: 'Retevis RA89 / RT85', tdh: 'TIDRADIO TD-H3 / TD-H8 o Radtel RT-730', rt890: 'Radtel RT-890', dm1701: 'Baofeng DM-1701 / Retevis RT84', sgl: 'Baofeng RD-5R / DM-1801',
       btu: 'Radtel RT-910 / RT-900 e Bajeton BJ-7700 senza Bluetooth' };
-    const PROTO = {
-      anc: 'quello del programma originale «BinTe ANC Bootloader» V1.1',
-      bf: 'quello del programma originale «BF Upgrade Tool for TFT 330L Series» (KDH Bootloader V1.0)',
-      rh5: 'quello del programma originale di aggiornamento della 5RH Pro (Radio.exe)',
-      kdhx: 'quello del programma originale «Baofeng Bootloader Pro» (per le Radtel «JJCC Bootloader Pro», stesso programma con la piattaforma JJCC)',
-      bj9000: 'quello del programma originale «BJ9000_EnUPDATE» (BJ9000_UPDATE_V02)',
-      kdh9g: 'quello del programma originale «Bootloader_BaudRate38400» della UV-9G',
-      btu: 'quello del programma originale «Radtel Bootload Tools» (caricatore KDH V1.0, presentazione «PROGRAMBT80U»)',
-      k5: 'quello del caricatore della UV-K5 documentato dai programmi liberi k5prog e uvtools, riscritto da zero',
-      th8600: 'quello del programma originale «RA89-update-software» di Retevis («TH8600-UpDAta Soft» 2.3)',
-      th8600rt85: 'quello del programma originale «RT85 10W_5W_UpData» di Retevis («TH8600-UpDAta Soft» 2.1)',
-      tdh: 'quello dei programmi originali «H8_IAP» di TIDRADIO e «RT730 Update tool» di Radtel (documentato da nicsure, TD-H3-Engineering), riscritto da zero',
-      rt890: 'quello del caricatore della RT-890 documentato dal programma libero «rt_890_flasher» di JuantAldea, riscritto da zero',
-      dm1701: 'quello del caricatore DFU della DM-1701 usato dal programma libero «radio_tool» (provato da quel progetto su radio vere), riscritto da zero',
-      sgl: 'quello del caricatore della famiglia GD-77 usato dal «FirmwareLoader» di OpenGD77 e da radio_tool, riscritto da zero',
-    };
+
     // caricatori KDH recenti: istruzioni del costruttore e velocità
     const BOOT = {
       kdhx: { manual: 'radio spenta: tieni premuti <b>SK2 e SK3</b> (i due tasti sotto il PTT; sulle Radtel RT-470 / RT-495 / RT-630 i <b>tasti laterali 2 e 3</b>) e accendila; l\'indicatore diventa verde. È la procedura indicata da Baofeng per la UV-25 Plus e da Radtel (per le altre radio segui le istruzioni fornite con il firmware)',
-        auto: 'la radio accesa viene portata nel caricatore dal programma (pulsante «自动升级»); prima 9600 baud, poi 115200', speed: 'Velocità come nel programma originale: 9600 baud per la richiesta, 115200 per il firmware.' },
+        auto: 'la radio accesa viene portata nel caricatore dal programma (pulsante «自动升级»); prima 9600 baud, poi 115200' },
       bj9000: { manual: 'radio spenta: tieni premuti i <b>tasti laterali 3 e 4</b> e accendila; compare la schermata «Update» (pulsante «Flashing Mode»)',
-        auto: 'la radio accesa viene portata nel caricatore dal programma (pulsante «Upgrade Mode»)', speed: 'Velocità fissa 115200 baud, come nel programma originale. La radio controlla che il firmware sia per il suo modello prima di cancellare la memoria.' },
+        auto: 'la radio accesa viene portata nel caricatore dal programma (pulsante «Upgrade Mode»)' },
       kdh9g: { manual: 'radio spenta: tieni premuti i <b>tasti 12 e 13</b> e accendila; si accende la torcia. È la procedura indicata da Baofeng',
-        auto: 'la radio accesa viene portata nel caricatore dal programma (prima 9600 baud, poi 38400)', speed: 'Velocità come nel programma originale: 38400 baud per il firmware.' },
+        auto: 'la radio accesa viene portata nel caricatore dal programma (prima 9600 baud, poi 38400)' },
       btu: { manual: 'radio spenta: tieni premuti i <b>due tasti laterali</b> (sotto il PTT) e accendila: il display mostra «UPDATE» (pulsante «Update» con la scritta nera del programma originale). ' +
           'Secondo Radtel, se la radio non riparte dopo un aggiornamento: ripeti così; se non basta togli la batteria per 10 minuti e riprova',
-        auto: 'la radio accesa viene portata nel caricatore dal programma (pulsante «Update» con la scritta rossa); prima 57600 baud, poi 115200',
-        speed: 'Velocità come nel programma originale: 57600 baud per la richiesta, 115200 per il firmware. Il caricatore non controlla il modello: serve la conferma scritta.' },
+        auto: 'la radio accesa viene portata nel caricatore dal programma (pulsante «Update» con la scritta rossa); prima 57600 baud, poi 115200', },
     };
     const isBoot = k => !!BOOT[k];
     // radio per la copia di sicurezza: .BF e .kdhx insieme (stesse famiglie di radio)
@@ -106,24 +90,24 @@ const Firmware = {
     const flAllowed = (from, to) => from !== to && (rt950exp || (from !== 'ferrite' && to !== 'ferrite'));
     const flTargets = () => Object.keys(FL).filter(k => flAllowed(cardFlavor, k));
     const FLS = {
-      save: 'Salva canali e impostazioni: chiudi questa finestra, leggi la radio da questa scheda e salva il file. Canali e impostazioni non passano da un firmware all\'altro: dopo la sostituzione si riscrivono dalla scheda del nuovo firmware.',
-      copy: 'Consigliato: salva anche la copia intera della memoria con il pulsante qui sotto, al passo 2, e conserva il file. Serve a chi vuole riportare la radio esattamente com\'è adesso. Spunta questa riga anche se scegli di proseguire senza.',
-      copyMust: 'Salva la copia intera della memoria con il pulsante qui sotto, al passo 2, e conserva il file: Ferrite al primo avvio cancella canali e impostazioni del firmware precedente, e per tornare indietro serve questa copia.',
-      stock: 'Procurati e conserva il file .BTF del firmware originale di Radtel per questa radio: serve per tornare indietro e per rimediare a un caricamento non riuscito.',
+      save: 'Leggi la radio da questa scheda e salva il file: canali e impostazioni non passano da un firmware all\'altro.',
+      copy: 'Consigliato: fai la copia intera della memoria (passo 2) e conserva il file.',
+      copyMust: 'Fai la copia intera della memoria (passo 2) e conserva il file: senza non si torna indietro da Ferrite.',
+      stock: 'Tieni a portata di mano il file .BTF del firmware originale di Radtel: serve per tornare indietro.',
       pending: 'Se la radio ha ricevuto dal telefono un aggiornamento del firmware originale non ancora completato, completalo prima: altrimenti alla prossima accensione verrebbe scritto sopra Ferrite.',
-      power: 'Batteria carica e cavo ben inserito. Se il caricamento si interrompe la radio non è persa: riportala in modalità di aggiornamento e ripeti.',
+      power: 'Batteria carica e cavo ben inserito. Se il caricamento si interrompe, rimetti la radio in modalità di aggiornamento e ripeti.',
       aOff: 'Se alla fine la radio non si riavvia da sola, spegnila e riaccendila.',
       aNicReset: 'Al primo avvio di nicFW950 fai il suo azzeramento di fabbrica: radio spenta, accendila tenendo premuto il tasto laterale più in basso e aspetta il messaggio di fine, poi spegni e riaccendi.',
-      aNicCal: 'nicFW950 non usa la taratura di fabbrica di Radtel, che resta nella radio senza essere toccata: potenze e taratura si regolano dal suo menu, come spiega la documentazione dell\'autore.',
-      aOrigData: 'Il firmware originale riparte con i dati lasciati da nicFW950 nella memoria: se canali o menu risultano sbagliati, fai il ripristino di fabbrica dal menu della radio. Per tornare esattamente allo stato di fabbrica l\'autore di nicFW950 indica il ripristino della copia intera della memoria prima di caricare il firmware originale.',
+      aNicCal: 'Potenze e taratura di nicFW950 si regolano dal suo menu: la taratura di fabbrica di Radtel resta intatta.',
+      aOrigData: 'Se canali o menu risultano sbagliati, fai il ripristino di fabbrica dal menu della radio.',
       aParts: 'Quando Ferrite è partito, scrivi le parti del file .ffw con il pulsante «Ferrite: scrivi le parti del file .ffw…» del passo 2.',
-      aCard: 'Apri la scheda del nuovo firmware, leggi la radio e riscrivi i canali salvati al primo passo: con «Converti» si portano da una scheda all\'altra.',
+      aCard: 'Apri la scheda del nuovo firmware, leggi la radio e riscrivi i canali salvati.',
       noSwapFerrite: 'Da questa scheda Ferrite si può solo aggiornare: per tornare al firmware di Radtel o passare a nicFW950 serve il ripristino della copia intera della memoria, che il programma non fa ancora in modo provato. Per farlo usa la funzione «Back to stock» del programma Ferrite Console dell\'autore.',
       noToFerrite: 'Il passaggio a Ferrite non è offerto da qui: richiede funzioni ancora di prova, presenti solo nelle versioni di prova del programma. Per installare Ferrite usa il programma Ferrite Console dell\'autore.',
-      fCopy: 'Serve la copia intera della memoria fatta PRIMA di installare Ferrite: indicala al programma con «Usa una copia già fatta…» qui sotto, al passo 2. Senza quella copia da qui non si torna indietro.',
-      fService: 'Primo caricamento: metti la radio in modalità di aggiornamento, al passo 1 scegli il firmware di servizio «Backup & Restore» (rt950pro_flash_backup_restore.btf) e caricalo con il pulsante di avvio.',
-      fRestore: 'Con il firmware di servizio acceso premi «Ripristina una copia intera della memoria…» e scegli la copia: il programma controlla che sia di questa radio e riporta la memoria com\'era.',
-      fLoad: 'Secondo caricamento: rimetti la radio in modalità di aggiornamento, al passo 1 scegli il firmware di arrivo e avvia. Il file del firmware originale viene allungato dal programma, per ripulire una pagina che Ferrite può aver usato.',
+      fCopy: 'Indica la copia intera fatta PRIMA di installare Ferrite con «Usa una copia già fatta…» (passo 2).',
+      fService: 'Radio in modalità di aggiornamento: carica il firmware di servizio «Backup & Restore» (passo 1).',
+      fRestore: 'Premi «Ripristina una copia intera della memoria…» e scegli la copia.',
+      fLoad: 'Di nuovo in modalità di aggiornamento: al passo 1 scegli il firmware di arrivo e avvia.',
       cNone: 'Nessuna copia intera controllata dal programma: fai la copia intera oppure indica quella che hai già.',
       cBad: 'La copia intera registrata non è più valida: falla di nuovo o indicane un\'altra.',
       cPending: 'Nella copia intera c\'è un aggiornamento del firmware originale in sospeso: completalo prima con il firmware originale, poi rifai la copia. Verso Ferrite non si parte.',
@@ -132,29 +116,31 @@ const Firmware = {
       cOk: 'Copia intera controllata dal programma: pronta.',
       noReboot: 'Questo firmware di servizio non riavvia la radio da solo: spegnila e riaccendila tu.',
       // 4.61: il firmware di servizio va nominato dovunque serve (richiesta di Daniele del 14/12/2026)
-      svcCopy: 'La copia intera si fa con il firmware di servizio «Backup & Restore»: mettilo nella radio come spiega il riquadro «Firmware di servizio» qui sotto, fai la copia con il pulsante del passo 2, poi rimetti la radio in modalità di aggiornamento e prosegui da qui.',
-      svcTitle: 'Firmware di servizio «Backup & Restore»: quando serve e come si usa',
-      svcWhat: 'La copia intera della memoria e il suo ripristino non si fanno con il firmware normale della radio (originale, nicFW950 o Ferrite): serve il firmware di servizio «Backup & Restore» di nicsure, file rt950pro_flash_backup_restore.btf. Si carica come un firmware qualsiasi e resta nella radio finché non ne carichi un altro.',
-      svc1: 'Metti la radio in modalità di aggiornamento, al passo 1 scegli il file del firmware di servizio e premi «Avvia aggiornamento». Vale da ogni scheda della RT-950 Pro, qualunque cosa sia scelta fra «Aggiorna» e «Sostituisci»: il programma lo riconosce da solo.',
+      svcCopy: 'La copia intera richiede il firmware di servizio «Backup & Restore»: vedi il riquadro qui sotto.',
+      svcTitle: 'Firmware di servizio «Backup & Restore»',
+      svcWhat: 'Serve solo per la copia intera della memoria e per il suo ripristino.',
+      svc1: 'Radio in modalità di aggiornamento: al passo 1 scegli il file del firmware di servizio e avvia.',
       svc2: 'Quando sullo schermo della radio compare «BACKUP & RESTORE», usa i pulsanti del passo 2: «Copia intera della memoria» oppure «Ripristina una copia intera della memoria».',
-      svc3: 'Il firmware di servizio non fa altro: alla fine rimetti la radio in modalità di aggiornamento e carica il firmware che vuoi usare.',
+      svc3: 'Alla fine torna al firmware normale con «Ricarica», qui sopra.',
       svcNeed: 'Per la copia intera e per il ripristino nella radio deve essere acceso il firmware di servizio «Backup & Restore» (sullo schermo si legge «BACKUP & RESTORE»): con il firmware normale la radio non risponde.',
       svcGet: 'Scarica qui il firmware di servizio',
-      linksTitle: 'Dove scaricare i firmware: controlla sempre di avere l\'ultima versione',
-      linksNote: 'I collegamenti si aprono nel browser e portano alle pagine degli autori. Scarica il file, poi sceglilo al passo 1 con «File sul PC…».',
+      linksTitle: 'Dove scaricare i firmware',
       lOrig: 'pagina dei download di Radtel, voce «Radtel RT-950 PRO Upgrading firmware» (file .BTF dentro lo zip)',
       lNic: 'pagina di nicsure su Patreon, raccolta «nicFW RT-950 Pro Releases» (file .btf)',
       lFer: 'sito dell\'autore, con il file di aggiornamento .ffw',
       lFerGit: 'pagina delle versioni su GitHub',
       lSvc: 'deposito pubblico di nicsure su GitHub (file rt950pro_flash_backup_restore.btf)',
+      lHiram: 'sito dell\'autore, collegamento «Download .ffw» (firmware derivato da Ferrite, senza firma)',
+      // 4.63: «Ricarica», per tornare al firmware della scheda dopo il firmware di servizio
+      reload: 'Ricarica',
+      reloadWhat: 'rimetti il firmware di questa scheda: per uscire dal firmware di servizio o dopo un caricamento non riuscito',
+      reloadHint: 'Metti la radio in modalità di aggiornamento, al passo 1 scegli il file del firmware di questa scheda e avvia.',
+      fullWhat: 'Salva in un file tutta la memoria della radio (4 MiB), taratura compresa. Non scrive niente nella radio.',
       logCopy: 'Copia il registro',
       logCopied: 'Registro copiato',
-      untested: 'Questa procedura è stata provata dal vero a dicembre 2026 su una Radtel RT-950 Pro (firmware originale V0.30, nicFW950, Ferrite 0.9.12). Resta un\'operazione delicata: segui i passi uno alla volta.',
       // 4.62: dalle prove dal vero del 15/12/2026
       partsNeed: 'Questo pulsante si abilita solo dopo aver scelto al passo 1 il file .ffw di Ferrite: le parti da scrivere il programma le prende da quel file.',
-      svcWarn: 'Non caricare il firmware di servizio se non ti serve la copia intera o il ripristino: con lui la radio non funziona come radio. Se dopo averlo caricato non riesci a rimettere direttamente il firmware originale di Radtel, carica prima nicFW950 (oppure Ferrite) e poi il firmware originale: è il rimedio trovato nelle prove dal vero.',
       wTitle: 'Operazioni che scrivono direttamente nella memoria della radio',
-      wNote: 'Sono state provate dal vero su una RT-950 Pro, ma restano delicate: usale seguendo la procedura guidata e conserva sempre la copia intera.',
       dlgRestore: 'Ripristino della copia intera',
       dlgParts: 'Ferrite: parti del file .ffw',
     };
@@ -162,6 +148,7 @@ const Firmware = {
     const FLI = {
       update: 'Aggiorna: carica una versione più nuova dello stesso firmware. Canali e impostazioni restano dove sono.',
       replace: 'Sostituisci: cambia il tipo di firmware. È un\'operazione più delicata: segui i passi uno alla volta e spunta ogni riga solo dopo averla fatta.',
+      reload: 'Ricarica: rimette nella radio il firmware di questa scheda, anche nella stessa versione. Serve per uscire dal firmware di servizio «Backup & Restore» o per rimediare a un caricamento non riuscito.',
       copy: 'La copia intera è la fotografia di tutta la memoria della radio, taratura di fabbrica compresa. È l\'unico modo per riportare la radio esattamente com\'era: conservala in un posto sicuro.',
       restore: 'Il ripristino riscrive la memoria della radio con la copia intera. Il programma confronta la taratura: se la copia è di un\'altra radio si ferma senza scrivere niente.',
       parts: 'Ferrite tiene testi, caratteri e logo in una parte della memoria della radio: questo pulsante li scrive dal file .ffw. Senza, Ferrite funziona con i testi di riserva.',
@@ -176,6 +163,7 @@ const Firmware = {
       ['nicFW950', 'https://www.patreon.com/collection/1816951', FLS.lNic],
       ['Ferrite', 'https://ferritefw.dev/', FLS.lFer],
       ['Ferrite', 'https://github.com/FerriteFW/ferrite/releases', FLS.lFerGit],
+      ['Hiram', 'https://hiramfirmware.org/install/', FLS.lHiram],
       ['Firmware di servizio «Backup & Restore»', 'https://github.com/nicsure/RT-950-Pro-Web-Flasher', FLS.lSvc],
     ];
     const SVCURL = 'https://raw.githubusercontent.com/nicsure/RT-950-Pro-Web-Flasher/main/rt950pro_flash_backup_restore.btf';
@@ -198,18 +186,18 @@ const Firmware = {
     let flStepsKey = '';
     const cardFlavor = expect !== 'bj9000' ? '' : radioKind === 'rtl-rt950pro-nicfw' ? 'nicfw' : radioKind === 'rtl-rt950pro-ferrite' ? 'ferrite' : cardId === 'rtl-rt-950-pro' ? 'orig' : '';
     const flMode = () => { const r = $('input[name=flmode]:checked', m.el); return r ? r.value : 'update'; };
-    const flWanted = () => !cardFlavor ? '' : flMode() === 'update' ? cardFlavor : $('[data-fltarget]', m.el).value;
+    const flWanted = () => !cardFlavor ? '' : flMode() !== 'replace' ? cardFlavor : $('[data-fltarget]', m.el).value;
     // il file scelto rispetto alla scelta fatta: giusto, di servizio, non riconosciuto oppure di un altro firmware (allora non parte)
     const flCheck = () => {
       if (!cardFlavor || !fw || fw.kind !== 'bj9000' || !fw.valid) return { ok: true, html: '' };
       const w = flWanted(), f = fw.flavor || '';
       const gate = flMode() === 'replace' && f === w ? flCopyGate(cardFlavor, w) : { ok: true, text: '' };
       if (f === w && !gate.ok) return { ok: false, html: `<div class="fwbad">✖ ${esc(gate.text)}</div>` };
-      if (f === w) return { ok: true, html: `<div class="fwgood">✔ ${flMode() === 'update' ? `Il file è ${FL[w].name}: va bene per aggiornare il firmware di questa scheda.` : `Il file è ${FL[w].name}: va bene per la sostituzione che hai scelto.`}</div>` };
+      if (f === w) return { ok: true, html: `<div class="fwgood">✔ ${flMode() !== 'replace' ? `Il file è ${FL[w].name}: va bene per aggiornare il firmware di questa scheda.` : `Il file è ${FL[w].name}: va bene per la sostituzione che hai scelto.`}</div>` };
       if (f === 'service') return { ok: true, html: '<div class="note">ℹ Firmware di servizio o di prova di nicsure: non è un firmware per l\'uso normale. Dopo averlo usato, carica di nuovo il firmware della radio.</div>' };
       if (!f) return { ok: true, html: `<div class="fwbad">⚠ Il programma non riconosce di quale firmware si tratta: controlla tu che sia ${FL[w].name} prima di avviare.</div>` };
       if (FL[f] && f !== cardFlavor && !flAllowed(cardFlavor, f)) return { ok: false, html: `<div class="fwbad">✖ ${esc(`Questo file è ${FL[f].name}.`)} ${esc(cardFlavor === 'ferrite' ? FLS.noSwapFerrite : FLS.noToFerrite)}</div>` };
-      return { ok: false, html: `<div class="fwbad">✖ Questo file è ${FL[f].name}, ma qui sopra hai scelto ${flMode() === 'update' ? `di aggiornare ${FL[w].name}` : `di passare a ${FL[w].name}`}. Per caricarlo scegli «Sostituisci» e poi ${FL[f].name}; altrimenti scegli un altro file.</div>` };
+      return { ok: false, html: `<div class="fwbad">✖ Questo file è ${FL[f].name}, ma qui sopra hai scelto ${flMode() !== 'replace' ? `di aggiornare ${FL[w].name}` : `di passare a ${FL[w].name}`}. Per caricarlo scegli «Sostituisci» e poi ${FL[f].name}; altrimenti scegli un altro file.</div>` };
     };
     const kind = () => (fw && fw.kind) || expect || '';
     const radioName = () => (radioKind && App.defs[radioKind] && App.defs[radioKind].name) || TARGET[expect] || 'questa radio';
@@ -218,31 +206,22 @@ const Firmware = {
         ${cardFlavor ? `<div data-flavor class="fwbox flbox"><b>Radtel RT-950 Pro — scheda con ${esc(FL[cardFlavor].name)}.</b> Da qui gestisci il firmware di questa scheda:
           <div class="radiolist" style="margin-top:6px"><div>
             <label><input type="radio" name="flmode" value="update" checked> <b>Aggiorna</b> — carica una versione più recente dello stesso firmware (${esc(FL[cardFlavor].name)})</label>${ib('update')}<br>
+            <label><input type="radio" name="flmode" value="reload"> <b>${esc(FLS.reload)}</b> — <span>${esc(FLS.reloadWhat)}</span></label>${ib('reload')}<br>
             <label><input type="radio" name="flmode" value="replace"> <b>Sostituisci</b> — metti nella radio un altro firmware:
               <select data-fltarget></select></label>${ib('replace')}</div></div>
           <div class="note" data-flhint style="margin-top:6px"></div>
           <div data-flsteps class="flsteps" style="display:none"></div>
-          <div class="flsvc"><b>🛟 ${esc(FLS.svcTitle)}</b>${ib('service')}
-            <div>${esc(FLS.svcWhat)}</div>
+          <details class="flsvc"><summary><b>🛟 ${esc(FLS.svcTitle)}</b></summary>
+            <div><span>${esc(FLS.svcWhat)}</span>${ib('service')}</div>
             <ol><li>${esc(FLS.svc1)}${ib('bootmode')}</li><li>${esc(FLS.svc2)}</li><li>${esc(FLS.svc3)}</li></ol>
-            <div class="note"><b>${esc(FLS.svcWarn)}</b></div>
-            <button type="button" class="btn" data-svcget>⬇ ${esc(FLS.svcGet)}</button></div>
-          <div class="flsvc"><b>🌐 ${esc(FLS.linksTitle)}</b>
-            <ul>${FLLINKS.map(l => `<li><a href="${l[1]}" data-ext>${esc(l[0])}</a> — <span>${esc(l[2])}</span></li>`).join('')}</ul>
-            <div class="note">${esc(FLS.linksNote)}</div></div></div>` : ''}
+            <button type="button" class="btn" data-svcget>⬇ ${esc(FLS.svcGet)}</button></details>
+          <details class="flsvc"><summary><b>🌐 ${esc(FLS.linksTitle)}</b></summary>
+            <ul>${FLLINKS.map(l => `<li><a href="${l[1]}" data-ext>${esc(l[0])}</a> — <span>${esc(l[2])}</span></li>`).join('')}</ul></details></div>` : ''}
         <h4 class="fwh"><span class="num">1</span> Firmware</h4>
         <div class="row"><button class="btn" data-file>📂 File sul PC…</button>
           <span class="note">oppure da Internet:</span>
           <input type="text" data-url placeholder="https://… (anche link di Google Drive o Dropbox)" style="flex:1;min-width:260px">
           <button class="btn" data-down>🌐 Scarica</button></div>
-        <p class="note" style="margin-top:-4px">Firmware riconosciuti: <b>.anc</b> delle Bajeton BJ-8300, BJ-7800 e BJ-7700 con Bluetooth (es. BJ8300_V0.12_20251112.anc, BJ7700PRO_V0.06_251124.anc),
-          <b>.Firmware</b> della Bajeton BJ-9000 (BJ9000_V0.27_260313.Firmware), <b>.BF</b> delle Baofeng UV-5RM/UV-5RH (es. 5RH_BK_V0.14_231123.BF), <b>.dat</b> della Baofeng 5RH Pro
-          (es. BF_5RH_501_v2_0_9.dat), <b>.kdhx</b> della UV-25 Plus (UV25Pro_NRF_401+_V0.23_250522.kdhx) e delle Radtel RT-470 / RT-495 / RT-630, <b>.kdh</b> della UV-9G (T52GMRS_M8_V02_231004.kdh)
-          <b>.bin</b> delle Quansheng UV-K5, UV-K5(8), UV-K6, UV-5R Plus e UV-K5 V3 e della Retevis RA79 (es. k5_v2.01.26_publish.bin, RA79 V3.bin),
-          <b>.bin</b> della Retevis RA89 (Eng_RA89_Upadat_20250524_B91.38.bin), <b>.hex</b> della Retevis RT85 (RT85-Firmware-V1.53.hex)
-          <b>.BIN</b> di TIDRADIO TD-H3 / TD-H8 e Radtel RT-730 (es. 730Step improvement.BIN)
-          e <b>.BTU</b> delle Radtel RT-910 e RT-900 e della Bajeton BJ-7700 senza Bluetooth (es. RT910_H1.00G_V0.11_260305.BTU).
-          Possono essere anche dentro archivi <b>.zip</b> o <b>.rar</b>, pure uno dentro l'altro.</p>
         <div data-fwcard class="fwcard" style="display:none"></div>
         <div data-flres></div>
 
@@ -252,11 +231,10 @@ const Firmware = {
           <div class="row"><label class="l">Porta del cavo</label><select data-port style="min-width:300px"></select>
             <button class="btn" data-refresh title="Cerca di nuovo le porte">🔄 Aggiorna</button></div>
           <div data-fullcopy class="fwbox" style="display:none"><b>Radtel RT-950 Pro: copia intera della memoria.</b>
-            Salva in un file tutta la memoria della radio (4 MiB), taratura compresa: serve per tornare al firmware di Radtel dopo aver provato un firmware non originale. Non scrive niente nella radio.
+            <span>${esc(FLS.fullWhat)}</span>
             <div class="note" style="margin-top:4px"><b>${esc(FLS.svcNeed)}</b></div>
             <div style="margin-top:6px"><button class="btn" data-fcbtn disabled>💾 Copia intera della memoria (4 MiB)…</button>${ib('copy')}</div>
             <div data-rt950exp style="display:none;margin-top:8px;border-top:1px dashed #b60;padding-top:6px"><b>${esc(FLS.wTitle)}</b>
-              <span>${esc(FLS.wNote)}</span>
               <div style="margin-top:6px"><button class="btn" data-frbtn disabled>♻ Ripristina una copia intera della memoria…</button>${ib('restore')}
                 <button class="btn" data-fpbtn disabled>🧩 Ferrite: scrivi le parti del file .ffw…</button><span data-fpi>${ib('parts')}</span>
                 <button class="btn" data-cpbtn>📁 Usa una copia già fatta…</button></div>
@@ -265,10 +243,8 @@ const Firmware = {
         </div>
         <div data-panel="anc" style="display:none">
           <div class="row radiolist"><label class="l">Stato della radio</label><div>
-            <label><input type="radio" name="fwmode" value="update" checked> <b>Funziona normalmente</b> — viene identificata e portata in modalità aggiornamento
-              <span class="note">(pulsante «Update» del programma originale)</span></label>
-            <label><input type="radio" name="fwmode" value="recovery"> <b>Non si avvia</b> o un aggiornamento precedente si è interrotto — modalità di recupero
-              <span class="note">(pulsante «Click Here If Your Radio Can't Work»)</span></label></div></div>
+            <label><input type="radio" name="fwmode" value="update" checked> <b>Funziona normalmente</b> — viene identificata e portata in modalità aggiornamento</label>
+            <label><input type="radio" name="fwmode" value="recovery"> <b>Non si avvia</b> o un aggiornamento precedente si è interrotto — modalità di recupero</label></div></div>
           <div data-upd>
             <div class="row"><label class="l">Identificazione</label><button class="btn" data-ident>🔍 Identifica la radio</button>
               <span data-identres class="note">la radio viene comunque identificata all'avvio dell'aggiornamento</span></div>
@@ -286,15 +262,12 @@ const Firmware = {
         </div>
         <div data-panel="bf" style="display:none">
           <div class="row radiolist"><label class="l">Stato della radio</label><div>
-            <label><input type="radio" name="bfmode" value="auto" checked> <b>Accesa normalmente</b> — viene portata nel caricatore dal programma
-              <span class="note">(pulsante «自动升级», aggiornamento automatico)</span></label>
-            <label><input type="radio" name="bfmode" value="manual"> <b>Già nel caricatore</b>: spenta e riaccesa tenendo premuto il <b>PTT</b> (schermo spento) — anche per una radio che non si avvia
-              <span class="note">(pulsante «手动升级», aggiornamento manuale)</span></label></div></div>
+            <label><input type="radio" name="bfmode" value="auto" checked> <b>Accesa normalmente</b> — viene portata nel caricatore dal programma</label>
+            <label><input type="radio" name="bfmode" value="manual"> <b>Già nel caricatore</b>: spenta e riaccesa tenendo premuto il <b>PTT</b> (schermo spento) — anche per una radio che non si avvia</label></div></div>
           <div class="row" data-bfbackup><label class="l">Sicurezza</label><label><input type="checkbox" data-bfbk> prima leggi la radio e salva una copia dei canali (.img) come</label>
             <select data-bfmodel>${bfModels.map(b => `<option value="${esc(b.id)}">${esc(b.name)}</option>`).join('')}</select></div>
           <div data-bfman class="fwbox" style="display:none"><b>Modalità manuale.</b>
             <ol><li>Spegni la radio e collega il cavo.</li><li>Riaccendila tenendo premuto il <b>PTT</b>: lo schermo resta spento (procedura della UV-5RM/5RH; per le altre radio segui le istruzioni fornite con il firmware).</li><li>Premi «Avvia aggiornamento».</li></ol></div>
-          <p class="note">Velocità fissa 115200 baud, come nel programma originale.</p>
         </div>
         <div data-panel="rh5" style="display:none">
           <div class="fwbox"><b>Porta la radio in modalità aggiornamento</b> come indicato dal costruttore (di solito: radio spenta, accenderla tenendo premuti i tasti
@@ -313,7 +286,6 @@ const Firmware = {
             <select data-btmodel></select></div>
           <div data-btmanbox class="fwbox"><b>Modalità manuale.</b>
             <ol><li>Collega il cavo alla radio spenta.</li><li data-btmanstep></li><li>Premi «Avvia aggiornamento».</li></ol></div>
-          <p class="note" data-btspeed></p>
         </div>
 
         <div data-panel="k5" style="display:none">
@@ -321,11 +293,7 @@ const Firmware = {
             <ol><li>Spegni la radio e collega il cavo di programmazione.</li>
             <li>Riaccendila <b>tenendo premuto il PTT</b>: la torcia si accende e lo schermo resta spento.</li>
             <li>Premi «Avvia aggiornamento» (il programma aspetta la radio per 30 secondi).</li></ol>
-            Prima di scrivere il programma controlla che il caricatore sia del tipo del firmware (2 = UV-K5, 3 = UV-K5(8)/UV-K6, 4 = UV-5R Plus,
-            7 = UV-K5 V3 / UV-K1 / Retevis RA79 V3, con la stessa versione principale del caricatore, es. 7.00):
-            altrimenti la radio non viene toccata. Canali, impostazioni e taratura non vengono cancellati.</div>
-          <p class="note">Velocità fissa 38400 baud. Caricatore 7.x (4.4): protocollo come pubblicato da quansheng_toolkit e Multi-UVTools,
-            riscritto da zero e provato con una radio simulata.</p>
+            Se il firmware non è per questa radio il programma non scrive niente. Canali e impostazioni restano.</div>
         </div>
         <div data-panel="th8600" style="display:none">
           <div class="fwbox" data-th="ra89"><b>Porta la radio in modalità di aggiornamento</b> come indicato da Retevis (radio spenta, accesa tenendo premuti i tasti
@@ -343,8 +311,6 @@ const Firmware = {
             <select data-thpower><option value="">— scegli —</option><option value="5W">5 W</option><option value="10W">10 W</option></select>
             <span class="note">come nel programma di Retevis («5W» / «10W»): la radio risponde solo alla scelta giusta, altrimenti non viene toccata.
               La RT85 descritta sul sito di Retevis è da 5 W (come la TYT TH-UV88).</span></div>
-          <p class="note" data-thnote>Velocità 57600 baud, blocchi da 128 byte confermati dalla radio uno per uno, come nel programma di Retevis
-            (confrontato byte per byte con il suo codice).</p>
         </div>
         <div data-panel="tdh" style="display:none">
           <div class="fwbox"><b>Porta la radio nel caricatore</b> (procedura di TIDRADIO e Radtel):
@@ -353,7 +319,6 @@ const Firmware = {
             <li>Accendi la radio <b>tenendo premuto il PTT</b>: l'invio comincia da solo.</li></ol>
             Il caricatore non controlla il modello del firmware (TD-H3, TD-H8 e RT-730 hanno file diversi): per questo si deve scrivere il modello.
             Se l'invio si interrompe la radio resta nel caricatore: riaccendila tenendo premuto il PTT e ripeti l'aggiornamento.</div>
-          <p class="note">Velocità fissa 115200 baud, blocchi da 32 byte confermati dalla radio uno per uno.</p>
         </div>
 
         <div data-panel="rt890" style="display:none">
@@ -364,7 +329,6 @@ const Firmware = {
             Il caricatore non controlla il modello del firmware: per questo si deve scrivere il modello. Le schede PCB 2.0 e PCB 2.1 (RT-890 II)
             usano firmware diversi. Se l'invio si interrompe la radio resta nel caricatore: riaccendila tenendo premuti i due tasti laterali e ripeti l'aggiornamento.
             Dopo un firmware libero (M7OCM) i canali si gestiscono con la scheda «Radtel RT-890 (firmware M7OCM)».</div>
-          <p class="note">Velocità fissa 115200 baud: cancellazione della memoria del programma, poi blocchi da 128 byte confermati dalla radio uno per uno.</p>
         </div>
 
         <div data-panel="dm1701" style="display:none">
@@ -374,7 +338,6 @@ const Firmware = {
             <li>Premi «Avvia aggiornamento».</li></ol>
             Si scrive solo la memoria del programma: il caricatore della radio resta intatto, quindi se l'invio si interrompe basta riaccendere la radio
             nel caricatore e ripetere l'aggiornamento. Le parti del file per la memoria SPI (caratteri, immagini) non si scrivono.</div>
-          <p class="note">Collegamento USB DFU (STMicroelectronics 0483:DF11): settori cancellati prima di scrivere, blocchi da 1024 byte.</p>
         </div>
 
         <div data-panel="sgl" style="display:none">
@@ -383,7 +346,6 @@ const Firmware = {
             <li><b>DM-1801</b>: radio spenta, tieni premuti <b>i due tasti piccoli sotto il PTT</b> e accendila.</li></ul>
             Poi collega il cavo USB (nessun driver da installare: è un dispositivo HID) e premi «Avvia aggiornamento».
             La radio controlla la chiave del modello prima di cancellare la memoria. Se l'invio si interrompe la radio resta nel caricatore: ripeti l'aggiornamento.</div>
-          <p class="note">Collegamento USB HID (15A2:0073): blocchi da 32 byte con la somma di controllo a ogni KB, confermati dalla radio.</p>
         </div>
 
         <h4 class="fwh"><span class="num">3</span> Conferma</h4>
@@ -393,8 +355,7 @@ const Firmware = {
         <div class="row" data-skiprow><label><input type="checkbox" data-skip> salta l'identificazione automatica <span class="note">(solo se la radio funziona ma non risponde alla lettura via cavo)</span></label></div>
         <div class="row" data-typerow style="display:none"><label class="l" data-typelabel>Scrivi BJ8300</label><input type="text" data-typed maxlength="10" style="width:120px" autocomplete="off">
           <span class="note">conferma richiesta quando il programma non può verificare il modello della radio</span></div>
-        <p class="fwwarn">⚠ Durante l'aggiornamento <b>non spegnere la radio e non scollegare il cavo</b>; usa una batteria carica. Il produttore non documenta la procedura:
-          il protocollo è <span data-proto>quello del programma originale del costruttore</span><span data-protohow>, ricavato dal suo codice</span> e verificato con radio simulate.</p>
+        <p class="fwwarn">⚠ Durante l'aggiornamento <b>non spegnere la radio e non scollegare il cavo</b>; usa una batteria carica.</p>
       </div>
       <div data-run style="display:none">
         <div style="font-weight:600;margin-bottom:6px" data-phase></div>
@@ -423,7 +384,6 @@ const Firmware = {
       $('[data-btman]', el).innerHTML = b.manual;
       $('[data-btmanstep]', el).innerHTML = b.manual.charAt(0).toUpperCase() + b.manual.slice(1) + '.';
       $('[data-btauto]', el).innerHTML = b.auto;
-      $('[data-btspeed]', el).textContent = b.speed;
       const ms = fwModels(k);
       $('[data-btmodel]', el).innerHTML = ms.map(x => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');
       if (radioKind && ms.some(x => x.id === radioKind)) $('[data-btmodel]', el).value = radioKind;
@@ -465,10 +425,6 @@ const Firmware = {
       $('[data-warnok]', el).style.display = fw && fw.warnings ? '' : 'none';
       const rt85 = k === 'th8600' && !!(fw && fw.power);
       $$('[data-th]', el).forEach(x => x.style.display = (x.dataset.th === 'rt85') === rt85 ? '' : 'none');
-      $('[data-thnote]', el).textContent = 'Velocità 57600 baud, blocchi da ' + (rt85 ? '64 byte (4 righe del file .hex con la loro somma)' : '128 byte') +
-        ' confermati dalla radio uno per uno, come nel programma di Retevis (confrontato byte per byte con il suo codice).';
-      $('[data-proto]', el).textContent = (rt85 ? PROTO.th8600rt85 : PROTO[k]) || 'quello del programma originale del costruttore';
-      $('[data-protohow]', el).textContent = k === 'k5' || k === 'tdh' || k === 'rt890' || k === 'dm1701' || k === 'sgl' ? '' : ', ricavato dal suo codice';
       const target = fw ? fw.target : TARGET[k];
       $('[data-conftext]', el).textContent = k === 'kdh9g' || k === 'btu'
         ? `Confermo che la radio collegata è una ${target}${fw && fw.hw ? ' (' + fw.hw + ')' : ''}: il suo caricatore non controlla il firmware che riceve.`
@@ -521,8 +477,7 @@ const Firmware = {
             const st = flSteps(cardFlavor, w);
             box.innerHTML = '<b>Procedura guidata: prima di caricare il nuovo firmware</b>' +
               '<ol>' + st.before.map(t => `<li><label><input type="checkbox" data-flstep> ${esc(t)}</label>${FLSI.has(t) ? ib(FLSI.get(t)) : ''}</li>`).join('') + '</ol>' +
-              '<b>Dopo il caricamento</b><ol>' + st.after.map(t => `<li>${esc(t)}</li>`).join('') + '</ol>' +
-              `<div class="note">${esc(FLS.untested)}</div>`;
+              '<b>Dopo il caricamento</b><ol>' + st.after.map(t => `<li>${esc(t)}</li>`).join('') + '</ol>';
             $$('[data-flstep]', box).forEach(x => x.addEventListener('change', refresh));
           }
           box.style.display = key ? '' : 'none';
@@ -531,9 +486,11 @@ const Firmware = {
         stepsOk = (fw && fw.flavor === 'service') || $$('[data-flstep]', box).every(x => x.checked);
         $$('[data-flstep]', box).forEach(x => { x.disabled = running; });
         $('[data-fltarget]', el).disabled = flMode() !== 'replace' || running;
-        $('[data-flhint]', el).textContent = flMode() === 'update'
+        $('[data-flhint]', el).textContent = flMode() === 'reload' ? FLS.reloadHint : flMode() === 'update'
           ? `Al passo 1 scegli ${FL[w].file}. Canali e impostazioni restano in questa scheda.`
-          : `Al passo 1 scegli ${FL[w].file}. Dopo la sostituzione canali e impostazioni si gestiscono dalla scheda «${FL[w].card}», non più da questa. Prima di sostituire il firmware conviene salvare la copia intera della memoria (al passo 2).`;
+          : `Al passo 1 scegli ${FL[w].file}. Dopo la sostituzione la radio si gestisce dalla scheda «${FL[w].card}».`;
+        // «Ricarica»: la radio va messa a mano in modalità di aggiornamento
+        if (flMode() === 'reload') { const man = $('input[name=btmode][value=manual]', el); if (man && !man.checked) man.checked = true; }
         if (flMode() === 'update' && !tg.length) $('[data-flhint]', el).textContent += ' ' + FLS.noSwapFerrite;
         else if (flMode() === 'update' && cardFlavor !== 'ferrite' && !rt950exp) $('[data-flhint]', el).textContent += ' ' + FLS.noToFerrite;
       }
