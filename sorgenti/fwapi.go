@@ -850,6 +850,9 @@ func (a *App) runFirmwareKDH2(ctx context.Context, j *cableJob, req *fwStartReq,
 		return nil, fmt.Errorf("aggiornamento interrotto (%s inviati): la radio potrebbe non avviarsi. Spegnila, riportala nel caricatore (%s) e ripeti l'aggiornamento in modalità manuale (%v)", fmtBytes(int(sent)), how, err)
 	}
 	res["seconds"] = int(time.Since(t0).Seconds())
+	if img.Info.Kind == "bj9000" {
+		a.rt950AfterLoad(req.Port, img.Info.Flavor) // 4.61
+	}
 	j.note("Firmware inviato: %s in %d secondi. Spegni e riaccendi la radio e controlla la versione.", fmtBytes(int(sent)), int(time.Since(t0).Seconds()))
 	return res, nil
 }

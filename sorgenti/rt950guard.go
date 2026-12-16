@@ -130,6 +130,28 @@ func (a *App) rt950RememberRestore(path string, img []byte) {
 	_ = a.store.SaveSettings(st)
 }
 
+// rt950AfterLoad (4.61): un firmware della RT-950 Pro è stato caricato fino in
+// fondo. Due cose:
+//
+//   - un ripristino della copia intera vale per UN caricamento: appena un
+//     firmware vero (non quello di servizio) è nella radio, il ripristino di
+//     prima non conta più. Nella 4.60 restava buono per 24 ore: dopo
+//     «ripristino, Ferrite, ritorno da Ferrite» il programma lasciava caricare il
+//     firmware di arrivo senza un ripristino nuovo (difetto trovato il 14/12/2026);
+//   - la radio su quella porta ora ha quel firmware: la sua scheda è la prima che
+//     «Identifica» e l'identificazione automatica provano al prossimo giro.
+func (a *App) rt950AfterLoad(port, flavor string) {
+	kind := map[string]string{"orig": "bj-9000", "nicfw": nicfw950ID, "ferrite": ferriteID}[flavor]
+	if kind == "" {
+		return // firmware di servizio, di prova o non riconosciuto
+	}
+	if st := a.store.Get(); st.RT950Restored != "" || st.RT950RestoredSHA != "" {
+		st.RT950Restored, st.RT950RestoredSHA = "", ""
+		_ = a.store.SaveSettings(st)
+	}
+	a.rememberRadio(port, kind)
+}
+
 // apiFwCopyPick: l'utente indica una copia intera già fatta (per esempio prima
 // di installare Ferrite con un'altra versione del programma); niente radio.
 func (a *App) apiFwCopyPick(r *http.Request) (interface{}, error) {

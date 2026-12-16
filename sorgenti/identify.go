@@ -341,6 +341,7 @@ type probeState struct {
 	// tentativi precedenti sulla stessa porta; almeno identSureBytes byte o due
 	// letture distinte (es. conferma 0x06 e poi l'identificativo)
 	clean    []byte
+	raw      []byte // 4.61: primi byte ricevuti così come sono (vedi ferriteSeen)
 	hits     int
 	sure     bool
 	onAnswer func() // chiamata una volta, quando la risposta è sicura
@@ -571,6 +572,7 @@ func (p probePort) ReadFull(ctx context.Context, b []byte, timeout time.Duration
 	t0 := time.Now()
 	err := p.Port.ReadFull(ctx, b, timeout)
 	if err == nil {
+		p.st.rawAdd(b)
 		p.st.diagRx(b, time.Since(t0))
 	} else if err != errCancelled {
 		p.st.diagWait(len(b), time.Since(t0), err)
@@ -887,6 +889,40 @@ type probeOpt struct {
 	known, secret bool
 }
 
+// identHintKey (4.61): nel contesto di una ricerca, l'indicatore «su questa
+// porta ha risposto un Ferrite» (vedi ferriteSeen e identRun)
+type identHintKey struct{}
+
+const identRawMax = 512
+
+func (s *probeState) rawAdd(b []byte) {
+	s.mu.Lock()
+	if n := identRawMax - len(s.raw); n > 0 {
+		s.raw = append(s.raw, b[:min(n, len(b))]...)
+	}
+	s.mu.Unlock()
+}
+
+// ferriteSeen (4.61): fra i byte ricevuti in questo tentativo c'è un pacchetto
+// di Ferrite intero e con la somma di controllo giusta (CRC a 16 bit: non può
+// essere un caso). Ferrite risponde con un pacchetto di errore anche ai saluti
+// delle altre radio: è così che una RT-950 Pro con Ferrite si fa riconoscere
+// senza aspettare la fine del giro (prove di Daniele del 14/12/2026: «un
+// dispositivo risponde ma non si lascia leggere»).
+func (s *probeState) ferriteSeen() bool {
+	s.mu.Lock()
+	raw := append([]byte{}, s.raw...)
+	s.mu.Unlock()
+	for _, f := range bytes.Split(raw, []byte{0}) {
+		if len(f) >= 5 {
+			if _, _, _, err := ferParse(f); err == nil {
+				return true
+			}
+		}
+	}
+	return false
+}
+
 func probe(ctx context.Context, port string, fn func(ctx context.Context) error, opts ...probeOpt) (st *probeState, silent bool, err error) {
 	key := probeKey(port)
 	pctx, cancel := context.WithCancel(ctx)
@@ -949,6 +985,9 @@ func probe(ctx context.Context, port string, fn func(ctx context.Context) error,
 		}()
 		err = fn(pctx)
 	}()
+	if h, _ := ctx.Value(identHintKey{}).(*atomic.Bool); h != nil && st.ferriteSeen() {
+		h.Store(true)
+	}
 	close(stop)
 	if ctx.Err() != nil {
 		return st, false, errCancelled
@@ -1663,7 +1702,27 @@ func (a *App) identRun(ctx context.Context, j *cableJob, req *identReq, plan []i
 	j.probeOf.Store(int32(len(plan)))
 	ctx = context.WithValue(ctx, identRunKey{}, true)
 	opens, _ := ctx.Value(identOpenKey{}).(*identOpenStat)
-	for i, p := range plan {
+	// 4.61: se a un tentativo risponde un pacchetto di Ferrite, il tentativo di
+	// Ferrite (che è in coda al giro) diventa il prossimo. L'ordine degli altri
+	// non cambia, e niente di nuovo viene mandato alle altre radio.
+	var ferHint atomic.Bool
+	ferMoved := false
+	ctx = context.WithValue(ctx, identHintKey{}, &ferHint)
+	plan = append([]identProbe{}, plan...)
+	for i := 0; i < len(plan); i++ {
+		if !ferMoved && ferHint.Load() {
+			ferMoved = true
+			for k := i; k < len(plan); k++ {
+				if len(plan[k].kinds) > 0 && plan[k].kinds[0].ID == ferriteID {
+					fp := plan[k]
+					copy(plan[i+1:k+1], plan[i:k])
+					plan[i] = fp
+					identDiag.add(probeKey(req.Port), "  ha risposto un pacchetto di Ferrite: il tentativo di Ferrite passa per primo")
+					break
+				}
+			}
+		}
+		p := plan[i]
 		j.probeAt.Store(int32(i + 1))
 		if ctx.Err() != nil {
 			return nil, errCancelled

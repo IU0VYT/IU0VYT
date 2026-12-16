@@ -6945,7 +6945,6 @@ cde247b8	this stock firmware file has a shape the program does not know: it will
 22655825	Reading the current memory: {0} s; blocks to write {1}, already equal {2}
 44502e21	Block 0x{0}: attempt {1} ({2})
 12aad589	Writing {0} blocks: {1} s; blocks that needed more than one attempt: {2}
-d08e9749	No confirmation of the save: service firmware without “save”; final check of the written blocks
 c1bf3140	Final check of the written blocks…
 269fdeb8	Restore completed in {0} s
 f3afd6c8	Copy not registered: {0}
@@ -6953,3 +6952,27 @@ f3afd6c8	Copy not registered: {0}
 3407668a	The registered full memory copy is no longer valid ({0}): make it again or point to another one.
 84a09903	The full copy holds a pending update of the stock firmware: at the next power-on the bootloader would write it over Ferrite. Complete that update first with the stock firmware, then make the full copy again.
 7adb2fad	Before loading this firmware the full memory copy must be restored: load the “Backup & Restore” service firmware, use “Restore a full memory copy” and then come back here (within 24 hours).
+aa88f77b	The full copy is made with the “Backup & Restore” service firmware: put it in the radio as the “Service firmware” box below explains, make the copy with the button at step 2, then put the radio back in update mode and carry on from here.
+350ffb85	“Backup & Restore” service firmware: when it is needed and how to use it
+dc47003c	The full copy of the memory and its restore cannot be done with the radio's normal firmware (original, nicFW950 or Ferrite): they need nicsure's “Backup & Restore” service firmware, file rt950pro_flash_backup_restore.btf. It is loaded like any firmware and stays in the radio until you load another one.
+82a99d6e	Put the radio in update mode, at step 1 choose the service firmware file and press «Start update». This works from every RT-950 Pro tab, whatever is selected between “Update” and “Replace”: the program recognises it by itself.
+aba9fc70	When the radio screen shows “BACKUP & RESTORE”, use the buttons at step 2: “Full copy of the memory” or “Restore a full memory copy”.
+34d0235c	The service firmware does nothing else: at the end put the radio back in update mode and load the firmware you want to use.
+e4e40eae	For the full copy and for the restore the radio must be running the “Backup & Restore” service firmware (the screen reads “BACKUP & RESTORE”): with the normal firmware the radio does not answer.
+f7473e8a	Download the service firmware here
+16e3ff90	Where to download the firmware: always check that you have the latest version
+3f67579f	The links open in the browser and lead to the authors' pages. Download the file, then choose it at step 1 with “File on the PC…”.
+c94db28a	Radtel's download page, item “Radtel RT-950 PRO Upgrading firmware” (.BTF file inside the zip)
+655e84d5	nicsure's page on Patreon, collection “nicFW RT-950 Pro Releases” (.btf file)
+7af367be	the author's site, with the .ffw update file
+f4e1ed1b	releases page on GitHub
+d9c83836	nicsure's public repository on GitHub (file rt950pro_flash_backup_restore.btf)
+9a82b941	Copy the log
+3687cc89	Log copied
+3dfdfb6c	The “Backup & Restore” service firmware is a small program by nicsure that can do only two things: read the whole memory of the radio and write it back. While it is running the radio neither transmits nor receives. It erases nothing: when you have finished, load the normal firmware again.
+6271d503	Radtel original firmware
+f2805a38	“Backup & Restore” service firmware
+f06ce5b4	Final check: {0} blocks read back, all equal to the copy
+f7fddde6	No confirmation of the save: this is normal with the service firmware, which writes each block at once
+27206f20	the radio does not answer the service firmware commands. For the full copy and for the restore the radio must be running the “Backup & Restore” service firmware (file rt950pro_flash_backup_restore.btf): put the radio in update mode, load it from step 1 of this window, wait for “BACKUP & RESTORE” to appear on the screen and try again. If the service firmware is already running, check cable and port
+b8be417f	USB-SERIAL CH340 (COM17) - simulated RT-950 Pro with the service firmware

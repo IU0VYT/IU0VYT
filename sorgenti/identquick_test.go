@@ -72,6 +72,8 @@ func TestIdentQuickOpenTab(t *testing.T) {
 		{"bj-9000", "rt-rt900", "altro saluto"}, {"rt-rt470", "tp-a36plus", "altro saluto"},
 		{"qs-uvk5", "qs-uvk5-f4hwn"}, {"qs-uvk5-egz", "qs-uvk5"},
 		{"kw-thf6", "kw-thg71"},
+		// 4.61: RT-950 Pro con nicFW950 e con Ferrite (prove di Daniele, passi 2.4, 4.2 e 6.2)
+		{"rtl-rt950pro-nicfw", "bj-9000", "altro saluto"}, {"rtl-rt950pro-ferrite", "rtl-rt950pro-nicfw", "altro saluto"},
 	}
 	for _, cs := range cases {
 		m, om, same := genByID[cs[0]], genByID[cs[1]], cs[2] == ""
@@ -193,8 +195,9 @@ func TestIdentQuickFamilies(t *testing.T) {
 		// 4.53: veicolari Icom
 		"ic2100Fam": true, "ic2200Fam": true, "ic208Fam": true, "ic2720Fam": true, "ic2300Fam": true, "ic2820Fam": true,
 		"id800Fam": true, "id5100Fam": true,
-		"ic2730Fam": true, // 4.54
-		"kwlFam":    true, "uvk5Fam": true, "uvk5xFam": true, "uvkxFam": true, "rt900Fam": true, "jc8810Fam": true,
+		"ic2730Fam": true,                                      // 4.54
+		"nicfwFam":  true, "nicfw880Fam": true, "ferFam": true, // 4.61
+		"kwlFam": true, "uvk5Fam": true, "uvk5xFam": true, "uvkxFam": true, "rt900Fam": true, "jc8810Fam": true,
 	}
 	got := map[string]bool{}
 	n := 0

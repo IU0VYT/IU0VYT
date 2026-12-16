@@ -131,6 +131,24 @@ const Firmware = {
       cRestored: 'Copia intera ripristinata nella radio: ora puoi caricare il firmware di arrivo.',
       cOk: 'Copia intera controllata dal programma: pronta.',
       noReboot: 'Questo firmware di servizio non riavvia la radio da solo: spegnila e riaccendila tu.',
+      // 4.61: il firmware di servizio va nominato dovunque serve (richiesta di Daniele del 14/12/2026)
+      svcCopy: 'La copia intera si fa con il firmware di servizio «Backup & Restore»: mettilo nella radio come spiega il riquadro «Firmware di servizio» qui sotto, fai la copia con il pulsante del passo 2, poi rimetti la radio in modalità di aggiornamento e prosegui da qui.',
+      svcTitle: 'Firmware di servizio «Backup & Restore»: quando serve e come si usa',
+      svcWhat: 'La copia intera della memoria e il suo ripristino non si fanno con il firmware normale della radio (originale, nicFW950 o Ferrite): serve il firmware di servizio «Backup & Restore» di nicsure, file rt950pro_flash_backup_restore.btf. Si carica come un firmware qualsiasi e resta nella radio finché non ne carichi un altro.',
+      svc1: 'Metti la radio in modalità di aggiornamento, al passo 1 scegli il file del firmware di servizio e premi «Avvia aggiornamento». Vale da ogni scheda della RT-950 Pro, qualunque cosa sia scelta fra «Aggiorna» e «Sostituisci»: il programma lo riconosce da solo.',
+      svc2: 'Quando sullo schermo della radio compare «BACKUP & RESTORE», usa i pulsanti del passo 2: «Copia intera della memoria» oppure «Ripristina una copia intera della memoria».',
+      svc3: 'Il firmware di servizio non fa altro: alla fine rimetti la radio in modalità di aggiornamento e carica il firmware che vuoi usare.',
+      svcNeed: 'Per la copia intera e per il ripristino nella radio deve essere acceso il firmware di servizio «Backup & Restore» (sullo schermo si legge «BACKUP & RESTORE»): con il firmware normale la radio non risponde.',
+      svcGet: 'Scarica qui il firmware di servizio',
+      linksTitle: 'Dove scaricare i firmware: controlla sempre di avere l\'ultima versione',
+      linksNote: 'I collegamenti si aprono nel browser e portano alle pagine degli autori. Scarica il file, poi sceglilo al passo 1 con «File sul PC…».',
+      lOrig: 'pagina dei download di Radtel, voce «Radtel RT-950 PRO Upgrading firmware» (file .BTF dentro lo zip)',
+      lNic: 'pagina di nicsure su Patreon, raccolta «nicFW RT-950 Pro Releases» (file .btf)',
+      lFer: 'sito dell\'autore, con il file di aggiornamento .ffw',
+      lFerGit: 'pagina delle versioni su GitHub',
+      lSvc: 'deposito pubblico di nicsure su GitHub (file rt950pro_flash_backup_restore.btf)',
+      logCopy: 'Copia il registro',
+      logCopied: 'Registro copiato',
       untested: 'Questa procedura segue le indicazioni degli autori dei firmware, ma con questo programma non è ancora stata provata su una radio vera.',
     };
     // 4.60: piccole spiegazioni (tasto «i») per chi non è esperto
@@ -140,10 +158,20 @@ const Firmware = {
       copy: 'La copia intera è la fotografia di tutta la memoria della radio, taratura di fabbrica compresa. È l\'unico modo per riportare la radio esattamente com\'era: conservala in un posto sicuro.',
       restore: 'Il ripristino riscrive la memoria della radio con la copia intera. Il programma confronta la taratura: se la copia è di un\'altra radio si ferma senza scrivere niente.',
       parts: 'Ferrite tiene testi, caratteri e logo in una parte della memoria della radio: questo pulsante li scrive dal file .ffw. Senza, Ferrite funziona con i testi di riserva.',
+      service: 'Il firmware di servizio «Backup & Restore» è un piccolo programma di nicsure che sa fare solo due cose: leggere tutta la memoria della radio e riscriverla. Con lui acceso la radio non trasmette e non riceve. Non cancella niente: quando hai finito carichi di nuovo il firmware normale.',
       bootmode: 'Modalità di aggiornamento: radio spenta, tieni premuti i due tasti laterali in basso e accendila; sullo schermo compare «Update». In questa modalità la radio accetta sempre un firmware, anche dopo un caricamento non riuscito.',
     };
     const ib = k => ` <button type="button" class="ibtn" data-i="${k}" title="Spiegazione">i</button>`;
-    const FLSI = new Map([[FLS.fService, 'bootmode'], [FLS.fLoad, 'bootmode'], [FLS.power, 'bootmode'], [FLS.copy, 'copy'], [FLS.copyMust, 'copy'], [FLS.fCopy, 'copy'], [FLS.fRestore, 'restore'], [FLS.aParts, 'parts']]);
+    const FLSI = new Map([[FLS.fService, 'bootmode'], [FLS.fLoad, 'bootmode'], [FLS.power, 'bootmode'], [FLS.copy, 'copy'], [FLS.copyMust, 'copy'], [FLS.fCopy, 'copy'], [FLS.fRestore, 'restore'], [FLS.aParts, 'parts'], [FLS.svcCopy, 'service']]);
+    // 4.61: pagine da cui scaricare i firmware (controllate il 14/12/2026)
+    const FLLINKS = [
+      ['Firmware originale di Radtel', 'https://www.radtels.com/pages/software-download', FLS.lOrig],
+      ['nicFW950', 'https://www.patreon.com/collection/1816951', FLS.lNic],
+      ['Ferrite', 'https://ferritefw.dev/', FLS.lFer],
+      ['Ferrite', 'https://github.com/FerriteFW/ferrite/releases', FLS.lFerGit],
+      ['Firmware di servizio «Backup & Restore»', 'https://github.com/nicsure/RT-950-Pro-Web-Flasher', FLS.lSvc],
+    ];
+    const SVCURL = 'https://raw.githubusercontent.com/nicsure/RT-950-Pro-Web-Flasher/main/rt950pro_flash_backup_restore.btf';
     // la copia intera rispetto al passaggio scelto: si può partire?
     const flCopyGate = (from, to) => {
       if (from === to || (from !== 'ferrite' && to !== 'ferrite')) return { ok: true, text: '' };
@@ -156,9 +184,9 @@ const Firmware = {
     };
     const flSteps = (from, to) => {
       if (from === 'ferrite') return { before: [FLS.save, FLS.fCopy].concat(to === 'orig' ? [FLS.stock] : [], [FLS.power, FLS.fService, FLS.fRestore, FLS.fLoad]), after: to === 'nicfw' ? [FLS.aOff, FLS.aNicReset, FLS.aCard, FLS.aNicCal] : [FLS.aOff, FLS.aCard] };
-      if (to === 'ferrite') return { before: [FLS.save, FLS.copyMust, FLS.stock, FLS.pending, FLS.power], after: [FLS.aOff, FLS.aParts, FLS.aCard] };
-      if (to === 'nicfw') return { before: [FLS.save, FLS.copy, FLS.stock, FLS.power], after: [FLS.aOff, FLS.aNicReset, FLS.aCard, FLS.aNicCal] };
-      return { before: [FLS.save, FLS.copy, FLS.power], after: [FLS.aOff, FLS.aOrigData, FLS.aCard] };
+      if (to === 'ferrite') return { before: [FLS.save, FLS.copyMust, FLS.svcCopy, FLS.stock, FLS.pending, FLS.power], after: [FLS.aOff, FLS.aParts, FLS.aCard] };
+      if (to === 'nicfw') return { before: [FLS.save, FLS.copy, FLS.svcCopy, FLS.stock, FLS.power], after: [FLS.aOff, FLS.aNicReset, FLS.aCard, FLS.aNicCal] };
+      return { before: [FLS.save, FLS.copy, FLS.svcCopy, FLS.power], after: [FLS.aOff, FLS.aOrigData, FLS.aCard] };
     };
     let flStepsKey = '';
     const cardFlavor = expect !== 'bj9000' ? '' : radioKind === 'rtl-rt950pro-nicfw' ? 'nicfw' : radioKind === 'rtl-rt950pro-ferrite' ? 'ferrite' : cardId === 'rtl-rt-950-pro' ? 'orig' : '';
@@ -178,7 +206,7 @@ const Firmware = {
     };
     const kind = () => (fw && fw.kind) || expect || '';
     const radioName = () => (radioKind && App.defs[radioKind] && App.defs[radioKind].name) || TARGET[expect] || 'questa radio';
-    const m = openModal(`<div class="dialog mid fwdlg"><header>⬆ Aggiornamento del firmware${expect ? ' — ' + esc(cardFlavor === 'nicfw' || cardFlavor === 'ferrite' ? 'Radtel ' + FL[cardFlavor].card : TARGET[expect]) : ''}</header><div class="body">
+    const m = openModal(`<div class="dialog mid fwdlg"><header>⬆ Aggiornamento del firmware${expect ? ' — ' + esc(cardFlavor ? 'Radtel ' + FL[cardFlavor].card : TARGET[expect]) : ''}</header><div class="body">
       <div data-setup>
         ${cardFlavor ? `<div data-flavor class="fwbox flbox"><b>Radtel RT-950 Pro — scheda con ${esc(FL[cardFlavor].name)}.</b> Da qui gestisci il firmware di questa scheda:
           <div class="radiolist" style="margin-top:6px"><div>
@@ -186,7 +214,14 @@ const Firmware = {
             <label><input type="radio" name="flmode" value="replace"> <b>Sostituisci</b> — metti nella radio un altro firmware:
               <select data-fltarget></select></label>${ib('replace')}</div></div>
           <div class="note" data-flhint style="margin-top:6px"></div>
-          <div data-flsteps class="flsteps" style="display:none"></div></div>` : ''}
+          <div data-flsteps class="flsteps" style="display:none"></div>
+          <div class="flsvc"><b>🛟 ${esc(FLS.svcTitle)}</b>${ib('service')}
+            <div>${esc(FLS.svcWhat)}</div>
+            <ol><li>${esc(FLS.svc1)}${ib('bootmode')}</li><li>${esc(FLS.svc2)}</li><li>${esc(FLS.svc3)}</li></ol>
+            <button type="button" class="btn" data-svcget>⬇ ${esc(FLS.svcGet)}</button></div>
+          <div class="flsvc"><b>🌐 ${esc(FLS.linksTitle)}</b>
+            <ul>${FLLINKS.map(l => `<li><a href="${l[1]}" data-ext>${esc(l[0])}</a> — <span>${esc(l[2])}</span></li>`).join('')}</ul>
+            <div class="note">${esc(FLS.linksNote)}</div></div></div>` : ''}
         <h4 class="fwh"><span class="num">1</span> Firmware</h4>
         <div class="row"><button class="btn" data-file>📂 File sul PC…</button>
           <span class="note">oppure da Internet:</span>
@@ -210,6 +245,7 @@ const Firmware = {
             <button class="btn" data-refresh title="Cerca di nuovo le porte">🔄 Aggiorna</button></div>
           <div data-fullcopy class="fwbox" style="display:none"><b>Radtel RT-950 Pro: copia intera della memoria.</b>
             Salva in un file tutta la memoria della radio (4 MiB), taratura compresa: serve per tornare al firmware di Radtel dopo aver provato un firmware non originale. Non scrive niente nella radio.
+            <div class="note" style="margin-top:4px"><b>${esc(FLS.svcNeed)}</b></div>
             <div style="margin-top:6px"><button class="btn" data-fcbtn disabled>💾 Copia intera della memoria (4 MiB)…</button>${ib('copy')}</div>
             <div data-rt950exp style="display:none;margin-top:8px;border-top:1px dashed #b60;padding-top:6px"><b>⚠ Funzioni sperimentali (solo nelle versioni di prova): non ancora provate su una radio vera.</b>
               Scrivono direttamente nella memoria della radio: usale solo se sai che cosa stai facendo.
@@ -356,6 +392,7 @@ const Firmware = {
         <div class="pbar"><div data-bar></div></div>
         <div class="note" data-msg style="margin-top:6px"></div>
         <pre class="fwlog" data-log></pre>
+        <div style="margin-top:4px"><button type="button" class="btn" data-logcopy>📋 ${esc(FLS.logCopy)}</button> <span class="note" data-logcopied></span></div>
         <p data-final style="margin-top:12px;display:none"></p>
         <ul class="warnlist" data-notes style="display:none"></ul>
       </div>
@@ -444,6 +481,13 @@ const Firmware = {
       const want = (fw && fw.confirm) || (k === 'anc' || !k ? 'BJ8300' : '');
       $('[data-typelabel]', el).textContent = want ? 'Scrivi ' + want : 'Scrivi il modello indicato dal file';
       const typedOk = !needTyped() || $('[data-typed]', el).value.toUpperCase().replace(/[\s\-_.]/g, '') === want;
+      // 4.61: con nicFW950 o Ferrite il programma non può portare la radio nel caricatore (il comando è del
+      // firmware originale): resta solo la modalità manuale, che è quella della procedura guidata
+      if (cardFlavor === 'nicfw' || cardFlavor === 'ferrite') {
+        const au = $('input[name=btmode][value=auto]', el);
+        if (au.checked) $('input[name=btmode][value=manual]', el).checked = true;
+        au.closest('label').style.display = 'none';
+      }
       const fl = flCheck();
       $('[data-flres]', el).innerHTML = fl.html;
       let stepsOk = true;
@@ -831,6 +875,29 @@ const Firmware = {
       d.textContent = FLI[b.dataset.i] || '';
       host.appendChild(d);
     });
+    // 4.61: collegamenti alle pagine degli autori, firmware di servizio dal deposito pubblico, copia del registro
+    el.addEventListener('click', ev => {
+      const a = ev.target.closest && ev.target.closest('a[data-ext]');
+      if (!a) return;
+      ev.preventDefault();
+      Info.open(a.getAttribute('href'));
+    });
+    if ($('[data-svcget]', el)) $('[data-svcget]', el).onclick = () => {
+      if (running) return;
+      $('[data-url]', el).value = SVCURL;
+      $('[data-down]', el).click();
+    };
+    $('[data-logcopy]', el).onclick = async () => {
+      const t = $('[data-log]', el).textContent, out = $('[data-logcopied]', el);
+      try { await navigator.clipboard.writeText(t); }
+      catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = t; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } finally { ta.remove(); }
+      }
+      out.textContent = FLS.logCopied;
+      setTimeout(() => { out.textContent = ''; }, 2500);
+    };
     $('[data-cpbtn]', el).onclick = async () => {
       if (running) return;
       try { rt950copy = await api('fw/fullcopy/pick', {}, { quiet: true }); refresh(); } catch (e) { reportError(e); }

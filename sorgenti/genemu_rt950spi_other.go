@@ -14,7 +14,10 @@ package main
 // codice della copia: risponde alla lettura da 4096 byte solo dopo il byte 00 di
 // chiusura, somma indirizzo e dati, conferma due volte il cambio di velocità.
 
-import "sync"
+import (
+	"sync"
+	"time"
+)
 
 type spiEmu struct {
 	mu     sync.Mutex
@@ -32,12 +35,23 @@ type spiEmu struct {
 	// 4.60: il firmware di servizio pubblico (deposito dell'autore, 25/10/2026) non
 	// ha i comandi «salva» (48) e «riavvia» (50): li ignora, senza conferma
 	noSave    bool
-	lateSpoil int         // con noSave: al «salva» questo blocco perde un bit (dati non rimasti nella radio)
-	spoil     map[int]int // blocco → quante scritture arrivano rovinate nella memoria
-	deadFrom  int         // dalla scrittura numero N (1 = la prima) la radio non conferma più (0 = mai)
+	lateSpoil int // questo blocco perde un bit dopo l'ultima scrittura (dati non rimasti nella radio); vedi spoilAt
+	spoilAt   int // lateSpoil si guasta quando le scritture arrivano a questo numero
+	// 4.61: il firmware vero torna a 38400 dopo 5 s di silenzio; il programma, che
+	// parla ancora a 115200, da quel momento non riceve più niente (prove di Daniele
+	// del 14/12: «la radio non risponde» al primo blocco riletto dopo l'attesa del «salva»)
+	idleBack time.Duration // 0 = mai
+	last     time.Time
+	fell     bool        // è tornata alla velocità di partenza: sorda fino alla fine
+	spoil    map[int]int // blocco → quante scritture arrivano rovinate nella memoria
+	deadFrom int         // dalla scrittura numero N (1 = la prima) la radio non conferma più (0 = mai)
 }
 
 func (e *spiEmu) serve(p Port) error {
+	// una porta appena aperta parla alla velocità di partenza: la radio sente di nuovo
+	e.mu.Lock()
+	e.fell, e.last = false, time.Time{}
+	e.mu.Unlock()
 	for {
 		c, err := emuRead(p, 1)
 		if err != nil {
@@ -48,6 +62,16 @@ func (e *spiEmu) serve(p Port) error {
 		}
 		if c, err = emuRead(p, 1); err != nil {
 			return nil
+		}
+		e.mu.Lock()
+		if e.idleBack > 0 && e.baud != 0 && !e.last.IsZero() && time.Since(e.last) > e.idleBack {
+			e.fell = true
+		}
+		e.last = time.Now()
+		fell := e.fell
+		e.mu.Unlock()
+		if fell {
+			continue
 		}
 		switch c[0] {
 		case 0x70:
@@ -114,15 +138,15 @@ func (e *spiEmu) serve(p Port) error {
 				e.spoil[addr/4096]--
 				e.mem[addr+7] ^= 0x10
 			}
+			if e.lateSpoil > 0 && len(e.writes) == e.spoilAt {
+				e.mem[e.lateSpoil+3] ^= 1
+			}
 			e.mu.Unlock()
 			p.Write([]byte{0xAA, 0x20})
 		case 0x48:
 			e.mu.Lock()
 			e.saved++
 			quiet := e.noSave
-			if quiet && e.lateSpoil > 0 {
-				e.mem[e.lateSpoil+3] ^= 1
-			}
 			e.mu.Unlock()
 			if !quiet {
 				p.Write([]byte{0xAA, 0x48})
@@ -137,4 +161,19 @@ func (e *spiEmu) serve(p Port) error {
 			e.mu.Unlock()
 		}
 	}
+}
+
+// spiEmuMem: memoria di una radio per le prove dell'interfaccia (l'ultimo MiB è
+// vuoto, come nella copia di una radio nuova)
+func spiEmuMem() []byte {
+	mem := make([]byte, 4096*1024)
+	x := uint32(950)
+	for i := range mem {
+		mem[i] = 0xFF
+		if i < 3<<20 {
+			x = x*1664525 + 1013904223
+			mem[i] = byte(x >> 24)
+		}
+	}
+	return mem
 }

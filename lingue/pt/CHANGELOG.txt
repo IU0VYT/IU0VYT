@@ -7,6 +7,24 @@ das versões anteriores (1.0 - 4.12) está no original italiano, CHANGELOG.txt, 
 principal do pacote; as principais novidades de cada versão estão também resumidas em
 LEIAME.txt.
 
+4.61.0 (15/12/2026)
+-------------------
+- RT-950 Pro, restauro da cópia completa da memória: funciona à primeira tentativa.
+  A verificação final dos blocos faz-se agora logo após a escrita: antes vinha
+  depois de uma espera em que o firmware de serviço voltava à velocidade inicial, e
+  o rádio parecia não responder (função das versões de teste)
+- RT-950 Pro com Ferrite: «Identificar» e a identificação automática reconhecem o
+  rádio; antes era preciso escolher o separador à mão e aparecia o aviso «um
+  dispositivo responde mas não se deixa ler»
+- «Identificar» com o separador já aberto: para o RT-950 Pro com nicFW950 ou Ferrite
+  e para os rádios com nicFW basta uma verificação breve, sem reler toda a memória
+- Janela do firmware do RT-950 Pro: caixa sobre o firmware de serviço «Backup &
+  Restore» (quando é preciso, como se usa, botão para o descarregar), ligações para
+  as páginas onde descarregar a última versão do firmware original, do nicFW950, do
+  Ferrite e do firmware de serviço, botão «Copiar o registo»; um restauro vale para
+  uma única troca de firmware
+- Galeria: 812 modelos de 64 marcas (762 com canais, 676 com definições).
+
 4.60.0 (14/12/2026)
 -------------------
 - Radtel RT-950 Pro com Ferrite 0.9.12: corrigido o erro «versão do rádio

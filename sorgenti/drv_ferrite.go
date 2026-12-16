@@ -71,8 +71,10 @@ var ferReplyWait = 2 * time.Second
 
 type ferFam struct{}
 
+const ferriteID = "rtl-rt950pro-ferrite"
+
 func init() {
-	genRegister(&genModel{ID: "rtl-rt950pro-ferrite", Vendor: "Radtel", Model: "RT-950 Pro", Variant: "Ferrite", RClass: "IU0VYT_Ferrite",
+	genRegister(&genModel{ID: ferriteID, Vendor: "Radtel", Model: "RT-950 Pro", Variant: "Ferrite", RClass: "IU0VYT_Ferrite",
 		Name: "Radtel RT-950 Pro (firmware Ferrite)", Slots: ferMaxChan, First: 1, NameMax: ferNameLen, Charset: charsetASCII,
 		Powers: []genPower{{"Alta", 0, 0}, {"Media", 0, 1}, {"Bassa", 0, 2}},
 		Bands:  []band{{nicfwMinHz, nicfwMaxHz}}, Narrow: true, NoChirp: true, DCS: dtcsCodes, Baud: 115200, Fam: ferFam{},
@@ -83,8 +85,24 @@ func init() {
 			"prima di scrivere il programma rilegge la radio e manda solo i canali cambiati. "})
 }
 
-// la scheda si sceglie a mano: il saluto di Ferrite non entra nel giro di «Identifica»
-func (ferFam) noIdent() {}
+// 4.61: Ferrite entra nel giro di «Identifica» e nell'identificazione automatica
+// (prove di Daniele del 14/12/2026, passi 4.2 e 6.2: dopo l'installazione la
+// radio non veniva riconosciuta e la scheda andava scelta a mano; fino alla 4.60
+// il saluto era fuori dal giro perché nessuna radio vera lo aveva confermato).
+// In coda al giro: per le altre radio la ricerca resta quella di prima.
+func (ferFam) identLast() {}
+
+// quick (4.61): controllo breve con la scheda già aperta. È il solo saluto, che
+// Ferrite riceve in funzionamento normale e che non cambia niente nella radio
+// (caso 1 di identquick.go); ferOpen controlla versione del collegamento e
+// consenso della radio.
+func (ferFam) quick(ctx context.Context, m *genModel, port string) error {
+	s, err := ferOpen(ctx, m, port)
+	if err != nil {
+		return err
+	}
+	return s.p.Close()
+}
 
 func (ferFam) imgSize(m *genModel) int { return ferImgFull }
 func (ferFam) fitBySet()               {}

@@ -1,11 +1,29 @@
 IU0VYT FLASH - CANALI, PONTI E FIRMWARE DELLE RADIO RICETRASMITTENTI
 ====================================================================
-Versione 4.60.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
+Versione 4.61.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
 Autore: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sito web: https://iu0vyt.github.io/IU0VYT/
 Codice sorgente e rilasci: https://github.com/IU0VYT/IU0VYT
 Licenza: GNU General Public License versione 3 o successiva (software libero, SENZA
 ALCUNA GARANZIA): vedi LICENSE.txt e AUTORI_E_LICENZE.txt.
+Novità della 4.61.0:
+- RT-950 Pro, ripristino della copia intera della memoria: riesce al primo
+  tentativo. Il controllo finale dei blocchi ora si fa subito dopo la
+  scrittura: prima veniva dopo un'attesa in cui il firmware di servizio
+  tornava alla velocità di partenza, e la radio sembrava non rispondere
+  (funzione delle versioni di prova)
+- RT-950 Pro con Ferrite: «Identifica» e l'identificazione automatica
+  riconoscono la radio; prima la scheda andava scelta a mano e compariva
+  l'avviso «un dispositivo risponde ma non si lascia leggere»
+- «Identifica» con la scheda già aperta: per la RT-950 Pro con nicFW950 o
+  con Ferrite e per le radio con nicFW basta un controllo breve, senza
+  rileggere tutta la memoria
+- Finestra del firmware della RT-950 Pro: riquadro sul firmware di servizio
+  «Backup & Restore» (quando serve, come si usa, pulsante per scaricarlo),
+  collegamenti alle pagine da cui scaricare l'ultima versione del firmware
+  originale, di nicFW950, di Ferrite e del firmware di servizio, pulsante
+  «Copia il registro»; un ripristino vale per un solo cambio di firmware
+- Galleria: 812 modelli di 64 marche (762 con canali, 676 con impostazioni).
 Novità della 4.60.0:
 - Radtel RT-950 Pro con Ferrite 0.9.12: corretto l'errore «versione della
   radio sconosciuta» che compariva a ogni collegamento dalla scheda Ferrite

@@ -160,7 +160,7 @@ func TestRT950FullCopyAPI449(t *testing.T) {
 		call("fw/fullcopy", map[string]string{"port": "COM7"})
 		stt = wait()
 	})
-	if stt["state"] != "error" || !strings.Contains(stt["error"].(string), "Identificazione") {
+	if stt["state"] != "error" || !strings.Contains(stt["error"].(string), "firmware di servizio «Backup & Restore»") {
 		t.Fatalf("errore atteso, ottenuto %v", stt)
 	}
 	if fs, _ := filepath.Glob(filepath.Join(app.backupDir(), "*.950spi")); len(fs) != 1 {

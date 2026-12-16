@@ -613,6 +613,9 @@ kbd { background: #f3f5f8; border: 1px solid var(--line); border-bottom-width: 2
 .ibtn { width: 18px; height: 18px; padding: 0; margin-left: 4px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: inherit; font: italic bold 11px Georgia, serif; line-height: 16px; cursor: pointer; vertical-align: middle; }
 .flbox .radiolist label { display: inline-block; }
 .ibtn:hover { background: var(--line); }
+.flsvc { margin-top: 8px; padding-top: 6px; border-top: 1px dashed var(--line); font-size: 13px; }
+.flsvc ol, .flsvc ul { margin: 4px 0 6px 20px; padding: 0; }
+.flsvc a { font-weight: 600; }
 .ibanner { margin: 4px 0 6px; padding: 6px 8px; border-left: 3px solid #2a7; background: rgba(40, 160, 110, .10); border-radius: 3px; font-size: 12.5px; }
 .altlist { max-height: 46vh; overflow-y: auto; }
 .fwgood { margin: 6px 0; padding: 6px 10px; background: #e8f7e8; border: 1px solid #8cc48c; border-radius: 4px; }

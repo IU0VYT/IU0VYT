@@ -1,6 +1,6 @@
 IU0VYT FLASH - KANÄLE, RELAIS UND FIRMWARE VON FUNKGERÄTEN
 ==========================================================
-Version 4.60.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
+Version 4.61.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
 Sprachen.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
@@ -11,6 +11,24 @@ Dies ist die deutsche Übersetzung von LEGGIMI.txt (das italienische Original is
 maßgebliche Text). Die Neuerungen früherer Versionen stehen im italienischen
 CHANGELOG.txt im Hauptordner (CHANGELOG.txt hier enthält den übersetzten Eintrag
 4.13).
+Neu in 4.61.0:
+- RT-950 Pro, Wiederherstellung der vollständigen Speicherkopie: sie gelingt beim
+  ersten Versuch. Die Schlusskontrolle der Blöcke erfolgt jetzt direkt nach dem
+  Schreiben: Vorher kam sie nach einer Wartezeit, in der die Service-Firmware auf
+  ihre Anfangsgeschwindigkeit zurückfiel, und das Funkgerät schien nicht zu antworten
+  (Funktion der Testversionen)
+- RT-950 Pro mit Ferrite: „Identifizieren“ und die automatische Erkennung erkennen
+  das Funkgerät; vorher musste der Reiter von Hand gewählt werden und es erschien der
+  Hinweis „ein Gerät antwortet, lässt sich aber nicht lesen“
+- „Identifizieren“ bei bereits geöffnetem Reiter: für das RT-950 Pro mit nicFW950
+  oder Ferrite und für Funkgeräte mit nicFW genügt eine kurze Prüfung, ohne den
+  ganzen Speicher erneut zu lesen
+- Firmware-Fenster des RT-950 Pro: Kasten zur Service-Firmware „Backup & Restore“
+  (wann sie nötig ist, wie man sie benutzt, Schaltfläche zum Herunterladen), Links zu
+  den Seiten mit der neuesten Version der Original-Firmware, von nicFW950, Ferrite
+  und der Service-Firmware, Schaltfläche „Protokoll kopieren“; eine Wiederherstellung
+  gilt nur für einen Firmware-Wechsel
+- Galerie: 812 Modelle von 64 Marken (762 mit Kanälen, 676 mit Einstellungen).
 Neu in 4.60.0:
 - Radtel RT-950 Pro mit Ferrite 0.9.12: Fehler „unbekannte Version des Funkgeräts“
   behoben, der bei jeder Verbindung von der Ferrite-Karte aus erschien (Kanäle,

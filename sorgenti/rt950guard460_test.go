@@ -155,3 +155,44 @@ func TestRT950CopyState460(t *testing.T) {
 		t.Fatal("file sparito: la copia non deve valere")
 	}
 }
+
+// 4.61: un ripristino vale per un solo caricamento. Con la 4.60 restava buono
+// per 24 ore anche dopo che un altro firmware era stato caricato (ripristino al
+// ritorno da nicFW950, poi Ferrite, poi ritorno da Ferrite senza ripristino).
+func TestRT950RestoreUnaVolta461(t *testing.T) {
+	a := newApp(mustStore(t))
+	img := spiTestMem()
+	p := filepath.Join(t.TempDir(), "copia.950spi")
+	if err := os.WriteFile(p, img, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	a.rt950RememberRestore(p, img)
+	if c := a.rt950CopyState(); c == nil || !c.Restored {
+		t.Fatalf("dopo il ripristino: %+v", c)
+	}
+	// il firmware di servizio non consuma il ripristino (si carica PRIMA di farlo)
+	a.rt950AfterLoad("COM7", "service")
+	if c := a.rt950CopyState(); !c.Restored {
+		t.Fatal("il firmware di servizio ha consumato il ripristino")
+	}
+	// da Ferrite al firmware di arrivo: ammesso, e poi il ripristino non vale più
+	if err := rt950SwapCheck("ferrite", "nicfw", true, a.rt950CopyState()); err != nil {
+		t.Fatal(err)
+	}
+	a.rt950AfterLoad("COM7", "nicfw")
+	c := a.rt950CopyState()
+	if c == nil || !c.OK || c.Restored {
+		t.Fatalf("dopo il caricamento: %+v", c)
+	}
+	if err := rt950SwapCheck("ferrite", "orig", true, c); err == nil {
+		t.Fatal("secondo ritorno da Ferrite senza un ripristino nuovo: doveva essere rifiutato")
+	}
+	// la radio di quella porta è ricordata con il firmware appena caricato
+	if l := a.store.Get().PortRadios[probeKey("COM7")]; len(l) == 0 || l[0] != nicfw950ID {
+		t.Fatalf("radio ricordata sulla porta: %v", l)
+	}
+	a.rt950AfterLoad("COM7", "ferrite")
+	if l := a.store.Get().PortRadios[probeKey("COM7")]; l[0] != ferriteID {
+		t.Fatalf("radio ricordata sulla porta: %v", l)
+	}
+}

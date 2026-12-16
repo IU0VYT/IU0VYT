@@ -123,6 +123,7 @@ func setupEmulatedRadios() {
 	// Una radio simulata per porta, che resta la stessa tra una riapertura e l'altra
 	// (cambi di velocità durante l'aggiornamento).
 	kdhx, bj9k, k9g := newKdh2Emu(kdhxProto, nil, false), newKdh2Emu(bj9000Proto, nil, false), newK9gEmu(nil, false)
+	spi950 := &spiEmu{mem: spiEmuMem(), badAt: -1, noSave: true, idleBack: 5 * time.Second}
 	var kdh *kdhEmu
 	var tdh *tdhEmu
 	var rh5 *rh5Emu
@@ -136,7 +137,8 @@ func setupEmulatedRadios() {
 			PortInfo{"COM10", "USB-SERIAL CH340 (COM10) - UV-25 Plus simulata (firmware)"}, PortInfo{"COM11", "USB-SERIAL CH340 (COM11) - BJ-9000 simulata (firmware)"},
 			PortInfo{"COM12", "USB-SERIAL CH340 (COM12) - UV-9G simulata (firmware)"}, PortInfo{"COM13", "USB-SERIAL CH340 (COM13) - RT-730 simulata nel caricatore (firmware)"},
 			PortInfo{"COM14", "USB-SERIAL CH340 (COM14) - RA89 simulata in aggiornamento (firmware)"}, PortInfo{"COM15", "USB-SERIAL CH340 (COM15) - RA79 V3 simulata nel caricatore (firmware)"},
-			PortInfo{"COM16", "USB-SERIAL CH340 (COM16) - RT85 5 W simulata in aggiornamento (firmware)"})
+			PortInfo{"COM16", "USB-SERIAL CH340 (COM16) - RT85 5 W simulata in aggiornamento (firmware)"},
+			PortInfo{"COM17", "USB-SERIAL CH340 (COM17) - RT-950 Pro simulata con il firmware di servizio"})
 	}
 	openPortFunc = func(name string, baud int) (Port, error) {
 		a, b := newPipe()
@@ -173,6 +175,10 @@ func setupEmulatedRadios() {
 		case "COM14":
 			// 4.4: Retevis RA89 in modalità di aggiornamento
 			go newThEmu(thHelloRA89).serve(b, baud)
+		case "COM17":
+			// 4.61: RT-950 Pro con il firmware di servizio «Backup & Restore», come quello
+			// vero: niente «salva», e dopo 5 s di silenzio torna alla velocità di partenza
+			go spi950.serve(b)
 		case "COM16":
 			// 4.5: Retevis RT85 (5 W) in modalità di aggiornamento
 			go newThEmu(thHelloRT85_5W).serve(b, baud)

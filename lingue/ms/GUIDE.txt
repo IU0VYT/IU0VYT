@@ -1,6 +1,6 @@
 IU0VYT FLASH - SALURAN, PENGULANG DAN PERISIAN TEGAR RADIO PEMANCAR-PENERIMA
 ===========================================================================
-Versi 4.60.0 - satu fail boleh laku sahaja, tanpa pemasangan, antara muka dalam 13 bahasa.
+Versi 4.61.0 - satu fail boleh laku sahaja, tanpa pemasangan, antara muka dalam 13 bahasa.
 Pengarang: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Laman web: https://iu0vyt.github.io/IU0VYT/
 Kod sumber dan keluaran: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,23 @@ SEBARANG JAMINAN): lihat LICENSE.txt dan AUTHORS_AND_LICENSES.txt.
 Ini ialah terjemahan bahasa Melayu bagi LEGGIMI.txt (teks asal bahasa Itali ialah teks
 rujukan). Berita versi terdahulu ada dalam CHANGELOG.txt bahasa Itali dalam folder
 utama (CHANGELOG.txt di sini mengandungi entri 4.14 yang diterjemahkan).
+Baharu dalam 4.61.0:
+- RT-950 Pro, pemulihan salinan penuh memori: berjaya pada percubaan pertama.
+  Semakan akhir blok kini dibuat sejurus selepas penulisan: sebelum ini ia dibuat
+  selepas satu tempoh menunggu, ketika itu firmware servis kembali ke kelajuan
+  asal dan radio kelihatan tidak menjawab (fungsi versi ujian)
+- RT-950 Pro dengan Ferrite: “Kenal pasti” dan pengecaman automatik mengenali
+  radio; sebelum ini tab perlu dipilih secara manual dan notis “satu peranti
+  menjawab tetapi tidak dapat dibaca” muncul
+- “Kenal pasti” dengan tab sudah terbuka: bagi RT-950 Pro dengan nicFW950 atau
+  Ferrite dan radio dengan nicFW, semakan ringkas sudah memadai tanpa membaca
+  semula seluruh memori
+- Tetingkap firmware RT-950 Pro: kotak tentang firmware servis “Backup & Restore”
+  (bila diperlukan, cara menggunakannya, butang untuk memuat turun), pautan ke
+  halaman untuk memuat turun versi terkini firmware asal, nicFW950, Ferrite dan
+  firmware servis, butang “Salin log”; satu pemulihan sah untuk satu pertukaran
+  firmware sahaja
+- Galeri: 812 model daripada 64 jenama (762 dengan saluran, 676 dengan tetapan).
 Baharu dalam 4.60.0:
 - Radtel RT-950 Pro dengan Ferrite 0.9.12: membetulkan ralat “versi radio tidak
   diketahui” yang muncul pada setiap sambungan daripada kad Ferrite (saluran,

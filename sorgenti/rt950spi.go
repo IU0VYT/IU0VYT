@@ -120,6 +120,17 @@ func spiFaster(s *rawSess) (fast bool, err error) {
 	return false, s.p.Purge()
 }
 
+// spiNoService (4.61): la radio non risponde al primo comando del firmware di
+// servizio. Quasi sempre vuol dire che nella radio è acceso il firmware normale:
+// il messaggio lo dice, con che cosa fare (richiesta di Daniele del 14/12/2026:
+// all'utente deve essere chiaro quando serve il firmware di servizio).
+func spiNoService(err error) error {
+	if err != errTimeout {
+		return genFail("Identificazione", err)
+	}
+	return errors.New("la radio non risponde ai comandi del firmware di servizio. Per la copia intera e per il ripristino nella radio deve essere acceso il firmware di servizio «Backup & Restore» (file rt950pro_flash_backup_restore.btf): metti la radio in modalità di aggiornamento, caricalo dal passo 1 di questa finestra, aspetta che sullo schermo compaia «BACKUP & RESTORE» e riprova. Se il firmware di servizio è già acceso, controlla cavo e porta")
+}
+
 // spiReadAll: l'intera memoria, 1024 blocchi da 4096 byte a partire da zero.
 // Non scrive niente nella radio.
 func spiReadAll(ctx context.Context, port string, prog Progress) ([]byte, error) {
@@ -130,7 +141,7 @@ func spiReadAll(ctx context.Context, port string, prog Progress) ([]byte, error)
 	defer s.p.Close()
 	prog(0, spiSize, "Collegamento con la radio…")
 	if _, err := spiFaster(s); err != nil {
-		return nil, genFail("Identificazione", err)
+		return nil, spiNoService(err)
 	}
 	img := make([]byte, 0, spiSize)
 	for a := 0; a < spiSize; a += spiBlock {

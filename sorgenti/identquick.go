@@ -232,6 +232,49 @@ func (jc8810Fam) quick(ctx context.Context, m *genModel, port string) error {
 	return rt900Quick(ctx, m, port)
 }
 
+// ---------------------------------------------------------------- nicFW
+
+// 4.61 (prove di Daniele del 14/12/2026, passo 2.4: con la scheda di nicFW950
+// aperta «Identifica» rileggeva tutta la memoria).
+//
+// nicFW880 / nicFW950: ogni blocco si chiede con una domanda a sé, in
+// funzionamento normale, senza entrare in programmazione (caso 1). Si leggono
+// il primo blocco e quello delle impostazioni: tutti e due devono arrivare con
+// l'indirizzo chiesto e la somma di controllo giusta (nicfw880Read).
+func (nicfw880Fam) quick(ctx context.Context, m *genModel, port string) error {
+	s, err := rawOpen(ctx, port, m.Baud)
+	if err != nil {
+		return err
+	}
+	defer s.p.Close()
+	lk := nicfwLinkOf(m)
+	if _, err := nicfw880Read(s, nicfw880Base, lk); err != nil {
+		return genFail("Identificazione", err)
+	}
+	if _, err := nicfw880Read(s, nicfw880Base+nicfw880SetAt, lk); err != nil {
+		return genFail("Identificazione", err)
+	}
+	return nil
+}
+
+// nicFW 2.x (TD-H3 e simili): fermata della radio, primo blocco, ripresa: l'inizio
+// e la fine di ogni lettura normale (caso 2).
+func (nicfwFam) quick(ctx context.Context, m *genModel, port string) error {
+	s, err := rawOpen(ctx, port, m.Baud)
+	if err != nil {
+		return err
+	}
+	defer s.p.Close()
+	if err := nicfwAck(s, 0x45); err != nil {
+		return genFail("Identificazione", err)
+	}
+	if _, err := nicfwReadBlock(s, 0); err != nil {
+		nicfwLast(s, 0x46)
+		return genFail("Lettura del primo blocco", err)
+	}
+	return nicfwAck(s, 0x46)
+}
+
 // ---------------------------------------------------------------- BJ-8300
 
 // btCheck: collegamento, primo blocco, chiusura (come k67Check per la K67 Pro)

@@ -137,7 +137,7 @@ func spiRestoreLog(ctx context.Context, port string, img []byte, force bool, sav
 	defer s.p.Close()
 	prog(0, spiSize, "Collegamento con la radio…")
 	if _, err := spiFaster(s); err != nil {
-		return nil, genFail("Identificazione", err)
+		return nil, spiNoService(err)
 	}
 	// 1. la taratura della radio, prima di tutto
 	cal, err := spiReadBlock(s, spiCalAddr)
@@ -218,29 +218,33 @@ func spiRestoreLog(ctx context.Context, port string, img []byte, force bool, sav
 		res.Written++
 	}
 	logf("Scrittura di %d blocchi: %d s; blocchi con più di un tentativo: %d", len(todo), int(time.Since(t1).Seconds()), res.Retries)
-	// 4. salva; il riavvio non ha conferma.
-	// 4.60: il firmware di servizio pubblico (deposito dell'autore, 25/10/2026) non
-	// ha i comandi «salva» e «riavvia»: scrive ogni blocco subito e a 48 non
-	// risponde. Con la 4.59 questo era un errore a scrittura già finita (il secondo
-	// tentativo non trovava più niente da scrivere e riusciva). Ora il silenzio non
-	// è un errore SE tutti i blocchi scritti, riletti un'altra volta, sono giusti.
+	// 4. rilettura finale di tutti i blocchi scritti, SUBITO (4.61). Il firmware di
+	// servizio torna a 38400 dopo 5 s di silenzio: nella 4.60 questa rilettura
+	// veniva dopo i 10 s di attesa del «salva» e la radio, che non sentiva più il
+	// programma, sembrava muta («la radio non risponde» al primo blocco, a scrittura
+	// già fatta: prove di Daniele del 14/12, passi 3.2, 5.5 e 7.5).
+	for k, a := range todo {
+		prog(spiSize/2+(k*spiSize/2)/len(todo), spiSize, "Controllo finale dei blocchi scritti…")
+		back, err := spiReadBlock(s, a)
+		if err != nil {
+			return fail(a, err)
+		}
+		if !bytes.Equal(back, img[a:a+spiBlock]) {
+			return fail(a, rErr("verifica dopo la scrittura non riuscita"))
+		}
+	}
+	logf("Controllo finale: %d blocchi riletti, tutti uguali alla copia", len(todo))
+	// 5. salva; il riavvio non ha conferma. Il firmware di servizio pubblico
+	// (deposito dell'autore, 25/10/2026) non ha «salva» e «riavvia»: scrive ogni
+	// blocco subito e a 48 non risponde. Il silenzio non è un errore: i blocchi
+	// sono già stati riletti due volte. Dopo questa attesa alla radio non si
+	// chiede più niente.
 	if err := s.send([]byte{0xAA, 0x48}); err != nil {
 		return fail(spiSize, err)
 	}
 	if b := readUpTo(s.ctx, s.p, 2, spiSaveWait); len(b) == 0 {
 		res.NoSave = true
-		logf("Nessuna conferma del salvataggio: firmware di servizio senza «salva»; controllo finale dei blocchi scritti")
-		_ = s.p.Purge()
-		for k, a := range todo {
-			prog(spiSize/2+(k*spiSize/2)/len(todo), spiSize, "Controllo finale dei blocchi scritti…")
-			back, err := spiReadBlock(s, a)
-			if err != nil {
-				return fail(a, err)
-			}
-			if !bytes.Equal(back, img[a:a+spiBlock]) {
-				return fail(a, rErr("verifica dopo la scrittura non riuscita"))
-			}
-		}
+		logf("Nessuna conferma del salvataggio: è normale con il firmware di servizio, che scrive ogni blocco subito")
 	} else if len(b) != 2 || b[0] != 0xAA || b[1] != 0x48 {
 		return fail(spiSize, rErr("la radio non ha confermato il salvataggio"))
 	}
