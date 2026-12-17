@@ -6800,7 +6800,6 @@ cbaff3b1	Radtel RT-950 Pro — kad dengan {0}.
 050fec9f	— masukkan perisian tegar lain ke dalam radio:
 09e41241	Pada langkah 1 pilih {0}. Saluran dan tetapan kekal dalam kad ini.
 c7802fcb	Radio kini mempunyai {0}: untuk saluran dan tetapan gunakan kad «{1}».
-85331f2d	mengemas kini perisian tegar kad ini atau menggantikannya dengan yang lain (asal Radtel, nicFW950, Ferrite)
 a3aa945a	alamat memberi respons, tetapi senarai tidak mengandungi pengulang yang boleh diimport
 deb5464b	permintaan tidak sah
 79cd8526	alamat tidak disimpan: {0}
@@ -6892,7 +6891,6 @@ b8be417f	USB-SERIAL CH340 (COM17) - RT-950 Pro simulasi dengan perisian tegar se
 1df711cf	Operasi yang menulis terus ke dalam memori radio
 c137ebe5	Pemulihan salinan penuh
 8cb9c552	Ferrite: bahagian fail .ffw
-6927a216	Perisian tegar Ferrite, ditulis dari awal oleh pengarangnya (sumber awam, lesen PolyForm Noncommercial: kegunaan bukan komersial): ia bukan perisian tegar Radtel dan bukan nicFW950. Dicuba pada RT-950 Pro sebenar pada Disember 2026 dengan Ferrite 0.9.12. Perisian tegar tidak rasmi terbitan Ferrite, contohnya Hiram, diurus dari tab ini untuk saluran sahaja. Program membaca dan menulis saluran serta tetapan; dari tab ini, dengan «⬆ Kemas kini perisian tegar…», Ferrite dikemas kini dengan fail .ffw pengarang atau digantikan dengan perisian tegar lain.
 83b806e6	Radtel RT-950 Pro dengan perisian tegar Ferrite: 4000 saluran dengan nama sehingga 16 aksara. Kabel pengaturcaraan radio, 115200 baud, radio dihidupkan. Baca radio dahulu dan simpan salinannya. Program menyerahkan saluran kepada radio, yang menyemak dan menyimpannya sendiri: penentukuran dan zon tidak pernah ditulis; tetapan dibaca dan, jika anda mengubahnya, radio yang menyemak dan menggunakannya; sebelum menulis, program membaca semula radio dan menghantar hanya saluran yang berubah.
 8ef9c2c6	📤 Eksport salinan sandaran…
 cb429715	Muatkan dahulu perisian tegar Ferrite dengan «Mulakan kemas kini» dan tunggu sehingga radio bermula semula dengan Ferrite: program menunggunya sehingga 45 saat.
@@ -6935,8 +6933,6 @@ e1ba094c	; gunakan bateri yang dicas penuh.
 e45b61d9	Pada langkah 1 pilih {0}. Selepas penggantian, radio diurus dari tab «{1}».
 ab8d905d	Semak kemas kini setiap kali dimulakan
 6cec0dd6	Program ini tidak mengumpul atau menghantar data peribadi: saluran, tetapan dan salinan radio kekal pada PC ini. Ia bersambung ke Internet hanya untuk menyemak kemas kini di GitHub dan memuat turun fail yang anda minta (perisian tegar, senarai pengulang): laman yang dihubungi menerima alamat IP PC, seperti mana-mana halaman web.
-ebc4267f	Radio mempunyai perisian tegar tidak rasmi terbitan Ferrite (contohnya Hiram): program mengurus saluran dan tetapan yang dikongsi dengan Ferrite.
-11f58f5e	Tetapan tidak ditulis: fail datang daripada perisian tegar yang berbeza daripada radio (Ferrite rasmi dan perisian tegar terbitan). Baca radio dan ubah semula.
 25fad345	RT-950 Pro, perisian tegar terbitan Ferrite tanpa tandatangan (contohnya Hiram), asas {0} ({1}), daripada fail kemas kini .ffw
 f33cafff	Fail kemas kini disemak: cincangan SHA-256 semua fail sepadan dengan manifes
 f63bb3dd	Fail ini tiada tandatangan pengarang Ferrite: ia perisian tegar terbitan (contohnya Hiram) atau binaan sendiri, dan program tidak dapat mengesahkan siapa pembuatnya. Gunakannya hanya jika dimuat turun dari laman pengarangnya
@@ -6954,3 +6950,67 @@ a398f52c	{0} Pengulang GMRS.{1}
 eda43a1f	RT97S GMRS
 6640b2ff	Yaesu FT-8000R
 bf24536c	Retevis RT97S
+922794e6	RT-950 Pro (perisian tegar Hiram)
+444a38bc	Radtel RT-950 Pro (perisian tegar Hiram)
+b78858ba	Laman Hiram
+b3e40b75	perisian tegar Hiram
+39d77872	fail kemas kini .ffw Hiram yang diterbitkan oleh pengarangnya
+798ecab0	Radtel RT-950 Pro dengan perisian tegar Hiram: 4000 saluran dengan nama sehingga 16 aksara. Kabel pengaturcaraan radio, 115200 baud, radio dihidupkan. Baca radio dahulu dan simpan salinannya. Program menyerahkan saluran kepada radio, yang menyemak dan menyimpannya sendiri: penentukuran dan zon tidak pernah ditulis; tetapan dibaca dan, jika anda mengubahnya, radio yang menyemak dan menggunakannya; sebelum menulis, program membaca semula radio dan menghantar hanya saluran yang berubah.
+f7ce4dcb	15 min
+4df81eb2	45 min
+98b9f7b8	90 min
+81c591b6	mengemas kini perisian tegar kad ini atau menggantikannya dengan yang lain (asal Radtel, nicFW950, Ferrite, Hiram)
+76808d79	Skrin permulaan
+7108d2dc	Kad pemilik
+8524f1d4	Amaran cuaca SAME (Amerika Syarikat dan Kanada sahaja)
+6ac74c1d	Pengulang rentas jalur: kuasa
+090fa2fd	Pengulang rentas jalur: pembesar suara hidup
+4e205616	Penerima HF: mod
+de8042b9	Penerima HF: gandaan
+b7acac58	Penerima HF: prapenguat (LNA)
+69748008	Guna kedudukan tetap apabila tiada GPS
+14fd8843	Penganalisis jalur: bilangan bar
+322105bb	Penganalisis jalur: air terjun (waterfall)
+e35687ed	Penganalisis jalur: mod
+defc04ba	Terminal kabel berwarna
+64e31752	Penulisan ramalan untuk mesej
+7be3738d	Skrin dimatikan selepas
+4ba7fb56	Tidak pernah
+d0fb7335	Radio dimatikan secara automatik
+764ba989	Tunjukkan saluran tersembunyi dalam senarai
+6589457b	APRS: sentiasa hantar kedudukan tetap
+13fc59dc	Imbasan turut mendengar frekuensi input pengulang
+82ac9018	Baris di bawah logo semasa dihidupkan
+f4dfc0de	Teks
+8e7c8cde	Apabila pembawa hilang
+fb536dd3	Berhenti pada isyarat
+5e14eb46	Semakan saluran keutamaan
+d14fca95	Tempoh nada DTMF
+47df442c	Lengah sebelum nada DTMF pertama
+0e210313	GPS dimatikan semasa
+18b47dba	Penerimaan
+5c3a9209	Pemancaran
+1c40cbf5	Amaran tiba di destinasi dalam lingkungan
+fef3aca8	Penyahkodan alat kelui (POCSAG)
+4ad6cf5c	Notis pada skrin bagi setiap penyahkodan
+d813b85d	Kelantangan bunyi kekunci
+3f1299e6	Pemasa tidur radio FM
+de9b6bcb	Imbasan bermula ke bawah
+6a11adca	Imbasan yang dihentikan dengan tangan kekal pada isyarat terakhir
+4363c786	Kelantangan bunyi mesej
+5ebda3c1	APRS: jalur C bermula dalam keadaan senyap
+3c2528ba	Penyahkodan nada DTMF yang diterima
+65847115	Zon tempatan: saluran dalam lingkungan
+bb93f404	Satelit: ketinggian minimum laluan
+3df1bd81	APRS: rekod paket yang tidak dinyahkod
+6f402a74	Kelajuan alat kelui
+cd2b7f07	Kad pemilik: nama
+2d896fba	Kad pemilik: telefon
+96b679d3	Kad pemilik: e-mel
+d182133e	Teks di bawah logo semasa dihidupkan
+51e591bf	Hiram ialah perisian tegar terbitan Ferrite: dalam tetingkap ini, apa yang ditulis untuk Ferrite (salinan penuh, bahagian fail .ffw, kembali kepada perisian tegar lain) terpakai dengan cara yang sama untuk Hiram.
+7863c22f	Perisian tegar Hiram, tidak rasmi dan terbitan Ferrite (lesen PolyForm Noncommercial: kegunaan bukan komersial), dengan fungsi untuk gelombang pendek dan isyarat lemah. Belum diuji pada radio sebenar: baca sahaja dahulu. Kad ini juga terpakai untuk binaan Ferrite tidak rasmi yang lain. Dari kad ini, dengan "⬆ Kemas kini perisian tegar…", Hiram dikemas kini dengan fail .ffw miliknya atau digantikan dengan perisian tegar lain.
+71680f17	Perisian tegar Ferrite, ditulis dari awal oleh pengarangnya (sumber awam, lesen PolyForm Noncommercial: kegunaan bukan komersial): ia bukan perisian tegar Radtel dan bukan nicFW950. Dicuba pada RT-950 Pro sebenar pada Disember 2026 dengan Ferrite 0.9.12. Perisian tegar tidak rasmi terbitan Ferrite, contohnya Hiram, mempunyai kadnya sendiri, "RT-950 Pro (perisian tegar Hiram)". Program membaca dan menulis saluran serta tetapan; dari tab ini, dengan «⬆ Kemas kini perisian tegar…», Ferrite dikemas kini dengan fail .ffw pengarang atau digantikan dengan perisian tegar lain.
+bd5d621e	LSB
+0b6be30e	1200 baud
+ecac78e9	2400 baud

@@ -54,7 +54,8 @@ func TestFerriteSettings451(t *testing.T) {
 	}
 	// il record di 414 byte finisce prima delle voci aggiunte dopo: tutte le voci offerte stanno dentro
 	for _, d := range tb.Settings {
-		if at := int(d.Enc.Fields[0][0].(float64)); at < ferSetBase || at >= ferSetBase+414 {
+		// 4.65: le voci di testo non hanno Fields: vale la fine della voce
+		if at := setDefEnd(&d); at <= ferSetBase || at > ferSetBase+414 {
 			t.Errorf("%s fuori dal record (%d)", d.Key, at-ferSetBase)
 		}
 	}
@@ -116,7 +117,7 @@ func TestFerriteSettingsVersions451(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if tb := settingsFor(m.ID, img); tb == nil || len(tb.Settings) != len(ferSetDefs) {
+	if tb := settingsFor(m.ID, img); tb == nil || len(tb.Settings) != len(ferSetDefs)+len(ferStrDefs) {
 		t.Fatalf("record di 425 byte: tabella %v", tb)
 	}
 	// il file viene da un'altra versione (lunghezza diversa): i canali si scrivono, le impostazioni no, e lo si dice

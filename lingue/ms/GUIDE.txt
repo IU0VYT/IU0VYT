@@ -1,6 +1,6 @@
 IU0VYT FLASH - SALURAN, PENGULANG DAN PERISIAN TEGAR RADIO PEMANCAR-PENERIMA
 ===========================================================================
-Versi 4.64.0 - satu fail boleh laku sahaja, tanpa pemasangan, antara muka dalam 13 bahasa.
+Versi 4.65.0 - satu fail boleh laku sahaja, tanpa pemasangan, antara muka dalam 13 bahasa.
 Pengarang: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Laman web: https://iu0vyt.github.io/IU0VYT/
 Kod sumber dan keluaran: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,17 @@ SEBARANG JAMINAN): lihat LICENSE.txt dan AUTHORS_AND_LICENSES.txt.
 Ini ialah terjemahan bahasa Melayu bagi LEGGIMI.txt (teks asal bahasa Itali ialah teks
 rujukan). Berita versi terdahulu ada dalam CHANGELOG.txt bahasa Itali dalam folder
 utama (CHANGELOG.txt di sini mengandungi entri 4.14 yang diterjemahkan).
+Baharu dalam 4.65.0:
+- Radtel RT-950 Pro dengan perisian tegar Hiram: kad baharu "RT-950 Pro
+  (perisian tegar Hiram)", dikenali secara automatik, dengan saluran, tetapan
+  dan pengurusan perisian tegar (kemas kini, muat semula, ganti). Empat perisian
+  tegar radio ini (asal Radtel, nicFW950, Ferrite, Hiram) boleh ditukar antara
+  satu sama lain ke mana-mana arah dengan prosedur berpandu yang sama; dari kad
+  perisian tegar lain radio tidak dibaca dan tidak ditulis
+- Ferrite dan Hiram: lebih banyak tetapan: 45 butiran baharu, dibahagikan kepada
+  kumpulan: tanda panggilan, kad pemilik, skrin, imbasan, kedudukan dan GPS,
+  APRS, DTMF, penerima HF
+- Galeri: 816 model daripada 64 jenama (766 dengan saluran, 680 dengan tetapan).
 Baharu dalam 4.64.0:
 - Tiga radio baharu dengan pemacu CHIRP: radio kenderaan dwijalur Yaesu FT-8000R
   (50 + 50 saluran), radio kenderaan dwijalur Retevis MA1 (999 saluran) dan

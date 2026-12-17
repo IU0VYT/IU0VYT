@@ -169,6 +169,9 @@ func ferEmuCRC32(b []byte) uint32 {
 func (ferFam) emu(m *genModel, img []byte) genEmu {
 	e := &ferEmu{chans: map[int][]byte{}, proto: 1}
 	f := ferFam{}
+	if ferIsHiram(m) {
+		e.build = ferUnofficial // 4.65: la radio simulata della scheda Hiram risponde come un firmware derivato
+	}
 	if f.Match(m, img) {
 		for i := 0; i < ferMaxChan; i++ {
 			if s := f.slot(img, i); s[0] == 1 {
@@ -183,6 +186,9 @@ func (e *ferEmu) image() []byte {
 	e.mu.Lock()
 	defer e.mu.Unlock()
 	img := ferBlank()
+	if e.build&ferUnofficial != 0 {
+		img[ferDerivedAt] = 1
+	}
 	for i, r := range e.chans {
 		s := ferFam{}.slot(img, i)
 		s[0] = 1

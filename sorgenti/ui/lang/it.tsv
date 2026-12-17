@@ -636,6 +636,9 @@ e48ce43e	RT-950 Pro (firmware nicFW950)
 a050b238	Ferrite
 3c8daec0	il file di aggiornamento .ffw di Ferrite pubblicato dal suo autore
 8ca8be58	RT-950 Pro (firmware Ferrite)
+af685662	Hiram
+39d77872	il file di aggiornamento .ffw di Hiram pubblicato dal suo autore
+922794e6	RT-950 Pro (firmware Hiram)
 52d879da	Leggi la radio da questa scheda e salva il file: canali e impostazioni non passano da un firmware all'altro.
 3e1cfbd3	Consigliato: fai la copia intera della memoria (passo 2) e conserva il file.
 7c83f873	Fai la copia intera della memoria (passo 2) e conserva il file: senza non si torna indietro da Ferrite.
@@ -686,6 +689,7 @@ d2186fb0	Metti la radio in modalità di aggiornamento, al passo 1 scegli il file
 1df711cf	Operazioni che scrivono direttamente nella memoria della radio
 c137ebe5	Ripristino della copia intera
 8cb9c552	Ferrite: parti del file .ffw
+51e591bf	Hiram è un firmware derivato da Ferrite: in questa finestra ciò che è scritto per Ferrite (copia intera, parti del file .ffw, ritorno a un altro firmware) vale allo stesso modo per Hiram.
 70796d65	Aggiorna: carica una versione più nuova dello stesso firmware. Canali e impostazioni restano dove sono.
 f825765b	Sostituisci: cambia il tipo di firmware. È un'operazione più delicata: segui i passi uno alla volta e spunta ogni riga solo dopo averla fatta.
 cd25c01d	Ricarica: rimette nella radio il firmware di questa scheda, anche nella stessa versione. Serve per uscire dal firmware di servizio «Backup & Restore» o per rimediare a un caricamento non riuscito.
@@ -696,7 +700,6 @@ ec850a2e	La copia intera è la fotografia di tutta la memoria della radio, tarat
 36f8a1c3	Modalità di aggiornamento: radio spenta, tieni premuti i due tasti laterali in basso e accendila; sullo schermo compare «Update». In questa modalità la radio accetta sempre un firmware, anche dopo un caricamento non riuscito.
 e05bf923	Spiegazione
 6271d503	Firmware originale di Radtel
-af685662	Hiram
 a813633e	Il file è {0}: va bene per aggiornare il firmware di questa scheda.
 275efd88	Il file è {0}: va bene per la sostituzione che hai scelto.
 0c98169d	ℹ Firmware di servizio o di prova di nicsure: non è un firmware per l'uso normale. Dopo averlo usato, carica di nuovo il firmware della radio.
@@ -1036,7 +1039,7 @@ bf2b1f6c	Anche: {0}
 ff9d5418	🧭 Aggiornamento guidato…
 82a51330	controllo dei file del pacchetto ufficiale, procedura passo per passo e avvio del programma BTECH
 172d27e5	⬆ Aggiorna il firmware…
-85331f2d	aggiorna il firmware di questa scheda o lo sostituisce con un altro (originale di Radtel, nicFW950, Ferrite)
+81c591b6	aggiorna il firmware di questa scheda o lo sostituisce con un altro (originale di Radtel, nicFW950, Ferrite, Hiram)
 7a9dddd6	Programmi e documenti
 fd792aae	Seleziona/deseleziona tutte le righe visibili
 cedf5849	tbody tr[data-i]
@@ -2161,7 +2164,9 @@ c69691cf	Programmi Radtel
 34fa366d	Documentazione di nicFW880 / 950 (nicsure)
 07cbe630	RT-950 Pro Ferrite
 696a66d0	Sito di Ferrite
-6927a216	Firmware Ferrite, scritto da zero dal suo autore (sorgente pubblico, licenza PolyForm Noncommercial: uso non commerciale): non è il firmware di Radtel né nicFW950. Provato dal vero su una RT-950 Pro a dicembre 2026 con Ferrite 0.9.12. I firmware derivati da Ferrite e non ufficiali, per esempio Hiram, si gestiscono da questa scheda per i soli canali. Il programma legge e scrive i canali e le impostazioni; da questa scheda, con «⬆ Aggiorna il firmware…», si aggiorna Ferrite con il file .ffw dell'autore o lo si sostituisce con un altro firmware.
+71680f17	Firmware Ferrite, scritto da zero dal suo autore (sorgente pubblico, licenza PolyForm Noncommercial: uso non commerciale): non è il firmware di Radtel né nicFW950. Provato dal vero su una RT-950 Pro a dicembre 2026 con Ferrite 0.9.12. I firmware derivati da Ferrite e non ufficiali, per esempio Hiram, hanno la loro scheda «RT-950 Pro (firmware Hiram)». Il programma legge e scrive i canali e le impostazioni; da questa scheda, con «⬆ Aggiorna il firmware…», si aggiorna Ferrite con il file .ffw dell'autore o lo si sostituisce con un altro firmware.
+b78858ba	Sito di Hiram
+7863c22f	Firmware Hiram, non ufficiale e derivato da Ferrite (licenza PolyForm Noncommercial: uso non commerciale), con funzioni per le onde corte e per i segnali deboli. Non provato su una radio vera: prima la sola lettura. La scheda vale anche per le altre compilazioni non ufficiali di Ferrite. Da questa scheda, con «⬆ Aggiorna il firmware…», si aggiorna Hiram con il suo file .ffw o lo si sostituisce con un altro firmware.
 40bc82d1	Con il firmware libero OpenGD77 la radio compare come porta seriale USB e usa un altro protocollo: apri la scheda «OpenGD77».
 b11d1334	Dalla 4.16 anche i firmware NUNU di kamilsss655 (memoria di egzumer, 115200 baud), UV-KX di joaquim.org (230 canali) e, con la scheda «OSFW o originale modificato», i firmware originali ritoccati con le bande ampliate (uvmod-kitchen, raccolta di Tunas1337).
 445a11ea	Con il firmware libero OpenGD77 la radio accesa compare come porta seriale USB: 1024 canali analogici o DMR, letti e scritti come nel programma libero qdmr. Si scrivono solo i canali e le zone; contatti, gruppi, impostazioni e taratura non si toccano.
@@ -3196,9 +3201,9 @@ fd9f6464	Accendi la radio con il cavo collegato. 99 canali senza nomi, senza pot
 1886d1b4	la radio non è entrata in modalità di programmazione: controlla il cavo e la radio, poi riprova
 e9b98dce	Radtel RT-950 Pro (firmware Ferrite)
 83b806e6	Radtel RT-950 Pro con il firmware Ferrite: 4000 canali con nomi fino a 16 caratteri. Cavo di programmazione della radio, 115200 baud, radio accesa. Prima leggi la radio e conserva la copia. Il programma consegna i canali alla radio, che li controlla e li salva lei: taratura e zone non vengono mai scritte; le impostazioni si leggono e, se le cambi, le controlla e le applica la radio; prima di scrivere il programma rilegge la radio e manda solo i canali cambiati.
+444a38bc	Radtel RT-950 Pro (firmware Hiram)
+798ecab0	Radtel RT-950 Pro con il firmware Hiram: 4000 canali con nomi fino a 16 caratteri. Cavo di programmazione della radio, 115200 baud, radio accesa. Prima leggi la radio e conserva la copia. Il programma consegna i canali alla radio, che li controlla e li salva lei: taratura e zone non vengono mai scritte; le impostazioni si leggono e, se le cambi, le controlla e le applica la radio; prima di scrivere il programma rilegge la radio e manda solo i canali cambiati.
 cb8d52a4	canale {0}: valori che la radio non accetta
-ebc4267f	La radio ha un firmware derivato da Ferrite e non ufficiale (per esempio Hiram): il programma gestisce i canali e le impostazioni in comune con Ferrite.
-11f58f5e	Le impostazioni non sono state scritte: il file viene da un firmware diverso da quello della radio (Ferrite ufficiale e firmware derivato). Leggi la radio e modificale di nuovo.
 665b771a	la radio ha rifiutato la scrittura ({0})
 e4476e78	questa versione di Ferrite non è ancora gestita dal programma (collegamento {0}): per ora usa Ferrite Console
 7ad0e453	Le impostazioni non sono state scritte: il firmware della radio è di una versione diversa da quella del file. Leggi la radio e modificale di nuovo.
@@ -5689,6 +5694,67 @@ af91da8c	5 min
 e53b1f3c	Blocco su canale occupato predefinito
 93ecee58	S-meter in dBm
 a025172d	Numero
+76808d79	Schermata di avvio
+7108d2dc	Scheda del proprietario
+8524f1d4	Avvisi meteo SAME (solo Stati Uniti e Canada)
+6ac74c1d	Ripetitore a bande incrociate: potenza
+090fa2fd	Ripetitore a bande incrociate: altoparlante acceso
+4e205616	Ricevitore HF: modo
+bd5d621e	LSB
+de8042b9	Ricevitore HF: guadagno
+b7acac58	Ricevitore HF: preamplificatore (LNA)
+69748008	Usa la posizione fissa quando manca il GPS
+14fd8843	Analizzatore di banda: numero di barre
+322105bb	Analizzatore di banda: cascata (waterfall)
+e35687ed	Analizzatore di banda: modo
+defc04ba	Terminale via cavo a colori
+64e31752	Scrittura predittiva dei messaggi
+7be3738d	Spegnimento dello schermo
+4ba7fb56	Mai
+95cf3da0	10 min
+d0fb7335	Spegnimento automatico della radio
+e1cd9076	30 min
+764ba989	Mostra i canali nascosti negli elenchi
+6589457b	APRS: invia sempre la posizione fissa
+13fc59dc	La scansione ascolta anche la frequenza di ingresso dei ponti
+82ac9018	Riga sotto il logo all'avvio
+f4dfc0de	Testo
+8e7c8cde	Alla caduta della portante
+fb536dd3	Ferma sul segnale
+5e14eb46	Controllo del canale prioritario
+d14fca95	Durata dei toni DTMF
+47df442c	Ritardo prima del primo tono DTMF
+0e210313	GPS spento durante
+18b47dba	La ricezione
+5c3a9209	La trasmissione
+1c40cbf5	Avviso di arrivo a destinazione entro
+fef3aca8	Decodifica dei cercapersone (POCSAG)
+4ad6cf5c	Avviso sullo schermo a ogni decodifica
+d813b85d	Volume del suono dei tasti
+3f1299e6	Spegnimento a tempo della radio FM
+f7ce4dcb	15 min
+4df81eb2	45 min
+5431687b	60 min
+98b9f7b8	90 min
+fa15a37e	120 min
+de9b6bcb	La scansione parte verso il basso
+6a11adca	La scansione fermata a mano resta sull'ultimo segnale
+4363c786	Volume del suono dei messaggi
+df0fe0ad	Medio
+ac0e88f0	Massimo
+5ebda3c1	APRS: la banda C parte silenziata
+3c2528ba	Decodifica dei toni DTMF ricevuti
+65847115	Zona locale: canali entro
+bb93f404	Satelliti: elevazione minima dei passaggi
+3df1bd81	APRS: registra i pacchetti non decodificati
+6f402a74	Velocità dei cercapersone
+0b6be30e	1200 baud
+ecac78e9	2400 baud
+cd2b7f07	Scheda del proprietario: nome
+2d896fba	Scheda del proprietario: telefono
+96b679d3	Scheda del proprietario: e-mail
+d182133e	Testo sotto il logo all'avvio
+c0948633	APRS
 7ef05507	documentazione e deposito pubblico dell'autore di Ferrite (solo i fatti)
 2c56ad74	Nomi
 daf3fb64	Dopo questo tempo la trasmissione si interrompe da sola.
@@ -5702,7 +5768,6 @@ ef7d3d0c	In ricezione e trasmissione
 273f9c70	Eliminazione della coda in trasmissione
 33d26562	VFO nascosto
 eaadd05d	6 min
-95cf3da0	10 min
 425fabdf	20 min
 ad041638	Beacon / chiamata CQ
 5f41b595	Con il beacon acceso la radio trasmette da sola a intervalli regolari.
@@ -5768,8 +5833,6 @@ ab0e4047	WFM
 21567a7f	Deviazione in trasmissione
 2b8ed2af	Frequenza dello scrambler
 56d2561a	Bip all'accensione
-df0fe0ad	Medio
-ac0e88f0	Massimo
 e87e157a	PTT a commutazione (premi una volta per trasmettere)
 e8f7eb74	Con il PTT a commutazione la trasmissione resta accesa finché non premi di nuovo il PTT.
 efd9f2db	VFO successivo
@@ -6308,9 +6371,6 @@ d968bfaf	Password di accensione
 741ea9f5	Attesa prima del risparmio
 cf477537	Dopo quanti secondi senza segnali parte il risparmio della batteria.
 8992ec2d	La radio si spegne da sola dopo questo tempo senza essere usata.
-e1cd9076	30 min
-5431687b	60 min
-fa15a37e	120 min
 3ba4b84d	240 min
 d1f8ce33	480 min
 0672c0a5	Attiva il ricevitore di posizione satellitare (consuma batteria).
@@ -6324,7 +6384,6 @@ c6312f6a	Risponde automaticamente quando un'altra radio chiede la posizione.
 139bac7b	Fuso orario per l'ora ricavata dal GPS (Italia: UTC+1, UTC+2 con l'ora legale).
 2dff46dd	Identificativo GPS
 7487084c	Numero (1-80) che identifica questa radio nella condivisione della posizione.
-c0948633	APRS
 61fc09c0	Attiva l'invio della posizione con il protocollo APRS (per l'uso radioamatoriale serve il nominativo nelle impostazioni APRS del programma del costruttore).
 7d097f9a	Lavoratore isolato (lone worker)
 79a216b8	Funzione di sicurezza: se la radio non viene usata per il tempo indicato, chiede una conferma e poi invia un allarme.
@@ -6926,6 +6985,7 @@ d1f9e8ef	nuova versione
 1bead84b	firmware nicFW880
 53826d51	firmware M7OCM
 4379130b	firmware Ferrite
+b3e40b75	firmware Hiram
 ab73dbd5	firmware nicFW950
 ab98ff6c	16 canali
 158800a5	22 canali

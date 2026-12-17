@@ -90,7 +90,10 @@ func (s *ferSess) ferMarkFrom() int {
 
 // ferWriteParts scrive le parti del file nella radio che ha già Ferrite in funzione.
 func ferWriteParts(ctx context.Context, port string, f *ffwFile, writing func(), prog Progress) error {
-	m := genByID["rtl-rt950pro-ferrite"]
+	m := genByID[ferriteID]
+	if f.Unsigned {
+		m = genByID[hiramID] // 4.65: le parti di un file senza firma vanno a un firmware derivato (Hiram)
+	}
 	total := 0
 	for _, p := range f.Parts {
 		if why := ffwTargetProblem(p.Name, p.Addr, len(p.Data), len(p.Data)); why != "" {
@@ -121,6 +124,10 @@ func ferWriteParts(ctx context.Context, port string, f *ffwFile, writing func(),
 		}
 	}
 	defer s.p.Close()
+	// 4.65: le parti di Ferrite non si scrivono in una radio con Hiram, né il contrario
+	if err := ferWrongCard(m, s.unofficial); err != nil {
+		return err
+	}
 	if s.layOwn == ffwLayout && s.layFound == ferLayoutMoving && s.ferMarkFrom() == ffwLayout {
 		// una scrittura delle parti interrotta prima del segno finale: rifarla la completa
 		s.layFound = ffwLayout

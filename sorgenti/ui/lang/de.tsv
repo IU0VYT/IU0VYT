@@ -6800,7 +6800,6 @@ cbaff3b1	Radtel RT-950 Pro — Karte mit {0}.
 050fec9f	— eine andere Firmware in das Funkgerät laden:
 09e41241	Wählen Sie in Schritt 1 {0}. Kanäle und Einstellungen bleiben in dieser Karte.
 c7802fcb	Das Funkgerät hat jetzt {0}: Verwenden Sie für Kanäle und Einstellungen die Karte «{1}».
-85331f2d	aktualisiert die Firmware dieser Karte oder ersetzt sie durch eine andere (Radtel-Original, nicFW950, Ferrite)
 a3aa945a	die Adresse antwortet, aber die Liste enthält kein importierbares Relais
 deb5464b	ungültige Anfrage
 79cd8526	Adresse nicht gespeichert: {0}
@@ -6892,7 +6891,6 @@ b8be417f	USB-SERIAL CH340 (COM17) - simuliertes RT-950 Pro mit der Service-Firmw
 1df711cf	Vorgänge, die direkt in den Speicher des Funkgeräts schreiben
 c137ebe5	Wiederherstellung der vollständigen Kopie
 8cb9c552	Ferrite: Teile der .ffw-Datei
-6927a216	Firmware Ferrite, von ihrem Autor von Grund auf geschrieben (öffentlicher Quelltext, Lizenz PolyForm Noncommercial: nichtkommerzielle Nutzung): weder die Firmware von Radtel noch nicFW950. Im Dezember 2026 an einem echten RT-950 Pro mit Ferrite 0.9.12 erprobt. Inoffizielle, von Ferrite abgeleitete Firmwares, zum Beispiel Hiram, werden von dieser Registerkarte aus nur für die Kanäle verwaltet. Das Programm liest und schreibt Kanäle und Einstellungen; von dieser Registerkarte aus wird Ferrite mit «⬆ Firmware aktualisieren…» mit der .ffw-Datei des Autors aktualisiert oder durch eine andere Firmware ersetzt.
 83b806e6	Radtel RT-950 Pro mit der Firmware Ferrite: 4000 Kanäle mit Namen bis zu 16 Zeichen. Programmierkabel des Funkgeräts, 115200 Baud, Funkgerät eingeschaltet. Lies zuerst das Funkgerät aus und bewahre die Kopie auf. Das Programm übergibt die Kanäle dem Funkgerät, das sie selbst prüft und speichert: Kalibrierung und Zonen werden nie geschrieben; die Einstellungen werden gelesen und, wenn du sie änderst, vom Funkgerät geprüft und angewendet; vor dem Schreiben liest das Programm das Funkgerät erneut und sendet nur die geänderten Kanäle.
 8ef9c2c6	📤 Sicherungskopie exportieren…
 cb429715	Lade zuerst die Firmware von Ferrite mit «Aktualisierung starten» und warte, bis das Funkgerät mit Ferrite neu gestartet ist: das Programm wartet bis zu 45 Sekunden darauf.
@@ -6935,8 +6933,6 @@ e1ba094c	; verwende einen geladenen Akku.
 e45b61d9	Wähle in Schritt 1 {0}. Nach dem Ersetzen wird das Funkgerät über den Reiter «{1}» verwaltet.
 ab8d905d	Bei jedem Start nach Updates suchen
 6cec0dd6	Das Programm sammelt und sendet keine personenbezogenen Daten: Kanäle, Einstellungen und Kopien der Funkgeräte bleiben auf diesem PC. Es verbindet sich nur mit dem Internet, um auf GitHub nach Updates zu suchen und die von dir gewünschten Dateien herunterzuladen (Firmware, Relaislisten): die kontaktierte Seite erhält die IP-Adresse des PCs, wie bei jeder Webseite.
-ebc4267f	Das Funkgerät hat eine inoffizielle, von Ferrite abgeleitete Firmware (zum Beispiel Hiram): das Programm verwaltet die Kanäle und die mit Ferrite gemeinsamen Einstellungen.
-11f58f5e	Die Einstellungen wurden nicht geschrieben: die Datei stammt von einer anderen Firmware als der des Funkgeräts (offizielles Ferrite und abgeleitete Firmware). Lies das Funkgerät und ändere sie erneut.
 25fad345	RT-950 Pro, von Ferrite abgeleitete, nicht signierte Firmware (zum Beispiel Hiram), Basis {0} ({1}), aus der Update-Datei .ffw
 f33cafff	Update-Datei geprüft: die SHA-256-Prüfsummen aller Dateien stimmen mit dem Manifest überein
 f63bb3dd	Die Datei trägt nicht die Signatur des Ferrite-Autors: es ist eine abgeleitete Firmware (zum Beispiel Hiram) oder ein eigener Build, und das Programm kann nicht prüfen, wer sie erstellt hat. Verwende sie nur, wenn du sie von der Seite ihres Autors geladen hast
@@ -6954,3 +6950,67 @@ a398f52c	{0} GMRS-Repeater.{1}
 eda43a1f	RT97S GMRS
 6640b2ff	Yaesu FT-8000R
 bf24536c	Retevis RT97S
+922794e6	RT-950 Pro (Firmware Hiram)
+444a38bc	Radtel RT-950 Pro (Firmware Hiram)
+b78858ba	Website von Hiram
+b3e40b75	Firmware Hiram
+39d77872	die vom Autor veröffentlichte .ffw-Aktualisierungsdatei von Hiram
+798ecab0	Radtel RT-950 Pro mit der Firmware Hiram: 4000 Kanäle mit Namen bis zu 16 Zeichen. Programmierkabel des Funkgeräts, 115200 Baud, Funkgerät eingeschaltet. Lies zuerst das Funkgerät aus und bewahre die Kopie auf. Das Programm übergibt die Kanäle dem Funkgerät, das sie selbst prüft und speichert: Kalibrierung und Zonen werden nie geschrieben; die Einstellungen werden gelesen und, wenn du sie änderst, vom Funkgerät geprüft und angewendet; vor dem Schreiben liest das Programm das Funkgerät erneut und sendet nur die geänderten Kanäle.
+f7ce4dcb	15 min
+4df81eb2	45 min
+98b9f7b8	90 min
+81c591b6	aktualisiert die Firmware dieser Karte oder ersetzt sie durch eine andere (Radtel-Original, nicFW950, Ferrite, Hiram)
+76808d79	Startbildschirm
+7108d2dc	Besitzerkarte
+8524f1d4	SAME-Wetterwarnungen (nur USA und Kanada)
+6ac74c1d	Crossband-Repeater: Leistung
+090fa2fd	Crossband-Repeater: Lautsprecher an
+4e205616	KW-Empfänger: Betriebsart
+de8042b9	KW-Empfänger: Verstärkung
+b7acac58	KW-Empfänger: Vorverstärker (LNA)
+69748008	Feste Position verwenden, wenn kein GPS-Empfang besteht
+14fd8843	Bandskop: Anzahl der Balken
+322105bb	Bandskop: Wasserfall
+e35687ed	Bandskop: Betriebsart
+defc04ba	Kabelterminal in Farbe
+64e31752	Texterkennung beim Schreiben von Nachrichten
+7be3738d	Bildschirm ausschalten nach
+4ba7fb56	Nie
+d0fb7335	Automatisches Ausschalten des Funkgeräts
+764ba989	Versteckte Kanäle in den Listen anzeigen
+6589457b	APRS: immer die feste Position senden
+13fc59dc	Der Suchlauf hört auch die Eingabefrequenz der Relais ab
+82ac9018	Zeile unter dem Logo beim Einschalten
+f4dfc0de	Text
+8e7c8cde	Bei Trägerabfall
+fb536dd3	Auf dem Signal anhalten
+5e14eb46	Prüfung des Prioritätskanals
+d14fca95	Dauer der DTMF-Töne
+47df442c	Verzögerung vor dem ersten DTMF-Ton
+0e210313	GPS aus während
+18b47dba	Empfang
+5c3a9209	Senden
+1c40cbf5	Ankunftsalarm innerhalb von
+fef3aca8	Pager-Dekodierung (POCSAG)
+4ad6cf5c	Bildschirmhinweis bei jeder Dekodierung
+d813b85d	Lautstärke des Tastentons
+3f1299e6	Einschlaf-Timer des UKW-Radios
+de9b6bcb	Der Suchlauf startet abwärts
+6a11adca	Ein von Hand gestoppter Suchlauf bleibt auf dem letzten Signal
+4363c786	Lautstärke des Nachrichtentons
+5ebda3c1	APRS: Band C startet stummgeschaltet
+3c2528ba	Dekodierung empfangener DTMF-Töne
+65847115	Lokale Zone: Kanäle innerhalb von
+bb93f404	Satelliten: minimale Elevation der Überflüge
+3df1bd81	APRS: nicht dekodierte Pakete protokollieren
+6f402a74	Pager-Geschwindigkeit
+cd2b7f07	Besitzerkarte: Name
+2d896fba	Besitzerkarte: Telefon
+96b679d3	Besitzerkarte: E-Mail
+d182133e	Text unter dem Logo beim Einschalten
+51e591bf	Hiram ist eine von Ferrite abgeleitete Firmware: Was in diesem Fenster für Ferrite steht (vollständige Kopie, Teile der .ffw-Datei, Rückkehr zu einer anderen Firmware), gilt genauso für Hiram.
+7863c22f	Hiram-Firmware, inoffiziell und von Ferrite abgeleitet (Lizenz PolyForm Noncommercial: nicht kommerzielle Nutzung), mit Funktionen für Kurzwelle und schwache Signale. Nicht an einem echten Funkgerät getestet: zuerst nur lesen. Diese Karte gilt auch für andere inoffizielle Ferrite-Builds. Von dieser Karte aus wird Hiram mit „⬆ Firmware aktualisieren…“ über seine .ffw-Datei aktualisiert oder durch eine andere Firmware ersetzt.
+71680f17	Firmware Ferrite, von ihrem Autor von Grund auf geschrieben (öffentlicher Quelltext, Lizenz PolyForm Noncommercial: nichtkommerzielle Nutzung): weder die Firmware von Radtel noch nicFW950. Im Dezember 2026 an einem echten RT-950 Pro mit Ferrite 0.9.12 erprobt. Inoffizielle, von Ferrite abgeleitete Firmware wie Hiram hat ihre eigene Karte „RT-950 Pro (Firmware Hiram)“. Das Programm liest und schreibt Kanäle und Einstellungen; von dieser Registerkarte aus wird Ferrite mit «⬆ Firmware aktualisieren…» mit der .ffw-Datei des Autors aktualisiert oder durch eine andere Firmware ersetzt.
+bd5d621e	LSB
+0b6be30e	1200 baud
+ecac78e9	2400 baud

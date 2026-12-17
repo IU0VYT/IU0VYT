@@ -6800,7 +6800,6 @@ cbaff3b1	Radtel RT-950 Pro — ficha com {0}.
 050fec9f	— coloca outro firmware no rádio:
 09e41241	No passo 1 escolha {0}. Os canais e as definições continuam nesta ficha.
 c7802fcb	Agora o rádio tem {0}: para os canais e as definições use a ficha «{1}».
-85331f2d	atualiza o firmware desta ficha ou substitui-o por outro (original da Radtel, nicFW950, Ferrite)
 a3aa945a	o endereço responde, mas na lista não há nenhum repetidor importável
 deb5464b	pedido inválido
 79cd8526	endereço não guardado: {0}
@@ -6892,7 +6891,6 @@ b8be417f	USB-SERIAL CH340 (COM17) - RT-950 Pro simulado com o firmware de servi�
 1df711cf	Operações que escrevem diretamente na memória do rádio
 c137ebe5	Restauro da cópia completa
 8cb9c552	Ferrite: partes do ficheiro .ffw
-6927a216	Firmware Ferrite, escrito de raiz pelo seu autor (código-fonte público, licença PolyForm Noncommercial: uso não comercial): não é o firmware da Radtel nem o nicFW950. Testado num RT-950 Pro real em dezembro de 2026 com o Ferrite 0.9.12. Os firmwares não oficiais derivados do Ferrite, por exemplo o Hiram, gerem-se a partir deste separador apenas para os canais. O programa lê e escreve os canais e as definições; a partir deste separador, com «⬆ Atualizar o firmware…», atualiza-se o Ferrite com o ficheiro .ffw do autor ou substitui-se por outro firmware.
 83b806e6	Radtel RT-950 Pro com o firmware Ferrite: 4000 canais com nomes até 16 caracteres. Cabo de programação do rádio, 115200 baud, rádio ligado. Primeiro lê o rádio e conserva a cópia. O programa entrega os canais ao rádio, que os verifica e guarda ele próprio: a calibração e as zonas nunca são escritas; as definições são lidas e, se as alterares, é o rádio que as verifica e aplica; antes de escrever, o programa relê o rádio e envia só os canais alterados.
 8ef9c2c6	📤 Exportar uma cópia de segurança…
 cb429715	Primeiro carrega o firmware do Ferrite com «Iniciar atualização» e espera que o rádio tenha reiniciado com o Ferrite: o programa espera por ele até 45 segundos.
@@ -6935,8 +6933,6 @@ e1ba094c	; usa uma bateria carregada.
 e45b61d9	No passo 1 escolhe {0}. Depois da substituição, o rádio gere-se a partir do separador «{1}».
 ab8d905d	Procurar atualizações em cada arranque
 6cec0dd6	O programa não recolhe nem envia dados pessoais: canais, definições e cópias dos rádios ficam neste PC. Liga-se à Internet apenas para procurar atualizações no GitHub e para descarregar os ficheiros que pedes (firmware, listas de repetidores): o site contactado recebe o endereço IP do PC, como em qualquer página web.
-ebc4267f	O rádio tem um firmware derivado do Ferrite e não oficial (por exemplo Hiram): o programa gere os canais e as definições comuns com o Ferrite.
-11f58f5e	As definições não foram escritas: o ficheiro vem de um firmware diferente do do rádio (Ferrite oficial e firmware derivado). Lê o rádio e altera-as de novo.
 25fad345	RT-950 Pro, firmware derivado do Ferrite e sem assinatura (por exemplo Hiram), base {0} ({1}), do ficheiro de atualização .ffw
 f33cafff	Ficheiro de atualização verificado: as impressões SHA-256 de todos os ficheiros são iguais às do manifesto
 f63bb3dd	O ficheiro não tem a assinatura do autor do Ferrite: é um firmware derivado (por exemplo Hiram) ou compilado por conta própria, e o programa não consegue verificar quem o fez. Usa-o apenas se o descarregaste do site do seu autor
@@ -6954,3 +6950,67 @@ a398f52c	{0} Repetidor GMRS.{1}
 eda43a1f	RT97S GMRS
 6640b2ff	Yaesu FT-8000R
 bf24536c	Retevis RT97S
+922794e6	RT-950 Pro (firmware Hiram)
+444a38bc	Radtel RT-950 Pro (firmware Hiram)
+b78858ba	Site do Hiram
+b3e40b75	firmware Hiram
+39d77872	o ficheiro de atualização .ffw do Hiram publicado pelo seu autor
+798ecab0	Radtel RT-950 Pro com o firmware Hiram: 4000 canais com nomes até 16 caracteres. Cabo de programação do rádio, 115200 baud, rádio ligado. Primeiro lê o rádio e conserva a cópia. O programa entrega os canais ao rádio, que os verifica e guarda ele próprio: a calibração e as zonas nunca são escritas; as definições são lidas e, se as alterares, é o rádio que as verifica e aplica; antes de escrever, o programa relê o rádio e envia só os canais alterados.
+f7ce4dcb	15 min
+4df81eb2	45 min
+98b9f7b8	90 min
+81c591b6	atualiza o firmware desta ficha ou substitui-o por outro (original da Radtel, nicFW950, Ferrite, Hiram)
+76808d79	Ecrã de arranque
+7108d2dc	Cartão do proprietário
+8524f1d4	Avisos meteorológicos SAME (apenas Estados Unidos e Canadá)
+6ac74c1d	Repetidor de banda cruzada: potência
+090fa2fd	Repetidor de banda cruzada: altifalante ligado
+4e205616	Recetor de HF: modo
+de8042b9	Recetor de HF: ganho
+b7acac58	Recetor de HF: pré-amplificador (LNA)
+69748008	Usar a posição fixa quando não há GPS
+14fd8843	Analisador de banda: número de barras
+322105bb	Analisador de banda: cascata (waterfall)
+e35687ed	Analisador de banda: modo
+defc04ba	Terminal por cabo a cores
+64e31752	Escrita preditiva das mensagens
+7be3738d	Desligar o ecrã após
+4ba7fb56	Nunca
+d0fb7335	Desligar automático do rádio
+764ba989	Mostrar os canais ocultos nas listas
+6589457b	APRS: enviar sempre a posição fixa
+13fc59dc	A pesquisa escuta também a frequência de entrada dos repetidores
+82ac9018	Linha sob o logótipo ao ligar
+f4dfc0de	Texto
+8e7c8cde	Na queda da portadora
+fb536dd3	Parar no sinal
+5e14eb46	Verificação do canal prioritário
+d14fca95	Duração dos tons DTMF
+47df442c	Atraso antes do primeiro tom DTMF
+0e210313	GPS desligado durante
+18b47dba	A receção
+5c3a9209	A transmissão
+1c40cbf5	Aviso de chegada ao destino a menos de
+fef3aca8	Descodificação de pagers (POCSAG)
+4ad6cf5c	Aviso no ecrã a cada descodificação
+d813b85d	Volume do som das teclas
+3f1299e6	Temporizador de desligar do rádio FM
+de9b6bcb	A pesquisa começa para baixo
+6a11adca	Uma pesquisa parada à mão fica no último sinal
+4363c786	Volume do som das mensagens
+5ebda3c1	APRS: a banda C começa silenciada
+3c2528ba	Descodificação dos tons DTMF recebidos
+65847115	Zona local: canais a menos de
+bb93f404	Satélites: elevação mínima das passagens
+3df1bd81	APRS: registar os pacotes não descodificados
+6f402a74	Velocidade dos pagers
+cd2b7f07	Cartão do proprietário: nome
+2d896fba	Cartão do proprietário: telefone
+96b679d3	Cartão do proprietário: e-mail
+d182133e	Texto sob o logótipo ao ligar
+51e591bf	O Hiram é um firmware derivado do Ferrite: nesta janela, o que está escrito para o Ferrite (cópia integral, partes do ficheiro .ffw, regresso a outro firmware) vale da mesma forma para o Hiram.
+7863c22f	Firmware Hiram, não oficial e derivado do Ferrite (licença PolyForm Noncommercial: uso não comercial), com funções para ondas curtas e sinais fracos. Não testado num rádio real: primeiro só leitura. Esta ficha vale também para outras compilações não oficiais do Ferrite. A partir desta ficha, com «⬆ Atualizar o firmware…», atualiza-se o Hiram com o seu ficheiro .ffw ou substitui-se por outro firmware.
+71680f17	Firmware Ferrite, escrito de raiz pelo seu autor (código-fonte público, licença PolyForm Noncommercial: uso não comercial): não é o firmware da Radtel nem o nicFW950. Testado num RT-950 Pro real em dezembro de 2026 com o Ferrite 0.9.12. Os firmwares não oficiais derivados do Ferrite, por exemplo o Hiram, têm a sua própria ficha «RT-950 Pro (firmware Hiram)». O programa lê e escreve os canais e as definições; a partir deste separador, com «⬆ Atualizar o firmware…», atualiza-se o Ferrite com o ficheiro .ffw do autor ou substitui-se por outro firmware.
+bd5d621e	LSB
+0b6be30e	1200 baud
+ecac78e9	2400 baud

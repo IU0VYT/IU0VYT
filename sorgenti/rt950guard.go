@@ -142,7 +142,7 @@ func (a *App) rt950RememberRestore(path string, img []byte) {
 //   - la radio su quella porta ora ha quel firmware: la sua scheda è la prima che
 //     «Identifica» e l'identificazione automatica provano al prossimo giro.
 func (a *App) rt950AfterLoad(port, flavor string) {
-	kind := map[string]string{"orig": "bj-9000", "nicfw": nicfw950ID, "ferrite": ferriteID}[flavor]
+	kind := map[string]string{"orig": "bj-9000", "nicfw": nicfw950ID, "ferrite": ferriteID, "hiram": hiramID}[flavor]
 	if kind == "" {
 		return // firmware di servizio, di prova o non riconosciuto
 	}
@@ -214,8 +214,17 @@ func rt950BtfXor(f, kx []byte, from, to int) {
 // posizione 0x800) cifrati, quindi il vecchio ultimo blocco va cifrato e i
 // blocchi aggiunti, tutti a FF, restano uguali (FF non si cifra). Un file che
 // arriva già fin lì torna com'è.
-func rt950PadStock(raw []byte) ([]byte, error) {
-	want := rt950MarkerEnd + rt950BtfBlock // nel file l'immagine comincia 0x400 più avanti (blocco della chiave)
+func rt950PadStock(raw []byte) ([]byte, error) { return rt950PadStockTo(raw, rt950MarkerEnd) }
+
+// rt950PadStockTo (4.65): come sopra, fino alla posizione end dell'immagine.
+// Tornando da Hiram si arriva alla fine della zona che il suo firmware può
+// occupare (0xFD000, il limite dei file .ffw: l'immagine di Hiram supera la
+// pagina 0x080F0000), così del firmware di prima non resta niente.
+func rt950PadStockTo(raw []byte, end int) ([]byte, error) {
+	if end < rt950MarkerEnd || end > ffwBTFMax-rt950BtfBlock || end%rt950BtfBlock != 0 {
+		return nil, errors.New("questo file del firmware originale ha una forma che il programma non conosce: non viene caricato")
+	}
+	want := end + rt950BtfBlock // nel file l'immagine comincia 0x400 più avanti (blocco della chiave)
 	if len(raw) >= want {
 		return raw, nil
 	}

@@ -480,8 +480,12 @@ func (a *App) apiFwStart(r *http.Request) (interface{}, error) {
 			return nil, err
 		}
 		// 4.60: da Ferrite al firmware originale, il file viene allungato fino alla pagina 0x080F0000
-		if req.Card == "ferrite" && img.Info.Flavor == "orig" {
-			raw, err := rt950PadStock(img.Raw)
+		if rt950FerLike(req.Card) && img.Info.Flavor == "orig" {
+			end := rt950MarkerEnd
+			if req.Card == "hiram" {
+				end = ffwBTFMax - rt950BtfBlock // 4.65: l'immagine di Hiram arriva oltre la pagina 0x080F0000
+			}
+			raw, err := rt950PadStockTo(img.Raw, end)
 			if err != nil {
 				return nil, err
 			}

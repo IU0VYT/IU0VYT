@@ -7,6 +7,19 @@ das versões anteriores (1.0 - 4.12) está no original italiano, CHANGELOG.txt, 
 principal do pacote; as principais novidades de cada versão estão também resumidas em
 LEIAME.txt.
 
+4.65.0 (17/12/2026)
+-------------------
+- Radtel RT-950 Pro com o firmware Hiram: nova ficha «RT-950 Pro (firmware Hiram)»,
+  reconhecida automaticamente, com canais, definições e gestão do firmware
+  (atualizar, recarregar, substituir). Os quatro firmwares do rádio (original da
+  Radtel, nicFW950, Ferrite, Hiram) trocam-se entre si em qualquer sentido com o
+  mesmo procedimento guiado; a partir da ficha de outro firmware o rádio não é lido
+  nem escrito
+- Ferrite e Hiram: mais definições: 45 entradas novas, divididas em grupos:
+  indicativo, cartão do proprietário, ecrã, pesquisa, posição e GPS, APRS, DTMF,
+  recetor de HF
+- Galeria: 816 modelos de 64 marcas (766 com canais, 680 com definições).
+
 4.64.0 (17/12/2026)
 -------------------
 - Três rádios novos com os drivers do CHIRP: móvel bibanda Yaesu FT-8000R (50 + 50

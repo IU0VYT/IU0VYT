@@ -17,7 +17,7 @@ import (
 	"testing"
 )
 
-func (ferFam) blankImg(m *genModel) []byte { return ferBlank() }
+func (ferFam) blankImg(m *genModel) []byte { return ferBlankFor(m) }
 
 // record dell'esempio della documentazione dell'autore (canale 1, 146.520 MHz, «Calling 2 m», NFM)
 const ferDocRec = "000000006092df0043616c6c696e672032206d000000000001010000000000000000000a0a00000000"

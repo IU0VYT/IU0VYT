@@ -1,11 +1,15 @@
 IU0VYT FLASH - 收发信机电台的信道、中继台与固件
 ================================================
-版本 4.64.0 - 单个可执行文件，无需安装，界面支持 13 种语言。
+版本 4.65.0 - 单个可执行文件，无需安装，界面支持 13 种语言。
 作者：Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 网站：https://iu0vyt.github.io/IU0VYT/
 源代码与发布：https://github.com/IU0VYT/IU0VYT
 许可证：GNU General Public License 第 3 版或更高版本（自由软件，不提供任何担保）：见 LICENSE.txt 和 AUTHORS_AND_LICENSES.txt。
 本文件是 LEGGIMI.txt 的中文译本（以意大利文原文为准）。以前版本的新内容见主文件夹中的意大利文 CHANGELOG.txt（这里的 CHANGELOG.txt 包含 4.13 条目的译文）。
+4.65.0 的新内容：
+- 使用 Hiram 固件的 Radtel RT-950 Pro：新卡片“RT-950 Pro（Hiram 固件）”，可自动识别，含信道、设置和固件管理（升级、重新载入、替换）。电台的四种固件（Radtel 原厂、nicFW950、Ferrite、Hiram）可按同一向导步骤在任意方向互相更换；从另一种固件的卡片既不会读取也不会写入电台
+- Ferrite 和 Hiram：更多设置：新增 45 项，按组划分：呼号、机主卡片、屏幕、扫描、位置与 GPS、APRS、DTMF、短波接收机
+- 图库：64 个品牌 816 个型号（766 个支持信道，680 个支持设置）。
 4.64.0 的新内容：
 - 三款使用 CHIRP 驱动的新电台：双频段车载台 Yaesu FT-8000R（50 + 50 个信道）、双频段车载台 Retevis MA1（999 个信道）和 GMRS 中继台 Retevis RT97S（16 个信道），支持信道和设置
 - 更新检查：“Info”标签页中的“每次启动时检查更新”复选框现在在关闭程序后仍会被记住；以前每次重新启动都会丢失该选择

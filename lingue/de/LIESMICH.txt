@@ -1,6 +1,6 @@
 IU0VYT FLASH - KANÄLE, RELAIS UND FIRMWARE VON FUNKGERÄTEN
 ==========================================================
-Version 4.64.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
+Version 4.65.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
 Sprachen.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
@@ -11,6 +11,17 @@ Dies ist die deutsche Übersetzung von LEGGIMI.txt (das italienische Original is
 maßgebliche Text). Die Neuerungen früherer Versionen stehen im italienischen
 CHANGELOG.txt im Hauptordner (CHANGELOG.txt hier enthält den übersetzten Eintrag
 4.13).
+Neu in 4.65.0:
+- Radtel RT-950 Pro mit der Hiram-Firmware: neue Karte „RT-950 Pro (Firmware Hiram)“,
+  automatisch erkannt, mit Kanälen, Einstellungen und Firmware-Verwaltung
+  (Aktualisieren, Neu laden, Ersetzen). Die vier Firmwares des Funkgeräts
+  (Radtel-Original, nicFW950, Ferrite, Hiram) lassen sich in jeder Richtung mit
+  demselben geführten Ablauf gegeneinander tauschen; von der Karte einer anderen
+  Firmware aus wird das Funkgerät weder gelesen noch beschrieben
+- Ferrite und Hiram: mehr Einstellungen: 45 neue Einträge, in Gruppen geordnet:
+  Rufzeichen, Besitzerkarte, Bildschirm, Suchlauf, Position und GPS, APRS, DTMF,
+  KW-Empfänger
+- Galerie: 816 Modelle von 64 Marken (766 mit Kanälen, 680 mit Einstellungen).
 Neu in 4.64.0:
 - Drei neue Funkgeräte mit den CHIRP-Treibern: Dualband-Mobilgerät Yaesu FT-8000R (50
   + 50 Kanäle), Dualband-Mobilgerät Retevis MA1 (999 Kanäle) und GMRS-Repeater

@@ -327,6 +327,9 @@ func ffwDescribe(info *fwInfo, f *ffwFile) {
 		info.Version = f.Version
 	}
 	if f.Unsigned {
+		// 4.65: un file senza la firma dell'autore di Ferrite è della scheda Hiram
+		// (firmware derivati); la radio che lo esegue si presenta come «non ufficiale»
+		info.Flavor = "hiram"
 		info.Known = fmt.Sprintf("RT-950 Pro, firmware derivato da Ferrite e senza firma (per esempio Hiram), base %s (%s), dal file di aggiornamento .ffw", f.Version, f.Build)
 		add("ok", "File di aggiornamento controllato: impronte SHA-256 di tutti i file uguali a quelle del manifesto")
 		add("warn", "Il file non ha la firma dell'autore di Ferrite: è un firmware derivato (per esempio Hiram) o compilato in proprio, e il programma non può verificare chi l'ha fatto. Usalo solo se l'hai scaricato dal sito del suo autore")

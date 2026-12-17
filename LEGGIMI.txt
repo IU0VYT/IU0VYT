@@ -1,11 +1,22 @@
 IU0VYT FLASH - CANALI, PONTI E FIRMWARE DELLE RADIO RICETRASMITTENTI
 ====================================================================
-Versione 4.64.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
+Versione 4.65.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
 Autore: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sito web: https://iu0vyt.github.io/IU0VYT/
 Codice sorgente e rilasci: https://github.com/IU0VYT/IU0VYT
 Licenza: GNU General Public License versione 3 o successiva (software libero, SENZA
 ALCUNA GARANZIA): vedi LICENSE.txt e AUTORI_E_LICENZE.txt.
+Novità della 4.65.0:
+- Radtel RT-950 Pro con il firmware Hiram: scheda nuova «RT-950 Pro
+  (firmware Hiram)», riconosciuta in automatico, con canali, impostazioni e
+  gestione del firmware (aggiornamento, ricarica, sostituzione). I quattro
+  firmware della radio (originale di Radtel, nicFW950, Ferrite, Hiram) si
+  scambiano fra loro in ogni verso con la stessa procedura guidata; dalla
+  scheda di un altro firmware la radio non viene né letta né scritta
+- Ferrite e Hiram: più impostazioni: 45 voci nuove, divise in gruppi:
+  nominativo, scheda del proprietario, schermo, scansione, posizione e GPS,
+  APRS, DTMF, ricevitore HF
+- Galleria: 816 modelli di 64 marche (766 con canali, 680 con impostazioni).
 Novità della 4.64.0:
 - Tre radio nuove con i driver di CHIRP: veicolare bibanda Yaesu FT-8000R
   (50 + 50 canali), veicolare bibanda Retevis MA1 (999 canali) e ripetitore

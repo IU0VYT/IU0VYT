@@ -74,7 +74,10 @@ var ferReplyWait = 2 * time.Second
 
 type ferFam struct{}
 
-const ferriteID = "rtl-rt950pro-ferrite"
+const (
+	ferriteID = "rtl-rt950pro-ferrite"
+	hiramID   = "rtl-rt950pro-hiram"
+)
 
 func init() {
 	genRegister(&genModel{ID: ferriteID, Vendor: "Radtel", Model: "RT-950 Pro", Variant: "Ferrite", RClass: "IU0VYT_Ferrite",
@@ -86,6 +89,35 @@ func init() {
 			"Il programma consegna i canali alla radio, che li controlla e li salva lei: taratura e zone non vengono mai scritte; " +
 			"le impostazioni si leggono e, se le cambi, le controlla e le applica la radio; " +
 			"prima di scrivere il programma rilegge la radio e manda solo i canali cambiati. "})
+	// 4.65: scheda propria per i firmware derivati da Ferrite (Hiram). Stesso
+	// collegamento e stessi canali: la radio si distingue dal bit «non ufficiale»
+	// del saluto. Registrata DOPO Ferrite: la capofila del gruppo di «Identifica»
+	// resta la scheda Ferrite.
+	genRegister(&genModel{ID: hiramID, Vendor: "Radtel", Model: "RT-950 Pro", Variant: "Hiram", RClass: "IU0VYT_Hiram",
+		Name: "Radtel RT-950 Pro (firmware Hiram)", Slots: ferMaxChan, First: 1, NameMax: ferNameLen, Charset: charsetASCII,
+		Powers: []genPower{{"Alta", 0, 0}, {"Media", 0, 1}, {"Bassa", 0, 2}},
+		Bands:  []band{{nicfwMinHz, nicfwMaxHz}}, Narrow: true, NoChirp: true, DCS: dtcsCodes, Baud: 115200, Fam: ferFam{},
+		Notes: "Radtel RT-950 Pro con il firmware Hiram: 4000 canali con nomi fino a 16 caratteri. Cavo di programmazione della radio, " +
+			"115200 baud, radio accesa. Prima leggi la radio e conserva la copia. " +
+			"Il programma consegna i canali alla radio, che li controlla e li salva lei: taratura e zone non vengono mai scritte; " +
+			"le impostazioni si leggono e, se le cambi, le controlla e le applica la radio; " +
+			"prima di scrivere il programma rilegge la radio e manda solo i canali cambiati. "})
+}
+
+// ferIsHiram: la scheda dei firmware derivati da Ferrite
+func ferIsHiram(m *genModel) bool { return m != nil && m.ID == hiramID }
+
+// ferWrongCard (4.65): la radio collegata ha l'altro firmware della famiglia
+// (ufficiale con la scheda Hiram, o derivato con la scheda Ferrite)
+func ferWrongCard(m *genModel, unofficial bool) error {
+	if unofficial == ferIsHiram(m) {
+		return nil
+	}
+	got := "Ferrite"
+	if unofficial {
+		got = "Hiram"
+	}
+	return rErr("modello errato: la radio si identifica come %s (attesa %s)", got, m.Name)
 }
 
 // 4.61: Ferrite entra nel giro di «Identifica» e nell'identificazione automatica
@@ -104,7 +136,12 @@ func (ferFam) quick(ctx context.Context, m *genModel, port string) error {
 	if err != nil {
 		return err
 	}
-	return s.p.Close()
+	defer s.p.Close()
+	// 4.65: la scheda aperta deve essere quella del firmware che risponde
+	if err := ferWrongCard(m, s.unofficial); err != nil {
+		return genFail("Identificazione", err)
+	}
+	return nil
 }
 
 func (ferFam) imgSize(m *genModel) int { return ferImgFull }
@@ -117,9 +154,24 @@ func ferBlank() []byte {
 	return img
 }
 
+// ferBlankFor: immagine vuota della scheda (quella di Hiram porta il segno «derivato»)
+func ferBlankFor(m *genModel) []byte {
+	img := ferBlank()
+	if ferIsHiram(m) {
+		img[ferDerivedAt] = 1
+	}
+	return img
+}
+
 func (ferFam) Match(m *genModel, img []byte) bool {
 	// le copie salvate con la 4.49 e la 4.50 (senza le impostazioni in coda) si aprono ancora
-	return (len(img) == ferImgSize || len(img) == ferImgFull) && bytes.HasPrefix(img, []byte(ferImgMagic)) && img[17] == ferChanLen
+	if !(len(img) == ferImgSize || len(img) == ferImgFull) || !bytes.HasPrefix(img, []byte(ferImgMagic)) || img[17] != ferChanLen {
+		return false
+	}
+	// 4.65: un'immagine letta da un firmware derivato è della scheda Hiram, le
+	// altre della scheda Ferrite (anche i file «derivati» salvati con 4.63 e 4.64
+	// dalla scheda Ferrite si aprono così nella scheda giusta)
+	return ferDerived(img) == ferIsHiram(m)
 }
 
 func (ferFam) slot(img []byte, i int) []byte { return img[ferHead+i*ferSlot : ferHead+(i+1)*ferSlot] }
@@ -228,16 +280,6 @@ func (f ferFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 	return nil
 }
 
-// ferUnofficialNote: avviso per i firmware derivati da Ferrite. 4.62: solo i
-// canali. 4.63: anche le impostazioni comuni: nei sorgenti pubblici di Hiram
-// (derivato da Ferrite 0.9.8) le voci della tabella di questo programma stanno
-// tutte nelle stesse posizioni di Ferrite (le differenze cominciano più avanti
-// nel record); cambia solo l'elenco dei temi, che non ha «Colour».
-const ferUnofficialNote = "La radio ha un firmware derivato da Ferrite e non ufficiale (per esempio Hiram): il programma gestisce i canali e le impostazioni in comune con Ferrite."
-
-// ferMixNote: file e radio con firmware diversi (uno ufficiale, uno derivato)
-const ferMixNote = "Le impostazioni non sono state scritte: il file viene da un firmware diverso da quello della radio (Ferrite ufficiale e firmware derivato). Leggi la radio e modificale di nuovo."
-
 // ferDerivedAt: byte dell'intestazione dell'immagine, 1 = letta da un firmware derivato
 const ferDerivedAt = 18
 
@@ -255,9 +297,8 @@ type ferSess struct {
 	layOwn, layFound int
 	version          string
 	// 4.62: compilazione non ufficiale (bit 6 del tipo di compilazione): un
-	// firmware derivato da Ferrite, per esempio Hiram. Stesso collegamento e
-	// stessi canali; il record delle impostazioni può avere voci in posizioni
-	// diverse, quindi non si legge e non si scrive
+	// firmware derivato da Ferrite, per esempio Hiram. Stesso collegamento,
+	// stessi canali e stesso record delle impostazioni (4.65: scheda propria)
 	unofficial bool
 	// attesa e tentativi per «occupato» (0 = quelli normali): la scrittura
 	// diretta usa pause più corte per più tempo
@@ -477,6 +518,14 @@ func (f ferFam) Download(ctx context.Context, m *genModel, port string, prog Pro
 		return nil, "", err
 	}
 	defer s.p.Close()
+	// 4.65: letta dalla scheda sbagliata la radio non si legge. Durante
+	// «Identifica» invece si legge comunque (il tentativo parte dalla capofila del
+	// gruppo) e la scheda giusta la sceglie Match dal segno nell'immagine
+	if !inIdentify(ctx) {
+		if err := ferWrongCard(m, s.unofficial); err != nil {
+			return nil, "", genFail("Identificazione", err)
+		}
+	}
 	img, err := s.readAll(prog, "Lettura…")
 	if err != nil {
 		return nil, "", err
@@ -491,7 +540,6 @@ func (f ferFam) Download(ctx context.Context, m *genModel, port string, prog Pro
 	// 4.63: un firmware derivato (non ufficiale) resta segnato nell'immagine
 	if s.unofficial {
 		img[ferDerivedAt] = 1
-		return img, ferUnofficialNote, nil
 	}
 	return img, "", nil
 }
@@ -506,6 +554,10 @@ func (f ferFam) Upload(ctx context.Context, m *genModel, port string, img []byte
 		return "", err
 	}
 	defer s.p.Close()
+	// 4.65: scheda sbagliata per il firmware che risponde: non si scrive niente
+	if err := ferWrongCard(m, s.unofficial); err != nil {
+		return "", genFail("Identificazione", err)
+	}
 	now, err := s.readAll(prog, "Lettura della radio prima della scrittura…")
 	if err != nil {
 		return "", err
@@ -527,10 +579,7 @@ func (f ferFam) Upload(ctx context.Context, m *genModel, port string, img []byte
 	// il record ha la stessa lunghezza (stessa versione del firmware); la radio le
 	// controlla, corregge i valori fuori posto e tiene per sé quelle protette
 	note := ""
-	if want := ferGetSettings(img); len(want) > 0 && s.unofficial != ferDerived(img) {
-		// 4.63: le impostazioni lette da Ferrite non si scrivono in un firmware derivato, né il contrario
-		note = ferMixNote
-	} else if len(want) > 0 {
+	if want := ferGetSettings(img); len(want) > 0 {
 		have, err := s.readSettings()
 		switch _, refused := err.(ferRefusal); {
 		case err != nil && !refused:

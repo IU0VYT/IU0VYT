@@ -11,6 +11,7 @@ package main
 // UV-25 Plus (.kdhx), Bajeton BJ-9000 (.Firmware) e UV-9G (.kdh).
 
 import (
+	"bytes"
 	"crypto/sha256"
 	"encoding/binary"
 	"encoding/hex"
@@ -261,7 +262,7 @@ func analyzeBJ9000(name, origin string, raw []byte) *fwImage {
 		info.Target, info.Confirm = "Bajeton BJ-9000 / Radtel RT-950 Pro", "BJ9000"
 		// 4.58: anche le due schede della RT-950 Pro con un firmware non originale
 		// (la radio e il caricatore sono gli stessi)
-		info.Models = []string{"bj-9000", "bj-9000-960", "rtl-rt950pro-nicfw", "rtl-rt950pro-ferrite"}
+		info.Models = []string{"bj-9000", "bj-9000-960", "rtl-rt950pro-nicfw", "rtl-rt950pro-ferrite", hiramID}
 		if !strings.Contains(up, "9000") && !strings.Contains(up, "950") {
 			add("warn", "Il nome del file non indica la BJ-9000 né la RT-950 Pro: verifica che sia il firmware giusto")
 			info.Warnings = true
@@ -282,6 +283,11 @@ func analyzeBJ9000(name, origin string, raw []byte) *fwImage {
 	knownKDH2(info, add)
 	if model == "RT-950" {
 		info.Flavor = rt950Flavor(info.Known, name)
+		// 4.65: un .btf di Hiram sciolto (fuori dal suo .ffw) si riconosce dal nome
+		// che il firmware porta scritto in chiaro
+		if bytes.Contains(raw, rt950HiramMark) {
+			info.Flavor = "hiram"
+		}
 	}
 	info.Valid = true
 	return img
@@ -305,6 +311,8 @@ func rt950Flavor(known, name string) string {
 	}
 	n := strings.ToUpper(strings.NewReplacer("-", "", "_", "", " ", "").Replace(name))
 	switch {
+	case strings.Contains(n, "HIRAM"):
+		return "hiram"
 	case strings.Contains(n, "FERRITE"):
 		return "ferrite"
 	case strings.Contains(n, "BACKUPRESTORE"), strings.Contains(n, "RECOVERY"), strings.Contains(n, "DIAGNOSTIC"):

@@ -6800,7 +6800,6 @@ cbaff3b1	Radtel RT-950 Pro — card with {0}.
 050fec9f	— put another firmware in the radio:
 09e41241	At step 1 choose {0}. Channels and settings stay in this card.
 c7802fcb	The radio now has {0}: for channels and settings use the «{1}» card.
-85331f2d	updates this card's firmware or replaces it with another one (Radtel original, nicFW950, Ferrite)
 a3aa945a	the address answers, but the list contains no repeater that can be imported
 deb5464b	invalid request
 79cd8526	address not saved: {0}
@@ -6892,7 +6891,6 @@ b8be417f	USB-SERIAL CH340 (COM17) - simulated RT-950 Pro with the service firmwa
 1df711cf	Operations that write directly into the radio's memory
 c137ebe5	Restore of the full copy
 8cb9c552	Ferrite: parts of the .ffw file
-6927a216	Ferrite firmware, written from scratch by its author (public source, PolyForm Noncommercial license: noncommercial use): it is neither Radtel's firmware nor nicFW950. Tried on a real RT-950 Pro in December 2026 with Ferrite 0.9.12. Unofficial firmwares derived from Ferrite, for example Hiram, are handled from this tab for the channels only. The program reads and writes channels and settings; from this tab, with “⬆ Update the firmware…”, you update Ferrite with the author's .ffw file or replace it with another firmware.
 83b806e6	Radtel RT-950 Pro with the Ferrite firmware: 4000 channels with names up to 16 characters. The radio's programming cable, 115200 baud, radio switched on. First read the radio and keep the copy. The program hands the channels to the radio, which checks and saves them itself: calibration and zones are never written; the settings are read and, if you change them, the radio checks and applies them; before writing, the program reads the radio again and sends only the channels that changed.
 8ef9c2c6	📤 Export a backup copy…
 cb429715	First load the Ferrite firmware with “Start update” and wait until the radio has restarted with Ferrite: the program waits for it up to 45 seconds.
@@ -6935,8 +6933,6 @@ e1ba094c	; use a charged battery.
 e45b61d9	At step 1 choose {0}. After the replacement the radio is managed from the “{1}” tab.
 ab8d905d	Check for updates at every start
 6cec0dd6	The program does not collect or send personal data: channels, settings and radio backups stay on this PC. It connects to the Internet only to check for updates on GitHub and to download the files you ask for (firmware, repeater lists): the contacted site receives the PC's IP address, as with any web page.
-ebc4267f	The radio has an unofficial firmware derived from Ferrite (for example Hiram): the program manages the channels and the settings it shares with Ferrite.
-11f58f5e	The settings were not written: the file comes from a different firmware than the radio's (official Ferrite and derived firmware). Read the radio and change them again.
 25fad345	RT-950 Pro, unsigned firmware derived from Ferrite (for example Hiram), base {0} ({1}), from the .ffw update file
 f33cafff	Update file checked: the SHA-256 hashes of all files match the manifest
 f63bb3dd	The file does not carry the Ferrite author's signature: it is a derived firmware (for example Hiram) or a private build, and the program cannot verify who made it. Use it only if you downloaded it from its author's site
@@ -6954,3 +6950,67 @@ a398f52c	{0} GMRS repeater.{1}
 eda43a1f	RT97S GMRS
 6640b2ff	Yaesu FT-8000R
 bf24536c	Retevis RT97S
+922794e6	RT-950 Pro (Hiram firmware)
+444a38bc	Radtel RT-950 Pro (Hiram firmware)
+b78858ba	Hiram website
+b3e40b75	Hiram firmware
+39d77872	the Hiram .ffw update file published by its author
+798ecab0	Radtel RT-950 Pro with the Hiram firmware: 4000 channels with names up to 16 characters. The radio's programming cable, 115200 baud, radio switched on. First read the radio and keep the copy. The program hands the channels to the radio, which checks and saves them itself: calibration and zones are never written; the settings are read and, if you change them, the radio checks and applies them; before writing, the program reads the radio again and sends only the channels that changed.
+f7ce4dcb	15 min
+4df81eb2	45 min
+98b9f7b8	90 min
+81c591b6	updates this card's firmware or replaces it with another one (Radtel original, nicFW950, Ferrite, Hiram)
+76808d79	Boot screen
+7108d2dc	Owner card
+8524f1d4	SAME weather alerts (United States and Canada only)
+6ac74c1d	Cross-band repeater: power
+090fa2fd	Cross-band repeater: speaker on
+4e205616	HF receiver: mode
+de8042b9	HF receiver: gain
+b7acac58	HF receiver: preamplifier (LNA)
+69748008	Use the fixed position when there is no GPS fix
+14fd8843	Band scope: number of bars
+322105bb	Band scope: waterfall
+e35687ed	Band scope: mode
+defc04ba	Cable terminal in colour
+64e31752	Predictive text for messages
+7be3738d	Screen off after
+4ba7fb56	Never
+d0fb7335	Automatic power off
+764ba989	Show hidden channels in the lists
+6589457b	APRS: always send the fixed position
+13fc59dc	Scanning also listens on the repeater input frequency
+82ac9018	Line under the logo at power on
+f4dfc0de	Text
+8e7c8cde	On carrier drop
+fb536dd3	Stop on the signal
+5e14eb46	Priority channel check
+d14fca95	DTMF tone length
+47df442c	Delay before the first DTMF tone
+0e210313	GPS off during
+18b47dba	Receive
+5c3a9209	Transmit
+1c40cbf5	Arrival alarm within
+fef3aca8	Pager decoding (POCSAG)
+4ad6cf5c	On-screen notice for each decode
+d813b85d	Key beep volume
+3f1299e6	FM broadcast radio sleep timer
+de9b6bcb	Scanning starts downwards
+6a11adca	A scan stopped by hand stays on the last signal
+4363c786	Message sound volume
+5ebda3c1	APRS: band C starts muted
+3c2528ba	Decoding of received DTMF tones
+65847115	Local zone: channels within
+bb93f404	Satellites: minimum pass elevation
+3df1bd81	APRS: log packets that were not decoded
+6f402a74	Pager speed
+cd2b7f07	Owner card: name
+2d896fba	Owner card: phone
+96b679d3	Owner card: e-mail
+d182133e	Text under the logo at power on
+51e591bf	Hiram is a firmware derived from Ferrite: in this window, whatever is written for Ferrite (full copy, parts of the .ffw file, going back to another firmware) applies to Hiram in the same way.
+7863c22f	Hiram firmware, unofficial and derived from Ferrite (PolyForm Noncommercial licence: non-commercial use), with functions for shortwave and weak signals. Not tested on a real radio: read only at first. This tab also covers other unofficial builds of Ferrite. From this tab, with “⬆ Update the firmware…”, you update Hiram with its .ffw file or replace it with another firmware.
+71680f17	Ferrite firmware, written from scratch by its author (public source, PolyForm Noncommercial license: noncommercial use): it is neither Radtel's firmware nor nicFW950. Tried on a real RT-950 Pro in December 2026 with Ferrite 0.9.12. Unofficial firmware derived from Ferrite, such as Hiram, has its own tab, “RT-950 Pro (Hiram firmware)”. The program reads and writes channels and settings; from this tab, with “⬆ Update the firmware…”, you update Ferrite with the author's .ffw file or replace it with another firmware.
+bd5d621e	LSB
+0b6be30e	1200 baud
+ecac78e9	2400 baud

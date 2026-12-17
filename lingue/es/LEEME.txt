@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANALES, REPETIDORES Y FIRMWARE DE LAS RADIOS TRANSCEPTORAS
 ==========================================================================
-Versión 4.64.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
+Versión 4.65.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sitio web: https://iu0vyt.github.io/IU0VYT/
 Código fuente y versiones: https://github.com/IU0VYT/IU0VYT
@@ -10,6 +10,17 @@ Esta es la traducción al español de LEGGIMI.txt (el original italiano es el te
 referencia). Las novedades de las versiones anteriores están en el CHANGELOG.txt
 italiano de la carpeta principal (CHANGELOG.txt aquí contiene la entrada 4.13
 traducida).
+Novedades de la 4.65.0:
+- Radtel RT-950 Pro con el firmware Hiram: nueva ficha «RT-950 Pro (firmware
+  Hiram)», reconocida automáticamente, con canales, ajustes y gestión del firmware
+  (actualizar, recargar, sustituir). Los cuatro firmware de la radio (original de
+  Radtel, nicFW950, Ferrite, Hiram) se intercambian entre sí en cualquier sentido
+  con el mismo procedimiento guiado; desde la ficha de otro firmware la radio ni se
+  lee ni se escribe
+- Ferrite y Hiram: más ajustes: 45 entradas nuevas, divididas en grupos:
+  indicativo, tarjeta del propietario, pantalla, escaneo, posición y GPS, APRS,
+  DTMF, receptor de HF
+- Galería: 816 modelos de 64 marcas (766 con canales, 680 con ajustes).
 Novedades de la 4.64.0:
 - Tres radios nuevas con los drivers de CHIRP: móvil bibanda Yaesu FT-8000R (50 +
   50 canales), móvil bibanda Retevis MA1 (999 canales) y repetidor GMRS Retevis

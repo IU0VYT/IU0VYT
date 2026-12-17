@@ -33,20 +33,31 @@ import (
 //     firmware; quello originale viene allungato per far cancellare la pagina
 //     0x080F0000 del microcontrollore (rt950guard.go).
 //
-// rt950SwapCheck: card = firmware della scheda (orig | nicfw | ferrite),
+// 4.65: Hiram (derivato da Ferrite) segue in tutto le regole di Ferrite: usa
+// la stessa memoria esterna e si installa allo stesso modo. Anche fra Ferrite
+// e Hiram si passa dal ripristino della copia intera, come verso ogni altro
+// firmware: è la sola strada provata su una radio vera, e riporta la memoria
+// allo stato da cui l'installazione di un firmware di quella famiglia è nota.
+func rt950FerLike(s string) bool { return s == "ferrite" || s == "hiram" }
+
+// rt950HiramMark: il nome con cui Hiram si presenta, scritto in chiaro nel suo
+// firmware (byte, non un testo dell'interfaccia)
+var rt950HiramMark = []byte{'H', 'i', 'r', 'a', 'm', ' ', '(', 'u', 'n', 'o', 'f', 'f', 'i', 'c', 'i', 'a', 'l', ')'}
+
+// rt950SwapCheck: card = firmware della scheda (orig | nicfw | ferrite | hiram),
 // file = firmware riconosciuto nel file (fwInfo.Flavor), exp = funzioni
 // sperimentali ammesse, cp = stato della copia intera controllata dal programma
 // (nil = nessuna). nil = si può caricare.
 func rt950SwapCheck(card, file string, exp bool, cp *rt950CopyInfo) error {
-	known := func(s string) bool { return s == "orig" || s == "nicfw" || s == "ferrite" }
+	known := func(s string) bool { return s == "orig" || s == "nicfw" || rt950FerLike(s) }
 	if !known(card) || !known(file) || card == file {
 		return nil // aggiornamento dello stesso firmware, firmware di servizio, file non riconosciuto, altre finestre
 	}
-	if card != "ferrite" && file != "ferrite" {
+	if !rt950FerLike(card) && !rt950FerLike(file) {
 		return nil // originale <-> nicFW950: basta il caricatore
 	}
 	if !exp {
-		if card == "ferrite" {
+		if rt950FerLike(card) {
 			return errors.New("Da questa scheda Ferrite si può solo aggiornare: per tornare al firmware di Radtel o passare a nicFW950 serve il ripristino della copia intera della memoria, che il programma non fa ancora in modo provato. Per farlo usa la funzione «Back to stock» del programma Ferrite Console dell'autore.")
 		}
 		return errors.New("Il passaggio a Ferrite non è offerto da qui: richiede funzioni ancora di prova, presenti solo nelle versioni di prova del programma. Per installare Ferrite usa il programma Ferrite Console dell'autore.")
@@ -57,10 +68,10 @@ func rt950SwapCheck(card, file string, exp bool, cp *rt950CopyInfo) error {
 	if !cp.OK {
 		return fmt.Errorf("La copia intera della memoria registrata non è più valida (%s): falla di nuovo o indicane un'altra.", cp.Why)
 	}
-	if file == "ferrite" && cp.Pending {
+	if rt950FerLike(file) && cp.Pending {
 		return errors.New("Nella copia intera c'è un aggiornamento del firmware originale in sospeso: alla prossima accensione il caricatore lo scriverebbe sopra Ferrite. Completa prima quell'aggiornamento con il firmware originale, poi rifai la copia intera.")
 	}
-	if card == "ferrite" && !cp.Restored {
+	if rt950FerLike(card) && !cp.Restored {
 		return errors.New("Prima di caricare questo firmware va ripristinata la copia intera della memoria: carica il firmware di servizio «Backup & Restore», usa «Ripristina una copia intera della memoria» e poi torna qui (entro 24 ore).")
 	}
 	return nil

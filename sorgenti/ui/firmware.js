@@ -82,12 +82,15 @@ const Firmware = {
       orig: { name: 'firmware originale di Radtel', file: 'il file .BTF pubblicato da Radtel (per esempio RT_950Pro_V0.29_260617.BTF)', card: 'RT-950 Pro' },
       nicfw: { name: 'nicFW950', file: 'il file .btf di nicFW950 pubblicato da nicsure (per esempio nicfw950_v6.00.19d.btf)', card: 'RT-950 Pro (firmware nicFW950)' },
       ferrite: { name: 'Ferrite', file: 'il file di aggiornamento .ffw di Ferrite pubblicato dal suo autore', card: 'RT-950 Pro (firmware Ferrite)' },
+      // 4.65: Hiram, derivato da Ferrite, con la sua scheda: stesse regole di Ferrite
+      hiram: { name: 'Hiram', file: 'il file di aggiornamento .ffw di Hiram pubblicato dal suo autore', card: 'RT-950 Pro (firmware Hiram)' },
     };
+    const ferLike = k => k === 'ferrite' || k === 'hiram';
     // 4.59: quali sostituzioni si possono fare da una scheda (studio del 09/12/2026, stesse regole di
     // rt950SwapCheck sul server). Originale <-> nicFW950: sempre, con la procedura guidata qui sotto.
     // Verso Ferrite: solo nelle versioni di prova (servono funzioni ancora sperimentali). Da Ferrite: mai.
     // 4.60: nelle versioni di prova tutti i passaggi (anche da Ferrite), con la copia intera controllata dal programma
-    const flAllowed = (from, to) => from !== to && (rt950exp || (from !== 'ferrite' && to !== 'ferrite'));
+    const flAllowed = (from, to) => from !== to && (rt950exp || (!ferLike(from) && !ferLike(to)));
     const flTargets = () => Object.keys(FL).filter(k => flAllowed(cardFlavor, k));
     const FLS = {
       save: 'Leggi la radio da questa scheda e salva il file: canali e impostazioni non passano da un firmware all\'altro.',
@@ -143,6 +146,8 @@ const Firmware = {
       wTitle: 'Operazioni che scrivono direttamente nella memoria della radio',
       dlgRestore: 'Ripristino della copia intera',
       dlgParts: 'Ferrite: parti del file .ffw',
+      // 4.65
+      hiramNote: 'Hiram è un firmware derivato da Ferrite: in questa finestra ciò che è scritto per Ferrite (copia intera, parti del file .ffw, ritorno a un altro firmware) vale allo stesso modo per Hiram.',
     };
     // 4.60: piccole spiegazioni (tasto «i») per chi non è esperto
     const FLI = {
@@ -169,22 +174,22 @@ const Firmware = {
     const SVCURL = 'https://raw.githubusercontent.com/nicsure/RT-950-Pro-Web-Flasher/main/rt950pro_flash_backup_restore.btf';
     // la copia intera rispetto al passaggio scelto: si può partire?
     const flCopyGate = (from, to) => {
-      if (from === to || (from !== 'ferrite' && to !== 'ferrite')) return { ok: true, text: '' };
+      if (from === to || (!ferLike(from) && !ferLike(to))) return { ok: true, text: '' };
       const c = rt950copy;
       if (!c) return { ok: false, text: FLS.cNone };
       if (!c.ok) return { ok: false, text: FLS.cBad };
-      if (to === 'ferrite' && c.pending) return { ok: false, text: FLS.cPending };
-      if (from === 'ferrite') return c.restored ? { ok: true, text: FLS.cRestored } : { ok: false, text: FLS.cNeedRestore };
+      if (ferLike(to) && c.pending) return { ok: false, text: FLS.cPending };
+      if (ferLike(from)) return c.restored ? { ok: true, text: FLS.cRestored } : { ok: false, text: FLS.cNeedRestore };
       return { ok: true, text: FLS.cOk };
     };
     const flSteps = (from, to) => {
-      if (from === 'ferrite') return { before: [FLS.save, FLS.fCopy].concat(to === 'orig' ? [FLS.stock] : [], [FLS.power, FLS.fService, FLS.fRestore, FLS.fLoad]), after: to === 'nicfw' ? [FLS.aOff, FLS.aNicReset, FLS.aCard, FLS.aNicCal] : [FLS.aOff, FLS.aCard] };
-      if (to === 'ferrite') return { before: [FLS.save, FLS.copyMust, FLS.svcCopy, FLS.stock, FLS.pending, FLS.power], after: [FLS.aOff, FLS.aParts, FLS.aCard] };
+      if (ferLike(from)) return { before: [FLS.save, FLS.fCopy].concat(to === 'orig' ? [FLS.stock] : [], [FLS.power, FLS.fService, FLS.fRestore, FLS.fLoad]), after: to === 'nicfw' ? [FLS.aOff, FLS.aNicReset, FLS.aCard, FLS.aNicCal] : ferLike(to) ? [FLS.aOff, FLS.aParts, FLS.aCard] : [FLS.aOff, FLS.aCard] };
+      if (ferLike(to)) return { before: [FLS.save, FLS.copyMust, FLS.svcCopy, FLS.stock, FLS.pending, FLS.power], after: [FLS.aOff, FLS.aParts, FLS.aCard] };
       if (to === 'nicfw') return { before: [FLS.save, FLS.copy, FLS.svcCopy, FLS.stock, FLS.power], after: [FLS.aOff, FLS.aNicReset, FLS.aCard, FLS.aNicCal] };
       return { before: [FLS.save, FLS.copy, FLS.svcCopy, FLS.power], after: [FLS.aOff, FLS.aOrigData, FLS.aCard] };
     };
     let flStepsKey = '';
-    const cardFlavor = expect !== 'bj9000' ? '' : radioKind === 'rtl-rt950pro-nicfw' ? 'nicfw' : radioKind === 'rtl-rt950pro-ferrite' ? 'ferrite' : cardId === 'rtl-rt-950-pro' ? 'orig' : '';
+    const cardFlavor = expect !== 'bj9000' ? '' : radioKind === 'rtl-rt950pro-nicfw' ? 'nicfw' : radioKind === 'rtl-rt950pro-ferrite' ? 'ferrite' : radioKind === 'rtl-rt950pro-hiram' ? 'hiram' : cardId === 'rtl-rt-950-pro' ? 'orig' : '';
     const flMode = () => { const r = $('input[name=flmode]:checked', m.el); return r ? r.value : 'update'; };
     const flWanted = () => !cardFlavor ? '' : flMode() !== 'replace' ? cardFlavor : $('[data-fltarget]', m.el).value;
     // il file scelto rispetto alla scelta fatta: giusto, di servizio, non riconosciuto oppure di un altro firmware (allora non parte)
@@ -196,7 +201,7 @@ const Firmware = {
       if (f === w) return { ok: true, html: `<div class="fwgood">✔ ${flMode() !== 'replace' ? `Il file è ${FL[w].name}: va bene per aggiornare il firmware di questa scheda.` : `Il file è ${FL[w].name}: va bene per la sostituzione che hai scelto.`}</div>` };
       if (f === 'service') return { ok: true, html: '<div class="note">ℹ Firmware di servizio o di prova di nicsure: non è un firmware per l\'uso normale. Dopo averlo usato, carica di nuovo il firmware della radio.</div>' };
       if (!f) return { ok: true, html: `<div class="fwbad">⚠ Il programma non riconosce di quale firmware si tratta: controlla tu che sia ${FL[w].name} prima di avviare.</div>` };
-      if (FL[f] && f !== cardFlavor && !flAllowed(cardFlavor, f)) return { ok: false, html: `<div class="fwbad">✖ ${esc(`Questo file è ${FL[f].name}.`)} ${esc(cardFlavor === 'ferrite' ? FLS.noSwapFerrite : FLS.noToFerrite)}</div>` };
+      if (FL[f] && f !== cardFlavor && !flAllowed(cardFlavor, f)) return { ok: false, html: `<div class="fwbad">✖ ${esc(`Questo file è ${FL[f].name}.`)} ${esc(ferLike(cardFlavor) ? FLS.noSwapFerrite : FLS.noToFerrite)}</div>` };
       return { ok: false, html: `<div class="fwbad">✖ Questo file è ${FL[f].name}, ma qui sopra hai scelto ${flMode() !== 'replace' ? `di aggiornare ${FL[w].name}` : `di passare a ${FL[w].name}`}. Per caricarlo scegli «Sostituisci» e poi ${FL[f].name}; altrimenti scegli un altro file.</div>` };
     };
     const kind = () => (fw && fw.kind) || expect || '';
@@ -210,6 +215,7 @@ const Firmware = {
             <label><input type="radio" name="flmode" value="replace"> <b>Sostituisci</b> — metti nella radio un altro firmware:
               <select data-fltarget></select></label>${ib('replace')}</div></div>
           <div class="note" data-flhint style="margin-top:6px"></div>
+          <div class="note" data-flhiram style="display:none;margin-top:6px">ℹ <span>${esc(FLS.hiramNote)}</span></div>
           <div data-flsteps class="flsteps" style="display:none"></div>
           <details class="flsvc"><summary><b>🛟 ${esc(FLS.svcTitle)}</b></summary>
             <div><span>${esc(FLS.svcWhat)}</span>${ib('service')}</div>
@@ -448,7 +454,7 @@ const Firmware = {
       const typedOk = !needTyped() || $('[data-typed]', el).value.toUpperCase().replace(/[\s\-_.]/g, '') === want;
       // 4.61: con nicFW950 o Ferrite il programma non può portare la radio nel caricatore (il comando è del
       // firmware originale): resta solo la modalità manuale, che è quella della procedura guidata
-      if (cardFlavor === 'nicfw' || cardFlavor === 'ferrite') {
+      if (cardFlavor === 'nicfw' || ferLike(cardFlavor)) {
         const au = $('input[name=btmode][value=auto]', el);
         if (au.checked) $('input[name=btmode][value=manual]', el).checked = true;
         au.closest('label').style.display = 'none';
@@ -468,6 +474,7 @@ const Firmware = {
         if (!tg.length && rrep.checked) $('input[name=flmode][value=update]', el).checked = true;
         rrep.disabled = !tg.length || running;
         const w = flWanted();
+        $('[data-flhiram]', el).style.display = cardFlavor === 'hiram' || w === 'hiram' ? '' : 'none';
         // procedura guidata della sostituzione: le righe «prima» vanno spuntate tutte
         const box = $('[data-flsteps]', el), key = flMode() === 'replace' ? cardFlavor + '>' + w : '';
         if (key !== flStepsKey) {
@@ -492,7 +499,7 @@ const Firmware = {
         // «Ricarica»: la radio va messa a mano in modalità di aggiornamento
         if (flMode() === 'reload') { const man = $('input[name=btmode][value=manual]', el); if (man && !man.checked) man.checked = true; }
         if (flMode() === 'update' && !tg.length) $('[data-flhint]', el).textContent += ' ' + FLS.noSwapFerrite;
-        else if (flMode() === 'update' && cardFlavor !== 'ferrite' && !rt950exp) $('[data-flhint]', el).textContent += ' ' + FLS.noToFerrite;
+        else if (flMode() === 'update' && !ferLike(cardFlavor) && !rt950exp) $('[data-flhint]', el).textContent += ' ' + FLS.noToFerrite;
       }
       const ok = fw && fw.valid && fl.ok && stepsOk && sel.value && $('[data-confirm]', el).checked && typedOk && (!fw.warnings || $('[data-acceptwarn]', el).checked) &&
         (!rt85 || !!$('[data-thpower]', el).value);
@@ -504,13 +511,13 @@ const Firmware = {
       $('[data-frbtn]', el).disabled = !sel.value || running;
       $('[data-fpbtn]', el).disabled = !sel.value || running || !(fw && fw.ffwParts);
       // 4.58: le parti del file .ffw solo dove c'entra Ferrite (la sua scheda, o il passaggio a Ferrite)
-      $('[data-fpbtn]', el).style.display = cardFlavor && flWanted() !== 'ferrite' ? 'none' : '';
+      $('[data-fpbtn]', el).style.display = cardFlavor && !ferLike(flWanted()) ? 'none' : '';
       $('[data-fpi]', el).style.display = $('[data-fpbtn]', el).style.display;
       // 4.62: perché il pulsante delle parti è spento (prova D.2 del 15/12/2026)
       $('[data-fpneed]', el).style.display = $('[data-fpbtn]', el).style.display !== 'none' && !(fw && fw.ffwParts) ? '' : 'none';
       // 4.60: stato della copia intera controllata dal programma
       $('[data-cpbtn]', el).disabled = running;
-      $('[data-cpstat]', el).textContent = !rt950copy ? FLS.cNone : !rt950copy.ok ? FLS.cBad : rt950copy.pending && cardFlavor !== 'ferrite' ? FLS.cPending : rt950copy.restored ? FLS.cRestored : FLS.cOk;
+      $('[data-cpstat]', el).textContent = !rt950copy ? FLS.cNone : !rt950copy.ok ? FLS.cBad : rt950copy.pending && !ferLike(cardFlavor) ? FLS.cPending : rt950copy.restored ? FLS.cRestored : FLS.cOk;
       $('[data-cppath]', el).textContent = rt950copy ? rt950copy.path : '';
     };
     $$('input,select', el).forEach(x => x.addEventListener('change', refresh));

@@ -34,7 +34,7 @@ func TestHiramFfw463(t *testing.T) {
 	}
 	img := analyzeBJ9000("firmware.btf", "prova", f.BTF)
 	ffwDescribe(&img.Info, f)
-	if !img.Info.Valid || img.Info.Flavor != "ferrite" || !img.Info.Warnings || !strings.Contains(img.Info.Known, "derivato") {
+	if !img.Info.Valid || img.Info.Flavor != "hiram" || !img.Info.Warnings || !strings.Contains(img.Info.Known, "derivato") {
 		t.Fatalf("analisi: valido %v, tipo %q, %s", img.Info.Valid, img.Info.Flavor, img.Info.Known)
 	}
 	t.Logf("%s; parti %d; firmware %d byte", img.Info.Known, len(f.Parts), len(f.BTF))

@@ -2172,6 +2172,8 @@ func identCanMatch(m *genModel) bool {
 		return true
 	case nicfw880Fam: // 4.49: la RT-950 Pro con nicFW950 si riconosce dai record dei canali
 		return m.ID == nicfw950ID
+	case ferFam: // 4.65: Ferrite e i firmware derivati (Hiram) si distinguono dal segno che la lettura lascia nell'immagine
+		return true
 	case alincoFam:
 		// 4.40: DR-135T e DR-03T, DR-435T e DR-06T rispondono allo stesso nome: si
 		// distinguono dai limiti di banda scritti nella memoria (come CHIRP con i file)
