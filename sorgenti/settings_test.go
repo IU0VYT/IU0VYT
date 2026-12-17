@@ -280,6 +280,9 @@ func TestSettingsChirp(t *testing.T) {
 					}
 					ch[d.Key] = chirpSetVal(d, v)
 				}
+				if fx, ok := m.Fam.(interface{ afterSettings(img []byte) }); ok {
+					fx.afterSettings(mine) // 4.64: somma di controllo dentro l'immagine
+				}
 				b, _ := json.Marshal(ch)
 				cp := filepath.Join(tmp, fmt.Sprintf("mod%d.json", r))
 				op := filepath.Join(tmp, fmt.Sprintf("out%d.img", r))

@@ -6946,3 +6946,11 @@ b9928baa	la radio ha rechazado el bloque 0x{0} (resultado {1})
 7f1a90f4	bloque {0} fuera de orden o antes de la versión
 af685662	Hiram
 ebfa87e7	Privacy
+a398f52c	{0} Repetidor GMRS.{1}
+5a44755f	Bibanda: 50 canales para el lado izquierdo (VHF, del 1 al 50) y 50 para el lado derecho (UHF, del 51 al 100: 50 + el número que se ve en la radio), sin nombres. El subtono en recepción necesita la placa opcional FTS-22. La potencia alta indicada es la de VHF; en UHF es más baja.
+910b16dd	999 canales (1-999) con nombres de 6 caracteres. Radio móvil: conecta el cable de programación y enciende la radio. Subtono o código DCS, que pueden ser distintos en transmisión y en recepción. En cada modificación de un canal se conservan el paso, el compander, el scrambler, el «talk around» y las señalizaciones; las demás opciones vuelven a los valores de un canal nuevo (como en CHIRP). {0}
+6dedd3da	Repetidor GMRS: 16 canales sin nombre. Las frecuencias son las que ve el repetidor: la recepción es una de las ocho entradas GMRS (de 467,550 a 467,725 MHz) y la transmisión está siempre 5 MHz más abajo. Quien usa el repetidor hace lo contrario: escucha en la salida y transmite en la entrada. «Identificar» no lo busca, la ficha se elige a mano. Driver de CHIRP, probado con una radio simulada: primero solo la lectura.
+2f082c6a	Retevis MA1
+eda43a1f	RT97S GMRS
+6640b2ff	Yaesu FT-8000R
+bf24536c	Retevis RT97S

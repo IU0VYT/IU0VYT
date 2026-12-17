@@ -210,9 +210,8 @@ async function start() {
   App.showTab('home');
   // controllo automatico degli aggiornamenti a ogni avvio (in silenzio se non c'è connessione)
   // 4.63: il controllo all'avvio si può spegnere dalla scheda «Info» (privacy: è l'unico collegamento che parte da solo)
-  let noAuto = false;
-  try { noAuto = localStorage.getItem('iu0vyt-noautoupd') === '1'; } catch (e) { /* */ }
-  if (!noAuto) setTimeout(() => Updates.check({ auto: true }).catch(() => {}), 1200);
+  // 4.64: la scelta è nelle impostazioni del programma (nella memoria della pagina andava persa a ogni riavvio)
+  if (!(App.init.settings || {}).noAutoUpd) setTimeout(() => Updates.check({ auto: true }).catch(() => {}), 1200);
   AutoIdent.start();
 
   document.addEventListener('keydown', e => {

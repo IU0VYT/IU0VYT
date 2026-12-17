@@ -6,7 +6,7 @@
 // in AUTORI_E_LICENZE.txt.
 //
 // Derivato dal driver di CHIRP (https://chirpmyradio.com), GPL-3.0-or-later:
-//   chirp/drivers/tk8180.py   Copyright 2019 Dan Smith <dsmith@danplanet.com>
+//   chirp/drivers/tk8180.py   Copyright 2019 Dan Smith
 // Modifiche: riscritte in Go e adattate a IU0VYT Flash da Daniele "IU0VYT" Bonifazi,
 // novembre 2026 (elenco delle modifiche per versione in CHANGELOG.txt).
 

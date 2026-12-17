@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANALES, REPETIDORES Y FIRMWARE DE LAS RADIOS TRANSCEPTORAS
 ==========================================================================
-Versión 4.63.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
+Versión 4.64.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sitio web: https://iu0vyt.github.io/IU0VYT/
 Código fuente y versiones: https://github.com/IU0VYT/IU0VYT
@@ -10,6 +10,16 @@ Esta es la traducción al español de LEGGIMI.txt (el original italiano es el te
 referencia). Las novedades de las versiones anteriores están en el CHANGELOG.txt
 italiano de la carpeta principal (CHANGELOG.txt aquí contiene la entrada 4.13
 traducida).
+Novedades de la 4.64.0:
+- Tres radios nuevas con los drivers de CHIRP: móvil bibanda Yaesu FT-8000R (50 +
+  50 canales), móvil bibanda Retevis MA1 (999 canales) y repetidor GMRS Retevis
+  RT97S (16 canales), con canales y ajustes
+- Comprobación de actualizaciones: la casilla «Buscar actualizaciones en cada
+  inicio» de la ficha «Info» ahora se recuerda después de cerrar el programa; antes
+  la elección se perdía en cada reinicio
+- Privacidad: se ha quitado de un comentario del código la dirección de correo de
+  un autor de CHIRP (queda el nombre)
+- Galería: 815 modelos de 64 marcas (765 con canales, 679 con ajustes).
 Novedades de la 4.63.0:
 - RT-950 Pro, nueva opción «Recargar»: en la ventana del firmware, junto a
   «Actualizar» y «Sustituir», «Recargar» vuelve a poner el firmware de la pestaña

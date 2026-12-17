@@ -812,6 +812,13 @@ func (a *App) apiRadioSettingsSet(r *http.Request) (interface{}, error) {
 	if len(errs) > 0 {
 		return nil, errors.New("impostazioni non applicate: " + strings.Join(errs, "; "))
 	}
+	// 4.64: radio con una somma di controllo dentro l'immagine (Yaesu FT-8000R):
+	// si aggiorna dopo ogni modifica, così il file salvato si apre anche con CHIRP
+	if m := genByID[req.Kind]; m != nil {
+		if fx, ok := m.Fam.(interface{ afterSettings(img []byte) }); ok {
+			fx.afterSettings(img)
+		}
+	}
 	sess.Base = img
 	out := map[string]interface{}{"ok": true, "changed": len(keys), "groups": settingsView(t, img)}
 	if req.Kind == kindDAT {

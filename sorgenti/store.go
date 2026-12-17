@@ -48,6 +48,10 @@ type Settings struct {
 	AutoIdent bool `json:"autoIdent"`
 	// Lang (4.10): lingua dell'interfaccia scelta con le bandiere (vuoto = nessuna scelta: dalla 4.12 si usa la lingua di Windows)
 	Lang string `json:"lang,omitempty"`
+	// NoAutoUpd (4.64): l'utente ha spento il controllo degli aggiornamenti a ogni
+	// avvio (scheda «Info»). Prima la scelta stava nella memoria della pagina, che
+	// cambia indirizzo a ogni avvio: andava persa alla chiusura del programma
+	NoAutoUpd bool `json:"noAutoUpd,omitempty"`
 	// KnownRadios (4.3): modelli riconosciuti dall'identificazione, il più recente
 	// per primo: le ricerche successive cominciano da questi
 	KnownRadios []string `json:"knownRadios,omitempty"`

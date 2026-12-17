@@ -7,6 +7,18 @@ das versões anteriores (1.0 - 4.12) está no original italiano, CHANGELOG.txt, 
 principal do pacote; as principais novidades de cada versão estão também resumidas em
 LEIAME.txt.
 
+4.64.0 (17/12/2026)
+-------------------
+- Três rádios novos com os drivers do CHIRP: móvel bibanda Yaesu FT-8000R (50 + 50
+  canais), móvel bibanda Retevis MA1 (999 canais) e repetidor GMRS Retevis RT97S (16
+  canais), com canais e definições
+- Verificação de atualizações: a caixa «Procurar atualizações em cada arranque» do
+  separador «Info» fica agora guardada depois de fechar o programa; antes a escolha
+  perdia-se em cada reinício
+- Privacidade: foi retirado de um comentário do código o endereço de e-mail de um
+  autor do CHIRP (fica o nome)
+- Galeria: 815 modelos de 64 marcas (765 com canais, 679 com definições).
+
 4.63.0 (17/12/2026)
 -------------------
 - RT-950 Pro, nova opção «Recarregar»: na janela do firmware, ao lado de «Atualizar»

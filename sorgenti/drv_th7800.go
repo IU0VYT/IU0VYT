@@ -58,6 +58,7 @@ type th78Fam struct{}
 // th78Opt: differenze fra i modelli
 type th78Opt struct {
 	th98  bool   // TH-9800: scostamento scritto, nomi filtrati, limiti di banda presenti
+	ma1   bool   // 4.64, Retevis MA1: si presenta come «TM-D60W» e non ha la tabella dei limiti
 	hello string // saluto (dopo 02)
 	ask   string // richiesta della sigla (prima di 02)
 	mem   *bwEl
@@ -144,6 +145,9 @@ func (f th78Fam) PutRec(m *genModel, img []byte, i int, raw []byte) {
 func (th78Fam) Match(m *genModel, img []byte) bool {
 	if len(img) != th78Size {
 		return false
+	}
+	if th78o(m).ma1 {
+		return string(img[0xFE18:0xFE1F]) == "TM-D60W"
 	}
 	if id := string(img[0xFE18:0xFE1E]); id != "TH9800" && id != "TH7800" {
 		return false

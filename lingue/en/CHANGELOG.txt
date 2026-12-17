@@ -7,6 +7,18 @@ history of the earlier versions (1.0 - 4.12) is in the Italian original,
 CHANGELOG.txt, in the main folder of the package; the main news of each version is
 also summarized in GUIDE.txt.
 
+4.64.0 (17/12/2026)
+-------------------
+- Three new radios with the CHIRP drivers: Yaesu FT-8000R dual-band mobile (50 + 50
+  channels), Retevis MA1 dual-band mobile (999 channels) and Retevis RT97S GMRS
+  repeater (16 channels), with channels and settings
+- Update check: the “Check for updates at every start” box in the “Info” tab is now
+  remembered after the program is closed; before, the choice was lost at every
+  restart
+- Privacy: the e-mail address of a CHIRP author was removed from a code comment (the
+  name stays)
+- Gallery: 815 models of 64 brands (765 with channels, 679 with settings).
+
 4.63.0 (17/12/2026)
 -------------------
 - RT-950 Pro, new “Reload” choice: in the firmware window, next to “Update” and

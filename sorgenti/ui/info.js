@@ -169,8 +169,13 @@ const Info = {
     $('[data-check]', page).onclick = () => this.check(page);
     // 4.63: controllo automatico all'avvio, acceso finché l'utente non lo spegne
     const au = $('[data-autoupd]', page);
-    try { au.checked = localStorage.getItem('iu0vyt-noautoupd') !== '1'; } catch (e) { au.checked = true; }
-    au.onchange = () => { try { if (au.checked) localStorage.removeItem('iu0vyt-noautoupd'); else localStorage.setItem('iu0vyt-noautoupd', '1'); } catch (e) { /* */ } };
+    // 4.64: la scelta si salva nelle impostazioni del programma; se il salvataggio non riesce la casella torna com'era
+    const ist = App.init.settings || (App.init.settings = {});
+    au.checked = !ist.noAutoUpd;
+    au.onchange = async () => {
+      const on = au.checked;
+      try { await api('autoupd', { on }, { quiet: true }); ist.noAutoUpd = !on; } catch (e) { au.checked = !on; }
+    };
     this.contact(page);
     $('[data-folder]', page).onclick = async () => {
       try { const r = await api('contact', { action: 'folder' }, { quiet: true }); if (!r.opened) toast('Impossibile aprire la cartella.', true); } catch (e) { reportError(e); }

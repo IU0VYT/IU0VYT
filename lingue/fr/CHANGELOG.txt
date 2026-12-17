@@ -7,6 +7,18 @@ complet des versions précédentes (1.0 - 4.12) se trouve dans l'original italie
 CHANGELOG.txt, dans le dossier principal du paquet ; les principales nouveautés de
 chaque version sont aussi résumées dans LISEZMOI.txt.
 
+4.64.0 (17/12/2026)
+-------------------
+- Trois nouvelles radios avec les pilotes de CHIRP : mobile bibande Yaesu FT-8000R
+  (50 + 50 canaux), mobile bibande Retevis MA1 (999 canaux) et répéteur GMRS
+  Retevis RT97S (16 canaux), avec canaux et réglages
+- Vérification des mises à jour : la case « Vérifier les mises à jour à chaque
+  démarrage » de l'onglet « Info » est maintenant mémorisée après la fermeture du
+  programme ; auparavant le choix était perdu à chaque redémarrage
+- Confidentialité : l'adresse e-mail d'un auteur de CHIRP a été retirée d'un
+  commentaire du code (le nom reste)
+- Galerie : 815 modèles de 64 marques (765 avec canaux, 679 avec réglages).
+
 4.63.0 (17/12/2026)
 -------------------
 - RT-950 Pro, nouveau choix « Recharger » : dans la fenêtre du firmware, à côté de

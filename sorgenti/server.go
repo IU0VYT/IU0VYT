@@ -33,7 +33,7 @@ import (
 //go:embed ui
 var uiFiles embed.FS
 
-const appVersion = "4.63.0"
+const appVersion = "4.64.0"
 
 var errNeedPath = errors.New("needPath")
 var errCancel = errors.New("annullato")
@@ -177,6 +177,7 @@ func (a *App) handler() http.Handler {
 	a.fwHandlers(mux, api)
 	a.infoHandlers(api)
 	api("lang", a.apiLang)
+	api("autoupd", a.apiAutoUpd) // 4.64
 	api("ping", func(r *http.Request) (interface{}, error) { return map[string]bool{"ok": true}, nil })
 	api("quit", func(r *http.Request) (interface{}, error) {
 		go func() { time.Sleep(200 * time.Millisecond); quitApp() }()
@@ -742,6 +743,26 @@ func (a *App) listen() (net.Listener, string, error) {
 	}
 	url := fmt.Sprintf("http://%s/index.html?t=%s", ln.Addr().String(), a.token)
 	return ln, url, nil
+}
+
+// apiAutoUpd (4.64): controllo degli aggiornamenti a ogni avvio, acceso o spento
+// dalla scheda «Info»; la scelta si ricorda nelle impostazioni del programma
+func (a *App) apiAutoUpd(r *http.Request) (interface{}, error) {
+	var req struct {
+		On *bool `json:"on"`
+	}
+	if err := decode(r, &req); err != nil {
+		return nil, err
+	}
+	if req.On == nil {
+		return nil, fmt.Errorf("richiesta non valida")
+	}
+	st := a.store.Get()
+	st.NoAutoUpd = !*req.On
+	if err := a.store.SaveSettings(st); err != nil {
+		return nil, err
+	}
+	return map[string]bool{"on": !st.NoAutoUpd}, nil
 }
 
 // apiLang (4.10): lingua dell'interfaccia scelta con il selettore delle bandiere;

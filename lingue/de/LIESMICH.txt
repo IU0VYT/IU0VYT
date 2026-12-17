@@ -1,6 +1,6 @@
 IU0VYT FLASH - KANÄLE, RELAIS UND FIRMWARE VON FUNKGERÄTEN
 ==========================================================
-Version 4.63.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
+Version 4.64.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
 Sprachen.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
@@ -11,6 +11,16 @@ Dies ist die deutsche Übersetzung von LEGGIMI.txt (das italienische Original is
 maßgebliche Text). Die Neuerungen früherer Versionen stehen im italienischen
 CHANGELOG.txt im Hauptordner (CHANGELOG.txt hier enthält den übersetzten Eintrag
 4.13).
+Neu in 4.64.0:
+- Drei neue Funkgeräte mit den CHIRP-Treibern: Dualband-Mobilgerät Yaesu FT-8000R (50
+  + 50 Kanäle), Dualband-Mobilgerät Retevis MA1 (999 Kanäle) und GMRS-Repeater
+  Retevis RT97S (16 Kanäle), mit Kanälen und Einstellungen
+- Update-Prüfung: das Kästchen «Bei jedem Start nach Updates suchen» auf der Karte
+  «Info» bleibt jetzt auch nach dem Schließen des Programms gespeichert; vorher ging
+  die Wahl bei jedem Neustart verloren
+- Datenschutz: die E-Mail-Adresse eines CHIRP-Autors wurde aus einem Codekommentar
+  entfernt (der Name bleibt)
+- Galerie: 815 Modelle von 64 Marken (765 mit Kanälen, 679 mit Einstellungen).
 Neu in 4.63.0:
 - RT-950 Pro, neue Auswahl «Neu laden»: im Firmware-Fenster spielt «Neu laden», neben
   «Aktualisieren» und «Ersetzen», die Firmware des Reiters wieder ein (Original,
