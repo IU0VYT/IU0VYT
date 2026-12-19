@@ -15,6 +15,8 @@ package main
 // cinque canali per volta e accetta le scritture solo fra BEGIN ed END.
 
 import (
+	"bytes"
+	"crypto/sha256"
 	"encoding/binary"
 	"sync"
 )
@@ -28,6 +30,18 @@ type ferEmu struct {
 	log     []byte // tipi delle richieste servite, nell'ordine
 	written []int
 	deleted []int
+	// 4.66: zone (record da 26 byte, nell'ordine); noZones = firmware che rifiuta la richiesta
+	zones    [][]byte
+	noZones  bool
+	zwritten []int
+	zdeleted []int
+	// 4.66: modulo SSB. ssbKnown = impronta del solo modulo che la radio accetta
+	// (nil = firmware senza il comando); ssb = modulo conservato; ssbAsm = in arrivo
+	ssbKnown []byte
+	ssb      []byte
+	ssbAsm   []byte
+	ssbWant  []byte
+	ssbBegun int
 	// 4.51: memoria esterna per la lettura e la scrittura diretta (0x61 / 0x62),
 	// costruita dalla scheda: zone vietate rifiutate, la programmazione può solo
 	// spegnere bit, il primo comando di scrittura lascia i dati «a metà» (255)
@@ -178,6 +192,11 @@ func (ferFam) emu(m *genModel, img []byte) genEmu {
 				e.chans[i] = append([]byte{}, s[1:]...)
 			}
 		}
+		if n, ok := ferZoneCount(img); ok {
+			for z := 0; z < n; z++ {
+				e.zones = append(e.zones, append([]byte{}, ferZoneRec(img, z)...))
+			}
+		}
 	}
 	return e
 }
@@ -194,7 +213,43 @@ func (e *ferEmu) image() []byte {
 		s[0] = 1
 		copy(s[1:], r)
 	}
+	if !e.noZones {
+		ferPutZones(img, append([][]byte{}, e.zones...))
+	}
 	return img
+}
+
+// ferEmuZoneCheck: motivo del rifiuto di una zona ("" = accettata), con le
+// regole della radio: nome da 1 a 16 caratteri stampabili, ripresa fino a 12,
+// canali prioritari che esistono come numero
+func ferEmuZoneCheck(r []byte) string {
+	if len(r) != 26 {
+		return "length"
+	}
+	n := 0
+	for n < 16 && r[n] != 0 {
+		if r[n] < 0x20 || r[n] > 0x7E {
+			return "name"
+		}
+		n++
+	}
+	for _, c := range r[n:16] {
+		if c != 0 {
+			return "name"
+		}
+	}
+	if n == 0 {
+		return "name"
+	}
+	if r[19] > 12 {
+		return "resume"
+	}
+	for _, at := range []int{22, 24} {
+		if v := binary.LittleEndian.Uint16(r[at:]); v != 0xFFFF && v >= 4000 {
+			return "priority"
+		}
+	}
+	return ""
 }
 
 // motivo del rifiuto di un record ("" = accettato)
@@ -360,6 +415,18 @@ func (e *ferEmu) serve(p Port) error {
 			out := []byte{0xA0, 0x0F, byte(first), byte(first >> 8)}
 			reply(typ, seq, 0, append(out, bits...))
 		case 0x17: // READ_MANY
+			if len(d) == 5 && d[0] == 3 && !e.noZones { // 4.66: zone
+				i := int(binary.LittleEndian.Uint16(d[1:]))
+				end := min(i+int(binary.LittleEndian.Uint16(d[3:])), len(e.zones))
+				var recs []byte
+				for n := 0; i < end && n < 7; i, n = i+1, n+1 {
+					recs = append(recs, byte(i), byte(i>>8), 26)
+					recs = append(recs, e.zones[i]...)
+				}
+				first := int(binary.LittleEndian.Uint16(d[1:]))
+				reply(typ, seq, 0, append([]byte{byte(max(i, first)), byte(max(i, first) >> 8)}, recs...))
+				break
+			}
 			if len(d) != 5 || d[0] != 2 {
 				reply(typ, seq, 3, nil)
 				break
@@ -389,6 +456,34 @@ func (e *ferEmu) serve(p Port) error {
 			e.open = false
 			reply(typ, seq, 0, nil)
 		case 0x18: // WRITE_MANY
+			if len(d) >= 1 && d[0] == 3 && !e.noZones { // 4.66: zone
+				applied, why := 0, ""
+				for r := d[1:]; len(r) > 0 && why == ""; {
+					if len(r) < 3 || len(r) < 3+int(r[2]) {
+						why = "truncated"
+						break
+					}
+					idx, n := int(binary.LittleEndian.Uint16(r)), int(r[2])
+					rec := r[3 : 3+n]
+					r = r[3+n:]
+					if idx > len(e.zones) || idx >= 512 {
+						why = "index"
+					} else if why = ferEmuZoneCheck(rec); why == "" {
+						if idx == len(e.zones) {
+							e.zones = append(e.zones, nil)
+						}
+						e.zones[idx] = append([]byte{}, rec...)
+						e.zwritten = append(e.zwritten, idx)
+						applied++
+					}
+				}
+				if why != "" {
+					reply(typ, seq, 9, append([]byte{byte(applied)}, why...))
+					break
+				}
+				reply(typ, seq, 0, []byte{byte(applied)})
+				break
+			}
 			if !e.open || len(d) < 1 || d[0] != 2 {
 				reply(typ, seq, 4, nil)
 				break
@@ -402,7 +497,22 @@ func (e *ferEmu) serve(p Port) error {
 				idx, n := int(binary.LittleEndian.Uint16(r)), int(r[2])
 				rec := r[3 : 3+n]
 				r = r[3+n:]
-				if why = ferEmuCheck(idx, rec); why == "" {
+				why = ferEmuCheck(idx, rec)
+				if z := binary.LittleEndian.Uint16(rec[min(2, len(rec)):]); why == "" && z != 0xFFFF {
+					members := 0
+					for k, c := range e.chans {
+						if k != idx && binary.LittleEndian.Uint16(c[2:]) == z {
+							members++
+						}
+					}
+					switch {
+					case int(z) >= len(e.zones):
+						why = "zone: no such zone"
+					case members >= 256:
+						why = "zone: full"
+					}
+				}
+				if why == "" {
 					e.chans[idx] = append([]byte{}, rec...)
 					e.written = append(e.written, idx)
 					applied++
@@ -414,6 +524,24 @@ func (e *ferEmu) serve(p Port) error {
 			}
 			reply(typ, seq, 0, []byte{byte(applied)})
 		case 0x12: // DELETE
+			if len(d) == 3 && d[0] == 3 && !e.noZones { // 4.66: zona: i suoi canali restano senza zona; solo l'ultima sparisce
+				z := int(binary.LittleEndian.Uint16(d[1:]))
+				if z >= len(e.zones) {
+					reply(typ, seq, 8, nil)
+					break
+				}
+				for _, c := range e.chans {
+					if int(binary.LittleEndian.Uint16(c[2:])) == z {
+						c[2], c[3] = 0xFF, 0xFF
+					}
+				}
+				if z == len(e.zones)-1 {
+					e.zones = e.zones[:z]
+				}
+				e.zdeleted = append(e.zdeleted, z)
+				reply(typ, seq, 0, nil)
+				break
+			}
 			if len(d) != 3 || d[0] != 2 {
 				reply(typ, seq, 3, nil)
 				break
@@ -426,6 +554,57 @@ func (e *ferEmu) serve(p Port) error {
 			delete(e.chans, idx)
 			e.deleted = append(e.deleted, idx)
 			reply(typ, seq, 0, nil)
+		case 0x64: // 4.66: modulo SSB
+			if e.ssbKnown == nil {
+				reply(typ, seq, 2, nil)
+				break
+			}
+			switch {
+			case len(d) == 1 && d[0] == 3: // controllo
+				if e.ssb == nil {
+					reply(typ, seq, 0, []byte{0})
+					break
+				}
+				sum := sha256.Sum256(e.ssb)
+				reply(typ, seq, 0, append([]byte{1}, sum[:]...))
+			case len(d) == 37 && d[0] == 0: // inizio
+				n := int(binary.LittleEndian.Uint32(d[1:]))
+				if n%8 != 0 || n < 4000 || n > 60000 {
+					reply(typ, seq, 3, nil)
+					break
+				}
+				if !bytes.Equal(d[5:], e.ssbKnown) {
+					reply(typ, seq, 9, []byte("ssb: not the stock patch Ferrite knows"))
+					break
+				}
+				if sum := sha256.Sum256(e.ssb); e.ssb != nil && bytes.Equal(sum[:], d[5:]) {
+					reply(typ, seq, 0, []byte{1})
+					break
+				}
+				e.ssb, e.ssbAsm, e.ssbWant = nil, bytes.Repeat([]byte{0xFF}, n), append([]byte{}, d[5:]...)
+				e.ssbBegun++
+				reply(typ, seq, 0, []byte{0})
+			case len(d) >= 11 && d[0] == 1 && e.ssbAsm != nil: // pezzo
+				off, b := int(binary.LittleEndian.Uint16(d[1:])), d[3:]
+				ok := off%8 == 0 && len(b)%8 == 0 && len(b) <= 64 && off+len(b) <= len(e.ssbAsm) && (off != 0 || b[0] == 0x15)
+				for i := 0; ok && i < len(b); i += 8 {
+					ok = b[i] == 0x15 || b[i] == 0x16
+				}
+				if !ok {
+					reply(typ, seq, 3, nil)
+					break
+				}
+				copy(e.ssbAsm[off:], b)
+				reply(typ, seq, 0, nil)
+			case len(d) == 1 && d[0] == 2 && e.ssbAsm != nil: // fine: conservato solo se l'impronta torna
+				if sum := sha256.Sum256(e.ssbAsm); bytes.Equal(sum[:], e.ssbWant) {
+					e.ssb = e.ssbAsm
+				}
+				e.ssbAsm = nil
+				reply(typ, seq, 0, nil)
+			default:
+				reply(typ, seq, 3, nil)
+			}
 		default:
 			reply(typ, seq, 2, nil)
 		}

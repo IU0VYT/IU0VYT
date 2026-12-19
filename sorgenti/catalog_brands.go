@@ -195,7 +195,7 @@ var catalogOther = []catItem{
 		Notes: chirpNote("Senhaix8800Radio") + " 128 canali (0-127), potenze 5/1 W, banda aerea 108-136 MHz in ricezione AM; piattaforma Radioddity GA-510."},
 	{ID: "rdd-gs-5b", Brand: "Radioddity", Name: "GS-5B", Type: "analog", Drivers: []string{"rd-gs5b"}, Links: []catLink{info("Download center Radioddity", rddDown)},
 		Notes: chirpNote("RadioddityGS5BRadio") + " Stessa radio della SenhaiX 8800: 128 canali, banda aerea in AM."},
-	{ID: "cg-xtr-5", Brand: "Cignus", Name: "XTR-5", Type: "analog", Drivers: []string{"cg-xtr5"},
+	{ID: "cg-xtr-5", Brand: "Cignus", Name: "XTR-5", Aliases: []string{"Signus XTR-5"}, Type: "analog", Drivers: []string{"cg-xtr5"}, // 4.66: venduta anche con la marca scritta «Signus» (come in CHIRP)
 		Notes: chirpNote("CignusXTR5Radio") + " Stessa radio della SenhaiX 8800: 128 canali, banda aerea in AM."},
 	{ID: "as-ac-580", Brand: "Anysecu", Name: "AC-580", Type: "analog", Drivers: []string{"as-ac580"},
 		Notes: chirpNote("AnysecuAC580Radio") + " Stessa radio della SenhaiX 8800: 128 canali, banda aerea in AM."},

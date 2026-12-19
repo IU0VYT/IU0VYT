@@ -1,11 +1,16 @@
 IU0VYT FLASH - 收发信机电台的信道、中继台与固件
 ================================================
-版本 4.65.0 - 单个可执行文件，无需安装，界面支持 13 种语言。
+版本 4.66.0 - 单个可执行文件，无需安装，界面支持 13 种语言。
 作者：Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 网站：https://iu0vyt.github.io/IU0VYT/
 源代码与发布：https://github.com/IU0VYT/IU0VYT
 许可证：GNU General Public License 第 3 版或更高版本（自由软件，不提供任何担保）：见 LICENSE.txt 和 AUTHORS_AND_LICENSES.txt。
 本文件是 LEGGIMI.txt 的中文译本（以意大利文原文为准）。以前版本的新内容见主文件夹中的意大利文 CHANGELOG.txt（这里的 CHANGELOG.txt 包含 4.13 条目的译文）。
+4.66.0 的新内容：
+- Ferrite 和 Hiram：区域：信道表新增“区域”列，“区域名称”窗口可添加、重命名和删除区域，“分配到区域…”按钮可一次处理多个信道；区域随信道一起读取和写入。修正：程序写入的信道在电台屏幕上不显示，直到给它指定区域（已在装有 Hiram 的 RT-950 Pro 上测试）
+- Ferrite 和 Hiram：SSB 模块：固件窗口中的“安装 SSB 模块…”按钮：程序从你自己的 Radtel 原厂 .BTF 文件中取出模块，交给开着机的电台，由电台检查并保存；没有该模块时电台只能接收 AM 和 FM
+- RT-950 Pro 的固件窗口：使用 Hiram 时，按钮、提示和确认词都写 Hiram 而不是 Ferrite；新增按钮，可把完整的存储器备份再保存到另一个文件夹
+- 图库：64 个品牌 816 个型号（766 个支持信道，680 个支持设置）。
 4.65.0 的新内容：
 - 使用 Hiram 固件的 Radtel RT-950 Pro：新卡片“RT-950 Pro（Hiram 固件）”，可自动识别，含信道、设置和固件管理（升级、重新载入、替换）。电台的四种固件（Radtel 原厂、nicFW950、Ferrite、Hiram）可按同一向导步骤在任意方向互相更换；从另一种固件的卡片既不会读取也不会写入电台
 - Ferrite 和 Hiram：更多设置：新增 45 项，按组划分：呼号、机主卡片、屏幕、扫描、位置与 GPS、APRS、DTMF、短波接收机

@@ -222,7 +222,12 @@ func (a *App) apiZoneNames(r *http.Request) (interface{}, error) {
 		return map[string]interface{}{"available": false, "reason": reason}, nil
 	}
 	_, required := m.Fam.(zoneNamer) // radio DMR: ogni zona ha un nome
-	return map[string]interface{}{"available": true, "names": names, "max": max, "gb": m.ZoneNames != nil && m.ZoneNames.GB, "required": required}, nil
+	out := map[string]interface{}{"available": true, "names": names, "max": max, "gb": m.ZoneNames != nil && m.ZoneNames.GB, "required": required}
+	// 4.66: elenco delle zone che si allunga e si accorcia (Ferrite, Hiram)
+	if zr, ok := m.Fam.(interface{ zoneResize(*genModel) int }); ok {
+		out["resize"] = zr.zoneResize(m)
+	}
+	return out, nil
 }
 
 // ---- radio DMR: zone come elenchi di canali, con un nome di 16 caratteri

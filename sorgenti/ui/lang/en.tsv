@@ -6451,7 +6451,6 @@ b10f53f6	To confirm, type {0}
 a252be3f	Go on even if the calibration differs…
 9817af40	You are about to write into the external memory of the Radtel RT-950 Pro connected to {0} the {1} parts of the Ferrite update file (texts, logo, fonts).
 a4bf4cc6	Only the areas meant for the parts are written, never the calibration; each part is read back and compared. While writing, do not switch off and do not unplug.
-8a4328c3	To confirm, type FERRITE
 96144bf2	update file refused: {0}
 d1f034d4	the update file has no parts to write into the external memory
 303b2235	the radio uses a memory layout ({0}, data in {1}) different from the file's: complete the update with the program of the author of Ferrite
@@ -6891,7 +6890,6 @@ b8be417f	USB-SERIAL CH340 (COM17) - simulated RT-950 Pro with the service firmwa
 1df711cf	Operations that write directly into the radio's memory
 c137ebe5	Restore of the full copy
 8cb9c552	Ferrite: parts of the .ffw file
-83b806e6	Radtel RT-950 Pro with the Ferrite firmware: 4000 channels with names up to 16 characters. The radio's programming cable, 115200 baud, radio switched on. First read the radio and keep the copy. The program hands the channels to the radio, which checks and saves them itself: calibration and zones are never written; the settings are read and, if you change them, the radio checks and applies them; before writing, the program reads the radio again and sends only the channels that changed.
 8ef9c2c6	📤 Export a backup copy…
 cb429715	First load the Ferrite firmware with “Start update” and wait until the radio has restarted with Ferrite: the program waits for it up to 45 seconds.
 c9941176	Choose the backup copy to export
@@ -6955,7 +6953,6 @@ bf24536c	Retevis RT97S
 b78858ba	Hiram website
 b3e40b75	Hiram firmware
 39d77872	the Hiram .ffw update file published by its author
-798ecab0	Radtel RT-950 Pro with the Hiram firmware: 4000 channels with names up to 16 characters. The radio's programming cable, 115200 baud, radio switched on. First read the radio and keep the copy. The program hands the channels to the radio, which checks and saves them itself: calibration and zones are never written; the settings are read and, if you change them, the radio checks and applies them; before writing, the program reads the radio again and sends only the channels that changed.
 f7ce4dcb	15 min
 4df81eb2	45 min
 98b9f7b8	90 min
@@ -7008,9 +7005,53 @@ cd2b7f07	Owner card: name
 2d896fba	Owner card: phone
 96b679d3	Owner card: e-mail
 d182133e	Text under the logo at power on
-51e591bf	Hiram is a firmware derived from Ferrite: in this window, whatever is written for Ferrite (full copy, parts of the .ffw file, going back to another firmware) applies to Hiram in the same way.
 7863c22f	Hiram firmware, unofficial and derived from Ferrite (PolyForm Noncommercial licence: non-commercial use), with functions for shortwave and weak signals. Not tested on a real radio: read only at first. This tab also covers other unofficial builds of Ferrite. From this tab, with “⬆ Update the firmware…”, you update Hiram with its .ffw file or replace it with another firmware.
 71680f17	Ferrite firmware, written from scratch by its author (public source, PolyForm Noncommercial license: noncommercial use): it is neither Radtel's firmware nor nicFW950. Tried on a real RT-950 Pro in December 2026 with Ferrite 0.9.12. Unofficial firmware derived from Ferrite, such as Hiram, has its own tab, “RT-950 Pro (Hiram firmware)”. The program reads and writes channels and settings; from this tab, with “⬆ Update the firmware…”, you update Ferrite with the author's .ffw file or replace it with another firmware.
 bd5d621e	LSB
 0b6be30e	1200 baud
 ecac78e9	2400 baud
+c1f709fd	Make the full memory copy (step 2) and keep the file: without it there is no way back from Hiram.
+9fee6d9e	If the radio has received from the phone an update of the original firmware that is not completed yet, complete it first: otherwise at the next power-on it would be written over Hiram.
+68673825	When Hiram has started, write the parts of the .ffw file with the “Hiram: write the parts of the .ffw file…” button at step 2.
+cfa4e2ce	Point to the full copy made BEFORE installing Hiram with “Use a copy you already have…” (step 2).
+199c0992	The full copy holds a pending update of the stock firmware: complete it first with the stock firmware, then make the copy again. The switch to Hiram will not start.
+03457a6c	This button is enabled only after you choose Hiram's .ffw file at step 1: the program takes the parts to write from that file.
+232299c4	Hiram: parts of the .ffw file
+eda5112e	Hiram keeps texts, fonts and logo in a part of the radio's memory: this button writes them from the .ffw file. Without them Hiram works with its fallback texts.
+02283fcc	🧩 Hiram: write the parts of the .ffw file…
+60e52fc2	Hiram parts written and verified.
+74cadeda	You are about to write into the external memory of the Radtel RT-950 Pro connected to {0} the {1} parts of the Hiram update file (texts, logo, fonts).
+c8505581	First load the Hiram firmware with “Start update” and wait until the radio has restarted with Hiram: the program waits for it up to 45 seconds.
+7176bda2	FERRITE
+2efbc757	Waiting for the radio with Hiram
+46f2b4b3	Hiram is not Radtel's firmware: at its first start it erases the channels and settings of Radtel's firmware (the factory calibration stays). Before loading it, make the “Full copy of the memory (4 MiB)” from this window: without that copy there is no way back to Radtel's firmware
+cfd3a2b4	The firmware is loaded with “Start update”; the {0} parts of the external memory (texts, logo, fonts) are written afterwards, when Hiram has started, with the “Hiram: write the parts of the .ffw file…” button at step 2. Without the parts Hiram works with its fallback texts
+1fdacf07	Hiram is a firmware derived from Ferrite, with its own files: here use only Hiram .ffw files, not Ferrite ones.
+3cfb6361	📤 Save the copy to another folder too…
+a38d876d	📡 Install the SSB module…
+3732a0eb	SSB module
+82238677	The SSB module lets the radio receive SSB and the modes that rely on it: without it, the radio receives only AM and FM. It is inside Radtel's original firmware: the program takes it from your own original .BTF file and hands it to the powered-on radio, which checks and keeps it. You do this once: firmware updates do not erase it.
+5807c416	Keep the radio switched on with its firmware (not in update mode) and connected to the cable. Now choose the .BTF file of Radtel's original firmware: the program looks for the SSB module in it and writes it to the radio. Do not switch off or unplug during the write.
+fefdec7c	SSB module written and verified. If the radio still reports it as missing, switch it off and on again.
+ec20cc7e	The radio already has this SSB module: nothing was written.
+0b03e149	Assign to zone…
+f794bd70	Channel zone: on its display the radio shows channels by zone
+a7d5e122	First create a zone with “✎ Zone names…”.
+ec5149ea	＋ Add a zone
+7ae049db	− Remove the last zone
+9d3be1c2	A removed zone leaves its channels without a zone.
+ad42402e	channel {0}: zone {1} does not exist in the radio
+cdfe0d7c	zone {0}: the name must have 1 to {1} characters (unaccented letters, digits and symbols)
+776621bb	the SSB module is not in this file: choose the .BTF file of Radtel's original firmware for the RT-950 Pro
+a6c08b71	this firmware version does not accept the SSB module over the cable: update the radio's firmware first
+7e48cf47	Writing the SSB module…
+bda69068	writing the SSB module was interrupted ({0}). The radio still works in AM and FM: repeat the operation with the radio on and the cable firmly plugged in
+ce8945ba	Choose the .BTF file of Radtel's original firmware
+32ea976b	Radtel original firmware (*.btf)|*.btf|All files|*.*
+fd3876ba	Waiting for the radio
+309a639f	too many zones: the radio holds at most {0}
+94d2c504	zone {0}: too many channels (the radio holds at most {1} per zone)
+642d6d04	make the full memory copy first
+2c676ba1	Radtel RT-950 Pro with the Ferrite firmware: 4000 channels with names up to 16 characters. The radio's programming cable, 115200 baud, radio switched on. First read the radio and keep the copy. The program hands channels and zones to the radio, which checks and saves them itself: calibration is never written; each channel can belong to one zone (“Zone” column; zones are created with “✎ Zone names”); the settings are read and, if you change them, the radio checks and applies them; before writing, the program reads the radio again and sends only the channels that changed.
+9b9004c7	Radtel RT-950 Pro with the Hiram firmware: 4000 channels with names up to 16 characters. The radio's programming cable, 115200 baud, radio switched on. First read the radio and keep the copy. The program hands channels and zones to the radio, which checks and saves them itself: calibration is never written; each channel can belong to one zone (“Zone” column; zones are created with “✎ Zone names”); the settings are read and, if you change them, the radio checks and applies them; before writing, the program reads the radio again and sends only the channels that changed.
+084e3af8	Signus XTR-5

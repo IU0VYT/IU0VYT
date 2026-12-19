@@ -1,6 +1,6 @@
 IU0VYT FLASH - KANÄLE, RELAIS UND FIRMWARE VON FUNKGERÄTEN
 ==========================================================
-Version 4.65.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
+Version 4.66.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
 Sprachen.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
@@ -11,6 +11,21 @@ Dies ist die deutsche Übersetzung von LEGGIMI.txt (das italienische Original is
 maßgebliche Text). Die Neuerungen früherer Versionen stehen im italienischen
 CHANGELOG.txt im Hauptordner (CHANGELOG.txt hier enthält den übersetzten Eintrag
 4.13).
+Neu in 4.66.0:
+- Ferrite und Hiram: Zonen: Spalte „Zone“ in der Kanaltabelle, Fenster „Zonennamen“,
+  das Zonen hinzufügt, umbenennt und entfernt, Schaltfläche „Zone zuweisen…“ für
+  mehrere Kanäle auf einmal; die Zonen werden mit den Kanälen gelesen und
+  geschrieben. Behebt, dass ein vom Programm geschriebener Kanal auf dem Display des
+  Funkgeräts erst erschien, wenn man ihm eine Zone gab (getestet am RT-950 Pro mit
+  Hiram)
+- Ferrite und Hiram: SSB-Modul: Schaltfläche „SSB-Modul installieren…“ im
+  Firmware-Fenster: Das Programm entnimmt es deiner eigenen Original-.BTF-Datei von
+  Radtel und übergibt es dem eingeschalteten Funkgerät, das es prüft und aufbewahrt;
+  ohne das Modul empfängt das Funkgerät nur AM und FM
+- Firmware-Fenster des RT-950 Pro: mit Hiram nennen Schaltflächen, Hinweise und das
+  Bestätigungswort Hiram statt Ferrite; neue Schaltfläche, um die vollständige Kopie
+  des Speichers auch in einem anderen Ordner zu speichern
+- Galerie: 816 Modelle von 64 Marken (766 mit Kanälen, 680 mit Einstellungen).
 Neu in 4.65.0:
 - Radtel RT-950 Pro mit der Hiram-Firmware: neue Karte „RT-950 Pro (Firmware Hiram)“,
   automatisch erkannt, mit Kanälen, Einstellungen und Firmware-Verwaltung

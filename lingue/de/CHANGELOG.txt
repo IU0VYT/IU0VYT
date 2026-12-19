@@ -7,6 +7,23 @@ vollständige Geschichte der früheren Versionen (1.0 - 4.12) steht im italienis
 Original CHANGELOG.txt im Hauptordner des Pakets; die wichtigsten Neuerungen jeder
 Version sind auch in LIESMICH.txt zusammengefasst.
 
+4.66.0 (18.12.2026)
+-------------------
+- Ferrite und Hiram: Zonen: Spalte „Zone“ in der Kanaltabelle, Fenster „Zonennamen“,
+  das Zonen hinzufügt, umbenennt und entfernt, Schaltfläche „Zone zuweisen…“ für
+  mehrere Kanäle auf einmal; die Zonen werden mit den Kanälen gelesen und
+  geschrieben. Behebt, dass ein vom Programm geschriebener Kanal auf dem Display des
+  Funkgeräts erst erschien, wenn man ihm eine Zone gab (getestet am RT-950 Pro mit
+  Hiram)
+- Ferrite und Hiram: SSB-Modul: Schaltfläche „SSB-Modul installieren…“ im
+  Firmware-Fenster: Das Programm entnimmt es deiner eigenen Original-.BTF-Datei von
+  Radtel und übergibt es dem eingeschalteten Funkgerät, das es prüft und aufbewahrt;
+  ohne das Modul empfängt das Funkgerät nur AM und FM
+- Firmware-Fenster des RT-950 Pro: mit Hiram nennen Schaltflächen, Hinweise und das
+  Bestätigungswort Hiram statt Ferrite; neue Schaltfläche, um die vollständige Kopie
+  des Speichers auch in einem anderen Ordner zu speichern
+- Galerie: 816 Modelle von 64 Marken (766 mit Kanälen, 680 mit Einstellungen).
+
 4.65.0 (17.12.2026)
 -------------------
 - Radtel RT-950 Pro mit der Hiram-Firmware: neue Karte „RT-950 Pro (Firmware Hiram)“,

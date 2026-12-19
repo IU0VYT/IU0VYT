@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANALES, REPETIDORES Y FIRMWARE DE LAS RADIOS TRANSCEPTORAS
 ==========================================================================
-Versión 4.65.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
+Versión 4.66.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sitio web: https://iu0vyt.github.io/IU0VYT/
 Código fuente y versiones: https://github.com/IU0VYT/IU0VYT
@@ -10,6 +10,20 @@ Esta es la traducción al español de LEGGIMI.txt (el original italiano es el te
 referencia). Las novedades de las versiones anteriores están en el CHANGELOG.txt
 italiano de la carpeta principal (CHANGELOG.txt aquí contiene la entrada 4.13
 traducida).
+Novedades de la 4.66.0:
+- Ferrite y Hiram: las zonas: columna «Zona» en la tabla de canales, ventana
+  «Nombres de las zonas» que añade, renombra y quita zonas, botón «Asignar a la
+  zona…» para varios canales a la vez; las zonas se leen y se escriben con los
+  canales. Corrige el canal escrito por el programa que no aparecía en la pantalla
+  de la radio hasta que se le daba una zona (probado en la RT-950 Pro con Hiram)
+- Ferrite y Hiram: módulo SSB: botón «Instalar el módulo SSB…» en la ventana del
+  firmware: el programa lo toma de tu archivo .BTF original de Radtel y lo entrega
+  a la radio encendida, que lo comprueba y lo conserva; sin el módulo la radio solo
+  recibe en AM y FM
+- Ventana del firmware de la RT-950 Pro: con Hiram, los botones, los avisos y la
+  palabra de confirmación nombran Hiram y no Ferrite; botón nuevo para guardar la
+  copia completa de la memoria también en otra carpeta
+- Galería: 816 modelos de 64 marcas (766 con canales, 680 con ajustes).
 Novedades de la 4.65.0:
 - Radtel RT-950 Pro con el firmware Hiram: nueva ficha «RT-950 Pro (firmware
   Hiram)», reconocida automáticamente, con canales, ajustes y gestión del firmware

@@ -689,7 +689,23 @@ d2186fb0	Metti la radio in modalità di aggiornamento, al passo 1 scegli il file
 1df711cf	Operazioni che scrivono direttamente nella memoria della radio
 c137ebe5	Ripristino della copia intera
 8cb9c552	Ferrite: parti del file .ffw
-51e591bf	Hiram è un firmware derivato da Ferrite: in questa finestra ciò che è scritto per Ferrite (copia intera, parti del file .ffw, ritorno a un altro firmware) vale allo stesso modo per Hiram.
+c1f709fd	Fai la copia intera della memoria (passo 2) e conserva il file: senza non si torna indietro da Hiram.
+9fee6d9e	Se la radio ha ricevuto dal telefono un aggiornamento del firmware originale non ancora completato, completalo prima: altrimenti alla prossima accensione verrebbe scritto sopra Hiram.
+68673825	Quando Hiram è partito, scrivi le parti del file .ffw con il pulsante «Hiram: scrivi le parti del file .ffw…» del passo 2.
+cfa4e2ce	Indica la copia intera fatta PRIMA di installare Hiram con «Usa una copia già fatta…» (passo 2).
+199c0992	Nella copia intera c'è un aggiornamento del firmware originale in sospeso: completalo prima con il firmware originale, poi rifai la copia. Verso Hiram non si parte.
+03457a6c	Questo pulsante si abilita solo dopo aver scelto al passo 1 il file .ffw di Hiram: le parti da scrivere il programma le prende da quel file.
+232299c4	Hiram: parti del file .ffw
+eda5112e	Hiram tiene testi, caratteri e logo in una parte della memoria della radio: questo pulsante li scrive dal file .ffw. Senza, Hiram funziona con i testi di riserva.
+02283fcc	🧩 Hiram: scrivi le parti del file .ffw…
+1fdacf07	Hiram è un firmware derivato da Ferrite, con file propri: qui usa solo i file .ffw di Hiram, non quelli di Ferrite.
+3cfb6361	📤 Salva la copia anche in un'altra cartella…
+a38d876d	📡 Installa il modulo SSB…
+3732a0eb	Modulo SSB
+82238677	Il modulo SSB serve alla radio per ricevere in SSB e nei modi che la usano: senza, riceve solo in AM e FM. Sta dentro il firmware originale di Radtel: il programma lo prende dal tuo file .BTF originale e lo consegna alla radio accesa, che lo controlla e lo conserva. Si fa una volta sola: gli aggiornamenti del firmware non lo cancellano.
+5807c416	Tieni la radio accesa con il suo firmware (non in modalità di aggiornamento) e collegata al cavo. Ora scegli il file .BTF del firmware originale di Radtel: il programma ci cerca il modulo SSB e lo scrive nella radio. Durante la scrittura non spegnere e non scollegare.
+fefdec7c	Modulo SSB scritto e verificato. Se la radio segnala ancora che manca, spegnila e riaccendila.
+ec20cc7e	La radio ha già questo modulo SSB: non è stato scritto niente.
 70796d65	Aggiorna: carica una versione più nuova dello stesso firmware. Canali e impostazioni restano dove sono.
 f825765b	Sostituisci: cambia il tipo di firmware. È un'operazione più delicata: segui i passi uno alla volta e spunta ogni riga solo dopo averla fatta.
 cd25c01d	Ricarica: rimette nella radio il firmware di questa scheda, anche nella stessa versione. Serve per uscire dal firmware di servizio «Backup & Restore» o per rimediare a un caricamento non riuscito.
@@ -869,6 +885,7 @@ bbe6d829	La memoria che c'era prima è salvata in:
 2eeb8107	La memoria che c'era prima è salvata in: {0}
 f9d079a5	Ora carica di nuovo nella radio il firmware normale.
 d79ae1b1	Parti scritte
+60e52fc2	Parti di Hiram scritte e verificate.
 54a83738	Parti di Ferrite scritte e verificate.
 dd849bc1	La radio si riavvia da sola con i suoi testi e il suo logo.
 394ea44d	Copia completata
@@ -910,21 +927,24 @@ dcf24131	Vuoi leggere l'intera memoria (4 MiB) della Radtel RT-950 Pro collegata
 7674e3a7	Prima carica nella radio, da questa finestra, il firmware di servizio «Backup & Restore» di nicsure (rt950pro_flash_backup_restore.btf) e lascia la radio accesa.
 6e69d87d	La copia dura alcuni minuti e non scrive niente nella radio. Alla fine carica di nuovo il firmware normale.
 1ff87fe1	Avvia la copia
+a743d018	Continua
 131432ac	Stai per riscrivere TUTTA la memoria della Radtel RT-950 Pro collegata a {0}, taratura di fabbrica compresa, con il file: {1}
 09909b10	La radio deve avere caricato il firmware di servizio «Backup & Restore» di nicsure ed essere accesa.
 9767594c	Usa SOLO la copia fatta da questa stessa radio: con la copia di un'altra radio la radio resta starata o non parte.
 6f3718ca	Prima di scrivere il programma salva la memoria che c'è ora; poi scrive solo i blocchi diversi e li rilegge uno per uno. Durante la scrittura non spegnere, non scollegare e non chiudere il programma.
-a743d018	Continua
 a0270454	Per confermare scrivi
 b10f53f6	Per confermare scrivi {0}
 4142a80e	Se la taratura di fabbrica della radio è diversa da quella del file, il ripristino si ferma senza scrivere niente (è il segno che la copia non è di questa radio).
 90fef4c4	Solo se sei sicuro che la copia è di QUESTA radio e la taratura è stata cambiata da un altro firmware, puoi chiedere di proseguire lo stesso.
 0d446dd3	Fermati se la taratura è diversa
 a252be3f	Prosegui anche con la taratura diversa…
+74cadeda	Stai per scrivere nella memoria esterna della Radtel RT-950 Pro collegata a {0} le {1} parti del file di aggiornamento di Hiram (testi, logo, caratteri).
+c8505581	Prima carica il firmware di Hiram con «Avvia aggiornamento» e aspetta che la radio sia ripartita con Hiram: il programma la aspetta fino a 45 secondi.
 9817af40	Stai per scrivere nella memoria esterna della Radtel RT-950 Pro collegata a {0} le {1} parti del file di aggiornamento di Ferrite (testi, logo, caratteri).
 cb429715	Prima carica il firmware di Ferrite con «Avvia aggiornamento» e aspetta che la radio sia ripartita con Ferrite: il programma la aspetta fino a 45 secondi.
 a4bf4cc6	Si scrivono solo le zone previste per le parti, mai la taratura; ogni parte viene riletta e confrontata. Durante la scrittura non spegnere e non scollegare.
-8a4328c3	Per confermare scrivi FERRITE
+7176bda2	HIRAM
+b786fb78	FERRITE
 f27d056f	Con il CPS della radio salva il codeplug in un file: l'aggiornamento cancella la programmazione.
 636c07f0	Installa il driver «USB Virtual Com Port Driver» (cartella «USB Drivers» del pacchetto: versione x64 per Windows a 64 bit) e il CPS del pacchetto.
 9322d0a7	Spegni la radio. Tieni premuti il
@@ -1299,6 +1319,7 @@ b008252c	📥 Importa…
 55f63842	⚙ Impostazioni…
 09d2ad18	Dà un nome a ogni zona al posto di «Zona 1», «Zona 2»…, come il programma del costruttore
 419c7f60	✎ Nomi delle zone…
+0b03e149	Assegna alla zona…
 65125214	Il programma Bajeton BT-11_CPS v1.0.9 salva i file .dat in un formato diverso dalla v1.0.8 e le due versioni non aprono i file dell'altra. Scegli la versione installata sul tuo PC: il file aperto viene convertito (canali e impostazioni restano gli stessi) e i nuovi file e le letture dalla radio useranno questo formato.
 0bc7b5bb	Come nel programma BT-11_CPS v1.0.9 (Channel Divide): canali divisi in 15 zone da 64 oppure tutti i 960 canali in un unico elenco. Cambia anche il modo in cui la radio mostra i canali.
 ea35e69c	File per BT-11_CPS
@@ -1333,6 +1354,15 @@ ed8b9908	Larga
 6d148508	Scan
 86300b4d	Sì
 61e6be1a	No
+f794bd70	Zona del canale: sul display la radio mostra i canali per zona
+69f3ae85	Zona {0}
+c08ef3ef	Leggi prima la radio o apri un suo file.
+e3a30b1b	Seleziona prima i canali da spostare.
+7b056b7c	Nomi delle zone
+a7d5e122	Crea prima una zona con «✎ Nomi delle zone…».
+5534e33b	Applica
+a63a7fbf	Nella zona {0} ci sono solo {1} posizioni libere.
+0d9742f5	Spostati {0} canali nella zona {1}.
 93d79fb3	— {0} canali
 c4d991e5	modificato, non salvato
 e4ab9da2	Canali della radio
@@ -1349,7 +1379,6 @@ c5bc2462	Leggi i canali direttamente dalla radio con il cavo di programmazione, 
 f0a2ac7f	📂 Apri file {0}…
 f748546f	Nuovo file vuoto
 33b8c42a	Doppio clic per dare un nome alla zona
-69f3ae85	Zona {0}
 2817d663	Spunta prima i canali da modificare (oppure selezionali con clic, Maiusc+clic, Ctrl+clic).
 10004adc	— non cambiare —
 1b65fe1e	non cambiare (OFF = nessun tono; es. 88.5, D023N)
@@ -1358,7 +1387,6 @@ f748546f	Nuovo file vuoto
 baaaad3e	solo ricezione (TX OFF)
 de022377	Modifica in blocco: {0} {1}
 8ad80f5d	Si cambiano solo le voci scelte; nomi, frequenze e le altre voci restano come sono. I subtoni non si mettono sui canali digitali.
-5534e33b	Applica
 02204c19	{0}: tono non valido (es. 88.5, D023N, D023I, OFF).
 ef755fde	Codice DCS {0} non disponibile sulla Bajeton 8300.
 c3dfc199	Codice DCS {0} non disponibile sulla {1}.
@@ -1370,14 +1398,15 @@ e5a2543c	Shift non valido per il canale {0} ({1} MHz).
 2aade796	(subtoni non messi su {0})
 8183fe22	canali digitali
 4844dfd0	· attenzione: {0} con la trasmissione fuori dalle gamme della radio
-c08ef3ef	Leggi prima la radio o apri un suo file.
-7b056b7c	Nomi delle zone
 4b1d6064	Zona {0}{1}
 9e516dd6	nessun nome
 853429f2	Fino a {0} caratteri: lettere senza accenti, cifre, simboli e caratteri cinesi (un carattere cinese conta come 2).
 d827614d	Fino a {0} caratteri: lettere senza accenti, cifre e simboli.
 185fcd05	Ogni zona deve avere un nome.
 926753df	Una zona senza nome resta come la mostra la radio.
+ec5149ea	＋ Aggiungi una zona
+7ae049db	− Togli l'ultima zona
+9d3be1c2	Una zona tolta lascia i suoi canali senza zona.
 cc168424	Nomi delle zone — {0}
 ea15bcb5	I nomi si scrivono nella radio con «📻 Scrivi nella radio…», insieme ai canali, e si salvano nel file.
 caf3cdaf	Nomi delle zone applicati alla memoria della radio: salva il file o scrivi nella radio per conservarli.
@@ -1428,9 +1457,6 @@ b4654afa	Niente da incollare: prima copia dei canali o dei ponti.
 36eda368	Canali incollati con alcune modifiche
 5370d066	Incollati {0} canali nel {1}.
 03ebf1fe	Incollati {0} canali.
-e3a30b1b	Seleziona prima i canali da spostare.
-a63a7fbf	Nella zona {0} ci sono solo {1} posizioni libere.
-0d9742f5	Spostati {0} canali nella zona {1}.
 025e8bb4	Spunta prima i canali da inoltrare (oppure selezionali con clic, Maiusc+clic, Ctrl+clic).
 02dfab76	Spunta (o seleziona) prima i canali da aggiungere all'archivio.
 ceac9454	Frequenza non valida (es. 145.6000 oppure 430.0250)
@@ -2661,6 +2687,7 @@ c3ddc0fd	SHX-8800
 558688ef	{0} Stessa radio della SenhaiX 8800: 128 canali, banda aerea in AM.
 cb9123e0	Cignus
 8a609723	XTR-5
+084e3af8	Signus XTR-5
 74036427	{0} Canali 1-128, piattaforma GA-510.
 518a304e	{0} Stessa piattaforma della Baofeng UV-5RM.
 8ca8c460	{0} Piattaforma Baofeng BF-F8HP, tre potenze.
@@ -3200,12 +3227,14 @@ b212ef93	Firmware della radio: {0}
 fd9f6464	Accendi la radio con il cavo collegato. 99 canali senza nomi, senza potenza e banda per canale (sono impostazioni generali); blocco del canale occupato e scrambler si conservano. Driver di CHIRP (sperimentale).
 1886d1b4	la radio non è entrata in modalità di programmazione: controlla il cavo e la radio, poi riprova
 e9b98dce	Radtel RT-950 Pro (firmware Ferrite)
-83b806e6	Radtel RT-950 Pro con il firmware Ferrite: 4000 canali con nomi fino a 16 caratteri. Cavo di programmazione della radio, 115200 baud, radio accesa. Prima leggi la radio e conserva la copia. Il programma consegna i canali alla radio, che li controlla e li salva lei: taratura e zone non vengono mai scritte; le impostazioni si leggono e, se le cambi, le controlla e le applica la radio; prima di scrivere il programma rilegge la radio e manda solo i canali cambiati.
+2c676ba1	Radtel RT-950 Pro con il firmware Ferrite: 4000 canali con nomi fino a 16 caratteri. Cavo di programmazione della radio, 115200 baud, radio accesa. Prima leggi la radio e conserva la copia. Il programma consegna canali e zone alla radio, che li controlla e li salva lei: la taratura non viene mai scritta; ogni canale può stare in una zona (colonna «Zona»; le zone si creano con «✎ Nomi delle zone»); le impostazioni si leggono e, se le cambi, le controlla e le applica la radio; prima di scrivere il programma rilegge la radio e manda solo i canali cambiati.
 444a38bc	Radtel RT-950 Pro (firmware Hiram)
-798ecab0	Radtel RT-950 Pro con il firmware Hiram: 4000 canali con nomi fino a 16 caratteri. Cavo di programmazione della radio, 115200 baud, radio accesa. Prima leggi la radio e conserva la copia. Il programma consegna i canali alla radio, che li controlla e li salva lei: taratura e zone non vengono mai scritte; le impostazioni si leggono e, se le cambi, le controlla e le applica la radio; prima di scrivere il programma rilegge la radio e manda solo i canali cambiati.
+9b9004c7	Radtel RT-950 Pro con il firmware Hiram: 4000 canali con nomi fino a 16 caratteri. Cavo di programmazione della radio, 115200 baud, radio accesa. Prima leggi la radio e conserva la copia. Il programma consegna canali e zone alla radio, che li controlla e li salva lei: la taratura non viene mai scritta; ogni canale può stare in una zona (colonna «Zona»; le zone si creano con «✎ Nomi delle zone»); le impostazioni si leggono e, se le cambi, le controlla e le applica la radio; prima di scrivere il programma rilegge la radio e manda solo i canali cambiati.
+ad42402e	canale {0}: la zona {1} non esiste nella radio
 cb8d52a4	canale {0}: valori che la radio non accetta
 665b771a	la radio ha rifiutato la scrittura ({0})
 e4476e78	questa versione di Ferrite non è ancora gestita dal programma (collegamento {0}): per ora usa Ferrite Console
+cdfe0d7c	zona {0}: il nome deve avere da 1 a {1} caratteri (lettere senza accenti, cifre e simboli)
 7ad0e453	Le impostazioni non sono state scritte: il firmware della radio è di una versione diversa da quella del file. Leggi la radio e modificale di nuovo.
 7d04058b	la radio non ha confermato la scrittura
 9cece778	0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ +-/?()?_
@@ -4544,7 +4573,6 @@ e2df0c79	comando sconosciuto
 eff338f5	handshake errato
 3e1ed72b	F atteso
 c1727e55	SEND atteso
-b786fb78	FERRITE
 96144bf2	file di aggiornamento rifiutato: {0}
 d1f034d4	il file di aggiornamento non ha parti da scrivere nella memoria esterna
 303b2235	la radio usa una disposizione della memoria ({0}, dati in {1}) diversa da quella del file: completa l'aggiornamento con il programma dell'autore di Ferrite
@@ -4552,10 +4580,21 @@ d1f034d4	il file di aggiornamento non ha parti da scrivere nella memoria esterna
 328feb53	verifica dopo la scrittura non riuscita
 9586568f	Parti scritte: la radio si riavvia
 cdf0ff50	scrittura delle parti interrotta ({0}: {1}). Il firmware funziona lo stesso, con i testi di riserva; la radio può restare in attesa sulla pagina dell'aggiornamento: lasciala accesa e ripeti l'operazione
+73aee2d5	Attesa della radio con Ferrite
+2efbc757	Attesa della radio con Hiram
 ff327856	per confermare scrivi {0}
 5f2db371	carica prima il file di aggiornamento .ffw di Ferrite
-73aee2d5	Attesa della radio con Ferrite
 99282df6	Scrittura nella radio: non spegnere e non scollegare
+776621bb	in questo file non c'è il modulo SSB: scegli il file .BTF del firmware originale di Radtel per la RT-950 Pro
+a6c08b71	questa versione del firmware non riceve il modulo SSB dal cavo: aggiorna prima il firmware della radio
+7e48cf47	Scrittura del modulo SSB…
+bda69068	scrittura del modulo SSB interrotta ({0}). La radio funziona lo stesso in AM e FM: ripeti l'operazione con la radio accesa e il cavo ben inserito
+ce8945ba	Scegli il file .BTF del firmware originale di Radtel
+32ea976b	Firmware originale di Radtel (*.btf)|*.btf|Tutti i file|*.*
+fd3876ba	Attesa della radio
+501af569	La memoria aperta non contiene i nomi delle zone (file salvato con una versione precedente o firmware senza nomi delle zone): leggi di nuovo la radio via cavo.
+309a639f	troppe zone: la radio ne ha al massimo {0}
+94d2c504	zona {0}: troppi canali (la radio ne tiene al massimo {1} per zona)
 d98b02d7	la taratura di fabbrica
 4959035d	la zona dell'aggiornamento
 38208d15	l'intestazione della disposizione
@@ -4581,8 +4620,10 @@ ab3b56f6	file di aggiornamento rovinato: l'impronta di «{0}» non corrisponde
 f33cafff	File di aggiornamento controllato: impronte SHA-256 di tutti i file uguali a quelle del manifesto
 f63bb3dd	Il file non ha la firma dell'autore di Ferrite: è un firmware derivato (per esempio Hiram) o compilato in proprio, e il programma non può verificare chi l'ha fatto. Usalo solo se l'hai scaricato dal sito del suo autore
 314cb361	File di aggiornamento di Ferrite controllato per intero: firma dell'autore valida, impronte SHA-256 di tutti i file uguali a quelle del manifesto
-46fe09b1	Ferrite non è il firmware di Radtel: al primo avvio cancella canali e impostazioni del firmware di Radtel (la taratura di fabbrica resta). Prima di caricarlo fai la «Copia intera della memoria (4 MiB)» da questa finestra: senza quella copia non si torna al firmware di Radtel
+46f2b4b3	Hiram non è il firmware di Radtel: al primo avvio cancella canali e impostazioni del firmware di Radtel (la taratura di fabbrica resta). Prima di caricarlo fai la «Copia intera della memoria (4 MiB)» da questa finestra: senza quella copia non si torna al firmware di Radtel
 a2cc423c	Solo per la Radtel RT-950 Pro: l'autore non lo ha fatto per la Bajeton BJ-9000 né per la RT-950 senza «Pro»
+cfd3a2b4	Il firmware si carica con «Avvia aggiornamento»; le {0} parti della memoria esterna (testi, logo, caratteri) si scrivono dopo, quando Hiram è partito, con il pulsante «Hiram: scrivi le parti del file .ffw…» del passo 2. Senza le parti Hiram funziona con i testi di riserva
+46fe09b1	Ferrite non è il firmware di Radtel: al primo avvio cancella canali e impostazioni del firmware di Radtel (la taratura di fabbrica resta). Prima di caricarlo fai la «Copia intera della memoria (4 MiB)» da questa finestra: senza quella copia non si torna al firmware di Radtel
 cd026436	Il firmware si carica con «Avvia aggiornamento»; le {0} parti della memoria esterna (testi, logo, caratteri) si scrivono dopo, quando Ferrite è partito, con il pulsante «Ferrite: scrivi le parti del file .ffw…» del passo 2. Senza le parti Ferrite funziona con i testi di riserva
 7d1f2e82	{0} canali fissi della radio non si possono cancellare: restano al loro posto
 fdabd829	modo di inserimento sconosciuto
@@ -5269,6 +5310,7 @@ eea1f4cd	il file della copia intera è cambiato dopo il controllo
 90a1da59	Copia intera della RT-950 Pro (*.950spi, *.bin)|*.950spi;*.bin|Tutti i file|*.*
 6b34e1e8	il file non è una copia intera della RT-950 Pro: deve essere di {0} byte esatti (questo è di {1})
 cde247b8	questo file del firmware originale ha una forma che il programma non conosce: non viene caricato
+642d6d04	fai prima la copia intera della memoria
 2a3fae90	RIPRISTINA
 010c841d	TARATURA DIVERSA
 14f94c69	funzione sperimentale: disponibile solo nelle versioni di prova
@@ -6950,7 +6992,6 @@ ce495534	questa radio non ha nomi delle zone
 fa01433a	il file aperto non contiene i nomi delle zone: leggi di nuovo la radio via cavo
 c12ce408	servono {0} nomi, ricevuti {1}
 3c2ab7be	Per dare un nome alle zone leggi prima la radio via cavo (o apri un suo file).
-501af569	La memoria aperta non contiene i nomi delle zone (file salvato con una versione precedente o firmware senza nomi delle zone): leggi di nuovo la radio via cavo.
 d8d764d0	zona {0}: il nome non può essere vuoto
 a916c443	nella memoria non ci sono zone
 63f94611	FRS, USA

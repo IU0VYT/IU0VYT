@@ -6451,7 +6451,6 @@ b10f53f6	Para confirmar escribe {0}
 a252be3f	Continuar aunque la calibración sea distinta…
 9817af40	Vas a escribir en la memoria externa de la Radtel RT-950 Pro conectada a {0} las {1} partes del archivo de actualización de Ferrite (textos, logotipo, fuentes).
 a4bf4cc6	Solo se escriben las zonas previstas para las partes, nunca la calibración; cada parte se relee y se compara. Durante la escritura no apagues y no desconectes.
-8a4328c3	Para confirmar escribe FERRITE
 96144bf2	archivo de actualización rechazado: {0}
 d1f034d4	el archivo de actualización no tiene partes que escribir en la memoria externa
 303b2235	la radio usa una disposición de la memoria ({0}, datos en {1}) distinta de la del archivo: completa la actualización con el programa del autor de Ferrite
@@ -6891,7 +6890,6 @@ b8be417f	USB-SERIAL CH340 (COM17) - RT-950 Pro simulada con el firmware de servi
 1df711cf	Operaciones que escriben directamente en la memoria de la radio
 c137ebe5	Restauración de la copia completa
 8cb9c552	Ferrite: partes del archivo .ffw
-83b806e6	Radtel RT-950 Pro con el firmware Ferrite: 4000 canales con nombres de hasta 16 caracteres. Cable de programación de la radio, 115200 baudios, radio encendida. Primero lee la radio y conserva la copia. El programa entrega los canales a la radio, que los comprueba y los guarda ella misma: la calibración y las zonas nunca se escriben; los ajustes se leen y, si los cambias, los comprueba y los aplica la radio; antes de escribir, el programa relee la radio y envía solo los canales cambiados.
 8ef9c2c6	📤 Exportar una copia de seguridad…
 cb429715	Primero carga el firmware de Ferrite con «Iniciar actualización» y espera a que la radio haya vuelto a arrancar con Ferrite: el programa la espera hasta 45 segundos.
 c9941176	Elige la copia de seguridad que quieres exportar
@@ -6955,7 +6953,6 @@ bf24536c	Retevis RT97S
 b78858ba	Sitio de Hiram
 b3e40b75	firmware Hiram
 39d77872	el archivo de actualización .ffw de Hiram publicado por su autor
-798ecab0	Radtel RT-950 Pro con el firmware Hiram: 4000 canales con nombres de hasta 16 caracteres. Cable de programación de la radio, 115200 baudios, radio encendida. Primero lee la radio y conserva la copia. El programa entrega los canales a la radio, que los comprueba y los guarda ella misma: la calibración y las zonas nunca se escriben; los ajustes se leen y, si los cambias, los comprueba y los aplica la radio; antes de escribir, el programa relee la radio y envía solo los canales cambiados.
 f7ce4dcb	15 min
 4df81eb2	45 min
 98b9f7b8	90 min
@@ -7008,9 +7005,53 @@ cd2b7f07	Tarjeta del propietario: nombre
 2d896fba	Tarjeta del propietario: teléfono
 96b679d3	Tarjeta del propietario: correo electrónico
 d182133e	Texto bajo el logotipo al encender
-51e591bf	Hiram es un firmware derivado de Ferrite: en esta ventana, lo que está escrito para Ferrite (copia completa, partes del archivo .ffw, vuelta a otro firmware) vale igualmente para Hiram.
 7863c22f	Firmware Hiram, no oficial y derivado de Ferrite (licencia PolyForm Noncommercial: uso no comercial), con funciones para onda corta y señales débiles. No probado en una radio real: primero solo lectura. Esta ficha vale también para otras compilaciones no oficiales de Ferrite. Desde esta ficha, con «⬆ Actualizar el firmware…», se actualiza Hiram con su archivo .ffw o se sustituye por otro firmware.
 71680f17	Firmware Ferrite, escrito desde cero por su autor (código fuente público, licencia PolyForm Noncommercial: uso no comercial): no es el firmware de Radtel ni nicFW950. Probado en una RT-950 Pro real en diciembre de 2026 con Ferrite 0.9.12. Los firmware no oficiales derivados de Ferrite, por ejemplo Hiram, tienen su propia ficha «RT-950 Pro (firmware Hiram)». El programa lee y escribe los canales y los ajustes; desde esta pestaña, con «⬆ Actualizar el firmware…», se actualiza Ferrite con el archivo .ffw del autor o se sustituye por otro firmware.
 bd5d621e	LSB
 0b6be30e	1200 baud
 ecac78e9	2400 baud
+c1f709fd	Haz la copia completa de la memoria (paso 2) y conserva el archivo: sin ella no se vuelve atrás desde Hiram.
+9fee6d9e	Si la radio ha recibido del teléfono una actualización del firmware original que aún no se ha completado, complétala primero: de lo contrario, en el próximo encendido se escribiría encima de Hiram.
+68673825	Cuando Hiram haya arrancado, escribe las partes del archivo .ffw con el botón «Hiram: escribir las partes del archivo .ffw…» del paso 2.
+cfa4e2ce	Indica la copia completa hecha ANTES de instalar Hiram con «Usar una copia ya hecha…» (paso 2).
+199c0992	En la copia completa hay una actualización del firmware original pendiente: complétala primero con el firmware original y luego repite la copia. El paso a Hiram no se inicia.
+03457a6c	Este botón solo se activa después de elegir en el paso 1 el archivo .ffw de Hiram: el programa toma de ese archivo las partes que hay que escribir.
+232299c4	Hiram: partes del archivo .ffw
+eda5112e	Hiram guarda textos, fuentes y logotipo en una parte de la memoria de la radio: este botón los escribe desde el archivo .ffw. Sin ellos, Hiram funciona con sus textos de reserva.
+02283fcc	🧩 Hiram: escribir las partes del archivo .ffw…
+60e52fc2	Partes de Hiram escritas y verificadas.
+74cadeda	Vas a escribir en la memoria externa de la Radtel RT-950 Pro conectada a {0} las {1} partes del archivo de actualización de Hiram (textos, logotipo, fuentes).
+c8505581	Primero carga el firmware de Hiram con «Iniciar actualización» y espera a que la radio haya vuelto a arrancar con Hiram: el programa la espera hasta 45 segundos.
+7176bda2	FERRITE
+2efbc757	Esperando a la radio con Hiram
+46f2b4b3	Hiram no es el firmware de Radtel: en su primer arranque borra los canales y ajustes del firmware de Radtel (la calibración de fábrica permanece). Antes de cargarlo haz la «Copia completa de la memoria (4 MiB)» desde esta ventana: sin esa copia no se vuelve al firmware de Radtel
+cfd3a2b4	El firmware se carga con «Iniciar actualización»; las {0} partes de la memoria externa (textos, logotipo, fuentes) se escriben después, cuando Hiram ha arrancado, con el botón «Hiram: escribir las partes del archivo .ffw…» del paso 2. Sin las partes, Hiram funciona con sus textos de reserva
+1fdacf07	Hiram es un firmware derivado de Ferrite, con archivos propios: usa aquí solo los archivos .ffw de Hiram, no los de Ferrite.
+3cfb6361	📤 Guardar la copia también en otra carpeta…
+a38d876d	📡 Instalar el módulo SSB…
+3732a0eb	Módulo SSB
+82238677	El módulo SSB sirve a la radio para recibir en SSB y en los modos que la usan: sin él, solo recibe en AM y FM. Está dentro del firmware original de Radtel: el programa lo toma de tu archivo .BTF original y lo entrega a la radio encendida, que lo comprueba y lo conserva. Se hace una sola vez: las actualizaciones del firmware no lo borran.
+5807c416	Mantén la radio encendida con su firmware (no en modo de actualización) y conectada al cable. Ahora elige el archivo .BTF del firmware original de Radtel: el programa busca en él el módulo SSB y lo escribe en la radio. Durante la escritura no apagues ni desconectes.
+fefdec7c	Módulo SSB escrito y verificado. Si la radio sigue indicando que falta, apágala y vuelve a encenderla.
+ec20cc7e	La radio ya tiene este módulo SSB: no se ha escrito nada.
+0b03e149	Asignar a la zona…
+f794bd70	Zona del canal: en la pantalla la radio muestra los canales por zona
+a7d5e122	Crea primero una zona con «✎ Nombres de las zonas…».
+ec5149ea	＋ Añadir una zona
+7ae049db	− Quitar la última zona
+9d3be1c2	Una zona quitada deja sus canales sin zona.
+ad42402e	canal {0}: la zona {1} no existe en la radio
+cdfe0d7c	zona {0}: el nombre debe tener de 1 a {1} caracteres (letras sin acentos, cifras y símbolos)
+776621bb	en este archivo no está el módulo SSB: elige el archivo .BTF del firmware original de Radtel para la RT-950 Pro
+a6c08b71	esta versión del firmware no recibe el módulo SSB por el cable: actualiza primero el firmware de la radio
+7e48cf47	Escritura del módulo SSB…
+bda69068	escritura del módulo SSB interrumpida ({0}). La radio funciona igualmente en AM y FM: repite la operación con la radio encendida y el cable bien insertado
+ce8945ba	Elige el archivo .BTF del firmware original de Radtel
+32ea976b	Firmware original de Radtel (*.btf)|*.btf|Todos los archivos|*.*
+fd3876ba	Esperando a la radio
+309a639f	demasiadas zonas: la radio admite como máximo {0}
+94d2c504	zona {0}: demasiados canales (la radio admite como máximo {1} por zona)
+642d6d04	haz primero la copia completa de la memoria
+2c676ba1	Radtel RT-950 Pro con el firmware Ferrite: 4000 canales con nombres de hasta 16 caracteres. Cable de programación de la radio, 115200 baudios, radio encendida. Primero lee la radio y conserva la copia. El programa entrega canales y zonas a la radio, que los comprueba y los guarda ella misma: la calibración nunca se escribe; cada canal puede estar en una zona (columna «Zona»; las zonas se crean con «✎ Nombres de las zonas»); los ajustes se leen y, si los cambias, los comprueba y los aplica la radio; antes de escribir, el programa relee la radio y envía solo los canales cambiados.
+9b9004c7	Radtel RT-950 Pro con el firmware Hiram: 4000 canales con nombres de hasta 16 caracteres. Cable de programación de la radio, 115200 baudios, radio encendida. Primero lee la radio y conserva la copia. El programa entrega canales y zonas a la radio, que los comprueba y los guarda ella misma: la calibración nunca se escribe; cada canal puede estar en una zona (columna «Zona»; las zonas se crean con «✎ Nombres de las zonas»); los ajustes se leen y, si los cambias, los comprueba y los aplica la radio; antes de escribir, el programa relee la radio y envía solo los canales cambiados.
+084e3af8	Signus XTR-5

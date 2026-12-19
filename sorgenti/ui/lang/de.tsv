@@ -266,7 +266,7 @@ b8909346	In der Registerkarte {0} ist noch keine Datei geöffnet. Öffnen Sie di
 f48d912d	Datei öffnen
 fbf82f2d	{0}-Datei öffnen…
 e234b53d	{0} — frei {1}
-82378b1b	Zona
+82378b1b	Zone
 1469dc06	{0} in {1} einfügen
 f4db09d7	Ab Position
 594e80a4	Modus
@@ -6451,7 +6451,6 @@ b10f53f6	Zum Bestätigen schreibe {0}
 a252be3f	Auch bei abweichender Kalibrierung fortfahren…
 9817af40	Du bist dabei, in den externen Speicher des an {0} angeschlossenen Radtel RT-950 Pro die {1} Teile der Aktualisierungsdatei von Ferrite zu schreiben (Texte, Logo, Schriften).
 a4bf4cc6	Geschrieben werden nur die für die Teile vorgesehenen Bereiche, nie die Kalibrierung; jeder Teil wird zurückgelesen und verglichen. Während des Schreibens nicht ausschalten und nicht abziehen.
-8a4328c3	Zum Bestätigen schreibe FERRITE
 96144bf2	Aktualisierungsdatei abgelehnt: {0}
 d1f034d4	die Aktualisierungsdatei hat keine Teile, die in den externen Speicher zu schreiben sind
 303b2235	das Funkgerät verwendet eine Speicheraufteilung ({0}, Daten in {1}), die von der der Datei abweicht: schließe die Aktualisierung mit dem Programm des Autors von Ferrite ab
@@ -6891,7 +6890,6 @@ b8be417f	USB-SERIAL CH340 (COM17) - simuliertes RT-950 Pro mit der Service-Firmw
 1df711cf	Vorgänge, die direkt in den Speicher des Funkgeräts schreiben
 c137ebe5	Wiederherstellung der vollständigen Kopie
 8cb9c552	Ferrite: Teile der .ffw-Datei
-83b806e6	Radtel RT-950 Pro mit der Firmware Ferrite: 4000 Kanäle mit Namen bis zu 16 Zeichen. Programmierkabel des Funkgeräts, 115200 Baud, Funkgerät eingeschaltet. Lies zuerst das Funkgerät aus und bewahre die Kopie auf. Das Programm übergibt die Kanäle dem Funkgerät, das sie selbst prüft und speichert: Kalibrierung und Zonen werden nie geschrieben; die Einstellungen werden gelesen und, wenn du sie änderst, vom Funkgerät geprüft und angewendet; vor dem Schreiben liest das Programm das Funkgerät erneut und sendet nur die geänderten Kanäle.
 8ef9c2c6	📤 Sicherungskopie exportieren…
 cb429715	Lade zuerst die Firmware von Ferrite mit «Aktualisierung starten» und warte, bis das Funkgerät mit Ferrite neu gestartet ist: das Programm wartet bis zu 45 Sekunden darauf.
 c9941176	Wähle die zu exportierende Sicherungskopie
@@ -6955,7 +6953,6 @@ bf24536c	Retevis RT97S
 b78858ba	Website von Hiram
 b3e40b75	Firmware Hiram
 39d77872	die vom Autor veröffentlichte .ffw-Aktualisierungsdatei von Hiram
-798ecab0	Radtel RT-950 Pro mit der Firmware Hiram: 4000 Kanäle mit Namen bis zu 16 Zeichen. Programmierkabel des Funkgeräts, 115200 Baud, Funkgerät eingeschaltet. Lies zuerst das Funkgerät aus und bewahre die Kopie auf. Das Programm übergibt die Kanäle dem Funkgerät, das sie selbst prüft und speichert: Kalibrierung und Zonen werden nie geschrieben; die Einstellungen werden gelesen und, wenn du sie änderst, vom Funkgerät geprüft und angewendet; vor dem Schreiben liest das Programm das Funkgerät erneut und sendet nur die geänderten Kanäle.
 f7ce4dcb	15 min
 4df81eb2	45 min
 98b9f7b8	90 min
@@ -7008,9 +7005,53 @@ cd2b7f07	Besitzerkarte: Name
 2d896fba	Besitzerkarte: Telefon
 96b679d3	Besitzerkarte: E-Mail
 d182133e	Text unter dem Logo beim Einschalten
-51e591bf	Hiram ist eine von Ferrite abgeleitete Firmware: Was in diesem Fenster für Ferrite steht (vollständige Kopie, Teile der .ffw-Datei, Rückkehr zu einer anderen Firmware), gilt genauso für Hiram.
 7863c22f	Hiram-Firmware, inoffiziell und von Ferrite abgeleitet (Lizenz PolyForm Noncommercial: nicht kommerzielle Nutzung), mit Funktionen für Kurzwelle und schwache Signale. Nicht an einem echten Funkgerät getestet: zuerst nur lesen. Diese Karte gilt auch für andere inoffizielle Ferrite-Builds. Von dieser Karte aus wird Hiram mit „⬆ Firmware aktualisieren…“ über seine .ffw-Datei aktualisiert oder durch eine andere Firmware ersetzt.
 71680f17	Firmware Ferrite, von ihrem Autor von Grund auf geschrieben (öffentlicher Quelltext, Lizenz PolyForm Noncommercial: nichtkommerzielle Nutzung): weder die Firmware von Radtel noch nicFW950. Im Dezember 2026 an einem echten RT-950 Pro mit Ferrite 0.9.12 erprobt. Inoffizielle, von Ferrite abgeleitete Firmware wie Hiram hat ihre eigene Karte „RT-950 Pro (Firmware Hiram)“. Das Programm liest und schreibt Kanäle und Einstellungen; von dieser Registerkarte aus wird Ferrite mit «⬆ Firmware aktualisieren…» mit der .ffw-Datei des Autors aktualisiert oder durch eine andere Firmware ersetzt.
 bd5d621e	LSB
 0b6be30e	1200 baud
 ecac78e9	2400 baud
+c1f709fd	Mach die vollständige Speicherkopie (Schritt 2) und bewahre die Datei auf: ohne sie gibt es von Hiram kein Zurück.
+9fee6d9e	Wenn das Funkgerät vom Telefon eine Aktualisierung der Original-Firmware erhalten hat, die noch nicht abgeschlossen ist, schließe sie zuerst ab: sonst würde sie beim nächsten Einschalten über Hiram geschrieben.
+68673825	Wenn Hiram gestartet ist, schreibe die Teile der .ffw-Datei mit der Schaltfläche «Hiram: Teile der .ffw-Datei schreiben…» von Schritt 2.
+cfa4e2ce	Gib mit «Vorhandene Kopie verwenden…» (Schritt 2) die vollständige Kopie an, die VOR der Installation von Hiram gemacht wurde.
+199c0992	Die vollständige Kopie enthält eine ausstehende Aktualisierung der Original-Firmware: schließe sie zuerst mit der Original-Firmware ab und mache dann die Kopie erneut. Der Wechsel zu Hiram startet nicht.
+03457a6c	Diese Schaltfläche wird erst aktiv, nachdem du bei Schritt 1 die .ffw-Datei von Hiram gewählt hast: die zu schreibenden Teile nimmt das Programm aus dieser Datei.
+232299c4	Hiram: Teile der .ffw-Datei
+eda5112e	Hiram hält Texte, Schriften und Logo in einem Teil des Speichers des Funkgeräts: diese Schaltfläche schreibt sie aus der .ffw-Datei. Ohne sie arbeitet Hiram mit seinen Ersatztexten.
+02283fcc	🧩 Hiram: Teile der .ffw-Datei schreiben…
+60e52fc2	Teile von Hiram geschrieben und geprüft.
+74cadeda	Du bist dabei, in den externen Speicher des an {0} angeschlossenen Radtel RT-950 Pro die {1} Teile der Aktualisierungsdatei von Hiram zu schreiben (Texte, Logo, Schriften).
+c8505581	Lade zuerst die Firmware von Hiram mit «Aktualisierung starten» und warte, bis das Funkgerät mit Hiram neu gestartet ist: das Programm wartet bis zu 45 Sekunden darauf.
+7176bda2	FERRITE
+2efbc757	Warten auf das Funkgerät mit Hiram
+46f2b4b3	Hiram ist nicht die Firmware von Radtel: beim ersten Start löscht es die Kanäle und Einstellungen der Firmware von Radtel (die Werkskalibrierung bleibt). Mache vor dem Laden die «Vollständige Kopie des Speichers (4 MiB)» aus diesem Fenster: ohne diese Kopie gibt es keinen Weg zurück zur Firmware von Radtel
+cfd3a2b4	Die Firmware wird mit «Aktualisierung starten» geladen; die {0} Teile des externen Speichers (Texte, Logo, Schriften) werden danach geschrieben, wenn Hiram gestartet ist, mit der Schaltfläche «Hiram: Teile der .ffw-Datei schreiben…» von Schritt 2. Ohne die Teile arbeitet Hiram mit seinen Ersatztexten
+1fdacf07	Hiram ist eine von Ferrite abgeleitete Firmware mit eigenen Dateien: Verwende hier nur die .ffw-Dateien von Hiram, nicht die von Ferrite.
+3cfb6361	📤 Kopie auch in einem anderen Ordner speichern…
+a38d876d	📡 SSB-Modul installieren…
+3732a0eb	SSB-Modul
+82238677	Mit dem SSB-Modul empfängt das Funkgerät SSB und die Betriebsarten, die darauf aufbauen: ohne das Modul empfängt es nur AM und FM. Es steckt in der Originalfirmware von Radtel: Das Programm entnimmt es deiner eigenen Original-.BTF-Datei und übergibt es dem eingeschalteten Funkgerät, das es prüft und aufbewahrt. Das macht man nur einmal: Firmware-Updates löschen es nicht.
+5807c416	Lass das Funkgerät mit seiner Firmware eingeschaltet (nicht im Update-Modus) und am Kabel angeschlossen. Wähle jetzt die .BTF-Datei der Originalfirmware von Radtel: Das Programm sucht darin das SSB-Modul und schreibt es ins Funkgerät. Während des Schreibens nicht ausschalten und nicht abziehen.
+fefdec7c	SSB-Modul geschrieben und geprüft. Meldet das Funkgerät weiterhin, dass es fehlt, schalte es aus und wieder ein.
+ec20cc7e	Das Funkgerät hat dieses SSB-Modul bereits: Es wurde nichts geschrieben.
+0b03e149	Zone zuweisen…
+f794bd70	Zone des Kanals: Auf dem Display zeigt das Funkgerät die Kanäle nach Zonen
+a7d5e122	Lege zuerst mit „✎ Zonennamen…“ eine Zone an.
+ec5149ea	＋ Zone hinzufügen
+7ae049db	− Letzte Zone entfernen
+9d3be1c2	Eine entfernte Zone lässt ihre Kanäle ohne Zone zurück.
+ad42402e	Kanal {0}: Die Zone {1} gibt es im Funkgerät nicht
+cdfe0d7c	Zone {0}: Der Name muss 1 bis {1} Zeichen haben (Buchstaben ohne Akzente, Ziffern und Symbole)
+776621bb	in dieser Datei ist das SSB-Modul nicht enthalten: Wähle die .BTF-Datei der Originalfirmware von Radtel für das RT-950 Pro
+a6c08b71	diese Firmware-Version nimmt das SSB-Modul nicht über das Kabel an: Aktualisiere zuerst die Firmware des Funkgeräts
+7e48cf47	SSB-Modul wird geschrieben…
+bda69068	Schreiben des SSB-Moduls unterbrochen ({0}). Das Funkgerät funktioniert trotzdem in AM und FM: Wiederhole den Vorgang mit eingeschaltetem Funkgerät und fest eingestecktem Kabel
+ce8945ba	Wähle die .BTF-Datei der Originalfirmware von Radtel
+32ea976b	Original-Firmware von Radtel (*.btf)|*.btf|Alle Dateien|*.*
+fd3876ba	Warten auf das Funkgerät
+309a639f	zu viele Zonen: Das Funkgerät fasst höchstens {0}
+94d2c504	Zone {0}: zu viele Kanäle (das Funkgerät fasst höchstens {1} pro Zone)
+642d6d04	erstelle zuerst die vollständige Kopie des Speichers
+2c676ba1	Radtel RT-950 Pro mit der Firmware Ferrite: 4000 Kanäle mit Namen bis zu 16 Zeichen. Programmierkabel des Funkgeräts, 115200 Baud, Funkgerät eingeschaltet. Lies zuerst das Funkgerät aus und bewahre die Kopie auf. Das Programm übergibt Kanäle und Zonen dem Funkgerät, das sie selbst prüft und speichert: Die Kalibrierung wird nie geschrieben; jeder Kanal kann in einer Zone liegen (Spalte „Zone“; Zonen legt man mit „✎ Zonennamen“ an); die Einstellungen werden gelesen und, wenn du sie änderst, vom Funkgerät geprüft und angewendet; vor dem Schreiben liest das Programm das Funkgerät erneut und sendet nur die geänderten Kanäle.
+9b9004c7	Radtel RT-950 Pro mit der Firmware Hiram: 4000 Kanäle mit Namen bis zu 16 Zeichen. Programmierkabel des Funkgeräts, 115200 Baud, Funkgerät eingeschaltet. Lies zuerst das Funkgerät aus und bewahre die Kopie auf. Das Programm übergibt Kanäle und Zonen dem Funkgerät, das sie selbst prüft und speichert: Die Kalibrierung wird nie geschrieben; jeder Kanal kann in einer Zone liegen (Spalte „Zone“; Zonen legt man mit „✎ Zonennamen“ an); die Einstellungen werden gelesen und, wenn du sie änderst, vom Funkgerät geprüft und angewendet; vor dem Schreiben liest das Programm das Funkgerät erneut und sendet nur die geänderten Kanäle.
+084e3af8	Signus XTR-5

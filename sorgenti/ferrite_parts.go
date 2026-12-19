@@ -47,6 +47,7 @@ const (
 	ferMarkMagic                                = 0x564D5246
 	ferLayoutMoving                             = 255
 	ferPartsWord                                = "FERRITE"
+	hiramPartsWord                              = "HIRAM"
 )
 
 var (
@@ -191,23 +192,29 @@ func (a *App) apiFwFerriteParts(r *http.Request) (interface{}, error) {
 	if strings.TrimSpace(req.Port) == "" {
 		return nil, errors.New("scegli la porta del cavo di programmazione")
 	}
-	if strings.TrimSpace(req.Typed) != ferPartsWord {
-		return nil, fmt.Errorf("per confermare scrivi %s", ferPartsWord)
-	}
 	a.fw.mu.Lock()
 	f := a.fw.ffw
 	a.fw.mu.Unlock()
+	// 4.66: il file di Hiram (senza firma) si conferma con la sua parola, così non
+	// si scambia per quello di Ferrite
+	word, wait := ferPartsWord, "Attesa della radio con Ferrite"
+	if f != nil && f.Unsigned {
+		word, wait = hiramPartsWord, "Attesa della radio con Hiram"
+	}
+	if strings.TrimSpace(req.Typed) != word {
+		return nil, fmt.Errorf("per confermare scrivi %s", word)
+	}
 	if f == nil || len(f.Parts) == 0 {
 		return nil, errors.New("carica prima il file di aggiornamento .ffw di Ferrite")
 	}
 	return a.startJob("ferriteparts", true, func(ctx context.Context, j *cableJob) (interface{}, error) {
-		j.set("Attesa della radio con Ferrite", true)
+		j.set(wait, true)
 		err := ferWriteParts(ctx, req.Port, f, func() {
 			j.set("Scrittura nella radio: non spegnere e non scollegare", false)
 		}, j.prog)
 		if err != nil {
 			return nil, err
 		}
-		return map[string]interface{}{"ferriteParts": len(f.Parts)}, nil
+		return map[string]interface{}{"ferriteParts": len(f.Parts), "hiram": f.Unsigned}, nil
 	})
 }

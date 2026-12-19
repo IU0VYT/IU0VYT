@@ -33,6 +33,9 @@ type Chan struct {
 	TxOff bool `json:"txOff,omitempty"`
 	// canale digitale (DMR, o digitale criptato sulle PMR della serie D): i toni non si usano
 	Dig bool `json:"dig,omitempty"`
+	// 4.66: zona del canale nelle radio dove la zona è un dato del canale
+	// (Ferrite, Hiram): 0 = nessuna, n = zona n dell'elenco delle zone
+	Zone int `json:"zone,omitempty"`
 }
 
 type Report struct {

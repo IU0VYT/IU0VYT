@@ -146,9 +146,30 @@ const Firmware = {
       wTitle: 'Operazioni che scrivono direttamente nella memoria della radio',
       dlgRestore: 'Ripristino della copia intera',
       dlgParts: 'Ferrite: parti del file .ffw',
-      // 4.65
-      hiramNote: 'Hiram è un firmware derivato da Ferrite: in questa finestra ciò che è scritto per Ferrite (copia intera, parti del file .ffw, ritorno a un altro firmware) vale allo stesso modo per Hiram.',
     };
+    // 4.66 (prove di Daniele con la 4.65, passo A6): con Hiram i testi nominano Hiram, non Ferrite
+    const FLSH = {
+      copyMust: 'Fai la copia intera della memoria (passo 2) e conserva il file: senza non si torna indietro da Hiram.',
+      pending: 'Se la radio ha ricevuto dal telefono un aggiornamento del firmware originale non ancora completato, completalo prima: altrimenti alla prossima accensione verrebbe scritto sopra Hiram.',
+      aParts: 'Quando Hiram è partito, scrivi le parti del file .ffw con il pulsante «Hiram: scrivi le parti del file .ffw…» del passo 2.',
+      fCopy: 'Indica la copia intera fatta PRIMA di installare Hiram con «Usa una copia già fatta…» (passo 2).',
+      cPending: 'Nella copia intera c\'è un aggiornamento del firmware originale in sospeso: completalo prima con il firmware originale, poi rifai la copia. Verso Hiram non si parte.',
+      partsNeed: 'Questo pulsante si abilita solo dopo aver scelto al passo 1 il file .ffw di Hiram: le parti da scrivere il programma le prende da quel file.',
+      dlgParts: 'Hiram: parti del file .ffw',
+      iParts: 'Hiram tiene testi, caratteri e logo in una parte della memoria della radio: questo pulsante li scrive dal file .ffw. Senza, Hiram funziona con i testi di riserva.',
+      btnParts: '🧩 Hiram: scrivi le parti del file .ffw…',
+      hiramOnly: 'Hiram è un firmware derivato da Ferrite, con file propri: qui usa solo i file .ffw di Hiram, non quelli di Ferrite.',
+      copyOut: '📤 Salva la copia anche in un\'altra cartella…',
+      // modulo SSB (Ferrite e Hiram)
+      ssbBtn: '📡 Installa il modulo SSB…',
+      ssbTitle: 'Modulo SSB',
+      ssbInfo: 'Il modulo SSB serve alla radio per ricevere in SSB e nei modi che la usano: senza, riceve solo in AM e FM. Sta dentro il firmware originale di Radtel: il programma lo prende dal tuo file .BTF originale e lo consegna alla radio accesa, che lo controlla e lo conserva. Si fa una volta sola: gli aggiornamenti del firmware non lo cancellano.',
+      ssbAsk: 'Tieni la radio accesa con il suo firmware (non in modalità di aggiornamento) e collegata al cavo. Ora scegli il file .BTF del firmware originale di Radtel: il programma ci cerca il modulo SSB e lo scrive nella radio. Durante la scrittura non spegnere e non scollegare.',
+      ssbDone: 'Modulo SSB scritto e verificato. Se la radio segnala ancora che manca, spegnila e riaccendila.',
+      ssbHad: 'La radio ha già questo modulo SSB: non è stato scritto niente.',
+    };
+    const FX = (k, h) => (h && FLSH[k]) || FLS[k];
+    const hiramCtx = () => (fw && fw.flavor === 'hiram') || (!(fw && fw.flavor === 'ferrite') && (cardFlavor === 'hiram' || flWanted() === 'hiram'));
     // 4.60: piccole spiegazioni (tasto «i») per chi non è esperto
     const FLI = {
       update: 'Aggiorna: carica una versione più nuova dello stesso firmware. Canali e impostazioni restano dove sono.',
@@ -161,7 +182,7 @@ const Firmware = {
       bootmode: 'Modalità di aggiornamento: radio spenta, tieni premuti i due tasti laterali in basso e accendila; sullo schermo compare «Update». In questa modalità la radio accetta sempre un firmware, anche dopo un caricamento non riuscito.',
     };
     const ib = k => ` <button type="button" class="ibtn" data-i="${k}" title="Spiegazione">i</button>`;
-    const FLSI = new Map([[FLS.fService, 'bootmode'], [FLS.fLoad, 'bootmode'], [FLS.power, 'bootmode'], [FLS.copy, 'copy'], [FLS.copyMust, 'copy'], [FLS.fCopy, 'copy'], [FLS.fRestore, 'restore'], [FLS.aParts, 'parts'], [FLS.svcCopy, 'service']]);
+    const FLSI = new Map([[FLS.fService, 'bootmode'], [FLS.fLoad, 'bootmode'], [FLS.power, 'bootmode'], [FLS.copy, 'copy'], [FLS.copyMust, 'copy'], [FLS.fCopy, 'copy'], [FLS.fRestore, 'restore'], [FLS.aParts, 'parts'], [FLSH.aParts, 'parts'], [FLSH.copyMust, 'copy'], [FLSH.fCopy, 'copy'], [FLS.svcCopy, 'service']]);
     // 4.61: pagine da cui scaricare i firmware (controllate il 14/12/2026)
     const FLLINKS = [
       ['Firmware originale di Radtel', 'https://www.radtels.com/pages/software-download', FLS.lOrig],
@@ -178,13 +199,13 @@ const Firmware = {
       const c = rt950copy;
       if (!c) return { ok: false, text: FLS.cNone };
       if (!c.ok) return { ok: false, text: FLS.cBad };
-      if (ferLike(to) && c.pending) return { ok: false, text: FLS.cPending };
+      if (ferLike(to) && c.pending) return { ok: false, text: FX('cPending', to === 'hiram') };
       if (ferLike(from)) return c.restored ? { ok: true, text: FLS.cRestored } : { ok: false, text: FLS.cNeedRestore };
       return { ok: true, text: FLS.cOk };
     };
     const flSteps = (from, to) => {
-      if (ferLike(from)) return { before: [FLS.save, FLS.fCopy].concat(to === 'orig' ? [FLS.stock] : [], [FLS.power, FLS.fService, FLS.fRestore, FLS.fLoad]), after: to === 'nicfw' ? [FLS.aOff, FLS.aNicReset, FLS.aCard, FLS.aNicCal] : ferLike(to) ? [FLS.aOff, FLS.aParts, FLS.aCard] : [FLS.aOff, FLS.aCard] };
-      if (ferLike(to)) return { before: [FLS.save, FLS.copyMust, FLS.svcCopy, FLS.stock, FLS.pending, FLS.power], after: [FLS.aOff, FLS.aParts, FLS.aCard] };
+      if (ferLike(from)) return { before: [FLS.save, FX('fCopy', from === 'hiram')].concat(to === 'orig' ? [FLS.stock] : [], [FLS.power, FLS.fService, FLS.fRestore, FLS.fLoad]), after: to === 'nicfw' ? [FLS.aOff, FLS.aNicReset, FLS.aCard, FLS.aNicCal] : ferLike(to) ? [FLS.aOff, FLS.aParts, FLS.aCard] : [FLS.aOff, FLS.aCard] };
+      if (ferLike(to)) return { before: [FLS.save, FX('copyMust', to === 'hiram'), FLS.svcCopy, FLS.stock, FX('pending', to === 'hiram'), FLS.power], after: [FLS.aOff, FX('aParts', to === 'hiram'), FLS.aCard] };
       if (to === 'nicfw') return { before: [FLS.save, FLS.copy, FLS.svcCopy, FLS.stock, FLS.power], after: [FLS.aOff, FLS.aNicReset, FLS.aCard, FLS.aNicCal] };
       return { before: [FLS.save, FLS.copy, FLS.svcCopy, FLS.power], after: [FLS.aOff, FLS.aOrigData, FLS.aCard] };
     };
@@ -215,7 +236,7 @@ const Firmware = {
             <label><input type="radio" name="flmode" value="replace"> <b>Sostituisci</b> — metti nella radio un altro firmware:
               <select data-fltarget></select></label>${ib('replace')}</div></div>
           <div class="note" data-flhint style="margin-top:6px"></div>
-          <div class="note" data-flhiram style="display:none;margin-top:6px">ℹ <span>${esc(FLS.hiramNote)}</span></div>
+          <div class="note" data-flhiram style="display:none;margin-top:6px">ℹ <span>${esc(FLSH.hiramOnly)}</span></div>
           <div data-flsteps class="flsteps" style="display:none"></div>
           <details class="flsvc"><summary><b>🛟 ${esc(FLS.svcTitle)}</b></summary>
             <div><span>${esc(FLS.svcWhat)}</span>${ib('service')}</div>
@@ -243,8 +264,10 @@ const Firmware = {
             <div data-rt950exp style="display:none;margin-top:8px;border-top:1px dashed #b60;padding-top:6px"><b>${esc(FLS.wTitle)}</b>
               <div style="margin-top:6px"><button class="btn" data-frbtn disabled>♻ Ripristina una copia intera della memoria…</button>${ib('restore')}
                 <button class="btn" data-fpbtn disabled>🧩 Ferrite: scrivi le parti del file .ffw…</button><span data-fpi>${ib('parts')}</span>
-                <button class="btn" data-cpbtn>📁 Usa una copia già fatta…</button></div>
-              <div class="note" data-fpneed style="display:none;margin-top:6px">${esc(FLS.partsNeed)}</div>
+                <button class="btn" data-cpbtn>📁 Usa una copia già fatta…</button>
+                <button class="btn" data-cxbtn disabled>${esc(FLSH.copyOut)}</button>
+                <span data-ssbox style="display:none"><button class="btn" data-ssbtn disabled>${esc(FLSH.ssbBtn)}</button>${ib('ssb')}</span></div>
+              <div class="note" data-fpneed style="display:none;margin-top:6px"></div>
               <div class="note" style="margin-top:6px"><span data-cpstat></span> <span data-cppath></span></div></div></div>
         </div>
         <div data-panel="anc" style="display:none">
@@ -513,11 +536,17 @@ const Firmware = {
       // 4.58: le parti del file .ffw solo dove c'entra Ferrite (la sua scheda, o il passaggio a Ferrite)
       $('[data-fpbtn]', el).style.display = cardFlavor && !ferLike(flWanted()) ? 'none' : '';
       $('[data-fpi]', el).style.display = $('[data-fpbtn]', el).style.display;
+      // 4.66: con Hiram il pulsante e i suoi testi nominano Hiram
+      $('[data-fpbtn]', el).textContent = hiramCtx() ? FLSH.btnParts : '🧩 Ferrite: scrivi le parti del file .ffw…';
+      $('[data-fpneed]', el).textContent = FX('partsNeed', hiramCtx());
+      $('[data-cxbtn]', el).disabled = running || !(rt950copy && rt950copy.ok);
+      $('[data-ssbox]', el).style.display = ferLike(cardFlavor) ? '' : 'none';
+      $('[data-ssbtn]', el).disabled = !sel.value || running;
       // 4.62: perché il pulsante delle parti è spento (prova D.2 del 15/12/2026)
       $('[data-fpneed]', el).style.display = $('[data-fpbtn]', el).style.display !== 'none' && !(fw && fw.ffwParts) ? '' : 'none';
       // 4.60: stato della copia intera controllata dal programma
       $('[data-cpbtn]', el).disabled = running;
-      $('[data-cpstat]', el).textContent = !rt950copy ? FLS.cNone : !rt950copy.ok ? FLS.cBad : rt950copy.pending && !ferLike(cardFlavor) ? FLS.cPending : rt950copy.restored ? FLS.cRestored : FLS.cOk;
+      $('[data-cpstat]', el).textContent = !rt950copy ? FLS.cNone : !rt950copy.ok ? FLS.cBad : rt950copy.pending && !ferLike(cardFlavor) ? FX('cPending', hiramCtx()) : rt950copy.restored ? FLS.cRestored : FLS.cOk;
       $('[data-cppath]', el).textContent = rt950copy ? rt950copy.path : '';
     };
     $$('input,select', el).forEach(x => x.addEventListener('change', refresh));
@@ -669,11 +698,16 @@ const Firmware = {
           '<br><span class="note">' + esc('La memoria che c\'era prima è salvata in: ' + fr.before) + '<br>Ora carica di nuovo nella radio il firmware normale.</span>' +
           (fr.noSave ? '<br><b>' + esc(FLS.noReboot) + '</b>' : '');
         loadInfo().then(refresh);
+      } else if (ok && st.result && st.result.ssb) {
+        // 4.66: modulo SSB consegnato alla radio (Ferrite, Hiram)
+        $('[data-bar]', el).style.width = '100%';
+        $('[data-phase]', el).textContent = FLSH.ssbTitle;
+        fin.textContent = '✅ ' + (st.result.already ? FLSH.ssbHad : FLSH.ssbDone);
       } else if (ok && st.result && st.result.ferriteParts) {
         // 4.51 (sperimentale): parti di Ferrite nella memoria esterna
         $('[data-bar]', el).style.width = '100%';
         $('[data-phase]', el).textContent = 'Parti scritte';
-        fin.innerHTML = '✅ <b>Parti di Ferrite scritte e verificate.</b> La radio si riavvia da sola con i suoi testi e il suo logo.';
+        fin.innerHTML = (st.result.hiram ? '✅ <b>Parti di Hiram scritte e verificate.</b>' : '✅ <b>Parti di Ferrite scritte e verificate.</b>') + ' La radio si riavvia da sola con i suoi testi e il suo logo.';
       } else if (ok && st.result && st.result.fullCopy) {
         // 4.49: copia intera della memoria della RT-950 Pro (nessun firmware scritto)
         $('[data-bar]', el).style.width = '100%';
@@ -847,7 +881,7 @@ const Firmware = {
       if (old) { old.remove(); return; }
       const d = document.createElement('div');
       d.className = 'ibanner';
-      d.textContent = FLI[b.dataset.i] || '';
+      d.textContent = (b.dataset.i === 'ssb' ? FLSH.ssbInfo : b.dataset.i === 'parts' && hiramCtx() ? FLSH.iParts : FLI[b.dataset.i]) || '';
       host.appendChild(d);
     });
     // 4.61: collegamenti alle pagine degli autori, firmware di servizio dal deposito pubblico, copia del registro
@@ -877,6 +911,19 @@ const Firmware = {
       if (running) return;
       try { rt950copy = await api('fw/fullcopy/pick', {}, { quiet: true }); refresh(); } catch (e) { reportError(e); }
     };
+    $('[data-ssbtn]', el).onclick = async () => {
+      if (running || !sel.value) return;
+      const c = await chooseDlg(FLSH.ssbTitle, FLSH.ssbAsk, [{ id: 'no', label: 'Annulla' }, { id: 'ok', label: 'Continua', primary: true }]);
+      if (c !== 'ok') return;
+      let pick;
+      try { pick = await api('fw/ssb/pick', {}, { busyText: 'Lettura del file…' }); } catch (e) { reportError(e); return; }
+      if (!pick || !pick.path) return;
+      runExp('fw/ssb', { port: sel.value });
+    };
+    $('[data-cxbtn]', el).onclick = async () => {
+      if (running) return;
+      try { const r = await api('fw/fullcopy/export', {}); if (r && r.to) toast('Esportato: ' + r.to); } catch (e) { reportError(e); }
+    };
     $('[data-frbtn]', el).onclick = async () => {
       if (running || !sel.value) return;
       let pick;
@@ -905,13 +952,16 @@ const Firmware = {
     };
     $('[data-fpbtn]', el).onclick = async () => {
       if (running || !sel.value || !(fw && fw.ffwParts)) return;
-      const c = await chooseDlg(FLS.dlgParts,
-        `Stai per scrivere nella memoria esterna della Radtel RT-950 Pro collegata a ${sel.value} le ${fw.ffwParts} parti del file di aggiornamento di Ferrite (testi, logo, caratteri).\n` +
-        'Prima carica il firmware di Ferrite con «Avvia aggiornamento» e aspetta che la radio sia ripartita con Ferrite: il programma la aspetta fino a 45 secondi.\n' +
+      const hir = fw.flavor === 'hiram';
+      const c = await chooseDlg(FX('dlgParts', hir),
+        (hir ? `Stai per scrivere nella memoria esterna della Radtel RT-950 Pro collegata a ${sel.value} le ${fw.ffwParts} parti del file di aggiornamento di Hiram (testi, logo, caratteri).\n` +
+        'Prima carica il firmware di Hiram con «Avvia aggiornamento» e aspetta che la radio sia ripartita con Hiram: il programma la aspetta fino a 45 secondi.\n'
+        : `Stai per scrivere nella memoria esterna della Radtel RT-950 Pro collegata a ${sel.value} le ${fw.ffwParts} parti del file di aggiornamento di Ferrite (testi, logo, caratteri).\n` +
+        'Prima carica il firmware di Ferrite con «Avvia aggiornamento» e aspetta che la radio sia ripartita con Ferrite: il programma la aspetta fino a 45 secondi.\n') +
         'Si scrivono solo le zone previste per le parti, mai la taratura; ogni parte viene riletta e confrontata. Durante la scrittura non spegnere e non scollegare.',
         [{ id: 'no', label: 'Annulla', primary: true }, { id: 'ok', label: 'Continua' }]);
       if (c !== 'ok') return;
-      const typed = await promptDlg(FLS.dlgParts, 'Per confermare scrivi FERRITE', '');
+      const typed = await promptDlg(FX('dlgParts', hir), 'Per confermare scrivi ' + (hir ? 'HIRAM' : 'FERRITE'), '');
       if (typed == null) return;
       runExp('fw/ferrite/parts', { port: sel.value, typed });
     };

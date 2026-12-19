@@ -45,7 +45,7 @@ func TestFerriteSettings451(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(img) != ferImgFull || !bytes.Equal(ferGetSettings(img), e.set) {
+	if len(img) != ferImgZ || !bytes.Equal(ferGetSettings(img), e.set) {
 		t.Fatal("record delle impostazioni non letto")
 	}
 	tb := settingsFor(m.ID, img)

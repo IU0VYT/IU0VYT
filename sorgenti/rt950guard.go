@@ -39,6 +39,8 @@ import (
 	"fmt"
 	"net/http"
 	"os"
+	"path/filepath"
+	"strings"
 	"time"
 )
 
@@ -239,4 +241,43 @@ func rt950PadStockTo(raw []byte, end int) ([]byte, error) {
 	copy(out, raw)
 	rt950BtfXor(out, rt950KeyExpand(raw[rt950BtfKeyAt:rt950BtfKeyAt+16]), len(raw)-rt950BtfBlock, len(raw))
 	return out, nil
+}
+
+// apiFwCopyExport (4.66, richiesta di Daniele dopo le prove con la 4.65): un
+// secondo esemplare della copia intera controllata, in una cartella scelta
+// dall'utente (chiavetta, disco esterno…). La copia nella cartella delle copie
+// resta dov'è ed è sempre quella che il programma usa per i passaggi fra
+// firmware; l'esemplare esportato viene riletto e confrontato.
+func (a *App) apiFwCopyExport(r *http.Request) (interface{}, error) {
+	st := a.store.Get()
+	c := st.RT950Copy
+	if c == nil || c.Path == "" {
+		return nil, errors.New("fai prima la copia intera della memoria")
+	}
+	img, err := os.ReadFile(c.Path)
+	if err != nil {
+		return nil, fmt.Errorf("impossibile leggere il file: %v", err)
+	}
+	if sum := sha256.Sum256(img); hex.EncodeToString(sum[:]) != c.SHA {
+		return nil, errors.New("il file della copia intera è cambiato dopo il controllo")
+	}
+	suggest := filepath.Base(c.Path)
+	if st.LastDir != "" {
+		suggest = filepath.Join(st.LastDir, suggest)
+	}
+	dst, err := a.dialog(true, "Esporta la copia di sicurezza", "Copia intera della RT-950 Pro (*.950spi, *.bin)|*.950spi;*.bin|Tutti i file|*.*",
+		suggest, strings.TrimPrefix(filepath.Ext(c.Path), "."))
+	if err != nil {
+		return nil, err
+	}
+	if same, _ := filepath.Abs(dst); same == c.Path || backupInside(a.backupDir(), dst) {
+		return nil, errors.New("scegli una cartella diversa da quella delle copie di sicurezza")
+	}
+	if err := os.WriteFile(dst, img, 0o644); err != nil {
+		return nil, fmt.Errorf("impossibile salvare il file: %v", err)
+	}
+	if back, err := os.ReadFile(dst); err != nil || !bytes.Equal(back, img) {
+		return nil, errors.New("il file esportato non è uguale all'originale: riprova in un'altra cartella")
+	}
+	return map[string]interface{}{"to": dst, "bytes": len(img)}, nil
 }

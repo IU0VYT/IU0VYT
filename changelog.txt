@@ -3,6 +3,23 @@ IU0VYT FLASH - REGISTRO DELLE MODIFICHE
 Copyright (C) 2026 Daniele "IU0VYT" Bonifazi - GNU GPL v3 o successiva
 
 
+4.66.0 (18/12/2026)
+-------------------
+- Ferrite e Hiram: le zone: colonna «Zona» nella tabella dei canali,
+  finestra «Nomi delle zone» che aggiunge, rinomina e toglie le zone,
+  pulsante «Assegna alla zona…» per più canali insieme; le zone si leggono e
+  si scrivono con i canali. Corregge il canale scritto dal programma che sul
+  display della radio non compariva finché non gli si dava una zona (provato
+  sulla RT-950 Pro con Hiram)
+- Ferrite e Hiram: modulo SSB: pulsante «Installa il modulo SSB…» nella
+  finestra del firmware: il programma lo prende dal tuo file .BTF originale
+  di Radtel e lo consegna alla radio accesa, che lo controlla e lo conserva;
+  senza il modulo la radio riceve solo in AM e FM
+- Finestra del firmware della RT-950 Pro: con Hiram pulsanti, avvisi e
+  parola di conferma nominano Hiram e non Ferrite; pulsante nuovo per
+  salvare la copia intera della memoria anche in un'altra cartella
+- Galleria: 816 modelli di 64 marche (766 con canali, 680 con impostazioni).
+
 4.65.0 (17/12/2026)
 -------------------
 - Radtel RT-950 Pro con il firmware Hiram: scheda nuova «RT-950 Pro

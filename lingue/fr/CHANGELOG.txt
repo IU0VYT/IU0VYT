@@ -7,6 +7,24 @@ complet des versions précédentes (1.0 - 4.12) se trouve dans l'original italie
 CHANGELOG.txt, dans le dossier principal du paquet ; les principales nouveautés de
 chaque version sont aussi résumées dans LISEZMOI.txt.
 
+4.66.0 (18/12/2026)
+-------------------
+- Ferrite et Hiram : les zones : colonne « Zone » dans le tableau des canaux,
+  fenêtre « Noms des zones » qui ajoute, renomme et retire les zones, bouton «
+  Affecter à la zone… » pour plusieurs canaux à la fois ; les zones se lisent et
+  s'écrivent avec les canaux. Corrige le canal écrit par le programme qui
+  n'apparaissait pas sur l'écran de la radio tant qu'on ne lui donnait pas une
+  zone (testé sur la RT-950 Pro avec Hiram)
+- Ferrite et Hiram : module SSB : bouton « Installer le module SSB… » dans la
+  fenêtre du firmware : le programme le prend dans votre fichier .BTF d'origine de
+  Radtel et le remet à la radio allumée, qui le vérifie et le conserve ; sans le
+  module la radio ne reçoit qu'en AM et FM
+- Fenêtre du firmware de la RT-950 Pro : avec Hiram, les boutons, les
+  avertissements et le mot de confirmation nomment Hiram et non Ferrite ; nouveau
+  bouton pour enregistrer aussi la copie intégrale de la mémoire dans un autre
+  dossier
+- Galerie : 816 modèles de 64 marques (766 avec canaux, 680 avec réglages).
+
 4.65.0 (17/12/2026)
 -------------------
 - Radtel RT-950 Pro avec le firmware Hiram : nouvelle fiche « RT-950 Pro (firmware

@@ -678,6 +678,11 @@ type genDef struct {
 	DivideZon string `json:"divideZones,omitempty"`
 	// ZoneNames (4.11): le zone hanno un nome modificabile (vedi zonenames.go)
 	ZoneNames bool `json:"zoneNames,omitempty"`
+	// ChanZones (4.66): la zona è un dato del canale (Ferrite, Hiram): quante zone
+	// al massimo e quanti canali per zona; l'elenco delle zone si allunga e si
+	// accorcia dalla finestra dei nomi
+	ChanZones int `json:"chanZones,omitempty"`
+	ZoneCap   int `json:"zoneCap,omitempty"`
 }
 
 // genDivides (4.3): radio con le zone che hanno la scelta «tutti i canali in un
@@ -722,6 +727,9 @@ func (m *genModel) def() genDef {
 	}
 	if _, ok := m.Fam.(zoneNamer); ok || m.ZoneNames != nil {
 		d.ZoneNames = true
+	}
+	if cz, ok := m.Fam.(interface{ chanZones(*genModel) (int, int) }); ok {
+		d.ChanZones, d.ZoneCap = cz.chanZones(m)
 	}
 	if dv, ok := genDivides[m.ID]; ok && d.Settings {
 		d.Divide, d.DivideZon, d.DivideAll = dv[0], dv[1], dv[2]

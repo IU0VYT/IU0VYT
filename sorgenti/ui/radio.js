@@ -31,6 +31,7 @@ function genRadioDef(g, fw) {
     conn: g.conn || '', settings: !!g.settings,
     divide: g.divide || '', divideAll: g.divideAll || '', divideZones: g.divideZones || '',
     zoneNames: !!g.zoneNames,
+    chanZones: g.chanZones || 0, zoneCap: g.zoneCap || 0, // 4.66: la zona è un dato del canale (Ferrite, Hiram)
   };
 }
 
@@ -136,6 +137,7 @@ class RadioView {
         ${FW_EXT[d.fw] ? `<button class="btn" data-a="firmware" title="Aggiorna il firmware della radio (file ${FW_EXT[d.fw]}, anche dentro archivi .zip o .rar, dal PC o da Internet)">⬆ Aggiorna firmware…</button>` : ''}
         ${d.settings ? '<button class="btn" data-a="settings" title="Impostazioni della radio (menu, display, VOX, DTMF…), con la descrizione di ogni voce">⚙ Impostazioni…</button>' : ''}
         ${d.zoneNames ? '<button class="btn" data-a="zonenames" title="Dà un nome a ogni zona al posto di «Zona 1», «Zona 2»…, come il programma del costruttore">✎ Nomi delle zone…</button>' : ''}
+        ${d.chanZones ? '<button class="btn" data-a="chanzone">Assegna alla zona…</button>' : ''}
         ${this.kind === 'baj' ? `<label class="note" style="white-space:nowrap" title="Il programma Bajeton BT-11_CPS v1.0.9 salva i file .dat in un formato diverso dalla v1.0.8 e le due versioni non aprono i file dell'altra. Scegli la versione installata sul tuo PC: il file aperto viene convertito (canali e impostazioni restano gli stessi) e i nuovi file e le letture dalla radio useranno questo formato.">File per BT-11_CPS
           <select data-datver><option value="1.0.8">v1.0.8</option><option value="1.0.9">v1.0.9</option></select></label>
           <label class="note" data-dividebox style="white-space:nowrap;display:none" title="Come nel programma BT-11_CPS v1.0.9 (Channel Divide): canali divisi in 15 zone da 64 oppure tutti i 960 canali in un unico elenco. Cambia anche il modo in cui la radio mostra i canali.">Canali
@@ -271,7 +273,52 @@ class RadioView {
       edit: { type: 'select', options: [{ value: '0', label: 'Larga' }, { value: '1', label: 'Stretta' }], value: r => r.ch && r.ch.narrow ? '1' : '0' } });
     if (d.hasScan) cols.push({ key: 'scan', title: 'Scan', width: 52, text: r => r.ch ? (r.ch.scan ? 'Sì' : 'No') : '',
       edit: { type: 'select', options: [{ value: '1', label: 'Sì' }, { value: '0', label: 'No' }], value: r => r.ch && r.ch.scan ? '1' : '0' } });
+    // 4.66: zona del canale (Ferrite, Hiram): sul display la radio mostra i canali per zona
+    if (d.chanZones) cols.push({ key: 'czone', title: 'Zona', width: 150, text: r => r.ch ? this.chanZoneText(r.ch.zone) : '',
+      tip: 'Zona del canale: sul display la radio mostra i canali per zona',
+      edit: { type: 'select', options: () => this.chanZoneOptions(), value: r => r.ch && r.ch.zone ? String(r.ch.zone) : '0' } });
     return cols;
+  }
+
+  // 4.66: zona del canale (0 = nessuna); senza i nomi letti dalla radio resta il numero
+  chanZoneText(z) { return !z ? '' : this.zoneNames && this.zoneNames[z - 1] ? z + ' · ' + this.zoneNames[z - 1] : 'Zona ' + z; }
+  chanZoneOptions() {
+    const out = [{ value: '0', label: '—' }];
+    (this.zoneNames || []).forEach((n, z) => out.push({ value: String(z + 1), label: (z + 1) + ' · ' + n }));
+    return out;
+  }
+
+  // 4.66: i canali scelti passano tutti nella stessa zona (o in nessuna)
+  async assignChanZone() {
+    if (!this.loaded) { toast('Leggi prima la radio o apri un suo file.'); return; }
+    if (this.grid.editing) await this.grid.commitEdit();
+    const cs = this.checkedSlots(), picked = cs.length ? cs : this.selected().filter(i => this.chans[i]);
+    if (!picked.length) { toast('Seleziona prima i canali da spostare.'); return; }
+    const r = await api('radio/zonenames', { kind: this.kind });
+    if (!r.available) { await alertDlg('Nomi delle zone', r.reason); return; }
+    this.zoneNames = r.names;
+    if (!r.names.length) { toast('Crea prima una zona con «✎ Nomi delle zone…».', true); return; }
+    const opts = this.chanZoneOptions().map(o => `<option value="${o.value}">${esc(o.label)}</option>`).join('');
+    const m = openModal(`<div class="dialog"><header>Assegna alla zona…</header><div class="body">
+      <div class="row"><label class="l">Zona</label><select data-cz style="flex:1" class="notr">${opts}</select></div></div>
+      <footer><button class="btn" data-no>Annulla</button><button class="btn primary" data-ok>Applica</button></footer></div>`);
+    $('[data-cz]', m.el).value = '1';
+    m.el.querySelector('[data-no]').onclick = () => m.close();
+    m.el.querySelector('[data-ok]').onclick = () => {
+      const z = +$('[data-cz]', m.el).value;
+      const inZone = this.chans.filter((c, i) => c && c.zone === z && !picked.includes(i)).length;
+      if (z && this.def.zoneCap && inZone + picked.length > this.def.zoneCap) { toast(`Nella zona ${z} ci sono solo ${this.def.zoneCap - inZone} posizioni libere.`, true); return; }
+      m.close();
+      this.snapshot();
+      picked.forEach(i => {
+        const old = this.chans[i], ch = Object.assign({}, old);
+        if (z) ch.zone = z; else delete ch.zone;
+        if (this.chk.has(old)) this.chk.add(ch);
+        this.chans[i] = ch;
+      });
+      this.changed();
+      if (z) toast(`Spostati ${picked.length} canali nella zona ${z}.`);
+    };
   }
 
   posText(i) {
@@ -384,7 +431,7 @@ class RadioView {
         if (r.available) this.zoneNames = r.names;
       } catch (e) { /* restano «Zona 1», «Zona 2»… */ }
     }
-    if (had || this.zoneNames) { this.renderZones(); this.renderStatus(); }
+    if (had || this.zoneNames) { this.renderZones(); this.renderStatus(); if (this.baseDef.chanZones && this.grid) this.grid.render(true); }
   }
 
   // 4.11: «Modifica in blocco»: le voci scelte cambiano in tutti i canali spuntati
@@ -469,28 +516,36 @@ class RadioView {
     const r = await api('radio/zonenames', { kind: this.kind });
     if (!r.available) { await alertDlg('Nomi delle zone', r.reason); return; }
     const d = this.baseDef;
-    const rows = r.names.map((v, z) => {
-      const used = d.zones && d.perZone ? ` <span class="note">(${plural(this.usedIn(z * d.perZone, (z + 1) * d.perZone), 'canale', 'canali')})</span>` : '';
+    const usedOf = z => d.chanZones ? this.chans.filter(c => c && c.zone === z + 1).length : d.zones && d.perZone ? this.usedIn(z * d.perZone, (z + 1) * d.perZone) : -1;
+    const row = (v, z) => {
+      const n = usedOf(z), used = n >= 0 ? ` <span class="note">(${plural(n, 'canale', 'canali')})</span>` : '';
       return `<div class="row"><label class="l">Zona ${z + 1}${used}</label><input type="text" data-zn="${z}" maxlength="${r.max}" value="${esc(v)}"
         placeholder="${r.required ? '' : 'nessun nome'}" style="flex:1" spellcheck="false"></div>`;
-    }).join('');
+    };
     const note = (r.gb ? `Fino a ${r.max} caratteri: lettere senza accenti, cifre, simboli e caratteri cinesi (un carattere cinese conta come 2).`
       : `Fino a ${r.max} caratteri: lettere senza accenti, cifre e simboli.`) +
       (r.required ? ' Ogni zona deve avere un nome.' : ' Una zona senza nome resta come la mostra la radio.');
+    // 4.66: elenco che si allunga e si accorcia (Ferrite, Hiram)
+    const resize = r.resize ? `<div style="margin-top:8px"><button class="btn" data-zadd>＋ Aggiungi una zona</button> <button class="btn" data-zdel>− Togli l'ultima zona</button></div>
+      <p class="note">Una zona tolta lascia i suoi canali senza zona.</p>` : '';
     const m = openModal(`<div class="dialog mid"><header>Nomi delle zone — ${esc(this.def.name)}</header><div class="body">
-      <p class="note">${esc(note)}</p><div class="zonenames" style="max-height:60vh;overflow:auto">${rows}</div>
+      <p class="note">${esc(note)}</p><div class="zonenames" style="max-height:60vh;overflow:auto">${r.names.map(row).join('')}</div>${resize}
       <p class="note">I nomi si scrivono nella radio con «📻 Scrivi nella radio…», insieme ai canali, e si salvano nel file.</p></div>
       <footer><button class="btn" data-no>Annulla</button><button class="btn primary" data-ok>Applica</button></footer></div>`);
-    const inputs = $$('[data-zn]', m.el);
+    let inputs = $$('[data-zn]', m.el);
     if (focus >= 0 && inputs[focus]) setTimeout(() => { inputs[focus].focus(); inputs[focus].select(); }, 40);
     m.el.querySelector('[data-no]').onclick = () => m.close();
     const apply = async () => {
       const names = inputs.map(i => i.value.trim());
-      if (names.every((n, z) => n === r.names[z])) { m.close(); return; }
+      if (names.length === r.names.length && names.every((n, z) => n === r.names[z])) { m.close(); return; }
       try {
         const res = await api('radio/zonenames', { kind: this.kind, set: true, names }, { busyText: 'Applicazione…' });
         m.close();
         this.zoneNames = res.names;
+        // 4.66: i canali delle zone tolte restano senza zona, come nella memoria
+        if (d.chanZones) this.chans.forEach((c, i) => {
+          if (c && c.zone > res.names.length) { const ch = Object.assign({}, c); delete ch.zone; if (this.chk.has(c)) this.chk.add(ch); this.chans[i] = ch; }
+        });
         this.dirty = true;
         App.onDirty();
         this.render();
@@ -498,8 +553,24 @@ class RadioView {
         toast('Nomi delle zone applicati alla memoria della radio: salva il file o scrivi nella radio per conservarli.');
       } catch (e) { reportError(e); }
     };
+    const onEnter = i => i.addEventListener('keydown', e => { if (e.key === 'Enter') apply(); });
+    if (r.resize) {
+      const box = $('.zonenames', m.el);
+      const relist = (names, focusLast) => {
+        box.innerHTML = names.map(row).join('');
+        inputs = $$('[data-zn]', m.el);
+        inputs.forEach(onEnter);
+        if (focusLast && inputs.length) { inputs[inputs.length - 1].focus(); box.scrollTop = box.scrollHeight; }
+      };
+      $('[data-zadd]', m.el).onclick = () => {
+        if (inputs.length >= r.resize) return; // la radio ne tiene al massimo r.resize
+        relist(inputs.map(i => i.value).concat(['Zona ' + (inputs.length + 1)]), true);
+        inputs[inputs.length - 1].select();
+      };
+      $('[data-zdel]', m.el).onclick = () => { if (inputs.length) relist(inputs.map(i => i.value).slice(0, -1), true); };
+    }
     m.el.querySelector('[data-ok]').onclick = apply;
-    inputs.forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') apply(); }));
+    inputs.forEach(onEnter);
   }
 
   renderStatus() {
@@ -625,6 +696,7 @@ class RadioView {
         case 'firmware': return Firmware.open(this.def.fw, this.kind, (App.defaultCard(this.kind) || {}).id);
         case 'settings': return await RadioSettings.open(this);
         case 'zonenames': return await this.editZoneNames();
+        case 'chanzone': return await this.assignChanZone();
         case 'bulk': return await this.bulkEdit();
       }
     } catch (e) { reportError(e); }
@@ -1010,6 +1082,7 @@ class RadioView {
         break;
       case 'narrow': if (!ch) return null; ch.narrow = val === '1'; break;
       case 'scan': if (!ch) return null; ch.scan = val === '1'; break;
+      case 'czone': if (!ch) return null; if (+val) ch.zone = +val; else delete ch.zone; break;
       default: return null;
     }
     if (JSON.stringify(ch) === JSON.stringify(old)) return null;

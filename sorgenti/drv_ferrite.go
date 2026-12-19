@@ -17,7 +17,8 @@ package main
 //
 // Il programma non tocca mai la memoria della radio: chiede i canali (USED,
 // READ_MANY) e li consegna alla radio (BEGIN, WRITE_MANY, DELETE, END), che li
-// controlla e li salva lei. Taratura, impostazioni e zone non si scrivono.
+// controlla e li salva lei. La taratura non si scrive (4.66: le zone sì, vedi
+// ferrite_zone.go).
 //
 // L'immagine è del programma (la radio non ne ha una): intestazione di 32 byte e
 // 4000 posizioni da 42 byte (un byte «occupato» e il record di 41 byte come lo dà
@@ -86,7 +87,8 @@ func init() {
 		Bands:  []band{{nicfwMinHz, nicfwMaxHz}}, Narrow: true, NoChirp: true, DCS: dtcsCodes, Baud: 115200, Fam: ferFam{},
 		Notes: "Radtel RT-950 Pro con il firmware Ferrite: 4000 canali con nomi fino a 16 caratteri. Cavo di programmazione della radio, " +
 			"115200 baud, radio accesa. Prima leggi la radio e conserva la copia. " +
-			"Il programma consegna i canali alla radio, che li controlla e li salva lei: taratura e zone non vengono mai scritte; " +
+			"Il programma consegna canali e zone alla radio, che li controlla e li salva lei: la taratura non viene mai scritta; " +
+			"ogni canale può stare in una zona (colonna «Zona»; le zone si creano con «✎ Nomi delle zone»); " +
 			"le impostazioni si leggono e, se le cambi, le controlla e le applica la radio; " +
 			"prima di scrivere il programma rilegge la radio e manda solo i canali cambiati. "})
 	// 4.65: scheda propria per i firmware derivati da Ferrite (Hiram). Stesso
@@ -99,7 +101,8 @@ func init() {
 		Bands:  []band{{nicfwMinHz, nicfwMaxHz}}, Narrow: true, NoChirp: true, DCS: dtcsCodes, Baud: 115200, Fam: ferFam{},
 		Notes: "Radtel RT-950 Pro con il firmware Hiram: 4000 canali con nomi fino a 16 caratteri. Cavo di programmazione della radio, " +
 			"115200 baud, radio accesa. Prima leggi la radio e conserva la copia. " +
-			"Il programma consegna i canali alla radio, che li controlla e li salva lei: taratura e zone non vengono mai scritte; " +
+			"Il programma consegna canali e zone alla radio, che li controlla e li salva lei: la taratura non viene mai scritta; " +
+			"ogni canale può stare in una zona (colonna «Zona»; le zone si creano con «✎ Nomi delle zone»); " +
 			"le impostazioni si leggono e, se le cambi, le controlla e le applica la radio; " +
 			"prima di scrivere il programma rilegge la radio e manda solo i canali cambiati. "})
 }
@@ -148,9 +151,10 @@ func (ferFam) imgSize(m *genModel) int { return ferImgFull }
 func (ferFam) fitBySet()               {}
 
 func ferBlank() []byte {
-	img := make([]byte, ferImgFull)
+	img := make([]byte, ferImgZ)
 	copy(img, ferImgMagic)
 	img[16], img[17] = ferProto, ferChanLen
+	ferPutZones(img, nil) // 4.66: zone «non lette» finché non si legge la radio
 	return img
 }
 
@@ -165,7 +169,8 @@ func ferBlankFor(m *genModel) []byte {
 
 func (ferFam) Match(m *genModel, img []byte) bool {
 	// le copie salvate con la 4.49 e la 4.50 (senza le impostazioni in coda) si aprono ancora
-	if !(len(img) == ferImgSize || len(img) == ferImgFull) || !bytes.HasPrefix(img, []byte(ferImgMagic)) || img[17] != ferChanLen {
+	// (4.66: in coda anche le zone; le copie senza zone si aprono ancora)
+	if !(len(img) == ferImgSize || len(img) == ferImgFull || len(img) == ferImgZ) || !bytes.HasPrefix(img, []byte(ferImgMagic)) || img[17] != ferChanLen {
 		return false
 	}
 	// 4.65: un'immagine letta da un firmware derivato è della scheda Hiram, le
@@ -206,6 +211,12 @@ func (f ferFam) Get(m *genModel, img []byte, i int) *Chan {
 		c.TxOff, c.Tx = true, c.Rx
 	}
 	c.RxTone, c.TxTone = nicfwToneStr(fc.RxTone), nicfwToneStr(fc.TxTone)
+	// 4.66: la zona del canale (0 = nessuna). Una zona che non esiste più (la
+	// radio può lasciarne il numero in un canale) vale «nessuna»
+	c.Zone = fc.Zone
+	if zn, known := ferZoneCount(img); known && c.Zone > zn {
+		c.Zone = 0
+	}
 	return c
 }
 
@@ -243,8 +254,17 @@ func (f ferFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 		// canale nuovo: nessuna zona, passo e squelch come nell'esempio della documentazione
 		fc = &ferChan{}
 		fc.raw[35], fc.raw[36] = ferNewStep, ferNewSquelch
+		fc.raw[2], fc.raw[3] = 0xFF, 0xFF
 	}
 	fc.Num, fc.RxHz, fc.Name = i+1, c.Rx, m.cleanName(c.Name)
+	// 4.66: la zona si cambia solo se l'immagine ha le zone lette dalla radio;
+	// altrimenti il canale tiene quella che ha (uno nuovo resta senza)
+	if zn, known := ferZoneCount(img); known {
+		if c.Zone < 0 || c.Zone > zn {
+			return fmt.Errorf("canale %d: la zona %d non esiste nella radio", i+1, c.Zone)
+		}
+		fc.Zone = c.Zone
+	}
 	fc.RxTone, fc.TxTone = rt, tt
 	if c.Power < 0 || c.Power > 2 {
 		return fmt.Errorf("canale %d: valori che la radio non accetta", i+1)
@@ -283,7 +303,7 @@ func (f ferFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 // ferDerivedAt: byte dell'intestazione dell'immagine, 1 = letta da un firmware derivato
 const ferDerivedAt = 18
 
-func ferDerived(img []byte) bool { return len(img) == ferImgFull && img[ferDerivedAt] == 1 }
+func ferDerived(img []byte) bool { return len(img) >= ferImgFull && img[ferDerivedAt] == 1 }
 
 // ---------------------------------------------------------------- collegamento
 
@@ -536,6 +556,22 @@ func (f ferFam) Download(ctx context.Context, m *genModel, port string, prog Pro
 		return nil, "", err
 	}
 	ferPutSettings(img, rec)
+	// 4.66: le zone (nome e scelte di ognuna)
+	zones, err := s.readZones()
+	if err != nil {
+		return nil, "", err
+	}
+	ferPutZones(img, zones)
+	if zones != nil {
+		// un canale può nominare una zona che non esiste più: vale «nessuna zona»
+		for i := 0; i < ferMaxChan; i++ {
+			if sl := f.slot(img, i); sl[0] == 1 {
+				if zn := binary.LittleEndian.Uint16(sl[1+2:]); zn != ferNoZone && int(zn) >= len(zones) {
+					binary.LittleEndian.PutUint16(sl[1+2:], ferNoZone)
+				}
+			}
+		}
+	}
 	prog(1, 1, "Lettura completata")
 	// 4.63: un firmware derivato (non ufficiale) resta segnato nell'immagine
 	if s.unofficial {
@@ -561,6 +597,39 @@ func (f ferFam) Upload(ctx context.Context, m *genModel, port string, img []byte
 	now, err := s.readAll(prog, "Lettura della radio prima della scrittura…")
 	if err != nil {
 		return "", err
+	}
+	// 4.66: zone. Con le zone lette dalla radio nell'immagine, quelle cambiate o
+	// nuove si scrivono PRIMA dei canali (in ordine: una zona nuova si aggiunge
+	// solo in coda) e quelle tolte si cancellano DOPO, dall'ultima; senza, le zone
+	// della radio restano come sono e i canali devono nominare zone che esistono
+	have, err := s.readZones()
+	if err != nil {
+		return "", err
+	}
+	var zput, zdel []int
+	if zn, known := ferZoneCount(img); known && have != nil {
+		for z := 0; z < zn; z++ {
+			if !ferZoneNameOK(ferZoneNameOf(ferZoneRec(img, z))) {
+				return "", fmt.Errorf("zona %d: il nome deve avere da 1 a %d caratteri (lettere senza accenti, cifre e simboli)", z+1, ferZoneName)
+			}
+			if z >= len(have) || !bytes.Equal(have[z], ferZoneRec(img, z)) {
+				zput = append(zput, z)
+			}
+		}
+		for z := len(have) - 1; z >= zn; z-- {
+			zdel = append(zdel, z)
+		}
+		if err := ferZoneCheck(f, img, zn); err != nil {
+			return "", err
+		}
+	} else {
+		limit := ferZoneMax // un firmware che non dà le zone: le controlla la radio
+		if have != nil {
+			limit = len(have)
+		}
+		if err := ferZoneCheck(f, img, limit); err != nil {
+			return "", err
+		}
 	}
 	var put, del []int
 	for i := 0; i < ferMaxChan; i++ {
@@ -592,7 +661,7 @@ func (f ferFam) Upload(ctx context.Context, m *genModel, port string, img []byte
 			}
 		}
 	}
-	total := len(put) + len(del)
+	total := len(put) + len(del) + len(zput) + len(zdel)
 	if total == 0 {
 		prog(1, 1, "Scrittura completata")
 		return note, nil
@@ -602,6 +671,13 @@ func (f ferFam) Upload(ctx context.Context, m *genModel, port string, img []byte
 	}
 	done := 0
 	work := func() error {
+		for _, z := range zput {
+			if err := s.writeZone(z, ferZoneRec(img, z)); err != nil {
+				return err
+			}
+			done++
+			prog(done, total, "Scrittura…")
+		}
 		for len(put) > 0 {
 			n := min(len(put), ferPerFrame)
 			pl := []byte{ferWhatChan}
@@ -622,6 +698,13 @@ func (f ferFam) Upload(ctx context.Context, m *genModel, port string, img []byte
 		}
 		for _, i := range del {
 			if _, err := s.cmd(ferDelete, []byte{ferWhatChan, byte(i), byte(i >> 8)}); err != nil {
+				return err
+			}
+			done++
+			prog(done, total, "Scrittura…")
+		}
+		for _, z := range zdel {
+			if _, err := s.cmd(ferDelete, []byte{ferWhatZone, byte(z), byte(z >> 8)}); err != nil {
 				return err
 			}
 			done++
@@ -655,7 +738,7 @@ const (
 
 // ferGetSettings: record delle impostazioni conservato nell'immagine (nil = non letto)
 func ferGetSettings(img []byte) []byte {
-	if len(img) != ferImgFull {
+	if len(img) < ferImgFull {
 		return nil
 	}
 	n := int(img[ferSetLenAt]) | int(img[ferSetLenAt+1])<<8
@@ -666,7 +749,7 @@ func ferGetSettings(img []byte) []byte {
 }
 
 func ferPutSettings(img, rec []byte) {
-	if len(img) != ferImgFull || len(rec) > ferSetMax {
+	if len(img) < ferImgFull || len(rec) > ferSetMax {
 		return
 	}
 	img[ferSetLenAt], img[ferSetLenAt+1] = byte(len(rec)), byte(len(rec)>>8)

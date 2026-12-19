@@ -37,6 +37,8 @@ func ferTestRadio(t *testing.T) (*genModel, *ferEmu, []byte) {
 			t.Fatal(err)
 		}
 	}
+	// 4.66: il canale dell'esempio sta nella prima zona, che quindi esiste
+	ferPutZones(radio, [][]byte{ferZoneNew("Zona 1")})
 	return m, f.emu(m, radio).(*ferEmu), radio
 }
 
@@ -73,7 +75,7 @@ func TestFerriteClone449(t *testing.T) {
 	}
 	// un canale cambiato, sette nuovi (due pacchetti), due cancellati
 	want := []*Chan{
-		{Rx: 145600000, Tx: 145000000, TxTone: "88.5", Name: "R0 Monte", Scan: true},
+		{Rx: 145600000, Tx: 145000000, TxTone: "88.5", Name: "R0 Monte", Scan: true, Zone: 1}, // 4.66: la zona è un dato del canale
 		{Rx: 433500000, Tx: 433500000, TxTone: "D754I", RxTone: "D023N", Name: "DCS", Narrow: true, Power: 2},
 		{Rx: 446006250, Tx: 446006250, RxTone: "123.0", Name: "PMR 1", Power: 1, Scan: true, TxOff: true},
 	}

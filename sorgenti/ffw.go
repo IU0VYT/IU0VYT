@@ -336,11 +336,21 @@ func ffwDescribe(info *fwInfo, f *ffwFile) {
 	} else {
 		add("ok", "File di aggiornamento di Ferrite controllato per intero: firma dell'autore valida, impronte SHA-256 di tutti i file uguali a quelle del manifesto")
 	}
-	add("warn", "Ferrite non è il firmware di Radtel: al primo avvio cancella canali e impostazioni del firmware di Radtel (la taratura di fabbrica resta). Prima di caricarlo fai la «Copia intera della memoria (4 MiB)» da questa finestra: senza quella copia non si torna al firmware di Radtel")
-	add("warn", "Solo per la Radtel RT-950 Pro: l'autore non lo ha fatto per la Bajeton BJ-9000 né per la RT-950 senza «Pro»")
-	if len(f.Parts) > 0 {
-		// 4.62: dopo le prove dal vero del 15/12/2026 le parti e il ritorno da Ferrite si fanno da questa finestra
-		add("warn", "Il firmware si carica con «Avvia aggiornamento»; le %d parti della memoria esterna (testi, logo, caratteri) si scrivono dopo, quando Ferrite è partito, con il pulsante «Ferrite: scrivi le parti del file .ffw…» del passo 2. Senza le parti Ferrite funziona con i testi di riserva", len(f.Parts))
+	// 4.66: con un file di Hiram gli avvisi nominano Hiram (prove di Daniele con la 4.65, passo A6)
+	if f.Unsigned {
+		add("warn", "Hiram non è il firmware di Radtel: al primo avvio cancella canali e impostazioni del firmware di Radtel (la taratura di fabbrica resta). Prima di caricarlo fai la «Copia intera della memoria (4 MiB)» da questa finestra: senza quella copia non si torna al firmware di Radtel")
+		add("warn", "Solo per la Radtel RT-950 Pro: l'autore non lo ha fatto per la Bajeton BJ-9000 né per la RT-950 senza «Pro»")
+		if len(f.Parts) > 0 {
+			// 4.62: dopo le prove dal vero del 15/12/2026 le parti e il ritorno da Hiram si fanno da questa finestra
+			add("warn", "Il firmware si carica con «Avvia aggiornamento»; le %d parti della memoria esterna (testi, logo, caratteri) si scrivono dopo, quando Hiram è partito, con il pulsante «Hiram: scrivi le parti del file .ffw…» del passo 2. Senza le parti Hiram funziona con i testi di riserva", len(f.Parts))
+		}
+	} else {
+		add("warn", "Ferrite non è il firmware di Radtel: al primo avvio cancella canali e impostazioni del firmware di Radtel (la taratura di fabbrica resta). Prima di caricarlo fai la «Copia intera della memoria (4 MiB)» da questa finestra: senza quella copia non si torna al firmware di Radtel")
+		add("warn", "Solo per la Radtel RT-950 Pro: l'autore non lo ha fatto per la Bajeton BJ-9000 né per la RT-950 senza «Pro»")
+		if len(f.Parts) > 0 {
+			// 4.62: dopo le prove dal vero del 15/12/2026 le parti e il ritorno da Ferrite si fanno da questa finestra
+			add("warn", "Il firmware si carica con «Avvia aggiornamento»; le %d parti della memoria esterna (testi, logo, caratteri) si scrivono dopo, quando Ferrite è partito, con il pulsante «Ferrite: scrivi le parti del file .ffw…» del passo 2. Senza le parti Ferrite funziona con i testi di riserva", len(f.Parts))
+		}
 	}
 	info.FfwParts = len(f.Parts)
 	info.Warnings, info.Typed = true, true

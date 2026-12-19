@@ -158,6 +158,9 @@ func (a *App) genSave(kind string, chs []*Chan, saveAs bool, path string) (inter
 func genAdapt(c *Chan, m *genModel, label string, rep *Report) *Chan {
 	n := *c
 	if _, ok := genUnraw(m, n.Raw); !ok {
+		if n.Raw != "" {
+			n.Zone = 0 // 4.66: anche la zona è dell'altra radio (un canale nuovo, senza dati grezzi, tiene quella scelta)
+		}
 		n.Raw = "" // i dati non interpretati appartengono a un'altra radio
 	}
 	name := m.cleanName(n.Name)

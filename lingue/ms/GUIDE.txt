@@ -1,6 +1,6 @@
 IU0VYT FLASH - SALURAN, PENGULANG DAN PERISIAN TEGAR RADIO PEMANCAR-PENERIMA
 ===========================================================================
-Versi 4.65.0 - satu fail boleh laku sahaja, tanpa pemasangan, antara muka dalam 13 bahasa.
+Versi 4.66.0 - satu fail boleh laku sahaja, tanpa pemasangan, antara muka dalam 13 bahasa.
 Pengarang: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Laman web: https://iu0vyt.github.io/IU0VYT/
 Kod sumber dan keluaran: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,20 @@ SEBARANG JAMINAN): lihat LICENSE.txt dan AUTHORS_AND_LICENSES.txt.
 Ini ialah terjemahan bahasa Melayu bagi LEGGIMI.txt (teks asal bahasa Itali ialah teks
 rujukan). Berita versi terdahulu ada dalam CHANGELOG.txt bahasa Itali dalam folder
 utama (CHANGELOG.txt di sini mengandungi entri 4.14 yang diterjemahkan).
+Baharu dalam 4.66.0:
+- Ferrite dan Hiram: zon: lajur «Zon» dalam jadual saluran, tetingkap «Nama zon»
+  yang menambah, menamakan semula dan membuang zon, butang «Tetapkan ke zon…»
+  untuk beberapa saluran sekali gus; zon dibaca dan ditulis bersama saluran.
+  Membetulkan saluran yang ditulis oleh program tetapi tidak muncul pada paparan
+  radio sehingga diberi zon (diuji pada RT-950 Pro dengan Hiram)
+- Ferrite dan Hiram: modul SSB: butang «Pasang modul SSB…» dalam tetingkap
+  perisian tegar: program mengambilnya daripada fail .BTF asal Radtel anda dan
+  menyerahkannya kepada radio yang dihidupkan, yang menyemak dan menyimpannya;
+  tanpa modul itu radio hanya menerima AM dan FM
+- Tetingkap perisian tegar RT-950 Pro: dengan Hiram, butang, amaran dan kata
+  pengesahan menyebut Hiram dan bukan Ferrite; butang baharu untuk menyimpan
+  salinan penuh memori dalam folder lain juga
+- Galeri: 816 model daripada 64 jenama (766 dengan saluran, 680 dengan tetapan).
 Baharu dalam 4.65.0:
 - Radtel RT-950 Pro dengan perisian tegar Hiram: kad baharu "RT-950 Pro
   (perisian tegar Hiram)", dikenali secara automatik, dengan saluran, tetapan

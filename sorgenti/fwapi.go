@@ -42,6 +42,7 @@ type fwSession struct {
 	// ffw (4.51): file di aggiornamento di Ferrite da cui viene il firmware scelto
 	// (controllato per intero); le sue parti servono all'installazione completa
 	ffw *ffwFile
+	ssb []byte // 4.66: modulo SSB preso dal file .BTF originale scelto dall'utente (solo in memoria)
 }
 
 type fwIdent struct {
@@ -73,8 +74,11 @@ func (a *App) fwHandlers(mux *http.ServeMux, api func(string, func(*http.Request
 	// intera e parti di Ferrite
 	api("fw/fullrestore/pick", a.apiFwRestorePick)
 	api("fw/fullcopy/pick", a.apiFwCopyPick)
+	api("fw/fullcopy/export", a.apiFwCopyExport)
 	api("fw/fullrestore", a.apiFwRestore)
 	api("fw/ferrite/parts", a.apiFwFerriteParts)
+	api("fw/ssb/pick", a.apiFwSsbPick)
+	api("fw/ssb", a.apiFwSsb)
 	api("fw/info", func(r *http.Request) (interface{}, error) {
 		return map[string]interface{}{"settings": a.store.Get(), "firmwareDir": a.fwDir(), "backupDir": a.backupDir(),
 			"rt950exp": a.rt950ExpAllowed(), "rt950copy": a.rt950CopyState()}, nil

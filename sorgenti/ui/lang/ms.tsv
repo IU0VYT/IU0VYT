@@ -6451,7 +6451,6 @@ b10f53f6	Untuk mengesahkan, taip {0}
 a252be3f	Teruskan walaupun penentukuran berbeza…
 9817af40	Anda akan menulis ke dalam memori luaran Radtel RT-950 Pro yang disambungkan ke {0} sebanyak {1} bahagian fail kemas kini Ferrite (teks, logo, fon).
 a4bf4cc6	Hanya kawasan yang dikhaskan untuk bahagian ditulis, tidak sekali-kali penentukuran; setiap bahagian dibaca semula dan dibandingkan. Semasa menulis, jangan matikan dan jangan cabut kabel.
-8a4328c3	Untuk mengesahkan, taip FERRITE
 96144bf2	fail kemas kini ditolak: {0}
 d1f034d4	fail kemas kini tidak mempunyai bahagian untuk ditulis ke dalam memori luaran
 303b2235	radio menggunakan susun atur memori ({0}, data dalam {1}) yang berbeza daripada fail: selesaikan kemas kini dengan program pengarang Ferrite
@@ -6891,7 +6890,6 @@ b8be417f	USB-SERIAL CH340 (COM17) - RT-950 Pro simulasi dengan perisian tegar se
 1df711cf	Operasi yang menulis terus ke dalam memori radio
 c137ebe5	Pemulihan salinan penuh
 8cb9c552	Ferrite: bahagian fail .ffw
-83b806e6	Radtel RT-950 Pro dengan perisian tegar Ferrite: 4000 saluran dengan nama sehingga 16 aksara. Kabel pengaturcaraan radio, 115200 baud, radio dihidupkan. Baca radio dahulu dan simpan salinannya. Program menyerahkan saluran kepada radio, yang menyemak dan menyimpannya sendiri: penentukuran dan zon tidak pernah ditulis; tetapan dibaca dan, jika anda mengubahnya, radio yang menyemak dan menggunakannya; sebelum menulis, program membaca semula radio dan menghantar hanya saluran yang berubah.
 8ef9c2c6	📤 Eksport salinan sandaran…
 cb429715	Muatkan dahulu perisian tegar Ferrite dengan «Mulakan kemas kini» dan tunggu sehingga radio bermula semula dengan Ferrite: program menunggunya sehingga 45 saat.
 c9941176	Pilih salinan sandaran untuk dieksport
@@ -6955,7 +6953,6 @@ bf24536c	Retevis RT97S
 b78858ba	Laman Hiram
 b3e40b75	perisian tegar Hiram
 39d77872	fail kemas kini .ffw Hiram yang diterbitkan oleh pengarangnya
-798ecab0	Radtel RT-950 Pro dengan perisian tegar Hiram: 4000 saluran dengan nama sehingga 16 aksara. Kabel pengaturcaraan radio, 115200 baud, radio dihidupkan. Baca radio dahulu dan simpan salinannya. Program menyerahkan saluran kepada radio, yang menyemak dan menyimpannya sendiri: penentukuran dan zon tidak pernah ditulis; tetapan dibaca dan, jika anda mengubahnya, radio yang menyemak dan menggunakannya; sebelum menulis, program membaca semula radio dan menghantar hanya saluran yang berubah.
 f7ce4dcb	15 min
 4df81eb2	45 min
 98b9f7b8	90 min
@@ -7008,9 +7005,53 @@ cd2b7f07	Kad pemilik: nama
 2d896fba	Kad pemilik: telefon
 96b679d3	Kad pemilik: e-mel
 d182133e	Teks di bawah logo semasa dihidupkan
-51e591bf	Hiram ialah perisian tegar terbitan Ferrite: dalam tetingkap ini, apa yang ditulis untuk Ferrite (salinan penuh, bahagian fail .ffw, kembali kepada perisian tegar lain) terpakai dengan cara yang sama untuk Hiram.
 7863c22f	Perisian tegar Hiram, tidak rasmi dan terbitan Ferrite (lesen PolyForm Noncommercial: kegunaan bukan komersial), dengan fungsi untuk gelombang pendek dan isyarat lemah. Belum diuji pada radio sebenar: baca sahaja dahulu. Kad ini juga terpakai untuk binaan Ferrite tidak rasmi yang lain. Dari kad ini, dengan "⬆ Kemas kini perisian tegar…", Hiram dikemas kini dengan fail .ffw miliknya atau digantikan dengan perisian tegar lain.
 71680f17	Perisian tegar Ferrite, ditulis dari awal oleh pengarangnya (sumber awam, lesen PolyForm Noncommercial: kegunaan bukan komersial): ia bukan perisian tegar Radtel dan bukan nicFW950. Dicuba pada RT-950 Pro sebenar pada Disember 2026 dengan Ferrite 0.9.12. Perisian tegar tidak rasmi terbitan Ferrite, contohnya Hiram, mempunyai kadnya sendiri, "RT-950 Pro (perisian tegar Hiram)". Program membaca dan menulis saluran serta tetapan; dari tab ini, dengan «⬆ Kemas kini perisian tegar…», Ferrite dikemas kini dengan fail .ffw pengarang atau digantikan dengan perisian tegar lain.
 bd5d621e	LSB
 0b6be30e	1200 baud
 ecac78e9	2400 baud
+c1f709fd	Buat salinan penuh memori (langkah 2) dan simpan failnya: tanpanya tiada jalan kembali dari Hiram.
+9fee6d9e	Jika radio telah menerima kemas kini perisian tegar asal daripada telefon yang belum selesai, selesaikan dahulu: jika tidak, apabila dihidupkan semula ia akan ditulis di atas Hiram.
+68673825	Apabila Hiram telah bermula, tulis bahagian fail .ffw dengan butang «Hiram: tulis bahagian fail .ffw…» pada langkah 2.
+cfa4e2ce	Tunjukkan salinan penuh yang dibuat SEBELUM memasang Hiram dengan «Guna salinan yang sudah ada…» (langkah 2).
+199c0992	Dalam salinan penuh ada kemas kini perisian tegar asal yang tertangguh: selesaikan dahulu dengan perisian tegar asal, kemudian buat semula salinan. Peralihan ke Hiram tidak akan bermula.
+03457a6c	Butang ini hanya aktif selepas anda memilih fail .ffw Hiram pada langkah 1: program mengambil bahagian yang hendak ditulis daripada fail itu.
+232299c4	Hiram: bahagian fail .ffw
+eda5112e	Hiram menyimpan teks, fon dan logo dalam sebahagian memori radio: butang ini menulisnya daripada fail .ffw. Tanpanya, Hiram berfungsi dengan teks simpanannya.
+02283fcc	🧩 Hiram: tulis bahagian fail .ffw…
+60e52fc2	Bahagian Hiram ditulis dan disahkan.
+74cadeda	Anda akan menulis ke dalam memori luaran Radtel RT-950 Pro yang disambungkan ke {0} sebanyak {1} bahagian fail kemas kini Hiram (teks, logo, fon).
+c8505581	Muatkan dahulu perisian tegar Hiram dengan «Mulakan kemas kini» dan tunggu sehingga radio bermula semula dengan Hiram: program menunggunya sehingga 45 saat.
+7176bda2	FERRITE
+2efbc757	Menunggu radio dengan Hiram
+46f2b4b3	Hiram bukan perisian tegar Radtel: pada permulaan pertama ia memadam saluran dan tetapan perisian tegar Radtel (penentukuran kilang kekal). Sebelum memuatkannya, buat «Salinan penuh memori (4 MiB)» dari tetingkap ini: tanpa salinan itu tiada jalan kembali ke perisian tegar Radtel
+cfd3a2b4	Perisian tegar dimuatkan dengan «Mulakan kemas kini»; {0} bahagian memori luaran (teks, logo, fon) ditulis selepas itu, apabila Hiram telah bermula, dengan butang «Hiram: tulis bahagian fail .ffw…» pada langkah 2. Tanpa bahagian itu Hiram berfungsi dengan teks simpanannya
+1fdacf07	Hiram ialah perisian tegar terbitan Ferrite, dengan fail sendiri: di sini gunakan hanya fail .ffw Hiram, bukan fail Ferrite.
+3cfb6361	📤 Simpan salinan dalam folder lain juga…
+a38d876d	📡 Pasang modul SSB…
+3732a0eb	Modul SSB
+82238677	Modul SSB diperlukan oleh radio untuk menerima SSB dan mod yang menggunakannya: tanpanya, radio hanya menerima AM dan FM. Ia berada di dalam perisian tegar asal Radtel: program mengambilnya daripada fail .BTF asal anda dan menyerahkannya kepada radio yang dihidupkan, yang menyemak dan menyimpannya. Dilakukan sekali sahaja: kemas kini perisian tegar tidak memadamnya.
+5807c416	Biarkan radio hidup dengan perisian tegarnya (bukan dalam mod kemas kini) dan bersambung dengan kabel. Sekarang pilih fail .BTF perisian tegar asal Radtel: program mencari modul SSB di dalamnya dan menulisnya ke radio. Semasa menulis jangan matikan dan jangan cabut kabel.
+fefdec7c	Modul SSB ditulis dan disahkan. Jika radio masih melaporkan ia tiada, matikan dan hidupkan semula.
+ec20cc7e	Radio sudah mempunyai modul SSB ini: tiada apa-apa ditulis.
+0b03e149	Tetapkan ke zon…
+f794bd70	Zon saluran: pada paparan, radio menunjukkan saluran mengikut zon
+a7d5e122	Cipta zon dahulu dengan «✎ Nama zon…».
+ec5149ea	＋ Tambah zon
+7ae049db	− Buang zon terakhir
+9d3be1c2	Zon yang dibuang meninggalkan salurannya tanpa zon.
+ad42402e	saluran {0}: zon {1} tidak wujud dalam radio
+cdfe0d7c	zon {0}: nama mesti 1 hingga {1} aksara (huruf tanpa aksen, digit dan simbol)
+776621bb	modul SSB tiada dalam fail ini: pilih fail .BTF perisian tegar asal Radtel untuk RT-950 Pro
+a6c08b71	versi perisian tegar ini tidak menerima modul SSB melalui kabel: kemas kini perisian tegar radio dahulu
+7e48cf47	Menulis modul SSB…
+bda69068	penulisan modul SSB terganggu ({0}). Radio masih berfungsi dalam AM dan FM: ulang operasi dengan radio dihidupkan dan kabel dipasang kemas
+ce8945ba	Pilih fail .BTF perisian tegar asal Radtel
+32ea976b	Perisian tegar asal Radtel (*.btf)|*.btf|Semua fail|*.*
+fd3876ba	Menunggu radio
+309a639f	terlalu banyak zon: radio memuatkan paling banyak {0}
+94d2c504	zon {0}: terlalu banyak saluran (radio memuatkan paling banyak {1} setiap zon)
+642d6d04	buat salinan penuh memori dahulu
+2c676ba1	Radtel RT-950 Pro dengan perisian tegar Ferrite: 4000 saluran dengan nama sehingga 16 aksara. Kabel pengaturcaraan radio, 115200 baud, radio dihidupkan. Baca radio dahulu dan simpan salinannya. Program menyerahkan saluran dan zon kepada radio, yang menyemak dan menyimpannya sendiri: penentukuran tidak pernah ditulis; setiap saluran boleh berada dalam satu zon (lajur «Zon»; zon dicipta dengan «✎ Nama zon»); tetapan dibaca dan, jika anda mengubahnya, radio yang menyemak dan menggunakannya; sebelum menulis, program membaca semula radio dan menghantar hanya saluran yang berubah.
+9b9004c7	Radtel RT-950 Pro dengan perisian tegar Hiram: 4000 saluran dengan nama sehingga 16 aksara. Kabel pengaturcaraan radio, 115200 baud, radio dihidupkan. Baca radio dahulu dan simpan salinannya. Program menyerahkan saluran dan zon kepada radio, yang menyemak dan menyimpannya sendiri: penentukuran tidak pernah ditulis; setiap saluran boleh berada dalam satu zon (lajur «Zon»; zon dicipta dengan «✎ Nama zon»); tetapan dibaca dan, jika anda mengubahnya, radio yang menyemak dan menggunakannya; sebelum menulis, program membaca semula radio dan menghantar hanya saluran yang berubah.
+084e3af8	Signus XTR-5
