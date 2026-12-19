@@ -7,6 +7,16 @@ completa de las versiones anteriores (1.0 - 4.12) está en el original italiano,
 CHANGELOG.txt, en la carpeta principal del paquete; las principales novedades de cada
 versión también se resumen en LEEME.txt.
 
+4.69.0 (19/12/2026)
+-------------------
+- Seguridad: alertas de CodeQL corregidas: la restauración de la copia completa de
+  la memoria de la RT-950 Pro lee solo el archivo elegido por el usuario, nunca una
+  ruta enviada con la solicitud; en la versión de pruebas (Linux) las direcciones
+  de los servidores simulados solo se aceptan si apuntan a este ordenador; el banco
+  de pruebas de las traducciones ya no toma la carpeta y el idioma de la línea de
+  comandos
+- Galería: 820 modelos de 64 marcas (770 con canales, 684 con ajustes).
+
 4.68.0 (19/12/2026)
 -------------------
 - Cuatro radios nuevas con los controladores de CHIRP: radio móvil para la banda de

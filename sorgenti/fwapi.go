@@ -43,6 +43,9 @@ type fwSession struct {
 	// (controllato per intero); le sue parti servono all'installazione completa
 	ffw *ffwFile
 	ssb []byte // 4.66: modulo SSB preso dal file .BTF originale scelto dall'utente (solo in memoria)
+	// 4.69: copia intera della RT-950 Pro scelta nella finestra «Scegli» (il
+	// ripristino legge solo questo file, mai un percorso mandato dalla pagina)
+	restorePath string
 }
 
 type fwIdent struct {

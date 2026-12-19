@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANALES, REPETIDORES Y FIRMWARE DE LAS RADIOS TRANSCEPTORAS
 ==========================================================================
-Versión 4.68.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
+Versión 4.69.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sitio web: https://iu0vyt.github.io/IU0VYT/
 Código fuente y versiones: https://github.com/IU0VYT/IU0VYT
@@ -10,6 +10,14 @@ Esta es la traducción al español de LEGGIMI.txt (el original italiano es el te
 referencia). Las novedades de las versiones anteriores están en el CHANGELOG.txt
 italiano de la carpeta principal (CHANGELOG.txt aquí contiene la entrada 4.13
 traducida).
+Novedades de la 4.69.0:
+- Seguridad: alertas de CodeQL corregidas: la restauración de la copia completa de
+  la memoria de la RT-950 Pro lee solo el archivo elegido por el usuario, nunca una
+  ruta enviada con la solicitud; en la versión de pruebas (Linux) las direcciones
+  de los servidores simulados solo se aceptan si apuntan a este ordenador; el banco
+  de pruebas de las traducciones ya no toma la carpeta y el idioma de la línea de
+  comandos
+- Galería: 820 modelos de 64 marcas (770 con canales, 684 con ajustes).
 Novedades de la 4.68.0:
 - Cuatro radios nuevas con los controladores de CHIRP: radio móvil para la banda de
   4 m AnyTone AT-5189 (250 canales), Wouxun KG-989G (GMRS, 400 canales), Retevis

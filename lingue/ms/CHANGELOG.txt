@@ -6,6 +6,15 @@ Ini ialah terjemahan bahasa Melayu bagi entri terkini CHANGELOG.txt. Sejarah len
 versi terdahulu (1.0 - 4.13) ada dalam teks asal bahasa Itali, CHANGELOG.txt, dalam
 folder utama pakej; berita utama setiap versi juga diringkaskan dalam GUIDE.txt.
 
+4.69.0 (19/12/2026)
+-------------------
+- Keselamatan: amaran CodeQL dibetulkan: pemulihan salinan penuh memori RT-950
+  Pro hanya membaca fail yang dipilih oleh pengguna, tidak sekali-kali laluan
+  yang dihantar bersama permintaan; dalam binaan ujian (Linux) alamat pelayan
+  simulasi hanya diterima jika menunjuk ke komputer ini; bangku ujian terjemahan
+  tidak lagi mengambil folder dan bahasa daripada baris arahan
+- Galeri: 820 model daripada 64 jenama (770 dengan saluran, 684 dengan tetapan).
+
 4.68.0 (19/12/2026)
 -------------------
 - Empat radio baharu dengan pemacu CHIRP: radio kenderaan untuk jalur 4 m

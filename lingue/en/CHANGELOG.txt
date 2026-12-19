@@ -7,6 +7,15 @@ history of the earlier versions (1.0 - 4.12) is in the Italian original,
 CHANGELOG.txt, in the main folder of the package; the main news of each version is
 also summarized in GUIDE.txt.
 
+4.69.0 (19/12/2026)
+-------------------
+- Security: CodeQL alerts fixed: restoring the RT-950 Pro full memory copy reads
+  only the file chosen by the user, never a path sent with the request; in the test
+  build (Linux) the addresses of the simulated servers are accepted only if they
+  point to this computer; the translation test bench no longer takes folder and
+  language from the command line
+- Gallery: 820 models of 64 brands (770 with channels, 684 with settings).
+
 4.68.0 (19/12/2026)
 -------------------
 - Four new radios with the CHIRP drivers: AnyTone AT-5189 mobile for the 4 m band

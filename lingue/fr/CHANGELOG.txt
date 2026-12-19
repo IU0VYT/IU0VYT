@@ -7,6 +7,16 @@ complet des versions précédentes (1.0 - 4.12) se trouve dans l'original italie
 CHANGELOG.txt, dans le dossier principal du paquet ; les principales nouveautés de
 chaque version sont aussi résumées dans LISEZMOI.txt.
 
+4.69.0 (19/12/2026)
+-------------------
+- Sécurité : alertes CodeQL corrigées : la restauration de la copie complète de
+  la mémoire de la RT-950 Pro ne lit que le fichier choisi par l'utilisateur,
+  jamais un chemin envoyé avec la requête ; dans la version de test (Linux), les
+  adresses des serveurs simulés ne sont acceptées que si elles désignent cet
+  ordinateur ; le banc d'essai des traductions ne prend plus le dossier et la
+  langue depuis la ligne de commande
+- Galerie : 820 modèles de 64 marques (770 avec canaux, 684 avec réglages).
+
 4.68.0 (19/12/2026)
 -------------------
 - Quatre nouvelles radios avec les pilotes de CHIRP : poste mobile pour la bande

@@ -1,6 +1,6 @@
 IU0VYT FLASH - SALURAN, PENGULANG DAN PERISIAN TEGAR RADIO PEMANCAR-PENERIMA
 ===========================================================================
-Versi 4.68.0 - satu fail boleh laku sahaja, tanpa pemasangan, antara muka dalam 13 bahasa.
+Versi 4.69.0 - satu fail boleh laku sahaja, tanpa pemasangan, antara muka dalam 13 bahasa.
 Pengarang: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Laman web: https://iu0vyt.github.io/IU0VYT/
 Kod sumber dan keluaran: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,13 @@ SEBARANG JAMINAN): lihat LICENSE.txt dan AUTHORS_AND_LICENSES.txt.
 Ini ialah terjemahan bahasa Melayu bagi LEGGIMI.txt (teks asal bahasa Itali ialah teks
 rujukan). Berita versi terdahulu ada dalam CHANGELOG.txt bahasa Itali dalam folder
 utama (CHANGELOG.txt di sini mengandungi entri 4.14 yang diterjemahkan).
+Baharu dalam 4.69.0:
+- Keselamatan: amaran CodeQL dibetulkan: pemulihan salinan penuh memori RT-950
+  Pro hanya membaca fail yang dipilih oleh pengguna, tidak sekali-kali laluan
+  yang dihantar bersama permintaan; dalam binaan ujian (Linux) alamat pelayan
+  simulasi hanya diterima jika menunjuk ke komputer ini; bangku ujian terjemahan
+  tidak lagi mengambil folder dan bahasa daripada baris arahan
+- Galeri: 820 model daripada 64 jenama (770 dengan saluran, 684 dengan tetapan).
 Baharu dalam 4.68.0:
 - Empat radio baharu dengan pemacu CHIRP: radio kenderaan untuk jalur 4 m
   AnyTone AT-5189 (250 saluran), Wouxun KG-989G (GMRS, 400 saluran), Retevis

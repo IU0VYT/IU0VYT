@@ -17,10 +17,15 @@ import (
 	"fmt"
 	"net/http"
 	"os"
+	"regexp"
 	"time"
 )
 
 var fileDialogNative = false
+
+// 4.69: indirizzi accettati per i server simulati delle prove: solo questo
+// computer (un indirizzo qualsiasi preso dall'ambiente non si usa)
+var reTestURL = regexp.MustCompile(`^http://(127\.0\.0\.1|localhost)(:[0-9]{1,5})?(/[A-Za-z0-9._~%/-]*)?$`)
 
 func main() {
 	if len(os.Args) >= 4 && os.Args[1] == "converti" {
@@ -59,14 +64,15 @@ func main() {
 		setupEmulatedRadios()
 	}
 	// solo per le prove (versione Linux): pacchetto degli aggiornamenti simulato
-	if u := os.Getenv("GESTIONE_CANALI_UPD_URL"); u != "" {
+	// (4.69: solo indirizzi di questo computer, http://127.0.0.1 o localhost)
+	if u := os.Getenv("GESTIONE_CANALI_UPD_URL"); u != "" && reTestURL.MatchString(u) {
 		updateSource = u
 	}
 	// 4.47: elenco delle release e pacchetti delle pre-release simulati
-	if u := os.Getenv("GESTIONE_CANALI_RELEASES_URL"); u != "" {
+	if u := os.Getenv("GESTIONE_CANALI_RELEASES_URL"); u != "" && reTestURL.MatchString(u) {
 		releasesSource = u
 	}
-	if u := os.Getenv("GESTIONE_CANALI_RC_BASE"); u != "" {
+	if u := os.Getenv("GESTIONE_CANALI_RC_BASE"); u != "" && reTestURL.MatchString(u) {
 		rcDownloadBase = u
 	}
 	app := newApp(st)

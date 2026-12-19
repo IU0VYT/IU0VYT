@@ -283,6 +283,9 @@ func (a *App) apiFwRestorePick(r *http.Request) (interface{}, error) {
 		return nil, err
 	}
 	sum := sha256.Sum256(img)
+	a.fw.mu.Lock()
+	a.fw.restorePath = p
+	a.fw.mu.Unlock()
 	return map[string]interface{}{"path": p, "sha256": hex.EncodeToString(sum[:]), "word": spiRestoreWord, "forceWord": spiForceWord}, nil
 }
 
@@ -314,7 +317,15 @@ func (a *App) apiFwRestore(r *http.Request) (interface{}, error) {
 		}
 		force = true
 	}
-	img, err := os.ReadFile(req.Path)
+	// 4.69: si legge il file scelto nella finestra «Scegli», non un percorso
+	// qualsiasi arrivato con la richiesta; quello della pagina deve coincidere
+	a.fw.mu.Lock()
+	picked := a.fw.restorePath
+	a.fw.mu.Unlock()
+	if picked == "" || req.Path != picked {
+		return nil, errors.New("il file è cambiato dopo il controllo: sceglilo di nuovo")
+	}
+	img, err := os.ReadFile(picked)
 	if err != nil {
 		return nil, fmt.Errorf("impossibile leggere il file: %v", err)
 	}

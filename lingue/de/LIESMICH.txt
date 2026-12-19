@@ -1,6 +1,6 @@
 IU0VYT FLASH - KANÄLE, RELAIS UND FIRMWARE VON FUNKGERÄTEN
 ==========================================================
-Version 4.68.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
+Version 4.69.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
 Sprachen.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
@@ -11,6 +11,14 @@ Dies ist die deutsche Übersetzung von LEGGIMI.txt (das italienische Original is
 maßgebliche Text). Die Neuerungen früherer Versionen stehen im italienischen
 CHANGELOG.txt im Hauptordner (CHANGELOG.txt hier enthält den übersetzten Eintrag
 4.13).
+Neu in 4.69.0:
+- Sicherheit: CodeQL-Warnungen behoben: die Wiederherstellung der vollständigen
+  Speicherkopie der RT-950 Pro liest nur die vom Benutzer gewählte Datei, nie
+  einen mit der Anfrage gesendeten Pfad; in der Testversion (Linux) werden die
+  Adressen der simulierten Server nur angenommen, wenn sie auf diesen Computer
+  zeigen; der Prüfstand der Übersetzungen nimmt Ordner und Sprache nicht mehr von
+  der Befehlszeile
+- Galerie: 820 Modelle von 64 Marken (770 mit Kanälen, 684 mit Einstellungen).
 Neu in 4.68.0:
 - Vier neue Funkgeräte mit den CHIRP-Treibern: Mobilfunkgerät für das 4-m-Band
   AnyTone AT-5189 (250 Kanäle), Wouxun KG-989G (GMRS, 400 Kanäle), Retevis RB48

@@ -3,6 +3,16 @@ IU0VYT FLASH - REGISTRO DELLE MODIFICHE
 Copyright (C) 2026 Daniele "IU0VYT" Bonifazi - GNU GPL v3 o successiva
 
 
+4.69.0 (19/12/2026)
+-------------------
+- Sicurezza: avvisi di CodeQL corretti: il ripristino della copia intera
+  della RT-950 Pro legge solo il file scelto dall'utente, mai un percorso
+  arrivato con la richiesta; nella versione per le prove (Linux) gli
+  indirizzi dei server simulati valgono solo se sono di questo computer; il
+  banco di prova delle traduzioni non prende più cartella e lingua dalla
+  riga di comando
+- Galleria: 820 modelli di 64 marche (770 con canali, 684 con impostazioni).
+
 4.68.0 (19/12/2026)
 -------------------
 - Quattro radio nuove con i driver di CHIRP: veicolare per i 4 metri AnyTone

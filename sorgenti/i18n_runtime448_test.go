@@ -54,7 +54,7 @@ func TestI18nRuntime448(t *testing.T) {
 		if l == "it" {
 			continue
 		}
-		cmd := exec.Command("node", "verifica/i18n/tr.js", "ui", l)
+		cmd := exec.Command("node", "verifica/i18n/tr.js", l)
 		cmd.Stdin = strings.NewReader(strings.Join(in, "\n") + "\n")
 		cmd.Stderr = os.Stderr
 		out, err := cmd.Output()

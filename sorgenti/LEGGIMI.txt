@@ -1,11 +1,19 @@
 IU0VYT FLASH - CANALI, PONTI E FIRMWARE DELLE RADIO RICETRASMITTENTI
 ====================================================================
-Versione 4.68.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
+Versione 4.69.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
 Autore: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sito web: https://iu0vyt.github.io/IU0VYT/
 Codice sorgente e rilasci: https://github.com/IU0VYT/IU0VYT
 Licenza: GNU General Public License versione 3 o successiva (software libero, SENZA
 ALCUNA GARANZIA): vedi LICENSE.txt e AUTORI_E_LICENZE.txt.
+Novità della 4.69.0:
+- Sicurezza: avvisi di CodeQL corretti: il ripristino della copia intera
+  della RT-950 Pro legge solo il file scelto dall'utente, mai un percorso
+  arrivato con la richiesta; nella versione per le prove (Linux) gli
+  indirizzi dei server simulati valgono solo se sono di questo computer; il
+  banco di prova delle traduzioni non prende più cartella e lingua dalla
+  riga di comando
+- Galleria: 820 modelli di 64 marche (770 con canali, 684 con impostazioni).
 Novità della 4.68.0:
 - Quattro radio nuove con i driver di CHIRP: veicolare per i 4 metri AnyTone
   AT-5189 (250 canali), Wouxun KG-989G (GMRS, 400 canali), Retevis RB48 Plus
