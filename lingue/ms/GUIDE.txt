@@ -1,6 +1,6 @@
 IU0VYT FLASH - SALURAN, PENGULANG DAN PERISIAN TEGAR RADIO PEMANCAR-PENERIMA
 ===========================================================================
-Versi 4.67.0 - satu fail boleh laku sahaja, tanpa pemasangan, antara muka dalam 13 bahasa.
+Versi 4.68.0 - satu fail boleh laku sahaja, tanpa pemasangan, antara muka dalam 13 bahasa.
 Pengarang: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Laman web: https://iu0vyt.github.io/IU0VYT/
 Kod sumber dan keluaran: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,25 @@ SEBARANG JAMINAN): lihat LICENSE.txt dan AUTHORS_AND_LICENSES.txt.
 Ini ialah terjemahan bahasa Melayu bagi LEGGIMI.txt (teks asal bahasa Itali ialah teks
 rujukan). Berita versi terdahulu ada dalam CHANGELOG.txt bahasa Itali dalam folder
 utama (CHANGELOG.txt di sini mengandungi entri 4.14 yang diterjemahkan).
+Baharu dalam 4.68.0:
+- Empat radio baharu dengan pemacu CHIRP: radio kenderaan untuk jalur 4 m
+  AnyTone AT-5189 (250 saluran), Wouxun KG-989G (GMRS, 400 saluran), Retevis
+  RB48 Plus (GMRS, 30 saluran frekuensi tetap) dan WLN KD-C1T (PMR446, 16
+  saluran), dengan saluran dan tetapan
+- Penyelarasan dengan CHIRP Disember 2026: Yaesu VX-6 (frekuensi pada langkah
+  12.5 kHz), FTM-300DR dan FTM-150 (saluran 8.33 kHz jalur penerbangan, ofset
+  melebihi 12.75 MHz, nama dengan aksara Jepun; FTM-150 kini turut terpakai
+  untuk versi R, dengan nama 8 aksara dan penerimaan hingga 550 MHz), Kenwood
+  TH-D74, TH-D75 dan TM-D750 (pada TM-D750, FM sempit dan mod DR kini ditulis
+  dengan nilai yang betul)
+- Ferrite dan Hiram: modul SSB selepas pertukaran perisian tegar: prosedur
+  berpandu ke Ferrite dan ke Hiram mengingatkan, sebagai langkah terakhir,
+  supaya memasang modul SSB: setiap kali kembali ke perisian tegar asal, modul
+  itu dibuang daripada radio (dilihat pada RT-950 Pro)
+- Hiram dicuba pada radio sebenar: amaran «belum diuji» telah dibuang daripada
+  kadnya: saluran, zon, modul SSB dan pertukaran perisian tegar telah dicuba
+  oleh pengarang pada RT-950 Pro
+- Galeri: 820 model daripada 64 jenama (770 dengan saluran, 684 dengan tetapan).
 Baharu dalam 4.67.0:
 - Ferrite dan Hiram: modul SSB daripada fail sebenar Radtel: membetulkan “Pasang
   modul SSB…”, yang menjawab “modul SSB tiada dalam fail ini” dengan semua fail

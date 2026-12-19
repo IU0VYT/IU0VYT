@@ -859,6 +859,9 @@ func (rb28Fam) emu(m *genModel, img []byte) genEmu {
 	if m.ID == "rt-rb628" {
 		fp = "P32073\x00\xFF"
 	}
+	if o.fp != "" {
+		fp = o.fp
+	}
 	e.hello = func(p Port) error {
 		if err := emuWaitFor(p, o.magic); err != nil {
 			return err

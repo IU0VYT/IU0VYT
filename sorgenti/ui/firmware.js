@@ -105,6 +105,8 @@ const Firmware = {
       aOrigData: 'Se canali o menu risultano sbagliati, fai il ripristino di fabbrica dal menu della radio.',
       aParts: 'Quando Ferrite è partito, scrivi le parti del file .ffw con il pulsante «Ferrite: scrivi le parti del file .ffw…» del passo 2.',
       aCard: 'Apri la scheda del nuovo firmware, leggi la radio e riscrivi i canali salvati.',
+      // 4.68: dopo un ritorno all'originale il modulo SSB non c'è più (visto da Daniele sulla sua RT-950 Pro)
+      aSsb: 'Poi, dalla finestra del firmware della scheda nuova, installa il modulo SSB con il pulsante «Installa il modulo SSB…»: ogni ritorno al firmware originale lo toglie dalla radio.',
       noSwapFerrite: 'Da questa scheda Ferrite si può solo aggiornare: per tornare al firmware di Radtel o passare a nicFW950 serve il ripristino della copia intera della memoria, che il programma non fa ancora in modo provato. Per farlo usa la funzione «Back to stock» del programma Ferrite Console dell\'autore.',
       noToFerrite: 'Il passaggio a Ferrite non è offerto da qui: richiede funzioni ancora di prova, presenti solo nelle versioni di prova del programma. Per installare Ferrite usa il programma Ferrite Console dell\'autore.',
       fCopy: 'Indica la copia intera fatta PRIMA di installare Ferrite con «Usa una copia già fatta…» (passo 2).',
@@ -167,6 +169,7 @@ const Firmware = {
       ssbAsk: 'Tieni la radio accesa con il suo firmware (non in modalità di aggiornamento) e collegata al cavo. Ora scegli il file .BTF del firmware originale di Radtel: il programma ci cerca il modulo SSB e lo scrive nella radio. Durante la scrittura non spegnere e non scollegare.',
       ssbDone: 'Modulo SSB scritto e verificato. Se la radio segnala ancora che manca, spegnila e riaccendila.',
       ssbHad: 'La radio ha già questo modulo SSB: non è stato scritto niente.',
+      ssbLost: 'Il ritorno al firmware originale (ripristino della copia intera) lo toglie: dopo, va installato di nuovo.',
     };
     const FX = (k, h) => (h && FLSH[k]) || FLS[k];
     const hiramCtx = () => (fw && fw.flavor === 'hiram') || (!(fw && fw.flavor === 'ferrite') && (cardFlavor === 'hiram' || flWanted() === 'hiram'));
@@ -204,8 +207,8 @@ const Firmware = {
       return { ok: true, text: FLS.cOk };
     };
     const flSteps = (from, to) => {
-      if (ferLike(from)) return { before: [FLS.save, FX('fCopy', from === 'hiram')].concat(to === 'orig' ? [FLS.stock] : [], [FLS.power, FLS.fService, FLS.fRestore, FLS.fLoad]), after: to === 'nicfw' ? [FLS.aOff, FLS.aNicReset, FLS.aCard, FLS.aNicCal] : ferLike(to) ? [FLS.aOff, FLS.aParts, FLS.aCard] : [FLS.aOff, FLS.aCard] };
-      if (ferLike(to)) return { before: [FLS.save, FX('copyMust', to === 'hiram'), FLS.svcCopy, FLS.stock, FX('pending', to === 'hiram'), FLS.power], after: [FLS.aOff, FX('aParts', to === 'hiram'), FLS.aCard] };
+      if (ferLike(from)) return { before: [FLS.save, FX('fCopy', from === 'hiram')].concat(to === 'orig' ? [FLS.stock] : [], [FLS.power, FLS.fService, FLS.fRestore, FLS.fLoad]), after: to === 'nicfw' ? [FLS.aOff, FLS.aNicReset, FLS.aCard, FLS.aNicCal] : ferLike(to) ? [FLS.aOff, FLS.aParts, FLS.aCard, FLS.aSsb] : [FLS.aOff, FLS.aCard] };
+      if (ferLike(to)) return { before: [FLS.save, FX('copyMust', to === 'hiram'), FLS.svcCopy, FLS.stock, FX('pending', to === 'hiram'), FLS.power], after: [FLS.aOff, FX('aParts', to === 'hiram'), FLS.aCard, FLS.aSsb] };
       if (to === 'nicfw') return { before: [FLS.save, FLS.copy, FLS.svcCopy, FLS.stock, FLS.power], after: [FLS.aOff, FLS.aNicReset, FLS.aCard, FLS.aNicCal] };
       return { before: [FLS.save, FLS.copy, FLS.svcCopy, FLS.power], after: [FLS.aOff, FLS.aOrigData, FLS.aCard] };
     };
@@ -882,6 +885,12 @@ const Firmware = {
       const d = document.createElement('div');
       d.className = 'ibanner';
       d.textContent = (b.dataset.i === 'ssb' ? FLSH.ssbInfo : b.dataset.i === 'parts' && hiramCtx() ? FLSH.iParts : FLI[b.dataset.i]) || '';
+      if (b.dataset.i === 'ssb') {
+        // 4.68: riga a parte (un nodo di testo suo, così ha la sua traduzione)
+        const x = document.createElement('div');
+        x.textContent = FLSH.ssbLost;
+        d.appendChild(x);
+      }
       host.appendChild(d);
     });
     // 4.61: collegamenti alle pagine degli autori, firmware di servizio dal deposito pubblico, copia del registro

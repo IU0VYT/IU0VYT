@@ -7,6 +7,27 @@ completa de las versiones anteriores (1.0 - 4.12) está en el original italiano,
 CHANGELOG.txt, en la carpeta principal del paquete; las principales novedades de cada
 versión también se resumen en LEEME.txt.
 
+4.68.0 (19/12/2026)
+-------------------
+- Cuatro radios nuevas con los controladores de CHIRP: radio móvil para la banda de
+  4 m AnyTone AT-5189 (250 canales), Wouxun KG-989G (GMRS, 400 canales), Retevis
+  RB48 Plus (GMRS, 30 canales de frecuencia fija) y WLN KD-C1T (PMR446, 16
+  canales), con canales y ajustes
+- Alineación con el CHIRP de diciembre de 2026: Yaesu VX-6 (frecuencias en el paso
+  de 12,5 kHz), FTM-300DR y FTM-150 (canales de 8,33 kHz de la banda aérea,
+  desplazamientos de más de 12,75 MHz, nombres con caracteres japoneses; la FTM-150
+  vale también para la versión R, con nombres de 8 caracteres y recepción hasta 550
+  MHz), Kenwood TH-D74, TH-D75 y TM-D750 (en la TM-D750 la FM estrecha y el modo DR
+  tienen ahora los valores correctos)
+- Ferrite y Hiram: módulo SSB después de un cambio de firmware: el procedimiento
+  guiado hacia Ferrite y hacia Hiram recuerda, como último paso, instalar el módulo
+  SSB: cada vuelta al firmware original lo quita de la radio (visto en la RT-950
+  Pro)
+- Hiram probado en una radio real: se ha quitado de su ficha el aviso «no probado»:
+  canales, zonas, módulo SSB y cambios de firmware han sido probados por el autor
+  en una RT-950 Pro
+- Galería: 820 modelos de 64 marcas (770 con canales, 684 con ajustes).
+
 4.67.0 (19/12/2026)
 -------------------
 - Ferrite y Hiram: módulo SSB desde los archivos reales de Radtel: corregido

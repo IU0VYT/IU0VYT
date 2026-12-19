@@ -17,6 +17,6 @@ var catalog457 = []catItem{
 		Notes: chirpNote("UV50X3") + mobCatNote},
 	{ID: "ys-ftm-300d", Brand: "Yaesu", Name: "FTM-300DR / FTM-300DE", Aliases: []string{"FTM-300D", "FTM-300DR", "FTM-300DE", "FTM-300"}, Type: "analog", Drivers: []string{"ys-ftm300d"},
 		Notes: chirpNote("FTM300Radio") + mobCatNote},
-	{ID: "ys-ftm-150", Brand: "Yaesu", Name: "FTM-150E", Aliases: []string{"FTM-150", "FTM150E"}, Type: "analog", Drivers: []string{"ys-ftm150"},
+	{ID: "ys-ftm-150", Brand: "Yaesu", Name: "FTM-150E / FTM-150R", Aliases: []string{"FTM-150", "FTM-150E", "FTM-150R", "FTM150E", "FTM150R"}, Type: "analog", Drivers: []string{"ys-ftm150"},
 		Notes: chirpNote("FTM150Radio") + mobCatNote},
 }

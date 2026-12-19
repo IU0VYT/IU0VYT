@@ -115,6 +115,6 @@ var catalog415 = []catItem{
 	// 4.65: scheda propria per Hiram, derivato da Ferrite (fatti dal deposito pubblico degli autori; nessun codice loro)
 	{ID: "rtl-rt-950-pro-hiram", Brand: "Radtel", Name: "RT-950 Pro (firmware Hiram)", Aliases: []string{"Hiram"}, Type: "analog",
 		Drivers: []string{hiramID}, FW: "bj9000", Links: []catLink{info("Sito di Hiram", "https://hiramfirmware.org/")},
-		Notes: "Firmware Hiram, non ufficiale e derivato da Ferrite (licenza PolyForm Noncommercial: uso non commerciale), con funzioni per le onde corte e per i segnali deboli. Non provato su una radio vera: prima la sola lettura. La scheda vale anche per le altre compilazioni non ufficiali di Ferrite. " +
+		Notes: "Firmware Hiram, non ufficiale e derivato da Ferrite (licenza PolyForm Noncommercial: uso non commerciale), con funzioni per le onde corte e per i segnali deboli. Provato dal vero su una RT-950 Pro a dicembre 2026. La scheda vale anche per le altre compilazioni non ufficiali di Ferrite. " +
 			"Da questa scheda, con «⬆ Aggiorna il firmware…», si aggiorna Hiram con il suo file .ffw o lo si sostituisce con un altro firmware."},
 }

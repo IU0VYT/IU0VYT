@@ -2410,6 +2410,19 @@ type rt22Opt struct {
 	// di «PROGRGS» (CHIRP, per le radio di questa famiglia, no): si prova prima
 	// con 0x02 e poi senza, a tentativi alterni
 	stx bool
+	// 4.68, WLN KD-C1T (CHIRP dal 12/2026): saluto proprio; il programma del
+	// costruttore non controlla la conferma dopo l'identificativo né quelle dei
+	// blocchi letti e non manda 0x07; l'identificativo del file non si ritocca
+	magic   string
+	noMode  bool
+	noPatch bool
+}
+
+func (o *rt22Opt) hello() []byte {
+	if o.magic != "" {
+		return []byte(o.magic)
+	}
+	return []byte("PROGRGS")
 }
 
 // identJoin (4.32): la T22 ha un saluto suo (con 0x02), ma se risponde anche a
@@ -2472,7 +2485,25 @@ func init() {
 		x.Vendor = v.vendor
 		genRegister(x)
 	}
+	// 4.68: WLN KD-C1T (PMR446, ricarica USB-C), dal driver di CHIRP del 12/2026:
+	// memoria della RT22, saluto «TUOGRGS»; una radio vera si identifica con
+	// 00 00 00 00 00 00 F8 75. La radio risponde solo al suo saluto e
+	// «Identifica» non la prova: la scheda si sceglie a mano.
+	c1t := mk("wln-kdc1t", "KD-C1T", "KDC1T", "WLN KD-C1T (PMR446)", &rt22Opt{fileid: [][]byte{[]byte("\x00\x00\x00\x00\x00\x00\xF8")},
+		memsize: 0x0400, ranges: rtr, magic: "TUOGRGS", noMode: true, noPatch: true})
+	c1t.Vendor = "WLN"
+	c1t.Fam = kdc1tFam{}
+	c1t.Powers = []genPower{{"Bassa", 0.5, 2}, {"Alta", 0.5, 0}}
+	c1t.Bands = []band{{446000000, 446200000}}
+	c1t.DCS = dtcsAll()
+	c1t.Notes = "Radio PMR446 senza nomi dei canali. " + chirpExpNote
+	genRegister(c1t)
 }
+
+// kdc1tFam (4.68): WLN KD-C1T, famiglia della RT22 con un saluto suo
+type kdc1tFam struct{ rt22Fam }
+
+func (kdc1tFam) noIdent() {}
 
 func rt22o(m *genModel) *rt22Opt { return m.Opt.(*rt22Opt) }
 
@@ -2602,7 +2633,7 @@ func (s *rawSess) rt22Enter(o *rt22Opt) ([]byte, error) {
 				return nil, err
 			}
 		}
-		if err := s.slowSend([]byte("PROGRGS")); err != nil {
+		if err := s.slowSend(o.hello()); err != nil {
 			return nil, err
 		}
 		ack = readUpTo(s.ctx, s.p, 1, time.Second)
@@ -2633,7 +2664,11 @@ func (s *rawSess) rt22Enter(o *rt22Opt) ([]byte, error) {
 	if err := s.send([]byte{0x06}); err != nil {
 		return id, err
 	}
-	if b := readUpTo(s.ctx, s.p, 1, time.Second); len(b) != 1 || b[0] != 0x06 {
+	b := readUpTo(s.ctx, s.p, 1, time.Second)
+	if o.noMode {
+		return id, nil
+	}
+	if len(b) != 1 || b[0] != 0x06 {
 		_ = s.send([]byte{'E'})
 		return id, rErr("la radio ha rifiutato la modalità di programmazione")
 	}
@@ -2680,7 +2715,7 @@ func (f rt22Fam) Download(ctx context.Context, m *genModel, port string, prog Pr
 		if err := s.send([]byte{0x06}); err != nil {
 			return nil, "", err
 		}
-		if b := readUpTo(ctx, s.p, 1, time.Second); len(b) != 1 || b[0] != 0x06 {
+		if b := readUpTo(ctx, s.p, 1, time.Second); !o.noMode && (len(b) != 1 || b[0] != 0x06) {
 			_ = s.send([]byte{'E'})
 			return nil, "", rErr("nessuna conferma leggendo il blocco 0x%04X", a)
 		}
@@ -2706,7 +2741,7 @@ func (f rt22Fam) Upload(ctx context.Context, m *genModel, port string, img []byt
 	if err != nil {
 		return "", genFail("Identificazione", err)
 	}
-	patch := bytes.Equal(img[0x1B8:0x1C0], []byte{0, 0, 0, 0, 0, 0, 0xFF, 0xFF})
+	patch := !o.noPatch && bytes.Equal(img[0x1B8:0x1C0], []byte{0, 0, 0, 0, 0, 0, 0xFF, 0xFF})
 	for _, r := range o.ranges {
 		for a := r[0]; a < r[1]; a += r[2] {
 			prog(a, o.memsize, "Scrittura…")

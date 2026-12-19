@@ -212,8 +212,8 @@ func TestBtechUV50X3x457(t *testing.T) {
 }
 
 // chirpInvalid (solo prove): combinazioni di toni che la radio non ha, e
-// scostamenti che non sono in passi da 50 kHz o superano 12,75 MHz (CHIRP li
-// arrotonda o li tronca; qui si scrive la frequenza di trasmissione per esteso)
+// scostamenti che non sono in passi da 50 kHz (CHIRP li arrotonda; qui si
+// scrive la frequenza di trasmissione per esteso)
 func (f ftm300Fam) chirpInvalid(m *genModel, c *Chan) bool {
 	t, _ := genToneParse(c.TxTone)
 	r, _ := genToneParse(c.RxTone)
@@ -221,7 +221,7 @@ func (f ftm300Fam) chirpInvalid(m *genModel, c *Chan) bool {
 	if d < 0 {
 		d = -d
 	}
-	return f.tmode(t, r) < 0 || c.TxOff || d <= 70000000 && (d%50000 != 0 || d > 255*50000)
+	return f.tmode(t, r) < 0 || c.TxOff || d <= 70000000 && d%50000 != 0
 }
 
 // 4.57: Yaesu FTM-300DR
@@ -329,7 +329,8 @@ func TestYaesuFTM150x457(t *testing.T) {
 			t.Errorf("canale %d: primo byte %02X (atteso %02X)", n+1, b, w)
 		}
 	}
-	// «PR FREQ» (5) resta quando il canale viene modificato, come in CHIRP; byte 11 mai toccato
+	// «PR FREQ» (5) resta quando il canale viene modificato, come in CHIRP; del byte 11
+	// resta la frequenza «PR FREQ», i tre bit alti tornano a zero (4.68)
 	r := f.rec(m, 1)
 	r.F("tone_mode").SetInt(img, 5)
 	raw := r.Raw(img)
@@ -337,7 +338,7 @@ func TestYaesuFTM150x457(t *testing.T) {
 	r.SetRaw(img, raw)
 	g := f.Get(m, img, 1)
 	g.Name = "PR"
-	if err := f.Set(m, img, 1, g); err != nil || r.F("tone_mode").Int(img) != 5 || r.Raw(img)[11] != 0x4A {
+	if err := f.Set(m, img, 1, g); err != nil || r.F("tone_mode").Int(img) != 5 || r.Raw(img)[11] != 0x0A {
 		t.Errorf("canale 2 modificato: %v, % X", err, r.Raw(img))
 	}
 	// canale vuoto della FTM-150E

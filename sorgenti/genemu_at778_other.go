@@ -186,3 +186,17 @@ func (at5888iiiFam) emu(m *genModel, img []byte) genEmu {
 	}
 	return &at778Emu{img: mem, echo: true, size: at3Size, noPrime: true, firstWr: 0x0100, model: "588UVP"}
 }
+
+// 4.68: AnyTone AT-5189 (risponde «IQX-589»; i primi 256 byte non si scrivono)
+func (at5189Fam) emu(m *genModel, img []byte) genEmu {
+	mem := make([]byte, at5189Size)
+	if len(img) == at5189Size {
+		copy(mem, img)
+	} else {
+		copy(mem[0x10:], "QX-589V")
+		for i := 0; i < 256; i++ {
+			mem[0x0100+i] = 0xFF
+		}
+	}
+	return &at778Emu{img: mem, echo: true, size: at5189Size, noPrime: true, firstWr: at5189First, model: "QX-589", ver: "V101\xF0"}
+}

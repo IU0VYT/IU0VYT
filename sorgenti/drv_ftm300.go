@@ -225,8 +225,7 @@ struct {
      dn:1,
      unknown5:2,
      occupied:4;
-  u8 unknown6;
-  u8 offset;
+  u16 offset;
   u8 dgid_rx;
   u8 dgid_tx;
 } memory[999];
@@ -252,8 +251,8 @@ struct chanrecord {
      unknown0:1,
      skip:1,
      memref:1,
-     unknown1:2,
-     band:2;
+     mgrp:1,
+     band:3;
   u8 unused_msb:1,
      unknown3:1,
      narrow:1,
@@ -271,8 +270,7 @@ struct chanrecord {
      unknown5:1,
      unknown6:1,
      pr_freq:5;
-  u8 unknown7;
-  u8 offset;
+  u16 offset;
   u8 unknown8;
   u8 unknown9;
 };
@@ -335,6 +333,10 @@ struct namerecord home_b_names[4];
 #seekto 0x0480;
 struct namerecord home_a_names[4];
 
+#seekto 0x04D0;
+u16 home_a_nameflags[5];
+u16 home_b_nameflags[5];
+
 #seekto 0x0800;
 struct chanrecord memory[999];
 
@@ -342,7 +344,7 @@ struct chanrecord memory[999];
 struct chanrecord pms[100];
 
 // 0x4CB0
-u16 nameflags[999];
+u16 nameflags[1099];
 
 #seekto 0x5600;
 struct chanrecord pmg[5];
@@ -375,23 +377,28 @@ var (
 	ftm300Wait  = time.Second
 )
 
+// ftm300MaxOff: scostamento più grande scritto come tale (in passi da 50 kHz,
+// due byte); oltre, e per le bande incrociate, si scrive la frequenza di
+// trasmissione per esteso
+const ftm300MaxOff = 70000000
+
 const ftm300Note = "Veicolare: collega il cavo di programmazione alla presa DATA (FTM-300DR: SCU-56 o SCU-20, non il cavo USB in dotazione). " +
 	"La copia parte dalla radio: tieni premuto [F(SETUP)] e scegli la copia («CLONE»); per leggere scegli «This → Other», avvia la lettura qui e poi conferma con OK sulla radio; " +
 	"per scrivere scegli «Other → This», conferma con OK sulla radio e avvia subito la scrittura qui (entro 30 secondi). Prima di scrivere salva una copia completa sulla microSD della radio. " +
 	"I canali AM (e C4FM sulla FTM-300DR) restano tali quando li modifichi. "
 
 func init() {
-	mk := func(id, model, rclass string, bands []band, o *ftm300Opt) *genModel {
+	mk := func(id, model, rclass string, nameMax int, bands []band, o *ftm300Opt) *genModel {
 		return &genModel{ID: id, Vendor: "Yaesu", Model: model, RClass: rclass, Name: "Yaesu " + model,
-			Slots: ftm300Slots, First: 1, NameMax: 16, Charset: ftm300Chars,
+			Slots: ftm300Slots, First: 1, NameMax: nameMax, Charset: ftm300Chars,
 			Powers: []genPower{{"Alta 50 W", 50, 0}, {"Media 25 W", 25, 1}, {"Bassa 5 W", 5, 2}},
 			Bands:  bands, Narrow: true, HasScan: true, NoTxOff: true, DCS: dtcsCodes, OneDCS: true, Baud: 38400, Fam: ftm300Fam{}, Opt: o,
-			Notes: icmobSlots(999, 1, 999, 16) + ftm300Note + chirpExpNote}
+			Notes: icmobSlots(999, 1, 999, nameMax) + ftm300Note + chirpExpNote}
 	}
 	genRegister(
-		mk("ys-ftm300d", "FTM-300DR", "FTM300Radio", []band{{108000000, 824000000}, {849000000, 869000000}, {894000000, 999990000}},
+		mk("ys-ftm300d", "FTM-300DR", "FTM300Radio", 16, []band{{108000000, 824000000}, {849000000, 869000000}, {894000000, 999990000}},
 			&ftm300Opt{model: "AH071", mem: ftm300Mem, empty: ftm300Empty}),
-		mk("ys-ftm150", "FTM-150E", "FTM150Radio", []band{{108000000, 480000000}},
+		mk("ys-ftm150", "FTM-150E", "FTM150Radio", 8, []band{{108000000, 550000000}},
 			&ftm300Opt{model: "AH086", mem: ftm150Mem, empty: ftm150Empty, f150: true}),
 	)
 }
@@ -438,20 +445,82 @@ func (ftm300Fam) tmode(t, r genTone) int64 {
 func (f ftm300Fam) toneOK(t, r genTone) bool { return f.tmode(t, r) >= 0 }
 func (ftm300Fam) fitBySet()                  {}
 
+// ftm300Frac: i quattro bit alti del primo byte di una frequenza sono un codice
+// della frazione sotto i 10 kHz (CHIRP dal 12/2026). I codici pari valgono
+// 625 Hz per unità; quelli dispari sono i canali da 8,33 kHz della banda aerea;
+// 1, 7, 9 e 15 non sono usati e valgono zero.
+var ftm300Frac = [16]int64{0, 0, 1250, 1666, 2500, 3333, 3750, 0, 5000, 0, 6250, 6666, 7500, 8333, 8750, 0}
+
 // ftm300Hz: frequenza di tre byte: centinaia di MHz nei quattro bit bassi del
-// primo, quattro cifre da 10 kHz, e nei quattro bit alti del primo i passi da 625 Hz
+// primo, quattro cifre da 10 kHz, e nei quattro bit alti del primo la frazione
 func ftm300Hz(b []byte) int64 {
 	k := int64(b[0]&0x0F)*10000 + int64(b[1]>>4)*1000 + int64(b[1]&0x0F)*100 + int64(b[2]>>4)*10 + int64(b[2]&0x0F)
-	return k*10000 + int64(b[0]>>4)*625
+	return k*10000 + ftm300Frac[b[0]>>4]
 }
 
+// ftm300Put: i tre byte della frequenza; false se la frazione sotto i 10 kHz non
+// è una di quelle che la radio conosce
 func ftm300Put(hz int64) ([]byte, bool) {
 	k, rest := hz/10000, hz%10000
-	if hz < 0 || k >= 100000 || rest%625 != 0 {
+	code := -1
+	for c, v := range ftm300Frac {
+		if v == rest && (v != 0 || c == 0) {
+			code = c
+			break
+		}
+	}
+	if hz < 0 || k >= 100000 || code < 0 {
 		return nil, false
 	}
 	d := func(n int64) byte { return byte(n % 10) }
-	return []byte{byte(rest/625)<<4 | d(k/10000), d(k/1000)<<4 | d(k/100), d(k/10)<<4 | d(k)}, true
+	return []byte{byte(code)<<4 | d(k/10000), d(k/1000)<<4 | d(k/100), d(k/10)<<4 | d(k)}, true
+}
+
+// ftm300Jis: carattere ASCII mostrato al posto di un carattere a due byte
+// (JIS X 0208) di un nome; i codici che la radio non ammette nei nomi valgono
+// uno spazio, quelli senza un equivalente ASCII un punto interrogativo
+func ftm300Jis(code int) byte {
+	switch {
+	case code >= 0x2330 && code <= 0x2339:
+		return byte('0' + code - 0x2330)
+	case code >= 0x2341 && code <= 0x235A:
+		return byte('A' + code - 0x2341)
+	case code >= 0x2361 && code <= 0x237A:
+		return byte('a' + code - 0x2361)
+	}
+	if c, ok := ftm300JisSym[code]; ok {
+		return c
+	}
+	return ' '
+}
+
+var ftm300JisSym = map[int]byte{
+	0x2121: ' ', 0x2124: ',', 0x2125: '.', 0x2127: ':', 0x2128: ';', 0x2129: '?', 0x212A: '!', 0x2130: '^', 0x2132: '_',
+	0x213F: '/', 0x2140: '\\', 0x2141: '?', 0x2143: '|', 0x2146: '?', 0x2147: '?', 0x2149: '?', 0x214A: '(', 0x214B: ')',
+	0x214E: '[', 0x214F: ']', 0x2150: '{', 0x2151: '}', 0x215C: '+', 0x215D: '?', 0x2161: '=', 0x2163: '<', 0x2164: '>',
+	0x216F: '?', 0x2170: '$', 0x2173: '%', 0x2174: '#', 0x2175: '&', 0x2176: '*', 0x2177: '@',
+}
+
+// ftm300Name: nome di un canale. Il nome occupa 16 byte riempiti con 0xFF; una
+// parola (un bit per byte, dal bit 15 in giù) dice dove comincia un carattere a
+// due byte. Contano i primi n byte (8 sulla FTM-150, 16 sulla FTM-300DR).
+func ftm300Name(raw []byte, word uint16, n int) string {
+	if len(raw) < 2 || raw[0] == 0xFF && raw[1] == 0xFF {
+		return ""
+	}
+	var out []byte
+	for k := 0; k < n && k < len(raw); k++ {
+		if word&(0x8000>>uint(k)) != 0 {
+			if k+1 >= n || k+1 >= len(raw) {
+				break
+			}
+			out = append(out, ftm300Jis(int(raw[k])<<8|int(raw[k+1])))
+			k++
+		} else if raw[k] >= 0x20 && raw[k] <= 0x7E {
+			out = append(out, raw[k])
+		}
+	}
+	return strings.TrimRight(string(out), " ")
 }
 
 func (f ftm300Fam) Get(m *genModel, img []byte, i int) *Chan {
@@ -465,16 +534,16 @@ func (f ftm300Fam) Get(m *genModel, img []byte, i int) *Chan {
 	switch r.F("duplex").Int(img) {
 	case 2:
 		c.Tx = c.Rx - r.F("offset").Int(img)*50000
+		if c.Tx <= 0 {
+			c.Tx = c.Rx
+		}
 	case 3:
 		c.Tx = c.Rx + r.F("offset").Int(img)*50000
 	case 4:
 		c.Tx = ftm300Hz(raw[6:9])
 	}
-	n := f.name(m, i).Raw(img)
-	if k := bytes.IndexAny(n, "\xFF\x00"); k >= 0 {
-		n = n[:k]
-	}
-	c.Name = strings.TrimRight(pyName(n, false), " ")
+	fl := f.flag(m, i).Raw(img)
+	c.Name = ftm300Name(f.name(m, i).Raw(img), uint16(fl[0])<<8|uint16(fl[1]), m.NameMax)
 	if p := int(r.F("power").Int(img)); p < len(m.Powers) {
 		c.Power = m.Powers[p].Sem
 	}
@@ -577,16 +646,16 @@ func (f ftm300Fam) Set(m *genModel, img []byte, i int, c *Chan) error {
 	switch d := c.Tx - c.Rx; {
 	case d == 0:
 		if oldSplit {
-			raw[13] = 0
+			raw[12], raw[13] = 0, 0
 		}
-	case d%50000 != 0 || d > 255*50000 || d < -255*50000:
+	case d%50000 != 0 || d > ftm300MaxOff || d < -ftm300MaxOff:
 		dup = 4
 		copy(raw[6:9], tx)
-		raw[13] = 0
+		raw[12], raw[13] = 0, 0
 	case d > 0:
-		dup, raw[13] = 3, byte(d/50000)
+		dup, raw[12], raw[13] = 3, byte(d/50000>>8), byte(d/50000)
 	default:
-		dup, raw[13] = 2, byte(-d/50000)
+		dup, raw[12], raw[13] = 2, byte(-d/50000>>8), byte(-d/50000)
 	}
 	raw[1] = raw[1]&0xF0 | dup
 	// modo: stretta, oppure AM o C4FM se il canale lo era già
@@ -610,6 +679,34 @@ func (f ftm300Fam) Set(m *genModel, img []byte, i int, c *Chan) error {
 		raw[1] &^= 0x40
 		raw[11] &^= 0x40
 	}
+	if f150 {
+		// FTM-150 (CHIRP dal 12/2026): ogni scrittura riparte dal canale modello;
+		// del canale di prima restano passo, gruppo (M-GRP), «clock shift», «PR
+		// FREQ», subtono, codice e potenza se validi; i bit senza significato noto
+		// tornano a zero
+		raw[0] &^= 0x50
+		raw[1] &^= 0xC0
+		if raw[5]&0x0F > 9 {
+			raw[5] &= 0xF0
+		}
+		if raw[5]>>4 > 6 {
+			raw[5] &= 0x0F
+		}
+		if raw[9]>>6 > 2 {
+			raw[9] &= 0x3F
+		}
+		if int(raw[9]&0x3F) >= len(chirpTones) {
+			raw[9] = raw[9]&0xC0 | 8
+		}
+		if int(raw[10]&0x7F) >= len(dtcsCodes) {
+			raw[10] &= 0x80
+		}
+		raw[11] &= 0x1F
+		if raw[11] < 3 || raw[11] > 30 {
+			raw[11] = 0x0F
+		}
+		raw[14], raw[15] = 0, 0
+	}
 	r.SetRaw(img, raw)
 	// restano lo squelch a subtono inverso (3) se non si chiede un tono e, sulla
 	// FTM-150E, «PR FREQ» e «PAGER» (5 e 6), come in CHIRP
@@ -623,10 +720,11 @@ func (f ftm300Fam) Set(m *genModel, img []byte, i int, c *Chan) error {
 		r.F("dcs").SetInt(img, int64(icomIndex(dtcsCodes, tt.Code)))
 	}
 	r.F("power").SetInt(img, int64(m.powerIndex(c.Power)))
-	name := []byte(strings.TrimRight(m.cleanName(c.Name), " "))
-	if len(name) > 16 {
-		name = name[:16]
+	name := []byte(m.cleanName(c.Name))
+	if len(name) > m.NameMax {
+		name = name[:m.NameMax]
 	}
+	name = bytes.TrimRight(name, " ")
 	f.name(m, i).SetRaw(img, append(append([]byte{}, name...), bytes.Repeat([]byte{0xFF}, 16-len(name))...))
 	if len(name) > 0 {
 		f.flag(m, i).Fill(img, 0)

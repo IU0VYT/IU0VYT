@@ -43,6 +43,9 @@ type vxOpt struct {
 	// vx2 (4.37): VX-2, come la VX-3 ma con il canale nuovo tutto a zero, i campi
 	// sconosciuti azzerati a ogni scrittura (come CHIRP) e il modo «automatico»
 	vx2 bool
+	// adj (4.68): VX-6, la cifra dei 100 Hz delle frequenze sul passo da 12,5 kHz
+	// sta nel campo freq_adjust del canale (CHIRP dal 12/2026)
+	adj bool
 }
 
 // 4.37: Yaesu VX-2R: 1000 canali con nomi di 6 caratteri; copia in tre blocchi
@@ -209,7 +212,7 @@ struct {
      step_changed:1,
      half_deviation:1,
      cpu_shifted:1,
-     unknown12:4;
+     freq_adjust:4;
   u8 mode:2,
      duplex:2,
      tune_step:4;
@@ -303,7 +306,7 @@ func init() {
 			Slots: 999, First: 1, NameMax: 6, Charset: "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ +-/?[]_$%*#.|=\\@",
 			Powers: []genPower{{"Alta 5 W", 5, 0}, {"Media 2,5 W", 2.5, 1}, {"Bassa 1 W", 1, 2}, {"Minima 0,3 W", 0.3, 3}},
 			Bands:  []band{{500000, 998990000}}, Narrow: true, HasScan: true, NoTxOff: true, DCS: dtcsCodes, Baud: 19200, Fam: vxFam{},
-			Opt:   &vxOpt{clone: vx6Clone, format: vx6Format, chars: vx6Chars, narrow: "half_deviation"},
+			Opt:   &vxOpt{clone: vx6Clone, format: vx6Format, chars: vx6Chars, narrow: "half_deviation", adj: true},
 			Notes: vxNote + vxCloneNote + "Driver di CHIRP."},
 		&genModel{ID: "ys-vx3", Vendor: "Yaesu", Model: "VX-3", RClass: "VX3Radio", Name: "Yaesu VX-3R / VX-3E",
 			Slots: 999, First: 1, NameMax: 6, Charset: "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ +-/[](){}_*,'|",
@@ -396,6 +399,49 @@ func yaesuRound(hz int64) int64 {
 	return hz
 }
 
+// vxAdjNeed: frequenza sul passo da 12,5 kHz che non cade su un multiplo di 5 kHz
+// (le sole per cui la VX-6 usa la cifra dei 100 Hz)
+func vxAdjNeed(hz int64) bool { return hz > 0 && hz%12500 == 0 && hz%5000 != 0 }
+
+// vxAdjOf: cifra dei 100 Hz da memorizzare per hz (0 se non serve)
+func vxAdjOf(hz int64) int64 {
+	if vxAdjNeed(hz) {
+		return hz % 1000 / 100
+	}
+	return 0
+}
+
+// vxAdjFreq: frequenza di un canale della VX-6 dai kHz memorizzati e dalla cifra
+// dei 100 Hz. Senza la cifra (canali scritti da programmi che non la usano) i
+// 500 Hz di un canale sul passo da 12,5 kHz si sottintendono come prima; le
+// altre frequenze sono quelle scritte, al kHz (la radio non ha i passi da
+// 6,25 e da 8,33 kHz)
+func vxAdjFreq(khz, adj int64) int64 {
+	hz := khz * 1000
+	if a := hz + adj*100; adj > 0 && vxAdjNeed(a) {
+		return a
+	}
+	if adj == 0 && vxAdjNeed(hz+500) {
+		return hz + 500
+	}
+	return hz
+}
+
+// vxAdjKHz: valore da memorizzare (kHz) per una frequenza della VX-6; false se
+// non è al kHz né sul passo da 12,5 kHz
+func vxAdjKHz(hz int64) (int64, bool) {
+	k := hz / 1000
+	return k, hz > 0 && k <= 999999 && (hz%1000 == 0 || vxAdjNeed(hz))
+}
+
+// rx: frequenza di ricezione del canale
+func (f vxFam) rx(m *genModel, img []byte, r *bwEl) int64 {
+	if f.opt(m).adj {
+		return vxAdjFreq(r.F("freq").Int(img), r.F("freq_adjust").Int(img))
+	}
+	return yaesuRound(r.F("freq").Int(img) * 1000)
+}
+
 // yaesuKHz: valore da memorizzare (kHz) per la frequenza hz; false se la radio
 // non può memorizzarla
 func yaesuKHz(hz int64) (int64, bool) {
@@ -432,7 +478,7 @@ func (vx3Fam) toneOK(t, r genTone) bool { k := ft60Tmode(t, r); return k >= 0 &&
 func (vxFam) fitBySet()                 {}
 
 func (f vxFam) duplex(m *genModel, img []byte, r *bwEl) (tx int64, kept int64) {
-	rx := yaesuRound(r.F("freq").Int(img) * 1000)
+	rx := f.rx(m, img, r)
 	kept = r.F("offset").Int(img) * 1000
 	if !f.opt(m).vx3 {
 		kept = yaesuRound(kept)
@@ -443,7 +489,11 @@ func (f vxFam) duplex(m *genModel, img []byte, r *bwEl) (tx int64, kept int64) {
 	case 2:
 		return rx + kept, kept
 	case 3:
-		kept = yaesuRound(r.F("offset").Int(img) * 1000)
+		if f.opt(m).adj {
+			kept = vxAdjFreq(r.F("offset").Int(img), r.F("freq_adjust").Int(img))
+		} else {
+			kept = yaesuRound(r.F("offset").Int(img) * 1000)
+		}
 		return kept, kept
 	}
 	return rx, kept
@@ -454,7 +504,7 @@ func (f vxFam) Get(m *genModel, img []byte, i int) *Chan {
 		return nil
 	}
 	r, o := f.rec(m, i), f.opt(m)
-	c := &Chan{Rx: yaesuRound(r.F("freq").Int(img) * 1000)}
+	c := &Chan{Rx: f.rx(m, img, r)}
 	if c.Rx <= 0 {
 		return nil
 	}
@@ -534,6 +584,9 @@ func (f vxFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 			"trasmissione o in entrambi i versi, subtono e DCS misti; mai il solo tono in ricezione o codici invertiti)")
 	}
 	fk, ok := yaesuKHz(c.Rx)
+	if o.adj {
+		fk, ok = vxAdjKHz(c.Rx)
+	}
 	if !ok {
 		return fmt.Errorf("la radio non può memorizzare la frequenza %s MHz", fmtMHz(c.Rx))
 	}
@@ -543,7 +596,7 @@ func (f vxFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 		_, kept = f.duplex(m, img, r)
 		tone, dcs = r.F("tone").Int(img)&0x3F, r.F("dcs").Int(img)&0x7F
 		step = r.F("tune_step").Int(img)
-		oldRx, oldMode = yaesuRound(r.F("freq").Int(img)*1000), r.F("mode").Int(img)
+		oldRx, oldMode = f.rx(m, img, r), r.F("mode").Int(img)
 	}
 	if (!o.vx3 && step > 9) || (o.vx3 && step > 8) {
 		step = 0
@@ -592,6 +645,9 @@ func (f vxFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 		}
 	case ad > 70000000 || !ok2 || ad/1000 > 999999:
 		tk, ok := yaesuKHz(c.Tx)
+		if o.adj {
+			tk, ok = vxAdjKHz(c.Tx)
+		}
 		if !ok {
 			return fmt.Errorf("la radio non può memorizzare la frequenza di trasmissione %s MHz", fmtMHz(c.Tx))
 		}
@@ -617,7 +673,7 @@ func (f vxFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 			r.F("unknown7b").SetInt(img, 1)
 			r.F("automode").SetInt(img, 1)
 		} else {
-			for _, k := range []string{"unknown11", "step_changed", "cpu_shifted", "unknown12", "unknown2", "pager", "unknown5"} {
+			for _, k := range []string{"unknown11", "step_changed", "cpu_shifted", "freq_adjust", "unknown2", "pager", "unknown5"} {
 				r.F(k).SetInt(img, 0)
 			}
 		}
@@ -625,6 +681,13 @@ func (f vxFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 	f.flag(m, i, "valid").SetBool(img, true)
 	f.flag(m, i, "masked").SetBool(img, true)
 	r.F("freq").SetInt(img, fk)
+	if o.adj {
+		a := vxAdjOf(c.Rx)
+		if dup == 3 && a == 0 {
+			a = vxAdjOf(c.Tx)
+		}
+		r.F("freq_adjust").SetInt(img, a)
+	}
 	r.F("offset").SetInt(img, offs)
 	r.F("tone").SetInt(img, tone)
 	r.F("tmode").SetInt(img, tmode)

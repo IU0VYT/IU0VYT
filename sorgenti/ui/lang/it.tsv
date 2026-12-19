@@ -651,6 +651,7 @@ b1c61bca	Potenze e taratura di nicFW950 si regolano dal suo menu: la taratura di
 a8d0dc7e	Se canali o menu risultano sbagliati, fai il ripristino di fabbrica dal menu della radio.
 0432216d	Quando Ferrite è partito, scrivi le parti del file .ffw con il pulsante «Ferrite: scrivi le parti del file .ffw…» del passo 2.
 0c7df60a	Apri la scheda del nuovo firmware, leggi la radio e riscrivi i canali salvati.
+581d2729	Poi, dalla finestra del firmware della scheda nuova, installa il modulo SSB con il pulsante «Installa il modulo SSB…»: ogni ritorno al firmware originale lo toglie dalla radio.
 db9cd04f	Da questa scheda Ferrite si può solo aggiornare: per tornare al firmware di Radtel o passare a nicFW950 serve il ripristino della copia intera della memoria, che il programma non fa ancora in modo provato. Per farlo usa la funzione «Back to stock» del programma Ferrite Console dell'autore.
 19f61a68	Il passaggio a Ferrite non è offerto da qui: richiede funzioni ancora di prova, presenti solo nelle versioni di prova del programma. Per installare Ferrite usa il programma Ferrite Console dell'autore.
 3ddc8b3c	Indica la copia intera fatta PRIMA di installare Ferrite con «Usa una copia già fatta…» (passo 2).
@@ -706,6 +707,7 @@ a38d876d	📡 Installa il modulo SSB…
 5807c416	Tieni la radio accesa con il suo firmware (non in modalità di aggiornamento) e collegata al cavo. Ora scegli il file .BTF del firmware originale di Radtel: il programma ci cerca il modulo SSB e lo scrive nella radio. Durante la scrittura non spegnere e non scollegare.
 fefdec7c	Modulo SSB scritto e verificato. Se la radio segnala ancora che manca, spegnila e riaccendila.
 ec20cc7e	La radio ha già questo modulo SSB: non è stato scritto niente.
+e5fceb7f	Il ritorno al firmware originale (ripristino della copia intera) lo toglie: dopo, va installato di nuovo.
 70796d65	Aggiorna: carica una versione più nuova dello stesso firmware. Canali e impostazioni restano dove sono.
 f825765b	Sostituisci: cambia il tipo di firmware. È un'operazione più delicata: segui i passi uno alla volta e spunta ogni riga solo dopo averla fatta.
 cd25c01d	Ricarica: rimette nella radio il firmware di questa scheda, anche nella stessa versione. Serve per uscire dal firmware di servizio «Backup & Restore» o per rimediare a un caricamento non riuscito.
@@ -2192,7 +2194,7 @@ c69691cf	Programmi Radtel
 696a66d0	Sito di Ferrite
 71680f17	Firmware Ferrite, scritto da zero dal suo autore (sorgente pubblico, licenza PolyForm Noncommercial: uso non commerciale): non è il firmware di Radtel né nicFW950. Provato dal vero su una RT-950 Pro a dicembre 2026 con Ferrite 0.9.12. I firmware derivati da Ferrite e non ufficiali, per esempio Hiram, hanno la loro scheda «RT-950 Pro (firmware Hiram)». Il programma legge e scrive i canali e le impostazioni; da questa scheda, con «⬆ Aggiorna il firmware…», si aggiorna Ferrite con il file .ffw dell'autore o lo si sostituisce con un altro firmware.
 b78858ba	Sito di Hiram
-7863c22f	Firmware Hiram, non ufficiale e derivato da Ferrite (licenza PolyForm Noncommercial: uso non commerciale), con funzioni per le onde corte e per i segnali deboli. Non provato su una radio vera: prima la sola lettura. La scheda vale anche per le altre compilazioni non ufficiali di Ferrite. Da questa scheda, con «⬆ Aggiorna il firmware…», si aggiorna Hiram con il suo file .ffw o lo si sostituisce con un altro firmware.
+d24d4b70	Firmware Hiram, non ufficiale e derivato da Ferrite (licenza PolyForm Noncommercial: uso non commerciale), con funzioni per le onde corte e per i segnali deboli. Provato dal vero su una RT-950 Pro a dicembre 2026. La scheda vale anche per le altre compilazioni non ufficiali di Ferrite. Da questa scheda, con «⬆ Aggiorna il firmware…», si aggiorna Hiram con il suo file .ffw o lo si sostituisce con un altro firmware.
 40bc82d1	Con il firmware libero OpenGD77 la radio compare come porta seriale USB e usa un altro protocollo: apri la scheda «OpenGD77».
 b11d1334	Dalla 4.16 anche i firmware NUNU di kamilsss655 (memoria di egzumer, 115200 baud), UV-KX di joaquim.org (230 canali) e, con la scheda «OSFW o originale modificato», i firmware originali ritoccati con le bande ampliate (uvmod-kitchen, raccolta di Tunas1337).
 445a11ea	Con il firmware libero OpenGD77 la radio accesa compare come porta seriale USB: 1024 canali analogici o DMR, letti e scritti come nel programma libero qdmr. Si scrivono solo i canali e le zone; contatti, gruppi, impostazioni e taratura non si toccano.
@@ -2472,8 +2474,10 @@ af99fcbe	FTM-300D
 5b692784	FTM-300DR
 6a693f21	FTM-300DE
 93267f4e	FTM-300
-c2214ca0	FTM-150E
+4858c73f	FTM-150E / FTM-150R
 3403e4a5	FTM-150
+c2214ca0	FTM-150E
+d92170d5	FTM-150R
 bf8eba1c	Boristone
 c680baf9	Boristone BR3
 7a7df402	Weierwei
@@ -2487,6 +2491,9 @@ bdc0f5e1	BridgeCom BCM220
 2f082c6a	Retevis MA1
 eda43a1f	RT97S GMRS
 a398f52c	{0} Ripetitore GMRS.{1}
+8c261460	WLN
+73fe628b	KD-C1 Type-C
+0cc578f7	RB48 Plus
 7c9f6115	{0} 128 canali con nomi di 6 caratteri, VHF/UHF.
 e9de9bfc	TH-UV3R 2,5 kHz
 d10461a3	{0} Versione con passo da 2,5 kHz e due potenze.
@@ -2705,7 +2712,6 @@ c0e6193b	{0}{1} 4.7: 16 canali con nomi di 6 caratteri.
 25f37602	{0} 4.7: 16 canali UHF 400-470 MHz; la password di programmazione resta quella della radio (si legge e si riscrive com'è). Il driver di CHIRP è sperimentale: i canali sono verificati dai suoi autori su una radio vera, le impostazioni generali (quelle della T18) non ancora.
 b83f88c4	MURS
 a2dc83ab	{0}{1} Come in CHIRP la potenza dei canali si legge ma i canali scritti risultano ad alta potenza.
-8c261460	WLN
 cfe752af	È la Retevis RT22. {0}
 86f39aa5	{0} 4.7: tribanda (VHF, 220 MHz, UHF), 128 canali, nomi di 5 caratteri. Il driver di CHIRP è indicato come sperimentale dai suoi autori: tieni sempre la copia della lettura.
 97bcae89	{0} 200 canali con nome di 10 caratteri, tre potenze (5, 2,5 e 0,5 W).
@@ -2896,6 +2902,13 @@ d12d2575	la tabella degli scostamenti sulla radio non è più quella di quando �
 48e11f02	scelta del canale
 c7825ae0	cancellazione del canale
 1b579799	la radio ha rifiutato il canale {0} (posizione {1}): è protetto, o il banco è protetto? I canali già scritti restano, gli altri no
+6f52d514	AnyTone AT-5189
+b9c70a35	Alta 25 W
+ba4af50d	Media 10 W
+affaf9f3	Bassa 5 W
+fc25309b	Veicolare per i 4 metri: collega il cavo di programmazione, poi accendi la radio. {0}{1}
+76501a96	questa radio non permette di disabilitare la trasmissione sul canale
+0104eb8c	la radio non può memorizzare la frequenza di trasmissione {0} MHz
 693a77cc	Veicolare: collega il cavo di programmazione, poi accendi la radio. 758 canali (1-758). AM, compander, inversione, «talk around», PTT ID, blocco su canale occupato e segnalazioni dei canali si conservano; il subtono personalizzato e lo scrambler di un canale modificato si perdono, come in CHIRP. Driver di CHIRP (sperimentale), provato con una radio simulata: prima la sola lettura.
 6812ae5a	abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ 1234567890-*#
 c312d135	Alta 50 W
@@ -2910,9 +2923,6 @@ b2c9a572	AnyTone AT-5888UV III
 f4689d9a	{0}Veicolare: collega il cavo di programmazione, poi accendi la radio. {1}
 2ee42f97	Veicolare: collega il cavo di programmazione, poi accendi la radio. 200 canali (1-200); le gamme di frequenza dipendono dal limite di banda impostato nella radio. Il blocco su canale occupato dei canali si conserva. Driver di CHIRP (sperimentale), provato con una radio simulata: prima la sola lettura.
 d1c813a0	ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-
-affaf9f3	Bassa 5 W
-ba4af50d	Media 10 W
-b9c70a35	Alta 25 W
 92b9a20f	MICRON
 593a9b8d	MICRONP
 95a0d879	Il limite di banda della radio è diverso da quello del file: alcuni canali potrebbero non funzionare.
@@ -2936,7 +2946,6 @@ f4360ebf	immagine non adatta a questa radio: leggi prima la radio, modifica i ca
 28cee59a	Media 20 W
 fcf3782f	Alta 30 W
 4615791e	250 canali con nomi di 16 caratteri (12 nel canale 250). Fra 219 e 220 MHz i canali sono sempre «solo dati»; ricezione e trasmissione devono stare nella stessa banda. {0}
-76501a96	questa radio non permette di disabilitare la trasmissione sul canale
 97eb64c5	la radio non può memorizzare lo scostamento fra ricezione e trasmissione di questo canale
 e1e5afd3	BCM-144
 32d549d8	BCM-440
@@ -3212,7 +3221,6 @@ a7cffaf9	Quansheng UV-K5 / UV-K6 (firmware R3b0rn di fagci)
 0f59247c	Minima
 612fe095	Firmware libero R3b0rn di fagci (la radio risponde «R3b0rn»). Accendi la radio, poi collega il cavo al connettore microfono/altoparlante. I canali dipendono dalla memoria montata: 298 con quella originale, fino a 1024 con una memoria più grande; le posizioni oltre quelle della radio non si possono usare. Nomi di 9 caratteri; un canale senza nome prende come nome la frequenza, perché per il firmware un canale senza nome non esiste. «Scan» mette il canale nella lista di scansione 1 (le altre liste si conservano). Modulazione e ricevitore del canale restano quelli impostati sulla radio (FM per un canale nuovo, AM nella banda aerea). Si leggono e si scrivono solo i canali: impostazioni, VFO, preset e correzione SSB non si toccano. Le versioni vecchie del firmware, con la memoria disposta in altro modo, vengono rifiutate. Ricavato dai sorgenti del firmware.
 baa18d66	la memoria di questa radio ha {0} canali
-0104eb8c	la radio non può memorizzare la frequenza di trasmissione {0} MHz
 67cbd442	carattere non ammesso nel nome
 05e30fdf	lettura della memoria a 0x{0} incompleta
 34a24db7	blocco di scrittura non multiplo di 8 byte
@@ -3662,6 +3670,8 @@ c334ba3b	Wouxun {0}
 d3eca899	Media 4,5 W
 ea487aee	Alta 20 W
 395ad849	Unknown4_shft_dir
+0bd13a71	Wouxun KG-989G
+73516a35	Radio GMRS: 400 canali con nomi di 6 caratteri. La radio trasmette solo sulle frequenze GMRS. {0}
 81ed0214	Accendi la radio con il cavo collegato (19200 baud). 999 canali con nomi di 8 caratteri. Driver di CHIRP (sperimentale).
 4da54aeb	Alta 2,5 W
 fa55facd	Accendi la radio con il cavo collegato (19200 baud). 999 canali con nomi di 12 caratteri. Driver di CHIRP (sperimentale).
@@ -3860,6 +3870,10 @@ aedefcaf	i canali {0} sono sempre a banda stretta
 044299f1	sul canale {0} la trasmissione non si può attivare o disattivare (come in CHIRP)
 7ff918f4	i canali FRS 8-14 sono sempre a bassa potenza
 12572387	i canali PMR446 sono sempre a 0,5 W
+9b926123	Retevis RB48 Plus
+b77b1442	PHOGRQX
+090da20e	Radio GMRS: 30 canali senza nome a frequenza fissa. {0}
+eb316973	il canale {0} della {1} è un canale {2} fisso: frequenza di trasmissione non modificabile
 d90b8f70	Retevis RB65
 07dd5689	questa radio ha una sola frequenza per canale e trasmette dove riceve
 7c676702	questa radio ha un solo tono per canale, uguale in ricezione e in trasmissione
@@ -3926,7 +3940,6 @@ abb7629c	Accendi la radio con il cavo collegato. Radio senza nomi dei canali (dr
 4c2f7018	Canali 1-16 PMR446 fissi: frequenza, banda e potenza non modificabili (come CHIRP).
 3c05b3fd	Canali 1-{0} GMRS fissi: frequenza non modificabile (come CHIRP).
 6c1784ba	il canale {0} della {1} è un canale {2} fisso: non si può cancellare
-eb316973	il canale {0} della {1} è un canale {2} fisso: frequenza di trasmissione non modificabile
 fc563091	il canale {0} della {1} è un canale {2} fisso: frequenza {3} MHz non modificabile
 9169d129	il canale {0} della {1} è un canale {2} fisso: sempre a banda stretta
 07bcc3fb	il canale {0} della {1} è un canale {2} fisso: potenza non modificabile
@@ -4127,6 +4140,9 @@ d14e58c3	Retevis RT622
 cca425aa	Zastone ZT-X6
 150a1a01	Luiton LT-316
 710f8330	TID TD-M8
+18d44d3c	WLN KD-C1T (PMR446)
+1bda2600	TUOGRGS
+e5990911	Radio PMR446 senza nomi dei canali. {0}
 c39acfa3	Radio senza display: i canali non hanno nome. Ricavato dal programma del costruttore «T20 FRS» (v1.0.1, lo stesso che Baofeng dà per la T22 in versione FRS e TIDRADIO per la TD-M8S); una password di lettura e scrittura già impostata sulla radio non ferma la lettura né la scrittura e resta com'è.
 baebb9fa	T22 FRS
 050e47ea	Baofeng T22 (FRS, USA)

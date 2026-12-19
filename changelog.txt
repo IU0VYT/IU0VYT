@@ -3,6 +3,27 @@ IU0VYT FLASH - REGISTRO DELLE MODIFICHE
 Copyright (C) 2026 Daniele "IU0VYT" Bonifazi - GNU GPL v3 o successiva
 
 
+4.68.0 (19/12/2026)
+-------------------
+- Quattro radio nuove con i driver di CHIRP: veicolare per i 4 metri AnyTone
+  AT-5189 (250 canali), Wouxun KG-989G (GMRS, 400 canali), Retevis RB48 Plus
+  (GMRS, 30 canali a frequenza fissa) e WLN KD-C1T (PMR446, 16 canali), con
+  canali e impostazioni
+- Allineamento al CHIRP di dicembre 2026: Yaesu VX-6 (frequenze sul passo da
+  12,5 kHz), FTM-300DR e FTM-150 (canali da 8,33 kHz della banda aerea,
+  scostamenti oltre 12,75 MHz, nomi con caratteri giapponesi; la FTM-150
+  vale anche per la versione R, con nomi di 8 caratteri e ricezione fino a
+  550 MHz), Kenwood TH-D74, TH-D75 e TM-D750 (sulla TM-D750 la FM stretta e
+  il modo DR ora hanno i valori giusti)
+- Ferrite e Hiram: modulo SSB dopo un cambio di firmware: la procedura
+  guidata verso Ferrite e verso Hiram ricorda, come ultimo passo, di
+  installare il modulo SSB: ogni ritorno al firmware originale lo toglie
+  dalla radio (visto sulla RT-950 Pro)
+- Hiram provato su una radio vera: tolto dalla scheda l'avviso «non
+  provato»: canali, zone, modulo SSB e cambi di firmware sono stati provati
+  dall'autore su una RT-950 Pro
+- Galleria: 820 modelli di 64 marche (770 con canali, 684 con impostazioni).
+
 4.67.0 (19/12/2026)
 -------------------
 - Ferrite e Hiram: modulo SSB dai file veri di Radtel: corretto «Installa il

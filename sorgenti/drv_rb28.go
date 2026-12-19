@@ -29,6 +29,7 @@ type rb28Opt struct {
 	magic string
 	lock  string // "frs" (RB28), "pmr" (RB628), "" (RB48, RB648: tutte le frequenze)
 	size  int
+	fp    string // 4.68: il solo identificativo ammesso (vuoto: i due della famiglia)
 }
 
 type rb28Fam struct{}
@@ -328,7 +329,7 @@ func (s *rawSess) rb28Enter(o *rb28Opt) error {
 		return err
 	}
 	id := readUpTo(s.ctx, s.p, 8, time.Second)
-	if !bytes.Contains(id, []byte("P32073\x02\xFF")) && !bytes.Contains(id, []byte("P32073\x00\xFF")) {
+	if o.fp != "" && !bytes.Contains(id, []byte(o.fp)) || !bytes.Contains(id, []byte("P32073\x02\xFF")) && !bytes.Contains(id, []byte("P32073\x00\xFF")) {
 		return rErr("identificazione della radio non riuscita (% X)", id)
 	}
 	return s.ack2()

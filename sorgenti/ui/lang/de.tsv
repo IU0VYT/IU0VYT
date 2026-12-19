@@ -7005,7 +7005,6 @@ cd2b7f07	Besitzerkarte: Name
 2d896fba	Besitzerkarte: Telefon
 96b679d3	Besitzerkarte: E-Mail
 d182133e	Text unter dem Logo beim Einschalten
-7863c22f	Hiram-Firmware, inoffiziell und von Ferrite abgeleitet (Lizenz PolyForm Noncommercial: nicht kommerzielle Nutzung), mit Funktionen für Kurzwelle und schwache Signale. Nicht an einem echten Funkgerät getestet: zuerst nur lesen. Diese Karte gilt auch für andere inoffizielle Ferrite-Builds. Von dieser Karte aus wird Hiram mit „⬆ Firmware aktualisieren…“ über seine .ffw-Datei aktualisiert oder durch eine andere Firmware ersetzt.
 71680f17	Firmware Ferrite, von ihrem Autor von Grund auf geschrieben (öffentlicher Quelltext, Lizenz PolyForm Noncommercial: nichtkommerzielle Nutzung): weder die Firmware von Radtel noch nicFW950. Im Dezember 2026 an einem echten RT-950 Pro mit Ferrite 0.9.12 erprobt. Inoffizielle, von Ferrite abgeleitete Firmware wie Hiram hat ihre eigene Karte „RT-950 Pro (Firmware Hiram)“. Das Programm liest und schreibt Kanäle und Einstellungen; von dieser Registerkarte aus wird Ferrite mit «⬆ Firmware aktualisieren…» mit der .ffw-Datei des Autors aktualisiert oder durch eine andere Firmware ersetzt.
 bd5d621e	LSB
 0b6be30e	1200 baud
@@ -7056,3 +7055,20 @@ fd3876ba	Warten auf das Funkgerät
 9b9004c7	Radtel RT-950 Pro mit der Firmware Hiram: 4000 Kanäle mit Namen bis zu 16 Zeichen. Programmierkabel des Funkgeräts, 115200 Baud, Funkgerät eingeschaltet. Lies zuerst das Funkgerät aus und bewahre die Kopie auf. Das Programm übergibt Kanäle und Zonen dem Funkgerät, das sie selbst prüft und speichert: Die Kalibrierung wird nie geschrieben; jeder Kanal kann in einer Zone liegen (Spalte „Zone“; Zonen legt man mit „✎ Zonennamen“ an); die Einstellungen werden gelesen und, wenn du sie änderst, vom Funkgerät geprüft und angewendet; vor dem Schreiben liest das Programm das Funkgerät erneut und sendet nur die geänderten Kanäle.
 084e3af8	Signus XTR-5
 d0ae527d	diese Datei ist keine Originalfirmware von Radtel für das RT-950 Pro: Wähle die von der Radtel-Website heruntergeladene .BTF-Datei
+090da20e	GMRS-Funkgerät: 30 Kanäle ohne Namen mit fester Frequenz. {0}
+73516a35	GMRS-Funkgerät: 400 Kanäle mit Namen aus 6 Zeichen. Das Funkgerät sendet nur auf den GMRS-Frequenzen. {0}
+e5990911	PMR446-Funkgerät ohne Kanalnamen. {0}
+fc25309b	Mobilfunkgerät für das 4-m-Band: Programmierkabel anschließen, dann das Funkgerät einschalten. {0}{1}
+581d2729	Danach im Firmware-Fenster der neuen Karte das SSB-Modul mit der Schaltfläche «SSB-Modul installieren…» installieren: Jede Rückkehr zur Original-Firmware entfernt es aus dem Funkgerät.
+e5fceb7f	Die Rückkehr zur Original-Firmware (Wiederherstellung der vollständigen Kopie) entfernt es: Danach muss es erneut installiert werden.
+d24d4b70	Hiram-Firmware, inoffiziell und von Ferrite abgeleitet (Lizenz PolyForm Noncommercial: nicht kommerzielle Nutzung), mit Funktionen für Kurzwelle und schwache Signale. Im Dezember 2026 an einem echten RT-950 Pro getestet. Diese Karte gilt auch für andere inoffizielle Ferrite-Builds. Von dieser Karte aus wird Hiram mit „⬆ Firmware aktualisieren…“ über seine .ffw-Datei aktualisiert oder durch eine andere Firmware ersetzt.
+0bd13a71	Wouxun KG-989G
+0cc578f7	RB48 Plus
+18d44d3c	WLN KD-C1T (PMR446)
+4858c73f	FTM-150E / FTM-150R
+6f52d514	AnyTone AT-5189
+73fe628b	KD-C1 Type-C
+9b926123	Retevis RB48 Plus
+d92170d5	FTM-150R
+1bda2600	TUOGRGS
+b77b1442	PHOGRQX

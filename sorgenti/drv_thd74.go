@@ -48,6 +48,30 @@ func (o *thd74Opt) defStep() int64 {
 	return 0
 }
 
+// modi del canale: 0 FM, 1 DV, 2 AM, poi sui palmari 3-5 SSB e CW, 6 FM stretta,
+// 7 DR; sulla TM-D750 (corretto in CHIRP nel dicembre 2026) 3 FM stretta, 4 DR
+func (o *thd74Opt) modeNFM() int64 {
+	if o.d750 {
+		return 3
+	}
+	return 6
+}
+
+func (o *thd74Opt) modeDR() int64 {
+	if o.d750 {
+		return 4
+	}
+	return 7
+}
+
+// modo letto dal canale; un valore che la radio non ha vale FM (come CHIRP)
+func (o *thd74Opt) mode(v int64) int64 {
+	if v > o.modeDR() {
+		return 0
+	}
+	return v
+}
+
 func (o *thd74Opt) maxStep() int64 {
 	if o.d750 {
 		return 12
@@ -116,8 +140,7 @@ struct memory {
     ul32 freq;
     ul32 offset;
     u8 tuning_step:4,
-       split_tuning_step:3,
-       unknown2:1;
+       split_tuning_step:4;
     u8 unknown3_0:1,
        mode:3,
        narrow:1,
@@ -249,9 +272,10 @@ func (f thd74Fam) Get(m *genModel, img []byte, i int) *Chan {
 	case r.F("duplex").Int(img) == 2:
 		c.Tx = c.Rx - offs
 	}
-	mode := r.F("mode").Int(img)
-	c.Dig = mode == 1 || mode == 7
-	c.Narrow = mode == 6
+	o := m.Opt.(*thd74Opt)
+	mode := o.mode(r.F("mode").Int(img))
+	c.Dig = mode == 1 || mode == o.modeDR()
+	c.Narrow = mode == o.modeNFM()
 	if !c.Dig {
 		tone := func(k int64) string {
 			if k >= 0 && int(k) < len(chirpTones) {
@@ -341,9 +365,9 @@ func (f thd74Fam) Set(m *genModel, img []byte, i int, c *Chan) error {
 	var calls []byte
 	code := int64(0)
 	if !wasEmpty {
-		oldMode, oldRx = r.F("mode").Int(img), r.F("freq").Int(img)
+		oldMode, oldRx = o.mode(r.F("mode").Int(img)), r.F("freq").Int(img)
 		offs, step = r.F("offset").Int(img), r.F("tuning_step").Int(img)
-		if oldMode == 1 || oldMode == 7 {
+		if oldMode == 1 || oldMode == o.modeDR() {
 			calls = append([]byte{}, img[r.F("dv_urcall").Off:r.F("dv_urcall").Off+24]...)
 			code = r.F("dv_code").Int(img)
 		} else {
@@ -397,25 +421,24 @@ func (f thd74Fam) Set(m *genModel, img []byte, i int, c *Chan) error {
 	default:
 		dup, offs = 2, -d
 	}
-	// modo: 0 FM, 1 DV, 2 AM, 6 FM stretta, 7 DR; gli altri (SSB, CW) restano se
-	// la frequenza non cambia
+	// modo: FM, DV, AM, FM stretta, DR; gli altri (SSB, CW, solo sui palmari)
+	// restano se la frequenza non cambia
 	mode := int64(0)
 	switch {
 	case c.Dig:
 		mode = 1
-		if oldMode == 7 {
-			mode = 7
+		if oldMode == o.modeDR() {
+			mode = oldMode
 		}
-	case !wasEmpty && oldRx == c.Rx && oldMode >= 2 && oldMode <= 5:
+	case !wasEmpty && oldRx == c.Rx && (oldMode == 2 || !o.d750 && oldMode >= 3 && oldMode <= 5):
 		mode = oldMode
 	case icx90Mode(c.Rx) == 2:
 		mode = 2
 	case c.Narrow:
-		mode = 6
+		mode = o.modeNFM()
 	}
-	if stale := r.F("mode").Int(img); calls == nil && (c.Dig || wasEmpty && (stale == 1 || stale == 7)) {
-		// canale D-STAR nuovo: chiamata generale, nessun ripetitore (CHIRP la scrive
-		// anche nei canali analogici nuovi, dove non ha effetto)
+	if calls == nil && c.Dig {
+		// canale D-STAR nuovo: chiamata generale, nessun ripetitore
 		calls = make([]byte, 24)
 		copy(calls, "CQCQCQ")
 	}
@@ -433,6 +456,9 @@ func (f thd74Fam) Set(m *genModel, img []byte, i int, c *Chan) error {
 	}
 	fl.F("used").SetInt(img, used)
 	r.Fill(img, 0)
+	// due bit che il programma del costruttore mette sempre a 1 quando scrive un
+	// canale (significato non noto; come CHIRP dal 12/2026)
+	r.F("unknown5_2").SetInt(img, 3)
 	if wasEmpty {
 		fl.F("group").SetInt(img, 0)
 	}
@@ -444,7 +470,7 @@ func (f thd74Fam) Set(m *genModel, img []byte, i int, c *Chan) error {
 	r.F("split_tuning_step").SetInt(img, sstep)
 	r.F("tuning_step").SetInt(img, step)
 	r.F("mode").SetInt(img, mode)
-	r.F("narrow").SetBool(img, mode == 6)
+	r.F("narrow").SetBool(img, mode == o.modeNFM())
 	r.F("rtone").SetInt(img, rtone)
 	r.F("ctone").SetInt(img, ctone)
 	r.F("dtcs_code").SetInt(img, dcs)

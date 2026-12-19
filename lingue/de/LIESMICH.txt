@@ -1,6 +1,6 @@
 IU0VYT FLASH - KANÄLE, RELAIS UND FIRMWARE VON FUNKGERÄTEN
 ==========================================================
-Version 4.67.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
+Version 4.68.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
 Sprachen.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
@@ -11,6 +11,25 @@ Dies ist die deutsche Übersetzung von LEGGIMI.txt (das italienische Original is
 maßgebliche Text). Die Neuerungen früherer Versionen stehen im italienischen
 CHANGELOG.txt im Hauptordner (CHANGELOG.txt hier enthält den übersetzten Eintrag
 4.13).
+Neu in 4.68.0:
+- Vier neue Funkgeräte mit den CHIRP-Treibern: Mobilfunkgerät für das 4-m-Band
+  AnyTone AT-5189 (250 Kanäle), Wouxun KG-989G (GMRS, 400 Kanäle), Retevis RB48
+  Plus (GMRS, 30 Kanäle mit fester Frequenz) und WLN KD-C1T (PMR446, 16 Kanäle),
+  mit Kanälen und Einstellungen
+- Angleichung an CHIRP vom Dezember 2026: Yaesu VX-6 (Frequenzen im
+  12,5-kHz-Raster), FTM-300DR und FTM-150 (8,33-kHz-Kanäle des Flugfunkbands,
+  Ablagen über 12,75 MHz, Namen mit japanischen Zeichen; das FTM-150 gilt jetzt
+  auch für die R-Version, mit Namen aus 8 Zeichen und Empfang bis 550 MHz),
+  Kenwood TH-D74, TH-D75 und TM-D750 (beim TM-D750 haben Schmalband-FM und
+  DR-Modus jetzt die richtigen Werte)
+- Ferrite und Hiram: SSB-Modul nach einem Firmware-Wechsel: der geführte Ablauf zu
+  Ferrite und zu Hiram erinnert als letzten Schritt daran, das SSB-Modul zu
+  installieren: Jede Rückkehr zur Original-Firmware entfernt es aus dem Funkgerät
+  (am RT-950 Pro beobachtet)
+- Hiram an einem echten Funkgerät getestet: der Hinweis «nicht getestet» wurde von
+  der Karte entfernt: Kanäle, Zonen, SSB-Modul und Firmware-Wechsel hat der Autor
+  an einem RT-950 Pro getestet
+- Galerie: 820 Modelle von 64 Marken (770 mit Kanälen, 684 mit Einstellungen).
 Neu in 4.67.0:
 - Ferrite und Hiram: SSB-Modul aus den echten Radtel-Dateien: „SSB-Modul
   installieren…“ korrigiert: Mit allen Original-.BTF-Dateien (V0.27, V0.29, V0.30)

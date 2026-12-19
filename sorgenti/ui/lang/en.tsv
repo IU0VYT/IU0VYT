@@ -7005,7 +7005,6 @@ cd2b7f07	Owner card: name
 2d896fba	Owner card: phone
 96b679d3	Owner card: e-mail
 d182133e	Text under the logo at power on
-7863c22f	Hiram firmware, unofficial and derived from Ferrite (PolyForm Noncommercial licence: non-commercial use), with functions for shortwave and weak signals. Not tested on a real radio: read only at first. This tab also covers other unofficial builds of Ferrite. From this tab, with “⬆ Update the firmware…”, you update Hiram with its .ffw file or replace it with another firmware.
 71680f17	Ferrite firmware, written from scratch by its author (public source, PolyForm Noncommercial license: noncommercial use): it is neither Radtel's firmware nor nicFW950. Tried on a real RT-950 Pro in December 2026 with Ferrite 0.9.12. Unofficial firmware derived from Ferrite, such as Hiram, has its own tab, “RT-950 Pro (Hiram firmware)”. The program reads and writes channels and settings; from this tab, with “⬆ Update the firmware…”, you update Ferrite with the author's .ffw file or replace it with another firmware.
 bd5d621e	LSB
 0b6be30e	1200 baud
@@ -7056,3 +7055,20 @@ fd3876ba	Waiting for the radio
 9b9004c7	Radtel RT-950 Pro with the Hiram firmware: 4000 channels with names up to 16 characters. The radio's programming cable, 115200 baud, radio switched on. First read the radio and keep the copy. The program hands channels and zones to the radio, which checks and saves them itself: calibration is never written; each channel can belong to one zone (“Zone” column; zones are created with “✎ Zone names”); the settings are read and, if you change them, the radio checks and applies them; before writing, the program reads the radio again and sends only the channels that changed.
 084e3af8	Signus XTR-5
 d0ae527d	this file is not an original Radtel firmware for the RT-950 Pro: choose the .BTF file downloaded from Radtel's website
+090da20e	GMRS radio: 30 unnamed channels on fixed frequencies. {0}
+73516a35	GMRS radio: 400 channels with 6-character names. The radio transmits only on GMRS frequencies. {0}
+e5990911	PMR446 radio without channel names. {0}
+fc25309b	Mobile radio for the 4 m band: connect the programming cable, then switch the radio on. {0}{1}
+581d2729	Then, from the firmware window of the new tab, install the SSB module with the “Install the SSB module…” button: every return to the original firmware removes it from the radio.
+e5fceb7f	Returning to the original firmware (restore of the full copy) removes it: afterwards it has to be installed again.
+d24d4b70	Hiram firmware, unofficial and derived from Ferrite (PolyForm Noncommercial licence: non-commercial use), with functions for shortwave and weak signals. Tried on a real RT-950 Pro in December 2026. This tab also covers other unofficial builds of Ferrite. From this tab, with “⬆ Update the firmware…”, you update Hiram with its .ffw file or replace it with another firmware.
+0bd13a71	Wouxun KG-989G
+0cc578f7	RB48 Plus
+18d44d3c	WLN KD-C1T (PMR446)
+4858c73f	FTM-150E / FTM-150R
+6f52d514	AnyTone AT-5189
+73fe628b	KD-C1 Type-C
+9b926123	Retevis RB48 Plus
+d92170d5	FTM-150R
+1bda2600	TUOGRGS
+b77b1442	PHOGRQX

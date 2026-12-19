@@ -1,11 +1,30 @@
 IU0VYT FLASH - CANALI, PONTI E FIRMWARE DELLE RADIO RICETRASMITTENTI
 ====================================================================
-Versione 4.67.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
+Versione 4.68.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
 Autore: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sito web: https://iu0vyt.github.io/IU0VYT/
 Codice sorgente e rilasci: https://github.com/IU0VYT/IU0VYT
 Licenza: GNU General Public License versione 3 o successiva (software libero, SENZA
 ALCUNA GARANZIA): vedi LICENSE.txt e AUTORI_E_LICENZE.txt.
+Novità della 4.68.0:
+- Quattro radio nuove con i driver di CHIRP: veicolare per i 4 metri AnyTone
+  AT-5189 (250 canali), Wouxun KG-989G (GMRS, 400 canali), Retevis RB48 Plus
+  (GMRS, 30 canali a frequenza fissa) e WLN KD-C1T (PMR446, 16 canali), con
+  canali e impostazioni
+- Allineamento al CHIRP di dicembre 2026: Yaesu VX-6 (frequenze sul passo da
+  12,5 kHz), FTM-300DR e FTM-150 (canali da 8,33 kHz della banda aerea,
+  scostamenti oltre 12,75 MHz, nomi con caratteri giapponesi; la FTM-150
+  vale anche per la versione R, con nomi di 8 caratteri e ricezione fino a
+  550 MHz), Kenwood TH-D74, TH-D75 e TM-D750 (sulla TM-D750 la FM stretta e
+  il modo DR ora hanno i valori giusti)
+- Ferrite e Hiram: modulo SSB dopo un cambio di firmware: la procedura
+  guidata verso Ferrite e verso Hiram ricorda, come ultimo passo, di
+  installare il modulo SSB: ogni ritorno al firmware originale lo toglie
+  dalla radio (visto sulla RT-950 Pro)
+- Hiram provato su una radio vera: tolto dalla scheda l'avviso «non
+  provato»: canali, zone, modulo SSB e cambi di firmware sono stati provati
+  dall'autore su una RT-950 Pro
+- Galleria: 820 modelli di 64 marche (770 con canali, 684 con impostazioni).
 Novità della 4.67.0:
 - Ferrite e Hiram: modulo SSB dai file veri di Radtel: corretto «Installa il
   modulo SSB…», che con tutti i file .BTF originali (V0.27, V0.29, V0.30)

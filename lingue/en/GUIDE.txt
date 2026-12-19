@@ -1,6 +1,6 @@
 IU0VYT FLASH - CHANNELS, REPEATERS AND FIRMWARE OF TRANSCEIVER RADIOS
 =====================================================================
-Version 4.67.0 - a single executable file, no installation, interface in 13 languages.
+Version 4.68.0 - a single executable file, no installation, interface in 13 languages.
 Author: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
 Source code and releases: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,24 @@ WARRANTY): see LICENSE.txt and AUTHORS_AND_LICENSES.txt.
 This is the English translation of LEGGIMI.txt (the Italian original is the reference
 text). The news of the earlier versions is in the Italian CHANGELOG.txt in the main
 folder (CHANGELOG.txt here contains the translated 4.13 entry).
+What's new in 4.68.0:
+- Four new radios with the CHIRP drivers: AnyTone AT-5189 mobile for the 4 m band
+  (250 channels), Wouxun KG-989G (GMRS, 400 channels), Retevis RB48 Plus (GMRS, 30
+  fixed-frequency channels) and WLN KD-C1T (PMR446, 16 channels), with channels and
+  settings
+- Aligned with CHIRP of December 2026: Yaesu VX-6 (frequencies on the 12.5 kHz
+  step), FTM-300DR and FTM-150 (8.33 kHz air-band channels, offsets above 12.75
+  MHz, names with Japanese characters; the FTM-150 now also covers the R version,
+  with 8-character names and reception up to 550 MHz), Kenwood TH-D74, TH-D75 and
+  TM-D750 (on the TM-D750 narrow FM and DR mode now have the right values)
+- Ferrite and Hiram: SSB module after a firmware change: the guided procedure
+  towards Ferrite and towards Hiram now reminds you, as its last step, to install
+  the SSB module: every return to the original firmware removes it from the radio
+  (seen on the RT-950 Pro)
+- Hiram tried on a real radio: the “not tested” warning has been removed from its
+  tab: channels, zones, SSB module and firmware changes were tried by the author on
+  an RT-950 Pro
+- Gallery: 820 models of 64 brands (770 with channels, 684 with settings).
 What's new in 4.67.0:
 - Ferrite and Hiram: SSB module from Radtel's real files: fixed “Install the SSB
   module…”, which answered “the SSB module is not in this file” with every original

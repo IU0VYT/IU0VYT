@@ -1003,7 +1003,7 @@ func (e *rt22Emu) serve(p Port) error {
 		b, err = emuByte(p)
 		got = append(got[1:], b)
 	}
-	if err != nil || string(got) != "PROGRGS" {
+	if err != nil || string(got) != string(o.hello()) {
 		return fmt.Errorf("comando di programmazione atteso")
 	}
 	p.Write([]byte{0x06})
@@ -1022,10 +1022,12 @@ func (e *rt22Emu) serve(p Port) error {
 		return fmt.Errorf("0x06 atteso")
 	}
 	p.Write([]byte{0x06})
-	if b, err := emuByte(p); err != nil || b != 0x07 {
-		return fmt.Errorf("0x07 atteso")
+	if !o.noMode {
+		if b, err := emuByte(p); err != nil || b != 0x07 {
+			return fmt.Errorf("0x07 atteso")
+		}
+		p.Write([]byte{0x4E})
 	}
-	p.Write([]byte{0x4E})
 	for {
 		c, err := emuByte(p)
 		if err != nil || c == 'E' {
