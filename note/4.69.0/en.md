@@ -25,10 +25,26 @@ Release page on GitHub, with the download: [V.4.69.0](https://github.com/IU0VYT/
 IU0VYT Flash V.4.69.0 for Microsoft Windows 10/11
 
 ### What's new
-- **Security: CodeQL alerts fixed**: restoring the RT-950 Pro full memory copy reads only the file chosen by the user, never a path sent with the request; in the test build (Linux) the addresses of the simulated servers are accepted only if they point to this computer; the translation test bench no longer takes folder and language from the command line
+- **Security: CodeQL alerts fixed (5/6)**: restoring the RT-950 Pro full memory copy reads only the file chosen by the user, never a path sent with the request; in the test build (Linux) the addresses of the simulated servers are accepted only if they point to this computer; the translation test bench no longer takes folder and language from the command line
 - Gallery: 820 models of 64 brands (770 with channels, 684 with settings).
 
 ### Notes
 - Nothing changes in use: the full memory copy is restored as before.
 - Independent program, not affiliated with the radio manufacturers.
 - Tests passed: general part of the suite; the radio drivers are unchanged from 4.68.0 (comparisons with CHIRP not repeated).
+
+---
+
+This version also includes the news of version 4.68.0, which did not have a stable release of its own. Here it is.
+
+## IU0VYT Flash 4.68.0
+
+### What's new
+- **Four new radios with the CHIRP drivers**: AnyTone AT-5189 mobile for the 4 m band (250 channels), Wouxun KG-989G (GMRS, 400 channels), Retevis RB48 Plus (GMRS, 30 fixed-frequency channels) and WLN KD-C1T (PMR446, 16 channels), with channels and settings
+- **Aligned with CHIRP of December 2026**: Yaesu VX-6 (frequencies on the 12.5 kHz step), FTM-300DR and FTM-150 (8.33 kHz air-band channels, offsets above 12.75 MHz, names with Japanese characters; the FTM-150 now also covers the R version, with 8-character names and reception up to 550 MHz), Kenwood TH-D74, TH-D75 and TM-D750 (on the TM-D750 narrow FM and DR mode now have the right values)
+- **Ferrite and Hiram: SSB module after a firmware change**: the guided procedure towards Ferrite and towards Hiram now reminds you, as its last step, to install the SSB module: every return to the original firmware removes it from the radio (seen on the RT-950 Pro)
+- **Hiram tried on a real radio**: the “not tested” warning has been removed from its tab: channels, zones, SSB module and firmware changes were tried by the author on an RT-950 Pro
+
+### Notes
+- The four new radios are verified on simulated radios and compared byte by byte with CHIRP; none has been tried on a real radio: read only at first.
+- Kenwood TM-D750: a channel in narrow FM or DR mode written with an earlier version should be checked and written again.

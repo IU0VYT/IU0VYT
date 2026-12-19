@@ -25,10 +25,26 @@ Halaman keluaran di GitHub (dalam bahasa Inggeris), dengan muat turun: [V.4.69.0
 IU0VYT Flash V.4.69.0 untuk Microsoft Windows 10/11
 
 ### Baharu
-- **Keselamatan: amaran CodeQL dibetulkan**: pemulihan salinan penuh memori RT-950 Pro hanya membaca fail yang dipilih oleh pengguna, tidak sekali-kali laluan yang dihantar bersama permintaan; dalam binaan ujian (Linux) alamat pelayan simulasi hanya diterima jika menunjuk ke komputer ini; bangku ujian terjemahan tidak lagi mengambil folder dan bahasa daripada baris arahan
+- **Keselamatan: amaran CodeQL dibetulkan (5/6)**: pemulihan salinan penuh memori RT-950 Pro hanya membaca fail yang dipilih oleh pengguna, tidak sekali-kali laluan yang dihantar bersama permintaan; dalam binaan ujian (Linux) alamat pelayan simulasi hanya diterima jika menunjuk ke komputer ini; bangku ujian terjemahan tidak lagi mengambil folder dan bahasa daripada baris arahan
 - Galeri: 820 model daripada 64 jenama (770 dengan saluran, 684 dengan tetapan).
 
 ### Nota
 - Tiada perubahan dalam penggunaan: salinan penuh dipulihkan seperti sebelum ini.
 - Program bebas, tidak bergabung dengan pengeluar radio.
 - Ujian lulus: bahagian umum suite ujian; pemacu radio tidak berubah berbanding 4.68.0 (perbandingan dengan CHIRP tidak diulang).
+
+---
+
+Versi ini juga merangkumi perkara baharu versi 4.68.0, yang tidak mempunyai keluaran stabil sendiri. Inilah ia.
+
+## IU0VYT Flash 4.68.0
+
+### Baharu
+- **Empat radio baharu dengan pemacu CHIRP**: radio kenderaan untuk jalur 4 m AnyTone AT-5189 (250 saluran), Wouxun KG-989G (GMRS, 400 saluran), Retevis RB48 Plus (GMRS, 30 saluran frekuensi tetap) dan WLN KD-C1T (PMR446, 16 saluran), dengan saluran dan tetapan
+- **Penyelarasan dengan CHIRP Disember 2026**: Yaesu VX-6 (frekuensi pada langkah 12.5 kHz), FTM-300DR dan FTM-150 (saluran 8.33 kHz jalur penerbangan, ofset melebihi 12.75 MHz, nama dengan aksara Jepun; FTM-150 kini turut terpakai untuk versi R, dengan nama 8 aksara dan penerimaan hingga 550 MHz), Kenwood TH-D74, TH-D75 dan TM-D750 (pada TM-D750, FM sempit dan mod DR kini ditulis dengan nilai yang betul)
+- **Ferrite dan Hiram: modul SSB selepas pertukaran perisian tegar**: prosedur berpandu ke Ferrite dan ke Hiram mengingatkan, sebagai langkah terakhir, supaya memasang modul SSB: setiap kali kembali ke perisian tegar asal, modul itu dibuang daripada radio (dilihat pada RT-950 Pro)
+- **Hiram dicuba pada radio sebenar**: amaran «belum diuji» telah dibuang daripada kadnya: saluran, zon, modul SSB dan pertukaran perisian tegar telah dicuba oleh pengarang pada RT-950 Pro
+
+### Nota
+- Empat radio baharu disahkan pada radio simulasi dan dibandingkan bait demi bait dengan CHIRP; tiada satu pun diuji pada radio sebenar: baca sahaja dahulu.
+- Kenwood TM-D750: saluran FM sempit atau mod DR yang ditulis dengan versi terdahulu perlu disemak dan ditulis semula.
