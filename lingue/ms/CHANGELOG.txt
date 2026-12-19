@@ -6,6 +6,22 @@ Ini ialah terjemahan bahasa Melayu bagi entri terkini CHANGELOG.txt. Sejarah len
 versi terdahulu (1.0 - 4.13) ada dalam teks asal bahasa Itali, CHANGELOG.txt, dalam
 folder utama pakej; berita utama setiap versi juga diringkaskan dalam GUIDE.txt.
 
+4.70.0 (19/12/2026)
+-------------------
+- Quansheng UV-K5 / UV-K6 V3 dengan firmware Dondji: tab baharu dengan pemacu
+  CHIRP: 1024 saluran, nama juga dalam aksara Cina; hanya saluran yang ditulis,
+  tetapan dan penentukuran tidak sekali-kali
+- Kenwood TM-D710 dan TM-D710G dalam «mod klon»: dua tab baharu «salinan penuh»
+  dengan pemacu CHIRP, di samping tab yang membaca satu saluran pada satu masa:
+  seluruh memori dibaca dan ditulis sekali gus; 1000 saluran, nada, DCS,
+  frekuensi pancaran berasingan; tetapan yang dibaca daripada radio ditulis
+  semula tanpa perubahan
+- Tab Laman Utama: dalam kotak jenama, dua radio kecil dari laman utama tapak
+  web menggantikan dua penceroboh
+- Keselamatan: «eval» dibuang daripada bangku ujian terjemahan (amaran CodeQL
+  no. 64)
+- Galeri: 820 model daripada 64 jenama (770 dengan saluran, 684 dengan tetapan).
+
 4.69.0 (19/12/2026)
 -------------------
 - Keselamatan: amaran CodeQL dibetulkan: pemulihan salinan penuh memori RT-950

@@ -3,6 +3,22 @@ IU0VYT FLASH - REGISTRO DELLE MODIFICHE
 Copyright (C) 2026 Daniele "IU0VYT" Bonifazi - GNU GPL v3 o successiva
 
 
+4.70.0 (19/12/2026)
+-------------------
+- Quansheng UV-K5 / UV-K6 V3 con il firmware Dondji: scheda nuova con il
+  driver di CHIRP: 1024 canali, nomi anche in caratteri cinesi; si scrivono
+  solo i canali, mai le impostazioni e la taratura
+- Kenwood TM-D710 e TM-D710G in «modo clone»: due schede nuove «copia
+  intera» con il driver di CHIRP, accanto a quelle che leggono un canale
+  alla volta: tutta la memoria letta e scritta in una volta sola; 1000
+  canali, subtoni, DCS, frequenza di trasmissione separata; le impostazioni
+  lette dalla radio si riscrivono come sono
+- Scheda Home: nel riquadro delle marche le due radioline della home del
+  sito al posto dei due invasori
+- Sicurezza: tolto «eval» dal banco di prova delle traduzioni (avviso n. 64
+  di CodeQL)
+- Galleria: 820 modelli di 64 marche (770 con canali, 684 con impostazioni).
+
 4.69.0 (19/12/2026)
 -------------------
 - Sicurezza: avvisi di CodeQL corretti: il ripristino della copia intera

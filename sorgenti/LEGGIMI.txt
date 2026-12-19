@@ -1,11 +1,25 @@
 IU0VYT FLASH - CANALI, PONTI E FIRMWARE DELLE RADIO RICETRASMITTENTI
 ====================================================================
-Versione 4.69.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
+Versione 4.70.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
 Autore: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sito web: https://iu0vyt.github.io/IU0VYT/
 Codice sorgente e rilasci: https://github.com/IU0VYT/IU0VYT
 Licenza: GNU General Public License versione 3 o successiva (software libero, SENZA
 ALCUNA GARANZIA): vedi LICENSE.txt e AUTORI_E_LICENZE.txt.
+Novità della 4.70.0:
+- Quansheng UV-K5 / UV-K6 V3 con il firmware Dondji: scheda nuova con il
+  driver di CHIRP: 1024 canali, nomi anche in caratteri cinesi; si scrivono
+  solo i canali, mai le impostazioni e la taratura
+- Kenwood TM-D710 e TM-D710G in «modo clone»: due schede nuove «copia
+  intera» con il driver di CHIRP, accanto a quelle che leggono un canale
+  alla volta: tutta la memoria letta e scritta in una volta sola; 1000
+  canali, subtoni, DCS, frequenza di trasmissione separata; le impostazioni
+  lette dalla radio si riscrivono come sono
+- Scheda Home: nel riquadro delle marche le due radioline della home del
+  sito al posto dei due invasori
+- Sicurezza: tolto «eval» dal banco di prova delle traduzioni (avviso n. 64
+  di CodeQL)
+- Galleria: 820 modelli di 64 marche (770 con canali, 684 con impostazioni).
 Novità della 4.69.0:
 - Sicurezza: avvisi di CodeQL corretti: il ripristino della copia intera
   della RT-950 Pro legge solo il file scelto dall'utente, mai un percorso

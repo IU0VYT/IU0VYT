@@ -678,7 +678,8 @@ def main():
             det = getattr(cls, "_DETECTED_BY", None)
             if det is not None and det is not cls and hasattr(det, "detect_from_serial") and (
                     mod.__name__.endswith("ga510") or mod.__name__.endswith("retevis_h777v4")
-                    or mod.__name__.endswith("tdm11") or mod.__name__.endswith("anytone778uv")):
+                    or mod.__name__.endswith("tdm11") or mod.__name__.endswith("anytone778uv")
+                    or mod.__name__.endswith("tmd710")):
                 # 4.7 GA-510 V2, 4.8 Retevis H777 V4: classe riconosciuta da
                 # detect_from_serial di un'altra classe (come l'interfaccia di
                 # CHIRP), che entra in programmazione; poi la lettura

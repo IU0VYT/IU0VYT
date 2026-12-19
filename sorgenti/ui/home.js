@@ -13,10 +13,11 @@ const SITE_URL = 'https://iu0vyt.github.io/IU0VYT/';
 const REPO_URL = 'https://github.com/IU0VYT/IU0VYT';
 
 // riquadro delle marche (4.1) in stile cabinato da sala giochi anni '80: cornice a
-// pixel, titolo «PLAYER SELECT» con due invasori, marche in 4 colonne
-function pixelInvader(cls) {
-  // invasore 11 x 8 pixel
-  const rows = ['00100000100', '00010001000', '00111111100', '01101110110', '11111111111', '10111111101', '10100000101', '00011011000'];
+// pixel, titolo «PLAYER SELECT» fra due radioline, marche in 4 colonne
+function pixelRadio(cls) {
+  // 4.70: radiolina portatile con l'antenna e le onde, 11 x 8 pixel: lo stesso disegno
+  // originale della home del sito (docs/index.html), al posto degli invasori
+  const rows = ['01000100010', '10010101001', '01000100010', '00011111000', '00010001000', '00011111000', '00010101000', '00011111000'];
   let r = '';
   rows.forEach((row, y) => [...row].forEach((c, x) => { if (c === '1') r += `<rect x="${x}" y="${y}" width="1" height="1"/>`; }));
   return `<svg class="${cls}" viewBox="0 0 11 8" width="22" height="16" aria-hidden="true" shape-rendering="crispEdges">${r}</svg>`;
@@ -24,7 +25,7 @@ function pixelInvader(cls) {
 function brandMarquee(brands, where) {
   return `<div class="hb hb-${where}" role="group" aria-label="Marche di radio gestite: ${brands.length}">
     <div class="hb-frame"><div class="hb-in">
-      <div class="hb-title">${pixelInvader('hb-inv')}<span>PLAYER SELECT · ${brands.length} MARCHE</span>${pixelInvader('hb-inv hb-inv2')}</div>
+      <div class="hb-title">${pixelRadio('hb-inv')}<span>PLAYER SELECT · ${brands.length} MARCHE</span>${pixelRadio('hb-inv hb-inv2')}</div>
       <ul class="hb-grid">${brands.map((b, i) => `<li style="--i:${i}"><span class="hb-dot" style="background:${brandColor(b)}"></span>${esc(b)}</li>`).join('')}</ul>
     </div></div></div>`;
 }

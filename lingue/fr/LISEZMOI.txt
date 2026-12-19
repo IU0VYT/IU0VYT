@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANAUX, RELAIS ET FIRMWARE DES RADIOS ÉMETTEURS-RÉCEPTEURS
 =========================================================================
-Version 4.69.0 - un seul fichier exécutable, aucune installation, interface en 13
+Version 4.70.0 - un seul fichier exécutable, aucune installation, interface en 13
 langues.
 Auteur : Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Site web : https://iu0vyt.github.io/IU0VYT/
@@ -10,6 +10,20 @@ AUCUNE GARANTIE) : voir LICENSE.txt et AUTEURS_ET_LICENCES.txt.
 Ceci est la traduction française de LEGGIMI.txt (l'original italien est le texte de
 référence). Les nouveautés des versions précédentes se trouvent dans le CHANGELOG.txt
 italien du dossier principal (CHANGELOG.txt ici contient l'entrée 4.13 traduite).
+Nouveautés de la 4.70.0 :
+- Quansheng UV-K5 / UV-K6 V3 avec le firmware Dondji : nouvelle fiche avec le
+  pilote de CHIRP : 1024 canaux, noms aussi en caractères chinois ; seuls les
+  canaux sont écrits, jamais les réglages ni la calibration
+- Kenwood TM-D710 et TM-D710G en « mode clone » : deux nouvelles fiches « copie
+  complète » avec le pilote de CHIRP, à côté de celles qui lisent un canal à la
+  fois : toute la mémoire est lue et écrite en une seule fois ; 1000 canaux,
+  tonalités, DCS, fréquence d'émission séparée ; les réglages lus dans la radio
+  sont réécrits tels quels
+- Onglet Accueil : dans le cadre des marques, les deux petites radios de la page
+  d'accueil du site remplacent les deux envahisseurs
+- Sécurité : « eval » retiré du banc d'essai des traductions (alerte CodeQL n°
+  64)
+- Galerie : 820 modèles de 64 marques (770 avec canaux, 684 avec réglages).
 Nouveautés de la 4.69.0 :
 - Sécurité : alertes CodeQL corrigées : la restauration de la copie complète de
   la mémoire de la RT-950 Pro ne lit que le fichier choisi par l'utilisateur,

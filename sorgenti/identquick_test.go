@@ -198,6 +198,7 @@ func TestIdentQuickFamilies(t *testing.T) {
 		"ic2730Fam": true,                                      // 4.54
 		"nicfwFam":  true, "nicfw880Fam": true, "ferFam": true, // 4.61
 		"kwlFam": true, "uvk5Fam": true, "uvk5xFam": true, "uvkxFam": true, "rt900Fam": true, "jc8810Fam": true,
+		"dondjiFam": true, // 4.70: come le altre UV-K5 (saluto con la versione del firmware)
 	}
 	got := map[string]bool{}
 	n := 0

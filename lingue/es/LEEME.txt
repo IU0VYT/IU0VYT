@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANALES, REPETIDORES Y FIRMWARE DE LAS RADIOS TRANSCEPTORAS
 ==========================================================================
-Versión 4.69.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
+Versión 4.70.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sitio web: https://iu0vyt.github.io/IU0VYT/
 Código fuente y versiones: https://github.com/IU0VYT/IU0VYT
@@ -10,6 +10,20 @@ Esta es la traducción al español de LEGGIMI.txt (el original italiano es el te
 referencia). Las novedades de las versiones anteriores están en el CHANGELOG.txt
 italiano de la carpeta principal (CHANGELOG.txt aquí contiene la entrada 4.13
 traducida).
+Novedades de la 4.70.0:
+- Quansheng UV-K5 / UV-K6 V3 con el firmware Dondji: ficha nueva con el controlador
+  de CHIRP: 1024 canales, nombres también en caracteres chinos; solo se escriben
+  los canales, nunca los ajustes ni la calibración
+- Kenwood TM-D710 y TM-D710G en «modo clon»: dos fichas nuevas «copia completa» con
+  el controlador de CHIRP, junto a las que leen un canal cada vez: toda la memoria
+  se lee y se escribe de una vez; 1000 canales, subtonos, DCS, frecuencia de
+  transmisión separada; los ajustes leídos de la radio se vuelven a escribir tal
+  cual
+- Pestaña Inicio: en el recuadro de las marcas, las dos radios pequeñas de la
+  página de inicio del sitio sustituyen a los dos invasores
+- Seguridad: eliminado «eval» del banco de pruebas de las traducciones (aviso n.º
+  64 de CodeQL)
+- Galería: 820 modelos de 64 marcas (770 con canales, 684 con ajustes).
 Novedades de la 4.69.0:
 - Seguridad: alertas de CodeQL corregidas: la restauración de la copia completa de
   la memoria de la RT-950 Pro lee solo el archivo elegido por el usuario, nunca una

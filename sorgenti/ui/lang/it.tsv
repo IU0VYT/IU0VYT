@@ -2494,6 +2494,7 @@ a398f52c	{0} Ripetitore GMRS.{1}
 8c261460	WLN
 73fe628b	KD-C1 Type-C
 0cc578f7	RB48 Plus
+ecde57ab	Dalla 4.70 c'è anche la scheda «copia intera» (modo clone, driver di CHIRP), che legge e scrive tutta la memoria in una volta.
 7c9f6115	{0} 128 canali con nomi di 6 caratteri, VHF/UHF.
 e9de9bfc	TH-UV3R 2,5 kHz
 d10461a3	{0} Versione con passo da 2,5 kHz e due potenze.
@@ -3190,6 +3191,14 @@ ce2f21ad	la pagina a {0} non è stata confermata: riprova o ripristina la copia 
 5746c8c0	Zone-{0}
 bc157e4c	Lettura: {0}…
 bb3e8e20	Scrittura: {0}…
+1703bf8f	Dondji
+b1b30444	Quansheng UV-K5 / UV-K6 V3 (firmware Dondji)
+7f3de7b7	Bassa 1 W (o inferiore, se già impostata)
+f6d1a74e	Dondji v1.0
+1cbbaa85	Firmware libero Dondji per UV-K5 / UV-K6 V3 (la radio risponde «Dondji …» o «BD1AHN …»): 1024 canali, nomi anche in caratteri cinesi. Accendi la radio, poi collega il cavo. Si scrivono solo i canali: impostazioni e taratura non si toccano mai. Driver di CHIRP.
+23205155	con il firmware F4HWN la trasmissione si blocca dal menu della radio (TxLock), non dal canale
+67cbd442	carattere non ammesso nel nome
+b212ef93	Firmware della radio: {0}
 0930978f	dati della radio non riconosciuti (manca l'intestazione AUCTUSA6)
 3e15771a	struttura dei dati della radio non valida
 07fa7a7a	elenco dei moduli troppo corto
@@ -3221,7 +3230,6 @@ a7cffaf9	Quansheng UV-K5 / UV-K6 (firmware R3b0rn di fagci)
 0f59247c	Minima
 612fe095	Firmware libero R3b0rn di fagci (la radio risponde «R3b0rn»). Accendi la radio, poi collega il cavo al connettore microfono/altoparlante. I canali dipendono dalla memoria montata: 298 con quella originale, fino a 1024 con una memoria più grande; le posizioni oltre quelle della radio non si possono usare. Nomi di 9 caratteri; un canale senza nome prende come nome la frequenza, perché per il firmware un canale senza nome non esiste. «Scan» mette il canale nella lista di scansione 1 (le altre liste si conservano). Modulazione e ricevitore del canale restano quelli impostati sulla radio (FM per un canale nuovo, AM nella banda aerea). Si leggono e si scrivono solo i canali: impostazioni, VFO, preset e correzione SSB non si toccano. Le versioni vecchie del firmware, con la memoria disposta in altro modo, vengono rifiutate. Ricavato dai sorgenti del firmware.
 baa18d66	la memoria di questa radio ha {0} canali
-67cbd442	carattere non ammesso nel nome
 05e30fdf	lettura della memoria a 0x{0} incompleta
 34a24db7	blocco di scrittura non multiplo di 8 byte
 e6da29d2	la radio non ha confermato la scrittura a 0x{0}
@@ -3230,7 +3238,6 @@ bdfdc7f9	la memoria della radio non è stata preparata dal firmware R3b0rn: fai 
 32e680ea	questa versione del firmware R3b0rn ha la memoria disposta in un altro modo ({0} preset invece di {1}): per sicurezza non si legge e non si scrive
 6bee758a	Firmware della radio: {0}; memoria di {1} KiB, {2} canali
 73eb6bcc	la memoria di questa radio ({0} KiB) è diversa da quella da cui vengono i canali ({1} KiB): leggi prima questa radio
-b212ef93	Firmware della radio: {0}
 95f83ee1	Feidaxin {0}
 fd9f6464	Accendi la radio con il cavo collegato. 99 canali senza nomi, senza potenza e banda per canale (sono impostazioni generali); blocco del canale occupato e scrambler si conservano. Driver di CHIRP (sperimentale).
 1886d1b4	la radio non è entrata in modalità di programmazione: controlla il cavo e la radio, poi riprova
@@ -4278,6 +4285,11 @@ dd733ff8	Quansheng TK11
 9c299967	nome {0}: la radio accetta solo lettere senza accenti
 fe4cfcf0	risposta al collegamento non valida: è una Quansheng TK11?
 66e431eb	Canali senza nome. {0}Blocco del canale occupato, «beat shift», PTT ID e segnalazione dei canali si conservano. Driver di CHIRP (sperimentale).
+3a597006	Copia intera della memoria («modo clone»), più rapida della scheda che legge un canale alla volta. Collega il cavo alla porta PC sul corpo della radio (non a quella del frontalino), con la radio accesa. 1000 canali (0-999) con nomi di 8 caratteri. Si scrivono solo i canali: le impostazioni lette dalla radio si riscrivono come sono. Driver di CHIRP.
+d1600964	TM-D710_CloneMode
+5771226b	Kenwood TM-D710A / TM-D710E (copia intera)
+2c699b93	TM-D710G_CloneMode
+4ab324fb	Kenwood TM-D710GA / TM-D710GE (copia intera)
 e1a6939d	Kenwood TM-D750A / TM-D750E
 1bfe26a6	Veicolare: cavo USB della radio (la radio compare come porta seriale), radio accesa normalmente. Driver sperimentale, provato con una radio simulata: prima la sola lettura.
 7e0d9a2f	Radio DMR collegata via USB in modalità DFU: serve il driver USB del costruttore (pacchetto «DM-1701 CPS», cartella «DM-1701 USB Driver», lo stesso usato dal suo programma: si installa con il pulsante «Installa il driver USB…» della finestra «Leggi dalla radio») oppure il driver generico WinUSB installato con Zadig. Memoria e protocollo come nei programmi liberi dmrconfig e qdmr, confrontati con il codice di dmrconfig. Si modificano frequenze, nomi (16 caratteri), modo (analogico / DMR), potenza, banda, toni e solo ricezione; per i canali DMR color code, slot, contatto e lista dei gruppi restano quelli impostati (i canali DMR nuovi: color code 1, slot 1, senza contatto). Contatti, gruppi, messaggi, rubrica e impostazioni della radio non si toccano. La scrittura cancella e riscrive la memoria dei canali (circa 1 minuto).
@@ -4398,7 +4410,6 @@ bcf5258c	Quansheng UV-K5 / UV-K6 / UV-5R Plus (firmware egzumer)
 7a4ceae1	UV-K5 (egzumer + f4hwn)
 c8441238	Quansheng UV-K5 / UV-K6 / UV-5R Plus (firmware F4HWN)
 c82d3735	F4HWN v4.3
-7f3de7b7	Bassa 1 W (o inferiore, se già impostata)
 9ca870dd	Firmware libero F4HWN (la radio risponde «F4HWN v4.x»). Accendi la radio, poi collega il cavo al connettore microfono/altoparlante. Si legge e si scrive solo con il firmware F4HWN; oltre ai canali si scrivono le impostazioni F4HWN (0x1FF2-0x1FFF), come il driver di F4HWN per CHIRP. Le potenze sotto 1 W (USER, LOW1-LOW4) impostate sulla radio si conservano finché non cambi la potenza del canale; blocco della trasmissione, modulazione e liste di scansione si conservano.
 8d50c8de	Quansheng UV-K5 / UV-K6 (firmware LOSEHU, LTS, UVE)
 2a079e54	Firmware cinesi ampliati LOSEHU (dalla 1.18 H/K), LTS e UVE (nomi in caratteri cinesi GB2312). Accendi la radio, poi collega il cavo. Si leggono 256 KiB di memoria (circa 80 secondi) e si scrivono solo i canali e le impostazioni fino a 0x1CFF: caratteri, logo, radio FM e il caricatore oltre 0x40000 non si toccano mai. Driver di CHIRP (sperimentale).
@@ -4410,7 +4421,6 @@ e902a558	Firmware libero F4HWN «Fusion» dalla versione 5 per UV-K1 e UV-K5 V3:
 759b7361	Quansheng UV-K5 / UV-K6 / UV-5R Plus (firmware NUNU di kamilsss655)
 cc5169db	NUNU v26
 1b10f5b3	Firmware libero NUNU di kamilsss655 (la radio risponde «NUNU …»), che deriva da egzumer e ne ha la stessa memoria. Accendi la radio, poi collega il cavo al connettore microfono/altoparlante. Il programma prova a 115200 baud e, se la radio non risponde, a 38400 (prime versioni). Come il driver per CHIRP pubblicato da kamilsss655.
-23205155	con il firmware F4HWN la trasmissione si blocca dal menu della radio (TxLock), non dal canale
 113a7b64	lettura oltre 0x{0} rifiutata (caricatore della radio)
 e45bdfd4	scrittura oltre 0x{0} rifiutata: lì c'è il caricatore della radio
 646fbf1b	l'immagine è di {0} byte: per questi firmware deve essere di {1} byte (leggi prima la radio)
@@ -7020,10 +7030,12 @@ ec8cdbd9	firmware fino a 0.23: 960 canali
 18734e24	radio da casco
 a0cce57a	banda A
 9fcce3e7	banda B
+d162e8f0	copia intera
 56cc953a	due banchi
 9cc1704d	Radioddity GD-77 / GD-77S, Baofeng DM-1801 / RD-5R
 1e48a635	Baofeng DM-1701, TYT MD-UV380 / MD-380 / MD-9600 / MD-2017, Retevis RT3S / RT84
 e3af4e9c	firmware F4HWN Fusion 5.x
+6af9402a	firmware Dondji
 810324ef	firmware egzumer
 087d5c7b	firmware F4HWN
 8a4bc126	firmware R3b0rn di fagci

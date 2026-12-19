@@ -454,15 +454,25 @@ func uvk5Packet(data []byte) []byte {
 type uvk5Sess struct {
 	ctx context.Context
 	p   Port
+	// wait (4.70): attesa di ogni risposta; zero = uvk5Timeout. Il firmware Dondji
+	// vuole più tempo (memoria esterna: fino a 6 s per un blocco scritto)
+	wait time.Duration
 }
 
 const uvk5Timeout = 1500 * time.Millisecond
+
+func (s *uvk5Sess) tmo() time.Duration {
+	if s.wait > 0 {
+		return s.wait
+	}
+	return uvk5Timeout
+}
 
 func (s *uvk5Sess) cmd(data []byte) error { return s.p.Write(uvk5Packet(data)) }
 
 func (s *uvk5Sess) reply() ([]byte, error) {
 	h := make([]byte, 4)
-	if err := s.p.ReadFull(s.ctx, h, uvk5Timeout); err != nil {
+	if err := s.p.ReadFull(s.ctx, h, s.tmo()); err != nil {
 		if err == errTimeout {
 			return nil, rErr("la radio non risponde")
 		}
@@ -472,11 +482,11 @@ func (s *uvk5Sess) reply() ([]byte, error) {
 		return nil, rErr("risposta della radio non valida")
 	}
 	body := make([]byte, int(h[2]))
-	if err := s.p.ReadFull(s.ctx, body, uvk5Timeout); err != nil {
+	if err := s.p.ReadFull(s.ctx, body, s.tmo()); err != nil {
 		return nil, rErr("risposta della radio incompleta")
 	}
 	foot := make([]byte, 4)
-	if err := s.p.ReadFull(s.ctx, foot, uvk5Timeout); err != nil || foot[2] != 0xDC || foot[3] != 0xBA {
+	if err := s.p.ReadFull(s.ctx, foot, s.tmo()); err != nil || foot[2] != 0xDC || foot[3] != 0xBA {
 		return nil, rErr("risposta della radio incompleta")
 	}
 	return uvk5Xor(body), nil

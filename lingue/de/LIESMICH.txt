@@ -1,6 +1,6 @@
 IU0VYT FLASH - KANÄLE, RELAIS UND FIRMWARE VON FUNKGERÄTEN
 ==========================================================
-Version 4.69.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
+Version 4.70.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
 Sprachen.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
@@ -11,6 +11,20 @@ Dies ist die deutsche Übersetzung von LEGGIMI.txt (das italienische Original is
 maßgebliche Text). Die Neuerungen früherer Versionen stehen im italienischen
 CHANGELOG.txt im Hauptordner (CHANGELOG.txt hier enthält den übersetzten Eintrag
 4.13).
+Neu in 4.70.0:
+- Quansheng UV-K5 / UV-K6 V3 mit der Firmware Dondji: neue Registerkarte mit dem
+  CHIRP-Treiber: 1024 Kanäle, Namen auch in chinesischen Schriftzeichen; es
+  werden nur die Kanäle geschrieben, nie Einstellungen oder Kalibrierung
+- Kenwood TM-D710 und TM-D710G im «Clone-Modus»: zwei neue Registerkarten
+  «Vollkopie» mit dem CHIRP-Treiber, neben denen, die einen Kanal nach dem
+  anderen lesen: der gesamte Speicher wird in einem Durchgang gelesen und
+  geschrieben; 1000 Kanäle, Subtöne, DCS, getrennte Sendefrequenz; die aus dem
+  Funkgerät gelesenen Einstellungen werden unverändert zurückgeschrieben
+- Registerkarte Home: im Markenfeld ersetzen die zwei kleinen Funkgeräte der
+  Website-Startseite die zwei Invaders
+- Sicherheit: «eval» aus dem Prüfstand der Übersetzungen entfernt (CodeQL-Warnung
+  Nr. 64)
+- Galerie: 820 Modelle von 64 Marken (770 mit Kanälen, 684 mit Einstellungen).
 Neu in 4.69.0:
 - Sicherheit: CodeQL-Warnungen behoben: die Wiederherstellung der vollständigen
   Speicherkopie der RT-950 Pro liest nur die vom Benutzer gewählte Datei, nie

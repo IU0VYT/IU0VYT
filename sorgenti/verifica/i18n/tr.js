@@ -3,6 +3,7 @@
 // stampa una riga per testo: la traduzione, o il testo stesso se non c'è
 // 4.69: la cartella dell'interfaccia è sempre ../../ui accanto a questo file
 // (non si prende più dalla riga di comando) e la lingua è un codice di due lettere
+// 4.70: il codice dell'interfaccia si carica con «require», non più con «eval»
 'use strict';
 const fs = require('fs'), path = require('path');
 const ui = path.join(__dirname, '..', '..', 'ui');
@@ -23,8 +24,9 @@ global.fetch = async u => {
   return { ok: true, text: async () => fs.readFileSync(path.join(ui, 'lang', code + '.tsv'), 'utf8') };
 };
 global.MutationObserver = class { observe() {} };
-const src = fs.readFileSync(path.join(ui, 'i18n.js'), 'utf8').replace(/^const I18N/m, 'global.I18N');
-try { (0, eval)(src); } catch (e) { /* il resto del file cerca la pagina: qui serve solo I18N */ }
+// 4.70: niente più «eval» (avviso n. 64 di CodeQL): ui/i18n.js consegna da solo l'oggetto
+// I18N quando è caricato da Node, e qui si prende con «require» da un percorso fisso
+const I18N = require('../../ui/i18n.js');
 (async () => {
   await I18N.loadPatterns();
   I18N.dict = await I18N.fetchTSV(lang);

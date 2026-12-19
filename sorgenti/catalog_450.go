@@ -24,9 +24,9 @@ var catalog450 = []catItem{
 	{ID: "kw-tm-v71", Brand: "Kenwood", Name: "TM-V71A / TM-V71E", Aliases: []string{"TM-V71", "TM-V71A", "TM-V71E"}, Type: "analog",
 		Drivers: []string{"kw-tmv71"}, Links: []catLink{info("Sito Kenwood", kenwoodWeb)}, Notes: kwTmCatNote},
 	{ID: "kw-tm-d710", Brand: "Kenwood", Name: "TM-D710A / TM-D710E", Aliases: []string{"TM-D710", "TM-D710A", "TM-D710E"}, Type: "analog",
-		Drivers: []string{"kw-tmd710"}, Links: []catLink{info("Sito Kenwood", kenwoodWeb)}, Notes: kwTmCatNote},
+		Drivers: []string{"kw-tmd710", "kw-tmd710-clone"}, Links: []catLink{info("Sito Kenwood", kenwoodWeb)}, Notes: kwTmCatNote + kwD710CloneNote},
 	{ID: "kw-tm-d710g", Brand: "Kenwood", Name: "TM-D710GA / TM-D710GE", Aliases: []string{"TM-D710G", "TM-D710GA", "TM-D710GE"}, Type: "analog",
-		Drivers: []string{"kw-tmd710g"}, Links: []catLink{info("Sito Kenwood", kenwoodWeb)}, Notes: kwTmCatNote},
+		Drivers: []string{"kw-tmd710g", "kw-tmd710g-clone"}, Links: []catLink{info("Sito Kenwood", kenwoodWeb)}, Notes: kwTmCatNote + kwD710CloneNote},
 	// famiglia di btech.py (drv_btmobile.go): veicolari BTECH, QYT, WACCOM, Luiton, Anysecu, Radioddity
 	{ID: "bt-uv-2501", Brand: "BTECH", Name: "UV-2501", Type: "analog", Drivers: []string{"bt-uv2501"},
 		Notes: chirpNote("UV2501") + btmCatNote},

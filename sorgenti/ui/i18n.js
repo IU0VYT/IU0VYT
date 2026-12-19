@@ -456,3 +456,6 @@ const I18N = {
     try { await this.use(code); } catch (e) { console.error(e); await this.use('it'); }
   },
 };
+// fuori dal browser (banco di prova verifica/i18n/tr.js, con Node) l'oggetto si consegna così;
+// nella pagina «module» non esiste e la riga non fa niente
+if (typeof module === 'object' && module && module.exports) module.exports = I18N;

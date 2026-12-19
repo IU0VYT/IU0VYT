@@ -55,7 +55,7 @@ const ijvSite = "https://www.ijvradio.com/"
 var catalogOther = []catItem{
 	// ------------------------------------------------ Quansheng
 	{ID: "qs-uv-k5", Brand: "Quansheng", Name: "UV-K5 / UV-K6 / UV-5R Plus", Aliases: []string{"UV-K5", "UV-K6", "UV-5R Plus"},
-		Models: []string{"UV-K5", "UV-K6", "UV-5R Plus"}, Type: "analog", Drivers: []string{"qs-uvk5", "qs-uvk5-egz", "qs-uvk5-f4hwn", "qs-uvk1-f4hwn5", "qs-uvk5-losehu", "qs-uvk5-osfw", "qs-uvk5-nunu", "qs-uvk5-uvkx", "qs-uvk5-fagci",
+		Models: []string{"UV-K5", "UV-K6", "UV-5R Plus"}, Type: "analog", Drivers: []string{"qs-uvk5", "qs-uvk5-egz", "qs-uvk5-f4hwn", "qs-uvk1-f4hwn5", "qs-uvk5-losehu", "qs-uvk5-osfw", "qs-uvk5-nunu", "qs-uvk5-uvkx", "qs-uvk5-fagci", "qs-uvk5-dondji",
 			"qs-uvk5-ijv3", "qs-uvk5-ijv3x", "qs-uvk5v3-ijv4", "qs-uvk5v3-ijv5", "qs-uvk5v3-ijv6"}, FW: "k5",
 		Links: []catLink{info("Download center Quansheng", qsDown), info("Firmware F4HWN (armel)", "https://github.com/armel/uv-k5-firmware-custom/releases"), info("Firmware F4HWN Fusion per UV-K5 V3 (armel)", f4hwnFusion),
 			info("Firmware IJV (IU0IJV)", ijvSite), info("Firmware R3b0rn (fagci)", fagciSite)},

@@ -7,6 +7,22 @@ das versões anteriores (1.0 - 4.12) está no original italiano, CHANGELOG.txt, 
 principal do pacote; as principais novidades de cada versão estão também resumidas em
 LEIAME.txt.
 
+4.70.0 (19/12/2026)
+-------------------
+- Quansheng UV-K5 / UV-K6 V3 com o firmware Dondji: novo separador com o driver do
+  CHIRP: 1024 canais, nomes também em caracteres chineses; só os canais são
+  escritos, nunca as definições nem a calibração
+- Kenwood TM-D710 e TM-D710G em «modo clone»: dois novos separadores «cópia
+  completa» com o driver do CHIRP, ao lado dos que leem um canal de cada vez: toda
+  a memória é lida e escrita de uma só vez; 1000 canais, subtons, DCS, frequência
+  de transmissão separada; as definições lidas do rádio são escritas de volta tal
+  como estão
+- Separador Início: na caixa das marcas, os dois pequenos rádios da página inicial
+  do site substituem os dois invasores
+- Segurança: removido «eval» da bancada de testes das traduções (alerta n.º 64 do
+  CodeQL)
+- Galeria: 820 modelos de 64 marcas (770 com canais, 684 com definições).
+
 4.69.0 (19/12/2026)
 -------------------
 - Segurança: alertas do CodeQL corrigidos: o restauro da cópia completa da memória

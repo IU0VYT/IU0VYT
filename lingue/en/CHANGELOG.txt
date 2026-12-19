@@ -7,6 +7,20 @@ history of the earlier versions (1.0 - 4.12) is in the Italian original,
 CHANGELOG.txt, in the main folder of the package; the main news of each version is
 also summarized in GUIDE.txt.
 
+4.70.0 (19/12/2026)
+-------------------
+- Quansheng UV-K5 / UV-K6 V3 with the Dondji firmware: new card with the CHIRP
+  driver: 1024 channels, names also in Chinese characters; only the channels are
+  written, never settings or calibration
+- Kenwood TM-D710 and TM-D710G in «clone mode»: two new «full copy» cards with the
+  CHIRP driver, next to the ones that read one channel at a time: the whole memory
+  is read and written in one go; 1000 channels, tones, DCS, separate transmit
+  frequency; the settings read from the radio are written back unchanged
+- Home tab: in the brands box the two little radios of the website home page
+  replace the two invaders
+- Security: «eval» removed from the translation test bench (CodeQL alert no. 64)
+- Gallery: 820 models of 64 brands (770 with channels, 684 with settings).
+
 4.69.0 (19/12/2026)
 -------------------
 - Security: CodeQL alerts fixed: restoring the RT-950 Pro full memory copy reads

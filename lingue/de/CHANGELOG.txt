@@ -7,6 +7,22 @@ vollständige Geschichte der früheren Versionen (1.0 - 4.12) steht im italienis
 Original CHANGELOG.txt im Hauptordner des Pakets; die wichtigsten Neuerungen jeder
 Version sind auch in LIESMICH.txt zusammengefasst.
 
+4.70.0 (19.12.2026)
+-------------------
+- Quansheng UV-K5 / UV-K6 V3 mit der Firmware Dondji: neue Registerkarte mit dem
+  CHIRP-Treiber: 1024 Kanäle, Namen auch in chinesischen Schriftzeichen; es
+  werden nur die Kanäle geschrieben, nie Einstellungen oder Kalibrierung
+- Kenwood TM-D710 und TM-D710G im «Clone-Modus»: zwei neue Registerkarten
+  «Vollkopie» mit dem CHIRP-Treiber, neben denen, die einen Kanal nach dem
+  anderen lesen: der gesamte Speicher wird in einem Durchgang gelesen und
+  geschrieben; 1000 Kanäle, Subtöne, DCS, getrennte Sendefrequenz; die aus dem
+  Funkgerät gelesenen Einstellungen werden unverändert zurückgeschrieben
+- Registerkarte Home: im Markenfeld ersetzen die zwei kleinen Funkgeräte der
+  Website-Startseite die zwei Invaders
+- Sicherheit: «eval» aus dem Prüfstand der Übersetzungen entfernt (CodeQL-Warnung
+  Nr. 64)
+- Galerie: 820 Modelle von 64 Marken (770 mit Kanälen, 684 mit Einstellungen).
+
 4.69.0 (19.12.2026)
 -------------------
 - Sicherheit: CodeQL-Warnungen behoben: die Wiederherstellung der vollständigen
