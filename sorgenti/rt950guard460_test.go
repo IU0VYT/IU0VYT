@@ -62,8 +62,10 @@ func TestRT950PadStock460(t *testing.T) {
 	if q, err := rt950PadStock(p); err != nil || !bytes.Equal(q, p) {
 		t.Fatal("un file già lungo deve tornare com'è")
 	}
-	if _, err := rt950PadStock(f[:len(f)-7]); err == nil {
-		t.Fatal("file non a blocchi interi accettato")
+	// 4.67: i file veri di Radtel finiscono con un blocco corto (prima erano rifiutati per errore);
+	// la forma con il blocco corto è provata in TestPadStockBloccoCorto467
+	if _, err := rt950PadStock(f[:rt950BtfEncFrom+rt950BtfBlock]); err == nil {
+		t.Fatal("file troppo corto accettato")
 	}
 	bad := append([]byte{}, f...)
 	bad[0x3E0] = 'X'

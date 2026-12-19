@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANAIS, REPETIDORES E FIRMWARE DOS RÁDIOS TRANSCETORES
 =====================================================================
-Versão 4.66.0 - um só ficheiro executável, sem instalação, interface em 13 línguas.
+Versão 4.67.0 - um só ficheiro executável, sem instalação, interface em 13 línguas.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sítio web: https://iu0vyt.github.io/IU0VYT/
 Código-fonte e versões: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,15 @@ QUALQUER GARANTIA): ver LICENSE.txt e AUTORES_E_LICENCAS.txt.
 Esta é a tradução portuguesa de LEGGIMI.txt (o original italiano é o texto de
 referência). As novidades das versões anteriores estão no CHANGELOG.txt italiano da
 pasta principal (CHANGELOG.txt aqui contém a entrada 4.13 traduzida).
+Novidades da 4.67.0:
+- Ferrite e Hiram: módulo SSB a partir dos ficheiros reais da Radtel: corrigido
+  «Instalar o módulo SSB…», que com todos os ficheiros .BTF originais (V0.27,
+  V0.29, V0.30) respondia «neste ficheiro não está o módulo SSB»: os ficheiros da
+  Radtel terminam com um bloco curto e o programa descartava-os antes de procurar.
+  Agora o módulo é encontrado; um ficheiro que não é do RT-950 Pro tem a sua
+  própria mensagem. A mesma correção no regresso ao firmware original a partir do
+  Ferrite e do Hiram
+- Galeria: 816 modelos de 64 marcas (766 com canais, 680 com definições).
 Novidades da 4.66.0:
 - Ferrite e Hiram: as zonas: coluna «Zona» na tabela de canais, janela «Nomes das
   zonas» que adiciona, renomeia e remove zonas, botão «Atribuir à zona…» para

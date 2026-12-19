@@ -3,6 +3,17 @@ IU0VYT FLASH - REGISTRO DELLE MODIFICHE
 Copyright (C) 2026 Daniele "IU0VYT" Bonifazi - GNU GPL v3 o successiva
 
 
+4.67.0 (19/12/2026)
+-------------------
+- Ferrite e Hiram: modulo SSB dai file veri di Radtel: corretto «Installa il
+  modulo SSB…», che con tutti i file .BTF originali (V0.27, V0.29, V0.30)
+  rispondeva «in questo file non c'è il modulo SSB»: i file di Radtel
+  finiscono con un blocco corto e il programma li scartava prima di cercare.
+  Ora il modulo viene trovato; un file che non è della RT-950 Pro ha un
+  messaggio suo. Stessa correzione nel ritorno al firmware originale da
+  Ferrite e da Hiram
+- Galleria: 816 modelli di 64 marche (766 con canali, 680 con impostazioni).
+
 4.66.0 (18/12/2026)
 -------------------
 - Ferrite e Hiram: le zone: colonna «Zona» nella tabella dei canali,

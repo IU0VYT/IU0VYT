@@ -1,6 +1,6 @@
 IU0VYT FLASH - CHANNELS, REPEATERS AND FIRMWARE OF TRANSCEIVER RADIOS
 =====================================================================
-Version 4.66.0 - a single executable file, no installation, interface in 13 languages.
+Version 4.67.0 - a single executable file, no installation, interface in 13 languages.
 Author: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
 Source code and releases: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,14 @@ WARRANTY): see LICENSE.txt and AUTHORS_AND_LICENSES.txt.
 This is the English translation of LEGGIMI.txt (the Italian original is the reference
 text). The news of the earlier versions is in the Italian CHANGELOG.txt in the main
 folder (CHANGELOG.txt here contains the translated 4.13 entry).
+What's new in 4.67.0:
+- Ferrite and Hiram: SSB module from Radtel's real files: fixed “Install the SSB
+  module…”, which answered “the SSB module is not in this file” with every original
+  .BTF file (V0.27, V0.29, V0.30): Radtel's files end with a short block and the
+  program discarded them before searching. The module is now found; a file that is
+  not for the RT-950 Pro has its own message. Same fix when going back to the
+  original firmware from Ferrite and from Hiram
+- Gallery: 816 models of 64 brands (766 with channels, 680 with settings).
 What's new in 4.66.0:
 - Ferrite and Hiram: zones: “Zone” column in the channel table, “Zone names” window
   that adds, renames and removes zones, “Assign to zone…” button for several

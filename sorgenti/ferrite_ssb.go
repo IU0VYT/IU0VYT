@@ -51,46 +51,58 @@ const (
 )
 
 // ssbFind: posizione e numero di record della serie più lunga di record da 8
-// byte che cominciano con 0x15 o 0x16 (il primo con 0x15)
+// byte che cominciano con 0x15 (il primo di un blocco) o con 0x16; la serie
+// comincia sempre con 0x15. La posizione del modulo nel firmware cambia da una
+// versione all'altra e non è allineata: si provano le otto fasi.
 func ssbFind(img []byte) (off, n int) {
-	for phase := 0; phase < ssbRec; phase++ {
-		start, run := -1, 0
-		for o := phase; o+ssbRec <= len(img); o += ssbRec {
-			if b := img[o]; (b == 0x15 || b == 0x16) && (run > 0 || b == 0x15) {
-				if run == 0 {
-					start = o
-				}
-				run++
-				continue
-			}
+	for phase := 0; phase < ssbRec && phase < len(img); phase++ {
+		start, run := 0, 0
+		closeRun := func() {
 			if run > n {
 				off, n = start, run
 			}
 			run = 0
 		}
-		if run > n {
-			off, n = start, run
+		for o := phase; o+ssbRec <= len(img); o += ssbRec {
+			switch b := img[o]; {
+			case b == 0x15 && run == 0:
+				start, run = o, 1
+			case (b == 0x15 || b == 0x16) && run > 0:
+				run++
+			default:
+				closeRun()
+			}
 		}
+		closeRun()
 	}
 	return off, n
 }
 
+var (
+	errSsbNotStock = errors.New("questo file non è un firmware originale di Radtel per la RT-950 Pro: scegli il file .BTF scaricato dal sito di Radtel")
+	errSsbNone     = errors.New("in questo file non c'è il modulo SSB: scegli il file .BTF del firmware originale di Radtel per la RT-950 Pro")
+)
+
 // ssbFromStock: il modulo SSB dentro un file .BTF del firmware originale di
-// Radtel (cifrato come lo pubblica Radtel)
+// Radtel, così come lo pubblica Radtel (cifrato).
+//
+// 4.67, riscritta dopo le prove di Daniele del 18/12/2026 (passo B1 con i file
+// veri V0.27, V0.29 e V0.30: «in questo file non c'è il modulo SSB»). La 4.66
+// scartava i file non lunghi un numero intero di blocchi da 1 KB, e i file veri
+// finiscono tutti con un blocco corto. Ora: 1) il file deve avere la sigla della
+// RT-950 Pro, altrimenti lo si dice; 2) lo si mette in chiaro fino all'ultimo
+// blocco, intero o corto, che è già in chiaro; 3) il modulo si cerca nella sola
+// immagine del firmware (non nell'intestazione né nel blocco della chiave).
 func ssbFromStock(raw []byte) ([]byte, error) {
-	bad := errors.New("in questo file non c'è il modulo SSB: scegli il file .BTF del firmware originale di Radtel per la RT-950 Pro")
-	if len(raw) < rt950BtfEncFrom+2*rt950BtfBlock || len(raw) > ffwBTFMax || len(raw)%rt950BtfBlock != 0 ||
-		!bytes.Equal(raw[0x3E0:0x3EC], []byte("RT-950      ")) {
-		return nil, bad
+	if !rt950IsStockBtf(raw) {
+		return nil, errSsbNotStock
 	}
-	img := append([]byte{}, raw...)
-	rt950BtfXor(img, rt950KeyExpand(raw[rt950BtfKeyAt:rt950BtfKeyAt+16]), rt950BtfEncFrom, len(raw)-rt950BtfBlock)
-	off, n := ssbFind(img[rt950BtfEncFrom:])
+	img := rt950BtfPlain(raw)[rt950BtfEncFrom:]
+	off, n := ssbFind(img)
 	if n < ssbMinRecs || n*ssbRec > ssbMaxLen {
-		return nil, bad
+		return nil, errSsbNone
 	}
-	off += rt950BtfEncFrom
-	return img[off : off+n*ssbRec], nil
+	return append([]byte{}, img[off:off+n*ssbRec]...), nil
 }
 
 // ssbCheck: il modulo che la radio ha già (nil = nessuno); «occupato» si riprova
@@ -177,7 +189,7 @@ func (a *App) apiFwSsbPick(r *http.Request) (interface{}, error) {
 	}
 	fi, err := os.Stat(p)
 	if err != nil || !fi.Mode().IsRegular() || fi.Size() > ffwBTFMax {
-		return nil, errors.New("in questo file non c'è il modulo SSB: scegli il file .BTF del firmware originale di Radtel per la RT-950 Pro")
+		return nil, errSsbNotStock
 	}
 	raw, err := os.ReadFile(p)
 	if err != nil {
@@ -209,7 +221,7 @@ func (a *App) apiFwSsb(r *http.Request) (interface{}, error) {
 	patch := a.fw.ssb
 	a.fw.mu.Unlock()
 	if len(patch) == 0 {
-		return nil, errors.New("in questo file non c'è il modulo SSB: scegli il file .BTF del firmware originale di Radtel per la RT-950 Pro")
+		return nil, errSsbNone
 	}
 	return a.startJob("ferritessb", true, func(ctx context.Context, j *cableJob) (interface{}, error) {
 		j.set("Attesa della radio", true)

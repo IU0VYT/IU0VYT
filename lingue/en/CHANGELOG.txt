@@ -7,6 +7,16 @@ history of the earlier versions (1.0 - 4.12) is in the Italian original,
 CHANGELOG.txt, in the main folder of the package; the main news of each version is
 also summarized in GUIDE.txt.
 
+4.67.0 (19/12/2026)
+-------------------
+- Ferrite and Hiram: SSB module from Radtel's real files: fixed “Install the SSB
+  module…”, which answered “the SSB module is not in this file” with every original
+  .BTF file (V0.27, V0.29, V0.30): Radtel's files end with a short block and the
+  program discarded them before searching. The module is now found; a file that is
+  not for the RT-950 Pro has its own message. Same fix when going back to the
+  original firmware from Ferrite and from Hiram
+- Gallery: 816 models of 64 brands (766 with channels, 680 with settings).
+
 4.66.0 (18/12/2026)
 -------------------
 - Ferrite and Hiram: zones: “Zone” column in the channel table, “Zone names” window

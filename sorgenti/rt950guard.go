@@ -230,8 +230,7 @@ func rt950PadStockTo(raw []byte, end int) ([]byte, error) {
 	if len(raw) >= want {
 		return raw, nil
 	}
-	if len(raw) < rt950BtfEncFrom+2*rt950BtfBlock || len(raw)%rt950BtfBlock != 0 ||
-		!bytes.Equal(raw[0x3E0:0x3EC], []byte("RT-950      ")) {
+	if !rt950IsStockBtf(raw) {
 		return nil, errors.New("questo file del firmware originale ha una forma che il programma non conosce: non viene caricato")
 	}
 	out := make([]byte, want)
@@ -239,7 +238,13 @@ func rt950PadStockTo(raw []byte, end int) ([]byte, error) {
 		out[i] = 0xFF
 	}
 	copy(out, raw)
-	rt950BtfXor(out, rt950KeyExpand(raw[rt950BtfKeyAt:rt950BtfKeyAt+16]), len(raw)-rt950BtfBlock, len(raw))
+	// il vecchio ultimo blocco (intero o corto) era in chiaro: ora va cifrato
+	rt950BtfXor(out, rt950KeyExpand(raw[rt950BtfKeyAt:rt950BtfKeyAt+16]), rt950BtfPlainEnd(len(raw)), len(raw))
+	// controprova (4.67): in chiaro il file allungato è quello di prima seguito da soli FF
+	a, b := rt950BtfPlain(raw), rt950BtfPlain(out)
+	if !bytes.Equal(b[:len(a)], a) || bytes.Count(b[len(a):], []byte{0xFF}) != len(b)-len(a) {
+		return nil, errors.New("questo file del firmware originale ha una forma che il programma non conosce: non viene caricato")
+	}
 	return out, nil
 }
 
@@ -280,4 +285,31 @@ func (a *App) apiFwCopyExport(r *http.Request) (interface{}, error) {
 		return nil, errors.New("il file esportato non è uguale all'originale: riprova in un'altra cartella")
 	}
 	return map[string]interface{}{"to": dst, "bytes": len(img)}, nil
+}
+
+// rt950BtfPlainEnd (4.67): fin dove un file .btf è cifrato. L'ultimo blocco da
+// 1 KB resta in chiaro anche quando è corto: i file veri di Radtel (V0.27,
+// V0.29, V0.30) non sono lunghi un numero intero di blocchi.
+func rt950BtfPlainEnd(n int) int {
+	if n <= rt950BtfEncFrom {
+		return n
+	}
+	return (n - 1) / rt950BtfBlock * rt950BtfBlock
+}
+
+// rt950BtfPlain (4.67): una copia del file .btf tutta in chiaro, con la stessa
+// disposizione del file (blocco della chiave compreso)
+func rt950BtfPlain(raw []byte) []byte {
+	out := append([]byte{}, raw...)
+	if len(raw) < rt950BtfEncFrom {
+		return out
+	}
+	rt950BtfXor(out, rt950KeyExpand(raw[rt950BtfKeyAt:rt950BtfKeyAt+16]), rt950BtfEncFrom, rt950BtfPlainEnd(len(raw)))
+	return out
+}
+
+// rt950IsStockBtf (4.67): il file ha la forma di un firmware originale della RT-950 Pro
+func rt950IsStockBtf(raw []byte) bool {
+	return len(raw) >= rt950BtfEncFrom+2*rt950BtfBlock && len(raw) <= ffwBTFMax &&
+		bytes.Equal(raw[0x3E0:0x3EC], []byte("RT-950      "))
 }

@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANAUX, RELAIS ET FIRMWARE DES RADIOS ÉMETTEURS-RÉCEPTEURS
 =========================================================================
-Version 4.66.0 - un seul fichier exécutable, aucune installation, interface en 13
+Version 4.67.0 - un seul fichier exécutable, aucune installation, interface en 13
 langues.
 Auteur : Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Site web : https://iu0vyt.github.io/IU0VYT/
@@ -10,6 +10,15 @@ AUCUNE GARANTIE) : voir LICENSE.txt et AUTEURS_ET_LICENCES.txt.
 Ceci est la traduction française de LEGGIMI.txt (l'original italien est le texte de
 référence). Les nouveautés des versions précédentes se trouvent dans le CHANGELOG.txt
 italien du dossier principal (CHANGELOG.txt ici contient l'entrée 4.13 traduite).
+Nouveautés de la 4.67.0 :
+- Ferrite et Hiram : module SSB depuis les vrais fichiers de Radtel : correction
+  de « Installer le module SSB… », qui répondait « ce fichier ne contient pas le
+  module SSB » avec tous les fichiers .BTF d'origine (V0.27, V0.29, V0.30) : les
+  fichiers de Radtel se terminent par un bloc court et le programme les écartait
+  avant de chercher. Le module est maintenant trouvé ; un fichier qui n'est pas
+  pour la RT-950 Pro a son propre message. Même correction pour le retour au
+  firmware d'origine depuis Ferrite et Hiram
+- Galerie : 816 modèles de 64 marques (766 avec canaux, 680 avec réglages).
 Nouveautés de la 4.66.0 :
 - Ferrite et Hiram : les zones : colonne « Zone » dans le tableau des canaux,
   fenêtre « Noms des zones » qui ajoute, renomme et retire les zones, bouton «

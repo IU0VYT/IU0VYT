@@ -7,6 +7,17 @@ das versões anteriores (1.0 - 4.12) está no original italiano, CHANGELOG.txt, 
 principal do pacote; as principais novidades de cada versão estão também resumidas em
 LEIAME.txt.
 
+4.67.0 (19/12/2026)
+-------------------
+- Ferrite e Hiram: módulo SSB a partir dos ficheiros reais da Radtel: corrigido
+  «Instalar o módulo SSB…», que com todos os ficheiros .BTF originais (V0.27,
+  V0.29, V0.30) respondia «neste ficheiro não está o módulo SSB»: os ficheiros da
+  Radtel terminam com um bloco curto e o programa descartava-os antes de procurar.
+  Agora o módulo é encontrado; um ficheiro que não é do RT-950 Pro tem a sua
+  própria mensagem. A mesma correção no regresso ao firmware original a partir do
+  Ferrite e do Hiram
+- Galeria: 816 modelos de 64 marcas (766 com canais, 680 com definições).
+
 4.66.0 (18/12/2026)
 -------------------
 - Ferrite e Hiram: as zonas: coluna «Zona» na tabela de canais, janela «Nomes das

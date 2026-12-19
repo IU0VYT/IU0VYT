@@ -1,6 +1,6 @@
 IU0VYT FLASH - KANÄLE, RELAIS UND FIRMWARE VON FUNKGERÄTEN
 ==========================================================
-Version 4.66.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
+Version 4.67.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
 Sprachen.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
@@ -11,6 +11,15 @@ Dies ist die deutsche Übersetzung von LEGGIMI.txt (das italienische Original is
 maßgebliche Text). Die Neuerungen früherer Versionen stehen im italienischen
 CHANGELOG.txt im Hauptordner (CHANGELOG.txt hier enthält den übersetzten Eintrag
 4.13).
+Neu in 4.67.0:
+- Ferrite und Hiram: SSB-Modul aus den echten Radtel-Dateien: „SSB-Modul
+  installieren…“ korrigiert: Mit allen Original-.BTF-Dateien (V0.27, V0.29, V0.30)
+  kam die Meldung, das SSB-Modul sei nicht in der Datei. Die Dateien von Radtel
+  enden mit einem kurzen Block, und das Programm verwarf sie vor der Suche. Jetzt
+  wird das Modul gefunden; eine Datei, die nicht für das RT-950 Pro ist, hat eine
+  eigene Meldung. Dieselbe Korrektur bei der Rückkehr zur Originalfirmware von
+  Ferrite und Hiram
+- Galerie: 816 Modelle von 64 Marken (766 mit Kanälen, 680 mit Einstellungen).
 Neu in 4.66.0:
 - Ferrite und Hiram: Zonen: Spalte „Zone“ in der Kanaltabelle, Fenster „Zonennamen“,
   das Zonen hinzufügt, umbenennt und entfernt, Schaltfläche „Zone zuweisen…“ für
