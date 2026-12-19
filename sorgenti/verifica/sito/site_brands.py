@@ -4,7 +4,8 @@
 # rigenera il riquadro delle marche del sito da un elenco "Marca|colore" (stdin)
 import sys, re, html
 brands=[l.strip().split('|') for l in sys.stdin if l.strip()]
-inv_rows=['00100000100','00010001000','00111111100','01101110110','11111111111','10111111101','10100000101','00011011000']
+# radio portatile con le onde, 11 x 8 pixel: disegno originale del progetto
+inv_rows=['01000100010','10010101001','01000100010','00011111000','00010001000','00011111000','00010101000','00011111000']
 def inv(cls):
     r=''.join(f'<rect x="{x}" y="{y}" width="1" height="1"/>' for y,row in enumerate(inv_rows) for x,c in enumerate(row) if c=='1')
     return f'<svg class="{cls}" viewBox="0 0 11 8" width="22" height="16" aria-hidden="true" shape-rendering="crispEdges">{r}</svg>'
