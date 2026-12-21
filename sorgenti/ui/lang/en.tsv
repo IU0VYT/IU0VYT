@@ -7090,3 +7090,54 @@ d1600964	TM-D710_CloneMode
 d8336c82	Reading the channel positions…
 e660ea11	“Local zone” (zone of the nearby repeaters): channels within
 7ef7650d	channel {0}: invalid position: enter a locator (e.g. JN61FV) or latitude and longitude in degrees (e.g. 41.9028, 12.4964)
+60de8806	Invalid locator (e.g. JN61FV), or leave it empty
+fe30a074	Banks
+5a8ae451	Banks the channel belongs to: the numbers separated by a comma (e.g. 1,3); empty = none. A channel can be in more than one bank
+ca2c7403	Invalid banks: write the bank numbers separated by a comma (e.g. 1,3)
+7c42765a	invalid banks: write the bank numbers from 1 to {0} separated by a comma (e.g. 1,3)
+47773df7	this file has no banks section: read the radio with this tab
+506abd21	this radio does not have the TEMPRA firmware: use the «Bajeton BJ-8300» tab of the original firmware
+fdfb7558	TEMPRA version not supported ({0}): this tab works with versions {1} to {2}
+89071af0	the radio did not keep part of the TEMPRA settings ({0}): version {1} is needed. Channels and banks were written
+7ed7b2f7	the TEMPRA author's module for CHIRP (facts only)
+36a3db26	Banks/Bank {0}
+5bd6cb0b	Enabled on watch A
+5cd6cc9e	Enabled on watch B
+5dd6ce31	Enabled on watch C
+27b1f8f3	TEMPRA firmware (tempraturbo)
+aac812c0	TEMPRA documentation
+12fc158f	egzumer firmware
+f022a5a3	TEMPRA firmware
+4d79b5db	Files of the modification (nicsure)
+145e9cda	BJ-8300 (TEMPRA firmware)
+12aae5b7	Bajeton BJ-8300 (TEMPRA firmware)
+2bdab132	UV-K5 / UV-K6 / UV-5R Plus (F4HWN firmware)
+9fc916e6	UV-K5 / UV-K6 / UV-5R Plus (egzumer firmware)
+e93670e9	UV-K5 (IJV V3 firmware)
+907e3f88	UV-K1 / UV-K5 V3 (F4HWN Fusion firmware)
+e505b55b	UV-K5 V3 / UV-K1 (IJV V4, V5, V6 firmware)
+821192c3	TD-H8 (firmware modified by nicsure)
+4dfcb523	Non-original TEMPRA firmware: after the update, channels and settings are read with the «Bajeton BJ-8300 (TEMPRA firmware)» tab
+851dc4a0	Tab dedicated to this non-original firmware: channels and settings are read and written only if the radio has this firmware (with another one the program stops without writing and names the right tab). With «⬆ Update the firmware…» you update it, replace it with another firmware or put back the original one: radio off, then on while holding PTT, then the .bin file. After a firmware change use the tab of that firmware. Before changing firmware, save a copy of the channels.
+8d61a216	TEMPRA firmware, not original, derived by its author from Bajeton's V0.12 firmware: 16 channel banks, triple watch, APRS and Morse. The program reads and writes channels, banks and settings with TEMPRA versions V3.8T to V4.6T; if the radio has the original firmware it stops without writing. With «⬆ Update the firmware…» you update TEMPRA with its .anc file or go back to the original firmware with Bajeton's .anc file (same loader: radio off, then on in update mode); after going back use the «Bajeton BJ-8300» tab. Not tested on a real radio: read only first.
+c6644c0c	Modification of the original TD-H8 firmware published by nicsure in 2023 (.bin files, no longer updated). The program loads it with «⬆ Update the firmware…» and, with TIDRADIO's .BIN file, puts the original firmware back. Channels and settings use the handling of the original TD-H8: with the modification they may not be readable, and in that case the program stops without writing. Not tested on a real radio: read only first.
+4c6d0b26	Switch on the radio with the cable connected, on a free channel. This tab is only for the BJ-8300 with the non-original TEMPRA firmware, V3.8T to V4.6T. «Banks» column: the banks (1 to 16) the channel belongs to, separated by a comma; a channel can be in more than one bank. Bank names and enabled banks are among the settings. After writing, switch the radio off and on: the bank list is built at power-up. Not tested on a real radio: read only first.
+e9f1014a	TEMPRA
+70161fd4	BJ-8300 TEMPRA
+134046bc	Baojie BJ-8300 TEMPRA
+9abe9212	UV-K5 F4HWN
+ea6b343b	UV-K6 F4HWN
+899192d9	UV-5R Plus F4HWN
+4d59bcee	UV-K5 egzumer
+7094102f	UV-K6 egzumer
+16ccf174	IJV
+5cb684ea	UV-K5 IJV
+136db91c	F4HWN Fusion
+f36499a6	UV-K1 F4HWN
+a298b637	UV-K5 V3 F4HWN
+05b282f1	IJV V5
+45291d86	UV-K1 IJV
+c8c67927	UV-K5 V3 IJV
+5c47af03	TD-H8 nicsure
+eef99138	NICSURE MODH8
+a4122b2c	BJ8300_v4.6TEMPRA

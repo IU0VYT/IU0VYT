@@ -7,6 +7,22 @@ history of the earlier versions (1.0 - 4.12) is in the Italian original,
 CHANGELOG.txt, in the main folder of the package; the main news of each version is
 also summarized in GUIDE.txt.
 
+4.72.0 (21/12/2026)
+-------------------
+- Repeater archive: new «Locator» column in the archive table and in the «Import
+  repeaters into the archive» window; the locator can be corrected by hand with a
+  double click, also before importing
+- Bajeton BJ-8300 with the TEMPRA firmware: new tab for tempraturbo's non-original
+  firmware (V3.8T to V4.6T): channels, 16 banks («Banks» column: a channel can be
+  in more than one bank), bank names and settings; TEMPRA update and return to the
+  original firmware with the .anc files
+- A tab for each non-original firmware: Quansheng UV-K5 / UV-K6 / UV-5R Plus with
+  F4HWN, with egzumer and with IJV V3, UV-K1 / UV-K5 V3 with F4HWN Fusion and with
+  IJV V4, V5, V6, TIDRADIO TD-H8 with nicsure's modification: each tab handles the
+  channels, settings and firmware of its own firmware
+- Kenwood TM-D710 and TM-D710G in «clone mode»: radio settings (66 items)
+- Gallery: 827 models of 64 brands (777 with channels, 692 with settings).
+
 4.71.0 (21/12/2026)
 -------------------
 - Radtel RT-950 Pro with Ferrite and with Hiram, “Local zone”: new “Locator”

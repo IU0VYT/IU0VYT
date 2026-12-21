@@ -7090,3 +7090,54 @@ d1600964	TM-D710_CloneMode
 d8336c82	正在读取信道位置…
 e660ea11	“Local zone”（附近中继台区域）：以下范围内的信道
 7ef7650d	信道 {0}：位置无效：请输入网格定位（如 JN61FV）或以度为单位的纬度和经度（如 41.9028, 12.4964）
+60de8806	网格定位无效（例如 JN61FV），也可留空
+fe30a074	频道库
+5a8ae451	信道所属的频道库：编号用逗号分隔（例如 1,3）；留空 = 不属于任何频道库。一个信道可以属于多个频道库
+ca2c7403	频道库无效：请填写频道库编号，用逗号分隔（例如 1,3）
+7c42765a	频道库无效：请填写 1 到 {0} 的频道库编号，用逗号分隔（例如 1,3）
+47773df7	此文件没有频道库部分：请用此标签页读取电台
+506abd21	此电台没有 TEMPRA 固件：请使用原厂固件的 “Bajeton BJ-8300” 标签页
+fdfb7558	不支持的 TEMPRA 版本（{0}）：此标签页适用于 {1} 到 {2} 版本
+89071af0	电台没有保存部分 TEMPRA 设置（{0}）：需要 {1} 版本。信道和频道库已写入
+7ed7b2f7	TEMPRA 作者的 CHIRP 模块（仅事实）
+36a3db26	频道库/频道库 {0}
+5bd6cb0b	在守听 A 上启用
+5cd6cc9e	在守听 B 上启用
+5dd6ce31	在守听 C 上启用
+27b1f8f3	TEMPRA 固件（tempraturbo）
+aac812c0	TEMPRA 文档
+12fc158f	egzumer 固件
+f022a5a3	TEMPRA 固件
+4d79b5db	修改版文件（nicsure）
+145e9cda	BJ-8300（TEMPRA 固件）
+12aae5b7	Bajeton BJ-8300（TEMPRA 固件）
+2bdab132	UV-K5 / UV-K6 / UV-5R Plus（F4HWN 固件）
+9fc916e6	UV-K5 / UV-K6 / UV-5R Plus（egzumer 固件）
+e93670e9	UV-K5（IJV V3 固件）
+907e3f88	UV-K1 / UV-K5 V3（F4HWN Fusion 固件）
+e505b55b	UV-K5 V3 / UV-K1（IJV V4, V5, V6 固件）
+821192c3	TD-H8（nicsure 修改版固件）
+4dfcb523	非原厂固件 TEMPRA：升级后，信道和设置用 “Bajeton BJ-8300（TEMPRA 固件）” 标签页读取
+851dc4a0	此非原厂固件的专用标签页：只有电台装有此固件时才读写信道和设置（装有其他固件时程序会停止、不写入，并指出正确的标签页）。用 “⬆ 升级固件…” 可以升级它、换成其他固件或刷回原厂固件：关机，按住 PTT 开机，然后选择 .bin 文件。更换固件后请使用该固件的标签页。更换固件前请保存一份信道副本。
+8d61a216	TEMPRA 固件，非原厂，由其作者基于 Bajeton V0.12 固件制作：16 个频道库、三守听、APRS 和摩尔斯。程序可读写 TEMPRA V3.8T 至 V4.6T 版本的信道、频道库和设置；如果电台是原厂固件，程序会停止、不写入。用 “⬆ 升级固件…” 可以用 TEMPRA 的 .anc 文件升级，或用 Bajeton 的 .anc 文件刷回原厂固件（同一引导程序：关机，再以升级模式开机）；刷回后请使用 “Bajeton BJ-8300” 标签页。未在真机上测试：请先只读取。
+c6644c0c	nicsure 于 2023 年发布的 TD-H8 原厂固件修改版（.bin 文件，已不再更新）。程序用 “⬆ 升级固件…” 刷入它，并可用 TIDRADIO 的 .BIN 文件刷回原厂固件。信道和设置使用原厂 TD-H8 的处理方式：装有修改版时可能无法读取，此时程序会停止、不写入。未在真机上测试：请先只读取。
+4c6d0b26	连接数据线后在空闲信道上开机。此标签页仅适用于装有非原厂 TEMPRA 固件（V3.8T 至 V4.6T）的 BJ-8300。“频道库” 列：信道所属的频道库（1 到 16），用逗号分隔；一个信道可以属于多个频道库。频道库名称和启用的频道库在设置中。写入后请关机再开机：频道库列表在开机时生成。未在真机上测试：请先只读取。
+e9f1014a	TEMPRA
+70161fd4	BJ-8300 TEMPRA
+134046bc	Baojie BJ-8300 TEMPRA
+9abe9212	UV-K5 F4HWN
+ea6b343b	UV-K6 F4HWN
+899192d9	UV-5R Plus F4HWN
+4d59bcee	UV-K5 egzumer
+7094102f	UV-K6 egzumer
+16ccf174	IJV
+5cb684ea	UV-K5 IJV
+136db91c	F4HWN Fusion
+f36499a6	UV-K1 F4HWN
+a298b637	UV-K5 V3 F4HWN
+05b282f1	IJV V5
+45291d86	UV-K1 IJV
+c8c67927	UV-K5 V3 IJV
+5c47af03	TD-H8 nicsure
+eef99138	NICSURE MODH8
+a4122b2c	BJ8300_v4.6TEMPRA

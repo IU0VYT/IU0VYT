@@ -159,7 +159,8 @@ func genAdapt(c *Chan, m *genModel, label string, rep *Report) *Chan {
 	n := *c
 	if _, ok := genUnraw(m, n.Raw); !ok {
 		if n.Raw != "" {
-			n.Zone = 0 // 4.66: anche la zona è dell'altra radio (un canale nuovo, senza dati grezzi, tiene quella scelta)
+			n.Zone = 0   // 4.66: anche la zona è dell'altra radio (un canale nuovo, senza dati grezzi, tiene quella scelta)
+			n.Banks = "" // 4.72: e così i banchi
 		}
 		n.Raw = "" // i dati non interpretati appartengono a un'altra radio
 	}
@@ -169,6 +170,10 @@ func genAdapt(c *Chan, m *genModel, label string, rep *Report) *Chan {
 		if _, _, _, ok := posParse(n.Loc); !ok || !modelChanLoc(m) {
 			n.Loc = ""
 		}
+	}
+	// 4.72: i banchi passano solo alle radio che li hanno, in forma ordinata
+	if n.Banks != "" {
+		n.Banks = banksSorted(n.Banks, modelChanBanks(m))
 	}
 	name := m.cleanName(n.Name)
 	// nome troppo lungo: prima si tolgono gli spazi («PMR CH 12» → «PMRCH12»),
@@ -308,6 +313,7 @@ func genTrySet(m *genModel, c *Chan) (err error) {
 	// 4.71: la posizione del ponte è già stata controllata da chi chiama, e
 	// l'immagine di lavoro (la più piccola ammessa) può non avere il suo posto
 	n.Loc = ""
+	n.Banks = "" // 4.72: come sopra
 	return m.Fam.Set(m, make([]byte, genMinSize(m)), slot, &n)
 }
 

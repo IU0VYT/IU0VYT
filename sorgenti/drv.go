@@ -214,6 +214,17 @@ func genWrite(m *genModel, base []byte, chs []*Chan, rep *Report) ([]byte, error
 			w.Loc = ""
 			want = &w
 		}
+		// 4.72: lo stesso per i banchi, che si confrontano in forma ordinata
+		if want != nil && want.Banks != "" {
+			if b := banksSorted(want.Banks, modelChanBanks(m)); b != want.Banks {
+				// un elenco sbagliato in una radio che ha i banchi resta com'è: lo rifiuta Set
+				if b != "" || modelChanBanks(m) == 0 {
+					w := *want
+					w.Banks = b
+					want = &w
+				}
+			}
+		}
 		cur := genGet(m, out, i)
 		if chanEqual(cur, want) {
 			continue
@@ -692,6 +703,9 @@ type genDef struct {
 	// ChanLoc (4.71): la radio tiene la posizione del ponte per ogni canale
 	// (colonna «Locatore»)
 	ChanLoc bool `json:"chanLoc,omitempty"`
+	// ChanBanks (4.72): la radio ha i banchi e un canale può stare in più di uno
+	// (colonna «Banchi»): quanti banchi
+	ChanBanks int `json:"chanBanks,omitempty"`
 }
 
 // genDivides (4.3): radio con le zone che hanno la scelta «tutti i canali in un
@@ -741,6 +755,7 @@ func (m *genModel) def() genDef {
 		d.ChanZones, d.ZoneCap = cz.chanZones(m)
 	}
 	d.ChanLoc = modelChanLoc(m)
+	d.ChanBanks = modelChanBanks(m)
 	if dv, ok := genDivides[m.ID]; ok && d.Settings {
 		d.Divide, d.DivideZon, d.DivideAll = dv[0], dv[1], dv[2]
 	}

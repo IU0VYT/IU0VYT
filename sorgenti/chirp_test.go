@@ -192,6 +192,20 @@ func chirpImageFor(t *testing.T, m *genModel) string {
 				}
 				return q
 			}
+			// 4.72: immagine di CHIRP allungata (BJ-8300 con TEMPRA: alla memoria
+			// della BJ-7800 si aggiunge la parte dei banchi)
+			if grow, ok := chirpImageGrow[m.ID]; ok {
+				b, err := os.ReadFile(p)
+				if err != nil {
+					t.Fatal(err)
+				}
+				mem, old := splitImg(b)
+				q := filepath.Join(t.TempDir(), m.ID+".img")
+				if err := os.WriteFile(q, makeImg(m, grow(append([]byte{}, mem...)), old), 0o644); err != nil {
+					t.Fatal(err)
+				}
+				return q
+			}
 			if meta, ok := chirpImageMeta[m.ID]; ok {
 				b, err := os.ReadFile(p)
 				if err != nil {
@@ -231,6 +245,9 @@ func chirpImageFor(t *testing.T, m *genModel) string {
 	t.Skipf("nessuna immagine di prova per %s", m.Name)
 	return ""
 }
+
+// chirpImageGrow (4.72): come chirpImagePatch, ma la memoria può cambiare lunghezza
+var chirpImageGrow = map[string]func([]byte) []byte{}
 
 // chirpImagePatch (4.9): immagini di prova di CHIRP da ritoccare prima delle
 // prove (Retevis HA1G: firmware 1.1.11.1, che CHIRP rifiuta via cavo; qui 1.1.12.0)

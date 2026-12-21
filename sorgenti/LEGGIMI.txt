@@ -1,11 +1,27 @@
 IU0VYT FLASH - CANALI, PONTI E FIRMWARE DELLE RADIO RICETRASMITTENTI
 ====================================================================
-Versione 4.71.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
+Versione 4.72.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
 Autore: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sito web: https://iu0vyt.github.io/IU0VYT/
 Codice sorgente e rilasci: https://github.com/IU0VYT/IU0VYT
 Licenza: GNU General Public License versione 3 o successiva (software libero, SENZA
 ALCUNA GARANZIA): vedi LICENSE.txt e AUTORI_E_LICENZE.txt.
+Novità della 4.72.0:
+- Archivio ponti: colonna nuova «Locatore» nella tabella dell'archivio e
+  nella finestra «Importa ponti nell'archivio»; il locatore si corregge a
+  mano con un doppio clic, anche prima di importare
+- Bajeton BJ-8300 con il firmware TEMPRA: scheda nuova per il firmware non
+  originale di tempraturbo (dalla V3.8T alla V4.6T): canali, 16 banchi
+  (colonna «Banchi»: un canale può stare in più banchi), nomi dei banchi e
+  impostazioni; aggiornamento di TEMPRA e ritorno al firmware originale con
+  i file .anc
+- Una scheda per ogni firmware non originale: Quansheng UV-K5 / UV-K6 /
+  UV-5R Plus con F4HWN, con egzumer e con IJV V3, UV-K1 / UV-K5 V3 con F4HWN
+  Fusion e con IJV V4, V5, V6, TIDRADIO TD-H8 con la modifica di nicsure:
+  ogni scheda gestisce canali, impostazioni e firmware del suo firmware
+- Kenwood TM-D710 e TM-D710G in «modo clone»: impostazioni della radio (66
+  voci)
+- Galleria: 827 modelli di 64 marche (777 con canali, 692 con impostazioni).
 Novità della 4.71.0:
 - Radtel RT-950 Pro con Ferrite e con Hiram, «Local zone»: colonna nuova
   «Locatore» nella tabella dei canali: la posizione del ponte (locatore

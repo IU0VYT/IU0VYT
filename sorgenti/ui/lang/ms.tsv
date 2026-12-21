@@ -7090,3 +7090,54 @@ d1600964	TM-D710_CloneMode
 d8336c82	Membaca kedudukan saluran…
 e660ea11	“Local zone” (zon pengulang berdekatan): saluran dalam lingkungan
 7ef7650d	saluran {0}: kedudukan tidak sah: tulis lokator (cth. JN61FV) atau latitud dan longitud dalam darjah (cth. 41.9028, 12.4964)
+60de8806	Lokator tidak sah (cth. JN61FV), atau biarkan kosong
+fe30a074	Bank
+5a8ae451	Bank yang disertai saluran: nombor dipisahkan dengan koma (cth. 1,3); kosong = tiada. Satu saluran boleh berada dalam lebih daripada satu bank
+ca2c7403	Bank tidak sah: tulis nombor bank dipisahkan dengan koma (cth. 1,3)
+7c42765a	bank tidak sah: tulis nombor bank dari 1 hingga {0} dipisahkan dengan koma (cth. 1,3)
+47773df7	fail ini tiada bahagian bank: baca radio dengan tab ini
+506abd21	radio ini tiada perisian tegar TEMPRA: gunakan tab «Bajeton BJ-8300» bagi perisian tegar asal
+fdfb7558	versi TEMPRA tidak disokong ({0}): tab ini berfungsi dengan versi {1} hingga {2}
+89071af0	radio tidak menyimpan sebahagian tetapan TEMPRA ({0}): versi {1} diperlukan. Saluran dan bank telah ditulis
+7ed7b2f7	modul pengarang TEMPRA untuk CHIRP (fakta sahaja)
+36a3db26	Bank/Bank {0}
+5bd6cb0b	Aktif pada pemantauan A
+5cd6cc9e	Aktif pada pemantauan B
+5dd6ce31	Aktif pada pemantauan C
+27b1f8f3	Perisian tegar TEMPRA (tempraturbo)
+aac812c0	Dokumentasi TEMPRA
+12fc158f	Perisian tegar egzumer
+f022a5a3	perisian tegar TEMPRA
+4d79b5db	Fail pengubahsuaian (nicsure)
+145e9cda	BJ-8300 (perisian tegar TEMPRA)
+12aae5b7	Bajeton BJ-8300 (perisian tegar TEMPRA)
+2bdab132	UV-K5 / UV-K6 / UV-5R Plus (perisian tegar F4HWN)
+9fc916e6	UV-K5 / UV-K6 / UV-5R Plus (perisian tegar egzumer)
+e93670e9	UV-K5 (perisian tegar IJV V3)
+907e3f88	UV-K1 / UV-K5 V3 (perisian tegar F4HWN Fusion)
+e505b55b	UV-K5 V3 / UV-K1 (perisian tegar IJV V4, V5, V6)
+821192c3	TD-H8 (perisian tegar diubah suai oleh nicsure)
+4dfcb523	Perisian tegar bukan asal TEMPRA: selepas kemas kini, saluran dan tetapan dibaca dengan tab «Bajeton BJ-8300 (perisian tegar TEMPRA)»
+851dc4a0	Tab khas untuk perisian tegar bukan asal ini: saluran dan tetapan dibaca dan ditulis hanya jika radio mempunyai perisian tegar ini (dengan yang lain, program berhenti tanpa menulis dan menunjukkan tab yang betul). Dengan «⬆ Kemas kini perisian tegar…» anda mengemas kininya, menggantikannya dengan perisian tegar lain atau memasang semula yang asal: radio dimatikan, dihidupkan sambil menekan PTT, kemudian fail .bin. Selepas menukar perisian tegar gunakan tab perisian tegar itu. Sebelum menukar perisian tegar, simpan salinan saluran.
+8d61a216	Perisian tegar TEMPRA, bukan asal, dihasilkan oleh pengarangnya daripada perisian tegar Bajeton V0.12: 16 bank saluran, pemantauan tiga serentak, APRS dan Morse. Program membaca dan menulis saluran, bank dan tetapan dengan versi TEMPRA V3.8T hingga V4.6T; jika radio mempunyai perisian tegar asal, program berhenti tanpa menulis. Dengan «⬆ Kemas kini perisian tegar…» TEMPRA dikemas kini dengan fail .anc miliknya, atau kembali kepada perisian tegar asal dengan fail .anc Bajeton (pemuat yang sama: radio dimatikan, kemudian dihidupkan dalam mod kemas kini); selepas kembali gunakan tab «Bajeton BJ-8300». Belum diuji pada radio sebenar: baca sahaja dahulu.
+c6644c0c	Pengubahsuaian perisian tegar asal TD-H8 yang diterbitkan oleh nicsure pada 2023 (fail .bin, tidak lagi dikemas kini). Program memuatkannya dengan «⬆ Kemas kini perisian tegar…» dan, dengan fail .BIN TIDRADIO, memasang semula perisian tegar asal. Saluran dan tetapan menggunakan pengurusan TD-H8 asal: dengan pengubahsuaian itu mungkin tidak dapat dibaca, dan dalam hal itu program berhenti tanpa menulis. Belum diuji pada radio sebenar: baca sahaja dahulu.
+4c6d0b26	Hidupkan radio dengan kabel disambungkan, pada saluran yang kosong. Tab ini hanya untuk BJ-8300 dengan perisian tegar bukan asal TEMPRA, V3.8T hingga V4.6T. Lajur «Bank»: bank (1 hingga 16) yang disertai saluran, dipisahkan dengan koma; satu saluran boleh berada dalam lebih daripada satu bank. Nama bank dan bank yang aktif terdapat dalam tetapan. Selepas menulis, matikan dan hidupkan semula radio: senarai bank dibina semasa radio dihidupkan. Belum diuji pada radio sebenar: baca sahaja dahulu.
+e9f1014a	TEMPRA
+70161fd4	BJ-8300 TEMPRA
+134046bc	Baojie BJ-8300 TEMPRA
+9abe9212	UV-K5 F4HWN
+ea6b343b	UV-K6 F4HWN
+899192d9	UV-5R Plus F4HWN
+4d59bcee	UV-K5 egzumer
+7094102f	UV-K6 egzumer
+16ccf174	IJV
+5cb684ea	UV-K5 IJV
+136db91c	F4HWN Fusion
+f36499a6	UV-K1 F4HWN
+a298b637	UV-K5 V3 F4HWN
+05b282f1	IJV V5
+45291d86	UV-K1 IJV
+c8c67927	UV-K5 V3 IJV
+5c47af03	TD-H8 nicsure
+eef99138	NICSURE MODH8
+a4122b2c	BJ8300_v4.6TEMPRA

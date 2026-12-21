@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANAIS, REPETIDORES E FIRMWARE DOS RÁDIOS TRANSCETORES
 =====================================================================
-Versão 4.71.0 - um só ficheiro executável, sem instalação, interface em 13 línguas.
+Versão 4.72.0 - um só ficheiro executável, sem instalação, interface em 13 línguas.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sítio web: https://iu0vyt.github.io/IU0VYT/
 Código-fonte e versões: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,21 @@ QUALQUER GARANTIA): ver LICENSE.txt e AUTORES_E_LICENCAS.txt.
 Esta é a tradução portuguesa de LEGGIMI.txt (o original italiano é o texto de
 referência). As novidades das versões anteriores estão no CHANGELOG.txt italiano da
 pasta principal (CHANGELOG.txt aqui contém a entrada 4.13 traduzida).
+Novidades da 4.72.0:
+- Arquivo de repetidores: nova coluna «Localizador» na tabela do arquivo e na
+  janela «Importar repetidores para o arquivo»; o localizador corrige-se à mão
+  com um duplo clique, mesmo antes de importar
+- Bajeton BJ-8300 com o firmware TEMPRA: novo separador para o firmware não
+  original de tempraturbo (da V3.8T à V4.6T): canais, 16 bancos (coluna
+  «Bancos»: um canal pode estar em vários bancos), nomes dos bancos e
+  definições; atualização do TEMPRA e regresso ao firmware original com os
+  ficheiros .anc
+- Um separador para cada firmware não original: Quansheng UV-K5 / UV-K6 / UV-5R
+  Plus com F4HWN, com egzumer e com IJV V3, UV-K1 / UV-K5 V3 com F4HWN Fusion e
+  com IJV V4, V5, V6, TIDRADIO TD-H8 com a modificação de nicsure: cada
+  separador gere os canais, as definições e o firmware do seu firmware
+- Kenwood TM-D710 e TM-D710G em «modo clone»: definições do rádio (66 itens)
+- Galeria: 827 modelos de 64 marcas (777 com canais, 692 com definições).
 Novidades da 4.71.0:
 - Radtel RT-950 Pro com Ferrite e com Hiram, «Local zone»: nova coluna
   «Localizador» na tabela dos canais: a posição do repetidor (localizador, ou

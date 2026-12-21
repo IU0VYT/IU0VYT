@@ -1,11 +1,17 @@
 IU0VYT FLASH - 收发信机电台的信道、中继台与固件
 ================================================
-版本 4.71.0 - 单个可执行文件，无需安装，界面支持 13 种语言。
+版本 4.72.0 - 单个可执行文件，无需安装，界面支持 13 种语言。
 作者：Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 网站：https://iu0vyt.github.io/IU0VYT/
 源代码与发布：https://github.com/IU0VYT/IU0VYT
 许可证：GNU General Public License 第 3 版或更高版本（自由软件，不提供任何担保）：见 LICENSE.txt 和 AUTHORS_AND_LICENSES.txt。
 本文件是 LEGGIMI.txt 的中文译本（以意大利文原文为准）。以前版本的新内容见主文件夹中的意大利文 CHANGELOG.txt（这里的 CHANGELOG.txt 包含 4.13 条目的译文）。
+4.72.0 的新内容：
+- 中继台存档：存档表格和“把中继台导入存档”窗口中新增“网格定位”列；网格定位可以双击手动修改，导入前也可以
+- 装有 TEMPRA 固件的 Bajeton BJ-8300：为 tempraturbo 的非原厂固件（V3.8T 至 V4.6T）新增标签页：信道、16 个频道库（“频道库”列：一个信道可以属于多个频道库）、频道库名称和设置；用 .anc 文件升级 TEMPRA 或刷回原厂固件
+- 每种非原厂固件一个标签页：Quansheng UV-K5 / UV-K6 / UV-5R Plus 的 F4HWN、egzumer 和 IJV V3，UV-K1 / UV-K5 V3 的 F4HWN Fusion 和 IJV V4、V5、V6，TIDRADIO TD-H8 的 nicsure 修改版：每个标签页管理各自固件的信道、设置和固件
+- Kenwood TM-D710 和 TM-D710G 的“克隆模式”：电台设置（66 项）
+- 图库：64 个品牌 827 个型号（777 个支持信道，692 个支持设置）。
 4.71.0 的新内容：
 - 装有 Ferrite 和 Hiram 的 Radtel RT-950 Pro，“Local zone”：信道表中新增“网格定位”一列：中继台位置（网格定位，或纬度和经度）可通过数据线读取和写入，电台正是据此生成附近中继台的区域；从中继台档案转发的中继台会带上列表中的网格定位（例如 IK2ANE 列表的“QRA (L)oc”列）
 - Ferrite 和 Hiram 的设置：新增“固定位置”一项（网格定位或坐标），电台在没有 GPS 定位时使用；“Local zone”一项（关闭、10、20、30、50、80 km）现在使用这个名称

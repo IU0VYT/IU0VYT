@@ -672,6 +672,9 @@ type rt900Sess struct {
 	ctx context.Context
 	p   Port
 	m   *genModel
+	// silent (4.72): enter non ha ricevuto nemmeno un byte (velocità sbagliata o
+	// radio spenta), diverso da una risposta sbagliata
+	silent bool
 }
 
 const rt900Timeout = 1500 * time.Millisecond
@@ -717,6 +720,7 @@ func (s *rt900Sess) enter() error {
 		if saw {
 			return rErr("la radio non ha accettato la modalità di programmazione dopo 5 tentativi: controlla il cavo e riaccendi la radio")
 		}
+		s.silent = true
 		return rErr("la radio non risponde")
 	}
 	if err := s.p.Write([]byte{'F'}); err != nil {

@@ -7090,3 +7090,54 @@ d1600964	TM-D710_CloneMode
 d8336c82	Positionen der Kanäle werden gelesen…
 e660ea11	„Local zone“ (Zone der nahen Relais): Kanäle innerhalb von
 7ef7650d	Kanal {0}: ungültige Position: Gib einen Locator (z. B. JN61FV) oder Breite und Länge in Grad ein (z. B. 41.9028, 12.4964)
+60de8806	Ungültiger Locator (z. B. JN61FV), oder leer lassen
+fe30a074	Bänke
+5a8ae451	Bänke, zu denen der Kanal gehört: die Nummern durch Komma getrennt (z. B. 1,3); leer = keine. Ein Kanal kann in mehreren Bänken sein
+ca2c7403	Ungültige Bänke: die Nummern der Bänke durch Komma getrennt schreiben (z. B. 1,3)
+7c42765a	ungültige Bänke: die Nummern der Bänke von 1 bis {0} durch Komma getrennt schreiben (z. B. 1,3)
+47773df7	diese Datei hat keinen Teil für die Bänke: das Funkgerät mit dieser Registerkarte auslesen
+506abd21	dieses Funkgerät hat nicht die Firmware TEMPRA: die Registerkarte «Bajeton BJ-8300» der Original-Firmware verwenden
+fdfb7558	TEMPRA-Version nicht unterstützt ({0}): diese Registerkarte arbeitet mit den Versionen {1} bis {2}
+89071af0	das Funkgerät hat einen Teil der TEMPRA-Einstellungen nicht behalten ({0}): dafür ist Version {1} nötig. Kanäle und Bänke wurden geschrieben
+7ed7b2f7	Modul des TEMPRA-Autors für CHIRP (nur die Fakten)
+36a3db26	Bänke/Bank {0}
+5bd6cb0b	Aktiv auf Überwachung A
+5cd6cc9e	Aktiv auf Überwachung B
+5dd6ce31	Aktiv auf Überwachung C
+27b1f8f3	Firmware TEMPRA (tempraturbo)
+aac812c0	Dokumentation von TEMPRA
+12fc158f	Firmware egzumer
+f022a5a3	Firmware TEMPRA
+4d79b5db	Dateien der Modifikation (nicsure)
+145e9cda	BJ-8300 (Firmware TEMPRA)
+12aae5b7	Bajeton BJ-8300 (Firmware TEMPRA)
+2bdab132	UV-K5 / UV-K6 / UV-5R Plus (Firmware F4HWN)
+9fc916e6	UV-K5 / UV-K6 / UV-5R Plus (Firmware egzumer)
+e93670e9	UV-K5 (Firmware IJV V3)
+907e3f88	UV-K1 / UV-K5 V3 (Firmware F4HWN Fusion)
+e505b55b	UV-K5 V3 / UV-K1 (Firmware IJV V4, V5, V6)
+821192c3	TD-H8 (von nicsure modifizierte Firmware)
+4dfcb523	Nicht originale Firmware TEMPRA: nach der Aktualisierung werden Kanäle und Einstellungen mit der Registerkarte «Bajeton BJ-8300 (Firmware TEMPRA)» gelesen
+851dc4a0	Eigene Registerkarte für diese nicht originale Firmware: Kanäle und Einstellungen werden nur gelesen und geschrieben, wenn das Funkgerät diese Firmware hat (bei einer anderen hält das Programm an, ohne zu schreiben, und nennt die richtige Registerkarte). Mit «⬆ Firmware aktualisieren…» aktualisieren Sie sie, ersetzen sie durch eine andere Firmware oder spielen die originale wieder ein: Funkgerät aus, mit gedrückter PTT-Taste einschalten, dann die .bin-Datei. Nach einem Firmwarewechsel die Registerkarte dieser Firmware verwenden. Vor dem Wechsel eine Kopie der Kanäle speichern.
+8d61a216	Firmware TEMPRA, nicht original, von ihrem Autor aus der Bajeton-Firmware V0.12 abgeleitet: 16 Kanalbänke, Dreifachüberwachung, APRS und Morse. Das Programm liest und schreibt Kanäle, Bänke und Einstellungen mit den TEMPRA-Versionen V3.8T bis V4.6T; hat das Funkgerät die Original-Firmware, hält es an, ohne zu schreiben. Mit «⬆ Firmware aktualisieren…» wird TEMPRA mit seiner .anc-Datei aktualisiert oder mit der .anc-Datei von Bajeton zur Original-Firmware zurückgekehrt (derselbe Lader: Funkgerät aus, dann im Aktualisierungsmodus einschalten); danach die Registerkarte «Bajeton BJ-8300» verwenden. Nicht an einem echten Funkgerät erprobt: zuerst nur lesen.
+c6644c0c	Von nicsure 2023 veröffentlichte Modifikation der Original-Firmware des TD-H8 (.bin-Dateien, nicht mehr aktualisiert). Das Programm lädt sie mit «⬆ Firmware aktualisieren…» und spielt mit der .BIN-Datei von TIDRADIO die Original-Firmware wieder ein. Kanäle und Einstellungen nutzen die Verwaltung des originalen TD-H8: mit der Modifikation lassen sie sich möglicherweise nicht lesen, dann hält das Programm an, ohne zu schreiben. Nicht an einem echten Funkgerät erprobt: zuerst nur lesen.
+4c6d0b26	Funkgerät bei angeschlossenem Kabel auf einem freien Kanal einschalten. Diese Registerkarte gilt nur für das BJ-8300 mit der nicht originalen Firmware TEMPRA, V3.8T bis V4.6T. Spalte «Bänke»: die Bänke (1 bis 16), zu denen der Kanal gehört, durch Komma getrennt; ein Kanal kann in mehreren Bänken sein. Namen der Bänke und aktive Bänke stehen bei den Einstellungen. Nach dem Schreiben das Funkgerät aus- und wieder einschalten: die Liste der Bänke entsteht beim Einschalten. Nicht an einem echten Funkgerät erprobt: zuerst nur lesen.
+e9f1014a	TEMPRA
+70161fd4	BJ-8300 TEMPRA
+134046bc	Baojie BJ-8300 TEMPRA
+9abe9212	UV-K5 F4HWN
+ea6b343b	UV-K6 F4HWN
+899192d9	UV-5R Plus F4HWN
+4d59bcee	UV-K5 egzumer
+7094102f	UV-K6 egzumer
+16ccf174	IJV
+5cb684ea	UV-K5 IJV
+136db91c	F4HWN Fusion
+f36499a6	UV-K1 F4HWN
+a298b637	UV-K5 V3 F4HWN
+05b282f1	IJV V5
+45291d86	UV-K1 IJV
+c8c67927	UV-K5 V3 IJV
+5c47af03	TD-H8 nicsure
+eef99138	NICSURE MODH8
+a4122b2c	BJ8300_v4.6TEMPRA

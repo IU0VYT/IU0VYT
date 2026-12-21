@@ -7090,3 +7090,54 @@ d1600964	TM-D710_CloneMode
 d8336c82	A ler as posições dos canais…
 e660ea11	«Local zone» (zona dos repetidores próximos): canais a menos de
 7ef7650d	canal {0}: posição inválida: escreve um localizador (ex. JN61FV) ou a latitude e a longitude em graus (ex. 41.9028, 12.4964)
+60de8806	Localizador inválido (ex.: JN61FV), ou deixe vazio
+fe30a074	Bancos
+5a8ae451	Bancos a que o canal pertence: os números separados por vírgula (ex.: 1,3); vazio = nenhum. Um canal pode estar em vários bancos
+ca2c7403	Bancos inválidos: escreva os números dos bancos separados por vírgula (ex.: 1,3)
+7c42765a	bancos inválidos: escreva os números dos bancos de 1 a {0} separados por vírgula (ex.: 1,3)
+47773df7	este ficheiro não tem a parte dos bancos: leia o rádio com este separador
+506abd21	este rádio não tem o firmware TEMPRA: use o separador «Bajeton BJ-8300» do firmware original
+fdfb7558	versão do TEMPRA não suportada ({0}): este separador funciona com as versões de {1} a {2}
+89071af0	o rádio não guardou uma parte das definições do TEMPRA ({0}): é necessária a versão {1}. Os canais e os bancos foram escritos
+7ed7b2f7	módulo do autor do TEMPRA para o CHIRP (apenas os factos)
+36a3db26	Bancos/Banco {0}
+5bd6cb0b	Ativo na escuta A
+5cd6cc9e	Ativo na escuta B
+5dd6ce31	Ativo na escuta C
+27b1f8f3	Firmware TEMPRA (tempraturbo)
+aac812c0	Documentação do TEMPRA
+12fc158f	Firmware egzumer
+f022a5a3	firmware TEMPRA
+4d79b5db	Ficheiros da modificação (nicsure)
+145e9cda	BJ-8300 (firmware TEMPRA)
+12aae5b7	Bajeton BJ-8300 (firmware TEMPRA)
+2bdab132	UV-K5 / UV-K6 / UV-5R Plus (firmware F4HWN)
+9fc916e6	UV-K5 / UV-K6 / UV-5R Plus (firmware egzumer)
+e93670e9	UV-K5 (firmware IJV V3)
+907e3f88	UV-K1 / UV-K5 V3 (firmware F4HWN Fusion)
+e505b55b	UV-K5 V3 / UV-K1 (firmware IJV V4, V5, V6)
+821192c3	TD-H8 (firmware modificado por nicsure)
+4dfcb523	Firmware não original TEMPRA: depois da atualização, os canais e as definições leem-se com o separador «Bajeton BJ-8300 (firmware TEMPRA)»
+851dc4a0	Separador dedicado a este firmware não original: os canais e as definições só se leem e escrevem se o rádio tiver este firmware (com outro, o programa para sem escrever e indica o separador certo). Com «⬆ Atualizar o firmware…» atualiza-o, substitui-o por outro firmware ou repõe o original: rádio desligado, ligado mantendo o PTT premido, e depois o ficheiro .bin. Depois de mudar de firmware use o separador desse firmware. Antes de mudar de firmware guarde uma cópia dos canais.
+8d61a216	Firmware TEMPRA, não original, obtido pelo seu autor a partir do firmware V0.12 da Bajeton: 16 bancos de canais, escuta tripla, APRS e Morse. O programa lê e escreve os canais, os bancos e as definições com as versões do TEMPRA da V3.8T à V4.6T; se o rádio tiver o firmware original, para sem escrever. Com «⬆ Atualizar o firmware…» atualiza-se o TEMPRA com o seu ficheiro .anc ou volta-se ao firmware original com o ficheiro .anc da Bajeton (mesmo carregador: rádio desligado e depois ligado em modo de atualização); depois do regresso use o separador «Bajeton BJ-8300». Não testada num rádio real: primeiro apenas a leitura.
+c6644c0c	Modificação do firmware original do TD-H8 publicada por nicsure em 2023 (ficheiros .bin, já não atualizada). O programa carrega-a com «⬆ Atualizar o firmware…» e, com o ficheiro .BIN da TIDRADIO, repõe o firmware original. Os canais e as definições usam a gestão do TD-H8 original: com a modificação podem não se ler, e nesse caso o programa para sem escrever. Não testada num rádio real: primeiro apenas a leitura.
+4c6d0b26	Ligue o rádio com o cabo conectado, num canal livre. Este separador vale apenas para o BJ-8300 com o firmware não original TEMPRA, da V3.8T à V4.6T. Coluna «Bancos»: os bancos (de 1 a 16) a que o canal pertence, separados por vírgula; um canal pode estar em vários bancos. Os nomes dos bancos e os bancos ativos estão nas definições. Depois de escrever, desligue e volte a ligar o rádio: a lista de bancos forma-se ao ligar. Não testada num rádio real: primeiro apenas a leitura.
+e9f1014a	TEMPRA
+70161fd4	BJ-8300 TEMPRA
+134046bc	Baojie BJ-8300 TEMPRA
+9abe9212	UV-K5 F4HWN
+ea6b343b	UV-K6 F4HWN
+899192d9	UV-5R Plus F4HWN
+4d59bcee	UV-K5 egzumer
+7094102f	UV-K6 egzumer
+16ccf174	IJV
+5cb684ea	UV-K5 IJV
+136db91c	F4HWN Fusion
+f36499a6	UV-K1 F4HWN
+a298b637	UV-K5 V3 F4HWN
+05b282f1	IJV V5
+45291d86	UV-K1 IJV
+c8c67927	UV-K5 V3 IJV
+5c47af03	TD-H8 nicsure
+eef99138	NICSURE MODH8
+a4122b2c	BJ8300_v4.6TEMPRA

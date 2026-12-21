@@ -7,6 +7,25 @@ complet des versions précédentes (1.0 - 4.12) se trouve dans l'original italie
 CHANGELOG.txt, dans le dossier principal du paquet ; les principales nouveautés de
 chaque version sont aussi résumées dans LISEZMOI.txt.
 
+4.72.0 (21/12/2026)
+-------------------
+- Archive des relais : nouvelle colonne « Locator » dans le tableau de
+  l'archive et dans la fenêtre « Importer des relais dans l'archive » ; le
+  locator se corrige à la main par un double clic, même avant l'importation
+- Bajeton BJ-8300 avec le firmware TEMPRA : nouvel onglet pour le firmware non
+  d'origine de tempraturbo (de V3.8T à V4.6T) : canaux, 16 banques (colonne «
+  Banques » : un canal peut être dans plusieurs banques), noms des banques et
+  réglages ; mise à jour de TEMPRA et retour au firmware d'origine avec les
+  fichiers .anc
+- Un onglet pour chaque firmware non d'origine : Quansheng UV-K5 / UV-K6 /
+  UV-5R Plus avec F4HWN, avec egzumer et avec IJV V3, UV-K1 / UV-K5 V3 avec
+  F4HWN Fusion et avec IJV V4, V5, V6, TIDRADIO TD-H8 avec la modification de
+  nicsure : chaque onglet gère les canaux, les réglages et le firmware de son
+  firmware
+- Kenwood TM-D710 et TM-D710G en « mode clone » : réglages de la radio (66
+  éléments)
+- Galerie : 827 modèles de 64 marques (777 avec canaux, 692 avec réglages).
+
 4.71.0 (21/12/2026)
 -------------------
 - Radtel RT-950 Pro avec Ferrite et avec Hiram, « Local zone » : nouvelle

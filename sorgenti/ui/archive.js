@@ -400,6 +400,11 @@ const Archive = {
         if (t == null) return 'Tono CTCSS non valido (es. 67.0) oppure vuoto';
         np.txTone = t; break;
       }
+      case 'locatore': {
+        const l = pontiLocEdit(val);
+        if (l == null) return PONTI_LOC_ERR;
+        np.locatore = l; break;
+      }
       default: return null;
     }
     if (JSON.stringify(np) === before) return null;
@@ -452,7 +457,8 @@ const Archive = {
       else if (k === 'narrow') np.narrow = v === '1';
       else if (k === 'power') np.power = +v;
       else if (k === 'nome') np.nome = asciiName(v).slice(0, 16);
-      else if (k === 'provincia' || k === 'nominativo' || k === 'locatore') np[k] = v.trim().toUpperCase();
+      else if (k === 'locatore') { const l = pontiLocEdit(v); if (l == null) err = PONTI_LOC_ERR; else np.locatore = l; }
+      else if (k === 'provincia' || k === 'nominativo') np[k] = v.trim().toUpperCase();
       else np[k] = v;
       if (err) { toast(err, true); el.focus(); return; }
       if (JSON.stringify(np) === JSON.stringify(p)) return;

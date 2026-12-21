@@ -265,6 +265,12 @@ function portLabel(p) {
 function isLocator(s) {
   return typeof s === 'string' && /^[A-R]{2}[0-9]{2}([A-X]{2}([0-9]{2})?)?$/i.test(s.trim());
 }
+// banksNorm (4.72): elenco dei banchi in ordine («3, 1» → «1,3»), '' se vuoto, null se non valido (numeri da 1 a max)
+function banksNorm(s, max) {
+  const f = String(s == null ? '' : s).split(/[,;\s]+/).filter(Boolean);
+  if (!f.every(x => /^\d{1,3}$/.test(x) && +x >= 1 && +x <= max)) return null;
+  return [...new Set(f.map(Number))].sort((a, b) => a - b).join(',');
+}
 // locNorm: '' se vuoto, il locatore in maiuscolo, le coordinate «lat, lon» ripulite, null se il testo non è una posizione
 function locNorm(s) {
   const t = String(s == null ? '' : s).trim();

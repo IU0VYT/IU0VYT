@@ -33,6 +33,7 @@ function genRadioDef(g, fw) {
     zoneNames: !!g.zoneNames,
     chanZones: g.chanZones || 0, zoneCap: g.zoneCap || 0, // 4.66: la zona è un dato del canale (Ferrite, Hiram)
     chanLoc: !!g.chanLoc, // 4.71: la radio tiene la posizione del ponte per ogni canale (Ferrite, Hiram, OpenGD77)
+    chanBanks: g.chanBanks || 0, // 4.72: numero dei banchi, nelle radio dove un canale può stare in più banchi (BJ-8300 con TEMPRA)
   };
 }
 
@@ -282,6 +283,10 @@ class RadioView {
     if (d.chanLoc) cols.push({ key: 'loc', title: 'Locatore', width: 150, text: r => r.ch ? (r.ch.loc || '') : '',
       tip: 'Posizione del ponte: locatore (es. JN61FV) oppure latitudine e longitudine in gradi (es. 41.9028, 12.4964); vuoto = nessuna. La radio la usa per le funzioni legate alla distanza dal ponte, come la «Local zone» di Ferrite e Hiram',
       edit: { type: 'text', value: r => r.ch ? (r.ch.loc || '') : '', maxlength: () => 26 } });
+    // 4.72: banchi del canale (BJ-8300 con TEMPRA): un canale può stare in più banchi
+    if (d.chanBanks) cols.push({ key: 'banks', title: 'Banchi', width: 110, text: r => r.ch ? (r.ch.banks || '') : '',
+      tip: 'Banchi di cui fa parte il canale: i numeri separati da una virgola (es. 1,3); vuoto = nessuno. Un canale può stare in più banchi',
+      edit: { type: 'text', value: r => r.ch ? (r.ch.banks || '') : '', maxlength: () => 48 } });
     return cols;
   }
 
@@ -928,6 +933,8 @@ class RadioView {
   async placeItems(items, srcKind, startSlot) {
     // 4.71: la posizione del ponte resta solo nelle radio che la tengono
     if (!this.def.chanLoc) items = items.map(c => { if (!c || !c.loc) return c; const n = Object.assign({}, c); delete n.loc; return n; });
+    // 4.72: i banchi restano solo fra schede dello stesso tipo
+    if (!this.def.chanBanks || srcKind !== this.kind) items = items.map(c => { if (!c || !c.banks) return c; const n = Object.assign({}, c); delete n.banks; return n; });
     const [a, b] = this.range();
     const start = startSlot != null ? startSlot : this.cursorSlot();
     const n = items.length;
@@ -1095,6 +1102,13 @@ class RadioView {
         const l = locNorm(val);
         if (l == null) return 'Posizione non valida: scrivi un locatore (es. JN61FV) oppure latitudine e longitudine in gradi (es. 41.9028, 12.4964)';
         if (l) ch.loc = l; else delete ch.loc;
+        break;
+      }
+      case 'banks': { // 4.72
+        if (!ch) return null;
+        const b = banksNorm(val, this.def.chanBanks);
+        if (b == null) return 'Banchi non validi: scrivi i numeri dei banchi separati da una virgola (es. 1,3)';
+        if (b) ch.banks = b; else delete ch.banks;
         break;
       }
       default: return null;

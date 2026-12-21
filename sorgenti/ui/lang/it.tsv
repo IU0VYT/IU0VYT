@@ -595,6 +595,7 @@ d29f1de3	Tono
 efce6b14	Nel file:
 e31bf7b6	Nel file: {0}
 cb2def80	Avvisi e note
+60de8806	Locatore non valido (es. JN61FV) oppure vuoto
 f51f90f2	Più firmware trovati
 2e76453b	Negli archivi ci sono più file firmware. Scegli quello da usare:
 e3a15254	Usa questo firmware
@@ -1358,6 +1359,8 @@ ed8b9908	Larga
 61e6be1a	No
 f794bd70	Zona del canale: sul display la radio mostra i canali per zona
 0bf4ed12	Posizione del ponte: locatore (es. JN61FV) oppure latitudine e longitudine in gradi (es. 41.9028, 12.4964); vuoto = nessuna. La radio la usa per le funzioni legate alla distanza dal ponte, come la «Local zone» di Ferrite e Hiram
+fe30a074	Banchi
+5a8ae451	Banchi di cui fa parte il canale: i numeri separati da una virgola (es. 1,3); vuoto = nessuno. Un canale può stare in più banchi
 69f3ae85	Zona {0}
 c08ef3ef	Leggi prima la radio o apri un suo file.
 e3a30b1b	Seleziona prima i canali da spostare.
@@ -1475,6 +1478,7 @@ c1a2e3a6	Codice DCS non disponibile sulla {0}
 309ccaaf	Nome adattato alla radio: «{0}» (max {1} caratteri ammessi)
 1280ef3c	Nome accorciato a {0} caratteri.
 860e2c8f	Posizione non valida: scrivi un locatore (es. JN61FV) oppure latitudine e longitudine in gradi (es. 41.9028, 12.4964)
+ca2c7403	Banchi non validi: scrivi i numeri dei banchi separati da una virgola (es. 1,3)
 6019487d	Sposta su
 6c6ecbc1	Sposta giù
 2d903ea0	Modifica in blocco…
@@ -1578,6 +1582,7 @@ f4d8f2f5	La decifratura non dà un contenuto riconoscibile: file danneggiato o d
 df449dd0	Piattaforma {0}, diversa da quella dei firmware ufficiali Bajeton ({1}): potrebbe essere il firmware di un'altra radio
 57dd864f	Il nome del file indica la {0}
 c03caa99	Il nome del file non indica la radio (atteso ad es. «BJ8300_V0.12_20251112.anc», «BJ7800_CN_EN_V0.17_20251126.anc» o «BJ7700PRO_V0.06_251124.anc»): considerato per la BJ-8300
+4dfcb523	Firmware non originale TEMPRA: dopo l'aggiornamento canali e impostazioni si leggono con la scheda «Bajeton BJ-8300 (firmware TEMPRA)»
 a9c84883	{0}: impronta SHA-256 verificata
 780b1fb7	Firmware non presente nell'elenco dei firmware ufficiali conosciuti da questo programma (controllo dell'impronta SHA-256)
 1f5f6de9	{0} byte
@@ -2497,6 +2502,46 @@ a398f52c	{0} Ripetitore GMRS.{1}
 73fe628b	KD-C1 Type-C
 0cc578f7	RB48 Plus
 ecde57ab	Dalla 4.70 c'è anche la scheda «copia intera» (modo clone, driver di CHIRP), che legge e scrive tutta la memoria in una volta.
+851dc4a0	Scheda dedicata a questo firmware non originale: canali e impostazioni si leggono e si scrivono solo se la radio ha questo firmware (con un altro il programma si ferma senza scrivere e indica la scheda giusta). Con «⬆ Aggiorna il firmware…» lo aggiorni, lo sostituisci con un altro firmware o rimetti quello originale: radio spenta e riaccesa tenendo premuto il PTT, poi il file .bin. Dopo un cambio di firmware usa la scheda di quel firmware. Prima di cambiare firmware salva una copia dei canali.
+145e9cda	BJ-8300 (firmware TEMPRA)
+e9f1014a	TEMPRA
+70161fd4	BJ-8300 TEMPRA
+134046bc	Baojie BJ-8300 TEMPRA
+27b1f8f3	Firmware TEMPRA (tempraturbo)
+aac812c0	Documentazione di TEMPRA
+8d61a216	Firmware TEMPRA, non originale, ricavato dal suo autore dal firmware di Bajeton V0.12: 16 banchi di canali, ascolto triplo, APRS e Morse. Il programma legge e scrive i canali, i banchi e le impostazioni con le versioni di TEMPRA dalla V3.8T alla V4.6T; se la radio ha il firmware originale si ferma senza scrivere. Con «⬆ Aggiorna il firmware…» si aggiorna TEMPRA con il suo file .anc oppure si torna al firmware originale con il file .anc di Bajeton (stesso caricatore: radio spenta, poi accesa in modalità aggiornamento); dopo il ritorno usa la scheda «Bajeton BJ-8300». Non provata su una radio vera: prima la sola lettura.
+47b7d469	Quansheng
+2bdab132	UV-K5 / UV-K6 / UV-5R Plus (firmware F4HWN)
+9abe9212	UV-K5 F4HWN
+ea6b343b	UV-K6 F4HWN
+899192d9	UV-5R Plus F4HWN
+fadd6ee1	Firmware F4HWN (armel)
+b146cfac	Download center Quansheng
+9fc916e6	UV-K5 / UV-K6 / UV-5R Plus (firmware egzumer)
+4d59bcee	UV-K5 egzumer
+7094102f	UV-K6 egzumer
+12fc158f	Firmware egzumer
+e93670e9	UV-K5 (firmware IJV V3)
+16ccf174	IJV
+07b28617	IJV V3
+5cb684ea	UV-K5 IJV
+c7d04685	Firmware IJV (IU0IJV)
+907e3f88	UV-K1 / UV-K5 V3 (firmware F4HWN Fusion)
+136db91c	F4HWN Fusion
+f36499a6	UV-K1 F4HWN
+a298b637	UV-K5 V3 F4HWN
+bde55f43	Firmware F4HWN Fusion (armel)
+e505b55b	UV-K5 V3 / UV-K1 (firmware IJV V4, V5, V6)
+04b2815e	IJV V4
+05b282f1	IJV V5
+02b27e38	IJV V6
+45291d86	UV-K1 IJV
+c8c67927	UV-K5 V3 IJV
+821192c3	TD-H8 (firmware modificato da nicsure)
+5c47af03	TD-H8 nicsure
+eef99138	NICSURE MODH8
+4d79b5db	File della modifica (nicsure)
+c6644c0c	Modifica del firmware originale della TD-H8 pubblicata da nicsure nel 2023 (file .bin, non più aggiornata). Il programma la carica con «⬆ Aggiorna il firmware…» e, con il file .BIN di TIDRADIO, rimette il firmware originale. Canali e impostazioni usano la gestione della TD-H8 originale: con la modifica potrebbero non leggersi, e in quel caso il programma si ferma senza scrivere. Non provata su una radio vera: prima la sola lettura.
 7c9f6115	{0} 128 canali con nomi di 6 caratteri, VHF/UHF.
 e9de9bfc	TH-UV3R 2,5 kHz
 d10461a3	{0} Versione con passo da 2,5 kHz e due potenze.
@@ -2527,9 +2572,7 @@ f27f9b1b	{0} 16 canali senza nomi, 9 W, versione VHF o UHF.
 ec949d2c	H777 nuova versione
 9bbbdc28	{0} Nuova versione della H777 (dal 2024), con un'altra memoria: la scheda della H777 la riconosce e indica questa.
 75771cc5	{0} 16 canali UHF senza nomi. In CHIRP la lettura via cavo di questa radio non entra in programmazione: qui si segue la procedura di scrittura del suo driver, provata con la radio simulata (da verificare con una radio vera).
-47b7d469	Quansheng
 71ae3bb2	TG-UV2 Plus
-b146cfac	Download center Quansheng
 2e8e79ea	{0} 200 canali con nomi di 6 caratteri, 10 W; il blocco della tastiera non è tra le impostazioni (CHIRP lo rifiuta con doppio ascolto attivo).
 d65730ef	Feidaxin
 9a329a85	{0} 99 canali VHF senza nomi. In CHIRP la lettura via cavo non funziona con Python 3: qui il protocollo è quello del suo driver, provato con la radio simulata (da verificare con una radio vera).
@@ -2622,12 +2665,9 @@ d0b9ada6	Canali con il driver di CHIRP (classe {0}), verificato con i test autom
 9d616461	I canali con una frequenza {0} fissa non si cancellano e non cambiano frequenza (come in CHIRP).
 7fe47b79	UV-K5 / UV-K6 / UV-5R Plus
 321bd12e	UV-5R Plus
-fadd6ee1	Firmware F4HWN (armel)
 880016c5	Firmware F4HWN Fusion per UV-K5 V3 (armel)
-c7d04685	Firmware IJV (IU0IJV)
 5fd881a8	Firmware R3b0rn (fagci)
 631b3dde	{0} Ogni scheda legge e scrive solo il suo firmware: originale Quansheng (k5_2.01, 3.00, 4.00, 5.00, 7.00/7.01, 1.02, «1o11»), egzumer (driver di CHIRP), F4HWN (driver di armel per CHIRP, con le impostazioni F4HWN), OSFW (driver di CHIRP), i firmware cinesi LOSEHU / LTS / UVE (driver di CHIRP, nomi cinesi) o IJV (V3 da 200 o 999 canali sulla UV-K5 classica; V4, V5 e V6 sulla UV-K5 V3: banco scelto sulla radio, canali, gruppi e impostazioni principali). Se apri la scheda sbagliata il programma legge la versione del firmware, si ferma senza scrivere e indica la scheda giusta; «Identifica» la trova da solo. Firmware: file .bin di Quansheng (es. k5_v2.01.26_publish.bin) con il caricatore della radio (accesa tenendo premuto il PTT); il programma controlla che il firmware sia per il tipo di caricatore della radio (UV-K5, UV-K5(8)/UV-K6 o UV-5R Plus). Quansheng protegge i download con una password che fornisce il rivenditore.{1}{2}
-bde55f43	Firmware F4HWN Fusion (armel)
 0f0af4d1	{0} Firmware originale: solo canali (CHIRP non gestisce ancora le impostazioni) e solo con la versione 7.03. Firmware IJV V4, V5 e V6: canali del banco scelto sulla radio, nomi dei gruppi e impostazioni principali (schede «firmware IJV»).{1}
 06fd3af1	È una Quansheng UV-K5. {0} Firmware: file .bin di Retevis nel formato di Quansheng (es. «RA79 V3.bin», versione 7.00.16 per la RA79 V3, con il caricatore 7.x della UV-K5 V3): radio spenta e riaccesa tenendo premuto il PTT. Il programma legge la versione del caricatore e invia il firmware solo se è della stessa famiglia (le RA79 con il caricatore della UV-K5 classica rifiutano i file 7.x).
 1a11a260	È una Quansheng UV-K5. {0}
@@ -3585,19 +3625,16 @@ fc3bc54b	{0} 1000 canali (da 0 a 999) con nomi di 8 caratteri, analogici o D-STA
 2a5b995f	la radio non può memorizzare la frequenza {0} MHz (multipli di 5, di 6,25 o di 9 kHz)
 478aafcf	la radio non può memorizzare uno scostamento di {0} Hz (multipli di 5, di 6,25 o di 9 kHz)
 eee8f7c6	Accendi la radio, poi collega il cavo al connettore microfono/altoparlante (ben inserito).
-07b28617	IJV V3
 37f9648b	Quansheng UV-K5 (firmware IJV V3, 200 canali)
 4f1300d1	Firmware IJV V3 per la UV-K5 classica (hardware V1), versione con 200 canali. {0}Si legge tutta la memoria (8 KiB); si scrivono canali, gruppi e impostazioni, mai le tarature (da 0x1E00). Protocollo e memoria ricavati dai moduli CHIRP 3.60 pubblicati da IJV.
 aa9d9ab7	IJV V3 X
 cc704dd8	Quansheng UV-K5 (firmware IJV V3 X, 999 canali)
 3c6b4e38	Firmware IJV V3 «X» (999 canali) per la UV-K5 classica (hardware V1). {0}Si leggono e si scrivono i canali del banco scelto sulla radio (0x2000-0x9FFF) e le impostazioni; mai le tarature. Protocollo e memoria ricavati dai moduli CHIRP X3.60 pubblicati da IJV.
-04b2815e	IJV V4
 af250eb2	Quansheng UV-K5 V3 / UV-K1 (firmware IJV V4)
 710979cc	Firmware IJV V4 (completo) per UV-K5 V3 e UV-K1. {0}Si leggono e si scrivono i 500 canali del banco scelto sulla radio, con nomi dei gruppi e impostazioni: per un altro banco sceglilo sulla radio e rileggi. Si scrivono solo i blocchi cambiati; tarature mai. Prima di scrivere il programma controlla che sulla radio sia ancora scelto lo stesso banco. Protocollo di RadioManager e del modulo CHIRP V4.0 di IJV.
 1f09196a	IJV FW5
 cb22fc2f	Quansheng UV-K5 V3 / UV-K1 (firmware IJV V5)
 6a99f4ea	Firmware IJV V5 («FW5», a moduli) per UV-K5 V3 e UV-K1. {0}Si leggono e si scrivono i 500 canali del banco scelto sulla radio, con nomi dei gruppi e impostazioni principali. Sotto 13 MHz la radio riceve solo con la scheda HF. Se la radio rifiuta la scrittura, abilita sulla radio la scrittura dei banchi dal PC. Moduli, SMS, tasti, SYSTEM e licenza restano a RadioManager di IJV.
-02b27e38	IJV V6
 4b2a8174	Quansheng UV-K5 V3 / UV-K1 (firmware IJV V6)
 81db67f1	Firmware IJV V6 (a moduli) per UV-K5 V3 e UV-K1. {0}Collegamento dati della V6 (DTR e RTS bassi): se la radio dice che manca il collegamento dati, aggiornala con FLASH V6 di RadioManager. Si leggono e si scrivono i 500 canali del banco scelto sulla radio, con nomi dei gruppi e impostazioni principali, a settori di 4 KiB rilevati e verificati uno per uno; tarature, licenza, moduli, voci e file dei moduli mai. Moduli e firmware restano a RadioManager di IJV.
 ae6fd0c4	frequenza {0} MHz fuori dalle gamme del firmware IJV
@@ -4238,6 +4275,14 @@ e5266bbd	128 canali con nomi di 6 caratteri (cifre, lettere maiuscole, ? + - *).
 0a6230ef	questa radio non ha il DCS: solo subtoni CTCSS
 a9abdf75	identificativo inatteso ({0})
 5e93d142	la radio non ha inviato il blocco 0x{0}
+a4122b2c	BJ8300_v4.6TEMPRA
+12aae5b7	Bajeton BJ-8300 (firmware TEMPRA)
+4c6d0b26	Accendi la radio con il cavo collegato, su un canale libero. Questa scheda vale solo per la BJ-8300 con il firmware non originale TEMPRA, dalla V3.8T alla V4.6T. Colonna «Banchi»: i banchi (da 1 a 16) di cui fa parte il canale, separati da una virgola; un canale può stare in più banchi. I nomi dei banchi e i banchi attivi sono fra le impostazioni. Dopo la scrittura spegni e riaccendi la radio: l'elenco dei banchi si forma all'accensione. Non provata su una radio vera: prima la sola lettura.
+7c42765a	banchi non validi: scrivi i numeri dei banchi da 1 a {0} separati da una virgola (es. 1,3)
+47773df7	questo file non ha la parte dei banchi: leggi la radio con questa scheda
+506abd21	questa radio non ha il firmware TEMPRA: usa la scheda «Bajeton BJ-8300» del firmware originale
+fdfb7558	versione di TEMPRA non gestita ({0}): questa scheda lavora con le versioni da {1} a {2}
+89071af0	la radio non ha conservato una parte delle impostazioni di TEMPRA ({0}): serve la versione {1}. Canali e banchi sono stati scritti
 8f5e3d4c	0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_|* +-
 77a3d127	Quansheng TG-UV2+ / TG-UV2
 58ad8d16	Accendi la radio con il cavo collegato (9600 baud, due bit di stop). 200 canali (da 0 a 199) con nomi di 6 caratteri; passo, scrambler e inversione del ponte di ogni canale si conservano. Driver di CHIRP (sperimentale).
@@ -6868,6 +6913,11 @@ f5862bb7	Chiamata 2
 84bc0aa8	Copia via radio
 3dbc701b	Preavviso del tempo massimo
 afcc8f6f	TDQ-{0}
+7ed7b2f7	modulo dell'autore di TEMPRA per CHIRP (solo i fatti)
+36a3db26	Banchi/Banco {0}
+5bd6cb0b	Attivo sull'ascolto A
+5cd6cc9e	Attivo sull'ascolto B
+5dd6ce31	Attivo sull'ascolto C
 0bc4f6b8	«T6UV Series EN CPS»
 8317e850	«BF-UVs CPS»
 0dc6b4aa	Off
@@ -7031,6 +7081,7 @@ a916c443	nella memoria non ci sono zone
 5bf8b9a1	firmware UV-5R
 0ce70622	senza Bluetooth
 d30f2d83	firmware nuovo: 10 zone da 99 canali
+f022a5a3	firmware TEMPRA
 fea692a8	firmware 0.24 e successivi: 990 canali
 ec8cdbd9	firmware fino a 0.23: 960 canali
 18734e24	radio da casco

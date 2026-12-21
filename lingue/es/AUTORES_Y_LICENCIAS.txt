@@ -331,6 +331,16 @@ Ferrite, como Hiram, desde la 4.63 el programa gestiona también los ajustes com
 Ferrite y acepta su archivo .ffw sin firma, con un aviso. Las posiciones son hechos
 tomados de las fuentes públicas; no se incluye código ni archivo alguno de Hiram.
 
+FIRMWARE TEMPRA PARA LA BAJETON BJ-8300 (4.72): TEMPRA es de tempraturbo
+(https://github.com/tempraturbo/BajetonBJ8300, licencia MIT; su módulo para CHIRP deriva
+de CHIRP, GNU GPL v2 o posterior). La pestaña «Bajeton BJ-8300 (firmware TEMPRA)» está
+escrita desde cero en IU0VYT Flash (drv_tempra.go): de la documentación y del módulo del
+autor solo se han tomado los hechos (orden extendida de la conexión, disposición de los
+bancos y de los registros, elementos de los ajustes); ninguna línea de código. Para las
+pruebas, el módulo del autor se carga en CHIRP, sin distribuirse. No se incluye ningún
+archivo de TEMPRA ni ningún firmware: los archivos .anc los elige el usuario. Programa
+independiente, no afiliado a tempraturbo ni a Bajeton.
+
 OPENGD77 Y OTROS FIRMWARES DE LA UV-K5 (4.16): OpenGD77 es de Roger Clark VK3KYY y
 otros; el enlace y la disposición de la memoria proceden del programa libre qdmr de
 Hannes Matuschek DM3MAT (GNU GPL v3). Firmware NUNU de kamilsss655 y firmware UV-KX de

@@ -271,6 +271,13 @@ QUANSHENG 부트로더: K5TOOL (4.62, 4.63): Quansheng UV-K5의 시리즈 5 부�
 FERRITE 파생 펌웨어 (4.63): Hiram처럼 Ferrite에서 파생된 비공식 펌웨어에 대해 4.63부터 프로그램은 Ferrite와 공통인 설정도
 관리하고, 서명 없는 .ffw 파일을 경고와 함께 받아들입니다. 위치는 공개 소스에서 얻은 사실이며, Hiram의 코드나 파일은 포함되어 있지 않습니다.
 
+BAJETON BJ-8300용 TEMPRA 펌웨어(4.72): TEMPRA는 tempraturbo의
+작품입니다(https://github.com/tempraturbo/BajetonBJ8300, MIT 라이선스. CHIRP용 모듈은 CHIRP에서 파생, GNU
+GPL v2 이상). «Bajeton BJ-8300(TEMPRA 펌웨어)» 탭은 IU0VYT Flash에서 처음부터 새로
+작성했습니다(drv_tempra.go). 제작자의 문서와 모듈에서는 사실(통신의 확장 명령, 뱅크와 레코드의 배치, 설정 항목)만 가져왔으며 코드는 한 줄도
+쓰지 않았습니다. 시험할 때 제작자의 모듈을 CHIRP에 불러오지만 배포하지는 않습니다. TEMPRA 파일과 펌웨어는 포함되어 있지 않습니다. .anc 파일은
+사용자가 선택합니다. 독립 프로그램이며 tempraturbo 및 Bajeton과 관련이 없습니다.
+
 OPENGD77 및 UV-K5의 다른 펌웨어(4.16): OpenGD77은 Roger Clark VK3KYY 등이 만들었습니다. 연결과 메모리 구조는 Hannes Matuschek DM3MAT의 자유 프로그램 qdmr(GNU GPL v3)에서 가져왔습니다. kamilsss655의 NUNU 펌웨어와 joaquim.org의 UV-KX 펌웨어(Apache 2.0): 메모리와 쓰기는 작성자가 공개한 CHIRP용 드라이버(Jacek Lipkowski SQ5BPF의 uvk5.py에서 파생, GNU GPL v2 이상)와 같습니다. 이 작성자들의 펌웨어나 프로그램은 포함되어 있지 않습니다. drv_ogd77.go와 drv_uvkx.go는 IU0VYT Flash에서 작성했습니다. 독립적인 프로그램이며 그들과 관련이 없습니다(https://www.opengd77.com, https://github.com/hmatuschek/qdmr, https://github.com/kamilsss655/uv-k5-firmware-custom, https://github.com/joaquimorg/UV-KX).
 
 KENWOOD TH-F6/F7, TH-G71, TH-D7, TH-K2 및 TK 휴대 무전기(4.17): drv_kwlive.go는 CHIRP의 kenwood_live.py와 kenwood_d7.py 드라이버(Copyright 2010 Dan Smith)의 명령을 사용합니다. drv_kwtk60.go와 drv_kwtk_var.go는 CHIRP의 tk270.py와 tk760g.py(Copyright 2016 Pavel Milanes CO7WT)에서 파생되었습니다(GNU GPL v3). Radtel RT-860의 카탈로그 항목은 제조사 프로그램과의 비교에서 나온 것이며, 그 프로그램은 전혀 포함되어 있지 않습니다.

@@ -7090,3 +7090,54 @@ d1600964	TM-D710_CloneMode
 d8336c82	Leyendo las posiciones de los canales…
 e660ea11	«Local zone» (zona de los repetidores cercanos): canales a menos de
 7ef7650d	canal {0}: posición no válida: escribe un localizador (p. ej. JN61FV) o la latitud y la longitud en grados (p. ej. 41.9028, 12.4964)
+60de8806	Localizador no válido (p. ej. JN61FV), o déjalo vacío
+fe30a074	Bancos
+5a8ae451	Bancos a los que pertenece el canal: los números separados por una coma (p. ej. 1,3); vacío = ninguno. Un canal puede estar en varios bancos
+ca2c7403	Bancos no válidos: escribe los números de los bancos separados por una coma (p. ej. 1,3)
+7c42765a	bancos no válidos: escribe los números de los bancos del 1 al {0} separados por una coma (p. ej. 1,3)
+47773df7	este archivo no tiene la parte de los bancos: lee la radio con esta pestaña
+506abd21	esta radio no tiene el firmware TEMPRA: usa la pestaña «Bajeton BJ-8300» del firmware original
+fdfb7558	versión de TEMPRA no admitida ({0}): esta pestaña funciona con las versiones de {1} a {2}
+89071af0	la radio no ha conservado una parte de los ajustes de TEMPRA ({0}): hace falta la versión {1}. Los canales y los bancos se han escrito
+7ed7b2f7	módulo del autor de TEMPRA para CHIRP (solo los hechos)
+36a3db26	Bancos/Banco {0}
+5bd6cb0b	Activo en la escucha A
+5cd6cc9e	Activo en la escucha B
+5dd6ce31	Activo en la escucha C
+27b1f8f3	Firmware TEMPRA (tempraturbo)
+aac812c0	Documentación de TEMPRA
+12fc158f	Firmware egzumer
+f022a5a3	firmware TEMPRA
+4d79b5db	Archivos de la modificación (nicsure)
+145e9cda	BJ-8300 (firmware TEMPRA)
+12aae5b7	Bajeton BJ-8300 (firmware TEMPRA)
+2bdab132	UV-K5 / UV-K6 / UV-5R Plus (firmware F4HWN)
+9fc916e6	UV-K5 / UV-K6 / UV-5R Plus (firmware egzumer)
+e93670e9	UV-K5 (firmware IJV V3)
+907e3f88	UV-K1 / UV-K5 V3 (firmware F4HWN Fusion)
+e505b55b	UV-K5 V3 / UV-K1 (firmware IJV V4, V5, V6)
+821192c3	TD-H8 (firmware modificado por nicsure)
+4dfcb523	Firmware no original TEMPRA: tras la actualización, los canales y los ajustes se leen con la pestaña «Bajeton BJ-8300 (firmware TEMPRA)»
+851dc4a0	Pestaña dedicada a este firmware no original: los canales y los ajustes se leen y se escriben solo si la radio tiene este firmware (con otro, el programa se detiene sin escribir e indica la pestaña correcta). Con «⬆ Actualizar el firmware…» lo actualizas, lo sustituyes por otro firmware o vuelves a poner el original: radio apagada, encendida manteniendo pulsado el PTT, y luego el archivo .bin. Tras un cambio de firmware usa la pestaña de ese firmware. Antes de cambiar de firmware guarda una copia de los canales.
+8d61a216	Firmware TEMPRA, no original, obtenido por su autor a partir del firmware V0.12 de Bajeton: 16 bancos de canales, triple escucha, APRS y Morse. El programa lee y escribe los canales, los bancos y los ajustes con las versiones de TEMPRA de la V3.8T a la V4.6T; si la radio tiene el firmware original se detiene sin escribir. Con «⬆ Actualizar el firmware…» se actualiza TEMPRA con su archivo .anc o se vuelve al firmware original con el archivo .anc de Bajeton (mismo cargador: radio apagada y luego encendida en modo de actualización); tras la vuelta usa la pestaña «Bajeton BJ-8300». No probada en una radio real: primero solo la lectura.
+c6644c0c	Modificación del firmware original de la TD-H8 publicada por nicsure en 2023 (archivos .bin, ya no se actualiza). El programa la carga con «⬆ Actualizar el firmware…» y, con el archivo .BIN de TIDRADIO, vuelve a poner el firmware original. Los canales y los ajustes usan la gestión de la TD-H8 original: con la modificación podrían no leerse, y en ese caso el programa se detiene sin escribir. No probada en una radio real: primero solo la lectura.
+4c6d0b26	Enciende la radio con el cable conectado, en un canal libre. Esta pestaña vale solo para la BJ-8300 con el firmware no original TEMPRA, de la V3.8T a la V4.6T. Columna «Bancos»: los bancos (del 1 al 16) a los que pertenece el canal, separados por una coma; un canal puede estar en varios bancos. Los nombres de los bancos y los bancos activos están entre los ajustes. Después de escribir, apaga y enciende la radio: la lista de bancos se forma al encender. No probada en una radio real: primero solo la lectura.
+e9f1014a	TEMPRA
+70161fd4	BJ-8300 TEMPRA
+134046bc	Baojie BJ-8300 TEMPRA
+9abe9212	UV-K5 F4HWN
+ea6b343b	UV-K6 F4HWN
+899192d9	UV-5R Plus F4HWN
+4d59bcee	UV-K5 egzumer
+7094102f	UV-K6 egzumer
+16ccf174	IJV
+5cb684ea	UV-K5 IJV
+136db91c	F4HWN Fusion
+f36499a6	UV-K1 F4HWN
+a298b637	UV-K5 V3 F4HWN
+05b282f1	IJV V5
+45291d86	UV-K1 IJV
+c8c67927	UV-K5 V3 IJV
+5c47af03	TD-H8 nicsure
+eef99138	NICSURE MODH8
+a4122b2c	BJ8300_v4.6TEMPRA

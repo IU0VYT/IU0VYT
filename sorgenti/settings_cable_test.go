@@ -82,6 +82,11 @@ func TestSettingsAfterCableRead(t *testing.T) {
 			// driver esterni e questa prova era finita «saltata» prima di arrivare qui
 			want++
 		}
+		if m.ID == tempraID {
+			// 4.72 (BJ-8300 con TEMPRA): alle voci del modulo dell'autore si aggiungono,
+			// per ogni banco, il nome e i tre interruttori (settings_tempra.go)
+			want += 4 * tpBanks
+		}
 		if len(tb.Settings) != want {
 			t.Errorf("%s (%s): %d voci invece di %d", m.ID, m.RClass, len(tb.Settings), want)
 		}

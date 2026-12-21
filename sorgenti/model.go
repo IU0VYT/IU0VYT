@@ -39,6 +39,9 @@ type Chan struct {
 	// 4.71: posizione del ponte nelle radio che la tengono per ogni canale
 	// (Ferrite, Hiram, OpenGD77): locatore, oppure «latitudine, longitudine»
 	Loc string `json:"loc,omitempty"`
+	// 4.72: banchi di cui fa parte il canale nelle radio dove un canale può stare
+	// in più banchi (BJ-8300 con TEMPRA): numeri da 1 in ordine, «1,3,16»
+	Banks string `json:"banks,omitempty"`
 }
 
 type Report struct {

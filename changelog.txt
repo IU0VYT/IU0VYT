@@ -3,6 +3,24 @@ IU0VYT FLASH - REGISTRO DELLE MODIFICHE
 Copyright (C) 2026 Daniele "IU0VYT" Bonifazi - GNU GPL v3 o successiva
 
 
+4.72.0 (21/12/2026)
+-------------------
+- Archivio ponti: colonna nuova «Locatore» nella tabella dell'archivio e
+  nella finestra «Importa ponti nell'archivio»; il locatore si corregge a
+  mano con un doppio clic, anche prima di importare
+- Bajeton BJ-8300 con il firmware TEMPRA: scheda nuova per il firmware non
+  originale di tempraturbo (dalla V3.8T alla V4.6T): canali, 16 banchi
+  (colonna «Banchi»: un canale può stare in più banchi), nomi dei banchi e
+  impostazioni; aggiornamento di TEMPRA e ritorno al firmware originale con
+  i file .anc
+- Una scheda per ogni firmware non originale: Quansheng UV-K5 / UV-K6 /
+  UV-5R Plus con F4HWN, con egzumer e con IJV V3, UV-K1 / UV-K5 V3 con F4HWN
+  Fusion e con IJV V4, V5, V6, TIDRADIO TD-H8 con la modifica di nicsure:
+  ogni scheda gestisce canali, impostazioni e firmware del suo firmware
+- Kenwood TM-D710 e TM-D710G in «modo clone»: impostazioni della radio (66
+  voci)
+- Galleria: 827 modelli di 64 marche (777 con canali, 692 con impostazioni).
+
 4.71.0 (21/12/2026)
 -------------------
 - Radtel RT-950 Pro con Ferrite e con Hiram, «Local zone»: colonna nuova

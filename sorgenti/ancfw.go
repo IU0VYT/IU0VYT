@@ -136,6 +136,9 @@ var (
 	reVersion   = regexp.MustCompile(`(?i)(?:^|[_\- ])V(\d+(?:\.\d+)+)`)
 	reDate      = regexp.MustCompile(`(?:^|[_\- ])(20\d{2})(\d{2})(\d{2})(?:$|[_\-. ])`)
 	rePlat      = regexp.MustCompile(`[A-Za-z0-9]{3,24}_soundbox`)
+	// 4.72: file del firmware TEMPRA (BJ8300_BANK_v4.6T.anc) e la sua versione
+	reTempraANC = regexp.MustCompile(`(?i)(?:BANK|TEMPRA)`)
+	reTempraVer = regexp.MustCompile(`(?i)(?:^|[_\- ])V(\d+(?:\.\d+)+T)(?:$|[_\-. ])`)
 )
 
 // analyzeANC controlla un file .anc e lo prepara per l'invio.
@@ -227,6 +230,16 @@ func analyzeANC(name, origin string, raw []byte) *fwImage {
 	}
 	if m := reDate.FindStringSubmatch(base); m != nil {
 		info.Date = m[3] + "/" + m[2] + "/" + m[1]
+	}
+	// 4.72: firmware non originale TEMPRA per la BJ-8300 (tempraturbo): i suoi
+	// file si chiamano «BJ8300_BANK_v4.6T.anc»; passa dallo stesso caricatore
+	tempra := valid && model == "8300" && radtel == "" && reTempraANC.MatchString(base)
+	if tempra {
+		info.Flavor = "tempra"
+		if m := reTempraVer.FindStringSubmatch(base); m != nil {
+			info.Version = "V" + strings.ToUpper(m[1])
+		}
+		add("ok", "Firmware non originale TEMPRA: dopo l'aggiornamento canali e impostazioni si leggono con la scheda «Bajeton BJ-8300 (firmware TEMPRA)»")
 	}
 	if k, ok := fwKnown[info.SHA256]; ok {
 		info.Known = k

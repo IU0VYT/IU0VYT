@@ -297,6 +297,16 @@ FERRITE से बने फ़र्मवेयर (4.63): Hiram जैसे 
 .ffw फ़ाइल चेतावनी के साथ स्वीकार करता है। स्थितियाँ सार्वजनिक स्रोतों से लिए गए तथ्य
 हैं; Hiram का कोई कोड या फ़ाइल शामिल नहीं है।
 
+BAJETON BJ-8300 के लिए TEMPRA फ़र्मवेयर (4.72): TEMPRA के लेखक tempraturbo हैं
+(https://github.com/tempraturbo/BajetonBJ8300, MIT लाइसेंस; CHIRP के लिए उनका मॉड्यूल
+CHIRP से व्युत्पन्न है, GNU GPL v2 या बाद का)। «Bajeton BJ-8300 (फ़र्मवेयर TEMPRA)» टैब
+IU0VYT Flash में शून्य से लिखा गया है (drv_tempra.go): लेखक के दस्तावेज़ और मॉड्यूल से
+केवल तथ्य लिए गए हैं (कनेक्शन का विस्तारित कमांड, बैंकों और रिकॉर्ड की व्यवस्था,
+सेटिंग्स की मदें); कोड की एक भी पंक्ति नहीं। परीक्षणों के लिए लेखक का मॉड्यूल CHIRP में
+लोड किया जाता है, वितरित नहीं किया जाता। TEMPRA की कोई फ़ाइल और कोई फ़र्मवेयर शामिल नहीं
+है: .anc फ़ाइलें उपयोगकर्ता चुनता है। स्वतंत्र प्रोग्राम, tempraturbo या Bajeton से
+संबद्ध नहीं।
+
 OPENGD77 और UV-K5 के अन्य फ़र्मवेयर (4.16): OpenGD77 Roger Clark VK3KYY और अन्य का है; कनेक्शन और मेमोरी की बनावट Hannes Matuschek DM3MAT के मुक्त प्रोग्राम qdmr (GNU GPL v3) से ली गई है। kamilsss655 का फ़र्मवेयर NUNU और joaquim.org का फ़र्मवेयर UV-KX (Apache 2.0): मेमोरी और लिखना उनके लेखकों के प्रकाशित CHIRP ड्राइवरों जैसा (Jacek Lipkowski SQ5BPF के uvk5.py से व्युत्पन्न, GNU GPL v2 या बाद का)। इन लेखकों का कोई फ़र्मवेयर या प्रोग्राम शामिल नहीं है; drv_ogd77.go और drv_uvkx.go IU0VYT Flash में लिखे गए हैं। स्वतंत्र प्रोग्राम, उनसे संबद्ध नहीं (https://www.opengd77.com, https://github.com/hmatuschek/qdmr, https://github.com/kamilsss655/uv-k5-firmware-custom, https://github.com/joaquimorg/UV-KX)।
 
 KENWOOD TH-F6/F7, TH-G71, TH-D7, TH-K2 और TK हैंडहेल्ड (4.17): drv_kwlive.go CHIRP के kenwood_live.py और kenwood_d7.py ड्राइवरों (Copyright 2010 Dan Smith) के कमांड इस्तेमाल करता है; drv_kwtk60.go और drv_kwtk_var.go CHIRP के tk270.py और tk760g.py (Copyright 2016 Pavel Milanes CO7WT) से व्युत्पन्न हैं, GNU GPL v3। Radtel RT-860 की कैटलॉग प्रविष्टि निर्माता के प्रोग्राम से तुलना पर आधारित है, जिसका कुछ भी शामिल नहीं है।

@@ -709,7 +709,7 @@ const Dialogs = {
       if (sh) sh.onchange = () => load('cache', sh.value);
       if (!picker) {
         picker = new PontiPicker($('[data-pick]', el), {
-          tipiDefault: ['Analogico'], statiDefault: ['Attivo', 'Temporaneamente non attivo', 'Non H24'],
+          tipiDefault: ['Analogico'], statiDefault: ['Attivo', 'Temporaneamente non attivo', 'Non H24'], locEdit: true,
           onChange: () => {
             const k = picker.chosen().length;
             $('[data-sum]', el).innerHTML = `<b>${k}</b> ponti selezionati per l'importazione · filtri preimpostati: solo ponti utilizzabili in analogico, esclusi i non attivi (modificabili)`;
