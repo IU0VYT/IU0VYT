@@ -191,6 +191,9 @@ func TestFerSetTabella465(t *testing.T) {
 				vals = []string{"true", "false"}
 			case "str":
 				vals = []string{"", "A1", strings.Repeat("9", d.MaxLen)}
+				if d.Enc.Kind == "pos" { // 4.71: posizione fissa
+					vals = []string{"JN61FV", "JN61", "41.90280, 12.49640", "-33.86880, 151.20930"}
+				}
 			}
 			for _, v := range vals {
 				img := ferBlank()
@@ -231,8 +234,8 @@ func TestFerSetTabella465(t *testing.T) {
 				}
 			}
 		}
-		if !seen["callsign"] || !seen["hfmode"] || len(tab.Settings) != len(ferSetDefs)+len(ferStrDefs) {
-			t.Fatalf("tabella (derivata %v): %d voci invece di %d", derived, len(tab.Settings), len(ferSetDefs)+len(ferStrDefs))
+		if !seen["callsign"] || !seen["hfmode"] || !seen["fixedpos"] || !seen["local"] || len(tab.Settings) != len(ferSetDefs)+len(ferStrDefs)+1 {
+			t.Fatalf("tabella (derivata %v): %d voci invece di %d", derived, len(tab.Settings), len(ferSetDefs)+len(ferStrDefs)+1)
 		}
 	}
 	// un record più corto (versioni vecchie) non riceve le voci oltre la sua fine

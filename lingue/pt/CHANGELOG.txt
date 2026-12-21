@@ -7,6 +7,21 @@ das versões anteriores (1.0 - 4.12) está no original italiano, CHANGELOG.txt, 
 principal do pacote; as principais novidades de cada versão estão também resumidas em
 LEIAME.txt.
 
+4.71.0 (21/12/2026)
+-------------------
+- Radtel RT-950 Pro com Ferrite e com Hiram, «Local zone»: nova coluna
+  «Localizador» na tabela dos canais: a posição do repetidor (localizador, ou
+  latitude e longitude) lê-se e escreve-se por cabo, e é o dado de que o rádio
+  obtém a zona dos repetidores próximos; os repetidores enviados do Arquivo de
+  repetidores levam consigo o localizador da lista (por exemplo a coluna «QRA
+  (L)oc» da lista de IK2ANE)
+- Definições do Ferrite e do Hiram: nova entrada «Posição fixa» (localizador ou
+  coordenadas), que o rádio usa quando falta o GPS; a entrada da «Local zone»
+  (Desligada, 10, 20, 30, 50, 80 km) passa a ter este nome
+- OpenGD77: a mesma coluna «Localizador» para a posição do repetidor que o
+  firmware guarda em cada canal
+- Galeria: 820 modelos de 64 marcas (770 com canais, 684 com definições).
+
 4.70.0 (19/12/2026)
 -------------------
 - Quansheng UV-K5 / UV-K6 V3 com o firmware Dondji: novo separador com o driver do

@@ -1,11 +1,24 @@
 IU0VYT FLASH - CANALI, PONTI E FIRMWARE DELLE RADIO RICETRASMITTENTI
 ====================================================================
-Versione 4.70.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
+Versione 4.71.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
 Autore: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sito web: https://iu0vyt.github.io/IU0VYT/
 Codice sorgente e rilasci: https://github.com/IU0VYT/IU0VYT
 Licenza: GNU General Public License versione 3 o successiva (software libero, SENZA
 ALCUNA GARANZIA): vedi LICENSE.txt e AUTORI_E_LICENZE.txt.
+Novità della 4.71.0:
+- Radtel RT-950 Pro con Ferrite e con Hiram, «Local zone»: colonna nuova
+  «Locatore» nella tabella dei canali: la posizione del ponte (locatore
+  oppure latitudine e longitudine) si legge e si scrive via cavo, ed è il
+  dato da cui la radio ricava la zona dei ponti vicini; i ponti inoltrati
+  dall'Archivio ponti portano con sé il locatore della lista (per esempio la
+  colonna «QRA (L)oc» della lista di IK2ANE)
+- Impostazioni di Ferrite e Hiram: voce nuova «Posizione fissa» (locatore o
+  coordinate), che la radio usa quando manca il GPS; la voce della «Local
+  zone» (Spenta, 10, 20, 30, 50, 80 km) ora porta questo nome
+- OpenGD77: la stessa colonna «Locatore» per la posizione del ponte che il
+  firmware tiene in ogni canale
+- Galleria: 820 modelli di 64 marche (770 con canali, 684 con impostazioni).
 Novità della 4.70.0:
 - Quansheng UV-K5 / UV-K6 V3 con il firmware Dondji: scheda nuova con il
   driver di CHIRP: 1024 canali, nomi anche in caratteri cinesi; si scrivono

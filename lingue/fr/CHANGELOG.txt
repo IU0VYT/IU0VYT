@@ -7,6 +7,21 @@ complet des versions précédentes (1.0 - 4.12) se trouve dans l'original italie
 CHANGELOG.txt, dans le dossier principal du paquet ; les principales nouveautés de
 chaque version sont aussi résumées dans LISEZMOI.txt.
 
+4.71.0 (21/12/2026)
+-------------------
+- Radtel RT-950 Pro avec Ferrite et avec Hiram, « Local zone » : nouvelle
+  colonne « Locator » dans le tableau des canaux : la position du relais
+  (locator, ou latitude et longitude) se lit et s'écrit par câble, et c'est la
+  donnée dont la radio tire la zone des relais proches ; les relais envoyés
+  depuis l'Archive des relais emportent le locator de la liste (par exemple la
+  colonne « QRA (L)oc » de la liste d'IK2ANE)
+- Réglages de Ferrite et Hiram : nouvelle entrée « Position fixe » (locator ou
+  coordonnées), utilisée par la radio en l'absence de GPS ; l'entrée de la «
+  Local zone » (Éteinte, 10, 20, 30, 50, 80 km) porte désormais ce nom
+- OpenGD77 : la même colonne « Locator » pour la position du relais que le
+  firmware conserve dans chaque canal
+- Galerie : 820 modèles de 64 marques (770 avec canaux, 684 avec réglages).
+
 4.70.0 (19/12/2026)
 -------------------
 - Quansheng UV-K5 / UV-K6 V3 avec le firmware Dondji : nouvelle fiche avec le

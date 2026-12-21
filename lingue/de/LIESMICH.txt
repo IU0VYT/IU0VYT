@@ -1,6 +1,6 @@
 IU0VYT FLASH - KANÄLE, RELAIS UND FIRMWARE VON FUNKGERÄTEN
 ==========================================================
-Version 4.70.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
+Version 4.71.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
 Sprachen.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
@@ -11,6 +11,19 @@ Dies ist die deutsche Übersetzung von LEGGIMI.txt (das italienische Original is
 maßgebliche Text). Die Neuerungen früherer Versionen stehen im italienischen
 CHANGELOG.txt im Hauptordner (CHANGELOG.txt hier enthält den übersetzten Eintrag
 4.13).
+Neu in 4.71.0:
+- Radtel RT-950 Pro mit Ferrite und mit Hiram, „Local zone“: neue Spalte
+  „Locator“ in der Kanaltabelle: Die Position des Relais (Locator oder Breite und
+  Länge) wird über das Kabel gelesen und geschrieben; daraus bildet das Funkgerät
+  die Zone der nahen Relais. Relais, die aus dem Relais-Archiv übertragen werden,
+  bringen den Locator der Liste mit (zum Beispiel die Spalte „QRA (L)oc“ der
+  Liste von IK2ANE)
+- Einstellungen von Ferrite und Hiram: neuer Eintrag „Feste Position“ (Locator
+  oder Koordinaten), den das Funkgerät ohne GPS-Empfang verwendet; der Eintrag
+  der „Local zone“ (Aus, 10, 20, 30, 50, 80 km) trägt jetzt diesen Namen
+- OpenGD77: dieselbe Spalte „Locator“ für die Position des Relais, die die
+  Firmware in jedem Kanal führt
+- Galerie: 820 Modelle von 64 Marken (770 mit Kanälen, 684 mit Einstellungen).
 Neu in 4.70.0:
 - Quansheng UV-K5 / UV-K6 V3 mit der Firmware Dondji: neue Registerkarte mit dem
   CHIRP-Treiber: 1024 Kanäle, Namen auch in chinesischen Schriftzeichen; es

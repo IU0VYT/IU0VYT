@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANALES, REPETIDORES Y FIRMWARE DE LAS RADIOS TRANSCEPTORAS
 ==========================================================================
-Versión 4.70.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
+Versión 4.71.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sitio web: https://iu0vyt.github.io/IU0VYT/
 Código fuente y versiones: https://github.com/IU0VYT/IU0VYT
@@ -10,6 +10,19 @@ Esta es la traducción al español de LEGGIMI.txt (el original italiano es el te
 referencia). Las novedades de las versiones anteriores están en el CHANGELOG.txt
 italiano de la carpeta principal (CHANGELOG.txt aquí contiene la entrada 4.13
 traducida).
+Novedades de la 4.71.0:
+- Radtel RT-950 Pro con Ferrite y con Hiram, «Local zone»: nueva columna
+  «Localizador» en la tabla de canales: la posición del repetidor (localizador, o
+  latitud y longitud) se lee y se escribe por cable, y es el dato del que la radio
+  obtiene la zona de los repetidores cercanos; los repetidores enviados desde el
+  Archivo de repetidores llevan consigo el localizador de la lista (por ejemplo la
+  columna «QRA (L)oc» de la lista de IK2ANE)
+- Ajustes de Ferrite y Hiram: nueva entrada «Posición fija» (localizador o
+  coordenadas), que la radio usa cuando falta el GPS; la entrada de la «Local zone»
+  (Apagada, 10, 20, 30, 50, 80 km) ahora lleva este nombre
+- OpenGD77: la misma columna «Localizador» para la posición del repetidor que el
+  firmware guarda en cada canal
+- Galería: 820 modelos de 64 marcas (770 con canales, 684 con ajustes).
 Novedades de la 4.70.0:
 - Quansheng UV-K5 / UV-K6 V3 con el firmware Dondji: ficha nueva con el controlador
   de CHIRP: 1024 canales, nombres también en caracteres chinos; solo se escriben

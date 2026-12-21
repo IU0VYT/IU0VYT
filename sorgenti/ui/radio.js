@@ -32,6 +32,7 @@ function genRadioDef(g, fw) {
     divide: g.divide || '', divideAll: g.divideAll || '', divideZones: g.divideZones || '',
     zoneNames: !!g.zoneNames,
     chanZones: g.chanZones || 0, zoneCap: g.zoneCap || 0, // 4.66: la zona è un dato del canale (Ferrite, Hiram)
+    chanLoc: !!g.chanLoc, // 4.71: la radio tiene la posizione del ponte per ogni canale (Ferrite, Hiram, OpenGD77)
   };
 }
 
@@ -277,6 +278,10 @@ class RadioView {
     if (d.chanZones) cols.push({ key: 'czone', title: 'Zona', width: 150, text: r => r.ch ? this.chanZoneText(r.ch.zone) : '',
       tip: 'Zona del canale: sul display la radio mostra i canali per zona',
       edit: { type: 'select', options: () => this.chanZoneOptions(), value: r => r.ch && r.ch.zone ? String(r.ch.zone) : '0' } });
+    // 4.71: posizione del ponte (Ferrite, Hiram, OpenGD77): la radio la usa per la distanza e per i canali vicini
+    if (d.chanLoc) cols.push({ key: 'loc', title: 'Locatore', width: 150, text: r => r.ch ? (r.ch.loc || '') : '',
+      tip: 'Posizione del ponte: locatore (es. JN61FV) oppure latitudine e longitudine in gradi (es. 41.9028, 12.4964); vuoto = nessuna. La radio la usa per le funzioni legate alla distanza dal ponte, come la «Local zone» di Ferrite e Hiram',
+      edit: { type: 'text', value: r => r.ch ? (r.ch.loc || '') : '', maxlength: () => 26 } });
     return cols;
   }
 
@@ -921,6 +926,8 @@ class RadioView {
 
   // posiziona items a partire dalla cella attiva, chiedendo cosa fare se occupato
   async placeItems(items, srcKind, startSlot) {
+    // 4.71: la posizione del ponte resta solo nelle radio che la tengono
+    if (!this.def.chanLoc) items = items.map(c => { if (!c || !c.loc) return c; const n = Object.assign({}, c); delete n.loc; return n; });
     const [a, b] = this.range();
     const start = startSlot != null ? startSlot : this.cursorSlot();
     const n = items.length;
@@ -1083,6 +1090,13 @@ class RadioView {
       case 'narrow': if (!ch) return null; ch.narrow = val === '1'; break;
       case 'scan': if (!ch) return null; ch.scan = val === '1'; break;
       case 'czone': if (!ch) return null; if (+val) ch.zone = +val; else delete ch.zone; break;
+      case 'loc': { // 4.71
+        if (!ch) return null;
+        const l = locNorm(val);
+        if (l == null) return 'Posizione non valida: scrivi un locatore (es. JN61FV) oppure latitudine e longitudine in gradi (es. 41.9028, 12.4964)';
+        if (l) ch.loc = l; else delete ch.loc;
+        break;
+      }
       default: return null;
     }
     if (JSON.stringify(ch) === JSON.stringify(old)) return null;

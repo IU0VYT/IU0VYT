@@ -24,6 +24,7 @@ package main
 
 import (
 	_ "embed"
+	"encoding/binary"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
@@ -210,6 +211,9 @@ func setDefEnd(d *setDef) int {
 		if a+w > end {
 			end = a + w
 		}
+	}
+	if d.Enc.Kind == "pos" && len(d.Enc.Offs) > 0 && d.Enc.Offs[0]+8 > end { // 4.71: 8 byte dal primo indirizzo
+		end = d.Enc.Offs[0] + 8
 	}
 	return end
 }
@@ -460,6 +464,8 @@ func readSetting(d *setDef, img []byte) (string, error) {
 			dec = 0
 		}
 		return fmtSetNum(v, dec), nil
+	case "pos":
+		return readSetPos(e, img)
 	case "str":
 		if e.Fmt == "utf16le" { // 4.10: testi Unicode a 16 bit (DM-1701)
 			var out []rune
@@ -611,6 +617,8 @@ func writeSetting(d *setDef, img []byte, v string) error {
 			return errors.New("valore negativo non ammesso")
 		}
 		return e.putNum(img, x/e.Den)
+	case "pos":
+		return writeSetPos(e, img, v)
 	case "str":
 		r := []rune(v)
 		if len(r) > len(e.Offs) || (d.MaxLen > 0 && len(r) > d.MaxLen) {
@@ -827,4 +835,63 @@ func (a *App) apiRadioSettingsSet(r *http.Request) (interface{}, error) {
 		out["single"] = genSingle(req.Kind, img)
 	}
 	return out, nil
+}
+
+// 4.71: posizione fissa come impostazione di testo (codifica «pos»). Offs[0] è
+// l'inizio di 8 byte, latitudine e longitudine in decimilionesimi di grado
+// (interi con segno, byte meno significativo per primo); Offs[1] è il byte che
+// dice se la posizione fissa è in uso (1) o no (0). Si legge come locatore o
+// come coordinate (vedi locShow); si scrive con un locatore oppure con
+// «latitudine, longitudine»; vuoto = nessuna posizione fissa.
+func setPosAt(e *setEnc, img []byte) ([]byte, *byte, error) {
+	if len(e.Offs) != 2 || e.Offs[0] < 0 || e.Offs[0]+8 > len(img) || e.Offs[1] < 0 || e.Offs[1] >= len(img) {
+		return nil, nil, errors.New("impostazione fuori dalla memoria")
+	}
+	return img[e.Offs[0] : e.Offs[0]+8], &img[e.Offs[1]], nil
+}
+
+func setPosText(p []byte) string {
+	lat, lon := ferPosDeg(p)
+	return locShow(lat, lon, 5, func(a, b, c, d float64) bool {
+		a1, b1 := ferPosE7(a, b)
+		c1, d1 := ferPosE7(c, d)
+		return a1 == c1 && b1 == d1
+	})
+}
+
+func readSetPos(e *setEnc, img []byte) (string, error) {
+	p, on, err := setPosAt(e, img)
+	if err != nil {
+		return "", err
+	}
+	if *on == 0 {
+		return "", nil
+	}
+	if *on != 1 || !ferPosOK(p) {
+		return "", errors.New("valore non previsto nella memoria")
+	}
+	return setPosText(p), nil
+}
+
+func writeSetPos(e *setEnc, img []byte, v string) error {
+	p, on, err := setPosAt(e, img)
+	if err != nil {
+		return err
+	}
+	if v == "" {
+		*on = 0
+		return nil
+	}
+	if *on == 1 && ferPosOK(p) && v == setPosText(p) {
+		return nil // lo stesso testo letto: la posizione precisa resta com'è
+	}
+	lat, lon, _, ok := posParse(v)
+	if !ok {
+		return errors.New("Posizione non valida: scrivi un locatore (es. JN61FV) oppure latitudine e longitudine in gradi (es. 41.9028, 12.4964)")
+	}
+	la, lo := ferPosE7(lat, lon)
+	binary.LittleEndian.PutUint32(p, uint32(la))
+	binary.LittleEndian.PutUint32(p[4:], uint32(lo))
+	*on = 1
+	return nil
 }

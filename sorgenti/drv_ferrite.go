@@ -32,6 +32,7 @@ import (
 	"context"
 	"encoding/binary"
 	"fmt"
+	"strings"
 	"time"
 )
 
@@ -151,7 +152,7 @@ func (ferFam) imgSize(m *genModel) int { return ferImgFull }
 func (ferFam) fitBySet()               {}
 
 func ferBlank() []byte {
-	img := make([]byte, ferImgZ)
+	img := make([]byte, ferImgP) // 4.71: in coda le posizioni dei canali (nessuna)
 	copy(img, ferImgMagic)
 	img[16], img[17] = ferProto, ferChanLen
 	ferPutZones(img, nil) // 4.66: zone «non lette» finché non si legge la radio
@@ -169,8 +170,9 @@ func ferBlankFor(m *genModel) []byte {
 
 func (ferFam) Match(m *genModel, img []byte) bool {
 	// le copie salvate con la 4.49 e la 4.50 (senza le impostazioni in coda) si aprono ancora
-	// (4.66: in coda anche le zone; le copie senza zone si aprono ancora)
-	if !(len(img) == ferImgSize || len(img) == ferImgFull || len(img) == ferImgZ) || !bytes.HasPrefix(img, []byte(ferImgMagic)) || img[17] != ferChanLen {
+	// (4.66: in coda anche le zone; le copie senza zone si aprono ancora;
+	// 4.71: in coda anche le posizioni dei canali, come sopra)
+	if !(len(img) == ferImgSize || len(img) == ferImgFull || len(img) == ferImgZ || len(img) == ferImgP) || !bytes.HasPrefix(img, []byte(ferImgMagic)) || img[17] != ferChanLen {
 		return false
 	}
 	// 4.65: un'immagine letta da un firmware derivato è della scheda Hiram, le
@@ -181,16 +183,25 @@ func (ferFam) Match(m *genModel, img []byte) bool {
 
 func (ferFam) slot(img []byte, i int) []byte { return img[ferHead+i*ferSlot : ferHead+(i+1)*ferSlot] }
 
+// Rec (4.71): con le posizioni nell'immagine i dati grezzi di un canale portano
+// anche la sua posizione, così spostarlo non la arrotonda
 func (f ferFam) Rec(m *genModel, img []byte, i int) []byte {
-	return append([]byte{}, f.slot(img, i)...)
+	r := append([]byte{}, f.slot(img, i)...)
+	if ferHasPos(img) {
+		r = append(r, ferPosRec(img, i)...)
+	}
+	return r
 }
 
 // PutRec: il record porta con sé il numero del canale, che va rimesso a posto
 func (f ferFam) PutRec(m *genModel, img []byte, i int, raw []byte) {
 	s := f.slot(img, i)
-	copy(s, raw)
+	copy(s, raw[:min(len(raw), ferSlot)])
 	if s[0] == 1 {
 		binary.LittleEndian.PutUint16(s[1:], uint16(i))
+	}
+	if ferHasPos(img) && len(raw) == ferSlot+ferPosSlot {
+		copy(ferPosRec(img, i), raw[ferSlot:])
 	}
 }
 
@@ -217,6 +228,7 @@ func (f ferFam) Get(m *genModel, img []byte, i int) *Chan {
 	if zn, known := ferZoneCount(img); known && c.Zone > zn {
 		c.Zone = 0
 	}
+	c.Loc = ferLocText(img, i) // 4.71: posizione del ponte
 	return c
 }
 
@@ -226,7 +238,7 @@ func (f ferFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 		for k := range s {
 			s[k] = 0
 		}
-		return nil
+		return ferSetLoc(img, i, "") // 4.71: con il canale va via la sua posizione
 	}
 	if c.Rx%10 != 0 || c.Rx < nicfwMinHz || c.Rx > nicfwMaxHz {
 		return fmt.Errorf("frequenza %s MHz fuori dai limiti della radio", fmtMHz(c.Rx))
@@ -294,6 +306,11 @@ func (f ferFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 	}
 	if c.TxOff {
 		raw[39] |= 4
+	}
+	// 4.71: posizione del ponte (prima di toccare il canale: un testo sbagliato
+	// non lascia il lavoro a metà)
+	if err := ferSetLoc(img, i, c.Loc); err != nil {
+		return err
 	}
 	s[0] = 1
 	copy(s[1:], raw)
@@ -572,6 +589,13 @@ func (f ferFam) Download(ctx context.Context, m *genModel, port string, prog Pro
 			}
 		}
 	}
+	// 4.71: la posizione del ponte di ogni canale che ne ha una (un firmware che
+	// non le dà lascia tutti i canali senza)
+	pos, err := s.readPositions(prog, "Lettura delle posizioni dei canali…")
+	if err != nil {
+		return nil, "", err
+	}
+	ferPutPositions(img, pos)
 	prog(1, 1, "Lettura completata")
 	// 4.63: un firmware derivato (non ufficiale) resta segnato nell'immagine
 	if s.unofficial {
@@ -661,7 +685,29 @@ func (f ferFam) Upload(ctx context.Context, m *genModel, port string, img []byte
 			}
 		}
 	}
-	total := len(put) + len(del) + len(zput) + len(zdel)
+	// 4.71: posizioni dei canali. Si confrontano con quelle che la radio ha adesso
+	// e si mandano DOPO i canali (vale anche per un canale nuovo); un'immagine
+	// senza posizioni (file di una versione precedente) lascia quelle della radio
+	var pset, pclr []int
+	if ferHasPos(img) {
+		havePos, err := s.readPositions(nil, "")
+		if err != nil {
+			return "", err
+		}
+		for i := 0; i < ferMaxChan; i++ {
+			if p := ferPosRec(img, i); f.slot(img, i)[0] == 1 && p[0] == 1 && !ferPosOK(p[1:]) {
+				return "", locErr(i + 1)
+			}
+		}
+		if havePos != nil {
+			// la radio lascia a un canale riscritto la posizione che aveva: se
+			// nell'immagine quel canale non ne ha più, va tolta
+			pset, pclr = ferPosPlan(img, havePos)
+		} else if set, _ := ferPosPlan(img, map[int][]byte{}); len(set) > 0 {
+			note = strings.TrimSpace(note + " Le posizioni dei canali non sono state scritte: questa versione del firmware non le accetta via cavo.")
+		}
+	}
+	total := len(put) + len(del) + len(zput) + len(zdel) + len(pset) + len(pclr)
 	if total == 0 {
 		prog(1, 1, "Scrittura completata")
 		return note, nil
@@ -695,6 +741,21 @@ func (f ferFam) Upload(ctx context.Context, m *genModel, port string, img []byte
 			put = put[n:]
 			done += n
 			prog(done, total, "Scrittura…")
+		}
+		// 4.71: posizioni, dopo i canali a cui appartengono
+		for _, job := range []struct {
+			idx   []int
+			clear bool
+		}{{pset, false}, {pclr, true}} {
+			for idx := job.idx; len(idx) > 0; {
+				n := min(len(idx), ferPosFrame)
+				if err := s.writePositions(img, idx[:n], job.clear); err != nil {
+					return err
+				}
+				idx = idx[n:]
+				done += n
+				prog(done, total, "Scrittura…")
+			}
 		}
 		for _, i := range del {
 			if _, err := s.cmd(ferDelete, []byte{ferWhatChan, byte(i), byte(i >> 8)}); err != nil {

@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANAUX, RELAIS ET FIRMWARE DES RADIOS ÉMETTEURS-RÉCEPTEURS
 =========================================================================
-Version 4.70.0 - un seul fichier exécutable, aucune installation, interface en 13
+Version 4.71.0 - un seul fichier exécutable, aucune installation, interface en 13
 langues.
 Auteur : Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Site web : https://iu0vyt.github.io/IU0VYT/
@@ -10,6 +10,19 @@ AUCUNE GARANTIE) : voir LICENSE.txt et AUTEURS_ET_LICENCES.txt.
 Ceci est la traduction française de LEGGIMI.txt (l'original italien est le texte de
 référence). Les nouveautés des versions précédentes se trouvent dans le CHANGELOG.txt
 italien du dossier principal (CHANGELOG.txt ici contient l'entrée 4.13 traduite).
+Nouveautés de la 4.71.0 :
+- Radtel RT-950 Pro avec Ferrite et avec Hiram, « Local zone » : nouvelle
+  colonne « Locator » dans le tableau des canaux : la position du relais
+  (locator, ou latitude et longitude) se lit et s'écrit par câble, et c'est la
+  donnée dont la radio tire la zone des relais proches ; les relais envoyés
+  depuis l'Archive des relais emportent le locator de la liste (par exemple la
+  colonne « QRA (L)oc » de la liste d'IK2ANE)
+- Réglages de Ferrite et Hiram : nouvelle entrée « Position fixe » (locator ou
+  coordonnées), utilisée par la radio en l'absence de GPS ; l'entrée de la «
+  Local zone » (Éteinte, 10, 20, 30, 50, 80 km) porte désormais ce nom
+- OpenGD77 : la même colonne « Locator » pour la position du relais que le
+  firmware conserve dans chaque canal
+- Galerie : 820 modèles de 64 marques (770 avec canaux, 684 avec réglages).
 Nouveautés de la 4.70.0 :
 - Quansheng UV-K5 / UV-K6 V3 avec le firmware Dondji : nouvelle fiche avec le
   pilote de CHIRP : 1024 canaux, noms aussi en caractères chinois ; seuls les

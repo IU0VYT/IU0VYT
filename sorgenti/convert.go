@@ -107,6 +107,7 @@ func adaptChan(c *Chan, to string, bands []band, label string, rep *Report) *Cha
 	n := *c
 	n.Raw = "" // i dati non interpretati appartengono all'altra radio
 	n.Zone = 0
+	n.Loc = "" // 4.71: K67 Pro e Bajeton non tengono la posizione del ponte
 	if n.Dig {
 		rep.warn("%s: canale digitale, non rappresentabile sulla %s (solo canali analogici): canale non copiato", label, radioName(to))
 		return nil

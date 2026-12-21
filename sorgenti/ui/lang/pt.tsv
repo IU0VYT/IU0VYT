@@ -6965,7 +6965,6 @@ f7ce4dcb	15 min
 4e205616	Recetor de HF: modo
 de8042b9	Recetor de HF: ganho
 b7acac58	Recetor de HF: pré-amplificador (LNA)
-69748008	Usar a posição fixa quando não há GPS
 14fd8843	Analisador de banda: número de barras
 322105bb	Analisador de banda: cascata (waterfall)
 e35687ed	Analisador de banda: modo
@@ -6997,7 +6996,6 @@ de9b6bcb	A pesquisa começa para baixo
 4363c786	Volume do som das mensagens
 5ebda3c1	APRS: a banda C começa silenciada
 3c2528ba	Descodificação dos tons DTMF recebidos
-65847115	Zona local: canais a menos de
 bb93f404	Satélites: elevação mínima das passagens
 3df1bd81	APRS: registar os pacotes não descodificados
 6f402a74	Velocidade dos pagers
@@ -7084,3 +7082,11 @@ d1600964	TM-D710_CloneMode
 2c699b93	TM-D710G_CloneMode
 5771226b	Kenwood TM-D710A / TM-D710E (copia intera)
 4ab324fb	Kenwood TM-D710GA / TM-D710GE (copia intera)
+0bf4ed12	Posição do repetidor: localizador (ex. JN61FV) ou latitude e longitude em graus (ex. 41.9028, 12.4964); vazio = nenhuma. O rádio usa-a nas funções ligadas à distância ao repetidor, como a «Local zone» do Ferrite e do Hiram
+158436bf	{0} As posições dos canais não foram escritas: esta versão do firmware não as aceita por cabo.
+1a640576	Posição fixa, usada quando falta o GPS (localizador ou latitude, longitude; vazio = nenhuma)
+5306a4b4	A memória aberta não contém as posições dos canais (ficheiro guardado com uma versão anterior): lê novamente o rádio por cabo.
+860e2c8f	Posição inválida: escreve um localizador (ex. JN61FV) ou a latitude e a longitude em graus (ex. 41.9028, 12.4964)
+d8336c82	A ler as posições dos canais…
+e660ea11	«Local zone» (zona dos repetidores próximos): canais a menos de
+7ef7650d	canal {0}: posição inválida: escreve um localizador (ex. JN61FV) ou a latitude e a longitude em graus (ex. 41.9028, 12.4964)

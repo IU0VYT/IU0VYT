@@ -45,7 +45,7 @@ func TestFerriteSettings451(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(img) != ferImgZ || !bytes.Equal(ferGetSettings(img), e.set) {
+	if len(img) != ferImgP || !bytes.Equal(ferGetSettings(img), e.set) {
 		t.Fatal("record delle impostazioni non letto")
 	}
 	tb := settingsFor(m.ID, img)
@@ -117,7 +117,7 @@ func TestFerriteSettingsVersions451(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if tb := settingsFor(m.ID, img); tb == nil || len(tb.Settings) != len(ferSetDefs)+len(ferStrDefs) {
+	if tb := settingsFor(m.ID, img); tb == nil || len(tb.Settings) != len(ferSetDefs)+len(ferStrDefs)+1 { // 4.71: + la posizione fissa
 		t.Fatalf("record di 425 byte: tabella %v", tb)
 	}
 	// il file viene da un'altra versione (lunghezza diversa): i canali si scrivono, le impostazioni no, e lo si dice

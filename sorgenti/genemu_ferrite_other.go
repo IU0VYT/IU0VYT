@@ -35,6 +35,12 @@ type ferEmu struct {
 	noZones  bool
 	zwritten []int
 	zdeleted []int
+	// 4.71: posizione dei canali (8 byte per indice); noPos = firmware che rifiuta la richiesta
+	pos      map[int][]byte
+	noPos    bool
+	pwritten []int
+	pcleared []int
+	posAsked []int // quanti canali chiede ogni richiesta di lettura delle posizioni
 	// 4.66: modulo SSB. ssbKnown = impronta del solo modulo che la radio accetta
 	// (nil = firmware senza il comando); ssb = modulo conservato; ssbAsm = in arrivo
 	ssbKnown []byte
@@ -181,7 +187,7 @@ func ferEmuCRC32(b []byte) uint32 {
 }
 
 func (ferFam) emu(m *genModel, img []byte) genEmu {
-	e := &ferEmu{chans: map[int][]byte{}, proto: 1}
+	e := &ferEmu{chans: map[int][]byte{}, pos: map[int][]byte{}, proto: 1}
 	f := ferFam{}
 	if ferIsHiram(m) {
 		e.build = ferUnofficial // 4.65: la radio simulata della scheda Hiram risponde come un firmware derivato
@@ -195,6 +201,13 @@ func (ferFam) emu(m *genModel, img []byte) genEmu {
 		if n, ok := ferZoneCount(img); ok {
 			for z := 0; z < n; z++ {
 				e.zones = append(e.zones, append([]byte{}, ferZoneRec(img, z)...))
+			}
+		}
+		if ferHasPos(img) { // 4.71
+			for i := range e.chans {
+				if p := ferPosRec(img, i); p[0] == 1 {
+					e.pos[i] = append([]byte{}, p[1:]...)
+				}
 			}
 		}
 	}
@@ -216,7 +229,16 @@ func (e *ferEmu) image() []byte {
 	if !e.noZones {
 		ferPutZones(img, append([][]byte{}, e.zones...))
 	}
+	ferPutPositions(img, e.pos)
 	return img
+}
+
+// ferEmuPosOK (4.71): la radio accetta una posizione solo dentro il mondo:
+// latitudine fino a 90° e longitudine fino a 180°, in decimilionesimi di grado
+func ferEmuPosOK(r []byte) bool {
+	lat := int64(int32(uint32(r[0]) | uint32(r[1])<<8 | uint32(r[2])<<16 | uint32(r[3])<<24))
+	lon := int64(int32(uint32(r[4]) | uint32(r[5])<<8 | uint32(r[6])<<16 | uint32(r[7])<<24))
+	return lat >= -900000000 && lat <= 900000000 && lon >= -1800000000 && lon <= 1800000000
 }
 
 // ferEmuZoneCheck: motivo del rifiuto di una zona ("" = accettata), con le
@@ -427,6 +449,25 @@ func (e *ferEmu) serve(p Port) error {
 				reply(typ, seq, 0, append([]byte{byte(max(i, first)), byte(max(i, first) >> 8)}, recs...))
 				break
 			}
+			if len(d) == 5 && d[0] == 7 && !e.noPos { // 4.71: posizioni, solo dei canali che ne hanno una
+				first := int(binary.LittleEndian.Uint16(d[1:]))
+				e.posAsked = append(e.posAsked, int(binary.LittleEndian.Uint16(d[3:])))
+				i, end := first, min(first+int(binary.LittleEndian.Uint16(d[3:])), 4000)
+				var recs []byte
+				for ; i < end; i++ {
+					p, ok := e.pos[i]
+					if _, used := e.chans[i]; !ok || !used {
+						continue
+					}
+					if 2+len(recs)+3+len(p) > 240 { // il pacchetto è pieno: si riparte da qui
+						break
+					}
+					recs = append(recs, byte(i), byte(i>>8), byte(len(p)))
+					recs = append(recs, p...)
+				}
+				reply(typ, seq, 0, append([]byte{byte(max(i, first)), byte(max(i, first) >> 8)}, recs...))
+				break
+			}
 			if len(d) != 5 || d[0] != 2 {
 				reply(typ, seq, 3, nil)
 				break
@@ -474,6 +515,48 @@ func (e *ferEmu) serve(p Port) error {
 						}
 						e.zones[idx] = append([]byte{}, rec...)
 						e.zwritten = append(e.zwritten, idx)
+						applied++
+					}
+				}
+				if why != "" {
+					reply(typ, seq, 9, append([]byte{byte(applied)}, why...))
+					break
+				}
+				reply(typ, seq, 0, []byte{byte(applied)})
+				break
+			}
+			if len(d) >= 1 && d[0] == 7 && !e.noPos { // 4.71: posizioni (8 byte) o cancellazioni (0 byte)
+				applied, why := 0, ""
+				for r := d[1:]; len(r) > 0 && why == ""; {
+					if len(r) < 3 || len(r) < 3+int(r[2]) {
+						why = "truncated"
+						break
+					}
+					idx, n := int(binary.LittleEndian.Uint16(r)), int(r[2])
+					rec := r[3 : 3+n]
+					r = r[3+n:]
+					_, used := e.chans[idx]
+					switch {
+					case idx >= 4000:
+						why = "index"
+					case n == 0:
+						if used { // senza canale non cambia niente
+							delete(e.pos, idx)
+							e.pcleared = append(e.pcleared, idx)
+						}
+						applied++
+					case n != 8:
+						why = "length"
+					case !ferEmuPosOK(rec):
+						why = "position"
+					default:
+						if used {
+							if e.pos == nil {
+								e.pos = map[int][]byte{}
+							}
+							e.pos[idx] = append([]byte{}, rec...)
+							e.pwritten = append(e.pwritten, idx)
+						}
 						applied++
 					}
 				}
@@ -552,6 +635,7 @@ func (e *ferEmu) serve(p Port) error {
 				break
 			}
 			delete(e.chans, idx)
+			delete(e.pos, idx) // 4.71: con il canale va via la sua posizione
 			e.deleted = append(e.deleted, idx)
 			reply(typ, seq, 0, nil)
 		case 0x64: // 4.66: modulo SSB

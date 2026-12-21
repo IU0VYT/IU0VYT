@@ -7,6 +7,21 @@ vollständige Geschichte der früheren Versionen (1.0 - 4.12) steht im italienis
 Original CHANGELOG.txt im Hauptordner des Pakets; die wichtigsten Neuerungen jeder
 Version sind auch in LIESMICH.txt zusammengefasst.
 
+4.71.0 (21.12.2026)
+-------------------
+- Radtel RT-950 Pro mit Ferrite und mit Hiram, „Local zone“: neue Spalte
+  „Locator“ in der Kanaltabelle: Die Position des Relais (Locator oder Breite und
+  Länge) wird über das Kabel gelesen und geschrieben; daraus bildet das Funkgerät
+  die Zone der nahen Relais. Relais, die aus dem Relais-Archiv übertragen werden,
+  bringen den Locator der Liste mit (zum Beispiel die Spalte „QRA (L)oc“ der
+  Liste von IK2ANE)
+- Einstellungen von Ferrite und Hiram: neuer Eintrag „Feste Position“ (Locator
+  oder Koordinaten), den das Funkgerät ohne GPS-Empfang verwendet; der Eintrag
+  der „Local zone“ (Aus, 10, 20, 30, 50, 80 km) trägt jetzt diesen Namen
+- OpenGD77: dieselbe Spalte „Locator“ für die Position des Relais, die die
+  Firmware in jedem Kanal führt
+- Galerie: 820 Modelle von 64 Marken (770 mit Kanälen, 684 mit Einstellungen).
+
 4.70.0 (19.12.2026)
 -------------------
 - Quansheng UV-K5 / UV-K6 V3 mit der Firmware Dondji: neue Registerkarte mit dem

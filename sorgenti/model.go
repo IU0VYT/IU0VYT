@@ -36,6 +36,9 @@ type Chan struct {
 	// 4.66: zona del canale nelle radio dove la zona è un dato del canale
 	// (Ferrite, Hiram): 0 = nessuna, n = zona n dell'elenco delle zone
 	Zone int `json:"zone,omitempty"`
+	// 4.71: posizione del ponte nelle radio che la tengono per ogni canale
+	// (Ferrite, Hiram, OpenGD77): locatore, oppure «latitudine, longitudine»
+	Loc string `json:"loc,omitempty"`
 }
 
 type Report struct {

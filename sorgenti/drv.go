@@ -208,6 +208,12 @@ func genWrite(m *genModel, base []byte, chs []*Chan, rep *Report) ([]byte, error
 		if i < len(chs) {
 			want = chs[i]
 		}
+		// 4.71: la posizione del ponte conta solo nelle radio che la tengono
+		if want != nil && want.Loc != "" && !modelChanLoc(m) {
+			w := *want
+			w.Loc = ""
+			want = &w
+		}
 		cur := genGet(m, out, i)
 		if chanEqual(cur, want) {
 			continue
@@ -683,6 +689,9 @@ type genDef struct {
 	// accorcia dalla finestra dei nomi
 	ChanZones int `json:"chanZones,omitempty"`
 	ZoneCap   int `json:"zoneCap,omitempty"`
+	// ChanLoc (4.71): la radio tiene la posizione del ponte per ogni canale
+	// (colonna «Locatore»)
+	ChanLoc bool `json:"chanLoc,omitempty"`
 }
 
 // genDivides (4.3): radio con le zone che hanno la scelta «tutti i canali in un
@@ -731,6 +740,7 @@ func (m *genModel) def() genDef {
 	if cz, ok := m.Fam.(interface{ chanZones(*genModel) (int, int) }); ok {
 		d.ChanZones, d.ZoneCap = cz.chanZones(m)
 	}
+	d.ChanLoc = modelChanLoc(m)
 	if dv, ok := genDivides[m.ID]; ok && d.Settings {
 		d.Divide, d.DivideZon, d.DivideAll = dv[0], dv[1], dv[2]
 	}

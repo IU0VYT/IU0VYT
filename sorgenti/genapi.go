@@ -163,6 +163,13 @@ func genAdapt(c *Chan, m *genModel, label string, rep *Report) *Chan {
 		}
 		n.Raw = "" // i dati non interpretati appartengono a un'altra radio
 	}
+	// 4.71: la posizione del ponte passa solo alle radio che la tengono, e solo
+	// se è scritta bene (un locatore sbagliato dell'archivio non ferma l'inoltro)
+	if n.Loc != "" {
+		if _, _, _, ok := posParse(n.Loc); !ok || !modelChanLoc(m) {
+			n.Loc = ""
+		}
+	}
 	name := m.cleanName(n.Name)
 	// nome troppo lungo: prima si tolgono gli spazi («PMR CH 12» → «PMRCH12»),
 	// così i nomi restano distinti anche sulle radio con pochi caratteri
@@ -298,6 +305,9 @@ func genTrySet(m *genModel, c *Chan) (err error) {
 	}); ok {
 		slot = f.trySlot(m, &n) // 4.39: radio con posizioni riservate a una banda (Icom IC-W32)
 	}
+	// 4.71: la posizione del ponte è già stata controllata da chi chiama, e
+	// l'immagine di lavoro (la più piccola ammessa) può non avere il suo posto
+	n.Loc = ""
 	return m.Fam.Set(m, make([]byte, genMinSize(m)), slot, &n)
 }
 

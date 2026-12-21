@@ -46,7 +46,7 @@ const (
 
 // ferZoneCount: quante zone ha l'immagine; ok = false se non sono state lette
 func ferZoneCount(img []byte) (int, bool) {
-	if len(img) != ferImgZ {
+	if !ferHasZones(img) {
 		return 0, false
 	}
 	n := int(binary.LittleEndian.Uint16(img[ferZonesAt:]))
@@ -93,7 +93,7 @@ func ferZoneNameOK(s string) bool {
 
 // ferPutZones: zone lette dalla radio nell'immagine (nil = non lette)
 func ferPutZones(img []byte, zones [][]byte) {
-	if len(img) != ferImgZ {
+	if !ferHasZones(img) {
 		return
 	}
 	for i := ferZoneBase; i < ferImgZ; i++ {

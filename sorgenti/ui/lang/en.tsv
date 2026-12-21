@@ -6965,7 +6965,6 @@ f7ce4dcb	15 min
 4e205616	HF receiver: mode
 de8042b9	HF receiver: gain
 b7acac58	HF receiver: preamplifier (LNA)
-69748008	Use the fixed position when there is no GPS fix
 14fd8843	Band scope: number of bars
 322105bb	Band scope: waterfall
 e35687ed	Band scope: mode
@@ -6997,7 +6996,6 @@ de9b6bcb	Scanning starts downwards
 4363c786	Message sound volume
 5ebda3c1	APRS: band C starts muted
 3c2528ba	Decoding of received DTMF tones
-65847115	Local zone: channels within
 bb93f404	Satellites: minimum pass elevation
 3df1bd81	APRS: log packets that were not decoded
 6f402a74	Pager speed
@@ -7084,3 +7082,11 @@ d1600964	TM-D710_CloneMode
 2c699b93	TM-D710G_CloneMode
 5771226b	Kenwood TM-D710A / TM-D710E (copia intera)
 4ab324fb	Kenwood TM-D710GA / TM-D710GE (copia intera)
+0bf4ed12	Repeater position: locator (e.g. JN61FV) or latitude and longitude in degrees (e.g. 41.9028, 12.4964); empty = none. The radio uses it for the functions based on the distance from the repeater, such as the “Local zone” of Ferrite and Hiram
+158436bf	{0} The channel positions were not written: this firmware version does not accept them over the cable.
+1a640576	Fixed position, used when there is no GPS fix (locator or latitude, longitude; empty = none)
+5306a4b4	The open memory does not contain the channel positions (file saved with an earlier version): read the radio again over the cable.
+860e2c8f	Invalid position: enter a locator (e.g. JN61FV) or latitude and longitude in degrees (e.g. 41.9028, 12.4964)
+d8336c82	Reading the channel positions…
+e660ea11	“Local zone” (zone of the nearby repeaters): channels within
+7ef7650d	channel {0}: invalid position: enter a locator (e.g. JN61FV) or latitude and longitude in degrees (e.g. 41.9028, 12.4964)

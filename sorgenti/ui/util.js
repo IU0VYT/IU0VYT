@@ -259,3 +259,20 @@ function portLabel(p) {
   const d = String(p.desc || '').replace(new RegExp('\\s*\\(' + String(p.name).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\)\\s*$', 'i'), '').trim();
   return d && d.toUpperCase() !== String(p.name).toUpperCase() ? `${p.name} — ${d}` : p.name;
 }
+
+// 4.71: posizione del ponte di un canale (colonna «Locatore»).
+// isLocator: il testo è un locatore di 4, 6 o 8 caratteri (es. JN61, JN61FV, JN61FV37)
+function isLocator(s) {
+  return typeof s === 'string' && /^[A-R]{2}[0-9]{2}([A-X]{2}([0-9]{2})?)?$/i.test(s.trim());
+}
+// locNorm: '' se vuoto, il locatore in maiuscolo, le coordinate «lat, lon» ripulite, null se il testo non è una posizione
+function locNorm(s) {
+  const t = String(s == null ? '' : s).trim();
+  if (!t) return '';
+  if (isLocator(t)) return t.toUpperCase();
+  const f = t.split(/[,;\s]+/).filter(Boolean);
+  if (f.length !== 2 || !f.every(x => /^[+-]?(\d+\.?\d*|\.\d+)$/.test(x))) return null;
+  const la = +f[0], lo = +f[1];
+  if (!(la >= -90 && la <= 90 && lo >= -180 && lo <= 180)) return null;
+  return f[0] + ', ' + f[1];
+}

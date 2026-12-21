@@ -44,6 +44,7 @@ import (
 	"context"
 	"encoding/binary"
 	"fmt"
+	"math"
 	"time"
 )
 
@@ -174,7 +175,70 @@ func (f ogdFam) Get(m *genModel, img []byte, i int) *Chan {
 		c.RxTone = rdtyTone(binary.LittleEndian.Uint16(r[32:]))
 		c.TxTone = rdtyTone(binary.LittleEndian.Uint16(r[34:]))
 	}
+	c.Loc = ogdLocText(r) // 4.71: posizione del ponte
 	return c
+}
+
+// 4.71: posizione del ponte nel canale. Fatti del formato come li documenta
+// qdmr (OpenGD77BaseCodeplug): il bit 3 del byte 0x26 dice che il canale ha una
+// posizione; la latitudine sta nei byte 0x1A, 0x1C e 0x1D e la longitudine nei
+// byte 0x1E, 0x1F e 0x24 (dal meno al più significativo). Ogni angolo è un
+// numero di 24 bit: il bit 23 è il segno (1 = sud oppure ovest), i bit 15-22 i
+// gradi interi, i bit 0-14 i decimillesimi di grado (stessi indirizzi nella
+// descrizione pubblica del codeplug di dmr-tools). È la posizione che il
+// programma del firmware chiama «Lat» e «Long» del canale.
+var ogdLatAt, ogdLonAt = [3]int{0x1A, 0x1C, 0x1D}, [3]int{0x1E, 0x1F, 0x24}
+
+const ogdLocFlagAt, ogdLocFlag = 0x26, 1 << 3
+
+func (ogdFam) chanLoc(m *genModel) bool { return true }
+
+// ogdAngle: decimillesimi di grado (con segno) di un angolo
+func ogdAngle(deg float64) int { return int(math.Round(deg * 10000)) }
+
+func ogdGetAngle(r []byte, at [3]int) float64 {
+	v := int(r[at[0]]) | int(r[at[1]])<<8 | int(r[at[2]])<<16
+	a := float64(v>>15&0xFF) + float64(v&0x7FFF)/10000
+	if v>>23&1 == 1 {
+		a = -a
+	}
+	return a
+}
+
+func ogdPutAngle(r []byte, at [3]int, deg float64) {
+	t := ogdAngle(deg)
+	v := 0
+	if t < 0 {
+		v, t = 1<<23, -t
+	}
+	v |= t/10000<<15 | t%10000
+	r[at[0]], r[at[1]], r[at[2]] = byte(v), byte(v>>8), byte(v>>16)
+}
+
+func ogdLocText(r []byte) string {
+	if r[ogdLocFlagAt]&ogdLocFlag == 0 {
+		return ""
+	}
+	lat, lon := ogdGetAngle(r, ogdLatAt), ogdGetAngle(r, ogdLonAt)
+	if lat < -90 || lat > 90 || lon < -180 || lon > 180 {
+		return ""
+	}
+	return locShow(lat, lon, 4, func(a, b, c, d float64) bool { return ogdAngle(a) == ogdAngle(c) && ogdAngle(b) == ogdAngle(d) })
+}
+
+// ogdSetLoc: lo stesso testo che la posizione presente già dà lascia i byte come sono
+func ogdSetLoc(r []byte, loc string) {
+	if loc == "" {
+		r[ogdLocFlagAt] &^= ogdLocFlag
+		return
+	}
+	if loc == ogdLocText(r) {
+		return
+	}
+	lat, lon, _, _ := posParse(loc)
+	ogdPutAngle(r, ogdLatAt, lat)
+	ogdPutAngle(r, ogdLonAt, lon)
+	r[ogdLocFlagAt] |= ogdLocFlag
 }
 
 // fit (4.23): nelle conversioni un canale con una frequenza che la radio non può
@@ -221,6 +285,11 @@ func (f ogdFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 		}
 		if rt, err = genToneParse(c.RxTone); err != nil {
 			return err
+		}
+	}
+	if c.Loc != "" { // 4.71
+		if _, _, _, ok := posParse(c.Loc); !ok {
+			return locErr(i + 1)
 		}
 	}
 	isNew := !ogdValid(img, i)
@@ -274,6 +343,7 @@ func (f ogdFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 	} else {
 		r[51] |= 1 << 4
 	}
+	ogdSetLoc(r, c.Loc) // 4.71: posizione del ponte
 	ogdSetValid(img, i, true)
 	return nil
 }

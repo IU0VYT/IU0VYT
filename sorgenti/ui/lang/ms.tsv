@@ -6965,7 +6965,6 @@ f7ce4dcb	15 min
 4e205616	Penerima HF: mod
 de8042b9	Penerima HF: gandaan
 b7acac58	Penerima HF: prapenguat (LNA)
-69748008	Guna kedudukan tetap apabila tiada GPS
 14fd8843	Penganalisis jalur: bilangan bar
 322105bb	Penganalisis jalur: air terjun (waterfall)
 e35687ed	Penganalisis jalur: mod
@@ -6997,7 +6996,6 @@ de9b6bcb	Imbasan bermula ke bawah
 4363c786	Kelantangan bunyi mesej
 5ebda3c1	APRS: jalur C bermula dalam keadaan senyap
 3c2528ba	Penyahkodan nada DTMF yang diterima
-65847115	Zon tempatan: saluran dalam lingkungan
 bb93f404	Satelit: ketinggian minimum laluan
 3df1bd81	APRS: rekod paket yang tidak dinyahkod
 6f402a74	Kelajuan alat kelui
@@ -7084,3 +7082,11 @@ d1600964	TM-D710_CloneMode
 2c699b93	TM-D710G_CloneMode
 5771226b	Kenwood TM-D710A / TM-D710E (copia intera)
 4ab324fb	Kenwood TM-D710GA / TM-D710GE (copia intera)
+0bf4ed12	Kedudukan pengulang: lokator (cth. JN61FV) atau latitud dan longitud dalam darjah (cth. 41.9028, 12.4964); kosong = tiada. Radio menggunakannya untuk fungsi yang bergantung pada jarak ke pengulang, seperti “Local zone” Ferrite dan Hiram
+158436bf	{0} Kedudukan saluran tidak ditulis: versi perisian tegar ini tidak menerimanya melalui kabel.
+1a640576	Kedudukan tetap, digunakan apabila tiada GPS (lokator atau latitud, longitud; kosong = tiada)
+5306a4b4	Memori yang dibuka tidak mengandungi kedudukan saluran (fail disimpan dengan versi terdahulu): baca semula radio melalui kabel.
+860e2c8f	Kedudukan tidak sah: tulis lokator (cth. JN61FV) atau latitud dan longitud dalam darjah (cth. 41.9028, 12.4964)
+d8336c82	Membaca kedudukan saluran…
+e660ea11	“Local zone” (zon pengulang berdekatan): saluran dalam lingkungan
+7ef7650d	saluran {0}: kedudukan tidak sah: tulis lokator (cth. JN61FV) atau latitud dan longitud dalam darjah (cth. 41.9028, 12.4964)

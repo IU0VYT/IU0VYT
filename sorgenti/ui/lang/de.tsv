@@ -6965,7 +6965,6 @@ f7ce4dcb	15 min
 4e205616	KW-Empfänger: Betriebsart
 de8042b9	KW-Empfänger: Verstärkung
 b7acac58	KW-Empfänger: Vorverstärker (LNA)
-69748008	Feste Position verwenden, wenn kein GPS-Empfang besteht
 14fd8843	Bandskop: Anzahl der Balken
 322105bb	Bandskop: Wasserfall
 e35687ed	Bandskop: Betriebsart
@@ -6997,7 +6996,6 @@ de9b6bcb	Der Suchlauf startet abwärts
 4363c786	Lautstärke des Nachrichtentons
 5ebda3c1	APRS: Band C startet stummgeschaltet
 3c2528ba	Dekodierung empfangener DTMF-Töne
-65847115	Lokale Zone: Kanäle innerhalb von
 bb93f404	Satelliten: minimale Elevation der Überflüge
 3df1bd81	APRS: nicht dekodierte Pakete protokollieren
 6f402a74	Pager-Geschwindigkeit
@@ -7084,3 +7082,11 @@ d1600964	TM-D710_CloneMode
 2c699b93	TM-D710G_CloneMode
 5771226b	Kenwood TM-D710A / TM-D710E (copia intera)
 4ab324fb	Kenwood TM-D710GA / TM-D710GE (copia intera)
+0bf4ed12	Position des Relais: Locator (z. B. JN61FV) oder Breite und Länge in Grad (z. B. 41.9028, 12.4964); leer = keine. Das Funkgerät nutzt sie für die Funktionen, die von der Entfernung zum Relais abhängen, etwa die „Local zone“ von Ferrite und Hiram
+158436bf	{0} Die Positionen der Kanäle wurden nicht geschrieben: Diese Firmware-Version nimmt sie über das Kabel nicht an.
+1a640576	Feste Position, verwendet wenn kein GPS-Empfang besteht (Locator oder Breite, Länge; leer = keine)
+5306a4b4	Der geöffnete Speicher enthält die Positionen der Kanäle nicht (Datei mit einer früheren Version gespeichert): Lies das Funkgerät erneut über das Kabel aus.
+860e2c8f	Ungültige Position: Gib einen Locator (z. B. JN61FV) oder Breite und Länge in Grad ein (z. B. 41.9028, 12.4964)
+d8336c82	Positionen der Kanäle werden gelesen…
+e660ea11	„Local zone“ (Zone der nahen Relais): Kanäle innerhalb von
+7ef7650d	Kanal {0}: ungültige Position: Gib einen Locator (z. B. JN61FV) oder Breite und Länge in Grad ein (z. B. 41.9028, 12.4964)

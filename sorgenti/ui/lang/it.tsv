@@ -1357,6 +1357,7 @@ ed8b9908	Larga
 86300b4d	Sì
 61e6be1a	No
 f794bd70	Zona del canale: sul display la radio mostra i canali per zona
+0bf4ed12	Posizione del ponte: locatore (es. JN61FV) oppure latitudine e longitudine in gradi (es. 41.9028, 12.4964); vuoto = nessuna. La radio la usa per le funzioni legate alla distanza dal ponte, come la «Local zone» di Ferrite e Hiram
 69f3ae85	Zona {0}
 c08ef3ef	Leggi prima la radio o apri un suo file.
 e3a30b1b	Seleziona prima i canali da spostare.
@@ -1473,6 +1474,7 @@ c1a2e3a6	Codice DCS non disponibile sulla {0}
 9544e106	Questa radio non memorizza i nomi dei canali
 309ccaaf	Nome adattato alla radio: «{0}» (max {1} caratteri ammessi)
 1280ef3c	Nome accorciato a {0} caratteri.
+860e2c8f	Posizione non valida: scrivi un locatore (es. JN61FV) oppure latitudine e longitudine in gradi (es. 41.9028, 12.4964)
 6019487d	Sposta su
 6c6ecbc1	Sposta giù
 2d903ea0	Modifica in blocco…
@@ -3249,8 +3251,10 @@ ad42402e	canale {0}: la zona {1} non esiste nella radio
 cb8d52a4	canale {0}: valori che la radio non accetta
 665b771a	la radio ha rifiutato la scrittura ({0})
 e4476e78	questa versione di Ferrite non è ancora gestita dal programma (collegamento {0}): per ora usa Ferrite Console
+d8336c82	Lettura delle posizioni dei canali…
 cdfe0d7c	zona {0}: il nome deve avere da 1 a {1} caratteri (lettere senza accenti, cifre e simboli)
 7ad0e453	Le impostazioni non sono state scritte: il firmware della radio è di una versione diversa da quella del file. Leggi la radio e modificale di nuovo.
+158436bf	{0} Le posizioni dei canali non sono state scritte: questa versione del firmware non le accetta via cavo.
 7d04058b	la radio non ha confermato la scrittura
 9cece778	0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ +-/?()?_
 0d4fbeb1	Veicolare: la copia parte dalla radio. Spegnila, collega il cavo alla presa del microfono e accendila tenendo premuto {0}. Per leggere: avvia la lettura qui e poi premi [MHz(SET)] sulla radio. Per scrivere: premi [D/MR(MW)] sulla radio (compare «--WAIT--») e poi avvia la scrittura qui. {1}Il passo di sintonia dei canali si conserva. Driver di CHIRP, provato con una radio simulata: prima la sola lettura.
@@ -4611,6 +4615,7 @@ cdf0ff50	scrittura delle parti interrotta ({0}: {1}). Il firmware funziona lo st
 ff327856	per confermare scrivi {0}
 5f2db371	carica prima il file di aggiornamento .ffw di Ferrite
 99282df6	Scrittura nella radio: non spegnere e non scollegare
+5306a4b4	La memoria aperta non contiene le posizioni dei canali (file salvato con una versione precedente): leggi di nuovo la radio via cavo.
 d0ae527d	questo file non è un firmware originale di Radtel per la RT-950 Pro: scegli il file .BTF scaricato dal sito di Radtel
 776621bb	in questo file non c'è il modulo SSB: scegli il file .BTF del firmware originale di Radtel per la RT-950 Pro
 a6c08b71	questa versione del firmware non riceve il modulo SSB dal cavo: aggiorna prima il firmware della radio
@@ -5222,6 +5227,7 @@ bd4ba22f	Lettura (blocco 0x{0})
 dbe786db	Scrittura (blocco 0x{0})
 7be0eeae	Scrittura (blocco 0x{0}): la radio ha rifiutato i dati
 914cdeec	Chiusura (i dati sono stati inviati: rileggi la radio per controllare)
+7ef7650d	canale {0}: posizione non valida: scrivi un locatore (es. JN61FV) oppure latitudine e longitudine in gradi (es. 41.9028, 12.4964)
 d27cd6de	USB-SERIAL CH340 (COM3) - K67 simulata
 0158cf06	Prolific USB-to-Serial (COM4) - Bajeton simulata
 f194a360	Porta senza radio (COM5)
@@ -5772,7 +5778,6 @@ a025172d	Numero
 bd5d621e	LSB
 de8042b9	Ricevitore HF: guadagno
 b7acac58	Ricevitore HF: preamplificatore (LNA)
-69748008	Usa la posizione fissa quando manca il GPS
 14fd8843	Analizzatore di banda: numero di barre
 322105bb	Analizzatore di banda: cascata (waterfall)
 e35687ed	Analizzatore di banda: modo
@@ -5813,7 +5818,7 @@ df0fe0ad	Medio
 ac0e88f0	Massimo
 5ebda3c1	APRS: la banda C parte silenziata
 3c2528ba	Decodifica dei toni DTMF ricevuti
-65847115	Zona locale: canali entro
+e660ea11	«Local zone» (zona dei ponti vicini): canali entro
 bb93f404	Satelliti: elevazione minima dei passaggi
 3df1bd81	APRS: registra i pacchetti non decodificati
 6f402a74	Velocità dei cercapersone
@@ -5825,6 +5830,7 @@ cd2b7f07	Scheda del proprietario: nome
 d182133e	Testo sotto il logo all'avvio
 c0948633	APRS
 7ef05507	documentazione e deposito pubblico dell'autore di Ferrite (solo i fatti)
+1a640576	Posizione fissa, usata quando manca il GPS (locatore oppure latitudine, longitudine; vuoto = nessuna)
 2c56ad74	Nomi
 daf3fb64	Dopo questo tempo la trasmissione si interrompe da sola.
 b2dcc4f3	Con il VOX acceso la radio trasmette appena sente un suono.

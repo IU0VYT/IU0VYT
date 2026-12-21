@@ -98,7 +98,6 @@ var ferSetDefs = []rtvSet{
 	{"hfmode", "Ricevitore HF: modo", 109, 0xFF, []byte{2, 3, 4, 5, 0}, []string{"AM", "USB", "LSB", "CW", "FM"}},
 	{"hfagc", "Ricevitore HF: guadagno", 112, 0xFF, rtvSeq(11), append([]string{"Automatico"}, ijvNums(0, 10, 4, " dB")...)},
 	{"hflna", "Ricevitore HF: preamplificatore (LNA)", 113, 0x01, nil, nil},
-	{"fixedon", "Usa la posizione fissa quando manca il GPS", 253, 0x01, nil, nil},
 	{"scopebars", "Analizzatore di banda: numero di barre", 296, 0xFF, rtvSeq(4), []string{"30", "60", "120", "240"}},
 	{"scopewf", "Analizzatore di banda: cascata (waterfall)", 301, 0x01, nil, nil},
 	{"scopemode", "Analizzatore di banda: modo", 302, 0xFF, rtvSeq(3), []string{"FM", "NFM", "AM"}},
@@ -127,7 +126,7 @@ var ferSetDefs = []rtvSet{
 	{"msgvol", "Volume del suono dei messaggi", 408, 0xFF, rtvSeq(4), []string{"Basso", "Medio", "Alto", "Massimo"}},
 	{"aprsmute", "APRS: la banda C parte silenziata", 411, 0x01, nil, nil},
 	{"dtmfrx", "Decodifica dei toni DTMF ricevuti", 412, 0x01, nil, nil},
-	{"local", "Zona locale: canali entro", 414, 0xFF, rtvSeq(6), []string{"Spenta", "10 km", "20 km", "30 km", "50 km", "80 km"}},
+	{"local", "«Local zone» (zona dei ponti vicini): canali entro", 414, 0xFF, rtvSeq(6), []string{"Spenta", "10 km", "20 km", "30 km", "50 km", "80 km"}},
 	{"satminel", "Satelliti: elevazione minima dei passaggi", 415, 0xFF, rtvSeq(5), []string{"0°", "5°", "10°", "15°", "20°"}},
 	{"decodelog", "APRS: registra i pacchetti non decodificati", 416, 0x01, nil, nil},
 	{"pocsagfast", "Velocità dei cercapersone", 421, 0xFF, rtvSeq(2), []string{"1200 baud", "2400 baud"}},
@@ -160,7 +159,7 @@ var ferSetGroup = map[string]string{
 	"keybeep": "Ricezione e audio", "alerttones": "Ricezione e audio", "beepvol": "Ricezione e audio", "msgvol": "Ricezione e audio",
 	"arrivaltone": "Ricezione e audio", "popups": "Ricezione e audio", "pocsag": "Ricezione e audio", "pocsagfast": "Ricezione e audio",
 	"same": "Ricezione e audio", "fmsleep": "Ricezione e audio",
-	"gps": "Posizione", "gpsrxtx": "Posizione", "clockgps": "Posizione", "coordfmt": "Posizione", "fixedon": "Posizione", "arrival": "Posizione",
+	"gps": "Posizione", "gpsrxtx": "Posizione", "clockgps": "Posizione", "coordfmt": "Posizione", "fixedpos": "Posizione", "arrival": "Posizione",
 	"local": "Posizione", "satminel": "Posizione", "units": "Posizione", "tz": "Posizione",
 	"aprsfixed": "APRS", "aprsmute": "APRS", "decodelog": "APRS",
 	"dtmfside": "DTMF", "dtmfms": "DTMF", "dtmfdelay": "DTMF", "dtmfrx": "DTMF",
@@ -203,6 +202,15 @@ func ferSetTable(n int, derived bool) *setTable {
 		pad := 0
 		strs = append(strs, setDef{Key: d.key, Label: d.label, ItLabel: d.label, Type: "str", MaxLen: d.n, Charset: d.charset,
 			Enc: &setEnc{Kind: "str", Offs: offs, Map: cm, Pad: &pad}})
+	}
+	// 4.71: posizione fissa (quella che la radio usa quando manca il GPS, anche
+	// per la «Local zone»): 8 byte da 254, in uso se il byte 253 vale 1. Prende
+	// il posto della sola casella «usa la posizione fissa» delle versioni
+	// precedenti, che senza le coordinate non serviva
+	if n >= 262 {
+		const lbl = "Posizione fissa, usata quando manca il GPS (locatore oppure latitudine, longitudine; vuoto = nessuna)"
+		strs = append(strs, setDef{Key: "fixedpos", Label: lbl, ItLabel: lbl, Type: "str", MaxLen: 26,
+			Enc: &setEnc{Kind: "pos", Offs: []int{ferSetBase + 254, ferSetBase + 253}}})
 	}
 	t.Settings = append(strs, t.Settings...)
 	for i := range t.Settings {

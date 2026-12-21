@@ -374,7 +374,7 @@ const Archive = {
     this.snapshot();
     const added = chans.map(c => ({ id: 'c' + Math.random().toString(36).slice(2, 12), nome: c.name, sigla: '', localita: '', provincia: '', regione: '',
       rx: c.rx, tx: c.tx, txTone: c.txTone && !c.txTone.startsWith('K67:') && normCTCSS(c.txTone) != null ? c.txTone : '', rxTone: c.rxTone && normCTCSS(c.rxTone) != null ? c.rxTone : '',
-      narrow: !!c.narrow, power: c.power || 0, tipi: ['Analogico'], rete: '', nominativo: '', nodo: '', locatore: '', stato: '', avvisi: [], note: '', fonte: 'Da ' + from }));
+      narrow: !!c.narrow, power: c.power || 0, tipi: ['Analogico'], rete: '', nominativo: '', nodo: '', locatore: isLocator(c.loc) ? c.loc : '', stato: '', avvisi: [], note: '', fonte: 'Da ' + from }));
     this.ponti = added.concat(this.ponti);
     this.changed(true);
     toast(`Aggiunti ${added.length} canali all'archivio ponti.`);
@@ -498,6 +498,8 @@ function pontiToChan(p, def) {
     c.dig = true;
     c.txTone = c.rxTone = '';
   }
+  // 4.71: il locatore del ponte diventa la posizione del canale nelle radio che la tengono
+  if ((!def || def.chanLoc) && isLocator(p.locatore)) c.loc = p.locatore.trim().toUpperCase();
   return c;
 }
 
