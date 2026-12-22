@@ -55,7 +55,8 @@ const Archive = {
       getRows: () => this.visible().map(p => ({ id: p.id, p, checked: !!p.scelto, cls: p.avvisi && p.avvisi.length ? 'warn' : ((p.stato === 'Non attivo' || p.stato === 'Temporaneamente non attivo') ? 'off' : '') })),
       onEdit: (row, col, val) => this.edit(row.p, col.key, val),
       onKey: e => this.onKey(e),
-      onSelChange: () => { this.renderSide(); this.renderStatus(); },
+      // 4.75: una riga scelta (clic o frecce) riapre il pannello laterale chiuso con il suo tasto
+      onSelChange: () => { this.sideClosed = false; this.renderSide(); this.renderStatus(); },
       onSort: k => { if (this.sortKey === k) this.sortDir = -this.sortDir; else { this.sortKey = k; this.sortDir = 1; } this.grid.render(); },
       sortKey: () => this.sortKey, sortDir: () => this.sortDir,
       emptyText: () => this.ponti.length ? 'Nessun ponte corrisponde ai filtri.' : 'L\'archivio è vuoto. Usa «Importa…» per caricare l\'elenco di IK2ANE (da Internet o da file) o un tuo file Excel/CSV, oppure aggiungi i ponti a mano.',
@@ -412,7 +413,7 @@ const Archive = {
   renderSide() {
     const side = $('[data-side]', this.page);
     const sel = this.selectedPonti();
-    if (sel.length !== 1) { side.classList.remove('open'); return; }
+    if (sel.length !== 1 || this.sideClosed) { side.classList.remove('open'); return; }
     const p = sel[0];
     side.classList.add('open');
     const tipi = App.init.tipi;
@@ -441,7 +442,8 @@ const Archive = {
         <label>Stato</label><select data-k="stato">${['', 'Temporaneamente non attivo', 'Non attivo', 'Non H24'].map(s => `<option value="${esc(s)}" ${p.stato === s ? 'selected' : ''}>${esc(s || 'Attivo')}</option>`).join('')}</select>
         <label class="full">Note</label><textarea class="full" data-k="note">${esc(p.note)}</textarea>
         <label>Fonte</label><div class="note">${esc(p.fonte || '')}</div>
-      </div>`;
+      </div>
+      <div class="sideclose"><button class="btn small" data-sideclose title="Chiude questo pannello. Si riapre con un clic su un ponte della lista (tasto Esc: chiude)">✕ Chiudi il pannello</button></div>`;
     const commit = (k, el) => {
       const v = el.value;
       const np = clone(p);
@@ -464,7 +466,7 @@ const Archive = {
     };
     $$('[data-k]', side).forEach(el => {
       el.addEventListener('change', () => commit(el.dataset.k, el));
-      el.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter' && el.tagName === 'INPUT') el.blur(); });
+      el.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter' && el.tagName === 'INPUT') el.blur(); else if (e.key === 'Escape') this.closeSide(); });
     });
     $$('[data-t]', side).forEach(c => c.onclick = () => {
       this.snapshot();
@@ -475,11 +477,30 @@ const Archive = {
     });
     const v = $('[data-verif]', side);
     if (v) v.onclick = () => this.markVerified();
+    // 4.75: chiusura del pannello; la riga resta scelta e le modifiche già fatte restano
+    // (al premere del mouse, non al rilascio: se un campo ha una modifica in corso, l'uscita dal campo
+    // la registra e ridisegna il pannello, e il clic sul tasto di prima andrebbe perso)
+    const sc = $('[data-sideclose]', side);
+    sc.onmousedown = e => { if (e.button === 0) { e.preventDefault(); this.closeSide(); } };
+    sc.onclick = () => this.closeSide();
+  },
+
+  // closeSide (4.75): chiude il pannello laterale di modifica finché non si sceglie di nuovo un ponte
+  closeSide() {
+    const side = $('[data-side]', this.page);
+    if (!side.classList.contains('open')) return false;
+    const a = document.activeElement;
+    if (a && side.contains(a) && a.blur) a.blur(); // una modifica in corso nel campo viene prima registrata
+    this.sideClosed = true;
+    this.renderSide();
+    this.grid.wrap.focus({ preventScroll: true });
+    return true;
   },
 
   onKey(e) {
     const k = e.key, ctrl = e.ctrlKey || e.metaKey;
     if (k === 'Delete') { this.del(false).catch(reportError); return true; }
+    if (k === 'Escape' && this.closeSide()) return true;
     if (ctrl && k.toLowerCase() === 'c') { this.copy(); return true; }
     if (ctrl && k.toLowerCase() === 'z' && !e.shiftKey) { this.undo(); return true; }
     if (ctrl && (k.toLowerCase() === 'y' || (k.toLowerCase() === 'z' && e.shiftKey))) { this.redo(); return true; }

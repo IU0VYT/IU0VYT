@@ -144,7 +144,7 @@ func (a *App) rt950RememberRestore(path string, img []byte) {
 //   - la radio su quella porta ora ha quel firmware: la sua scheda è la prima che
 //     «Identifica» e l'identificazione automatica provano al prossimo giro.
 func (a *App) rt950AfterLoad(port, flavor string) {
-	kind := map[string]string{"orig": "bj-9000", "nicfw": nicfw950ID, "ferrite": ferriteID, "hiram": hiramID}[flavor]
+	kind := map[string]string{"orig": "bj-9000", "nicfw": nicfw950ID, "ferrite": ferriteID, "hiram": hiramID, "bara": baraID}[flavor]
 	if kind == "" {
 		return // firmware di servizio, di prova o non riconosciuto
 	}

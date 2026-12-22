@@ -84,6 +84,8 @@ const Firmware = {
       ferrite: { name: 'Ferrite', file: 'il file di aggiornamento .ffw di Ferrite pubblicato dal suo autore', card: 'RT-950 Pro (firmware Ferrite)' },
       // 4.65: Hiram, derivato da Ferrite, con la sua scheda: stesse regole di Ferrite
       hiram: { name: 'Hiram', file: 'il file di aggiornamento .ffw di Hiram pubblicato dal suo autore', card: 'RT-950 Pro (firmware Hiram)' },
+      // 4.75: BARA (KG5ZZB): come nicFW950 si carica e si toglie con il solo caricatore della radio
+      bara: { name: 'BARA', file: 'il file .btf di BARA pubblicato dal suo autore (per esempio rt950-bara-2.2.7-en.btf)', card: 'RT-950 Pro (firmware BARA)' },
     };
     const ferLike = k => k === 'ferrite' || k === 'hiram';
     // 4.59: quali sostituzioni si possono fare da una scheda (studio del 09/12/2026, stesse regole di
@@ -100,6 +102,7 @@ const Firmware = {
       pending: 'Se la radio ha ricevuto dal telefono un aggiornamento del firmware originale non ancora completato, completalo prima: altrimenti alla prossima accensione verrebbe scritto sopra Ferrite.',
       power: 'Batteria carica e cavo ben inserito. Se il caricamento si interrompe, rimetti la radio in modalità di aggiornamento e ripeti.',
       aOff: 'Se alla fine la radio non si riavvia da sola, spegnila e riaccendila.',
+      aBara: 'BARA parte in inglese. I testi delle altre lingue stanno in un file a parte, che per ora si carica solo con il programma BARA App dell\'autore.',
       aNicReset: 'Al primo avvio di nicFW950 fai il suo azzeramento di fabbrica: radio spenta, accendila tenendo premuto il tasto laterale più in basso e aspetta il messaggio di fine, poi spegni e riaccendi.',
       aNicCal: 'Potenze e taratura di nicFW950 si regolano dal suo menu: la taratura di fabbrica di Radtel resta intatta.',
       aOrigData: 'Se canali o menu risultano sbagliati, fai il ripristino di fabbrica dal menu della radio.',
@@ -210,10 +213,11 @@ const Firmware = {
       if (ferLike(from)) return { before: [FLS.save, FX('fCopy', from === 'hiram')].concat(to === 'orig' ? [FLS.stock] : [], [FLS.power, FLS.fService, FLS.fRestore, FLS.fLoad]), after: to === 'nicfw' ? [FLS.aOff, FLS.aNicReset, FLS.aCard, FLS.aNicCal] : ferLike(to) ? [FLS.aOff, FLS.aParts, FLS.aCard, FLS.aSsb] : [FLS.aOff, FLS.aCard] };
       if (ferLike(to)) return { before: [FLS.save, FX('copyMust', to === 'hiram'), FLS.svcCopy, FLS.stock, FX('pending', to === 'hiram'), FLS.power], after: [FLS.aOff, FX('aParts', to === 'hiram'), FLS.aCard, FLS.aSsb] };
       if (to === 'nicfw') return { before: [FLS.save, FLS.copy, FLS.svcCopy, FLS.stock, FLS.power], after: [FLS.aOff, FLS.aNicReset, FLS.aCard, FLS.aNicCal] };
+      if (to === 'bara') return { before: [FLS.save, FLS.copy, FLS.svcCopy, FLS.stock, FLS.power], after: [FLS.aOff, FLS.aCard, FLS.aBara] };
       return { before: [FLS.save, FLS.copy, FLS.svcCopy, FLS.power], after: [FLS.aOff, FLS.aOrigData, FLS.aCard] };
     };
     let flStepsKey = '';
-    const cardFlavor = expect !== 'bj9000' ? '' : radioKind === 'rtl-rt950pro-nicfw' ? 'nicfw' : radioKind === 'rtl-rt950pro-ferrite' ? 'ferrite' : radioKind === 'rtl-rt950pro-hiram' ? 'hiram' : cardId === 'rtl-rt-950-pro' ? 'orig' : '';
+    const cardFlavor = expect !== 'bj9000' ? '' : radioKind === 'rtl-rt950pro-nicfw' ? 'nicfw' : radioKind === 'rtl-rt950pro-ferrite' ? 'ferrite' : radioKind === 'rtl-rt950pro-hiram' ? 'hiram' : radioKind === 'rtl-rt950pro-bara' ? 'bara' : cardId === 'rtl-rt-950-pro' ? 'orig' : '';
     const flMode = () => { const r = $('input[name=flmode]:checked', m.el); return r ? r.value : 'update'; };
     const flWanted = () => !cardFlavor ? '' : flMode() !== 'replace' ? cardFlavor : $('[data-fltarget]', m.el).value;
     // il file scelto rispetto alla scelta fatta: giusto, di servizio, non riconosciuto oppure di un altro firmware (allora non parte)

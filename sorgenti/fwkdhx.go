@@ -65,6 +65,9 @@ type kdh2Variant struct {
 	V3        bool // argomento a 16 bit, coda 55, errori nell'argomento
 	WaitEnd   bool // attesa della conferma del comando di fine
 	MaxPkt    int
+	// Kick (4.75): ingresso nel caricatore al posto della sequenza automatica
+	// (presentazione, «UPDATE», comando 42): vedi baraBootKick
+	Kick func(h *kdh2Host) error
 }
 
 var (
@@ -330,6 +333,72 @@ func (h *kdh2Host) handshake() error {
 	return h.sleep(h.v.Settle)
 }
 
+// bj9000BaraProto (4.75): RT-950 Pro con BARA. Il caricatore è quello di serie;
+// cambia solo come ci si entra dalla radio accesa
+var bj9000BaraProto = func() *kdh2Variant {
+	v := *bj9000Proto
+	v.Kick = baraBootKick
+	return &v
+}()
+
+const (
+	baraKickFor  = 6 * time.Second       // per quanto si insiste con la sonda
+	baraKickStep = 40 * time.Millisecond // ascolto fra una sonda e l'altra
+)
+
+// baraBootKick: la console di BARA ha il comando «boot», che risponde «ok» e
+// riavvia subito la radio nel caricatore di serie. Il caricatore ascolta per
+// meno di 200 ms dopo il riavvio: la sonda (comando 42) si manda a raffica da
+// subito, senza aspettare l'«ok», finché il caricatore risponde (06 nella
+// finestra di avvio, E5 se è già dentro). Fatti dalla scheda
+// APPOGGIO\ANALISI_BARA_RT950Pro_2026-12-22.md.
+func baraBootKick(h *kdh2Host) error {
+	if err := h.write([]byte("\x15boot\r\n")); err != nil {
+		return err
+	}
+	probe := h.v.pack(0x42, 0, nil)
+	deadline := time.Now().Add(baraKickFor)
+	var win []byte
+	for time.Now().Before(deadline) {
+		if err := h.p.Write(probe); err != nil {
+			return err
+		}
+		step := time.Now().Add(baraKickStep)
+		for {
+			left := time.Until(step)
+			if left <= 0 {
+				break
+			}
+			b, err := readByte(h.ctx, h.p, left)
+			if err == errTimeout {
+				break
+			}
+			if err != nil {
+				return err
+			}
+			if win = append(win, b); len(win) > 9 {
+				win = win[len(win)-9:]
+			}
+			if len(win) == 9 && win[0] == 0xAA && win[1] == 0x42 && win[8] == 0x55 &&
+				crc16x(win[1:6]) == uint16(win[6])<<8|uint16(win[7]) && (win[3] == 0x06 || win[3] == 0xE5) {
+				// le risposte alle sonde già partite si lasciano arrivare e si buttano
+				if err := h.sleep(150 * time.Millisecond); err != nil {
+					return err
+				}
+				_ = h.p.Purge()
+				if !h.started {
+					h.started = true
+					if h.onStart != nil {
+						h.onStart()
+					}
+				}
+				return nil
+			}
+		}
+	}
+	return rErr("la radio non è entrata nel caricatore con il comando di BARA")
+}
+
 // kdh2Update invia il firmware (kdhx o bj9000); restituisce i byte inviati.
 // started viene chiamata alla prima conferma del caricatore.
 func kdh2Update(ctx context.Context, port string, raw []byte, v *kdh2Variant, manual bool, prog Progress, logf func(string), started func()) (int64, error) {
@@ -355,7 +424,13 @@ func kdh2Update(ctx context.Context, port string, raw []byte, v *kdh2Variant, ma
 	defer func() { _ = h.p.Close() }()
 	total := n + 1
 	prog(0, total, "Collegamento con la radio…")
-	if !manual {
+	if !manual && v.Kick != nil {
+		logf(fmt.Sprintf("Richiesta di aggiornamento alla radio accesa (%d baud)…", baud))
+		if err := v.Kick(h); err != nil {
+			return 0, err
+		}
+		logf("Caricatore attivo")
+	} else if !manual {
 		logf(fmt.Sprintf("Richiesta di aggiornamento alla radio accesa (%d baud)…", baud))
 		if err := h.handshake(); err != nil {
 			return 0, err

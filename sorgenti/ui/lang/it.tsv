@@ -116,6 +116,7 @@ a6f63ca7	Elimina i {0} doppioni
 1f535ceb	Shift non valido (es. -0.6, +1.6, +5, 0)
 60fe26b5	Tono CTCSS non valido (es. 67.0) oppure vuoto
 2e1505ea	OFF
+26d81e75	Chiude questo pannello. Si riapre con un clic su un ponte della lista (tasto Esc: chiude)
 cf1b759e	Nome canale
 6a4353d1	Sigla
 744c2276	Località
@@ -138,6 +139,7 @@ d9d80e9f	Tipo
 23ecae08	Stato
 1440c15d	Note
 7aa3494f	Fonte
+3cff7494	✕ Chiudi il pannello
 4860bf52	(senza nome)
 440df549	Da controllare:
 cb36efcb	Segna come verificato
@@ -148,6 +150,7 @@ b3907a2b	Shift non valido
 b88fa8b1	Tono CTCSS non valido
 aff863ad	Enter
 61a2485b	INPUT
+b7bb7226	Escape
 6622b378	DMR
 ebd01b62	D-STAR
 6e0b3382	D-Star
@@ -587,7 +590,6 @@ c12ca0f6	Azzera filtri
 0f61d45f	Cerca…
 c34328a5	Tutte
 c7e8d108	Nessuna
-b7bb7226	Escape
 2dc8cf3a	Valori dubbi da controllare
 04c0382c	Prov.
 d29f1de3	Tono
@@ -640,6 +642,9 @@ a050b238	Ferrite
 af685662	Hiram
 39d77872	il file di aggiornamento .ffw di Hiram pubblicato dal suo autore
 922794e6	RT-950 Pro (firmware Hiram)
+496fa0e1	BARA
+5fd31509	il file .btf di BARA pubblicato dal suo autore (per esempio rt950-bara-2.2.7-en.btf)
+96f51c05	RT-950 Pro (firmware BARA)
 52d879da	Leggi la radio da questa scheda e salva il file: canali e impostazioni non passano da un firmware all'altro.
 3e1cfbd3	Consigliato: fai la copia intera della memoria (passo 2) e conserva il file.
 7c83f873	Fai la copia intera della memoria (passo 2) e conserva il file: senza non si torna indietro da Ferrite.
@@ -647,6 +652,7 @@ b92287b3	Tieni a portata di mano il file .BTF del firmware originale di Radtel: 
 905dfd1c	Se la radio ha ricevuto dal telefono un aggiornamento del firmware originale non ancora completato, completalo prima: altrimenti alla prossima accensione verrebbe scritto sopra Ferrite.
 b5ba02e4	Batteria carica e cavo ben inserito. Se il caricamento si interrompe, rimetti la radio in modalità di aggiornamento e ripeti.
 70265377	Se alla fine la radio non si riavvia da sola, spegnila e riaccendila.
+ef9c91b8	BARA parte in inglese. I testi delle altre lingue stanno in un file a parte, che per ora si carica solo con il programma BARA App dell'autore.
 d96c5821	Al primo avvio di nicFW950 fai il suo azzeramento di fabbrica: radio spenta, accendila tenendo premuto il tasto laterale più in basso e aspetta il messaggio di fine, poi spegni e riaccendi.
 b1c61bca	Potenze e taratura di nicFW950 si regolano dal suo menu: la taratura di fabbrica di Radtel resta intatta.
 a8d0dc7e	Se canali o menu risultano sbagliati, fai il ripristino di fabbrica dal menu della radio.
@@ -2556,6 +2562,9 @@ c6644c0c	Modifica del firmware originale della TD-H8 pubblicata da nicsure nel 2
 da122ab0	UV-K1 deltafw
 d8dad6cd	UV-K5 V3 deltafw
 ff2dfb19	Firmware deltafw (qshosfw)
+fe933179	RT-950 Pro BARA
+bc17500c	Firmware BARA (KG5ZZB)
+93a1b510	Firmware BARA, scritto dal suo autore (KG5ZZB): non è il firmware di Radtel, né nicFW950, né Ferrite. Il programma legge e scrive i canali e le impostazioni; da questa scheda, con «⬆ Aggiorna il firmware…», si aggiorna BARA con il file .btf dell'autore o lo si sostituisce con un altro firmware. Non provata su una radio vera.
 7c9f6115	{0} 128 canali con nomi di 6 caratteri, VHF/UHF.
 e9de9bfc	TH-UV3R 2,5 kHz
 d10461a3	{0} Versione con passo da 2,5 kHz e due potenze.
@@ -4095,6 +4104,16 @@ c7b15fc5	identificativo secondario della radio sconosciuto ({0})
 9cb120ea	nella radio, dopo il canale 960, ci sono dati che non sono canali: la radio sembra avere il firmware fino a 0.23 (960 canali). Nessun dato è stato scritto. Usa la scheda della versione con 960 canali, oppure aggiorna il firmware della radio
 79e4da26	Controllo dei nomi delle zone…
 c0638f61	nella radio l'area dei nomi delle zone contiene dati che non sono nomi: il firmware della radio potrebbe non avere i nomi delle zone. Nessun dato è stato scritto. Lascia i nomi delle zone come li hai letti dalla radio (o leggi di nuovo la radio), oppure aggiorna il firmware
+4b1d9133	Radtel RT-950 Pro (firmware BARA)
+bbf90d18	Accendi la radio con il cavo collegato. Questa scheda vale solo per la RT-950 Pro con il firmware non originale BARA (dalla versione 2.2). Canali da 1 a 960, nelle zone da 99 di BARA: zona 1 = canali 1-99, zona 2 = 100-198 e così via; i canali da 961 a 990 non passano dal cavo e restano quelli della radio. Un canale trasmette solo se la sua frequenza di trasmissione è nelle gamme della radio di serie (18-64, 137-175, 200-275 e 350-550 MHz) e non è in AM: gli altri restano di solo ascolto. I nomi delle zone sono fra le impostazioni. Non provata su una radio vera: prima la sola lettura.
+23396fed	la radio non ha il firmware BARA
+04b9da38	la radio è nella console di soccorso di BARA (gli ultimi avvii non sono riusciti): spegnila e riaccendila, oppure ricarica il firmware
+c622e490	le impostazioni del file sono di un'altra versione di BARA rispetto a quella della radio: leggi di nuovo la radio e rifai le modifiche. Nessun dato è stato scritto
+0ef1f3eb	il controllo delle impostazioni lette non torna: leggi di nuovo la radio
+43842739	Questa versione di BARA non dà le impostazioni dal cavo: sono stati letti solo i canali.
+24b05133	Le impostazioni di questa versione di BARA sono disposte in un modo che il programma non conosce: sono stati letti solo i canali.
+c34439d8	la radio ha rifiutato le impostazioni: controlla i valori e leggi di nuovo la radio. I canali sono stati scritti
+89ff2a90	le impostazioni rilette dalla radio sono diverse da quelle scritte: scollega il cavo, ricollegalo e leggi di nuovo la radio
 bf24536c	Retevis RT97S
 6dedd3da	Ripetitore GMRS: 16 canali senza nome. Le frequenze sono quelle viste dal ripetitore: la ricezione è uno degli otto ingressi GMRS (da 467,550 a 467,725 MHz) e la trasmissione è sempre 5 MHz più in basso. Chi usa il ripetitore fa il contrario: ascolta sull'uscita e trasmette sull'ingresso. «Identifica» non lo cerca, la scheda si sceglie a mano. Driver di CHIRP, provato con una radio simulata: prima la sola lettura.
 87f720e6	Retevis RT98
@@ -5008,6 +5027,7 @@ b9928baa	la radio ha rifiutato il blocco 0x{0} (esito {1})
 7f1a90f4	blocco {0} fuori ordine o prima della versione
 12731301	la radio ha rifiutato la presentazione (firmware o radio non compatibili)
 f1da4888	la radio ha rifiutato il firmware: è per un altro modello
+38a7f961	la radio non è entrata nel caricatore con il comando di BARA
 9d7a7a8f	dimensione del firmware non valida per questo caricatore
 c096e138	Controllo del modello da parte della radio…
 e870a79c	La radio ha accettato il modello indicato nel firmware
@@ -5697,6 +5717,85 @@ f582fdf6	Programmazione via Bluetooth
 a0ee96a9	Permette di leggere e scrivere la radio via Bluetooth (con l'app del costruttore).
 29632a8c	Con la programmazione Bluetooth attiva chiunque sia vicino può tentare di leggere o modificare la radio.
 6ea04692	programma BT-11_CPS del costruttore (finestra «Optional Features»)
+c0948633	APRS
+65b4c0ef	Acceso
+cc75630e	Argentina
+a32c5208	Nord America
+d8dcbe9b	Europa
+65e98669	Australia
+13c41a4f	Brasile
+b96f85f1	Altra
+eb704baf	Basso
+df0fe0ad	Medio
+6ef62469	Alto
+d42b8523	Solo per i pacchetti
+03874c2e	Collegamento con BARA App
+c30479e0	Cavo USB
+ff8bb0b5	Cavo USB e Bluetooth
+2131fdd4	Canali divisi in zone
+e251e9db	Ascolto su tre bande
+76808d79	Schermata di avvio
+ae5d35bb	Banda aerea
+a9d62fce	Stazioni ascoltate
+8c5b9131	Meteo
+a845580a	Spettro
+71d4e59e	Radio AM
+f207e362	Lingua della radio
+298c0ccc	Spagnolo
+7073808c	Giapponese
+6ea5fa0c	Italiano
+4d79a23b	Luminosità dello schermo
+7be3738d	Spegnimento dello schermo
+4ba7fb56	Mai
+af91da8c	5 min
+165b5ba1	Formato delle coordinate
+b0830643	Gradi e minuti (DDM)
+f39b69fa	Gradi decimali
+732779cf	Gradi, minuti e secondi (DMS)
+16f40fb5	Formato dell'ora
+3740377f	24 ore
+74147cb2	12 ore
+05541f9c	Fuso orario
+913e6355	Trasmissione in voce abilitata
+d6c3ead9	Limiti di trasmissione
+9af1fdc2	Gamme della radio di serie
+13b2e759	Bande radioamatoriali
+0d6b9744	Potenza in voce
+23314dab	Eliminazione della coda dello squelch
+c4b4b1ab	Coda del ponte (decimi di secondo)
+4796f2f5	Ritardo al rilascio (decimi di secondo)
+d9520f24	Roger beep
+4f6c976e	Tono di chiamata
+67485796	Ritardo del VOX (decimi di secondo)
+08975d81	Livello dello squelch
+6e9d9e95	Squelch in banda aerea
+8ac338e1	Guadagno automatico
+6fae2a69	Ricevitore HF: volume
+a4dffdfc	Ricevitore HF: squelch
+0d0a8eb8	CB: canale
+e2ee8601	CB: modulazione
+462ce88a	Secondo la regione
+bd5d621e	LSB
+98b09603	CB: squelch
+7d049a18	Scansione di tutti i canali
+b85a9c20	Ripresa della scansione
+8e7c8cde	Alla caduta della portante
+e46095f7	A tempo
+fb536dd3	Ferma sul segnale
+9f3b4b5b	PTT-ID
+751c12f4	Tutti e due
+37fd9e21	Toni in altoparlante
+9e66823d	ANI
+ee1d5930	Ascolto dei toni DTMF ricevuti
+d2eb9f35	Trasmissione dei pacchetti
+a3792308	Ripetitore digitale (digipeater)
+49e3793c	Suono alla ricezione di un pacchetto
+4ad6cf5c	Avviso sullo schermo a ogni decodifica
+ab61022b	Velocità dei pacchetti
+0b6be30e	1200 baud
+36076f42	9600 baud
+d2bde6e7	Identificativo DTMF della stazione
+2206661e	programma dell'autore del firmware (solo i fatti)
 e414d862	Tasti laterali
 45da89b4	Allarme di emergenza
 42594813	«B3S» (Setup 1125) e «B63S» (Setup 1124)
@@ -5704,7 +5803,6 @@ e414d862	Tasti laterali
 7ed9880d	Il programma del costruttore mostra i valori da 1 a 10 senza unità di misura.
 f095d260	Tempo (TO)
 e853e79b	Portante (CO)
-b85a9c20	Ripresa della scansione
 9ade48a0	Tasto laterale 1, pressione lunga
 41618fef	Tasto laterale 2, pressione lunga
 03cb7a08	Nel programma del costruttore «Guida vocale» e «Suono dei tasti» risultano scambiate fra la lettura e la scrittura: qui si segue la scrittura, come nelle altre radio della stessa famiglia. Se sulla radio l'effetto è scambiato, usa l'altra voce.
@@ -5730,7 +5828,6 @@ cb7a9877	Doppio ascolto
 88955ee3	Scostamento (offset)
 574739a2	Direzione dello scostamento
 4325e763	Modulazione in ricezione
-4f6c976e	Tono di chiamata
 35146ef6	Ripetitore (transfer)
 8fe19459	GPS acceso/spento
 eb26cac9	APRS acceso/spento
@@ -5780,10 +5877,6 @@ d7c16464	Tasto {0} (pressione lunga)
 dd6aedb9	programmi del costruttore BJ-9000_CPS / RT-950PRO_CPS v1.2.1 e successivi (finestra «Optional Features»)
 b3350823	programmi del costruttore BJ-9000_CPS / RT-950PRO_CPS fino a v1.2.0 (finestra «Optional Features»)
 0193ef47	sorgenti di deltafw e tabella di F4HWN 4.x (solo le voci uguali)
-05541f9c	Fuso orario
-16f40fb5	Formato dell'ora
-3740377f	24 ore
-74147cb2	12 ore
 36796b8a	Ora dal GPS
 8fd1ffb6	Unità di misura
 74b6208a	Metriche
@@ -5799,11 +5892,6 @@ ec266ec8	Watch
 16579552	Night red
 5fefb2ba	Cyberpunk
 2ecca61d	Colour
-165b5ba1	Formato delle coordinate
-f39b69fa	Gradi decimali
-b0830643	Gradi e minuti (DDM)
-732779cf	Gradi, minuti e secondi (DMS)
-65b4c0ef	Acceso
 458196f1	Automatico
 45755236	Risparmio automatico sotto il livello della batteria
 8feb0d53	Luce della tastiera
@@ -5815,9 +5903,6 @@ a88f7fb6	Ricezione, trasmissione e battito
 424715d4	Toni DTMF in altoparlante
 f7290df5	Tono di arrivo a destinazione
 44207a06	Livello dei toni
-eb704baf	Basso
-6ef62469	Alto
-23314dab	Eliminazione della coda dello squelch
 f24857fa	In ricezione
 bbaf7e49	In trasmissione
 39445dd8	Tutte e due
@@ -5831,7 +5916,6 @@ e2047813	Tipo di coda
 5671d945	Ogni 10 minuti
 9b26a675	Al rilascio del PTT
 000225b8	Toni di avviso
-4d79a23b	Luminosità dello schermo
 29eafa07	Luminosità con il tema «Night red»
 114d998e	Schermo acceso in trasmissione
 7d605751	Lo schermo si riaccende con
@@ -5839,17 +5923,14 @@ e2047813	Tipo di coda
 87a09167	I tasti e la ricezione
 cbe0fd45	I tasti, la ricezione e la trasmissione
 e70d2790	Durata della pausa dell'ascolto doppio
-af91da8c	5 min
 e53b1f3c	Blocco su canale occupato predefinito
 93ecee58	S-meter in dBm
 a025172d	Numero
-76808d79	Schermata di avvio
 7108d2dc	Scheda del proprietario
 8524f1d4	Avvisi meteo SAME (solo Stati Uniti e Canada)
 6ac74c1d	Ripetitore a bande incrociate: potenza
 090fa2fd	Ripetitore a bande incrociate: altoparlante acceso
 4e205616	Ricevitore HF: modo
-bd5d621e	LSB
 de8042b9	Ricevitore HF: guadagno
 b7acac58	Ricevitore HF: preamplificatore (LNA)
 14fd8843	Analizzatore di banda: numero di barre
@@ -5857,8 +5938,6 @@ b7acac58	Ricevitore HF: preamplificatore (LNA)
 e35687ed	Analizzatore di banda: modo
 defc04ba	Terminale via cavo a colori
 64e31752	Scrittura predittiva dei messaggi
-7be3738d	Spegnimento dello schermo
-4ba7fb56	Mai
 95cf3da0	10 min
 d0fb7335	Spegnimento automatico della radio
 e1cd9076	30 min
@@ -5867,8 +5946,6 @@ e1cd9076	30 min
 13fc59dc	La scansione ascolta anche la frequenza di ingresso dei ponti
 82ac9018	Riga sotto il logo all'avvio
 f4dfc0de	Testo
-8e7c8cde	Alla caduta della portante
-fb536dd3	Ferma sul segnale
 5e14eb46	Controllo del canale prioritario
 d14fca95	Durata dei toni DTMF
 47df442c	Ritardo prima del primo tono DTMF
@@ -5877,7 +5954,6 @@ d14fca95	Durata dei toni DTMF
 5c3a9209	La trasmissione
 1c40cbf5	Avviso di arrivo a destinazione entro
 fef3aca8	Decodifica dei cercapersone (POCSAG)
-4ad6cf5c	Avviso sullo schermo a ogni decodifica
 d813b85d	Volume del suono dei tasti
 3f1299e6	Spegnimento a tempo della radio FM
 f7ce4dcb	15 min
@@ -5888,7 +5964,6 @@ fa15a37e	120 min
 de9b6bcb	La scansione parte verso il basso
 6a11adca	La scansione fermata a mano resta sull'ultimo segnale
 4363c786	Volume del suono dei messaggi
-df0fe0ad	Medio
 ac0e88f0	Massimo
 5ebda3c1	APRS: la banda C parte silenziata
 3c2528ba	Decodifica dei toni DTMF ricevuti
@@ -5896,13 +5971,11 @@ e660ea11	«Local zone» (zona dei ponti vicini): canali entro
 bb93f404	Satelliti: elevazione minima dei passaggi
 3df1bd81	APRS: registra i pacchetti non decodificati
 6f402a74	Velocità dei cercapersone
-0b6be30e	1200 baud
 ecac78e9	2400 baud
 cd2b7f07	Scheda del proprietario: nome
 2d896fba	Scheda del proprietario: telefono
 96b679d3	Scheda del proprietario: e-mail
 d182133e	Testo sotto il logo all'avvio
-c0948633	APRS
 7ef05507	documentazione e deposito pubblico dell'autore di Ferrite (solo i fatti)
 1a640576	Posizione fissa, usata quando manca il GPS (locatore oppure latitudine, longitudine; vuoto = nessuna)
 2c56ad74	Nomi
@@ -6472,7 +6545,6 @@ f2d56fb5	Due bande, doppio ascolto
 80eb0357	Due bande, ascolto singolo
 7197caaa	Banda principale
 aa5f8a34	Banda (A superiore, B inferiore) usata per trasmettere e mostrata come principale.
-08975d81	Livello dello squelch
 15feaed1	Soglia del segnale sotto la quale l'audio resta muto. 0 = squelch aperto (si sente sempre il fruscio), 9 = solo segnali molto forti. Valori tipici 2-4.
 242655f3	0 (aperto)
 efd3efcf	Eliminazione della coda (STE)
@@ -6619,7 +6691,6 @@ eec3807c	Animazione all'accensione
 252c2913	Mostra l'animazione all'accensione.
 86e06e78	Modo di scansione
 1c4f321c	Quando la scansione riprende: dopo un tempo, alla fine del segnale (portante) o si ferma (ricerca).
-e46095f7	A tempo
 11fab337	A portante
 29db218e	Si ferma
 eefff3e4	Ritardo di fine ripetitore
@@ -6630,7 +6701,6 @@ da740268	Eliminazione della coda del ponte (STE)
 2a585c78	descrizione della memoria di dmrconfig e qdmr (impostazioni generali della famiglia TYT MD-UV380)
 daf6364d	Prima riga del messaggio mostrato all'accensione (10 caratteri).
 7730bf65	Seconda riga del messaggio mostrato all'accensione (10 caratteri).
-298c0ccc	Spagnolo
 040009f9	Tasto laterale 2 (PF2)
 120ed745	Chiamata
 d0e2b5a6	programma del costruttore {0}
@@ -6871,7 +6941,6 @@ f552ed5e	La spia della radio pulsa lentamente mentre la radio è accesa e in att
 a2b85cca	Abilita o disabilita la radio FM (ascolto delle stazioni di radiodiffusione).
 fd9e406e	Scansione e modo di lavoro
 221815ab	Funzione del tasto, con i nomi del programma del costruttore.
-8c5b9131	Meteo
 a92a7d97	0,5 kHz
 7fd014ec	8,33 kHz
 66752345	VFO e canali
@@ -6881,7 +6950,6 @@ bdef6388	Türkçe
 4d9184f0	Русский
 f41f19e3	Deutsch
 38008831	Español
-6ea5fa0c	Italiano
 d03483b3	Français
 63875fb8	Azzurro
 76eb05bf	Ciano
@@ -7148,6 +7216,7 @@ d1f9e8ef	nuova versione
 37ed5e1e	Freenet
 1bead84b	firmware nicFW880
 53826d51	firmware M7OCM
+355f6b20	firmware BARA
 4379130b	firmware Ferrite
 b3e40b75	firmware Hiram
 ab73dbd5	firmware nicFW950

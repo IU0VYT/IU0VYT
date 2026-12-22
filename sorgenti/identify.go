@@ -1755,6 +1755,26 @@ func (a *App) identRun(ctx context.Context, j *cableJob, req *identReq, plan []i
 		}
 		_ = sleepCtx(ctx, identPause)
 	}
+	// 4.75: la scheda di serie della RT-950 Pro ha avuto risposta ma non ha letto
+	// la radio: può essere BARA, che risponde allo stesso saluto ma dà solo i
+	// canali. Il tentativo di BARA (in coda al giro) diventa il prossimo; alle
+	// altre radio non viene mandato niente di nuovo
+	baraMoved := false
+	baraNext := func(i int) {
+		if baraMoved {
+			return
+		}
+		baraMoved = true
+		for k := i + 1; k < len(plan); k++ {
+			if len(plan[k].kinds) > 0 && plan[k].kinds[0].ID == baraID {
+				bp := plan[k]
+				copy(plan[i+2:k+1], plan[i+1:k])
+				plan[i+1] = bp
+				identDiag.add(probeKey(req.Port), "  la scheda di serie della RT-950 Pro ha avuto risposta senza leggere: il tentativo di BARA passa per primo")
+				return
+			}
+		}
+	}
 	for i := 0; i < len(plan); i++ {
 		if !ferMoved && ferHint.Load() {
 			ferMoved = true
@@ -1978,6 +1998,9 @@ func (a *App) identRun(ctx context.Context, j *cableJob, req *identReq, plan []i
 				}
 				if err != nil {
 					answer(m.Name, err)
+					if m.ID == "bj-9000" || m.ID == "bj-9000-960" {
+						baraNext(i)
+					}
 					if j.Auto && p.known && st != nil && st.radioSure() {
 						j.knownFail.Store(true) // vedi cableJob.knownFail
 					}

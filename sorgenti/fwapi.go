@@ -844,7 +844,11 @@ func (a *App) runFirmwareKDH2(ctx context.Context, j *cableJob, req *fwStartReq,
 	case "kdh9g":
 		sent, err = kdh9gUpdate(ctx, req.Port, img.Raw, manual, j.prog, logf, fwStarted(j, &started))
 	case "bj9000":
-		sent, err = kdh2Update(ctx, req.Port, img.Raw, bj9000Proto, manual, j.prog, logf, fwStarted(j, &started))
+		proto := bj9000Proto
+		if req.Card == "bara" {
+			proto = bj9000BaraProto // 4.75: dalla radio accesa con BARA si entra nel caricatore con il comando «boot»
+		}
+		sent, err = kdh2Update(ctx, req.Port, img.Raw, proto, manual, j.prog, logf, fwStarted(j, &started))
 	case "btu":
 		o := btuOpts
 		o.Manual = manual

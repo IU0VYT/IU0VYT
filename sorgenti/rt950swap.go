@@ -8,6 +8,7 @@
 package main
 
 import (
+	"bytes"
 	"errors"
 	"fmt"
 )
@@ -40,6 +41,22 @@ import (
 // allo stato da cui l'installazione di un firmware di quella famiglia è nota.
 func rt950FerLike(s string) bool { return s == "ferrite" || s == "hiram" }
 
+// 4.75: BARA (KG5ZZB) segue le regole di nicFW950: si carica e si toglie con il
+// solo caricatore di fabbrica, usa i canali nella memoria di serie e non tocca
+// la taratura. Verso e da Ferrite / Hiram valgono le regole di quei due.
+// rt950BaraMarks: testi in chiaro nel firmware di BARA (byte, non testi
+// dell'interfaccia)
+var rt950BaraMarks = [][]byte{[]byte("rf.jeyp.net"), []byte(" brand=")}
+
+func rt950IsBara(raw []byte) bool {
+	for _, m := range rt950BaraMarks {
+		if !bytes.Contains(raw, m) {
+			return false
+		}
+	}
+	return true
+}
+
 // rt950HiramMark: il nome con cui Hiram si presenta, scritto in chiaro nel suo
 // firmware (byte, non un testo dell'interfaccia)
 var rt950HiramMark = []byte{'H', 'i', 'r', 'a', 'm', ' ', '(', 'u', 'n', 'o', 'f', 'f', 'i', 'c', 'i', 'a', 'l', ')'}
@@ -49,7 +66,7 @@ var rt950HiramMark = []byte{'H', 'i', 'r', 'a', 'm', ' ', '(', 'u', 'n', 'o', 'f
 // sperimentali ammesse, cp = stato della copia intera controllata dal programma
 // (nil = nessuna). nil = si può caricare.
 func rt950SwapCheck(card, file string, exp bool, cp *rt950CopyInfo) error {
-	known := func(s string) bool { return s == "orig" || s == "nicfw" || rt950FerLike(s) }
+	known := func(s string) bool { return s == "orig" || s == "nicfw" || s == "bara" || rt950FerLike(s) }
 	if !known(card) || !known(file) || card == file {
 		return nil // aggiornamento dello stesso firmware, firmware di servizio, file non riconosciuto, altre finestre
 	}

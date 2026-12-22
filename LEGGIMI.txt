@@ -1,11 +1,22 @@
 IU0VYT FLASH - CANALI, PONTI E FIRMWARE DELLE RADIO RICETRASMITTENTI
 ====================================================================
-Versione 4.74.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
+Versione 4.75.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
 Autore: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sito web: https://iu0vyt.github.io/IU0VYT/
 Codice sorgente e rilasci: https://github.com/IU0VYT/IU0VYT
 Licenza: GNU General Public License versione 3 o successiva (software libero, SENZA
 ALCUNA GARANZIA): vedi LICENSE.txt e AUTORI_E_LICENZE.txt.
+Novità della 4.75.0:
+- Radtel RT-950 Pro con il firmware BARA: scheda nuova «RT-950 Pro (firmware
+  BARA)»: canali da 1 a 960, impostazioni (compresi i nomi delle zone),
+  riconoscimento automatico con «Identifica» e firmware; BARA si aggiorna
+  con il suo file .btf e si scambia con il firmware originale, nicFW950,
+  Ferrite e Hiram con le stesse regole delle altre schede; dalla radio
+  accesa con BARA il programma la porta da solo nel caricatore
+- Archivio ponti: il pannello laterale di modifica si chiude con il tasto
+  nuovo «✕ Chiudi il pannello», sempre in vista in fondo al pannello, oppure
+  con il tasto Esc; si riapre con un clic su un ponte della lista
+- Galleria: 829 modelli di 64 marche (779 con canali, 694 con impostazioni).
 Novità della 4.74.0:
 - Bajeton BJ-8300, firmware: corretto l'aggiornamento che nella 4.73.0 non
   partiva («la radio non si è presentata in modalità aggiornamento»): con la

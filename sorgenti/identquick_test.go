@@ -200,6 +200,7 @@ func TestIdentQuickFamilies(t *testing.T) {
 		"kwlFam": true, "uvk5Fam": true, "uvk5xFam": true, "uvkxFam": true, "rt900Fam": true, "jc8810Fam": true,
 		"dondjiFam": true, // 4.70: come le altre UV-K5 (saluto con la versione del firmware)
 		"tempraFam": true, // 4.73: ingresso, controllo del firmware, uscita (come rt900Fam)
+		"baraFam":   true, // 4.75: la console di testo risponde «brand=BARA»
 	}
 	got := map[string]bool{}
 	n := 0

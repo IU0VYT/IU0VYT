@@ -136,6 +136,8 @@ table.grid td.editing input, table.grid td.editing select {
 }
 .side.open { display: block; }
 .side h3 { margin: 0 0 8px; font-size: 14px; }
+/* 4.75: tasto di chiusura in fondo al pannello, sempre in vista anche quando il pannello scorre */
+.side .sideclose { position: sticky; bottom: -12px; margin: 14px -12px -12px; padding: 10px 12px; border-top: 1px solid var(--line); background: #fbfcfe; text-align: right; }
 .form { display: grid; grid-template-columns: 110px 1fr; gap: 6px 8px; align-items: center; }
 .form label { color: var(--muted); font-size: 12px; }
 .form input, .form select, .form textarea, .field {

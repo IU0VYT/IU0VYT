@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANAUX, RELAIS ET FIRMWARE DES RADIOS ÉMETTEURS-RÉCEPTEURS
 =========================================================================
-Version 4.74.0 - un seul fichier exécutable, aucune installation, interface en 13
+Version 4.75.0 - un seul fichier exécutable, aucune installation, interface en 13
 langues.
 Auteur : Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Site web : https://iu0vyt.github.io/IU0VYT/
@@ -10,6 +10,18 @@ AUCUNE GARANTIE) : voir LICENSE.txt et AUTEURS_ET_LICENCES.txt.
 Ceci est la traduction française de LEGGIMI.txt (l'original italien est le texte de
 référence). Les nouveautés des versions précédentes se trouvent dans le CHANGELOG.txt
 italien du dossier principal (CHANGELOG.txt ici contient l'entrée 4.13 traduite).
+Nouveautés de la 4.75.0 :
+- Radtel RT-950 Pro avec le firmware BARA : nouvel onglet « RT-950 Pro
+  (firmware BARA) » : canaux de 1 à 960, réglages (noms des zones compris),
+  reconnaissance automatique avec « Identifier » et firmware ; BARA se met à
+  jour avec son fichier .btf et s'échange avec le firmware d'origine,
+  nicFW950, Ferrite et Hiram selon les mêmes règles que les autres onglets ;
+  depuis la radio allumée avec BARA le programme la fait entrer seul dans le
+  chargeur
+- Archive des relais : le panneau latéral de modification se ferme avec le
+  nouveau bouton « ✕ Fermer le panneau », toujours visible en bas du panneau,
+  ou avec la touche Échap ; il se rouvre d'un clic sur un relais de la liste
+- Galerie : 829 modèles de 64 marques (779 avec canaux, 694 avec réglages).
 Nouveautés de la 4.74.0 :
 - Bajeton BJ-8300, firmware : correction de la mise à jour qui ne démarrait
   pas dans la 4.73.0 (« la radio ne s'est pas présentée en mode mise à jour »)

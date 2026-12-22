@@ -1,6 +1,6 @@
 IU0VYT FLASH - KANÄLE, RELAIS UND FIRMWARE VON FUNKGERÄTEN
 ==========================================================
-Version 4.74.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
+Version 4.75.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
 Sprachen.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
@@ -11,6 +11,19 @@ Dies ist die deutsche Übersetzung von LEGGIMI.txt (das italienische Original is
 maßgebliche Text). Die Neuerungen früherer Versionen stehen im italienischen
 CHANGELOG.txt im Hauptordner (CHANGELOG.txt hier enthält den übersetzten Eintrag
 4.13).
+Neu in 4.75.0:
+- Radtel RT-950 Pro mit der Firmware BARA: neue Registerkarte «RT-950 Pro
+  (Firmware BARA)»: Kanäle 1 bis 960, Einstellungen (einschließlich der
+  Zonennamen), automatische Erkennung mit «Identifizieren» und Firmware; BARA
+  wird mit ihrer .btf-Datei aktualisiert und nach denselben Regeln wie bei den
+  anderen Registerkarten gegen die Original-Firmware, nicFW950, Ferrite und
+  Hiram getauscht; vom eingeschalteten Gerät mit BARA bringt das Programm es
+  selbst in den Bootloader
+- Relaisarchiv: das seitliche Bearbeitungsfeld wird mit der neuen Schaltfläche
+  «✕ Feld schließen», die unten im Feld immer sichtbar ist, oder mit der
+  Esc-Taste geschlossen; es öffnet sich wieder mit einem Klick auf ein Relais
+  der Liste
+- Galerie: 829 Modelle von 64 Marken (779 mit Kanälen, 694 mit Einstellungen).
 Neu in 4.74.0:
 - Bajeton BJ-8300, Firmware: das Update, das in 4.73.0 nicht startete («das
   Funkgerät hat sich nicht im Aktualisierungsmodus gemeldet»), ist korrigiert:

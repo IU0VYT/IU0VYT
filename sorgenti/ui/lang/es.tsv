@@ -7178,3 +7178,72 @@ d18911e4	Bajeton BJ-8300: firmware TEMPRA {0}
 e581e449	Radio ya en modo de actualización, puesta a mano: no se puede identificar, confirmada por el usuario como {0}
 32da084e	la radio no respondió a la orden de inicio de la actualización: no se ha enviado ningún dato y el firmware de la radio no ha cambiado. Comprueba que la radio esté en modo de actualización (apagada y encendida de nuevo manteniendo pulsadas las dos teclas PTT laterales), el cable y el puerto, y reinténtalo ({0})
 13306a6f	actualización interrumpida ({0} enviados): la radio podría no arrancar. Apágala, vuelve a encenderla manteniendo pulsadas las dos teclas PTT laterales y repite la actualización ({1})
+26d81e75	Cierra este panel. Se vuelve a abrir con un clic en un repetidor de la lista (tecla Esc: cierra)
+3cff7494	✕ Cerrar el panel
+5fd31509	el archivo .btf de BARA publicado por su autor (por ejemplo rt950-bara-2.2.7-en.btf)
+ef9c91b8	BARA arranca en inglés. Los textos de los otros idiomas están en un archivo aparte que, por ahora, solo se carga con el programa BARA App del autor.
+93a1b510	Firmware BARA, escrito por su autor (KG5ZZB): no es el firmware de Radtel, ni nicFW950, ni Ferrite. El programa lee y escribe los canales y los ajustes; desde esta pestaña, con «⬆ Actualizar el firmware…», se actualiza BARA con el archivo .btf del autor o se sustituye por otro firmware. No probado en una radio real.
+bbf90d18	Enciende la radio con el cable conectado. Esta pestaña solo vale para la RT-950 Pro con el firmware no original BARA (desde la versión 2.2). Canales del 1 al 960, en las zonas de 99 de BARA: zona 1 = canales 1-99, zona 2 = 100-198 y así sucesivamente; los canales 961 a 990 no pasan por el cable y quedan como están en la radio. Un canal transmite solo si su frecuencia de transmisión está en los rangos de la radio de serie (18-64, 137-175, 200-275 y 350-550 MHz) y no está en AM: los demás quedan de solo escucha. Los nombres de las zonas están entre los ajustes. No probado en una radio real: primero solo la lectura.
+23396fed	la radio no tiene el firmware BARA
+04b9da38	la radio está en la consola de rescate de BARA (los últimos arranques no terminaron): apágala y enciéndela de nuevo, o vuelve a cargar el firmware
+c622e490	los ajustes del archivo son de otra versión de BARA distinta de la de la radio: lee de nuevo la radio y rehaz los cambios. No se ha escrito ningún dato
+0ef1f3eb	la comprobación de los ajustes leídos no coincide: lee de nuevo la radio
+43842739	Esta versión de BARA no da los ajustes por el cable: solo se han leído los canales.
+24b05133	Los ajustes de esta versión de BARA están dispuestos de una forma que el programa no conoce: solo se han leído los canales.
+c34439d8	la radio ha rechazado los ajustes: comprueba los valores y lee de nuevo la radio. Los canales se han escrito
+89ff2a90	los ajustes releídos de la radio son distintos de los escritos: desconecta el cable, vuelve a conectarlo y lee de nuevo la radio
+38a7f961	la radio no ha entrado en el cargador con el comando de BARA
+cc75630e	Argentina
+a32c5208	Norteamérica
+d8dcbe9b	Europa
+65e98669	Australia
+13c41a4f	Brasil
+b96f85f1	Otra
+d42b8523	Solo para los paquetes
+03874c2e	Conexión con BARA App
+c30479e0	Cable USB
+ff8bb0b5	Cable USB y Bluetooth
+2131fdd4	Canales divididos en zonas
+e251e9db	Escucha en tres bandas
+ae5d35bb	Banda aérea
+a9d62fce	Estaciones escuchadas
+a845580a	Espectro
+71d4e59e	Radio AM
+f207e362	Idioma de la radio
+7073808c	Japonés
+913e6355	Transmisión de voz habilitada
+d6c3ead9	Límites de transmisión
+9af1fdc2	Rangos de la radio de serie
+13b2e759	Bandas de radioaficionados
+0d6b9744	Potencia en voz
+c4b4b1ab	Cola del repetidor (décimas de segundo)
+4796f2f5	Retardo al soltar (décimas de segundo)
+67485796	Retardo del VOX (décimas de segundo)
+6e9d9e95	Squelch en banda aérea
+8ac338e1	Ganancia automática
+6fae2a69	Receptor HF: volumen
+a4dffdfc	Receptor HF: squelch
+0d0a8eb8	CB: canal
+e2ee8601	CB: modulación
+462ce88a	Según la región
+98b09603	CB: squelch
+7d049a18	Exploración de todos los canales
+751c12f4	Los dos
+37fd9e21	Tonos en el altavoz
+ee1d5930	Escucha de los tonos DTMF recibidos
+d2eb9f35	Transmisión de paquetes
+a3792308	Repetidor digital (digipeater)
+49e3793c	Sonido al recibir un paquete
+ab61022b	Velocidad de los paquetes
+d2bde6e7	Identificador DTMF de la estación
+2206661e	programa del autor del firmware (solo los hechos)
+96f51c05	RT-950 Pro (firmware BARA)
+4b1d9133	Radtel RT-950 Pro (firmware BARA)
+355f6b20	firmware BARA
+bc17500c	Firmware BARA (KG5ZZB)
+496fa0e1	BARA
+fe933179	RT-950 Pro BARA
+d9520f24	Roger beep
+9f3b4b5b	PTT-ID
+9e66823d	ANI
+36076f42	9600 baud

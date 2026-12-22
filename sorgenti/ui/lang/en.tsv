@@ -7178,3 +7178,72 @@ d18911e4	Bajeton BJ-8300: firmware TEMPRA {0}
 e581e449	Radio already in update mode, set by hand: it cannot be identified, confirmed by the user as {0}
 32da084e	the radio did not answer the update start command: no data has been sent and the radio's firmware has not changed. Check that the radio is in update mode (switched off and on again while holding down both side PTT keys), the cable and the port, then try again ({0})
 13306a6f	update interrupted ({0} sent): the radio may not start. Switch it off, switch it on again while holding down both side PTT keys and repeat the update ({1})
+26d81e75	Closes this panel. It opens again with a click on a repeater in the list (Esc key: closes)
+3cff7494	✕ Close the panel
+5fd31509	the BARA .btf file published by its author (for example rt950-bara-2.2.7-en.btf)
+ef9c91b8	BARA starts in English. The texts of the other languages are in a separate file which, for now, can only be loaded with the author's BARA App program.
+93a1b510	BARA firmware, written by its author (KG5ZZB): it is not Radtel's firmware, nor nicFW950, nor Ferrite. The program reads and writes channels and settings; from this tab, with «⬆ Update firmware…», you update BARA with the author's .btf file or replace it with another firmware. Not tested on a real radio.
+bbf90d18	Switch the radio on with the cable connected. This tab is only for the RT-950 Pro with the non-original BARA firmware (version 2.2 or later). Channels 1 to 960, in BARA's zones of 99: zone 1 = channels 1-99, zone 2 = 100-198 and so on; channels 961 to 990 do not pass through the cable and stay as they are in the radio. A channel transmits only if its transmit frequency is within the stock radio's ranges (18-64, 137-175, 200-275 and 350-550 MHz) and it is not AM: the others stay receive-only. Zone names are among the settings. Not tested on a real radio: start with reading only.
+23396fed	the radio does not have the BARA firmware
+04b9da38	the radio is in BARA's rescue console (the last boots did not finish): switch it off and on again, or reload the firmware
+c622e490	the settings in the file are from a different BARA version than the radio's: read the radio again and redo the changes. No data was written
+0ef1f3eb	the check of the settings read does not match: read the radio again
+43842739	This BARA version does not give the settings over the cable: only the channels were read.
+24b05133	The settings of this BARA version are laid out in a way the program does not know: only the channels were read.
+c34439d8	the radio refused the settings: check the values and read the radio again. The channels were written
+89ff2a90	the settings read back from the radio differ from those written: unplug the cable, plug it in again and read the radio again
+38a7f961	the radio did not enter the bootloader with BARA's command
+cc75630e	Argentina
+a32c5208	North America
+d8dcbe9b	Europe
+65e98669	Australia
+13c41a4f	Brazil
+b96f85f1	Other
+d42b8523	Packets only
+03874c2e	Connection to BARA App
+c30479e0	USB cable
+ff8bb0b5	USB cable and Bluetooth
+2131fdd4	Channels divided into zones
+e251e9db	Three-band watch
+ae5d35bb	Airband
+a9d62fce	Stations heard
+a845580a	Spectrum
+71d4e59e	AM radio
+f207e362	Radio language
+7073808c	Japanese
+913e6355	Voice transmit enabled
+d6c3ead9	Transmit limits
+9af1fdc2	Stock radio ranges
+13b2e759	Amateur bands
+0d6b9744	Voice power
+c4b4b1ab	Repeater tail (tenths of a second)
+4796f2f5	Release delay (tenths of a second)
+67485796	VOX delay (tenths of a second)
+6e9d9e95	Airband squelch
+8ac338e1	Automatic gain
+6fae2a69	HF receiver: volume
+a4dffdfc	HF receiver: squelch
+0d0a8eb8	CB: channel
+e2ee8601	CB: modulation
+462ce88a	By region
+98b09603	CB: squelch
+7d049a18	Scan all channels
+751c12f4	Both
+37fd9e21	Tones in the speaker
+ee1d5930	Listen to received DTMF tones
+d2eb9f35	Packet transmit
+a3792308	Digital repeater (digipeater)
+49e3793c	Sound when a packet is received
+ab61022b	Packet speed
+d2bde6e7	Station DTMF ID
+2206661e	the firmware author's program (facts only)
+96f51c05	RT-950 Pro (BARA firmware)
+4b1d9133	Radtel RT-950 Pro (BARA firmware)
+355f6b20	BARA firmware
+bc17500c	Firmware BARA (KG5ZZB)
+496fa0e1	BARA
+fe933179	RT-950 Pro BARA
+d9520f24	Roger beep
+9f3b4b5b	PTT-ID
+9e66823d	ANI
+36076f42	9600 baud

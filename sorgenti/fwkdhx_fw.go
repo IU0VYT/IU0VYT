@@ -262,7 +262,7 @@ func analyzeBJ9000(name, origin string, raw []byte) *fwImage {
 		info.Target, info.Confirm = "Bajeton BJ-9000 / Radtel RT-950 Pro", "BJ9000"
 		// 4.58: anche le due schede della RT-950 Pro con un firmware non originale
 		// (la radio e il caricatore sono gli stessi)
-		info.Models = []string{"bj-9000", "bj-9000-960", "rtl-rt950pro-nicfw", "rtl-rt950pro-ferrite", hiramID}
+		info.Models = []string{"bj-9000", "bj-9000-960", "rtl-rt950pro-nicfw", "rtl-rt950pro-ferrite", hiramID, baraID}
 		if !strings.Contains(up, "9000") && !strings.Contains(up, "950") {
 			add("warn", "Il nome del file non indica la BJ-9000 né la RT-950 Pro: verifica che sia il firmware giusto")
 			info.Warnings = true
@@ -287,6 +287,11 @@ func analyzeBJ9000(name, origin string, raw []byte) *fwImage {
 		// che il firmware porta scritto in chiaro
 		if bytes.Contains(raw, rt950HiramMark) {
 			info.Flavor = "hiram"
+		}
+		// 4.75: BARA (KG5ZZB) si riconosce da due testi che il firmware porta in
+		// chiaro: il nome del sito dell'autore e la riga del comando «info»
+		if rt950IsBara(raw) {
+			info.Flavor = "bara"
 		}
 	}
 	info.Valid = true
@@ -313,6 +318,8 @@ func rt950Flavor(known, name string) string {
 	switch {
 	case strings.Contains(n, "HIRAM"):
 		return "hiram"
+	case strings.Contains(n, "BARA"):
+		return "bara"
 	case strings.Contains(n, "FERRITE"):
 		return "ferrite"
 	case strings.Contains(n, "BACKUPRESTORE"), strings.Contains(n, "RECOVERY"), strings.Contains(n, "DIAGNOSTIC"):

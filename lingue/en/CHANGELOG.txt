@@ -7,6 +7,19 @@ history of the earlier versions (1.0 - 4.12) is in the Italian original,
 CHANGELOG.txt, in the main folder of the package; the main news of each version is
 also summarized in GUIDE.txt.
 
+4.75.0 (22/12/2026)
+-------------------
+- Radtel RT-950 Pro with the BARA firmware: new tab «RT-950 Pro (firmware
+  BARA)»: channels 1 to 960, settings (including zone names), automatic
+  recognition with «Identify» and firmware; BARA is updated with its .btf file
+  and swapped with the original firmware, nicFW950, Ferrite and Hiram under the
+  same rules as the other tabs; from a radio running BARA the program takes it
+  into the bootloader by itself
+- Repeater archive: the side editing panel is closed with the new «✕ Close the
+  panel» button, always visible at the bottom of the panel, or with the Esc key;
+  it opens again with a click on a repeater in the list
+- Gallery: 829 models of 64 brands (779 with channels, 694 with settings).
+
 4.74.0 (22/12/2026)
 -------------------
 - Bajeton BJ-8300, firmware: fixed the update that did not start in 4.73.0 («the

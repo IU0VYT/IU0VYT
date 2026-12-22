@@ -7178,3 +7178,72 @@ d18911e4	Bajeton BJ-8300: firmware TEMPRA {0}
 e581e449	Funkgerät bereits im Aktualisierungsmodus, von Hand versetzt: Es kann nicht identifiziert werden, vom Benutzer als {0} bestätigt
 32da084e	das Funkgerät hat auf den Startbefehl des Updates nicht geantwortet: Es wurden keine Daten gesendet und die Firmware des Funkgeräts ist unverändert. Prüfe, ob das Funkgerät im Aktualisierungsmodus ist (aus- und mit gedrückten beiden seitlichen PTT-Tasten wieder eingeschaltet), das Kabel und den Anschluss und versuche es erneut ({0})
 13306a6f	Update unterbrochen ({0} gesendet): Das Funkgerät startet möglicherweise nicht. Ausschalten, mit gedrückten beiden seitlichen PTT-Tasten wieder einschalten und das Update wiederholen ({1})
+26d81e75	Schließt dieses Feld. Es öffnet sich wieder mit einem Klick auf ein Relais der Liste (Esc-Taste: schließt)
+3cff7494	✕ Feld schließen
+5fd31509	die vom Autor veröffentlichte .btf-Datei von BARA (zum Beispiel rt950-bara-2.2.7-en.btf)
+ef9c91b8	BARA startet auf Englisch. Die Texte der anderen Sprachen stehen in einer eigenen Datei, die sich vorerst nur mit dem Programm BARA App des Autors laden lässt.
+93a1b510	Firmware BARA, von ihrem Autor (KG5ZZB) geschrieben: Sie ist weder die Firmware von Radtel noch nicFW950 noch Ferrite. Das Programm liest und schreibt Kanäle und Einstellungen; auf dieser Registerkarte wird BARA mit «⬆ Firmware aktualisieren…» mit der .btf-Datei des Autors aktualisiert oder durch eine andere Firmware ersetzt. Nicht an einem echten Funkgerät getestet.
+bbf90d18	Schalten Sie das Funkgerät mit angeschlossenem Kabel ein. Diese Registerkarte gilt nur für das RT-950 Pro mit der nicht originalen Firmware BARA (ab Version 2.2). Kanäle 1 bis 960 in den 99er-Zonen von BARA: Zone 1 = Kanäle 1-99, Zone 2 = 100-198 und so weiter; die Kanäle 961 bis 990 gehen nicht über das Kabel und bleiben wie im Gerät. Ein Kanal sendet nur, wenn seine Sendefrequenz in den Bereichen des Seriengeräts liegt (18-64, 137-175, 200-275 und 350-550 MHz) und er nicht in AM ist: die anderen bleiben reine Empfangskanäle. Die Zonennamen stehen bei den Einstellungen. Nicht an einem echten Funkgerät getestet: zuerst nur lesen.
+23396fed	das Funkgerät hat nicht die Firmware BARA
+04b9da38	das Funkgerät ist in der Rettungskonsole von BARA (die letzten Starts sind nicht gelungen): aus- und wieder einschalten oder die Firmware neu laden
+c622e490	die Einstellungen der Datei stammen von einer anderen BARA-Version als der des Funkgeräts: das Funkgerät erneut lesen und die Änderungen wiederholen. Es wurden keine Daten geschrieben
+0ef1f3eb	die Prüfsumme der gelesenen Einstellungen stimmt nicht: das Funkgerät erneut lesen
+43842739	Diese BARA-Version gibt die Einstellungen nicht über das Kabel aus: es wurden nur die Kanäle gelesen.
+24b05133	Die Einstellungen dieser BARA-Version sind in einer Weise angeordnet, die das Programm nicht kennt: es wurden nur die Kanäle gelesen.
+c34439d8	das Funkgerät hat die Einstellungen abgelehnt: die Werte prüfen und das Funkgerät erneut lesen. Die Kanäle wurden geschrieben
+89ff2a90	die aus dem Funkgerät zurückgelesenen Einstellungen weichen von den geschriebenen ab: Kabel abziehen, wieder anstecken und das Funkgerät erneut lesen
+38a7f961	das Funkgerät ist mit dem BARA-Befehl nicht in den Bootloader gewechselt
+cc75630e	Argentinien
+a32c5208	Nordamerika
+d8dcbe9b	Europa
+65e98669	Australien
+13c41a4f	Brasilien
+b96f85f1	Andere
+d42b8523	Nur für Pakete
+03874c2e	Verbindung mit BARA App
+c30479e0	USB-Kabel
+ff8bb0b5	USB-Kabel und Bluetooth
+2131fdd4	Kanäle in Zonen aufgeteilt
+e251e9db	Überwachung von drei Bändern
+ae5d35bb	Flugfunkband
+a9d62fce	Gehörte Stationen
+a845580a	Spektrum
+71d4e59e	AM-Radio
+f207e362	Sprache des Funkgeräts
+7073808c	Japanisch
+913e6355	Sprachsenden aktiviert
+d6c3ead9	Sendegrenzen
+9af1fdc2	Bereiche des Seriengeräts
+13b2e759	Amateurfunkbänder
+0d6b9744	Leistung bei Sprache
+c4b4b1ab	Relais-Nachlauf (Zehntelsekunden)
+4796f2f5	Verzögerung beim Loslassen (Zehntelsekunden)
+67485796	VOX-Verzögerung (Zehntelsekunden)
+6e9d9e95	Squelch im Flugfunkband
+8ac338e1	Automatische Verstärkung
+6fae2a69	KW-Empfänger: Lautstärke
+a4dffdfc	KW-Empfänger: Squelch
+0d0a8eb8	CB: Kanal
+e2ee8601	CB: Modulation
+462ce88a	Je nach Region
+98b09603	CB: Squelch
+7d049a18	Suchlauf über alle Kanäle
+751c12f4	Beide
+37fd9e21	Töne im Lautsprecher
+ee1d5930	Empfangene DTMF-Töne mithören
+d2eb9f35	Paketsendung
+a3792308	Digitaler Umsetzer (Digipeater)
+49e3793c	Ton beim Empfang eines Pakets
+ab61022b	Paketgeschwindigkeit
+d2bde6e7	DTMF-Kennung der Station
+2206661e	Programm des Firmware-Autors (nur die Fakten)
+96f51c05	RT-950 Pro (Firmware BARA)
+4b1d9133	Radtel RT-950 Pro (Firmware BARA)
+355f6b20	Firmware BARA
+bc17500c	Firmware BARA (KG5ZZB)
+496fa0e1	BARA
+fe933179	RT-950 Pro BARA
+d9520f24	Roger beep
+9f3b4b5b	PTT-ID
+9e66823d	ANI
+36076f42	9600 baud
