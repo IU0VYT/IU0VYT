@@ -1,6 +1,6 @@
 IU0VYT FLASH - CHANNELS, REPEATERS AND FIRMWARE OF TRANSCEIVER RADIOS
 =====================================================================
-Version 4.73.0 - a single executable file, no installation, interface in 13 languages.
+Version 4.74.0 - a single executable file, no installation, interface in 13 languages.
 Author: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
 Source code and releases: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,13 @@ WARRANTY): see LICENSE.txt and AUTHORS_AND_LICENSES.txt.
 This is the English translation of LEGGIMI.txt (the Italian original is the reference
 text). The news of the earlier versions is in the Italian CHANGELOG.txt in the main
 folder (CHANGELOG.txt here contains the translated 4.13 entry).
+What's new in 4.74.0:
+- Bajeton BJ-8300, firmware: fixed the update that did not start in 4.73.0 («the
+  radio did not show up in update mode»): with the radio set to update mode by
+  hand (switched on while holding down both side PTT keys) the program now sends
+  it the start command, as the manufacturer's program does; this applies to
+  updating, installing TEMPRA and going back to the original firmware
+- Gallery: 828 models of 64 brands (778 with channels, 693 with settings).
 What's new in 4.73.0:
 - Bajeton BJ-8300 with TEMPRA, «Identify»: a radio with the TEMPRA firmware is now
   recognised automatically, at every cable speed (460800, 115200, 57600 baud), and

@@ -413,9 +413,11 @@ const Firmware = {
     const sel = $('[data-port]', el);
     // 4.73: la BJ-8300 entra in modalità aggiornamento solo a mano (accesa con i due tasti PTT laterali premuti),
     // con il firmware originale come con TEMPRA: il comando del programma del costruttore su questa radio non ha
-    // effetto (prove di Daniele sulla radio vera). Per lei resta solo l'attesa della radio già in aggiornamento
+    // effetto (prove di Daniele sulla radio vera). 4.74: messa a mano in aggiornamento la radio tace finché non riceve
+    // il comando di avvio (06): modalità «manual» = stessa sequenza di «Funziona normalmente», senza identificazione
+    // e senza copia. La sola attesa («recovery», 4.73) non inviava nulla e scadeva dopo 10 secondi
     const is8300 = () => kind() === 'anc' && (fw ? fw.confirm === 'BJ8300' : ['bj-8300', 'bj-8300-tempra'].includes(cardId));
-    const mode = () => is8300() ? 'recovery' : $('input[name=fwmode]:checked', el).value;
+    const mode = () => is8300() ? 'manual' : $('input[name=fwmode]:checked', el).value;
     const bfmode = () => $('input[name=bfmode]:checked', el).value;
     const btmode = () => $('input[name=btmode]:checked', el).value;
     if (radioKind && bfModels.some(b => b.id === radioKind)) $('[data-bfmodel]', el).value = radioKind;
@@ -434,7 +436,7 @@ const Firmware = {
       $('[data-btbackup]', el).dataset.n = ms.length;
     };
 
-    const needTyped = () => (kind() === 'anc' && (mode() === 'recovery' || $('[data-skip]', el).checked)) ||
+    const needTyped = () => (kind() === 'anc' && (mode() !== 'update' || $('[data-skip]', el).checked)) ||
       kind() === 'kdh9g' || kind() === 'btu' || kind() === 'tdh' || kind() === 'rt890' || kind() === 'dm1701' || kind() === 'sgl' || kind() === 'th8600' || (kind() === 'kdhx' && btmode() === 'manual') || !!(fw && fw.typed) || otherModel();
     // radio scelta nella finestra diversa da quelle a cui è destinato il file
     const otherModel = () => {
@@ -457,7 +459,7 @@ const Firmware = {
       $('[data-common]', el).style.display = k ? '' : 'none';
       setupBoot(k);
       $$('[data-panel]', el).forEach(p => p.style.display = p.dataset.panel === (isBoot(k) ? 'boot' : k) ? '' : 'none');
-      const rec = mode() === 'recovery';
+      const rec = mode() !== 'update';
       $('[data-upd]', el).style.display = rec ? 'none' : '';
       $('[data-rec]', el).style.display = rec && !is8300() ? '' : 'none';
       $('[data-rec83]', el).style.display = is8300() ? '' : 'none';
@@ -806,7 +808,7 @@ const Firmware = {
         req = Object.assign(base, { mode: 'update', baud: +$('[data-rhbaud]', el).value });
         how = 'La radio deve essere già in modalità aggiornamento.\n';
       } else {
-        const rec = mode() === 'recovery';
+        const rec = mode() !== 'update';
         req = Object.assign(base, { mode: mode(), baud: +$('[data-baud]', el).value, backup: !rec && $('[data-backup]', el).checked,
           skipIdentify: !rec && $('[data-skip]', el).checked, confirmText: $('[data-typed]', el).value });
         how = is8300() ? 'La radio deve essere già in modalità aggiornamento (spenta e riaccesa tenendo premuti insieme i due tasti PTT laterali).\n'

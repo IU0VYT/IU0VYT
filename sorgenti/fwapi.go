@@ -346,7 +346,7 @@ func (a *App) apiFwIdentify(r *http.Request) (interface{}, error) {
 
 type fwStartReq struct {
 	Port           string `json:"port"`
-	Mode           string `json:"mode"`  // anc: update | recovery; bf, kdhx, bj9000, kdh9g: auto | manual; rh5: update; k5: manual
+	Mode           string `json:"mode"`  // anc: update | recovery | manual; bf, kdhx, bj9000, kdh9g: auto | manual; rh5: update; k5: manual
 	Model          string `json:"model"` // bf: driver per la copia di sicurezza (es. bf-uv5rm)
 	Baud           int    `json:"baud"`
 	Backup         bool   `json:"backup"`
@@ -455,7 +455,9 @@ func fwCheckStart(req *fwStartReq, img *fwImage) error {
 		}
 		return nil
 	}
-	if req.Mode != "update" && req.Mode != "recovery" {
+	// 4.74 «manual»: radio messa a mano in modalità aggiornamento (BJ-8300: accesa con i due tasti PTT laterali
+	// premuti). In quello stato tace finché non riceve il comando di avvio: niente identificazione, niente copia
+	if req.Mode != "update" && req.Mode != "recovery" && req.Mode != "manual" {
 		return errors.New("modalità sconosciuta")
 	}
 	if req.Baud != 115200 && req.Baud != 57600 {
@@ -464,7 +466,7 @@ func fwCheckStart(req *fwStartReq, img *fwImage) error {
 	if !req.ConfirmModel {
 		return fmt.Errorf("conferma che la radio collegata è una %s", img.Info.Target)
 	}
-	if (req.Mode == "recovery" || req.SkipIdentify) && normModel(req.ConfirmText) != img.Info.Confirm {
+	if (req.Mode == "recovery" || req.Mode == "manual" || req.SkipIdentify) && normModel(req.ConfirmText) != img.Info.Confirm {
 		return fmt.Errorf("senza l'identificazione automatica della radio, scrivi %s nella casella di conferma", img.Info.Confirm)
 	}
 	return nil
@@ -542,7 +544,8 @@ func (a *App) runFirmware(ctx context.Context, j *cableJob, req *fwStartReq, img
 	}
 	res := map[string]interface{}{"firmware": img.Info.Name, "version": img.Info.Version}
 	j.logf("Firmware: %s (%s, SHA-256 %s…)", img.Info.Name, fmtBytes(img.Info.Size), img.Info.SHA256[:16])
-	if !recovery && !req.SkipIdentify {
+	manual := req.Mode == "manual"
+	if !recovery && !manual && !req.SkipIdentify {
 		j.set("Identificazione della radio", true)
 		var info btInfo
 		var err error
@@ -638,6 +641,8 @@ func (a *App) runFirmware(ctx context.Context, j *cableJob, req *fwStartReq, img
 			return nil, errCancelled
 		case <-time.After(1500 * time.Millisecond):
 		}
+	} else if manual {
+		j.logf("Radio già in modalità aggiornamento, messa a mano: non può essere identificata, confermata dall'utente come %s", img.Info.Target)
 	} else if recovery {
 		j.logf("Modalità di recupero: la radio non può essere identificata, confermata dall'utente come %s", img.Info.Target)
 	} else {
@@ -646,10 +651,10 @@ func (a *App) runFirmware(ctx context.Context, j *cableJob, req *fwStartReq, img
 	if err := ctx.Err(); err != nil {
 		return nil, errCancelled
 	}
-	j.set("Aggiornamento del firmware", recovery)
+	j.set("Aggiornamento del firmware", recovery || manual)
 	started := false
 	t0 := time.Now()
-	sent, err := ancUpdate(ctx, req.Port, img.Dec, ancOpts{Recovery: recovery, Baud: req.Baud}, j.prog,
+	sent, err := ancUpdate(ctx, req.Port, img.Dec, ancOpts{Recovery: recovery, Manual: manual, Baud: req.Baud}, j.prog,
 		func(s string) { j.logf("%s", s) },
 		func() {
 			started = true
@@ -666,12 +671,20 @@ func (a *App) runFirmware(ctx context.Context, j *cableJob, req *fwStartReq, img
 			if recovery {
 				return nil, fmt.Errorf("la radio non si è presentata in modalità aggiornamento entro il tempo previsto: nessun dato è stato inviato. Ripeti la procedura (%v)", err)
 			}
+			if manual {
+				return nil, fmt.Errorf("la radio non ha risposto al comando di avvio dell'aggiornamento: nessun dato è stato inviato e il firmware della radio non è cambiato. "+
+					"Controlla che la radio sia in modalità aggiornamento (spenta e riaccesa tenendo premuti insieme i due tasti PTT laterali), il cavo e la porta, poi riprova (%v)", err)
+			}
 			hint := ""
 			if !req.SkipIdentify {
 				hint = " Se la radio era stata identificata ma non entra in modalità aggiornamento, riprova dopo averla riaccesa spuntando «salta l'identificazione automatica»."
 			}
 			return nil, fmt.Errorf("la radio non ha risposto alla richiesta di aggiornamento: nessun dato è stato inviato e il firmware della radio non è cambiato. "+
 				"Spegni e riaccendi la radio e riprova; se non si avvia più, usa la modalità di recupero.%s (%v)", hint, err)
+		}
+		if manual {
+			return nil, fmt.Errorf("aggiornamento interrotto (%s inviati): la radio potrebbe non avviarsi. Spegnila, riaccendila tenendo premuti insieme i due tasti PTT laterali "+
+				"e ripeti l'aggiornamento (%v)", fmtBytes(int(sent)), err)
 		}
 		return nil, fmt.Errorf("aggiornamento interrotto (%s inviati): la radio potrebbe non avviarsi. Non scollegare nulla, spegni e riaccendi la radio e ripeti l'aggiornamento; "+
 			"se la radio non si avvia, ripetilo in modalità di recupero (%v)", fmtBytes(int(sent)), err)

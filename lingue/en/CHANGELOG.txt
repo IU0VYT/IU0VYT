@@ -7,6 +7,15 @@ history of the earlier versions (1.0 - 4.12) is in the Italian original,
 CHANGELOG.txt, in the main folder of the package; the main news of each version is
 also summarized in GUIDE.txt.
 
+4.74.0 (22/12/2026)
+-------------------
+- Bajeton BJ-8300, firmware: fixed the update that did not start in 4.73.0 («the
+  radio did not show up in update mode»): with the radio set to update mode by
+  hand (switched on while holding down both side PTT keys) the program now sends
+  it the start command, as the manufacturer's program does; this applies to
+  updating, installing TEMPRA and going back to the original firmware
+- Gallery: 828 models of 64 brands (778 with channels, 693 with settings).
+
 4.73.0 (22/12/2026)
 -------------------
 - Bajeton BJ-8300 with TEMPRA, «Identify»: a radio with the TEMPRA firmware is now

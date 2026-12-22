@@ -25,6 +25,11 @@ package main
 // Sequenza "Update" (radio accesa): porta a 9600 baud, 06 → 01;
 // [01,10000] e passaggio a 10000 baud → 01; [01,10000] → 01; [01,baud] e
 // passaggio a baud (115200 predefinita, o 57600); da qui la radio chiede i dati.
+// Bajeton BJ-8300 (prove di Daniele sulla radio vera, dicembre 2026; stesso fatto nel progetto TEMPRA di
+// tempraturbo): con la radio accesa normalmente il comando 06 non ha effetto; la radio entra in modalità
+// aggiornamento solo a mano (accesa con i due tasti PTT laterali premuti) e lì resta muta finché non riceve 06,
+// a cui risponde 01. Quindi per lei: radio messa a mano in aggiornamento + sequenza "Update" (ancOpts.Manual),
+// mai la sola attesa della sequenza di recupero (4.73: dieci secondi di ascolto e nessun pacchetto inviato).
 // Sequenza di recupero (pulsante "Click Here If Your Radio Can't Work"): porta a
 // 9600 baud senza inviare nulla; quando la radio si presenta con 01 si invia
 // [01,baud] e si passa a baud.
@@ -128,7 +133,8 @@ func le32(b []byte) int64 {
 }
 
 type ancOpts struct {
-	Recovery bool // radio già in modalità aggiornamento (non risponde normalmente)
+	Recovery bool // caricatore che si presenta da solo: si resta in ascolto senza inviare nulla
+	Manual   bool // 4.74: radio messa a mano in modalità aggiornamento; stessa sequenza di «Update», cambia solo il registro
 	Baud     int  // velocità del trasferimento: 115200 (predefinita) o 57600
 }
 
@@ -297,7 +303,11 @@ func ancUpdate(ctx context.Context, port string, fw []byte, o ancOpts, prog Prog
 		logf("In attesa che la radio si presenti in modalità aggiornamento…")
 		h.progress("In attesa della radio…")
 	} else {
-		logf("Richiesta alla radio di entrare in modalità aggiornamento…")
+		if o.Manual {
+			logf("Invio del comando di avvio alla radio in modalità aggiornamento…")
+		} else {
+			logf("Richiesta alla radio di entrare in modalità aggiornamento…")
+		}
 		h.progress("Collegamento con la radio…")
 		pkt = []byte{6}
 		if err := h.send(pkt); err != nil {

@@ -1,11 +1,19 @@
 IU0VYT FLASH - CANALI, PONTI E FIRMWARE DELLE RADIO RICETRASMITTENTI
 ====================================================================
-Versione 4.73.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
+Versione 4.74.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
 Autore: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sito web: https://iu0vyt.github.io/IU0VYT/
 Codice sorgente e rilasci: https://github.com/IU0VYT/IU0VYT
 Licenza: GNU General Public License versione 3 o successiva (software libero, SENZA
 ALCUNA GARANZIA): vedi LICENSE.txt e AUTORI_E_LICENZE.txt.
+Novità della 4.74.0:
+- Bajeton BJ-8300, firmware: corretto l'aggiornamento che nella 4.73.0 non
+  partiva («la radio non si è presentata in modalità aggiornamento»): con la
+  radio messa a mano in modalità aggiornamento (accesa tenendo premuti
+  insieme i due tasti PTT laterali) il programma ora le invia il comando di
+  avvio, come il programma del costruttore; vale per aggiornare, installare
+  TEMPRA e tornare al firmware originale
+- Galleria: 828 modelli di 64 marche (778 con canali, 693 con impostazioni).
 Novità della 4.73.0:
 - Bajeton BJ-8300 con TEMPRA, «Identifica»: la radio con il firmware TEMPRA
   ora viene riconosciuta da sola, a ogni velocità del cavo (460800, 115200,

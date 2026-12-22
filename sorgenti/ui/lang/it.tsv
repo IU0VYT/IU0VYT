@@ -1625,6 +1625,7 @@ f98b885e	Nessuna risposta valida: nuovo invio {0} di {1}
 b5fd6510	In attesa della radio… ({0} di {1})
 df50b20b	In attesa che la radio si presenti in modalità aggiornamento…
 60a4b283	In attesa della radio…
+8bb7fc54	Invio del comando di avvio alla radio in modalità aggiornamento…
 0d42faf3	Richiesta alla radio di entrare in modalità aggiornamento…
 d94a27f7	Collegamento con la radio…
 c0b00559	La radio è in modalità aggiornamento
@@ -4817,12 +4818,15 @@ db33b2e8	Identificazione della radio con il protocollo della BJ-7700…
 7fda54c4	la radio collegata a {0} non ha risposto come una {1} ({2}): aggiornamento NON avviato, la radio non è stata modificata. Controlla che la radio sia accesa, il cavo e la porta. Se la radio non si avvia più, usa la modalità di recupero. Dettaglio: {3}
 dd580bb1	Radio identificata: risponde con {0} (identificativo «{1}»)
 ebc99609	Radio identificata: risponde con {0} (identificativo «{1}»); modello confermato dall'utente: {2}
+e581e449	Radio già in modalità aggiornamento, messa a mano: non può essere identificata, confermata dall'utente come {0}
 c397a052	Modalità di recupero: la radio non può essere identificata, confermata dall'utente come {0}
 ae9de2b6	Identificazione automatica saltata: radio confermata dall'utente come {0}
 784d850c	Aggiornamento del firmware
 18fe24ab	la radio non si è presentata in modalità aggiornamento entro il tempo previsto: nessun dato è stato inviato. Ripeti la procedura ({0})
+32da084e	la radio non ha risposto al comando di avvio dell'aggiornamento: nessun dato è stato inviato e il firmware della radio non è cambiato. Controlla che la radio sia in modalità aggiornamento (spenta e riaccesa tenendo premuti insieme i due tasti PTT laterali), il cavo e la porta, poi riprova ({0})
 a471ef83	Se la radio era stata identificata ma non entra in modalità aggiornamento, riprova dopo averla riaccesa spuntando «salta l'identificazione automatica».
 3f8da038	la radio non ha risposto alla richiesta di aggiornamento: nessun dato è stato inviato e il firmware della radio non è cambiato. Spegni e riaccendi la radio e riprova; se non si avvia più, usa la modalità di recupero.{0} ({1})
+13306a6f	aggiornamento interrotto ({0} inviati): la radio potrebbe non avviarsi. Spegnila, riaccendila tenendo premuti insieme i due tasti PTT laterali e ripeti l'aggiornamento ({1})
 1bc95266	aggiornamento interrotto ({0} inviati): la radio potrebbe non avviarsi. Non scollegare nulla, spegni e riaccendi la radio e ripeti l'aggiornamento; se la radio non si avvia, ripetilo in modalità di recupero ({1})
 51e26b29	Firmware inviato: {0} in {1} secondi. Spegni e riaccendi la radio e controlla la versione all'accensione.
 4d6b3456	Lettura della radio come {0} (copia di canali e impostazioni)…
@@ -5228,11 +5232,11 @@ b2662247	In attesa che la porta sia libera
 81012f20	Preparazione dei protocolli
 61c678be	nessuna radio corrisponde alla ricerca
 806f7568	{0} ha risposto, ma: {1}
+d18911e4	Bajeton BJ-8300: firmware TEMPRA {0}
 5df6fa5a	{0}. Stacca e ricollega il cavo o prova un'altra presa USB (meglio senza hub), poi ripeti la ricerca
 8ae5e410	Ricerca della radio ({0} di {1})
 b7f429f1	Provo: {0}
 66fd240f	le informazioni lette dalla radio non sono valide
-d18911e4	Bajeton BJ-8300: firmware TEMPRA {0}
 4ec6c830	Lettura: {0}
 c16f2ebf	{0}: controllo breve non riuscito ({1}): si passa alla lettura normale
 416bef96	{0}: lettura fatta solo dell'eco del cavo, nessuna radio
