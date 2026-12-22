@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANAIS, REPETIDORES E FIRMWARE DOS RÁDIOS TRANSCETORES
 =====================================================================
-Versão 4.76.0 - um só ficheiro executável, sem instalação, interface em 13 línguas.
+Versão 4.77.0 - um só ficheiro executável, sem instalação, interface em 13 línguas.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sítio web: https://iu0vyt.github.io/IU0VYT/
 Código-fonte e versões: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,24 @@ QUALQUER GARANTIA): ver LICENSE.txt e AUTORES_E_LICENCAS.txt.
 Esta é a tradução portuguesa de LEGGIMI.txt (o original italiano é o texto de
 referência). As novidades das versões anteriores estão no CHANGELOG.txt italiano da
 pasta principal (CHANGELOG.txt aqui contém a entrada 4.13 traduzida).
+Novidades da 4.77.0:
+- Radtel RT-950 Pro com BARA, escolha da língua: corrigido o erro «404 Not
+  Found» do botão «Escolher o idioma…» (a lista das línguas era pedida à página
+  do autor com um nome de ficheiro errado); a caixa diz agora que a escolha
+  descarrega e instala sozinha o firmware e os textos da língua, e mantém-se a
+  via manual com os dois ficheiros já descarregados
+- Radtel RT-950 Pro, cópia completa da memória: os procedimentos de mudança de
+  firmware dizem agora que a cópia necessária é a que foi feita com o firmware
+  original da Radtel: na ficha original faz-se antes de mudar de firmware, nas
+  fichas dos outros firmwares (nicFW950, Ferrite, Hiram, BARA) indica-se essa,
+  sem pedir uma nova
+- Bajeton BJ-8300, janela do firmware: diz agora que o firmware pode ser
+  atualizado, substituído por completo pelo firmware não original TEMPRA e
+  reposto no original, com as ligações para descarregar os dois firmwares
+- Icom ID-31A, ID-51, ID-51 Plus e ID-51 Plus2: entre as definições, as listas
+  de indicativos D-STAR (MYCALL, URCALL, repetidores), só de leitura como no
+  CHIRP
+- Galeria: 829 modelos de 64 marcas (779 com canais, 701 com definições).
 Novidades da 4.76.0:
 - Radtel RT-950 Pro com BARA, escolha do idioma: na janela do firmware a nova
   caixa «Idioma do BARA» mostra os idiomas publicados pelo autor, descarrega da

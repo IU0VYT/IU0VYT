@@ -6848,7 +6848,6 @@ db4e6b62	Vom Programm geprüfte vollständige Kopie: bereit.
 267f13dc	Diese Service-Firmware startet das Funkgerät nicht von selbst neu: schalte es selbst aus und wieder ein.
 70796d65	Aktualisieren: lädt eine neuere Version derselben Firmware. Kanäle und Einstellungen bleiben, wo sie sind.
 f825765b	Ersetzen: wechselt die Art der Firmware. Das ist ein heiklerer Vorgang: befolge die Schritte einzeln und hake jede Zeile erst ab, nachdem du sie erledigt hast.
-ec850a2e	Die vollständige Kopie ist ein Abbild des gesamten Speichers des Funkgeräts, einschließlich der Werkskalibrierung. Nur damit lässt sich das Funkgerät genau so zurückbringen, wie es war: bewahre sie an einem sicheren Ort auf.
 408d6ba6	Die Wiederherstellung schreibt den Speicher des Funkgeräts mit der vollständigen Kopie neu. Das Programm vergleicht die Kalibrierung: stammt die Kopie von einem anderen Funkgerät, hält es an, ohne etwas zu schreiben.
 1aabc60a	Ferrite hält Texte, Schriften und Logo in einem Teil des Speichers des Funkgeräts: diese Schaltfläche schreibt sie aus der .ffw-Datei. Ohne sie arbeitet Ferrite mit seinen Ersatztexten.
 36f8a1c3	Aktualisierungsmodus: Funkgerät aus, die zwei unteren Seitentasten gedrückt halten und einschalten; auf dem Bildschirm erscheint «Update». In diesem Modus nimmt das Funkgerät immer eine Firmware an, auch nach einem misslungenen Laden.
@@ -6904,14 +6903,11 @@ fe035d07	die Datei ist mit einem anderen Schlüssel signiert als dem Veröffentl
 cd026436	Die Firmware wird mit «Aktualisierung starten» geladen; die {0} Teile des externen Speichers (Texte, Logo, Schriften) werden danach geschrieben, wenn Ferrite gestartet ist, mit der Schaltfläche «Ferrite: Teile der .ffw-Datei schreiben…» von Schritt 2. Ohne die Teile arbeitet Ferrite mit seinen Ersatztexten
 96662824	IU0VYT Flash, Version {0} (Update-Prüfung im Reiter «ℹ Info»; Lizenz GNU GPL v3 oder neuer). Bewahre deine Sicherungskopien immer auf.
 52d879da	Lies das Funkgerät von diesem Reiter aus und speichere die Datei: Kanäle und Einstellungen gehen nicht von einer Firmware zur anderen über.
-3e1cfbd3	Empfohlen: Mach die vollständige Speicherkopie (Schritt 2) und bewahre die Datei auf.
-7c83f873	Mach die vollständige Speicherkopie (Schritt 2) und bewahre die Datei auf: ohne sie gibt es von Ferrite kein Zurück.
 b92287b3	Halte die .BTF-Datei der Original-Firmware von Radtel bereit: du brauchst sie für den Rückweg.
 b5ba02e4	Akku geladen und Kabel fest eingesteckt. Bricht das Laden ab, bring das Funkgerät wieder in den Aktualisierungsmodus und wiederhole.
 b1c61bca	Leistungen und Abgleich von nicFW950 stellst du in dessen Menü ein: der Werksabgleich von Radtel bleibt unberührt.
 a8d0dc7e	Wenn Kanäle oder Menüs falsch aussehen, mach den Werksreset im Menü des Funkgeräts.
 0c7df60a	Öffne den Reiter der neuen Firmware, lies das Funkgerät und schreib die gespeicherten Kanäle zurück.
-3ddc8b3c	Gib mit «Vorhandene Kopie verwenden…» (Schritt 2) die vollständige Kopie an, die VOR der Installation von Ferrite gemacht wurde.
 ee764bb9	Funkgerät im Aktualisierungsmodus: Lade die Service-Firmware «Backup & Restore» (Schritt 1).
 46176fa7	Drück «Vollständige Speicherkopie wiederherstellen…» und wähle die Kopie.
 02d1725a	Wieder im Aktualisierungsmodus: Wähle in Schritt 1 die Ziel-Firmware und starte.
@@ -7007,10 +7003,8 @@ d182133e	Text unter dem Logo beim Einschalten
 bd5d621e	LSB
 0b6be30e	1200 baud
 ecac78e9	2400 baud
-c1f709fd	Mach die vollständige Speicherkopie (Schritt 2) und bewahre die Datei auf: ohne sie gibt es von Hiram kein Zurück.
 9fee6d9e	Wenn das Funkgerät vom Telefon eine Aktualisierung der Original-Firmware erhalten hat, die noch nicht abgeschlossen ist, schließe sie zuerst ab: sonst würde sie beim nächsten Einschalten über Hiram geschrieben.
 68673825	Wenn Hiram gestartet ist, schreibe die Teile der .ffw-Datei mit der Schaltfläche «Hiram: Teile der .ffw-Datei schreiben…» von Schritt 2.
-cfa4e2ce	Gib mit «Vorhandene Kopie verwenden…» (Schritt 2) die vollständige Kopie an, die VOR der Installation von Hiram gemacht wurde.
 199c0992	Die vollständige Kopie enthält eine ausstehende Aktualisierung der Original-Firmware: schließe sie zuerst mit der Original-Firmware ab und mache dann die Kopie erneut. Der Wechsel zu Hiram startet nicht.
 03457a6c	Diese Schaltfläche wird erst aktiv, nachdem du bei Schritt 1 die .ffw-Datei von Hiram gewählt hast: die zu schreibenden Teile nimmt das Programm aus dieser Datei.
 232299c4	Hiram: Teile der .ffw-Datei
@@ -7249,7 +7243,6 @@ d9520f24	Roger beep
 fdf24e67	Für BARA in einer anderen Sprache verwende den Kasten «BARA-Sprache» in diesem Fenster: Er wählt die Firmware der Sprache und schreibt ihre Texte ins Funkgerät.
 bcef98e7	Versionsseite des Autors auf GitHub: eine .btf-Datei pro Sprache, jede mit ihrer Textdatei .ext.bin
 44abbdaa	BARA-Sprache
-9acb7e00	BARA hat eine Firmware pro Sprache und daneben eine Datei mit den Texten. Wähle die Sprache: Das Programm lädt beide Dateien von der Seite des Autors, prüft sie mit den vom Autor veröffentlichten Prüfsummen und stellt die Firmware in Schritt 1 bereit.
 2d73e5c9	🌍 Sprache wählen…
 ad920949	⬇ Diese Sprache herunterladen
 c84fc04c	🈯 Sprachtexte ins Funkgerät schreiben…
@@ -7281,3 +7274,27 @@ b556437a	{0} — BARA {1}
 dc188393	Nederlands
 ef7f8a2a	ok link v1
 159dfe86	ok text
+98d8cfdb	Mach die vollständige Speicherkopie jetzt (Schritt 2), solange die Original-Firmware von Radtel noch im Funkgerät ist, und bewahre die Datei auf: Das ist die Kopie, die man für den Rückweg und für den Wechsel von einer Firmware zur anderen braucht.
+86058690	Halte die vollständige Kopie bereit, die am Anfang mit der Original-Firmware von Radtel gemacht wurde: Für den Wechsel von einer Firmware zur anderen mit der Service-Firmware «Backup & Restore» wird diese wiederhergestellt. Eine mit einer anderen Firmware gemachte Kopie ersetzt sie nicht.
+9ceaf692	Gib mit «Vorhandene Kopie verwenden…» (Schritt 2) die vollständige Kopie an, die am Anfang mit der Original-Firmware von Radtel gemacht wurde: Sie wird für den Rückweg wiederhergestellt. Eine mit einer anderen Firmware gemachte Kopie ersetzt sie nicht.
+8067e3ca	Von dieser Karte aus kannst du die Kopie jederzeit machen, sie zeigt aber das Funkgerät mit der jetzigen Firmware: Für den Firmware-Wechsel braucht man die Kopie, die mit der Original-Firmware von Radtel gemacht wurde.
+a0c19c10	Keine vom Programm geprüfte vollständige Kopie: gib die an, die mit der Original-Firmware von Radtel gemacht wurde.
+c8955d85	Gib mit «Vorhandene Kopie verwenden…» (Schritt 2) die vollständige Kopie an, die mit der Original-Firmware von Radtel gemacht wurde, bevor Ferrite installiert wurde.
+e3f985d1	Wähle die Sprache: Das Programm lädt die Firmware und die Textdatei dieser Sprache selbst von der Seite des Autors, prüft sie mit den vom Autor veröffentlichten Prüfsummen und installiert beide: die Firmware, wenn du die Aktualisierung startest, die Texte gleich danach.
+893025f2	Oder von Hand, mit den beiden bereits geladenen Dateien: die Firmware .btf in Schritt 1 («Datei auf dem PC…») und die Texte .ext.bin mit «Bereits geladene .ext.bin-Datei verwenden…».
+8c60575f	Bajeton BJ-8300: Was du in diesem Fenster tun kannst
+19c4db73	Die Original-Firmware von Bajeton auf eine neuere Version aktualisieren.
+e1162dab	Sie vollständig durch die nicht originale Firmware TEMPRA ersetzen.
+e62ddca7	Die Original-Firmware von Bajeton anstelle von TEMPRA wiederherstellen.
+228fdb8a	Der Ablauf ist immer derselbe: Wähle in Schritt 1 die .anc-Datei der Firmware, die du im Funkgerät haben willst.
+f0d89e7c	Original-Firmware von Bajeton
+bd8fa461	Ordner von Bajeton auf Google Drive (Datei BJ8300_V….anc)
+02abb9a7	Versionsseite des Autors auf GitHub (Datei BJ8300_BANK_v….anc)
+f0c3ac6f	Die vollständige Kopie ist ein Abbild des gesamten Speichers des Funkgeräts, einschließlich des Werksabgleichs. Gebraucht wird die Kopie, die mit der Original-Firmware von Radtel gemacht wurde, bevor andere Firmware installiert wurde: Sie wird wiederhergestellt, um von einer Firmware zur anderen zu wechseln und zur Original-Firmware zurückzukehren. Bewahre sie an einem sicheren Ort auf.
+ea3b4f31	D-STAR-Rufzeichenlisten, wie CHIRP sie zeigt: nur lesbar.
+7dc2d3e7	Gib mit «Vorhandene Kopie verwenden…» (Schritt 2) die vollständige Kopie an, die mit der Original-Firmware von Radtel gemacht wurde, bevor Hiram installiert wurde.
+059fefdd	D-STAR · MYCALL
+3beeb9e0	D-STAR · URCALL
+68b766b7	D-STAR · RPT
+65e575f8	CALLSIGN
+320872fb	ICOM-DSTAR-{0}

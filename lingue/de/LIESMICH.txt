@@ -1,6 +1,6 @@
 IU0VYT FLASH - KANÄLE, RELAIS UND FIRMWARE VON FUNKGERÄTEN
 ==========================================================
-Version 4.76.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
+Version 4.77.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
 Sprachen.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
@@ -11,6 +11,25 @@ Dies ist die deutsche Übersetzung von LEGGIMI.txt (das italienische Original is
 maßgebliche Text). Die Neuerungen früherer Versionen stehen im italienischen
 CHANGELOG.txt im Hauptordner (CHANGELOG.txt hier enthält den übersetzten Eintrag
 4.13).
+Neu in 4.77.0:
+- Radtel RT-950 Pro mit BARA, Sprachwahl: Fehler «404 Not Found» der
+  Schaltfläche «Sprache wählen…» behoben (die Sprachliste wurde von der Seite
+  des Autors mit einem falschen Dateinamen angefordert); der Kasten sagt
+  jetzt, dass die Wahl Firmware und Texte der Sprache selbst lädt und
+  installiert, und der Weg von Hand mit den beiden bereits geladenen Dateien
+  bleibt
+- Radtel RT-950 Pro, vollständige Speicherkopie: die Abläufe zum
+  Firmware-Wechsel sagen jetzt, dass die Kopie gebraucht wird, die mit der
+  Original-Firmware von Radtel gemacht wurde: auf der Originalkarte macht man
+  sie vor dem Wechsel, auf den Karten der anderen Firmware (nicFW950, Ferrite,
+  Hiram, BARA) gibt man diese an, ohne dass eine neue verlangt wird
+- Bajeton BJ-8300, Firmware-Fenster: es sagt jetzt, dass die Firmware
+  aktualisiert, vollständig durch die nicht originale Firmware TEMPRA ersetzt
+  und auf das Original zurückgebracht werden kann, mit den Links zum
+  Herunterladen beider Firmware-Dateien
+- Icom ID-31A, ID-51, ID-51 Plus und ID-51 Plus2: unter den Einstellungen die
+  D-STAR-Rufzeichenlisten (MYCALL, URCALL, Repeater), nur lesbar wie in CHIRP
+- Galerie: 829 Modelle von 64 Marken (779 mit Kanälen, 701 mit Einstellungen).
 Neu in 4.76.0:
 - Radtel RT-950 Pro mit BARA, Sprachwahl: im Firmware-Fenster zeigt der neue
   Kasten «BARA-Sprache» die vom Autor veröffentlichten Sprachen, lädt von

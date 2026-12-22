@@ -6848,7 +6848,6 @@ db4e6b62	Copie complète vérifiée par le programme : prête.
 267f13dc	Ce firmware de service ne redémarre pas la radio tout seul : éteins-la et rallume-la toi-même.
 70796d65	Mettre à jour : charge une version plus récente du même firmware. Les canaux et les réglages restent où ils sont.
 f825765b	Remplacer : change le type de firmware. C'est une opération plus délicate : suis les étapes une à une et ne coche chaque ligne qu'après l'avoir faite.
-ec850a2e	La copie complète est la photographie de toute la mémoire de la radio, calibration d'usine comprise. C'est le seul moyen de remettre la radio exactement comme elle était : garde-la en lieu sûr.
 408d6ba6	La restauration réécrit la mémoire de la radio avec la copie complète. Le programme compare la calibration : si la copie vient d'une autre radio, il s'arrête sans rien écrire.
 1aabc60a	Ferrite garde les textes, les polices et le logo dans une partie de la mémoire de la radio : ce bouton les écrit à partir du fichier .ffw. Sans cela, Ferrite fonctionne avec ses textes de secours.
 36f8a1c3	Mode de mise à jour : radio éteinte, maintiens les deux touches latérales du bas et allume-la ; l'écran affiche « Update ». Dans ce mode la radio accepte toujours un firmware, même après un chargement raté.
@@ -6904,14 +6903,11 @@ fe035d07	le fichier est signé avec une clé différente de la clé de publicati
 cd026436	Le firmware se charge avec « Lancer la mise à jour » ; les {0} parties de la mémoire externe (textes, logo, polices) s'écrivent ensuite, quand Ferrite a démarré, avec le bouton « Ferrite : écrire les parties du fichier .ffw… » de l'étape 2. Sans les parties, Ferrite fonctionne avec ses textes de secours
 96662824	IU0VYT Flash, version {0} (vérification des mises à jour dans l'onglet « ℹ Info » ; licence GNU GPL v3 ou ultérieure). Conserve toujours tes copies de sécurité.
 52d879da	Lis la radio depuis cet onglet et enregistre le fichier : canaux et réglages ne passent pas d'un firmware à l'autre.
-3e1cfbd3	Conseillé : fais la copie complète de la mémoire (étape 2) et conserve le fichier.
-7c83f873	Fais la copie complète de la mémoire (étape 2) et conserve le fichier : sans elle, pas de retour en arrière depuis Ferrite.
 b92287b3	Garde sous la main le fichier .BTF du firmware d'origine de Radtel : il sert à revenir en arrière.
 b5ba02e4	Batterie chargée et câble bien enfoncé. Si le chargement s'interrompt, remets la radio en mode de mise à jour et recommence.
 b1c61bca	Les puissances et l'étalonnage de nicFW950 se règlent depuis son menu : l'étalonnage d'usine de Radtel reste intact.
 a8d0dc7e	Si les canaux ou les menus sont incorrects, fais la réinitialisation d'usine depuis le menu de la radio.
 0c7df60a	Ouvre l'onglet du nouveau firmware, lis la radio et réécris les canaux enregistrés.
-3ddc8b3c	Indique la copie complète faite AVANT d'installer Ferrite avec « Utiliser une copie déjà faite… » (étape 2).
 ee764bb9	Radio en mode de mise à jour : charge le firmware de service « Backup & Restore » (étape 1).
 46176fa7	Appuie sur « Restaurer une copie complète de la mémoire… » et choisis la copie.
 02d1725a	De nouveau en mode de mise à jour : à l'étape 1, choisis le firmware d'arrivée et lance.
@@ -7007,10 +7003,8 @@ d182133e	Texte sous le logo au démarrage
 bd5d621e	LSB
 0b6be30e	1200 baud
 ecac78e9	2400 baud
-c1f709fd	Fais la copie complète de la mémoire (étape 2) et conserve le fichier : sans elle, pas de retour en arrière depuis Hiram.
 9fee6d9e	Si la radio a reçu du téléphone une mise à jour du firmware d'origine qui n'est pas encore terminée, termine-la d'abord : sinon, au prochain allumage, elle serait écrite par-dessus Hiram.
 68673825	Quand Hiram a démarré, écris les parties du fichier .ffw avec le bouton « Hiram : écrire les parties du fichier .ffw… » de l'étape 2.
-cfa4e2ce	Indique la copie complète faite AVANT d'installer Hiram avec « Utiliser une copie déjà faite… » (étape 2).
 199c0992	La copie complète contient une mise à jour du firmware d'origine en attente : termine-la d'abord avec le firmware d'origine, puis refais la copie. Le passage à Hiram ne démarre pas.
 03457a6c	Ce bouton ne s'active qu'après avoir choisi à l'étape 1 le fichier .ffw de Hiram : le programme prend dans ce fichier les parties à écrire.
 232299c4	Hiram : parties du fichier .ffw
@@ -7249,7 +7243,6 @@ d9520f24	Roger beep
 fdf24e67	Pour avoir BARA dans une autre langue, utilisez l'encadré « Langue de BARA » de cette fenêtre : il choisit le firmware de la langue et écrit ses textes dans la radio.
 bcef98e7	page des versions de l'auteur sur GitHub : un fichier .btf par langue, chacun avec son fichier de textes .ext.bin
 44abbdaa	Langue de BARA
-9acb7e00	BARA a un firmware par langue et, à côté, un fichier avec les textes. Choisissez la langue : le programme télécharge les deux fichiers depuis la page de l'auteur, les vérifie avec les empreintes publiées par l'auteur et prépare le firmware à l'étape 1.
 2d73e5c9	🌍 Choisir la langue…
 ad920949	⬇ Télécharger cette langue
 c84fc04c	🈯 Écrire les textes de la langue dans la radio…
@@ -7281,3 +7274,27 @@ b556437a	{0} — BARA {1}
 dc188393	Nederlands
 ef7f8a2a	ok link v1
 159dfe86	ok text
+98d8cfdb	Fais maintenant la copie complète de la mémoire (étape 2), tant que le firmware d'origine de Radtel est encore dans la radio, et conserve le fichier : c'est la copie qui sert à revenir en arrière et à passer d'un firmware à l'autre.
+86058690	Garde sous la main la copie complète faite au début avec le firmware d'origine de Radtel : pour passer d'un firmware à l'autre avec le firmware de service « Backup & Restore », c'est celle-là que l'on restaure. Une copie faite avec un autre firmware ne la remplace pas.
+9ceaf692	Indique avec « Utiliser une copie déjà faite… » (étape 2) la copie complète faite au début avec le firmware d'origine de Radtel : c'est celle que l'on restaure pour revenir en arrière. Une copie faite avec un autre firmware ne la remplace pas.
+8067e3ca	Depuis cette fiche, tu peux faire la copie quand tu veux, mais elle photographie la radio avec le firmware actuel : pour changer de firmware, il faut celle faite avec le firmware d'origine de Radtel.
+a0c19c10	Aucune copie complète vérifiée par le programme : indique celle faite avec le firmware d'origine de Radtel.
+c8955d85	Indique avec « Utiliser une copie déjà faite… » (étape 2) la copie complète faite avec le firmware d'origine de Radtel, avant d'installer Ferrite.
+e3f985d1	Choisis la langue : le programme télécharge tout seul, depuis la page de l'auteur, le firmware et le fichier des textes de cette langue, les vérifie avec les empreintes publiées par l'auteur et installe les deux : le firmware quand tu lances la mise à jour, les textes juste après.
+893025f2	Ou à la main, avec les deux fichiers déjà téléchargés : le firmware .btf à l'étape 1 (« Fichier sur le PC… ») et les textes .ext.bin avec « Utiliser un fichier .ext.bin déjà téléchargé… ».
+8c60575f	Bajeton BJ-8300 : ce que tu peux faire depuis cette fenêtre
+19c4db73	Mettre à jour le firmware d'origine de Bajeton vers une version plus récente.
+e1162dab	Le remplacer entièrement par le firmware non officiel TEMPRA.
+e62ddca7	Remettre le firmware d'origine de Bajeton à la place de TEMPRA.
+228fdb8a	La marche à suivre est toujours la même : à l'étape 1, choisis le fichier .anc du firmware que tu veux dans la radio.
+f0d89e7c	Firmware d'origine de Bajeton
+bd8fa461	dossier de Bajeton sur Google Drive (fichier BJ8300_V….anc)
+02abb9a7	page des versions de l'auteur sur GitHub (fichier BJ8300_BANK_v….anc)
+f0c3ac6f	La copie complète est la photographie de toute la mémoire de la radio, étalonnage d'usine compris. Celle qu'il faut est la copie faite avec le firmware d'origine de Radtel, avant d'installer d'autres firmwares : c'est elle que l'on restaure pour passer d'un firmware à l'autre et pour revenir à l'origine. Conserve-la en lieu sûr.
+ea3b4f31	Listes des indicatifs D-STAR, telles que CHIRP les affiche : en lecture seule.
+7dc2d3e7	Indique avec « Utiliser une copie déjà faite… » (étape 2) la copie complète faite avec le firmware d'origine de Radtel, avant d'installer Hiram.
+059fefdd	D-STAR · MYCALL
+3beeb9e0	D-STAR · URCALL
+68b766b7	D-STAR · RPT
+65e575f8	CALLSIGN
+320872fb	ICOM-DSTAR-{0}

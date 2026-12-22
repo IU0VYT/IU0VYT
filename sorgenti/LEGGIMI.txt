@@ -1,11 +1,29 @@
 IU0VYT FLASH - CANALI, PONTI E FIRMWARE DELLE RADIO RICETRASMITTENTI
 ====================================================================
-Versione 4.76.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
+Versione 4.77.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
 Autore: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sito web: https://iu0vyt.github.io/IU0VYT/
 Codice sorgente e rilasci: https://github.com/IU0VYT/IU0VYT
 Licenza: GNU General Public License versione 3 o successiva (software libero, SENZA
 ALCUNA GARANZIA): vedi LICENSE.txt e AUTORI_E_LICENZE.txt.
+Novità della 4.77.0:
+- Radtel RT-950 Pro con BARA, scelta della lingua: corretto l'errore «404
+  Not Found» del pulsante «Scegli la lingua…» (l'elenco delle lingue veniva
+  chiesto alla pagina dell'autore con un nome di file sbagliato); il
+  riquadro ora dice che la scelta scarica e installa da sola il firmware e i
+  testi della lingua, e resta la strada a mano con i due file già scaricati
+- Radtel RT-950 Pro, copia intera della memoria: le procedure di cambio del
+  firmware dicono ora che la copia che serve è quella fatta con il firmware
+  originale di Radtel: dalla scheda originale si fa prima di cambiare
+  firmware, dalle schede degli altri firmware (nicFW950, Ferrite, Hiram,
+  BARA) si indica quella, senza chiederne una nuova
+- Bajeton BJ-8300, finestra del firmware: dice ora che il firmware si può
+  aggiornare, sostituire del tutto con il firmware non originale TEMPRA e
+  riportare all'originale, con i collegamenti per scaricare i due firmware
+- Icom ID-31A, ID-51, ID-51 Plus e ID-51 Plus2: fra le impostazioni le liste
+  dei nominativi D-STAR (MYCALL, URCALL, ripetitori), in sola lettura come
+  in CHIRP
+- Galleria: 829 modelli di 64 marche (779 con canali, 701 con impostazioni).
 Novità della 4.76.0:
 - Radtel RT-950 Pro con BARA, scelta della lingua: nella finestra del
   firmware il riquadro nuovo «Lingua di BARA» mostra le lingue pubblicate

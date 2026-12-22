@@ -7,6 +7,29 @@ complet des versions précédentes (1.0 - 4.12) se trouve dans l'original italie
 CHANGELOG.txt, dans le dossier principal du paquet ; les principales nouveautés de
 chaque version sont aussi résumées dans LISEZMOI.txt.
 
+4.77.0 (22/12/2026)
+-------------------
+- Radtel RT-950 Pro avec BARA, choix de la langue : correction de l'erreur «
+  404 Not Found » du bouton « Choisir la langue… » (la liste des langues
+  était demandée à la page de l'auteur avec un mauvais nom de fichier) ;
+  l'encadré précise maintenant que le choix télécharge et installe tout seul
+  le firmware et les textes de la langue, et la voie manuelle avec les deux
+  fichiers déjà téléchargés reste possible
+- Radtel RT-950 Pro, copie complète de la mémoire : les procédures de
+  changement de firmware précisent maintenant que la copie utile est celle
+  faite avec le firmware d'origine de Radtel : depuis la fiche d'origine on
+  la fait avant de changer de firmware, depuis les fiches des autres
+  firmwares (nicFW950, Ferrite, Hiram, BARA) on indique celle-là, sans en
+  demander une nouvelle
+- Bajeton BJ-8300, fenêtre du firmware : elle précise maintenant que le
+  firmware peut être mis à jour, remplacé entièrement par le firmware non
+  officiel TEMPRA et ramené à l'origine, avec les liens pour télécharger les
+  deux firmwares
+- Icom ID-31A, ID-51, ID-51 Plus et ID-51 Plus2 : parmi les réglages, les
+  listes des indicatifs D-STAR (MYCALL, URCALL, relais), en lecture seule
+  comme dans CHIRP
+- Galerie : 829 modèles de 64 marques (779 avec canaux, 701 avec réglages).
+
 4.76.0 (22/12/2026)
 -------------------
 - Radtel RT-950 Pro avec BARA, choix de la langue : dans la fenêtre du

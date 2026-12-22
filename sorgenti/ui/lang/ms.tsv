@@ -6848,7 +6848,6 @@ db4e6b62	Salinan penuh disemak oleh program: sedia.
 267f13dc	Perisian tegar servis ini tidak memulakan semula radio dengan sendirinya: matikan dan hidupkannya sendiri.
 70796d65	Kemas kini: memuatkan versi lebih baharu bagi perisian tegar yang sama. Saluran dan tetapan kekal di tempatnya.
 f825765b	Ganti: menukar jenis perisian tegar. Ini operasi yang lebih rumit: ikut langkah satu demi satu dan tandakan setiap baris hanya selepas melakukannya.
-ec850a2e	Salinan penuh ialah gambaran seluruh memori radio, termasuk penentukuran kilang. Ia satu-satunya cara untuk mengembalikan radio tepat seperti asal: simpan di tempat yang selamat.
 408d6ba6	Pemulihan menulis semula memori radio dengan salinan penuh. Program membandingkan penentukuran: jika salinan itu milik radio lain, ia berhenti tanpa menulis apa-apa.
 1aabc60a	Ferrite menyimpan teks, fon dan logo dalam sebahagian memori radio: butang ini menulisnya daripada fail .ffw. Tanpanya, Ferrite berfungsi dengan teks simpanannya.
 36f8a1c3	Mod kemas kini: dengan radio dimatikan, tahan dua kekunci sisi bawah dan hidupkannya; skrin memaparkan «Update». Dalam mod ini radio sentiasa menerima perisian tegar, walaupun selepas muatan yang gagal.
@@ -6904,14 +6903,11 @@ fe035d07	fail ditandatangani dengan kunci yang berbeza daripada kunci keluaran p
 cd026436	Perisian tegar dimuatkan dengan «Mulakan kemas kini»; {0} bahagian memori luaran (teks, logo, fon) ditulis selepas itu, apabila Ferrite telah bermula, dengan butang «Ferrite: tulis bahagian fail .ffw…» pada langkah 2. Tanpa bahagian itu Ferrite berfungsi dengan teks simpanannya
 96662824	IU0VYT Flash, versi {0} (semakan kemas kini dalam tab «ℹ Info»; lesen GNU GPL v3 atau lebih baharu). Sentiasa simpan salinan sandaran anda.
 52d879da	Baca radio dari tab ini dan simpan fail: saluran dan tetapan tidak berpindah dari satu perisian tegar ke yang lain.
-3e1cfbd3	Disyorkan: buat salinan penuh memori (langkah 2) dan simpan failnya.
-7c83f873	Buat salinan penuh memori (langkah 2) dan simpan failnya: tanpanya tiada jalan kembali dari Ferrite.
 b92287b3	Sediakan fail .BTF perisian tegar asal Radtel: ia diperlukan untuk kembali.
 b5ba02e4	Bateri dicas dan kabel dipasang kemas. Jika pemuatan terganggu, letakkan semula radio dalam mod kemas kini dan ulang.
 b1c61bca	Kuasa dan penentukuran nicFW950 dilaraskan dari menunya: penentukuran kilang Radtel kekal tidak disentuh.
 a8d0dc7e	Jika saluran atau menu kelihatan salah, buat tetapan semula kilang dari menu radio.
 0c7df60a	Buka tab perisian tegar baharu, baca radio dan tulis semula saluran yang disimpan.
-3ddc8b3c	Tunjukkan salinan penuh yang dibuat SEBELUM memasang Ferrite dengan «Guna salinan yang sudah ada…» (langkah 2).
 ee764bb9	Radio dalam mod kemas kini: muatkan perisian tegar servis «Backup & Restore» (langkah 1).
 46176fa7	Tekan «Pulihkan salinan penuh memori…» dan pilih salinan.
 02d1725a	Sekali lagi dalam mod kemas kini: pada langkah 1 pilih perisian tegar tujuan dan mulakan.
@@ -7007,10 +7003,8 @@ d182133e	Teks di bawah logo semasa dihidupkan
 bd5d621e	LSB
 0b6be30e	1200 baud
 ecac78e9	2400 baud
-c1f709fd	Buat salinan penuh memori (langkah 2) dan simpan failnya: tanpanya tiada jalan kembali dari Hiram.
 9fee6d9e	Jika radio telah menerima kemas kini perisian tegar asal daripada telefon yang belum selesai, selesaikan dahulu: jika tidak, apabila dihidupkan semula ia akan ditulis di atas Hiram.
 68673825	Apabila Hiram telah bermula, tulis bahagian fail .ffw dengan butang «Hiram: tulis bahagian fail .ffw…» pada langkah 2.
-cfa4e2ce	Tunjukkan salinan penuh yang dibuat SEBELUM memasang Hiram dengan «Guna salinan yang sudah ada…» (langkah 2).
 199c0992	Dalam salinan penuh ada kemas kini perisian tegar asal yang tertangguh: selesaikan dahulu dengan perisian tegar asal, kemudian buat semula salinan. Peralihan ke Hiram tidak akan bermula.
 03457a6c	Butang ini hanya aktif selepas anda memilih fail .ffw Hiram pada langkah 1: program mengambil bahagian yang hendak ditulis daripada fail itu.
 232299c4	Hiram: bahagian fail .ffw
@@ -7249,7 +7243,6 @@ d9520f24	Roger beep
 fdf24e67	Untuk mendapatkan BARA dalam bahasa lain gunakan kotak «Bahasa BARA» dalam tetingkap ini: ia memilih perisian tegar bahasa itu dan menulis teksnya ke radio.
 bcef98e7	halaman keluaran pengarang di GitHub: satu fail .btf bagi setiap bahasa, masing-masing dengan fail teks .ext.bin
 44abbdaa	Bahasa BARA
-9acb7e00	BARA mempunyai satu perisian tegar bagi setiap bahasa dan, di sebelahnya, satu fail teks. Pilih bahasa: program memuat turun kedua-dua fail dari halaman pengarang, menyemaknya dengan cap jari yang diterbitkan pengarang dan menyediakan perisian tegar di langkah 1.
 2d73e5c9	🌍 Pilih bahasa…
 ad920949	⬇ Muat turun bahasa ini
 c84fc04c	🈯 Tulis teks bahasa ke radio…
@@ -7281,3 +7274,27 @@ b556437a	{0} — BARA {1}
 dc188393	Nederlands
 ef7f8a2a	ok link v1
 159dfe86	ok text
+98d8cfdb	Buat salinan penuh memori sekarang (langkah 2), semasa perisian tegar asal Radtel masih ada dalam radio, dan simpan failnya: inilah salinan yang diperlukan untuk kembali dan untuk bertukar daripada satu perisian tegar kepada yang lain.
+86058690	Sediakan salinan penuh yang dibuat pada awalnya dengan perisian tegar asal Radtel: untuk bertukar daripada satu perisian tegar kepada yang lain dengan perisian tegar servis «Backup & Restore», salinan itulah yang dipulihkan. Salinan yang dibuat dengan perisian tegar lain tidak dapat menggantikannya.
+9ceaf692	Tunjukkan dengan «Guna salinan yang sudah ada…» (langkah 2) salinan penuh yang dibuat pada awalnya dengan perisian tegar asal Radtel: salinan itulah yang dipulihkan untuk kembali. Salinan yang dibuat dengan perisian tegar lain tidak dapat menggantikannya.
+8067e3ca	Dari tab ini salinan boleh dibuat pada bila-bila masa, tetapi ia merakam radio dengan perisian tegar semasa: untuk menukar perisian tegar, yang diperlukan ialah salinan yang dibuat dengan perisian tegar asal Radtel.
+a0c19c10	Tiada salinan penuh yang disemak oleh program: tunjukkan salinan yang dibuat dengan perisian tegar asal Radtel.
+c8955d85	Tunjukkan dengan «Guna salinan yang sudah ada…» (langkah 2) salinan penuh yang dibuat dengan perisian tegar asal Radtel, sebelum memasang Ferrite.
+e3f985d1	Pilih bahasa: program akan memuat turun sendiri perisian tegar dan fail teks bahasa itu dari halaman pengarang, menyemaknya dengan cap jari yang diterbitkan oleh pengarang dan memasang kedua-duanya: perisian tegar apabila anda memulakan kemas kini, teks sejurus selepas itu.
+893025f2	Atau secara manual, dengan dua fail yang sudah dimuat turun: perisian tegar .btf pada langkah 1 («Fail pada PC…») dan teks .ext.bin dengan «Guna fail .ext.bin yang sudah dimuat turun…».
+8c60575f	Bajeton BJ-8300: apa yang boleh anda lakukan dari tetingkap ini
+19c4db73	Mengemas kini perisian tegar asal Bajeton kepada versi yang lebih baharu.
+e1162dab	Menggantikannya sepenuhnya dengan perisian tegar bukan asal TEMPRA.
+e62ddca7	Memulihkan perisian tegar asal Bajeton menggantikan TEMPRA.
+228fdb8a	Caranya sentiasa sama: pada langkah 1 pilih fail .anc perisian tegar yang anda mahu dalam radio.
+f0d89e7c	Perisian tegar asal Bajeton
+bd8fa461	folder Bajeton di Google Drive (fail BJ8300_V….anc)
+02abb9a7	halaman keluaran pengarang di GitHub (fail BJ8300_BANK_v….anc)
+f0c3ac6f	Salinan penuh ialah gambaran seluruh memori radio, termasuk penentukuran kilang. Yang diperlukan ialah salinan yang dibuat dengan perisian tegar asal Radtel, sebelum memasang perisian tegar lain: salinan itulah yang dipulihkan untuk bertukar daripada satu perisian tegar kepada yang lain dan untuk kembali kepada yang asal. Simpan di tempat yang selamat.
+ea3b4f31	Senarai tanda panggilan D-STAR, seperti yang ditunjukkan oleh CHIRP: baca sahaja.
+7dc2d3e7	Tunjukkan dengan «Guna salinan yang sudah ada…» (langkah 2) salinan penuh yang dibuat dengan perisian tegar asal Radtel, sebelum memasang Hiram.
+059fefdd	D-STAR · MYCALL
+3beeb9e0	D-STAR · URCALL
+68b766b7	D-STAR · RPT
+65e575f8	CALLSIGN
+320872fb	ICOM-DSTAR-{0}

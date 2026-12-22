@@ -646,8 +646,11 @@ af685662	Hiram
 5fd31509	il file .btf di BARA pubblicato dal suo autore (per esempio rt950-bara-2.2.7-en.btf)
 96f51c05	RT-950 Pro (firmware BARA)
 52d879da	Leggi la radio da questa scheda e salva il file: canali e impostazioni non passano da un firmware all'altro.
-3e1cfbd3	Consigliato: fai la copia intera della memoria (passo 2) e conserva il file.
-7c83f873	Fai la copia intera della memoria (passo 2) e conserva il file: senza non si torna indietro da Ferrite.
+98d8cfdb	Fai adesso la copia intera della memoria (passo 2), con il firmware originale di Radtel ancora nella radio, e conserva il file: è la copia che serve per tornare indietro e per passare da un firmware all'altro.
+86058690	Tieni pronta la copia intera fatta all'inizio con il firmware originale di Radtel: per passare da un firmware all'altro con il firmware di servizio «Backup & Restore» si ripristina quella. Una copia fatta con un altro firmware non la sostituisce.
+9ceaf692	Indica con «Usa una copia già fatta…» (passo 2) la copia intera fatta all'inizio con il firmware originale di Radtel: è quella che si ripristina per tornare indietro. Una copia fatta con un altro firmware non la sostituisce.
+8067e3ca	Da questa scheda la copia si può fare quando vuoi, ma fotografa la radio con il firmware di adesso: per cambiare firmware serve quella fatta con il firmware originale di Radtel.
+a0c19c10	Nessuna copia intera controllata dal programma: indica quella fatta con il firmware originale di Radtel.
 b92287b3	Tieni a portata di mano il file .BTF del firmware originale di Radtel: serve per tornare indietro.
 905dfd1c	Se la radio ha ricevuto dal telefono un aggiornamento del firmware originale non ancora completato, completalo prima: altrimenti alla prossima accensione verrebbe scritto sopra Ferrite.
 b5ba02e4	Batteria carica e cavo ben inserito. Se il caricamento si interrompe, rimetti la radio in modalità di aggiornamento e ripeti.
@@ -661,7 +664,7 @@ a8d0dc7e	Se canali o menu risultano sbagliati, fai il ripristino di fabbrica dal
 581d2729	Poi, dalla finestra del firmware della scheda nuova, installa il modulo SSB con il pulsante «Installa il modulo SSB…»: ogni ritorno al firmware originale lo toglie dalla radio.
 db9cd04f	Da questa scheda Ferrite si può solo aggiornare: per tornare al firmware di Radtel o passare a nicFW950 serve il ripristino della copia intera della memoria, che il programma non fa ancora in modo provato. Per farlo usa la funzione «Back to stock» del programma Ferrite Console dell'autore.
 19f61a68	Il passaggio a Ferrite non è offerto da qui: richiede funzioni ancora di prova, presenti solo nelle versioni di prova del programma. Per installare Ferrite usa il programma Ferrite Console dell'autore.
-3ddc8b3c	Indica la copia intera fatta PRIMA di installare Ferrite con «Usa una copia già fatta…» (passo 2).
+c8955d85	Indica con «Usa una copia già fatta…» (passo 2) la copia intera fatta con il firmware originale di Radtel, prima di installare Ferrite.
 ee764bb9	Radio in modalità di aggiornamento: carica il firmware di servizio «Backup & Restore» (passo 1).
 46176fa7	Premi «Ripristina una copia intera della memoria…» e scegli la copia.
 02d1725a	Di nuovo in modalità di aggiornamento: al passo 1 scegli il firmware di arrivo e avvia.
@@ -689,7 +692,8 @@ d9c83836	deposito pubblico di nicsure su GitHub (file rt950pro_flash_backup_rest
 1da59fed	sito dell'autore, collegamento «Download .ffw» (firmware derivato da Ferrite, senza firma)
 bcef98e7	pagina delle versioni dell'autore su GitHub: un file .btf per ogni lingua, ognuno con il suo file dei testi .ext.bin
 44abbdaa	Lingua di BARA
-9acb7e00	BARA ha un firmware per ogni lingua e, accanto, un file con i testi. Scegli la lingua: il programma scarica i due file dalla pagina dell'autore, li controlla con le impronte pubblicate dall'autore e prepara il firmware al passo 1.
+e3f985d1	Scegli la lingua: il programma scarica da solo dalla pagina dell'autore il firmware e il file dei testi di quella lingua, li controlla con le impronte pubblicate dall'autore e li installa tutti e due: il firmware quando avvii l'aggiornamento, i testi subito dopo.
+893025f2	Oppure a mano, con i due file già scaricati: il firmware .btf al passo 1 («File sul PC…») e i testi .ext.bin con «Usa un file .ext.bin già scaricato…».
 2d73e5c9	🌍 Scegli la lingua…
 ad920949	⬇ Scarica questa lingua
 c84fc04c	🈯 Scrivi i testi della lingua nella radio…
@@ -702,6 +706,15 @@ c85bdee9	Tieni la radio accesa con BARA (non in modalità di aggiornamento) e co
 f42e00be	Firmware caricato. Ora il programma aspetta che la radio riparta con BARA e scrive i testi della lingua: se non riparte da sola, spegnila e riaccendila.
 73f5b31c	Il firmware è stato caricato. I testi della lingua si possono scrivere anche dopo, con la radio accesa, dal pulsante «Scrivi i testi della lingua nella radio…».
 c4401ea4	I testi delle lingue stanno in una parte della memoria che il caricatore della radio non scrive: per questo vanno scritti dopo il firmware, con la radio accesa. Senza, BARA funziona in inglese e lo segnala sullo schermo. È la stessa parte di memoria delle icone del menu del firmware originale: tornando all'originale le icone possono apparire rovinate finché non si ricarica il file ICON di Radtel con il suo programma.
+8c60575f	Bajeton BJ-8300: che cosa puoi fare da questa finestra
+19c4db73	Aggiornare il firmware originale di Bajeton a una versione più recente.
+e1162dab	Sostituirlo del tutto con il firmware non originale TEMPRA.
+e62ddca7	Ripristinare il firmware originale di Bajeton al posto di TEMPRA.
+228fdb8a	Il procedimento è sempre lo stesso: al passo 1 scegli il file .anc del firmware che vuoi nella radio.
+f0d89e7c	Firmware originale di Bajeton
+bd8fa461	cartella di Bajeton su Google Drive (file BJ8300_V….anc)
+02abb9a7	pagina delle versioni dell'autore su GitHub (file BJ8300_BANK_v….anc)
+dbea909e	Pagina dei download Bajeton
 c881c11d	Ricarica
 c11d3a4c	rimetti il firmware di questa scheda: per uscire dal firmware di servizio o dopo un caricamento non riuscito
 d2186fb0	Metti la radio in modalità di aggiornamento, al passo 1 scegli il file del firmware di questa scheda e avvia.
@@ -712,10 +725,9 @@ d2186fb0	Metti la radio in modalità di aggiornamento, al passo 1 scegli il file
 1df711cf	Operazioni che scrivono direttamente nella memoria della radio
 c137ebe5	Ripristino della copia intera
 8cb9c552	Ferrite: parti del file .ffw
-c1f709fd	Fai la copia intera della memoria (passo 2) e conserva il file: senza non si torna indietro da Hiram.
 9fee6d9e	Se la radio ha ricevuto dal telefono un aggiornamento del firmware originale non ancora completato, completalo prima: altrimenti alla prossima accensione verrebbe scritto sopra Hiram.
 68673825	Quando Hiram è partito, scrivi le parti del file .ffw con il pulsante «Hiram: scrivi le parti del file .ffw…» del passo 2.
-cfa4e2ce	Indica la copia intera fatta PRIMA di installare Hiram con «Usa una copia già fatta…» (passo 2).
+7dc2d3e7	Indica con «Usa una copia già fatta…» (passo 2) la copia intera fatta con il firmware originale di Radtel, prima di installare Hiram.
 199c0992	Nella copia intera c'è un aggiornamento del firmware originale in sospeso: completalo prima con il firmware originale, poi rifai la copia. Verso Hiram non si parte.
 03457a6c	Questo pulsante si abilita solo dopo aver scelto al passo 1 il file .ffw di Hiram: le parti da scrivere il programma le prende da quel file.
 232299c4	Hiram: parti del file .ffw
@@ -733,13 +745,14 @@ e5fceb7f	Il ritorno al firmware originale (ripristino della copia intera) lo tog
 70796d65	Aggiorna: carica una versione più nuova dello stesso firmware. Canali e impostazioni restano dove sono.
 f825765b	Sostituisci: cambia il tipo di firmware. È un'operazione più delicata: segui i passi uno alla volta e spunta ogni riga solo dopo averla fatta.
 cd25c01d	Ricarica: rimette nella radio il firmware di questa scheda, anche nella stessa versione. Serve per uscire dal firmware di servizio «Backup & Restore» o per rimediare a un caricamento non riuscito.
-ec850a2e	La copia intera è la fotografia di tutta la memoria della radio, taratura di fabbrica compresa. È l'unico modo per riportare la radio esattamente com'era: conservala in un posto sicuro.
+f0c3ac6f	La copia intera è la fotografia di tutta la memoria della radio, taratura di fabbrica compresa. Quella che serve è la copia fatta con il firmware originale di Radtel, prima di installare altri firmware: è lei che si ripristina per passare da un firmware all'altro e per tornare all'originale. Conservala in un posto sicuro.
 408d6ba6	Il ripristino riscrive la memoria della radio con la copia intera. Il programma confronta la taratura: se la copia è di un'altra radio si ferma senza scrivere niente.
 1aabc60a	Ferrite tiene testi, caratteri e logo in una parte della memoria della radio: questo pulsante li scrive dal file .ffw. Senza, Ferrite funziona con i testi di riserva.
 3dfdfb6c	Il firmware di servizio «Backup & Restore» è un piccolo programma di nicsure che sa fare solo due cose: leggere tutta la memoria della radio e riscriverla. Con lui acceso la radio non trasmette e non riceve. Non cancella niente: quando hai finito carichi di nuovo il firmware normale.
 36f8a1c3	Modalità di aggiornamento: radio spenta, tieni premuti i due tasti laterali in basso e accendila; sullo schermo compare «Update». In questa modalità la radio accetta sempre un firmware, anche dopo un caricamento non riuscito.
 e05bf923	Spiegazione
 6271d503	Firmware originale di Radtel
+e9f1014a	TEMPRA
 a813633e	Il file è {0}: va bene per aggiornare il firmware di questa scheda.
 275efd88	Il file è {0}: va bene per la sostituzione che hai scelto.
 0c98169d	ℹ Firmware di servizio o di prova di nicsure: non è un firmware per l'uso normale. Dopo averlo usato, carica di nuovo il firmware della radio.
@@ -1972,7 +1985,6 @@ f6da2992	Manuale
 023d338e	Programma BT-11_CPS v1.0.9 (Google Drive Bajeton)
 988848a2	Programma BT-11_CPS v1.2.6 per il firmware con 10 zone da 99 canali (Google Drive Bajeton, dal sito bajeton.cn)
 d452157f	Firmware BJ8300_V0.12_20251112.anc e BinTe ANC Bootloader (Google Drive Bajeton)
-dbea909e	Pagina dei download Bajeton
 ecd0802f	Gestione originale di questo programma (file .dat del programma BT-11_CPS, versioni 1.0.8 e 1.0.9: le due versioni salvano i file in formati diversi e non aprono quelli dell'altra, qui si aprono entrambi e si sceglie il formato in cui salvare), impostazioni della radio (finestra «Optional Features» del programma) e aggiornamento del firmware (.anc). Due versioni secondo il firmware: quella originale ha 960 canali in 15 zone da 64 (scheda «Bajeton 8300»); il firmware nuovo, quello del programma BT-11_CPS v1.2.6, ha 990 canali in 10 zone da 99 con il nome e alcune impostazioni in altre posizioni (scheda «firmware nuovo»). Guarda sulla radio quante zone ci sono e quanti canali ha ciascuna. La scheda del firmware nuovo è ricavata dal codice del programma del costruttore e non è ancora provata con una radio vera: se trova il firmware precedente lo segnala e non scrive.
 d6edc671	SHU H28Y Pro
 2a5d831d	Firmware BJ7800_CN_EN_V0.17_20251126.anc e BinTe ANC Bootloader (Google Drive Bajeton)
@@ -2563,7 +2575,6 @@ a398f52c	{0} Ripetitore GMRS.{1}
 ecde57ab	Dalla 4.70 c'è anche la scheda «copia intera» (modo clone, driver di CHIRP), che legge e scrive tutta la memoria in una volta.
 851dc4a0	Scheda dedicata a questo firmware non originale: canali e impostazioni si leggono e si scrivono solo se la radio ha questo firmware (con un altro il programma si ferma senza scrivere e indica la scheda giusta). Con «⬆ Aggiorna il firmware…» lo aggiorni, lo sostituisci con un altro firmware o rimetti quello originale: radio spenta e riaccesa tenendo premuto il PTT, poi il file .bin. Dopo un cambio di firmware usa la scheda di quel firmware. Prima di cambiare firmware salva una copia dei canali.
 145e9cda	BJ-8300 (firmware TEMPRA)
-e9f1014a	TEMPRA
 70161fd4	BJ-8300 TEMPRA
 134046bc	Baojie BJ-8300 TEMPRA
 27b1f8f3	Firmware TEMPRA (tempraturbo)
@@ -6017,6 +6028,12 @@ cd2b7f07	Scheda del proprietario: nome
 d182133e	Testo sotto il logo all'avvio
 7ef05507	documentazione e deposito pubblico dell'autore di Ferrite (solo i fatti)
 1a640576	Posizione fissa, usata quando manca il GPS (locatore oppure latitudine, longitudine; vuoto = nessuna)
+059fefdd	D-STAR · MYCALL
+3beeb9e0	D-STAR · URCALL
+68b766b7	D-STAR · RPT
+ea3b4f31	Liste dei nominativi D-STAR, come le mostra CHIRP: si leggono soltanto.
+65e575f8	CALLSIGN
+320872fb	ICOM-DSTAR-{0}
 2c56ad74	Nomi
 daf3fb64	Dopo questo tempo la trasmissione si interrompe da sola.
 b2dcc4f3	Con il VOX acceso la radio trasmette appena sente un suono.

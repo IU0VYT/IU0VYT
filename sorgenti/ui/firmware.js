@@ -96,8 +96,13 @@ const Firmware = {
     const flTargets = () => Object.keys(FL).filter(k => flAllowed(cardFlavor, k));
     const FLS = {
       save: 'Leggi la radio da questa scheda e salva il file: canali e impostazioni non passano da un firmware all\'altro.',
-      copy: 'Consigliato: fai la copia intera della memoria (passo 2) e conserva il file.',
-      copyMust: 'Fai la copia intera della memoria (passo 2) e conserva il file: senza non si torna indietro da Ferrite.',
+      // 4.77 (Daniele, 22/12/2026): la copia intera che serve è una sola, quella fatta con il firmware
+      // originale di Radtel; dalle schede degli altri firmware non si chiede di farne una nuova
+      copyOrig: 'Fai adesso la copia intera della memoria (passo 2), con il firmware originale di Radtel ancora nella radio, e conserva il file: è la copia che serve per tornare indietro e per passare da un firmware all\'altro.',
+      copyHave: 'Tieni pronta la copia intera fatta all\'inizio con il firmware originale di Radtel: per passare da un firmware all\'altro con il firmware di servizio «Backup & Restore» si ripristina quella. Una copia fatta con un altro firmware non la sostituisce.',
+      copyHaveMust: 'Indica con «Usa una copia già fatta…» (passo 2) la copia intera fatta all\'inizio con il firmware originale di Radtel: è quella che si ripristina per tornare indietro. Una copia fatta con un altro firmware non la sostituisce.',
+      copyOther: 'Da questa scheda la copia si può fare quando vuoi, ma fotografa la radio con il firmware di adesso: per cambiare firmware serve quella fatta con il firmware originale di Radtel.',
+      cNoneAlt: 'Nessuna copia intera controllata dal programma: indica quella fatta con il firmware originale di Radtel.',
       stock: 'Tieni a portata di mano il file .BTF del firmware originale di Radtel: serve per tornare indietro.',
       pending: 'Se la radio ha ricevuto dal telefono un aggiornamento del firmware originale non ancora completato, completalo prima: altrimenti alla prossima accensione verrebbe scritto sopra Ferrite.',
       power: 'Batteria carica e cavo ben inserito. Se il caricamento si interrompe, rimetti la radio in modalità di aggiornamento e ripeti.',
@@ -112,7 +117,7 @@ const Firmware = {
       aSsb: 'Poi, dalla finestra del firmware della scheda nuova, installa il modulo SSB con il pulsante «Installa il modulo SSB…»: ogni ritorno al firmware originale lo toglie dalla radio.',
       noSwapFerrite: 'Da questa scheda Ferrite si può solo aggiornare: per tornare al firmware di Radtel o passare a nicFW950 serve il ripristino della copia intera della memoria, che il programma non fa ancora in modo provato. Per farlo usa la funzione «Back to stock» del programma Ferrite Console dell\'autore.',
       noToFerrite: 'Il passaggio a Ferrite non è offerto da qui: richiede funzioni ancora di prova, presenti solo nelle versioni di prova del programma. Per installare Ferrite usa il programma Ferrite Console dell\'autore.',
-      fCopy: 'Indica la copia intera fatta PRIMA di installare Ferrite con «Usa una copia già fatta…» (passo 2).',
+      fCopy: 'Indica con «Usa una copia già fatta…» (passo 2) la copia intera fatta con il firmware originale di Radtel, prima di installare Ferrite.',
       fService: 'Radio in modalità di aggiornamento: carica il firmware di servizio «Backup & Restore» (passo 1).',
       fRestore: 'Premi «Ripristina una copia intera della memoria…» e scegli la copia.',
       fLoad: 'Di nuovo in modalità di aggiornamento: al passo 1 scegli il firmware di arrivo e avvia.',
@@ -142,7 +147,8 @@ const Firmware = {
       // 4.76: BARA fra i collegamenti; scelta della lingua di BARA
       lBara: 'pagina delle versioni dell\'autore su GitHub: un file .btf per ogni lingua, ognuno con il suo file dei testi .ext.bin',
       blTitle: 'Lingua di BARA',
-      blWhat: 'BARA ha un firmware per ogni lingua e, accanto, un file con i testi. Scegli la lingua: il programma scarica i due file dalla pagina dell\'autore, li controlla con le impronte pubblicate dall\'autore e prepara il firmware al passo 1.',
+      blWhat: 'Scegli la lingua: il programma scarica da solo dalla pagina dell\'autore il firmware e il file dei testi di quella lingua, li controlla con le impronte pubblicate dall\'autore e li installa tutti e due: il firmware quando avvii l\'aggiornamento, i testi subito dopo.',
+      blManual: 'Oppure a mano, con i due file già scaricati: il firmware .btf al passo 1 («File sul PC…») e i testi .ext.bin con «Usa un file .ext.bin già scaricato…».',
       blList: '🌍 Scegli la lingua…',
       blGet: '⬇ Scarica questa lingua',
       blPack: '🈯 Scrivi i testi della lingua nella radio…',
@@ -155,6 +161,17 @@ const Firmware = {
       blAuto: 'Firmware caricato. Ora il programma aspetta che la radio riparta con BARA e scrive i testi della lingua: se non riparte da sola, spegnila e riaccendila.',
       blLater: 'Il firmware è stato caricato. I testi della lingua si possono scrivere anche dopo, con la radio accesa, dal pulsante «Scrivi i testi della lingua nella radio…».',
       blInfo: 'I testi delle lingue stanno in una parte della memoria che il caricatore della radio non scrive: per questo vanno scritti dopo il firmware, con la radio accesa. Senza, BARA funziona in inglese e lo segnala sullo schermo. È la stessa parte di memoria delle icone del menu del firmware originale: tornando all\'originale le icone possono apparire rovinate finché non si ricarica il file ICON di Radtel con il suo programma.',
+      // 4.77 (Daniele, 22/12/2026): la finestra della BJ-8300 dice che il firmware si può anche sostituire
+      // con uno non originale e rimettere quello originale, e da dove si scaricano i due firmware
+      b83Title: 'Bajeton BJ-8300: che cosa puoi fare da questa finestra',
+      b83Upd: 'Aggiornare il firmware originale di Bajeton a una versione più recente.',
+      b83Swap: 'Sostituirlo del tutto con il firmware non originale TEMPRA.',
+      b83Back: 'Ripristinare il firmware originale di Bajeton al posto di TEMPRA.',
+      b83How: 'Il procedimento è sempre lo stesso: al passo 1 scegli il file .anc del firmware che vuoi nella radio.',
+      l83OrigName: 'Firmware originale di Bajeton',
+      l83Orig: 'cartella di Bajeton su Google Drive (file BJ8300_V….anc)',
+      l83Tempra: 'pagina delle versioni dell\'autore su GitHub (file BJ8300_BANK_v….anc)',
+      l83Site: 'Pagina dei download Bajeton',
       // 4.63: «Ricarica», per tornare al firmware della scheda dopo il firmware di servizio
       reload: 'Ricarica',
       reloadWhat: 'rimetti il firmware di questa scheda: per uscire dal firmware di servizio o dopo un caricamento non riuscito',
@@ -170,10 +187,9 @@ const Firmware = {
     };
     // 4.66 (prove di Daniele con la 4.65, passo A6): con Hiram i testi nominano Hiram, non Ferrite
     const FLSH = {
-      copyMust: 'Fai la copia intera della memoria (passo 2) e conserva il file: senza non si torna indietro da Hiram.',
       pending: 'Se la radio ha ricevuto dal telefono un aggiornamento del firmware originale non ancora completato, completalo prima: altrimenti alla prossima accensione verrebbe scritto sopra Hiram.',
       aParts: 'Quando Hiram è partito, scrivi le parti del file .ffw con il pulsante «Hiram: scrivi le parti del file .ffw…» del passo 2.',
-      fCopy: 'Indica la copia intera fatta PRIMA di installare Hiram con «Usa una copia già fatta…» (passo 2).',
+      fCopy: 'Indica con «Usa una copia già fatta…» (passo 2) la copia intera fatta con il firmware originale di Radtel, prima di installare Hiram.',
       cPending: 'Nella copia intera c\'è un aggiornamento del firmware originale in sospeso: completalo prima con il firmware originale, poi rifai la copia. Verso Hiram non si parte.',
       partsNeed: 'Questo pulsante si abilita solo dopo aver scelto al passo 1 il file .ffw di Hiram: le parti da scrivere il programma le prende da quel file.',
       dlgParts: 'Hiram: parti del file .ffw',
@@ -197,14 +213,14 @@ const Firmware = {
       update: 'Aggiorna: carica una versione più nuova dello stesso firmware. Canali e impostazioni restano dove sono.',
       replace: 'Sostituisci: cambia il tipo di firmware. È un\'operazione più delicata: segui i passi uno alla volta e spunta ogni riga solo dopo averla fatta.',
       reload: 'Ricarica: rimette nella radio il firmware di questa scheda, anche nella stessa versione. Serve per uscire dal firmware di servizio «Backup & Restore» o per rimediare a un caricamento non riuscito.',
-      copy: 'La copia intera è la fotografia di tutta la memoria della radio, taratura di fabbrica compresa. È l\'unico modo per riportare la radio esattamente com\'era: conservala in un posto sicuro.',
+      copy: 'La copia intera è la fotografia di tutta la memoria della radio, taratura di fabbrica compresa. Quella che serve è la copia fatta con il firmware originale di Radtel, prima di installare altri firmware: è lei che si ripristina per passare da un firmware all\'altro e per tornare all\'originale. Conservala in un posto sicuro.',
       restore: 'Il ripristino riscrive la memoria della radio con la copia intera. Il programma confronta la taratura: se la copia è di un\'altra radio si ferma senza scrivere niente.',
       parts: 'Ferrite tiene testi, caratteri e logo in una parte della memoria della radio: questo pulsante li scrive dal file .ffw. Senza, Ferrite funziona con i testi di riserva.',
       service: 'Il firmware di servizio «Backup & Restore» è un piccolo programma di nicsure che sa fare solo due cose: leggere tutta la memoria della radio e riscriverla. Con lui acceso la radio non trasmette e non riceve. Non cancella niente: quando hai finito carichi di nuovo il firmware normale.',
       bootmode: 'Modalità di aggiornamento: radio spenta, tieni premuti i due tasti laterali in basso e accendila; sullo schermo compare «Update». In questa modalità la radio accetta sempre un firmware, anche dopo un caricamento non riuscito.',
     };
     const ib = k => ` <button type="button" class="ibtn" data-i="${k}" title="Spiegazione">i</button>`;
-    const FLSI = new Map([[FLS.fService, 'bootmode'], [FLS.fLoad, 'bootmode'], [FLS.power, 'bootmode'], [FLS.copy, 'copy'], [FLS.copyMust, 'copy'], [FLS.fCopy, 'copy'], [FLS.fRestore, 'restore'], [FLS.aParts, 'parts'], [FLSH.aParts, 'parts'], [FLSH.copyMust, 'copy'], [FLSH.fCopy, 'copy'], [FLS.svcCopy, 'service']]);
+    const FLSI = new Map([[FLS.fService, 'bootmode'], [FLS.fLoad, 'bootmode'], [FLS.power, 'bootmode'], [FLS.copyOrig, 'copy'], [FLS.copyHave, 'copy'], [FLS.copyHaveMust, 'copy'], [FLS.fCopy, 'copy'], [FLS.fRestore, 'restore'], [FLS.aParts, 'parts'], [FLSH.aParts, 'parts'], [FLSH.fCopy, 'copy'], [FLS.svcCopy, 'service']]);
     // 4.61: pagine da cui scaricare i firmware (controllate il 14/12/2026)
     const FLLINKS = [
       ['Firmware originale di Radtel', 'https://www.radtels.com/pages/software-download', FLS.lOrig],
@@ -215,12 +231,19 @@ const Firmware = {
       ['BARA', 'https://github.com/jeypnet/KG5ZZB-BARA-RT-950-Pro/releases/latest', FLS.lBara],
       ['Firmware di servizio «Backup & Restore»', 'https://github.com/nicsure/RT-950-Pro-Web-Flasher', FLS.lSvc],
     ];
+    // 4.77: da dove si scaricano i firmware della BJ-8300 (gli stessi indirizzi delle schede del catalogo)
+    const B83LINKS = [
+      [FLS.l83OrigName, 'https://drive.google.com/drive/folders/1J4fUng8bC1uRyRvbDzZNlxdm9puzuANW', FLS.l83Orig],
+      ['TEMPRA', 'https://github.com/tempraturbo/BajetonBJ8300/releases', FLS.l83Tempra],
+      [FLS.l83Site, 'https://www.bajeton.com/it/download/', ''],
+    ];
+    const card8300 = ['bj-8300', 'bj-8300-tempra'].includes(cardId);
     const SVCURL = 'https://raw.githubusercontent.com/nicsure/RT-950-Pro-Web-Flasher/main/rt950pro_flash_backup_restore.btf';
     // la copia intera rispetto al passaggio scelto: si può partire?
     const flCopyGate = (from, to) => {
       if (from === to || (!ferLike(from) && !ferLike(to))) return { ok: true, text: '' };
       const c = rt950copy;
-      if (!c) return { ok: false, text: FLS.cNone };
+      if (!c) return { ok: false, text: from === 'orig' ? FLS.cNone : FLS.cNoneAlt };
       if (!c.ok) return { ok: false, text: FLS.cBad };
       if (ferLike(to) && c.pending) return { ok: false, text: FX('cPending', to === 'hiram') };
       if (ferLike(from)) return c.restored ? { ok: true, text: FLS.cRestored } : { ok: false, text: FLS.cNeedRestore };
@@ -228,10 +251,12 @@ const Firmware = {
     };
     const flSteps = (from, to) => {
       if (ferLike(from)) return { before: [FLS.save, FX('fCopy', from === 'hiram')].concat(to === 'orig' ? [FLS.stock] : [], [FLS.power, FLS.fService, FLS.fRestore, FLS.fLoad]), after: to === 'nicfw' ? [FLS.aOff, FLS.aNicReset, FLS.aCard, FLS.aNicCal] : ferLike(to) ? [FLS.aOff, FLS.aParts, FLS.aCard, FLS.aSsb] : [FLS.aOff, FLS.aCard] };
-      if (ferLike(to)) return { before: [FLS.save, FX('copyMust', to === 'hiram'), FLS.svcCopy, FLS.stock, FX('pending', to === 'hiram'), FLS.power], after: [FLS.aOff, FX('aParts', to === 'hiram'), FLS.aCard, FLS.aSsb] };
-      if (to === 'nicfw') return { before: [FLS.save, FLS.copy, FLS.svcCopy, FLS.stock, FLS.power], after: [FLS.aOff, FLS.aNicReset, FLS.aCard, FLS.aNicCal] };
-      if (to === 'bara') return { before: [FLS.save, FLS.copy, FLS.svcCopy, FLS.stock, FLS.power], after: [FLS.aOff, FLS.aCard, FLS.aBara] };
-      return { before: [FLS.save, FLS.copy, FLS.svcCopy, FLS.power], after: [FLS.aOff, FLS.aOrigData, FLS.aCard] };
+      // 4.77: dalla scheda originale la copia si fa adesso (è quella che serve); dalle altre si usa quella
+      const cp = from === 'orig' ? [FLS.copyOrig, FLS.svcCopy] : ferLike(to) ? [FLS.copyHaveMust] : [FLS.copyHave];
+      if (ferLike(to)) return { before: [FLS.save].concat(cp, [FLS.stock, FX('pending', to === 'hiram'), FLS.power]), after: [FLS.aOff, FX('aParts', to === 'hiram'), FLS.aCard, FLS.aSsb] };
+      if (to === 'nicfw') return { before: [FLS.save].concat(cp, [FLS.stock, FLS.power]), after: [FLS.aOff, FLS.aNicReset, FLS.aCard, FLS.aNicCal] };
+      if (to === 'bara') return { before: [FLS.save].concat(cp, [FLS.stock, FLS.power]), after: [FLS.aOff, FLS.aCard, FLS.aBara] };
+      return { before: [FLS.save].concat(cp, [FLS.power]), after: [FLS.aOff, FLS.aOrigData, FLS.aCard] };
     };
     let flStepsKey = '';
     let baraChained = false; // i testi sono partiti da soli dopo il firmware
@@ -271,13 +296,19 @@ const Firmware = {
               <button type="button" class="btn" data-blget style="display:none">${esc(FLS.blGet)}</button></div>
             <div class="note" data-blstat style="display:none;margin-top:6px"><b>✔ <span>${esc(FLS.blReady)}</span></b> <span data-blwhich></span></div>
             <div style="margin-top:6px"><button type="button" class="btn" data-blpack disabled>${esc(FLS.blPack)}</button>
-              <button type="button" class="btn" data-blfile>${esc(FLS.blFile)}</button></div></div>
+              <button type="button" class="btn" data-blfile>${esc(FLS.blFile)}</button></div>
+            <div class="note" style="margin-top:6px"><span>${esc(FLS.blManual)}</span></div></div>
           <details class="flsvc"><summary><b>🛟 ${esc(FLS.svcTitle)}</b></summary>
             <div><span>${esc(FLS.svcWhat)}</span>${ib('service')}</div>
             <ol><li>${esc(FLS.svc1)}${ib('bootmode')}</li><li>${esc(FLS.svc2)}</li><li>${esc(FLS.svc3)}</li></ol>
             <button type="button" class="btn" data-svcget>⬇ ${esc(FLS.svcGet)}</button></details>
           <details class="flsvc"><summary><b>🌐 ${esc(FLS.linksTitle)}</b></summary>
             <ul>${FLLINKS.map(l => `<li><a href="${l[1]}" data-ext>${esc(l[0])}</a> — <span>${esc(l[2])}</span></li>`).join('')}</ul></details></div>` : ''}
+        ${card8300 ? `<div data-b83 class="fwbox flbox"><b>${esc(FLS.b83Title)}</b>
+          <ul><li>${esc(FLS.b83Upd)}</li><li>${esc(FLS.b83Swap)}</li><li>${esc(FLS.b83Back)}</li></ul>
+          <div><span>${esc(FLS.b83How)}</span></div>
+          <div style="margin-top:6px"><b>🌐 ${esc(FLS.linksTitle)}</b>
+            <ul>${B83LINKS.map(l => `<li><a href="${l[1]}" data-ext>${esc(l[0])}</a>${l[2] ? ` — <span>${esc(l[2])}</span>` : ''}</li>`).join('')}</ul></div></div>` : ''}
         <h4 class="fwh"><span class="num">1</span> Firmware</h4>
         <div class="row"><button class="btn" data-file>📂 File sul PC…</button>
           <span class="note">oppure da Internet:</span>
@@ -294,6 +325,7 @@ const Firmware = {
           <div data-fullcopy class="fwbox" style="display:none"><b>Radtel RT-950 Pro: copia intera della memoria.</b>
             <span>${esc(FLS.fullWhat)}</span>
             <div class="note" style="margin-top:4px"><b>${esc(FLS.svcNeed)}</b></div>
+            ${cardFlavor && cardFlavor !== 'orig' ? `<div class="note" style="margin-top:4px">ℹ <span>${esc(FLS.copyOther)}</span></div>` : ''}
             <div style="margin-top:6px"><button class="btn" data-fcbtn disabled>💾 Copia intera della memoria (4 MiB)…</button>${ib('copy')}</div>
             <div data-rt950exp style="display:none;margin-top:8px;border-top:1px dashed #b60;padding-top:6px"><b>${esc(FLS.wTitle)}</b>
               <div style="margin-top:6px"><button class="btn" data-frbtn disabled>♻ Ripristina una copia intera della memoria…</button>${ib('restore')}
@@ -603,7 +635,7 @@ const Firmware = {
       $('[data-fpneed]', el).style.display = $('[data-fpbtn]', el).style.display !== 'none' && !(fw && fw.ffwParts) ? '' : 'none';
       // 4.60: stato della copia intera controllata dal programma
       $('[data-cpbtn]', el).disabled = running;
-      $('[data-cpstat]', el).textContent = !rt950copy ? FLS.cNone : !rt950copy.ok ? FLS.cBad : rt950copy.pending && !ferLike(cardFlavor) ? FX('cPending', hiramCtx()) : rt950copy.restored ? FLS.cRestored : FLS.cOk;
+      $('[data-cpstat]', el).textContent = !rt950copy ? (cardFlavor && cardFlavor !== 'orig' ? FLS.cNoneAlt : FLS.cNone) : !rt950copy.ok ? FLS.cBad : rt950copy.pending && !ferLike(cardFlavor) ? FX('cPending', hiramCtx()) : rt950copy.restored ? FLS.cRestored : FLS.cOk;
       $('[data-cppath]', el).textContent = rt950copy ? rt950copy.path : '';
     };
     $$('input,select', el).forEach(x => x.addEventListener('change', refresh));

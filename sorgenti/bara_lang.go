@@ -63,10 +63,9 @@ import (
 var baraRelBase = "https://github.com/jeypnet/KG5ZZB-BARA-RT-950-Pro/releases/latest/download/"
 
 const (
-	baraSumsName = "SHA256SUMS.txt"
-	baraSumsMax  = 64 << 10
-	baraBtfMax   = 2 << 20
-	baraPackMax  = 1 << 20
+	baraSumsMax = 64 << 10
+	baraBtfMax  = 2 << 20
+	baraPackMax = 1 << 20
 
 	baraExtHdrAt  = 0x080A8000 // settore della testata
 	baraExtDataAt = 0x080A8800
@@ -109,6 +108,12 @@ const (
 
 	baraPackTries = 3
 )
+
+// baraSumsNames: nomi con cui l'autore pubblica l'elenco delle impronte. Dalla
+// versione 2.0 il file si chiama «SHA256SUMS», senza estensione (controllato
+// il 22/12/2026 sulle versioni 2.2.7 e 2.2.9); fino alla 1.7.9 era
+// «SHA256SUMS.txt». La 4.76 chiedeva solo il secondo: «404 Not Found».
+var baraSumsNames = []string{"SHA256SUMS", "SHA256SUMS.txt"}
 
 // parole di sblocco della memoria del processore (AT32F403A, manuale di
 // riferimento del costruttore, sezione sulla memoria flash): la radio non le
@@ -244,6 +249,13 @@ func baraParseSums(text string) (*baraRelease, error) {
 	return rel, nil
 }
 
+// errBaraMissing: il file chiesto non c'è nella pagina dell'autore (404)
+type baraMissing struct{}
+
+func (baraMissing) Error() string { return errBaraRel.Error() }
+
+var errBaraMissing error = baraMissing{}
+
 func baraFetch(name string, max int) ([]byte, error) {
 	req, err := http.NewRequest("GET", baraRelBase+name, nil)
 	if err != nil {
@@ -255,6 +267,9 @@ func baraFetch(name string, max int) ([]byte, error) {
 		return nil, fmt.Errorf("download non riuscito: %v", err)
 	}
 	defer resp.Body.Close()
+	if resp.StatusCode == 404 {
+		return nil, errBaraMissing
+	}
 	if resp.StatusCode != 200 {
 		return nil, fmt.Errorf("download non riuscito: il server ha risposto %s", resp.Status)
 	}
@@ -268,12 +283,26 @@ func baraFetch(name string, max int) ([]byte, error) {
 	return b, nil
 }
 
+// baraFetchRelease: l'elenco delle impronte dell'ultima versione, cercato con
+// tutti i nomi usati dall'autore; un nome che non c'è (404) o un file che non
+// elenca nessuna lingua fa provare il successivo
 func baraFetchRelease() (*baraRelease, error) {
-	b, err := baraFetch(baraSumsName, baraSumsMax)
-	if err != nil {
-		return nil, err
+	var last error = errBaraRel
+	for _, name := range baraSumsNames {
+		b, err := baraFetch(name, baraSumsMax)
+		if err == errBaraMissing {
+			continue
+		}
+		if err != nil {
+			return nil, err
+		}
+		rel, err := baraParseSums(string(b))
+		if err == nil {
+			return rel, nil
+		}
+		last = err
 	}
-	return baraParseSums(string(b))
+	return nil, last
 }
 
 // file: scarica un file della versione e lo confronta con la sua impronta

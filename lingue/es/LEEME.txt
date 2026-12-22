@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANALES, REPETIDORES Y FIRMWARE DE LAS RADIOS TRANSCEPTORAS
 ==========================================================================
-Versión 4.76.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
+Versión 4.77.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sitio web: https://iu0vyt.github.io/IU0VYT/
 Código fuente y versiones: https://github.com/IU0VYT/IU0VYT
@@ -10,6 +10,24 @@ Esta es la traducción al español de LEGGIMI.txt (el original italiano es el te
 referencia). Las novedades de las versiones anteriores están en el CHANGELOG.txt
 italiano de la carpeta principal (CHANGELOG.txt aquí contiene la entrada 4.13
 traducida).
+Novedades de la 4.77.0:
+- Radtel RT-950 Pro con BARA, elección del idioma: corregido el error «404 Not
+  Found» del botón «Elegir el idioma…» (la lista de idiomas se pedía a la página
+  del autor con un nombre de archivo equivocado); el recuadro dice ahora que la
+  elección descarga e instala por sí sola el firmware y los textos del idioma, y
+  sigue disponible la vía manual con los dos archivos ya descargados
+- Radtel RT-950 Pro, copia completa de la memoria: los procedimientos de cambio
+  de firmware dicen ahora que la copia que hace falta es la hecha con el
+  firmware original de Radtel: desde la ficha original se hace antes de cambiar
+  de firmware, desde las fichas de los otros firmwares (nicFW950, Ferrite,
+  Hiram, BARA) se indica esa, sin pedir una nueva
+- Bajeton BJ-8300, ventana del firmware: dice ahora que el firmware se puede
+  actualizar, sustituir por completo por el firmware no original TEMPRA y
+  devolver al original, con los enlaces para descargar los dos firmwares
+- Icom ID-31A, ID-51, ID-51 Plus e ID-51 Plus2: entre los ajustes, las listas de
+  indicativos D-STAR (MYCALL, URCALL, repetidores), de solo lectura como en
+  CHIRP
+- Galería: 829 modelos de 64 marcas (779 con canales, 701 con ajustes).
 Novedades de la 4.76.0:
 - Radtel RT-950 Pro con BARA, elección del idioma: en la ventana del firmware el
   nuevo recuadro «Idioma de BARA» muestra los idiomas publicados por el autor,

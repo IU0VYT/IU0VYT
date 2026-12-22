@@ -328,7 +328,7 @@ func TestBaraLinguaAPI476(t *testing.T) {
 	web := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		n := strings.TrimPrefix(r.URL.Path, "/")
 		asked = append(asked, n)
-		if n == baraSumsName {
+		if n == "SHA256SUMS" { // il nome vero nella pagina dell'autore
 			w.Write([]byte(sums))
 		} else if b, ok := files[n]; ok {
 			w.Write(b)
@@ -371,7 +371,7 @@ func TestBaraLinguaAPI476(t *testing.T) {
 		t.Error("il file rifiutato è stato salvato")
 	}
 	for _, n := range asked {
-		if n != baraSumsName && files[n] == nil {
+		if n != "SHA256SUMS" && files[n] == nil {
 			t.Errorf("richiesta inattesa: %q", n)
 		}
 	}
