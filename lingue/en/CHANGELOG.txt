@@ -7,6 +7,23 @@ history of the earlier versions (1.0 - 4.12) is in the Italian original,
 CHANGELOG.txt, in the main folder of the package; the main news of each version is
 also summarized in GUIDE.txt.
 
+4.78.0 (22/12/2026)
+-------------------
+- Radtel RT-950 Pro with BARA, language texts after the firmware: fixed the
+  error “the BARA firmware in the radio does not use the language file” that
+  appeared when the texts started by themselves right after the firmware was
+  loaded (for example going from Ferrite to BARA): any error line from the radio
+  that had just restarted was taken for a firmware that was too old; the program
+  now waits, retries and writes in the log what the radio answered
+- Radtel RT-950 Pro, origin of the full copy: the program remembers which
+  firmware was in the radio when each full copy was made (the tab it was made
+  from; for a copy pointed to by hand it asks) and warns, before using or
+  restoring it, if it is not the one made with the original Radtel firmware
+- Kenwood TM-G707 and TM-V7: new tabs for the two mobile radios (channels read
+  and written one at a time with the radio switched on; the TM-V7 has one tab
+  per band), with the repeater offset written to the radio
+- Gallery: 831 models of 64 brands (781 with channels, 701 with settings).
+
 4.77.0 (22/12/2026)
 -------------------
 - Radtel RT-950 Pro with BARA, language choice: fixed the “404 Not Found” error

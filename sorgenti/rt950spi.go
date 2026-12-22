@@ -183,6 +183,7 @@ func spiCheck(img []byte) error {
 func (a *App) apiFwFullCopy(r *http.Request) (interface{}, error) {
 	var req struct {
 		Port string `json:"port"`
+		Card string `json:"card"` // 4.78: firmware della scheda aperta (origine della copia)
 	}
 	if err := decode(r, &req); err != nil {
 		return nil, err
@@ -204,7 +205,7 @@ func (a *App) apiFwFullCopy(r *http.Request) (interface{}, error) {
 			return nil, err
 		}
 		// 4.60: è la copia controllata dal programma per i passaggi fra firmware
-		if err := a.rt950RememberCopy(p, img, true); err != nil {
+		if err := a.rt950RememberCopy(p, img, true, req.Card); err != nil {
 			j.logf("Copia non registrata: %v", err)
 		}
 		sum := sha256.Sum256(img)

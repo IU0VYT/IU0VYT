@@ -674,6 +674,14 @@ a8e43eb3	Nessuna copia intera controllata dal programma: fai la copia intera opp
 f8eb9944	Copia intera pronta. Manca il ripristino nella radio: finché non è riuscito, il firmware di arrivo non parte.
 f99c1fc4	Copia intera ripristinata nella radio: ora puoi caricare il firmware di arrivo.
 db4e6b62	Copia intera controllata dal programma: pronta.
+9a708724	Fatta con il firmware originale di Radtel.
+96c5234c	Attenzione: questa copia non è stata fatta con il firmware originale di Radtel. Per passare da un firmware all'altro serve quella fatta con l'originale.
+ab647fe7	Il programma non sa con quale firmware è stata fatta questa copia: controlla che sia quella fatta con il firmware originale di Radtel.
+218a8211	Origine della copia intera
+6bf88377	Con quale firmware nella radio è stata fatta questa copia?
+ee45ca2b	Originale Radtel
+e4f6399b	Un altro firmware
+800889f1	Non lo so
 267f13dc	Questo firmware di servizio non riavvia la radio da solo: spegnila e riaccendila tu.
 bf8911e6	La copia intera richiede il firmware di servizio «Backup & Restore»: vedi il riquadro qui sotto.
 f2805a38	Firmware di servizio «Backup & Restore»
@@ -753,6 +761,7 @@ f0c3ac6f	La copia intera è la fotografia di tutta la memoria della radio, tarat
 e05bf923	Spiegazione
 6271d503	Firmware originale di Radtel
 e9f1014a	TEMPRA
+a743d018	Continua
 a813633e	Il file è {0}: va bene per aggiornare il firmware di questa scheda.
 275efd88	Il file è {0}: va bene per la sostituzione che hai scelto.
 0c98169d	ℹ Firmware di servizio o di prova di nicsure: non è un firmware per l'uso normale. Dopo averlo usato, carica di nuovo il firmware della radio.
@@ -972,7 +981,6 @@ dcf24131	Vuoi leggere l'intera memoria (4 MiB) della Radtel RT-950 Pro collegata
 7674e3a7	Prima carica nella radio, da questa finestra, il firmware di servizio «Backup & Restore» di nicsure (rt950pro_flash_backup_restore.btf) e lascia la radio accesa.
 6e69d87d	La copia dura alcuni minuti e non scrive niente nella radio. Alla fine carica di nuovo il firmware normale.
 1ff87fe1	Avvia la copia
-a743d018	Continua
 131432ac	Stai per riscrivere TUTTA la memoria della Radtel RT-950 Pro collegata a {0}, taratura di fabbrica compresa, con il file: {1}
 09909b10	La radio deve avere caricato il firmware di servizio «Backup & Restore» di nicsure ed essere accesa.
 9767594c	Usa SOLO la copia fatta da questa stessa radio: con la copia di un'altra radio la radio resta starata o non parte.
@@ -1727,9 +1735,14 @@ f41f19e3	Deutsch
 4d9184f0	Русский
 07ffda29	Polski
 dc188393	Nederlands
-ef7f8a2a	ok link v1
 7557473a	la radio non risponde
 159dfe86	ok text
+a425af1f	La radio risponde con BARA {0}
+0cf676cd	Collegamento per i testi, tentativo {0}: la radio ha risposto «{1}»
+e6b90d0f	Collegamento per i testi, tentativo {0}: {1}
+83cc746e	Scrittura dei testi, tentativo {0}: {1}
+c8979e00	ext status: needed={0} state={1} build={2} length={3}
+8fa787ae	rifiuto della radio, codice {0} al messaggio {1}
 6944ab9e	Scegli il file della lingua di BARA
 399059fc	File della lingua di BARA (*.ext.bin)|*.ext.bin;*.bin|Tutti i file|*.*
 11533aab	scegli la porta del cavo di programmazione
@@ -3831,6 +3844,12 @@ b74bc2f5	Kenwood TH-D7A / TH-D7E
 84020a5d	Kenwood TH-D7A(G) / TH-D7E(G)
 80b609f1	Kenwood TH-K2AT / TH-K2E / TH-K2ET
 eaf549cd	{0}100 canali (0-99); i nomi ci sono solo se la radio è impostata a 50 canali con nome (in quel caso i canali da 50 in su non esistono e la radio li rifiuta). Subtono in trasmissione, subtono o codice DCS uguale nei due versi; ponti fino a 69,95 MHz di scostamento. Comandi del driver di CHIRP, provati con una radio simulata.
+6bc236a5	{0}Canali numerati da 1: 180 sulla TM-G707; sulla TM-V7 fino a 200 per banda, e ogni banda ha la sua scheda. Subtono in trasmissione o uguale nei due versi (niente DCS); ponti fino a 29,95 MHz di scostamento. Le posizioni che la radio non ha vengono saltate in lettura e rifiutate in scrittura. {1}
+49302f9b	Kenwood TM-G707A / TM-G707E
+ea5a1e35	TM-V7 (VHF)
+bdbde8a8	Kenwood TM-V7A / TM-V7E (VHF)
+b3d7167e	TM-V7 (UHF)
+8837d80b	Kenwood TM-V7A / TM-V7E (UHF)
 9f88fa5a	{0}200 canali (0-199); i nomi ci sono solo se la radio è impostata a 100 canali con nome (in quel caso i canali da 100 in su non esistono e la radio li rifiuta). {1} Subtono in trasmissione, subtono o codice DCS uguale nei due versi; ponti fino a 69,95 MHz di scostamento. Comandi del driver di CHIRP, provati con una radio simulata.
 60e9a2af	{0}1000 canali (0-999): la lettura completa richiede alcuni minuti. Subtono in trasmissione, subtono o codice DCS uguale nei due versi; ponti fino a 99,95 MHz di scostamento, oltre si usa la frequenza di trasmissione separata; FM, FM stretta e AM (banda aerea). La porta è quella del PC sul corpo della radio (non quella del frontalino). {1}
 b5293a05	Kenwood TM-271A / TM-271E
@@ -3844,7 +3863,7 @@ b5cf7e90	Gamma UHF secondo la versione (438-490 MHz la A, 430-440 MHz la E).
 cce84c13	tono «{0}» non disponibile su questa radio, impostato OFF
 a0e87eb4	la radio non ha questa combinazione di toni (mai il solo tono in ricezione o codici invertiti)
 c4fad8d7	MNA {0}
-3abf08e3	MNA 0,{0}
+356abf90	MNA {0},{1}
 c2efd81a	la radio è un altro modello ({0})
 f1f2482e	Kenwood {0}
 154febf8	250 posizioni con nomi di 10 caratteri, divise nei gruppi (zone) della radio. Radio professionale: si programma col cavo di programmazione Kenwood, accendendo la radio dopo aver collegato il cavo. La lista mostra le posizioni della memoria: un canale modificato resta nel suo gruppo con il suo numero; un canale nuovo entra nel gruppo del canale che lo precede nella lista (il primo gruppo se non ce n'è) con il primo numero libero. Segnalazione, compander, blocco del canale occupato e «beat shift» si conservano. I gruppi non si creano e non si cancellano da qui. Driver di CHIRP.
@@ -5483,11 +5502,11 @@ f79ad19c	tono DCS {0} non gestito: impostato OFF
 c534cf06	modulazione AM
 ca44127f	il file della copia intera non si trova più
 eea1f4cd	il file della copia intera è cambiato dopo il controllo
+642d6d04	fai prima la copia intera della memoria
 2d29f5b4	Scegli la copia intera della memoria
 90a1da59	Copia intera della RT-950 Pro (*.950spi, *.bin)|*.950spi;*.bin|Tutti i file|*.*
 6b34e1e8	il file non è una copia intera della RT-950 Pro: deve essere di {0} byte esatti (questo è di {1})
 cde247b8	questo file del firmware originale ha una forma che il programma non conosce: non viene caricato
-642d6d04	fai prima la copia intera della memoria
 2a3fae90	RIPRISTINA
 010c841d	TARATURA DIVERSA
 14f94c69	funzione sperimentale: disponibile solo nelle versioni di prova

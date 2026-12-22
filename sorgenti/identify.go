@@ -2241,6 +2241,11 @@ func identShape(m *genModel) string {
 		if o.rb66 {
 			n = o.memsize // 4.47: RB66 (224 byte) e RB66P (232): stessa sigla, memorie diverse
 		}
+	case *kwlOpt:
+		if o.tag != "" {
+			// 4.78: le due schede della TM-V7 (VHF e UHF) leggono banchi diversi
+			return fmt.Sprintf("%s/%d/%s", famName(m), n, o.tag)
+		}
 	case *btmOpt:
 		// 4.50: la KT8900D si legge a blocchi da 16 byte (le altre da 64): è un'altra lettura
 		return fmt.Sprintf("%s/%d/%d", famName(m), n, o.block)

@@ -59,7 +59,16 @@ type rt950Copy struct {
 	SHA  string `json:"sha256"`
 	When string `json:"when"`           // quando è stata registrata
 	Made bool   `json:"made,omitempty"` // fatta da questo programma (false: scelta dall'utente)
+	// 4.78: firmware che la radio aveva quando la copia è stata fatta (scheda
+	// aperta, oppure detto dall'utente: «orig» o «other»); vuoto = non si sa
+	From string `json:"from,omitempty"`
 }
+
+// rt950Froms: le origini che il programma registra
+var rt950Froms = map[string]bool{"orig": true, "nicfw": true, "ferrite": true, "hiram": true, "bara": true, "other": true}
+
+// rt950OriginsMax: quante origini si ricordano (le copie di una radio sono poche)
+const rt950OriginsMax = 64
 
 // rt950CopyInfo: stato della copia per la finestra e per i controlli del server
 type rt950CopyInfo struct {
@@ -69,6 +78,7 @@ type rt950CopyInfo struct {
 	OK       bool   `json:"ok"`       // il file c'è, è integro ed è una copia plausibile
 	Pending  bool   `json:"pending"`  // contiene un aggiornamento dell'originale in sospeso
 	Restored bool   `json:"restored"` // ripristinata nella radio da meno di 24 ore
+	From     string `json:"from"`     // 4.78: origine della copia («» = non si sa)
 	Why      string `json:"why,omitempty"`
 }
 
@@ -88,7 +98,10 @@ func (a *App) rt950CopyState() *rt950CopyInfo {
 	if c == nil || c.Path == "" {
 		return nil
 	}
-	out := &rt950CopyInfo{Path: c.Path, When: c.When, Made: c.Made}
+	out := &rt950CopyInfo{Path: c.Path, When: c.When, Made: c.Made, From: c.From}
+	if out.From == "" {
+		out.From = st.RT950Origins[c.SHA]
+	}
 	img, err := os.ReadFile(c.Path)
 	if err != nil {
 		out.Why = "il file della copia intera non si trova più"
@@ -110,15 +123,47 @@ func (a *App) rt950CopyState() *rt950CopyInfo {
 	return out
 }
 
-// rt950RememberCopy registra una copia controllata
-func (a *App) rt950RememberCopy(path string, img []byte, made bool) error {
+// rt950RememberCopy registra una copia controllata. from (4.78) = firmware che
+// la radio aveva quando è stata fatta («» = non si sa: vale ciò che il
+// programma ricorda di quel file)
+func (a *App) rt950RememberCopy(path string, img []byte, made bool, from string) error {
 	if err := spiFileCheck(img); err != nil {
 		return err
 	}
 	sum := sha256.Sum256(img)
+	sha := hex.EncodeToString(sum[:])
 	st := a.store.Get()
-	st.RT950Copy = &rt950Copy{Path: path, SHA: hex.EncodeToString(sum[:]), When: time.Now().Format(time.RFC3339), Made: made}
+	rt950SetOrigin(&st, sha, from, made)
+	st.RT950Copy = &rt950Copy{Path: path, SHA: sha, When: time.Now().Format(time.RFC3339), Made: made, From: st.RT950Origins[sha]}
 	return a.store.SaveSettings(st)
+}
+
+// rt950SetOrigin (4.78) ricorda l'origine di una copia. Ciò che il programma
+// ha visto da sé (sure) vale più di ciò che ha detto l'utente; una copia fatta
+// dalla scheda originale resta tale anche se la stessa memoria viene copiata
+// di nuovo da un'altra scheda (è la stessa copia, byte per byte)
+func rt950SetOrigin(st *Settings, sha, from string, sure bool) {
+	if !rt950Froms[from] {
+		return
+	}
+	old := st.RT950Origins[sha]
+	if old == "orig" || (old != "" && !sure) {
+		return
+	}
+	m := make(map[string]string, len(st.RT950Origins)+1)
+	for k, v := range st.RT950Origins {
+		m[k] = v
+	}
+	if len(m) >= rt950OriginsMax && old == "" {
+		for k, v := range m { // si fa posto togliendo una copia non originale
+			if v != "orig" {
+				delete(m, k)
+				break
+			}
+		}
+	}
+	m[sha] = from
+	st.RT950Origins = m
 }
 
 // rt950RememberRestore: il ripristino di questa copia è riuscito adesso
@@ -127,10 +172,40 @@ func (a *App) rt950RememberRestore(path string, img []byte) {
 	sha := hex.EncodeToString(sum[:])
 	st := a.store.Get()
 	if st.RT950Copy == nil || st.RT950Copy.SHA != sha {
-		st.RT950Copy = &rt950Copy{Path: path, SHA: sha, When: time.Now().Format(time.RFC3339)}
+		st.RT950Copy = &rt950Copy{Path: path, SHA: sha, When: time.Now().Format(time.RFC3339), From: st.RT950Origins[sha]}
 	}
 	st.RT950Restored, st.RT950RestoredSHA = time.Now().Format(time.RFC3339), sha
 	_ = a.store.SaveSettings(st)
+}
+
+// apiFwCopyOrigin (4.78): l'utente dice con quale firmware è stata fatta la
+// copia che ha indicato («orig» oppure «other»). Vale solo se il programma
+// non lo sa già da sé
+func (a *App) apiFwCopyOrigin(r *http.Request) (interface{}, error) {
+	var req struct {
+		From string `json:"from"`
+	}
+	if err := decode(r, &req); err != nil {
+		return nil, err
+	}
+	if req.From != "orig" && req.From != "other" {
+		return nil, errors.New("richiesta non valida")
+	}
+	st := a.store.Get()
+	c := st.RT950Copy
+	if c == nil || c.Path == "" {
+		return nil, errors.New("fai prima la copia intera della memoria")
+	}
+	if c.From == "" && st.RT950Origins[c.SHA] == "" {
+		rt950SetOrigin(&st, c.SHA, req.From, false)
+		cc := *c
+		cc.From = req.From
+		st.RT950Copy = &cc
+		if err := a.store.SaveSettings(st); err != nil {
+			return nil, err
+		}
+	}
+	return a.rt950CopyState(), nil
 }
 
 // rt950AfterLoad (4.61): un firmware della RT-950 Pro è stato caricato fino in
@@ -177,7 +252,7 @@ func (a *App) apiFwCopyPick(r *http.Request) (interface{}, error) {
 	if err != nil {
 		return nil, fmt.Errorf("impossibile leggere il file: %v", err)
 	}
-	if err := a.rt950RememberCopy(p, img, false); err != nil {
+	if err := a.rt950RememberCopy(p, img, false, ""); err != nil {
 		return nil, err
 	}
 	return a.rt950CopyState(), nil

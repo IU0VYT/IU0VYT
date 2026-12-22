@@ -5283,7 +5283,6 @@ b74bc2f5	Kenwood TH-D7A / TH-D7E
 80b609f1	Kenwood TH-K2AT / TH-K2E / TH-K2ET
 eaf549cd	{0}100 个信道（0-99）；只有电台设为 50 个带名称信道时才有名称（此时 50 及以上的信道不存在，电台会拒绝）。发射亚音，或收发相同的亚音或 DCS 码；中继频差最大 69.95 MHz。使用 CHIRP 驱动的命令，用模拟电台测试过。
 c4fad8d7	MNA {0}
-3abf08e3	MNA 0,{0}
 991a44e8	专业电台：使用 Kenwood 写频线编程，先接好线再开机。电台的版本（频段和信道数）从其存储器中读取；频率范围为厂商范围放宽 4%，与 CHIRP 相同。
 f1f2482e	Kenwood {0}
 fb5fd5d7	信道无名称。{0}繁忙信道锁定和“beat shift”保留；信道的 DTMF / 双音信令在每次写入时清除，与 CHIRP 的做法相同。CHIRP 驱动（实验性）。
@@ -7272,7 +7271,6 @@ b556437a	{0} — BARA {1}
 38c910e9	Português
 07ffda29	Polski
 dc188393	Nederlands
-ef7f8a2a	ok link v1
 159dfe86	ok text
 98d8cfdb	现在就做完整存储备份（第 2 步），趁电台里还是 Radtel 原厂固件，并保存好文件：返回原厂固件和在各固件之间切换，用的就是这份备份。
 86058690	请准备好最初在 Radtel 原厂固件下做的完整备份：通过服务固件“Backup & Restore”从一个固件换到另一个固件时，恢复的就是这一份。在其他固件下做的备份不能代替它。
@@ -7298,3 +7296,24 @@ ea3b4f31	D-STAR 呼号列表，与 CHIRP 中显示的一样：只读。
 68b766b7	D-STAR · RPT
 65e575f8	CALLSIGN
 320872fb	ICOM-DSTAR-{0}
+9a708724	使用 Radtel 原厂固件制作。
+96c5234c	注意：此副本不是在 Radtel 原厂固件下制作的。在不同固件之间切换时，需要使用在原厂固件下制作的副本。
+ab647fe7	程序不知道此副本是在哪个固件下制作的：请确认它是在 Radtel 原厂固件下制作的副本。
+218a8211	完整副本的来源
+6bf88377	制作此副本时，电台里是哪个固件？
+ee45ca2b	Radtel 原厂
+e4f6399b	其他固件
+800889f1	不知道
+a425af1f	电台以 BARA {0} 应答
+0cf676cd	文本连接，第 {0} 次尝试：电台应答“{1}”
+e6b90d0f	文本连接，第 {0} 次尝试：{1}
+83cc746e	写入文本，第 {0} 次尝试：{1}
+8fa787ae	电台拒绝，代码 {0}，消息 {1}
+6bc236a5	{0}信道从 1 开始编号：TM-G707 为 180 个；TM-V7 每个波段最多 200 个，每个波段有自己的标签页。发射亚音或收发相同的亚音（无 DCS）；中继频差最大 29.95 MHz。电台没有的位置在读取时跳过，在写入时被拒绝。{1}
+49302f9b	Kenwood TM-G707A / TM-G707E
+8837d80b	Kenwood TM-V7A / TM-V7E (UHF)
+bdbde8a8	Kenwood TM-V7A / TM-V7E (VHF)
+b3d7167e	TM-V7 (UHF)
+ea5a1e35	TM-V7 (VHF)
+356abf90	MNA {0},{1}
+c8979e00	ext status: needed={0} state={1} build={2} length={3}

@@ -127,6 +127,15 @@ const Firmware = {
       cNeedRestore: 'Copia intera pronta. Manca il ripristino nella radio: finché non è riuscito, il firmware di arrivo non parte.',
       cRestored: 'Copia intera ripristinata nella radio: ora puoi caricare il firmware di arrivo.',
       cOk: 'Copia intera controllata dal programma: pronta.',
+      // 4.78: origine della copia (scheda da cui è stata fatta, oppure detta dall'utente)
+      cFromOrig: 'Fatta con il firmware originale di Radtel.',
+      cFromOther: 'Attenzione: questa copia non è stata fatta con il firmware originale di Radtel. Per passare da un firmware all\'altro serve quella fatta con l\'originale.',
+      cFromUnknown: 'Il programma non sa con quale firmware è stata fatta questa copia: controlla che sia quella fatta con il firmware originale di Radtel.',
+      cFromTitle: 'Origine della copia intera',
+      cFromAsk: 'Con quale firmware nella radio è stata fatta questa copia?',
+      cFromBtnOrig: 'Originale Radtel',
+      cFromBtnOther: 'Un altro firmware',
+      cFromBtnDunno: 'Non lo so',
       noReboot: 'Questo firmware di servizio non riavvia la radio da solo: spegnila e riaccendila tu.',
       // 4.61: il firmware di servizio va nominato dovunque serve (richiesta di Daniele del 14/12/2026)
       svcCopy: 'La copia intera richiede il firmware di servizio «Backup & Restore»: vedi il riquadro qui sotto.',
@@ -249,6 +258,10 @@ const Firmware = {
       if (ferLike(from)) return c.restored ? { ok: true, text: FLS.cRestored } : { ok: false, text: FLS.cNeedRestore };
       return { ok: true, text: FLS.cOk };
     };
+    // 4.78: origine della copia registrata: testo per il riquadro e conferma prima di usarla
+    const copyFromText = (from) => from === 'orig' ? FLS.cFromOrig : from ? FLS.cFromOther : FLS.cFromUnknown;
+    const copyFromConfirm = async (from) => from === 'orig' || (await chooseDlg(FLS.cFromTitle, copyFromText(from),
+      [{ id: 'no', label: 'Annulla', primary: true }, { id: 'ok', label: 'Continua' }])) === 'ok';
     const flSteps = (from, to) => {
       if (ferLike(from)) return { before: [FLS.save, FX('fCopy', from === 'hiram')].concat(to === 'orig' ? [FLS.stock] : [], [FLS.power, FLS.fService, FLS.fRestore, FLS.fLoad]), after: to === 'nicfw' ? [FLS.aOff, FLS.aNicReset, FLS.aCard, FLS.aNicCal] : ferLike(to) ? [FLS.aOff, FLS.aParts, FLS.aCard, FLS.aSsb] : [FLS.aOff, FLS.aCard] };
       // 4.77: dalla scheda originale la copia si fa adesso (è quella che serve); dalle altre si usa quella
@@ -334,7 +347,8 @@ const Firmware = {
                 <button class="btn" data-cxbtn disabled>${esc(FLSH.copyOut)}</button>
                 <span data-ssbox style="display:none"><button class="btn" data-ssbtn disabled>${esc(FLSH.ssbBtn)}</button>${ib('ssb')}</span></div>
               <div class="note" data-fpneed style="display:none;margin-top:6px"></div>
-              <div class="note" style="margin-top:6px"><span data-cpstat></span> <span data-cppath></span></div></div></div>
+              <div class="note" style="margin-top:6px"><span data-cpstat></span> <span data-cppath></span></div>
+              <div data-cpfrom style="display:none;margin-top:4px"></div></div></div>
         </div>
         <div data-panel="anc" style="display:none">
           <div class="row radiolist" data-modesel><label class="l">Stato della radio</label><div>
@@ -636,6 +650,10 @@ const Firmware = {
       // 4.60: stato della copia intera controllata dal programma
       $('[data-cpbtn]', el).disabled = running;
       $('[data-cpstat]', el).textContent = !rt950copy ? (cardFlavor && cardFlavor !== 'orig' ? FLS.cNoneAlt : FLS.cNone) : !rt950copy.ok ? FLS.cBad : rt950copy.pending && !ferLike(cardFlavor) ? FX('cPending', hiramCtx()) : rt950copy.restored ? FLS.cRestored : FLS.cOk;
+      const cpf = $('[data-cpfrom]', el);
+      cpf.style.display = rt950copy && rt950copy.ok ? '' : 'none';
+      cpf.className = rt950copy && rt950copy.from === 'orig' ? 'note' : 'fwwarn';
+      cpf.textContent = rt950copy && rt950copy.ok ? (rt950copy.from === 'orig' ? '✔ ' : '⚠ ') + copyFromText(rt950copy.from) : '';
       $('[data-cppath]', el).textContent = rt950copy ? rt950copy.path : '';
     };
     $$('input,select', el).forEach(x => x.addEventListener('change', refresh));
@@ -902,6 +920,8 @@ const Firmware = {
           : rec ? 'Modalità di recupero: dopo aver premuto «Aggiorna», porta subito la radio in modalità aggiornamento.\n'
           : 'La radio verrà prima identificata' + (req.skipIdentify ? ' (identificazione saltata su tua richiesta)' : '') + (req.backup ? ' e ne verrà salvata una copia' : '') + '; poi verrà portata in modalità aggiornamento.\n';
       }
+      // 4.78: un passaggio che usa la copia intera, con una copia non fatta con l'originale: lo dice prima
+      if (cardFlavor && flMode() === 'replace' && (ferLike(cardFlavor) || ferLike(flWanted())) && rt950copy && rt950copy.ok && !(await copyFromConfirm(rt950copy.from))) return;
       const what = `${fw.name}${fw.version ? ' (' + fw.version + ')' : ''}`;
       const c = await chooseDlg('Conferma l\'aggiornamento del firmware',
         `Vuoi installare ${what} nella ${fw.target} collegata a ${req.port}?\n` + how +
@@ -947,7 +967,7 @@ const Firmware = {
         setNotes([]);
         $('[data-ok]', el).disabled = true;
         $('[data-no]', el).classList.remove('primary');
-        await api('fw/fullcopy', { port: sel.value }, { quiet: true });
+        await api('fw/fullcopy', { port: sel.value, card: cardFlavor }, { quiet: true });
         poll(done, tick);
       } catch (e) {
         running = false;
@@ -1022,7 +1042,14 @@ const Firmware = {
     };
     $('[data-cpbtn]', el).onclick = async () => {
       if (running) return;
-      try { rt950copy = await api('fw/fullcopy/pick', {}, { quiet: true }); refresh(); } catch (e) { reportError(e); }
+      try {
+        rt950copy = await api('fw/fullcopy/pick', {}, { quiet: true }); refresh();
+        // 4.78: di una copia indicata a mano il programma non conosce l'origine: la chiede una volta
+        if (rt950copy && rt950copy.ok && !rt950copy.from) {
+          const o = await chooseDlg(FLS.cFromTitle, FLS.cFromAsk, [{ id: 'orig', label: FLS.cFromBtnOrig, primary: true }, { id: 'other', label: FLS.cFromBtnOther }, { id: 'dunno', label: FLS.cFromBtnDunno }]);
+          if (o === 'orig' || o === 'other') { rt950copy = await api('fw/fullcopy/origin', { from: o }, { quiet: true }); refresh(); }
+        }
+      } catch (e) { reportError(e); }
     };
     $('[data-ssbtn]', el).onclick = async () => {
       if (running || !sel.value) return;
@@ -1042,6 +1069,7 @@ const Firmware = {
       let pick;
       try { pick = await api('fw/fullrestore/pick', {}, { busyText: 'Lettura del file…' }); } catch (e) { reportError(e); return; }
       if (!pick || !pick.path) return;
+      if (!(await copyFromConfirm(pick.from || ''))) return; // 4.78
       const c = await chooseDlg(FLS.dlgRestore,
         `Stai per riscrivere TUTTA la memoria della Radtel RT-950 Pro collegata a ${sel.value}, taratura di fabbrica compresa, con il file:\n${pick.path}\n` +
         'La radio deve avere caricato il firmware di servizio «Backup & Restore» di nicsure ed essere accesa.\n' +

@@ -5283,7 +5283,6 @@ b74bc2f5	Kenwood TH-D7A / TH-D7E
 80b609f1	Kenwood TH-K2AT / TH-K2E / TH-K2ET
 eaf549cd	{0}100 saluran (0-99); nama hanya ada jika radio ditetapkan kepada 50 saluran dengan nama (dalam keadaan itu saluran dari 50 ke atas tidak wujud dan radio menolaknya). Subton semasa memancar, subton atau kod DCS yang sama pada kedua-dua arah; pengulang sehingga ofset 69.95 MHz. Arahan pemacu CHIRP, diuji dengan radio simulasi.
 c4fad8d7	MNA {0}
-3abf08e3	MNA 0,{0}
 991a44e8	Radio profesional: ia diprogram dengan kabel pengaturcaraan Kenwood, dengan menghidupkan radio selepas kabel disambung. Versi radio (jalur dan bilangan saluran) dibaca daripada memorinya; had frekuensi ialah had pengeluar yang diluaskan 4%, seperti dalam CHIRP.
 f1f2482e	Kenwood {0}
 fb5fd5d7	Saluran tanpa nama. {0}Kunci saluran sibuk dan «beat shift» dikekalkan; isyarat DTMF / 2 ton saluran dikosongkan pada setiap penulisan, seperti yang dilakukan CHIRP. Pemacu CHIRP (eksperimen).
@@ -7272,7 +7271,6 @@ b556437a	{0} — BARA {1}
 38c910e9	Português
 07ffda29	Polski
 dc188393	Nederlands
-ef7f8a2a	ok link v1
 159dfe86	ok text
 98d8cfdb	Buat salinan penuh memori sekarang (langkah 2), semasa perisian tegar asal Radtel masih ada dalam radio, dan simpan failnya: inilah salinan yang diperlukan untuk kembali dan untuk bertukar daripada satu perisian tegar kepada yang lain.
 86058690	Sediakan salinan penuh yang dibuat pada awalnya dengan perisian tegar asal Radtel: untuk bertukar daripada satu perisian tegar kepada yang lain dengan perisian tegar servis «Backup & Restore», salinan itulah yang dipulihkan. Salinan yang dibuat dengan perisian tegar lain tidak dapat menggantikannya.
@@ -7298,3 +7296,24 @@ ea3b4f31	Senarai tanda panggilan D-STAR, seperti yang ditunjukkan oleh CHIRP: ba
 68b766b7	D-STAR · RPT
 65e575f8	CALLSIGN
 320872fb	ICOM-DSTAR-{0}
+9a708724	Dibuat dengan perisian tegar asal Radtel.
+96c5234c	Perhatian: salinan ini tidak dibuat dengan perisian tegar asal Radtel. Untuk bertukar daripada satu perisian tegar kepada yang lain, salinan yang dibuat dengan perisian tegar asal diperlukan.
+ab647fe7	Program tidak tahu salinan ini dibuat dengan perisian tegar yang mana: pastikan ia salinan yang dibuat dengan perisian tegar asal Radtel.
+218a8211	Asal salinan penuh
+6bf88377	Dengan perisian tegar manakah dalam radio salinan ini dibuat?
+ee45ca2b	Asal Radtel
+e4f6399b	Perisian tegar lain
+800889f1	Saya tidak tahu
+a425af1f	Radio menjawab dengan BARA {0}
+0cf676cd	Pautan untuk teks, percubaan {0}: radio menjawab “{1}”
+e6b90d0f	Pautan untuk teks, percubaan {0}: {1}
+83cc746e	Menulis teks, percubaan {0}: {1}
+8fa787ae	ditolak oleh radio, kod {0} pada mesej {1}
+6bc236a5	{0}Saluran dinomborkan dari 1: 180 pada TM-G707; pada TM-V7 sehingga 200 bagi setiap jalur, dan setiap jalur mempunyai tabnya sendiri. Subton semasa memancar atau sama pada kedua-dua arah (tiada DCS); pengulang sehingga ofset 29.95 MHz. Kedudukan yang tiada pada radio dilangkau semasa membaca dan ditolak semasa menulis. {1}
+49302f9b	Kenwood TM-G707A / TM-G707E
+8837d80b	Kenwood TM-V7A / TM-V7E (UHF)
+bdbde8a8	Kenwood TM-V7A / TM-V7E (VHF)
+b3d7167e	TM-V7 (UHF)
+ea5a1e35	TM-V7 (VHF)
+356abf90	MNA {0},{1}
+c8979e00	ext status: needed={0} state={1} build={2} length={3}

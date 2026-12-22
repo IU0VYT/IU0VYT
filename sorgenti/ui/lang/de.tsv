@@ -5283,7 +5283,6 @@ b74bc2f5	Kenwood TH-D7A / TH-D7E
 80b609f1	Kenwood TH-K2AT / TH-K2E / TH-K2ET
 eaf549cd	{0}100 Kanäle (0-99); Namen gibt es nur, wenn das Funkgerät auf 50 Kanäle mit Namen eingestellt ist (dann gibt es die Kanäle ab 50 nicht und das Funkgerät lehnt sie ab). Subton beim Senden, Subton oder DCS-Code in beiden Richtungen gleich; Relais bis 69,95 MHz Ablage. Befehle des CHIRP-Treibers, mit einem simulierten Funkgerät getestet.
 c4fad8d7	MNA {0}
-3abf08e3	MNA 0,{0}
 991a44e8	Betriebsfunkgerät: Programmiert wird mit dem Kenwood-Programmierkabel; das Funkgerät erst nach dem Anschließen des Kabels einschalten. Die Version des Funkgeräts (Band und Kanalzahl) wird aus seinem Speicher gelesen; die Frequenzgrenzen sind die des Herstellers, um 4 % erweitert, wie in CHIRP.
 f1f2482e	Kenwood {0}
 fb5fd5d7	Kanäle ohne Namen. {0}Besetztkanalsperre und «Beat Shift» bleiben erhalten; die DTMF-/2-Ton-Signalisierung der Kanäle wird bei jedem Schreiben gelöscht, wie CHIRP es tut. CHIRP-Treiber (experimentell).
@@ -7272,7 +7271,6 @@ b556437a	{0} — BARA {1}
 38c910e9	Português
 07ffda29	Polski
 dc188393	Nederlands
-ef7f8a2a	ok link v1
 159dfe86	ok text
 98d8cfdb	Mach die vollständige Speicherkopie jetzt (Schritt 2), solange die Original-Firmware von Radtel noch im Funkgerät ist, und bewahre die Datei auf: Das ist die Kopie, die man für den Rückweg und für den Wechsel von einer Firmware zur anderen braucht.
 86058690	Halte die vollständige Kopie bereit, die am Anfang mit der Original-Firmware von Radtel gemacht wurde: Für den Wechsel von einer Firmware zur anderen mit der Service-Firmware «Backup & Restore» wird diese wiederhergestellt. Eine mit einer anderen Firmware gemachte Kopie ersetzt sie nicht.
@@ -7298,3 +7296,24 @@ ea3b4f31	D-STAR-Rufzeichenlisten, wie CHIRP sie zeigt: nur lesbar.
 68b766b7	D-STAR · RPT
 65e575f8	CALLSIGN
 320872fb	ICOM-DSTAR-{0}
+9a708724	Mit der Original-Firmware von Radtel erstellt.
+96c5234c	Achtung: Diese Kopie wurde nicht mit der Original-Firmware von Radtel erstellt. Für den Wechsel von einer Firmware zur anderen wird die mit der Original-Firmware erstellte Kopie benötigt.
+ab647fe7	Das Programm weiß nicht, mit welcher Firmware diese Kopie erstellt wurde: Prüfe, ob es die mit der Original-Firmware von Radtel erstellte ist.
+218a8211	Herkunft der vollständigen Kopie
+6bf88377	Mit welcher Firmware im Funkgerät wurde diese Kopie erstellt?
+ee45ca2b	Original von Radtel
+e4f6399b	Eine andere Firmware
+800889f1	Weiß ich nicht
+a425af1f	Das Funkgerät antwortet mit BARA {0}
+0cf676cd	Verbindung für die Texte, Versuch {0}: Das Funkgerät hat „{1}“ geantwortet
+e6b90d0f	Verbindung für die Texte, Versuch {0}: {1}
+83cc746e	Schreiben der Texte, Versuch {0}: {1}
+8fa787ae	vom Funkgerät abgelehnt, Code {0} bei Nachricht {1}
+6bc236a5	{0}Kanäle ab 1 nummeriert: 180 beim TM-G707; beim TM-V7 bis zu 200 pro Band, und jedes Band hat seinen eigenen Tab. Subton beim Senden oder in beiden Richtungen gleich (kein DCS); Relais bis 29,95 MHz Ablage. Plätze, die das Funkgerät nicht hat, werden beim Lesen übersprungen und beim Schreiben abgelehnt. {1}
+49302f9b	Kenwood TM-G707A / TM-G707E
+8837d80b	Kenwood TM-V7A / TM-V7E (UHF)
+bdbde8a8	Kenwood TM-V7A / TM-V7E (VHF)
+b3d7167e	TM-V7 (UHF)
+ea5a1e35	TM-V7 (VHF)
+356abf90	MNA {0},{1}
+c8979e00	ext status: needed={0} state={1} build={2} length={3}

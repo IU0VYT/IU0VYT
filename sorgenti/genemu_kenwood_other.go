@@ -14,6 +14,7 @@ package main
 import (
 	"bytes"
 	"fmt"
+	"strconv"
 	"strings"
 	"sync"
 )
@@ -198,8 +199,12 @@ func (e *kwlEmu) answer(line string) string {
 		if at >= len(fl) || len(fl[at]) != ix.numW {
 			return 0, false
 		}
-		n := kwlNum(fl[at])
+		n := kwlNum(fl[at]) - o.first
 		return n, n >= 0 && n < e.m.Slots
+	}
+	// 4.78: il primo numero dei comandi è il banco (TM-V7: 0 = VHF, 1 = UHF)
+	if !o.me() && o.kind != kwlF6 && fl[0] != strconv.Itoa(o.vfo) {
+		return "N"
 	}
 	f := kwlFam{}
 	if cmd == nm {

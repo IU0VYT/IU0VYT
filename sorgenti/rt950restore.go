@@ -286,7 +286,9 @@ func (a *App) apiFwRestorePick(r *http.Request) (interface{}, error) {
 	a.fw.mu.Lock()
 	a.fw.restorePath = p
 	a.fw.mu.Unlock()
-	return map[string]interface{}{"path": p, "sha256": hex.EncodeToString(sum[:]), "word": spiRestoreWord, "forceWord": spiForceWord}, nil
+	sha := hex.EncodeToString(sum[:])
+	// 4.78: origine della copia, se il programma la conosce
+	return map[string]interface{}{"path": p, "sha256": sha, "word": spiRestoreWord, "forceWord": spiForceWord, "from": a.store.Get().RT950Origins[sha]}, nil
 }
 
 // apiFwRestore: ripristino della copia intera (sperimentale).

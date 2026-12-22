@@ -5283,7 +5283,6 @@ b74bc2f5	Kenwood TH-D7A / TH-D7E
 80b609f1	Kenwood TH-K2AT / TH-K2E / TH-K2ET
 eaf549cd	{0}100 canales (0-99); los nombres solo existen si la radio está ajustada a 50 canales con nombre (en ese caso los canales desde el 50 no existen y la radio los rechaza). Subtono en transmisión, subtono o código DCS igual en ambos sentidos; repetidores hasta 69,95 MHz de desplazamiento. Comandos del controlador de CHIRP, probados con una radio simulada.
 c4fad8d7	MNA {0}
-3abf08e3	MNA 0,{0}
 991a44e8	Radio profesional: se programa con el cable de programación Kenwood, encendiendo la radio después de conectar el cable. La versión de la radio (banda y número de canales) se lee de su memoria; los límites de frecuencia son los del fabricante ampliados un 4 %, como en CHIRP.
 f1f2482e	Kenwood {0}
 fb5fd5d7	Canales sin nombre. {0}El bloqueo de canal ocupado y el «beat shift» se conservan; la señalización DTMF / 2 tonos de los canales se borra en cada escritura, como hace CHIRP. Controlador de CHIRP (experimental).
@@ -7272,7 +7271,6 @@ b556437a	{0} — BARA {1}
 38c910e9	Português
 07ffda29	Polski
 dc188393	Nederlands
-ef7f8a2a	ok link v1
 159dfe86	ok text
 98d8cfdb	Haz ahora la copia completa de la memoria (paso 2), con el firmware original de Radtel todavía en la radio, y conserva el archivo: es la copia que sirve para volver atrás y para pasar de un firmware a otro.
 86058690	Ten a mano la copia completa hecha al principio con el firmware original de Radtel: para pasar de un firmware a otro con el firmware de servicio «Backup & Restore» se restaura esa. Una copia hecha con otro firmware no la sustituye.
@@ -7298,3 +7296,24 @@ ea3b4f31	Listas de indicativos D-STAR, tal como las muestra CHIRP: son de solo l
 68b766b7	D-STAR · RPT
 65e575f8	CALLSIGN
 320872fb	ICOM-DSTAR-{0}
+9a708724	Hecha con el firmware original de Radtel.
+96c5234c	Atención: esta copia no se hizo con el firmware original de Radtel. Para pasar de un firmware a otro hace falta la que se hizo con el original.
+ab647fe7	El programa no sabe con qué firmware se hizo esta copia: comprueba que sea la que se hizo con el firmware original de Radtel.
+218a8211	Origen de la copia completa
+6bf88377	¿Con qué firmware en la radio se hizo esta copia?
+ee45ca2b	Original de Radtel
+e4f6399b	Otro firmware
+800889f1	No lo sé
+a425af1f	La radio responde con BARA {0}
+0cf676cd	Enlace para los textos, intento {0}: la radio respondió «{1}»
+e6b90d0f	Enlace para los textos, intento {0}: {1}
+83cc746e	Escritura de los textos, intento {0}: {1}
+8fa787ae	rechazo de la radio, código {0} en el mensaje {1}
+6bc236a5	{0}Canales numerados desde 1: 180 en el TM-G707; en el TM-V7 hasta 200 por banda, y cada banda tiene su propia pestaña. Subtono en transmisión o igual en ambos sentidos (sin DCS); repetidores hasta 29,95 MHz de desplazamiento. Las posiciones que la radio no tiene se omiten al leer y se rechazan al escribir. {1}
+49302f9b	Kenwood TM-G707A / TM-G707E
+8837d80b	Kenwood TM-V7A / TM-V7E (UHF)
+bdbde8a8	Kenwood TM-V7A / TM-V7E (VHF)
+b3d7167e	TM-V7 (UHF)
+ea5a1e35	TM-V7 (VHF)
+356abf90	MNA {0},{1}
+c8979e00	ext status: needed={0} state={1} build={2} length={3}

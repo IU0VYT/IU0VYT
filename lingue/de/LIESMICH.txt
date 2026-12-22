@@ -1,6 +1,6 @@
 IU0VYT FLASH - KANÄLE, RELAIS UND FIRMWARE VON FUNKGERÄTEN
 ==========================================================
-Version 4.77.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
+Version 4.78.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
 Sprachen.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
@@ -11,6 +11,24 @@ Dies ist die deutsche Übersetzung von LEGGIMI.txt (das italienische Original is
 maßgebliche Text). Die Neuerungen früherer Versionen stehen im italienischen
 CHANGELOG.txt im Hauptordner (CHANGELOG.txt hier enthält den übersetzten Eintrag
 4.13).
+Neu in 4.78.0:
+- Radtel RT-950 Pro mit BARA, Sprachtexte nach der Firmware: Fehler „Die
+  BARA-Firmware im Funkgerät verwendet die Sprachdatei nicht“ behoben, der
+  erschien, wenn die Texte direkt nach dem Laden der Firmware von selbst
+  starteten (zum Beispiel beim Wechsel von Ferrite zu BARA): Eine beliebige
+  Fehlerzeile des gerade neu gestarteten Funkgeräts wurde für eine zu alte
+  Firmware gehalten; das Programm wartet jetzt, versucht es erneut und
+  schreibt ins Protokoll, was das Funkgerät geantwortet hat
+- Radtel RT-950 Pro, Herkunft der vollständigen Kopie: das Programm merkt
+  sich, mit welcher Firmware im Funkgerät jede vollständige Kopie erstellt
+  wurde (der Tab, aus dem sie erstellt wurde; bei einer von Hand angegebenen
+  Kopie fragt es nach) und warnt vor dem Verwenden oder Wiederherstellen, wenn
+  es nicht die mit der Original-Firmware von Radtel erstellte ist
+- Kenwood TM-G707 und TM-V7: neue Tabs für die beiden Mobilgeräte (Kanäle
+  werden einzeln bei eingeschaltetem Funkgerät gelesen und geschrieben; das
+  TM-V7 hat einen Tab pro Band), die Relaisablage wird ins Funkgerät
+  geschrieben
+- Galerie: 831 Modelle von 64 Marken (781 mit Kanälen, 701 mit Einstellungen).
 Neu in 4.77.0:
 - Radtel RT-950 Pro mit BARA, Sprachwahl: Fehler «404 Not Found» der
   Schaltfläche «Sprache wählen…» behoben (die Sprachliste wurde von der Seite

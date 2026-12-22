@@ -6,6 +6,25 @@ Ini ialah terjemahan bahasa Melayu bagi entri terkini CHANGELOG.txt. Sejarah len
 versi terdahulu (1.0 - 4.13) ada dalam teks asal bahasa Itali, CHANGELOG.txt, dalam
 folder utama pakej; berita utama setiap versi juga diringkaskan dalam GUIDE.txt.
 
+4.78.0 (22/12/2026)
+-------------------
+- Radtel RT-950 Pro dengan BARA, teks bahasa selepas perisian tegar: membetulkan
+  ralat “perisian tegar BARA dalam radio tidak menggunakan fail bahasa” yang
+  muncul apabila teks bermula sendiri sejurus selepas perisian tegar dimuatkan
+  (contohnya bertukar daripada Ferrite kepada BARA): sebarang baris ralat
+  daripada radio yang baru dimulakan semula dianggap perisian tegar terlalu
+  lama; kini program menunggu, mencuba semula dan menulis dalam log apa yang
+  dijawab oleh radio
+- Radtel RT-950 Pro, asal salinan penuh: program mengingati dengan perisian
+  tegar manakah dalam radio setiap salinan penuh dibuat (tab tempat ia dibuat;
+  bagi salinan yang ditunjukkan secara manual ia bertanya) dan memberi amaran,
+  sebelum menggunakan atau memulihkannya, jika ia bukan salinan yang dibuat
+  dengan perisian tegar asal Radtel
+- Kenwood TM-G707 dan TM-V7: tab baharu untuk dua radio kenderaan ini (saluran
+  dibaca dan ditulis satu demi satu dengan radio dihidupkan; TM-V7 mempunyai
+  satu tab bagi setiap jalur), dengan ofset pengulang ditulis ke radio
+- Galeri: 831 model daripada 64 jenama (781 dengan saluran, 701 dengan tetapan).
+
 4.77.0 (22/12/2026)
 -------------------
 - Radtel RT-950 Pro dengan BARA, pilihan bahasa: ralat «404 Not Found» pada

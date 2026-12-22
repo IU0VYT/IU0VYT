@@ -72,9 +72,12 @@ type Settings struct {
 	LastStable string `json:"lastStable,omitempty"`
 	// 4.60: Radtel RT-950 Pro, copia intera controllata dal programma e ultimo
 	// ripristino riuscito (protezioni dei passaggi fra firmware, rt950guard.go)
-	RT950Copy        *rt950Copy `json:"rt950Copy,omitempty"`
-	RT950Restored    string     `json:"rt950Restored,omitempty"`
-	RT950RestoredSHA string     `json:"rt950RestoredSHA,omitempty"`
+	RT950Copy *rt950Copy `json:"rt950Copy,omitempty"`
+	// 4.78: origine delle copie intere conosciute (impronta → firmware che la
+	// radio aveva quando è stata fatta: orig, nicfw, ferrite, hiram, bara, other)
+	RT950Origins     map[string]string `json:"rt950Origins,omitempty"`
+	RT950Restored    string            `json:"rt950Restored,omitempty"`
+	RT950RestoredSHA string            `json:"rt950RestoredSHA,omitempty"`
 	// non più usato dalla 3.1.1 (l'indirizzo degli aggiornamenti è fisso): resta per
 	// leggere le impostazioni salvate dalle versioni precedenti
 	UpdateURL string `json:"updateURL"`

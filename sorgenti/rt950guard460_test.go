@@ -117,7 +117,7 @@ func TestRT950CopyState460(t *testing.T) {
 	if err := os.WriteFile(p, img, 0o644); err != nil {
 		t.Fatal(err)
 	}
-	if err := app.rt950RememberCopy(p, img, true); err != nil {
+	if err := app.rt950RememberCopy(p, img, true, ""); err != nil {
 		t.Fatal(err)
 	}
 	if s := app.rt950CopyState(); s == nil || !s.OK || s.Pending || s.Restored || !s.Made {
@@ -144,12 +144,12 @@ func TestRT950CopyState460(t *testing.T) {
 	// aggiornamento in sospeso
 	img[rt950PendingAt], img[rt950PendingAt+1] = 0xA5, 0x5A
 	_ = os.WriteFile(p, img, 0o644)
-	_ = app.rt950RememberCopy(p, img, false)
+	_ = app.rt950RememberCopy(p, img, false, "")
 	if s := app.rt950CopyState(); !s.OK || !s.Pending {
 		t.Fatalf("aggiornamento in sospeso non visto: %+v", s)
 	}
 	// una copia vuota non si registra
-	if app.rt950RememberCopy(p, make([]byte, spiSize), true) == nil {
+	if app.rt950RememberCopy(p, make([]byte, spiSize), true, "") == nil {
 		t.Fatal("copia vuota registrata")
 	}
 	_ = os.Remove(p)

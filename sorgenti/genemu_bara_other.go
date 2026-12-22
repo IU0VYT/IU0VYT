@@ -47,6 +47,11 @@ type baraEmu struct {
 	stage  []byte // record in arrivo, prima della conferma
 	// 4.76: testi della lingua (zona 0x080A8000-0x080EFFFF) e collegamento binario
 	ext *baraEmuExt
+	// 4.78: righe che la console manda in ritardo dopo la risposta a «info»
+	// (una per risposta) e rifiuti passeggeri del comando «link» (uno per comando)
+	afterInfo []string
+	linkErr   []string
+	links     int // comandi «link» ricevuti
 }
 
 func baraEmuRecord(n int) []byte {
@@ -106,7 +111,17 @@ func (e *baraEmu) serve(p Port) error {
 			case "":
 			case "info":
 				p.Write([]byte("hello radio\r\nversion=2.2.7 flavour=en brand=" + e.brand + " website=example.invalid\r\nok\r\n"))
+				if len(e.afterInfo) > 0 {
+					p.Write([]byte(e.afterInfo[0]))
+					e.afterInfo = e.afterInfo[1:]
+				}
 			case "link":
+				e.links++
+				if len(e.linkErr) > 0 {
+					p.Write([]byte(e.linkErr[0]))
+					e.linkErr = e.linkErr[1:]
+					break
+				}
 				if e.ext == nil {
 					p.Write([]byte("err unknown command\r\n"))
 					break

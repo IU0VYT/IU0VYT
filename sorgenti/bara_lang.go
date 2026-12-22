@@ -412,15 +412,46 @@ type baraLink struct {
 	last byte
 }
 
-// link: dalla console di testo al collegamento binario
+// baraLinkRefused (4.78): la console ha risposto al comando «link» con una riga
+// di errore che non è «comando sconosciuto» (riga rovinata, radio occupata…).
+// Non dice niente sulla versione del firmware: si riprova
+type baraLinkRefused struct{ text string }
+
+func (baraLinkRefused) Error() string { return errBaraPackFail.Error() }
+
+// quiet (4.78): butta via ciò che la radio ha ancora da dire (righe arrivate in
+// ritardo dopo l'avvio o dopo un comando precedente): finisce dopo «gap» di
+// silenzio, al massimo dopo «max»
+func (s *baraSess) quiet(gap, max time.Duration) error {
+	deadline := time.Now().Add(max)
+	for time.Until(deadline) > 0 {
+		_, err := readByte(s.ctx, s.p, min(gap, time.Until(deadline)))
+		if err == errTimeout {
+			return nil
+		}
+		if err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// link: dalla console di testo al collegamento binario.
+// 4.78 (segnalazione di Daniele del 22/12/2026): la risposta si legge riga per
+// riga e solo DOPO aver svuotato ciò che era rimasto in arrivo. Prima bastava
+// una riga «err…» qualsiasi, anche vecchia (la console di BARA ne manda per
+// una riga arrivata a metà mentre la radio riparte), per concludere «firmware
+// senza la lingua dal cavo»: vale solo per «unknown command»
 func (s *baraSess) link() (*baraLink, error) {
+	if err := s.quiet(150*time.Millisecond, time.Second); err != nil {
+		return nil, err
+	}
 	if err := s.p.Write([]byte("\x15link\r\n")); err != nil {
 		return nil, err
 	}
-	want := []byte("ok link v1\r\n")
-	var seen []byte
+	var line []byte
 	deadline := time.Now().Add(4 * time.Second)
-	for !bytes.Contains(seen, want) {
+	for linked := false; !linked; {
 		left := time.Until(deadline)
 		if left <= 0 {
 			return nil, rErr("la radio non risponde")
@@ -432,9 +463,21 @@ func (s *baraSess) link() (*baraLink, error) {
 		if err != nil {
 			return nil, err
 		}
-		seen = append(seen, b)
-		if i := bytes.Index(seen, []byte("err")); i >= 0 && bytes.IndexByte(seen[i:], '\n') >= 0 {
+		if b != '\n' {
+			if len(line) < 512 {
+				line = append(line, b)
+			}
+			continue
+		}
+		t := strings.TrimSpace(string(line))
+		line = line[:0]
+		switch {
+		case strings.HasSuffix(t, "ok link v1"):
+			linked = true
+		case strings.HasPrefix(t, "err") && strings.Contains(t, "unknown command"):
 			return nil, errBaraPackOld
+		case strings.HasPrefix(t, "err"):
+			return nil, baraLinkRefused{t}
 		}
 	}
 	l := &baraLink{s: s}
@@ -657,36 +700,78 @@ func (l *baraLink) write(p *baraPack, started func(), prog Progress) error {
 // find sceglie il file adatto al firmware che è nella radio (nil = nessuno).
 // Con wait > 0 aspetta che la radio risponda (dopo un aggiornamento riparte)
 func baraPackInstall(ctx context.Context, port string, find func(build, length uint32) *baraPack, wait time.Duration, started func(), prog Progress) (int, error) {
+	return baraPackRun(ctx, port, find, wait, started, prog, nil)
+}
+
+// baraLinkTries: quante volte si chiede il collegamento a una radio che ha
+// risposto con un errore passeggero (senza attesa della ripartenza)
+const baraLinkTries = 3
+
+// baraPackRun (4.78): come baraPackInstall, con il registro. Una radio appena
+// ripartita può rispondere al riconoscimento e non ancora al collegamento:
+// finché dura l'attesa (wait) si riprova dal riconoscimento; senza attesa
+// tre tentativi. logf riceve ciò che la radio ha risposto davvero
+func baraPackRun(ctx context.Context, port string, find func(build, length uint32) *baraPack, wait time.Duration, started func(), prog Progress, logf func(string, ...interface{})) (int, error) {
+	if logf == nil {
+		logf = func(string, ...interface{}) {}
+	}
 	s, err := baraOpen(ctx, port)
 	if err != nil {
 		return 0, err
 	}
 	defer s.p.Close()
 	deadline := time.Now().Add(wait)
-	for {
-		if err = s.info(); err == nil || ctx.Err() != nil || time.Now().After(deadline) {
-			break
-		}
+	pause := func() {
 		select {
 		case <-ctx.Done():
 		case <-time.After(1500 * time.Millisecond):
 		}
 	}
-	if ctx.Err() != nil {
-		return 0, ctx.Err()
-	}
-	if err != nil {
-		return 0, err
-	}
-	l, err := s.link()
-	if err != nil {
-		return 0, err
+	var l *baraLink
+	for try := 1; ; try++ {
+		if err = s.info(); err == nil {
+			if try == 1 || wait > 0 {
+				logf("La radio risponde con BARA %s", s.version)
+			}
+			if l, err = s.link(); err == nil {
+				break
+			}
+			var ref baraLinkRefused
+			if errors.As(err, &ref) {
+				logf("Collegamento per i testi, tentativo %d: la radio ha risposto «%s»", try, ref.text)
+			} else {
+				logf("Collegamento per i testi, tentativo %d: %v", try, err)
+			}
+			if err == errBaraPackOld {
+				return 0, err
+			}
+			if wait <= 0 && try >= baraLinkTries {
+				return 0, err
+			}
+			if e := s.toConsole(); e != nil {
+				return 0, e
+			}
+		} else if wait <= 0 {
+			return 0, err
+		}
+		if ctx.Err() != nil {
+			return 0, ctx.Err()
+		}
+		if wait > 0 && time.Now().After(deadline) {
+			return 0, err
+		}
+		pause()
+		if ctx.Err() != nil {
+			return 0, ctx.Err()
+		}
 	}
 	defer l.close()
 	st, err := l.status()
 	if err != nil {
+		logf("Scrittura dei testi, tentativo %d: %v", 0, baraDiag(err))
 		return 0, baraPackErr(err)
 	}
+	logf("ext status: needed=%v state=%d build=%08X length=%d", st.Needed, st.State, st.OwnID, st.Expected)
 	if !st.Needed {
 		return baraPackNoNeed, nil
 	}
@@ -707,10 +792,20 @@ func baraPackInstall(ctx context.Context, port string, find func(build, length u
 		if err == nil {
 			return baraPackWritten, nil
 		}
+		logf("Scrittura dei testi, tentativo %d: %v", try, baraDiag(err))
 		if baraPackFatal(err) || try >= baraPackTries {
 			return 0, baraPackErr(err)
 		}
 	}
+}
+
+// baraDiag (4.78): per il registro, il rifiuto della radio con i suoi numeri
+func baraDiag(err error) string {
+	var e baraExtErr
+	if errors.As(err, &e) {
+		return fmt.Sprintf("rifiuto della radio, codice %d al messaggio %d", e.code, e.msg)
+	}
+	return err.Error()
 }
 
 // ---------------------------------------------------------------- API
@@ -873,9 +968,9 @@ func (a *App) apiFwBaraPack(r *http.Request) (interface{}, error) {
 	}
 	return a.startJob("barapack", true, func(ctx context.Context, j *cableJob) (interface{}, error) {
 		j.set("Attesa della radio", true)
-		how, err := baraPackInstall(ctx, req.Port, a.baraFindPack(chosen), wait, func() {
+		how, err := baraPackRun(ctx, req.Port, a.baraFindPack(chosen), wait, func() {
 			j.set("Scrittura nella radio: non spegnere e non scollegare", false)
-		}, j.prog)
+		}, j.prog, j.logf)
 		if err != nil {
 			return nil, err
 		}

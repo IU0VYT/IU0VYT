@@ -80,6 +80,7 @@ func (a *App) fwHandlers(mux *http.ServeMux, api func(string, func(*http.Request
 	// intera e parti di Ferrite
 	api("fw/fullrestore/pick", a.apiFwRestorePick)
 	api("fw/fullcopy/pick", a.apiFwCopyPick)
+	api("fw/fullcopy/origin", a.apiFwCopyOrigin)
 	api("fw/fullcopy/export", a.apiFwCopyExport)
 	api("fw/fullrestore", a.apiFwRestore)
 	api("fw/ferrite/parts", a.apiFwFerriteParts)

@@ -3,6 +3,25 @@ IU0VYT FLASH - REGISTRO DELLE MODIFICHE
 Copyright (C) 2026 Daniele "IU0VYT" Bonifazi - GNU GPL v3 o successiva
 
 
+4.78.0 (22/12/2026)
+-------------------
+- Radtel RT-950 Pro con BARA, testi della lingua dopo il firmware: corretto
+  l'errore «il firmware BARA nella radio non usa il file della lingua» che
+  compariva quando i testi partivano da soli subito dopo il caricamento del
+  firmware (per esempio passando da Ferrite a BARA): una riga di errore
+  qualsiasi della radio appena ripartita veniva presa per un firmware troppo
+  vecchio; ora il programma aspetta, riprova e scrive nel registro che cosa
+  ha risposto la radio
+- Radtel RT-950 Pro, origine della copia intera: il programma ricorda con
+  quale firmware nella radio è stata fatta ogni copia intera (la scheda da
+  cui è stata fatta; per una copia indicata a mano lo chiede) e avvisa,
+  prima di usarla o di ripristinarla, se non è quella fatta con il firmware
+  originale di Radtel
+- Kenwood TM-G707 e TM-V7: schede nuove per i due veicolari (canali letti e
+  scritti uno per volta con la radio accesa; la TM-V7 ha una scheda per
+  banda), con lo scostamento del ponte scritto nella radio
+- Galleria: 831 modelli di 64 marche (781 con canali, 701 con impostazioni).
+
 4.77.0 (22/12/2026)
 -------------------
 - Radtel RT-950 Pro con BARA, scelta della lingua: corretto l'errore «404

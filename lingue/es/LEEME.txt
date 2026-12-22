@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANALES, REPETIDORES Y FIRMWARE DE LAS RADIOS TRANSCEPTORAS
 ==========================================================================
-Versión 4.77.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
+Versión 4.78.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sitio web: https://iu0vyt.github.io/IU0VYT/
 Código fuente y versiones: https://github.com/IU0VYT/IU0VYT
@@ -10,6 +10,22 @@ Esta es la traducción al español de LEGGIMI.txt (el original italiano es el te
 referencia). Las novedades de las versiones anteriores están en el CHANGELOG.txt
 italiano de la carpeta principal (CHANGELOG.txt aquí contiene la entrada 4.13
 traducida).
+Novedades de la 4.78.0:
+- Radtel RT-950 Pro con BARA, textos del idioma después del firmware: corregido
+  el error «el firmware BARA de la radio no usa el archivo de idioma» que
+  aparecía cuando los textos empezaban solos justo después de cargar el firmware
+  (por ejemplo al pasar de Ferrite a BARA): cualquier línea de error de la radio
+  recién reiniciada se tomaba por un firmware demasiado antiguo; ahora el
+  programa espera, reintenta y escribe en el registro lo que respondió la radio
+- Radtel RT-950 Pro, origen de la copia completa: el programa recuerda con qué
+  firmware en la radio se hizo cada copia completa (la pestaña desde la que se
+  hizo; para una copia indicada a mano lo pregunta) y avisa, antes de usarla o
+  restaurarla, si no es la que se hizo con el firmware original de Radtel
+- Kenwood TM-G707 y TM-V7: pestañas nuevas para las dos emisoras móviles
+  (canales leídos y escritos uno a uno con la radio encendida; la TM-V7 tiene
+  una pestaña por banda), con el desplazamiento del repetidor escrito en la
+  radio
+- Galería: 831 modelos de 64 marcas (781 con canales, 701 con ajustes).
 Novedades de la 4.77.0:
 - Radtel RT-950 Pro con BARA, elección del idioma: corregido el error «404 Not
   Found» del botón «Elegir el idioma…» (la lista de idiomas se pedía a la página

@@ -104,6 +104,22 @@ type kwlOpt struct {
 	maxOffs int64 // scostamento massimo del ponte
 	split   bool  // frequenza di trasmissione separata
 	bauds   []int
+	// 4.78, TM-V7 / TM-G707 (comandi della TH-G71): banco della radio (primo
+	// numero dei comandi: 0 = VHF, 1 = UHF), numero sulla radio della prima
+	// posizione, campi 9 e 11 di un canale nuovo «0» e «000» come li scrive il
+	// driver di CHIRP, sigla nel file quando due schede hanno la stessa radio
+	vfo   int
+	first int
+	v7    bool
+	tag   string
+}
+
+// imgID: sigla del modello nell'intestazione del file
+func (o *kwlOpt) imgID() string {
+	if o.tag != "" {
+		return o.tag
+	}
+	return o.id
 }
 
 type kwlFam struct{}
@@ -122,6 +138,7 @@ var kwlStepsD710 = []int{5000, 6250, 8333, 10000, 12500, 15000, 20000, 25000, 30
 const (
 	kwlCharsF6 = " !\"#$%&'()*+-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
 	kwlCharsG7 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-/ "
+	kwlCharsV7 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 " // 4.78: TM-V7 / TM-G707, la parte sicura dell'elenco di CHIRP
 	kwlCharsD7 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz 1234567890/.-+*)('&%$#!~}|{"
 	// TM-D710: ASCII stampabile senza la virgola (separa i campi dei comandi);
 	// TM-V71: lo stesso senza le minuscole
@@ -170,6 +187,29 @@ func init() {
 				"in su non esistono e la radio li rifiuta). Subtono in trasmissione, subtono o codice DCS uguale nei due versi; ponti "+
 				"fino a 69,95 MHz di scostamento. Comandi del driver di CHIRP, provati con una radio simulata."),
 	)
+	// 4.78: TM-G707 e TM-V7 (driver kenwood_live.py di CHIRP: stessi comandi e
+	// stessi campi della TH-G71). Lo scostamento del ponte si scrive nel suo
+	// campo come sulla TH-G71 (CHIRP lo lascia vuoto e la radio userebbe il suo
+	// scostamento predefinito: il ponte finirebbe su una frequenza diversa da
+	// quella mostrata); niente frequenza di trasmissione separata
+	v7note := how + "Canali numerati da 1: 180 sulla TM-G707; sulla TM-V7 fino a 200 per banda, e ogni banda ha la sua scheda. " +
+		"Subtono in trasmissione o uguale nei due versi (niente DCS); ponti fino a 29,95 MHz di scostamento. " +
+		"Le posizioni che la radio non ha vengono saltate in lettura e rifiutate in scrittura. " + keep
+	v7 := func(id, model, name string, slots int, bands []band, o kwlOpt) *genModel {
+		o.kind, o.tones, o.steps, o.maxOffs, o.bauds, o.first, o.v7 = kwlG71, kwlOldTones, kwlStepsOld, 29950000, []int{9600}, 1, true
+		m := mk(id, model, name, slots, 7, kwlCharsV7, bands, false, nil, o, v7note)
+		m.First = 1
+		m.Powers = []genPower{{"Unica", 50, 0}}
+		return m
+	}
+	genRegister(
+		v7("kw-tmg707", "TM-G707", "Kenwood TM-G707A / TM-G707E", 180,
+			[]band{{118000000, 174000000}, {300000000, 520000000}, {800000000, 999000000}}, kwlOpt{id: "TM-G707"}),
+		v7("kw-tmv7-vhf", "TM-V7 (VHF)", "Kenwood TM-V7A / TM-V7E (VHF)", 200,
+			[]band{{144000000, 148000000}}, kwlOpt{id: "TM-V7", tag: "TM-V7V"}),
+		v7("kw-tmv7-uhf", "TM-V7 (UHF)", "Kenwood TM-V7A / TM-V7E (UHF)", 200,
+			[]band{{420000000, 450000000}}, kwlOpt{id: "TM-V7", tag: "TM-V7U", vfo: 1}),
+	)
 	// 4.50: veicolari Kenwood con gli stessi comandi (driver kenwood_live.py di CHIRP)
 	tmNote := func(band string) string {
 		return how + "200 canali (0-199); i nomi ci sono solo se la radio è impostata a 100 canali con nome (in quel caso i canali da 100 " +
@@ -217,7 +257,7 @@ func kwlSize(m *genModel) int { return kwlHead + m.Slots*kwlRec }
 func kwlBlank(m *genModel) []byte {
 	img := make([]byte, kwlSize(m))
 	copy(img, kwlMagic)
-	copy(img[24:32], kwlo(m).id)
+	copy(img[24:32], kwlo(m).imgID())
 	return img
 }
 
@@ -229,7 +269,7 @@ func (f kwlFam) Rec(m *genModel, img []byte, i int) []byte {
 func (f kwlFam) PutRec(m *genModel, img []byte, i int, raw []byte) { copy(f.rec(img, i), raw) }
 func (f kwlFam) Match(m *genModel, img []byte) bool {
 	return len(img) == kwlSize(m) && bytes.HasPrefix(img, []byte(kwlMagic)) &&
-		string(bytes.TrimRight(img[24:32], "\x00")) == kwlo(m).id
+		string(bytes.TrimRight(img[24:32], "\x00")) == kwlo(m).imgID()
 }
 
 func kwlText(b []byte) string {
@@ -386,7 +426,17 @@ func kwlStepOK(hz int64, step int) bool {
 // chirpInvalid: combinazioni che la radio non ha (i test non le provano)
 func (f kwlFam) chirpInvalid(m *genModel, c *Chan) bool {
 	_, _, _, _, _, _, err := f.tones(m, c, nil)
-	return err != nil
+	if err != nil {
+		return true
+	}
+	// 4.78: senza frequenza di trasmissione separata (TM-G707, più bande) uno
+	// scostamento oltre il massimo non si può scrivere (lo copre la prova propria)
+	o := kwlo(m)
+	d := c.Tx - c.Rx
+	if d < 0 {
+		d = -d
+	}
+	return o.v7 && d > o.maxOffs
 }
 
 // tones: (tono, CTCSS, DCS, codice del tono, codice del CTCSS, codice DCS); i
@@ -479,6 +529,9 @@ func (f kwlFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 	switch o.kind {
 	case kwlG71, kwlD7:
 		fl[9], fl[11] = "", ""
+		if o.v7 {
+			fl[9], fl[11] = "0", "000"
+		}
 	case kwlK2, kwlTM271:
 		fl[14] = "0000000000"
 	case kwlD710:
@@ -502,12 +555,12 @@ func (f kwlFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 		fl[k] = fmt.Sprintf("%0*d", w, v)
 	}
 	if !o.me() {
-		fl[0] = "0"
+		fl[0] = strconv.Itoa(o.vfo)
 		if o.kind != kwlF6 {
 			fl[1] = "0"
 		}
 	}
-	set(ix.num, int64(i), ix.numW, 10)
+	set(ix.num, int64(i+o.first), ix.numW, 10)
 	set(ix.freq, c.Rx, ix.freqW, 10)
 	// passo: resta quello del canale se la frequenza è un suo multiplo
 	if len(o.steps) > 0 {
@@ -639,7 +692,8 @@ func kwlCmds(o *kwlOpt, n int) (get, name, split string) {
 	case kwlTM271, kwlD710:
 		return fmt.Sprintf("ME %03d", n), fmt.Sprintf("MN %03d", n), ""
 	}
-	return fmt.Sprintf("MR 0,0,%03d", n), fmt.Sprintf("MNA 0,%03d", n), fmt.Sprintf("MR 0,1,%03d", n)
+	n += o.first
+	return fmt.Sprintf("MR %d,0,%03d", o.vfo, n), fmt.Sprintf("MNA %d,%03d", o.vfo, n), fmt.Sprintf("MR %d,1,%03d", o.vfo, n)
 }
 
 func kwlRefused(r string) bool { return r == "N" || r == "?" || r == "E" }
