@@ -349,6 +349,10 @@ settings_bara.go): from the author's BARA App program only the facts needed to m
 program talk to the radio were taken (link commands, positions and values of the
 settings), no line of code, no text and no image. No BARA file is included: the firmware
 is chosen by the user. Independent program, not affiliated with the author of BARA.
+From 4.76, the BARA language choice (bara_lang.go, written from scratch): the firmware and
+the text file of the chosen language are downloaded from the author's page only at the
+user's request and checked against the SHA-256 checksums published by the author; the
+program neither contains nor redistributes them.
 
 OPENGD77 AND OTHER UV-K5 FIRMWARES (4.16): OpenGD77 is by Roger Clark VK3KYY and others;
 link and memory layout come from the free program qdmr by Hannes Matuschek DM3MAT (GNU

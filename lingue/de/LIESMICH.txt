@@ -1,6 +1,6 @@
 IU0VYT FLASH - KANÄLE, RELAIS UND FIRMWARE VON FUNKGERÄTEN
 ==========================================================
-Version 4.75.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
+Version 4.76.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
 Sprachen.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
@@ -11,6 +11,19 @@ Dies ist die deutsche Übersetzung von LEGGIMI.txt (das italienische Original is
 maßgebliche Text). Die Neuerungen früherer Versionen stehen im italienischen
 CHANGELOG.txt im Hauptordner (CHANGELOG.txt hier enthält den übersetzten Eintrag
 4.13).
+Neu in 4.76.0:
+- Radtel RT-950 Pro mit BARA, Sprachwahl: im Firmware-Fenster zeigt der neue
+  Kasten «BARA-Sprache» die vom Autor veröffentlichten Sprachen, lädt von
+  dessen Seite die Firmware der gewählten Sprache und ihre Textdatei, prüft
+  sie mit den SHA-256-Prüfsummen des Autors und lässt das Funkgerät nach der
+  Aktualisierung die Sprachtexte schreiben; auch eine bereits geladene
+  .ext.bin-Datei lässt sich verwenden
+- Firmware der RT-950 Pro: die Links «Wo man die Firmware herunterlädt» aller
+  Karten (Original, nicFW950, Ferrite, Hiram, BARA) enthalten jetzt auch die
+  BARA-Seite
+- Einstellungen: neu für Kenwood TH-D74, TH-D75 und TM-D750 sowie für
+  Radioddity DB40-G
+- Galerie: 829 Modelle von 64 Marken (779 mit Kanälen, 697 mit Einstellungen).
 Neu in 4.75.0:
 - Radtel RT-950 Pro mit der Firmware BARA: neue Registerkarte «RT-950 Pro
   (Firmware BARA)»: Kanäle 1 bis 960, Einstellungen (einschließlich der

@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANAIS, REPETIDORES E FIRMWARE DOS RÁDIOS TRANSCETORES
 =====================================================================
-Versão 4.75.0 - um só ficheiro executável, sem instalação, interface em 13 línguas.
+Versão 4.76.0 - um só ficheiro executável, sem instalação, interface em 13 línguas.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sítio web: https://iu0vyt.github.io/IU0VYT/
 Código-fonte e versões: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,19 @@ QUALQUER GARANTIA): ver LICENSE.txt e AUTORES_E_LICENCAS.txt.
 Esta é a tradução portuguesa de LEGGIMI.txt (o original italiano é o texto de
 referência). As novidades das versões anteriores estão no CHANGELOG.txt italiano da
 pasta principal (CHANGELOG.txt aqui contém a entrada 4.13 traduzida).
+Novidades da 4.76.0:
+- Radtel RT-950 Pro com BARA, escolha do idioma: na janela do firmware a nova
+  caixa «Idioma do BARA» mostra os idiomas publicados pelo autor, descarrega da
+  página dele o firmware do idioma escolhido e o ficheiro de textos,
+  verifica-os com as impressões SHA-256 do autor e, depois da atualização, faz
+  o rádio escrever os textos do idioma; também se pode usar um ficheiro
+  .ext.bin já descarregado
+- Firmware do RT-950 Pro: as ligações «Onde descarregar os firmwares» de todas
+  as fichas (original, nicFW950, Ferrite, Hiram, BARA) incluem agora a página
+  do BARA
+- Definições: acrescentadas para Kenwood TH-D74, TH-D75 e TM-D750 e para
+  Radioddity DB40-G
+- Galeria: 829 modelos de 64 marcas (779 com canais, 697 com definições).
 Novidades da 4.75.0:
 - Radtel RT-950 Pro com o firmware BARA: novo separador «RT-950 Pro (firmware
   BARA)»: canais de 1 a 960, definições (incluindo os nomes das zonas),

@@ -1,11 +1,16 @@
 IU0VYT FLASH - 收发信机电台的信道、中继台与固件
 ================================================
-版本 4.75.0 - 单个可执行文件，无需安装，界面支持 13 种语言。
+版本 4.76.0 - 单个可执行文件，无需安装，界面支持 13 种语言。
 作者：Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 网站：https://iu0vyt.github.io/IU0VYT/
 源代码与发布：https://github.com/IU0VYT/IU0VYT
 许可证：GNU General Public License 第 3 版或更高版本（自由软件，不提供任何担保）：见 LICENSE.txt 和 AUTHORS_AND_LICENSES.txt。
 本文件是 LEGGIMI.txt 的中文译本（以意大利文原文为准）。以前版本的新内容见主文件夹中的意大利文 CHANGELOG.txt（这里的 CHANGELOG.txt 包含 4.13 条目的译文）。
+4.76.0 的新内容：
+- Radtel RT-950 Pro 配 BARA，语言选择：固件窗口中新增“BARA 语言”区域：列出作者发布的语言，从作者页面下载所选语言的固件及其文字文件，用作者的 SHA-256 校验值检查，并在更新后让电台写入语言文字；也可以使用已下载的 .ext.bin 文件
+- RT-950 Pro 固件：所有卡片（原厂、nicFW950、Ferrite、Hiram、BARA）的“固件下载位置”链接现在也包含 BARA 的页面
+- 设置：新增 Kenwood TH-D74、TH-D75、TM-D750 和 Radioddity DB40-G
+- 图库：64 个品牌 829 个型号（779 个支持信道，697 个支持设置）。
 4.75.0 的新内容：
 - 装有 BARA 固件的 Radtel RT-950 Pro：新选项卡「RT-950 Pro（BARA 固件）」：信道 1 至 960、设置（包括区域名称）、用「识别」自动识别以及固件；BARA 用其 .btf 文件更新，并按与其他选项卡相同的规则与原厂固件、nicFW950、Ferrite 和 Hiram 互换；电台运行 BARA 时程序可自行让它进入引导程序
 - 中继档案：侧边编辑面板可用新的「✕ 关闭面板」按钮（始终显示在面板底部）或 Esc 键关闭；单击列表中的中继即可重新打开

@@ -7181,7 +7181,6 @@ e581e449	Radio sudah berada dalam mod kemas kini, dimasukkan secara manual: ia t
 26d81e75	Menutup panel ini. Ia dibuka semula dengan satu klik pada pengulang dalam senarai (kekunci Esc: tutup)
 3cff7494	✕ Tutup panel
 5fd31509	fail .btf BARA yang diterbitkan oleh pengarangnya (contohnya rt950-bara-2.2.7-en.btf)
-ef9c91b8	BARA bermula dalam bahasa Inggeris. Teks bahasa lain berada dalam fail berasingan yang buat masa ini hanya boleh dimuatkan dengan program BARA App pengarang.
 93a1b510	Perisian tegar BARA, ditulis oleh pengarangnya (KG5ZZB): ia bukan perisian tegar Radtel, bukan nicFW950 dan bukan Ferrite. Program membaca dan menulis saluran dan tetapan; dari tab ini, dengan «⬆ Kemas kini perisian tegar…», BARA dikemas kini dengan fail .btf pengarang atau digantikan dengan perisian tegar lain. Belum diuji pada radio sebenar.
 bbf90d18	Hidupkan radio dengan kabel disambungkan. Tab ini hanya untuk RT-950 Pro dengan perisian tegar bukan asal BARA (dari versi 2.2). Saluran 1 hingga 960, dalam zon 99 saluran BARA: zon 1 = saluran 1-99, zon 2 = 100-198 dan seterusnya; saluran 961 hingga 990 tidak melalui kabel dan kekal seperti dalam radio. Sesuatu saluran hanya memancar jika frekuensi pancarannya berada dalam julat radio asal (18-64, 137-175, 200-275 dan 350-550 MHz) dan bukan AM: yang lain kekal terima sahaja. Nama zon ada dalam tetapan. Belum diuji pada radio sebenar: mulakan dengan bacaan sahaja.
 23396fed	radio tidak mempunyai perisian tegar BARA
@@ -7247,3 +7246,38 @@ d9520f24	Roger beep
 9f3b4b5b	PTT-ID
 9e66823d	ANI
 36076f42	9600 baud
+fdf24e67	Untuk mendapatkan BARA dalam bahasa lain gunakan kotak «Bahasa BARA» dalam tetingkap ini: ia memilih perisian tegar bahasa itu dan menulis teksnya ke radio.
+bcef98e7	halaman keluaran pengarang di GitHub: satu fail .btf bagi setiap bahasa, masing-masing dengan fail teks .ext.bin
+44abbdaa	Bahasa BARA
+9acb7e00	BARA mempunyai satu perisian tegar bagi setiap bahasa dan, di sebelahnya, satu fail teks. Pilih bahasa: program memuat turun kedua-dua fail dari halaman pengarang, menyemaknya dengan cap jari yang diterbitkan pengarang dan menyediakan perisian tegar di langkah 1.
+2d73e5c9	🌍 Pilih bahasa…
+ad920949	⬇ Muat turun bahasa ini
+c84fc04c	🈯 Tulis teks bahasa ke radio…
+81931ea4	📁 Guna fail .ext.bin yang sudah dimuat turun…
+84a4784c	Bahasa sedia. Sekarang mulakan kemas kini: apabila radio dihidupkan semula dengan BARA, program menulis teks bahasa dengan sendirinya.
+c85bdee9	Biarkan radio hidup dengan BARA (bukan dalam mod kemas kini) dan bersambung ke kabel. Radio sendiri yang menulis teks, di bahagian memori yang dikhaskan oleh BARA, dan menyemaknya baris demi baris. Semasa menulis jangan matikan dan jangan cabut.
+46cde7b2	Teks bahasa ditulis dan disahkan: radio kini memaparkan bahasa yang dipilih.
+94df32bd	Radio sudah mempunyai teks bahasa ini: tiada apa-apa yang ditulis.
+0ba49ce0	Perisian tegar dalam radio tidak memerlukan fail teks.
+f42e00be	Perisian tegar dimuatkan. Kini program menunggu radio dihidupkan semula dengan BARA dan menulis teks bahasa: jika ia tidak hidup semula sendiri, matikan dan hidupkan semula.
+73f5b31c	Perisian tegar telah dimuatkan. Teks bahasa juga boleh ditulis kemudian, dengan radio dihidupkan, melalui butang «Tulis teks bahasa ke radio…».
+c4401ea4	Teks bahasa berada di bahagian memori yang tidak ditulis oleh pemuat but radio: sebab itu ia ditulis selepas perisian tegar, dengan radio dihidupkan. Tanpanya BARA berfungsi dalam bahasa Inggeris dan memaklumkannya pada skrin. Ia bahagian memori yang sama dengan ikon menu perisian tegar asal: apabila kembali kepada yang asal, ikon mungkin kelihatan rosak sehingga fail ICON Radtel dimuatkan semula dengan programnya.
+7f5457a9	ini bukan fail bahasa BARA (.ext.bin)
+c71c0c80	fail bahasa ini milik versi BARA yang lain: perlukan yang diterbitkan bersama perisian tegar dalam radio
+4d211077	bateri terlalu lemah untuk menulis bahasa: cas radio dan cuba lagi
+0ea32331	radio sedang memancar: tunggu sehingga ia melahu dan cuba lagi
+334bb8ed	perisian tegar BARA dalam radio tidak menggunakan fail bahasa (perlukan BARA 2.2 atau lebih baharu)
+08967a14	bahasa tidak dipasang: radio kekal dalam bahasa Inggeris. Cuba lagi
+acfd6345	pilih bahasa dahulu (atau fail .ext.bin yang sudah dimuat turun)
+9805c88b	senarai bahasa BARA tidak dapat dibaca: cuba lagi kemudian atau muat turun fail dari halaman pengarang
+e042343f	fail yang dimuat turun tidak sepadan dengan cap jari yang diterbitkan pengarang: ia tidak digunakan
+6944ab9e	Pilih fail bahasa BARA
+399059fc	Fail bahasa BARA (*.ext.bin)|*.ext.bin;*.bin|Semua fail|*.*
+b556437a	{0} — BARA {1}
+19c7a1d4	SHA256SUMS.txt
+43a69b94	BEXT
+38c910e9	Português
+07ffda29	Polski
+dc188393	Nederlands
+ef7f8a2a	ok link v1
+159dfe86	ok text

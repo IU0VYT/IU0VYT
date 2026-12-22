@@ -311,6 +311,7 @@ IU0VYT Flash لذاكرة F4HWN: أُخذت من مصادر deltafw الحقائ
 Quansheng.
 
 البرنامج الثابت BARA لجهاز RADTEL RT-950 PRO (4.75): BARA من عمل KG5ZZB (https://github.com/jeypnet/KG5ZZB-BARA-RT-950-Pro). بطاقة «RT-950 Pro (البرنامج الثابت BARA)» مكتوبة من الصفر في IU0VYT Flash (drv_rt950bara.go، settings_bara.go): لم يؤخذ من برنامج المؤلف BARA App سوى الوقائع اللازمة ليتخاطب البرنامج مع الجهاز (أوامر الاتصال ومواضع الإعدادات وقيمها)، دون أي سطر من الشيفرة أو نص أو صورة. لا يتضمن أي ملف من BARA: البرنامج الثابت يختاره المستخدم. برنامج مستقل غير مرتبط بمؤلف BARA.
+منذ الإصدار 4.76، اختيار لغة BARA ‏(bara_lang.go، مكتوب من الصفر): البرنامج الثابت وملف نصوص اللغة المختارة ينزَّلان من صفحة المؤلف بطلب من المستخدم فقط ويُتحقق منهما ببصمات SHA-256 التي ينشرها المؤلف؛ البرنامج لا يحتويهما ولا يعيد توزيعهما.
 
 OPENGD77 وبرامج ثابتة أخرى لجهاز UV-K5 (4.16): OpenGD77 من إعداد Roger Clark VK3KYY وآخرين؛ الاتصال وبنية الذاكرة مأخوذان من البرنامج الحر qdmr لـ Hannes Matuschek DM3MAT (GNU GPL v3). البرنامج الثابت NUNU من kamilsss655 والبرنامج الثابت UV-KX من joaquim.org (Apache 2.0): الذاكرة والكتابة كما في مشغّلات CHIRP التي نشرها مؤلفوها (المشتقة من uvk5.py لـ Jacek Lipkowski SQ5BPF، GNU GPL v2 أو أحدث). لا يتضمن البرنامج أي برنامج ثابت أو برنامج لهؤلاء المؤلفين؛ الملفان drv_ogd77.go و drv_uvkx.go مكتوبان في IU0VYT Flash. برنامج مستقل غير تابع لهم (https://www.opengd77.com, https://github.com/hmatuschek/qdmr, https://github.com/kamilsss655/uv-k5-firmware-custom, https://github.com/joaquimorg/UV-KX).
 

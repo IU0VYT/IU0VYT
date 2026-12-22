@@ -235,6 +235,7 @@ BAJETON BJ-8300 的 TEMPRA 固件（4.72）：TEMPRA 的作者是 tempraturbo（
 QUANSHENG UV-K1 / UV-K5 V3 的 DELTAFW 固件（4.73）：deltafw 由 qshosfw 开发（https://github.com/qshosfw/deltafw-k1-k5v3，GNU GPL v3 许可；源自 DualTachyon、egzumer、F4HWN 和 muzkr 的 Quansheng 自由固件，Apache 2.0 许可）。「Quansheng UV-K1 / UV-K5 V3 (firmware deltafw)」选项卡使用 IU0VYT Flash 中已有的 F4HWN 存储代码：从 deltafw 源代码中只取用了事实（握手应答、地址对应关系、各项的位置），没有任何一行代码。不包含任何 deltafw 文件或固件：.bin 文件由用户选择。独立程序，与 qshosfw 和 Quansheng 无隶属关系。
 
 RADTEL RT-950 PRO 的 BARA 固件（4.75）：BARA 由 KG5ZZB 编写（https://github.com/jeypnet/KG5ZZB-BARA-RT-950-Pro）。「RT-950 Pro（BARA 固件）」选项卡是在 IU0VYT Flash 中从零编写的（drv_rt950bara.go、settings_bara.go）：从作者的 BARA App 程序中只取了让本程序与电台通信所需的事实（连接命令、设置的位置和取值），没有任何代码行、文本或图片。不包含任何 BARA 文件：固件由用户选择。本程序独立，与 BARA 的作者无关联。
+自 4.76 起的 BARA 语言选择（bara_lang.go，从零编写）：所选语言的固件和文字文件仅在用户要求时从作者的页面下载，并用作者公布的 SHA-256 校验值检查；程序不包含也不再分发这些文件。
 
 OPENGD77 和 UV-K5 的其他固件（4.16）：OpenGD77 由 Roger Clark VK3KYY 等人开发；连接方式和存储结构取自 Hannes Matuschek DM3MAT 的自由软件 qdmr（GNU GPL v3）。kamilsss655 的 NUNU 固件和 joaquim.org 的 UV-KX 固件（Apache 2.0）：存储结构和写入方式与其作者发布的 CHIRP 驱动相同（源自 Jacek Lipkowski SQ5BPF 的 uvk5.py，GNU GPL v2 或更高版本）。未包含这些作者的任何固件或程序；drv_ogd77.go 和 drv_uvkx.go 在 IU0VYT Flash 中编写。本程序为独立程序，与他们无关联（https://www.opengd77.com, https://github.com/hmatuschek/qdmr, https://github.com/kamilsss655/uv-k5-firmware-custom, https://github.com/joaquimorg/UV-KX）。
 

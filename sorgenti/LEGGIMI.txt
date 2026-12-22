@@ -1,11 +1,24 @@
 IU0VYT FLASH - CANALI, PONTI E FIRMWARE DELLE RADIO RICETRASMITTENTI
 ====================================================================
-Versione 4.75.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
+Versione 4.76.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
 Autore: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sito web: https://iu0vyt.github.io/IU0VYT/
 Codice sorgente e rilasci: https://github.com/IU0VYT/IU0VYT
 Licenza: GNU General Public License versione 3 o successiva (software libero, SENZA
 ALCUNA GARANZIA): vedi LICENSE.txt e AUTORI_E_LICENZE.txt.
+Novità della 4.76.0:
+- Radtel RT-950 Pro con BARA, scelta della lingua: nella finestra del
+  firmware il riquadro nuovo «Lingua di BARA» mostra le lingue pubblicate
+  dall'autore, scarica dalla sua pagina il firmware della lingua scelta e il
+  file dei testi, li controlla con le impronte SHA-256 dell'autore e, dopo
+  l'aggiornamento, fa scrivere alla radio i testi della lingua; si può usare
+  anche un file .ext.bin già scaricato
+- Firmware della RT-950 Pro: fra i collegamenti «Dove scaricare i firmware»
+  di tutte le schede (originale, nicFW950, Ferrite, Hiram, BARA) c'è ora
+  anche la pagina di BARA
+- Impostazioni: aggiunte per Kenwood TH-D74, TH-D75 e TM-D750 e per
+  Radioddity DB40-G
+- Galleria: 829 modelli di 64 marche (779 con canali, 697 con impostazioni).
 Novità della 4.75.0:
 - Radtel RT-950 Pro con il firmware BARA: scheda nuova «RT-950 Pro (firmware
   BARA)»: canali da 1 a 960, impostazioni (compresi i nomi delle zone),

@@ -45,6 +45,8 @@ type baraEmu struct {
 	booted int    // comandi «boot» ricevuti
 	refuse bool   // rifiuta la conferma delle impostazioni
 	stage  []byte // record in arrivo, prima della conferma
+	// 4.76: testi della lingua (zona 0x080A8000-0x080EFFFF) e collegamento binario
+	ext *baraEmuExt
 }
 
 func baraEmuRecord(n int) []byte {
@@ -104,6 +106,15 @@ func (e *baraEmu) serve(p Port) error {
 			case "":
 			case "info":
 				p.Write([]byte("hello radio\r\nversion=2.2.7 flavour=en brand=" + e.brand + " website=example.invalid\r\nok\r\n"))
+			case "link":
+				if e.ext == nil {
+					p.Write([]byte("err unknown command\r\n"))
+					break
+				}
+				p.Write([]byte("ok link v1\r\n"))
+				if err := e.ext.serve(p); err != nil {
+					return nil
+				}
 			case "boot":
 				e.mu.Lock()
 				e.booted++
@@ -244,5 +255,234 @@ func (e *baraEmu) session(p Port) error {
 		}
 		e.mu.Unlock()
 		p.Write(out)
+	}
+}
+
+// ---------------------------------------------------------------- lingua (4.76)
+
+// baraEmuExt: la parte della radio che tiene i testi della lingua, costruita
+// dalla scheda (APPOGGIO\ANALISI_BARA_lingua_2026-12-22.md): la radio cancella e
+// scrive da sola, solo nella sua zona, e accetta la testata per ultima
+type baraEmuExt struct {
+	mu       sync.Mutex
+	flash    []byte // da 0x080A8000 a 0x080EFFFF
+	needed   bool
+	lang     byte
+	ownID    uint32
+	expected uint32
+	lowBatt  bool
+	tx       bool
+	open     bool
+	dropAck  int // perde la risposta alla scrittura numero N (una volta sola)
+	begins   int
+	erases   int
+	writes   int
+	ends     int
+	hello    string
+}
+
+func newBaraEmuExt(ownID, expected uint32, lang byte) *baraEmuExt {
+	return &baraEmuExt{flash: bytes.Repeat([]byte{0xFF}, baraExtEnd-baraExtHdrAt), needed: true, lang: lang, ownID: ownID, expected: expected}
+}
+
+// stato come lo calcola la radio dalla testata e dai dati
+func (x *baraEmuExt) state() byte {
+	if !x.needed {
+		return 0
+	}
+	h := x.flash[:baraExtHdrLen]
+	le := binary.LittleEndian
+	if string(h[:4]) != "BEXT" || le.Uint32(h[28:]) != crc32.ChecksumIEEE(h[:28]) {
+		return 2
+	}
+	if le.Uint32(h[20:]) != x.ownID {
+		return 4
+	}
+	n := le.Uint32(h[12:])
+	if n != x.expected {
+		return 5
+	}
+	if crc32.ChecksumIEEE(x.flash[baraExtSector:baraExtSector+int(n)]) != le.Uint32(h[16:]) {
+		return 3
+	}
+	return 1
+}
+
+func (x *baraEmuExt) keyOK(k1, k2 uint32) bool {
+	h := uint32(2166136261)
+	for _, b := range binary.LittleEndian.AppendUint32(binary.LittleEndian.AppendUint32([]byte("BARA-EXT"), k1), k2) {
+		h = (h ^ uint32(b)) * 16777619
+	}
+	return h == 3961102047
+}
+
+func (x *baraEmuExt) serve(p Port) error {
+	seq := byte(0)
+	send := func(payload []byte) {
+		p.Write(baraFrame(0, seq, payload))
+		seq++
+	}
+	ack := func(about, code byte, v uint32) {
+		send(binary.LittleEndian.AppendUint32([]byte{baraExtAck, about, code}, v))
+	}
+	var enc []byte
+	for {
+		b, err := emuByte(p)
+		if err != nil {
+			return err
+		}
+		if b != 0 {
+			enc = append(enc, b)
+			continue
+		}
+		if len(enc) == 0 {
+			continue
+		}
+		// uscita di riserva: 00 + «exit»
+		if bytes.Equal(enc, []byte("exit\r\n")) {
+			p.Write([]byte("ok text\r\n"))
+			return nil
+		}
+		ch, m, ok := baraUnframe(enc)
+		enc = enc[:0]
+		if !ok || ch != 0 || len(m) == 0 {
+			continue
+		}
+		le := binary.LittleEndian
+		x.mu.Lock()
+		switch m[0] {
+		case baraMsgHello:
+			if len(m) >= 3 {
+				x.hello = string(m[3:])
+			}
+		case baraMsgBye:
+			x.open = false
+			x.mu.Unlock()
+			p.Write([]byte("ok text\r\n"))
+			return nil
+		case baraExtStatusReq:
+			r := make([]byte, 32)
+			r[0], r[2], r[3] = baraExtStatus, x.state(), x.lang
+			if x.needed {
+				r[1] = 1
+			}
+			h := x.flash[:baraExtHdrLen]
+			le.PutUint32(r[4:], x.ownID)
+			le.PutUint32(r[8:], x.expected)
+			le.PutUint32(r[12:], le.Uint32(h[12:]))
+			le.PutUint32(r[16:], le.Uint32(h[16:]))
+			le.PutUint32(r[20:], le.Uint32(h[20:]))
+			le.PutUint32(r[24:], baraExtDataAt)
+			le.PutUint32(r[28:], baraExtEnd)
+			send(r)
+		case baraExtBegin:
+			x.begins++
+			switch {
+			case !x.needed:
+				ack(m[0], baraCodeNotNeeded, 0)
+			case len(m) != 9 || !x.keyOK(le.Uint32(m[1:]), le.Uint32(m[5:])):
+				ack(m[0], baraCodeKey, 0)
+			case x.lowBatt:
+				ack(m[0], baraCodeSupply, 0)
+			case x.tx:
+				ack(m[0], baraCodeTx, 0)
+			default:
+				x.open = true
+				// la testata vecchia non vale più: va per ultima
+				for i := 0; i < baraExtSector; i++ {
+					x.flash[i] = 0xFF
+				}
+				ack(m[0], baraCodeOK, 0)
+			}
+		case baraExtErase:
+			a := int64(-1)
+			if len(m) == 5 {
+				a = int64(le.Uint32(m[1:])) - baraExtHdrAt
+			}
+			switch {
+			case !x.open:
+				ack(m[0], 1, 0)
+			case a < baraExtSector || a%baraExtSector != 0 || a >= int64(len(x.flash)):
+				ack(m[0], 13, 0)
+			default:
+				x.erases++
+				for i := a; i < a+baraExtSector; i++ {
+					x.flash[i] = 0xFF
+				}
+				ack(m[0], baraCodeOK, 0)
+			}
+		case baraExtWrite:
+			n := len(m) - 5
+			a := int64(-1)
+			if n > 0 {
+				a = int64(le.Uint32(m[1:])) - baraExtHdrAt
+			}
+			switch {
+			case !x.open:
+				ack(m[0], 1, 0)
+			case n < 4 || n > baraExtRow || n%4 != 0:
+				ack(m[0], 14, 0)
+			case a < baraExtSector || a+int64(n) > int64(len(x.flash)):
+				ack(m[0], 13, 0)
+			default:
+				x.writes++
+				bad := false
+				for i := 0; i < n; i++ {
+					x.flash[a+int64(i)] &= m[5+i] // la memoria flash può solo azzerare bit
+					bad = bad || x.flash[a+int64(i)] != m[5+i]
+				}
+				if x.dropAck > 0 && x.writes == x.dropAck {
+					x.dropAck = 0
+					break
+				}
+				if bad {
+					ack(m[0], 6, 0)
+				} else {
+					ack(m[0], baraCodeOK, 0)
+				}
+			}
+		case baraExtRead:
+			if len(m) == 6 {
+				a, n := int64(le.Uint32(m[1:]))-baraExtHdrAt, int64(m[5])
+				if a < 0 || a+n > int64(len(x.flash)) {
+					ack(m[0], 13, 0)
+				} else {
+					send(append(le.AppendUint32([]byte{baraExtData}, le.Uint32(m[1:])), x.flash[a:a+n]...))
+				}
+			}
+		case baraExtCRC:
+			if len(m) == 9 {
+				a, n := int64(le.Uint32(m[1:]))-baraExtHdrAt, int64(le.Uint32(m[5:]))
+				if a < 0 || a+n > int64(len(x.flash)) {
+					ack(m[0], 13, 0)
+				} else {
+					ack(m[0], baraCodeOK, crc32.ChecksumIEEE(x.flash[a:a+n]))
+				}
+			}
+		case baraExtCommit:
+			h := m[1:]
+			switch {
+			case !x.open:
+				ack(m[0], 1, 0)
+			case len(h) != baraExtHdrLen || string(h[:4]) != "BEXT" || le.Uint32(h[28:]) != crc32.ChecksumIEEE(h[:28]):
+				ack(m[0], baraCodeHeader, 0)
+			case le.Uint32(h[20:]) != x.ownID:
+				ack(m[0], baraCodeBuild, 0)
+			case le.Uint32(h[12:]) != x.expected:
+				ack(m[0], baraCodeSize, 0)
+			case crc32.ChecksumIEEE(x.flash[baraExtSector:baraExtSector+int(x.expected)]) != le.Uint32(h[16:]):
+				ack(m[0], 8, 0)
+			default:
+				copy(x.flash, h)
+				ack(m[0], baraCodeOK, uint32(x.state()))
+			}
+		case baraExtEndMsg:
+			x.open = false
+			x.ends++
+			ack(m[0], baraCodeOK, 0)
+		default:
+			send([]byte{baraMsgError, 1, m[0]})
+		}
+		x.mu.Unlock()
 	}
 }

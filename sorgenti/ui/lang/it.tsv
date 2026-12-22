@@ -652,7 +652,7 @@ b92287b3	Tieni a portata di mano il file .BTF del firmware originale di Radtel: 
 905dfd1c	Se la radio ha ricevuto dal telefono un aggiornamento del firmware originale non ancora completato, completalo prima: altrimenti alla prossima accensione verrebbe scritto sopra Ferrite.
 b5ba02e4	Batteria carica e cavo ben inserito. Se il caricamento si interrompe, rimetti la radio in modalità di aggiornamento e ripeti.
 70265377	Se alla fine la radio non si riavvia da sola, spegnila e riaccendila.
-ef9c91b8	BARA parte in inglese. I testi delle altre lingue stanno in un file a parte, che per ora si carica solo con il programma BARA App dell'autore.
+fdf24e67	Per avere BARA in un'altra lingua usa il riquadro «Lingua di BARA» di questa finestra: sceglie il firmware della lingua e ne scrive i testi nella radio.
 d96c5821	Al primo avvio di nicFW950 fai il suo azzeramento di fabbrica: radio spenta, accendila tenendo premuto il tasto laterale più in basso e aspetta il messaggio di fine, poi spegni e riaccendi.
 b1c61bca	Potenze e taratura di nicFW950 si regolano dal suo menu: la taratura di fabbrica di Radtel resta intatta.
 a8d0dc7e	Se canali o menu risultano sbagliati, fai il ripristino di fabbrica dal menu della radio.
@@ -687,6 +687,21 @@ c94db28a	pagina dei download di Radtel, voce «Radtel RT-950 PRO Upgrading firmw
 f4e1ed1b	pagina delle versioni su GitHub
 d9c83836	deposito pubblico di nicsure su GitHub (file rt950pro_flash_backup_restore.btf)
 1da59fed	sito dell'autore, collegamento «Download .ffw» (firmware derivato da Ferrite, senza firma)
+bcef98e7	pagina delle versioni dell'autore su GitHub: un file .btf per ogni lingua, ognuno con il suo file dei testi .ext.bin
+44abbdaa	Lingua di BARA
+9acb7e00	BARA ha un firmware per ogni lingua e, accanto, un file con i testi. Scegli la lingua: il programma scarica i due file dalla pagina dell'autore, li controlla con le impronte pubblicate dall'autore e prepara il firmware al passo 1.
+2d73e5c9	🌍 Scegli la lingua…
+ad920949	⬇ Scarica questa lingua
+c84fc04c	🈯 Scrivi i testi della lingua nella radio…
+81931ea4	📁 Usa un file .ext.bin già scaricato…
+84a4784c	Lingua pronta. Ora avvia l'aggiornamento: quando la radio riparte con BARA, il programma scrive da solo i testi della lingua.
+c85bdee9	Tieni la radio accesa con BARA (non in modalità di aggiornamento) e collegata al cavo. I testi li scrive la radio stessa, nella parte di memoria che BARA riserva loro, e li controlla riga per riga. Durante la scrittura non spegnere e non scollegare.
+46cde7b2	Testi della lingua scritti e verificati: la radio ora mostra la lingua scelta.
+94df32bd	La radio ha già i testi di questa lingua: non è stato scritto niente.
+0ba49ce0	Il firmware che è nella radio non ha bisogno del file dei testi.
+f42e00be	Firmware caricato. Ora il programma aspetta che la radio riparta con BARA e scrive i testi della lingua: se non riparte da sola, spegnila e riaccendila.
+73f5b31c	Il firmware è stato caricato. I testi della lingua si possono scrivere anche dopo, con la radio accesa, dal pulsante «Scrivi i testi della lingua nella radio…».
+c4401ea4	I testi delle lingue stanno in una parte della memoria che il caricatore della radio non scrive: per questo vanno scritti dopo il firmware, con la radio accesa. Senza, BARA funziona in inglese e lo segnala sullo schermo. È la stessa parte di memoria delle icone del menu del firmware originale: tornando all'originale le icone possono apparire rovinate finché non si ricarica il file ICON di Radtel con il suo programma.
 c881c11d	Ricarica
 c11d3a4c	rimetti il firmware di questa scheda: per uscire dal firmware di servizio o dopo un caricamento non riuscito
 d2186fb0	Metti la radio in modalità di aggiornamento, al passo 1 scegli il file del firmware di questa scheda e avvia.
@@ -962,6 +977,7 @@ cb429715	Prima carica il firmware di Ferrite con «Avvia aggiornamento» e aspet
 a4bf4cc6	Si scrivono solo le zone previste per le parti, mai la taratura; ogni parte viene riletta e confrontata. Durante la scrittura non spegnere e non scollegare.
 7176bda2	HIRAM
 b786fb78	FERRITE
+b556437a	{0} — BARA {1}
 f27d056f	Con il CPS della radio salva il codeplug in un file: l'aggiornamento cancella la programmazione.
 636c07f0	Installa il driver «USB Virtual Com Port Driver» (cartella «USB Drivers» del pacchetto: versione x64 per Windows a 64 bit) e il CPS del pacchetto.
 9322d0a7	Spegni la radio. Tieni premuti il
@@ -1678,6 +1694,34 @@ c7b27930	scegli una cartella diversa da quella delle copie di sicurezza
 54c0471b	impossibile leggere il file: {0}
 6f54b5f0	impossibile salvare il file: {0}
 28c74758	il file esportato non è uguale all'originale: riprova in un'altra cartella
+19c7a1d4	SHA256SUMS.txt
+7f5457a9	questo non è un file della lingua di BARA (.ext.bin)
+c71c0c80	questo file della lingua è di un'altra versione di BARA: serve quello pubblicato insieme al firmware che è nella radio
+4d211077	batteria troppo scarica per scrivere la lingua: carica la radio e riprova
+0ea32331	la radio sta trasmettendo: aspetta che sia a riposo e riprova
+334bb8ed	il firmware BARA nella radio non usa il file della lingua (serve BARA 2.2 o successivo)
+08967a14	la lingua non è stata installata: la radio resta in inglese. Riprova
+acfd6345	scegli prima la lingua (o un file .ext.bin già scaricato)
+9805c88b	l'elenco delle lingue di BARA non è leggibile: riprova più tardi o scarica i file dalla pagina dell'autore
+e042343f	il file scaricato non corrisponde all'impronta pubblicata dall'autore: non viene usato
+43a69b94	BEXT
+1b9ae0bb	English
+38008831	Español
+6ea5fa0c	Italiano
+d03483b3	Français
+f41f19e3	Deutsch
+38c910e9	Português
+4d9184f0	Русский
+07ffda29	Polski
+dc188393	Nederlands
+ef7f8a2a	ok link v1
+7557473a	la radio non risponde
+159dfe86	ok text
+6944ab9e	Scegli il file della lingua di BARA
+399059fc	File della lingua di BARA (*.ext.bin)|*.ext.bin;*.bin|Tutti i file|*.*
+11533aab	scegli la porta del cavo di programmazione
+fd3876ba	Attesa della radio
+99282df6	Scrittura nella radio: non spegnere e non scollegare
 8ba4358b	UV-5RM/5RH, chip BK4819, V0.14 del 23/11/2023 (5RH_BK_V0.14_231123.BF)
 7517c977	UV-5RM/5RH, chip BK4819, V0.13 del 20/11/2023 (5RH_BK_V0.13_231120.BF)
 d956edd8	UV-5RM/5RH, chip BK4819, V0.12 cinese tradizionale del 27/10/2023 (5RH_BK_Fangti_V0.12_231027.BF)
@@ -1886,7 +1930,6 @@ e7ecf556	unione vuota
 468e525d	valore numerico di una struttura
 1b22bc8c	valore numerico in un array di {0}
 2afa85fb	radio sconosciuta
-11533aab	scegli la porta del cavo di programmazione
 07dbff1f	nessun file aperto per questa radio
 38c7dcc1	la radio deve avere almeno un canale
 2149798f	dati non scrivibili nella radio: {0}
@@ -2935,7 +2978,6 @@ dd4fab56	modello errato: la radio si identifica come {0} (attesa {1})
 a8e794e8	200 canali con nomi di 6 caratteri, tutti i 512 codici DCS e il tono 62,5 Hz. Blocco del canale occupato e squelch del canale si conservano. Driver di CHIRP (sperimentale).
 63a20956	tono {0} non disponibile su questa radio
 cf192ad2	codice DCS {0} non valido
-7557473a	la radio non risponde
 427741a6	risposta inattesa della radio
 c122ad12	modello non supportato ({0})
 1779cf11	la radio non ha chiuso la sessione correttamente
@@ -4696,7 +4738,6 @@ cdf0ff50	scrittura delle parti interrotta ({0}: {1}). Il firmware funziona lo st
 2efbc757	Attesa della radio con Hiram
 ff327856	per confermare scrivi {0}
 5f2db371	carica prima il file di aggiornamento .ffw di Ferrite
-99282df6	Scrittura nella radio: non spegnere e non scollegare
 5306a4b4	La memoria aperta non contiene le posizioni dei canali (file salvato con una versione precedente): leggi di nuovo la radio via cavo.
 d0ae527d	questo file non è un firmware originale di Radtel per la RT-950 Pro: scegli il file .BTF scaricato dal sito di Radtel
 776621bb	in questo file non c'è il modulo SSB: scegli il file .BTF del firmware originale di Radtel per la RT-950 Pro
@@ -4705,7 +4746,6 @@ a6c08b71	questa versione del firmware non riceve il modulo SSB dal cavo: aggiorn
 bda69068	scrittura del modulo SSB interrotta ({0}). La radio funziona lo stesso in AM e FM: ripeti l'operazione con la radio accesa e il cavo ben inserito
 ce8945ba	Scegli il file .BTF del firmware originale di Radtel
 32ea976b	Firmware originale di Radtel (*.btf)|*.btf|Tutti i file|*.*
-fd3876ba	Attesa della radio
 501af569	La memoria aperta non contiene i nomi delle zone (file salvato con una versione precedente o firmware senza nomi delle zone): leggi di nuovo la radio via cavo.
 309a639f	troppe zone: la radio ne ha al massimo {0}
 94d2c504	zona {0}: troppi canali (la radio ne tiene al massimo {1} per zona)
@@ -5743,7 +5783,6 @@ a845580a	Spettro
 f207e362	Lingua della radio
 298c0ccc	Spagnolo
 7073808c	Giapponese
-6ea5fa0c	Italiano
 4d79a23b	Luminosità dello schermo
 7be3738d	Spegnimento dello schermo
 4ba7fb56	Mai
@@ -6945,12 +6984,7 @@ a92a7d97	0,5 kHz
 7fd014ec	8,33 kHz
 66752345	VFO e canali
 e6afcb70	Solo canali
-1b9ae0bb	English
 bdef6388	Türkçe
-4d9184f0	Русский
-f41f19e3	Deutsch
-38008831	Español
-d03483b3	Français
 63875fb8	Azzurro
 76eb05bf	Ciano
 0433fa44	Grigio

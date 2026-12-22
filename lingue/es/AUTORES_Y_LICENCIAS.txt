@@ -359,6 +359,10 @@ necesarios para que el programa hable con la radio (comandos del enlace, posicio
 valores de los ajustes), ninguna línea de código, ningún texto y ninguna imagen. No se
 incluye ningún archivo de BARA: el firmware lo elige el usuario. Programa independiente,
 no afiliado al autor de BARA.
+Desde la 4.76, la elección del idioma de BARA (bara_lang.go, escrito desde cero): el
+firmware y el archivo de textos del idioma elegido se descargan de la página del autor
+solo a petición del usuario y se comprueban con las huellas SHA-256 publicadas por el
+autor; el programa no los contiene ni los redistribuye.
 
 OPENGD77 Y OTROS FIRMWARES DE LA UV-K5 (4.16): OpenGD77 es de Roger Clark VK3KYY y
 otros; el enlace y la disposición de la memoria proceden del programa libre qdmr de

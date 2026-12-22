@@ -7,6 +7,21 @@ complet des versions précédentes (1.0 - 4.12) se trouve dans l'original italie
 CHANGELOG.txt, dans le dossier principal du paquet ; les principales nouveautés de
 chaque version sont aussi résumées dans LISEZMOI.txt.
 
+4.76.0 (22/12/2026)
+-------------------
+- Radtel RT-950 Pro avec BARA, choix de la langue : dans la fenêtre du
+  firmware, le nouvel encadré « Langue de BARA » affiche les langues publiées
+  par l'auteur, télécharge depuis sa page le firmware de la langue choisie et
+  son fichier de textes, les vérifie avec les empreintes SHA-256 de l'auteur
+  et, après la mise à jour, fait écrire à la radio les textes de la langue ;
+  on peut aussi utiliser un fichier .ext.bin déjà téléchargé
+- Firmware de la RT-950 Pro : les liens « Où télécharger les firmwares » de
+  toutes les fiches (original, nicFW950, Ferrite, Hiram, BARA) comprennent
+  maintenant la page de BARA
+- Réglages : ajoutés pour Kenwood TH-D74, TH-D75 et TM-D750 et pour
+  Radioddity DB40-G
+- Galerie : 829 modèles de 64 marques (779 avec canaux, 697 avec réglages).
+
 4.75.0 (22/12/2026)
 -------------------
 - Radtel RT-950 Pro avec le firmware BARA : nouvel onglet « RT-950 Pro

@@ -102,7 +102,7 @@ const Firmware = {
       pending: 'Se la radio ha ricevuto dal telefono un aggiornamento del firmware originale non ancora completato, completalo prima: altrimenti alla prossima accensione verrebbe scritto sopra Ferrite.',
       power: 'Batteria carica e cavo ben inserito. Se il caricamento si interrompe, rimetti la radio in modalità di aggiornamento e ripeti.',
       aOff: 'Se alla fine la radio non si riavvia da sola, spegnila e riaccendila.',
-      aBara: 'BARA parte in inglese. I testi delle altre lingue stanno in un file a parte, che per ora si carica solo con il programma BARA App dell\'autore.',
+      aBara: 'Per avere BARA in un\'altra lingua usa il riquadro «Lingua di BARA» di questa finestra: sceglie il firmware della lingua e ne scrive i testi nella radio.',
       aNicReset: 'Al primo avvio di nicFW950 fai il suo azzeramento di fabbrica: radio spenta, accendila tenendo premuto il tasto laterale più in basso e aspetta il messaggio di fine, poi spegni e riaccendi.',
       aNicCal: 'Potenze e taratura di nicFW950 si regolano dal suo menu: la taratura di fabbrica di Radtel resta intatta.',
       aOrigData: 'Se canali o menu risultano sbagliati, fai il ripristino di fabbrica dal menu della radio.',
@@ -139,6 +139,22 @@ const Firmware = {
       lFerGit: 'pagina delle versioni su GitHub',
       lSvc: 'deposito pubblico di nicsure su GitHub (file rt950pro_flash_backup_restore.btf)',
       lHiram: 'sito dell\'autore, collegamento «Download .ffw» (firmware derivato da Ferrite, senza firma)',
+      // 4.76: BARA fra i collegamenti; scelta della lingua di BARA
+      lBara: 'pagina delle versioni dell\'autore su GitHub: un file .btf per ogni lingua, ognuno con il suo file dei testi .ext.bin',
+      blTitle: 'Lingua di BARA',
+      blWhat: 'BARA ha un firmware per ogni lingua e, accanto, un file con i testi. Scegli la lingua: il programma scarica i due file dalla pagina dell\'autore, li controlla con le impronte pubblicate dall\'autore e prepara il firmware al passo 1.',
+      blList: '🌍 Scegli la lingua…',
+      blGet: '⬇ Scarica questa lingua',
+      blPack: '🈯 Scrivi i testi della lingua nella radio…',
+      blFile: '📁 Usa un file .ext.bin già scaricato…',
+      blReady: 'Lingua pronta. Ora avvia l\'aggiornamento: quando la radio riparte con BARA, il programma scrive da solo i testi della lingua.',
+      blAsk: 'Tieni la radio accesa con BARA (non in modalità di aggiornamento) e collegata al cavo. I testi li scrive la radio stessa, nella parte di memoria che BARA riserva loro, e li controlla riga per riga. Durante la scrittura non spegnere e non scollegare.',
+      blDone: 'Testi della lingua scritti e verificati: la radio ora mostra la lingua scelta.',
+      blHad: 'La radio ha già i testi di questa lingua: non è stato scritto niente.',
+      blNoNeed: 'Il firmware che è nella radio non ha bisogno del file dei testi.',
+      blAuto: 'Firmware caricato. Ora il programma aspetta che la radio riparta con BARA e scrive i testi della lingua: se non riparte da sola, spegnila e riaccendila.',
+      blLater: 'Il firmware è stato caricato. I testi della lingua si possono scrivere anche dopo, con la radio accesa, dal pulsante «Scrivi i testi della lingua nella radio…».',
+      blInfo: 'I testi delle lingue stanno in una parte della memoria che il caricatore della radio non scrive: per questo vanno scritti dopo il firmware, con la radio accesa. Senza, BARA funziona in inglese e lo segnala sullo schermo. È la stessa parte di memoria delle icone del menu del firmware originale: tornando all\'originale le icone possono apparire rovinate finché non si ricarica il file ICON di Radtel con il suo programma.',
       // 4.63: «Ricarica», per tornare al firmware della scheda dopo il firmware di servizio
       reload: 'Ricarica',
       reloadWhat: 'rimetti il firmware di questa scheda: per uscire dal firmware di servizio o dopo un caricamento non riuscito',
@@ -196,6 +212,7 @@ const Firmware = {
       ['Ferrite', 'https://ferritefw.dev/', FLS.lFer],
       ['Ferrite', 'https://github.com/FerriteFW/ferrite/releases', FLS.lFerGit],
       ['Hiram', 'https://hiramfirmware.org/install/', FLS.lHiram],
+      ['BARA', 'https://github.com/jeypnet/KG5ZZB-BARA-RT-950-Pro/releases/latest', FLS.lBara],
       ['Firmware di servizio «Backup & Restore»', 'https://github.com/nicsure/RT-950-Pro-Web-Flasher', FLS.lSvc],
     ];
     const SVCURL = 'https://raw.githubusercontent.com/nicsure/RT-950-Pro-Web-Flasher/main/rt950pro_flash_backup_restore.btf';
@@ -217,6 +234,8 @@ const Firmware = {
       return { before: [FLS.save, FLS.copy, FLS.svcCopy, FLS.power], after: [FLS.aOff, FLS.aOrigData, FLS.aCard] };
     };
     let flStepsKey = '';
+    let baraChained = false; // i testi sono partiti da soli dopo il firmware
+    let baraLang = null; // 4.76: lingua di BARA scaricata in questa finestra (impronta del suo firmware)
     const cardFlavor = expect !== 'bj9000' ? '' : radioKind === 'rtl-rt950pro-nicfw' ? 'nicfw' : radioKind === 'rtl-rt950pro-ferrite' ? 'ferrite' : radioKind === 'rtl-rt950pro-hiram' ? 'hiram' : radioKind === 'rtl-rt950pro-bara' ? 'bara' : cardId === 'rtl-rt-950-pro' ? 'orig' : '';
     const flMode = () => { const r = $('input[name=flmode]:checked', m.el); return r ? r.value : 'update'; };
     const flWanted = () => !cardFlavor ? '' : flMode() !== 'replace' ? cardFlavor : $('[data-fltarget]', m.el).value;
@@ -245,6 +264,14 @@ const Firmware = {
           <div class="note" data-flhint style="margin-top:6px"></div>
           <div class="note" data-flhiram style="display:none;margin-top:6px">ℹ <span>${esc(FLSH.hiramOnly)}</span></div>
           <div data-flsteps class="flsteps" style="display:none"></div>
+          <div data-baralang class="fwbox" style="display:none;margin-top:6px"><b>🌍 ${esc(FLS.blTitle)}</b>${ib('baralang')}
+            <div><span>${esc(FLS.blWhat)}</span></div>
+            <div style="margin-top:6px"><button type="button" class="btn" data-bllist>${esc(FLS.blList)}</button>
+              <select data-blsel style="display:none"></select>
+              <button type="button" class="btn" data-blget style="display:none">${esc(FLS.blGet)}</button></div>
+            <div class="note" data-blstat style="display:none;margin-top:6px"><b>✔ <span>${esc(FLS.blReady)}</span></b> <span data-blwhich></span></div>
+            <div style="margin-top:6px"><button type="button" class="btn" data-blpack disabled>${esc(FLS.blPack)}</button>
+              <button type="button" class="btn" data-blfile>${esc(FLS.blFile)}</button></div></div>
           <details class="flsvc"><summary><b>🛟 ${esc(FLS.svcTitle)}</b></summary>
             <div><span>${esc(FLS.svcWhat)}</span>${ib('service')}</div>
             <ol><li>${esc(FLS.svc1)}${ib('bootmode')}</li><li>${esc(FLS.svc2)}</li><li>${esc(FLS.svc3)}</li></ol>
@@ -565,6 +592,13 @@ const Firmware = {
       $('[data-cxbtn]', el).disabled = running || !(rt950copy && rt950copy.ok);
       $('[data-ssbox]', el).style.display = ferLike(cardFlavor) ? '' : 'none';
       $('[data-ssbtn]', el).disabled = !sel.value || running;
+      // 4.76: lingua di BARA, nella scheda BARA e nel passaggio verso BARA
+      if (cardFlavor) {
+        $('[data-baralang]', el).style.display = cardFlavor === 'bara' || flWanted() === 'bara' ? '' : 'none';
+        $('[data-blpack]', el).disabled = !sel.value || running;
+        for (const x of ['[data-bllist]', '[data-blget]', '[data-blfile]', '[data-blsel]']) $(x, el).disabled = running;
+        $('[data-blstat]', el).style.display = baraLang && fw && fw.sha256 === baraLang.sha ? '' : 'none';
+      }
       // 4.62: perché il pulsante delle parti è spento (prova D.2 del 15/12/2026)
       $('[data-fpneed]', el).style.display = $('[data-fpbtn]', el).style.display !== 'none' && !(fw && fw.ffwParts) ? '' : 'none';
       // 4.60: stato della copia intera controllata dal programma
@@ -726,6 +760,11 @@ const Firmware = {
         $('[data-bar]', el).style.width = '100%';
         $('[data-phase]', el).textContent = FLSH.ssbTitle;
         fin.textContent = '✅ ' + (st.result.already ? FLSH.ssbHad : FLSH.ssbDone);
+      } else if (ok && st.result && st.result.baraPack) {
+        // 4.76: testi della lingua di BARA scritti dalla radio
+        $('[data-bar]', el).style.width = '100%';
+        $('[data-phase]', el).textContent = FLS.blTitle;
+        fin.textContent = '✅ ' + (st.result.noNeed ? FLS.blNoNeed : st.result.already ? FLS.blHad : FLS.blDone);
       } else if (ok && st.result && st.result.ferriteParts) {
         // 4.51 (sperimentale): parti di Ferrite nella memoria esterna
         $('[data-bar]', el).style.width = '100%';
@@ -758,6 +797,18 @@ const Firmware = {
       okb.textContent = '↩ Torna alle impostazioni';
       okb.disabled = false;
       okb.dataset.back = '1';
+      // 4.76: dopo il firmware di una lingua di BARA scelta qui, i suoi testi (la radio riparte da sola)
+      if (ok && baraLang && baraLang.pack && fw && fw.sha256 === baraLang.sha && !(st.result && (st.result.baraPack || st.result.fullCopy || st.result.fullRestore || st.result.ssb || st.result.ferriteParts))) {
+        const port = sel.value;
+        baraLang = Object.assign({}, baraLang, { pack: false });
+        baraChained = true;
+        runExp('fw/bara/pack', { port, wait: true });
+        setNotes([FLS.blAuto]);
+      } else if (baraChained) {
+        // il firmware è già nella radio: se i testi non sono andati, si possono scrivere dopo
+        baraChained = false;
+        if (!ok) { const x = document.createElement('div'); x.className = 'note'; x.textContent = FLS.blLater; fin.appendChild(x); }
+      }
     };
 
     $('[data-no]', el).onclick = async () => {
@@ -905,7 +956,7 @@ const Firmware = {
       if (old) { old.remove(); return; }
       const d = document.createElement('div');
       d.className = 'ibanner';
-      d.textContent = (b.dataset.i === 'ssb' ? FLSH.ssbInfo : b.dataset.i === 'parts' && hiramCtx() ? FLSH.iParts : FLI[b.dataset.i]) || '';
+      d.textContent = (b.dataset.i === 'baralang' ? FLS.blInfo : b.dataset.i === 'ssb' ? FLSH.ssbInfo : b.dataset.i === 'parts' && hiramCtx() ? FLSH.iParts : FLI[b.dataset.i]) || '';
       if (b.dataset.i === 'ssb') {
         // 4.68: riga a parte (un nodo di testo suo, così ha la sua traduzione)
         const x = document.createElement('div');
@@ -995,6 +1046,38 @@ const Firmware = {
       if (typed == null) return;
       runExp('fw/ferrite/parts', { port: sel.value, typed });
     };
+    // 4.76: lingua di BARA: elenco dalla pagina dell'autore, scaricamento controllato, testi nella radio
+    if ($('[data-bllist]', el)) {
+      $('[data-bllist]', el).onclick = async () => {
+        if (running) return;
+        let r;
+        try { r = await api('fw/bara/langs', {}, { busyText: 'Scaricamento del firmware…' }); } catch (e) { reportError(e); return; }
+        const bs = $('[data-blsel]', el);
+        bs.innerHTML = r.langs.map(l => `<option value="${esc(l.code)}">${esc(l.name)} — BARA ${esc(r.version)}</option>`).join('');
+        const mine = (I18N.lang || 'it').slice(0, 2);
+        if (r.langs.some(l => l.code === mine)) bs.value = mine;
+        bs.style.display = ''; $('[data-blget]', el).style.display = '';
+      };
+      $('[data-blget]', el).onclick = async () => {
+        if (running || !$('[data-blsel]', el).value) return;
+        let r;
+        try { r = await api('fw/bara/get', { lang: $('[data-blsel]', el).value }, { busyText: 'Scaricamento del firmware…' }); } catch (e) { reportError(e); return; }
+        if (r.fw && r.fw.state === 'choose') r.fw = await api('fw/pick', { index: 0 });
+        baraLang = { sha: r.fw.firmware.sha256, pack: !!r.pack, name: r.name, version: r.version };
+        $('[data-blwhich]', el).textContent = `${r.name} — BARA ${r.version}`;
+        showFw(r.fw);
+      };
+      $('[data-blfile]', el).onclick = async () => {
+        if (running) return;
+        try { const r = await api('fw/bara/pack/pick', {}, { busyText: 'Lettura del file…' }); if (r && r.path) toast(r.path); } catch (e) { reportError(e); }
+      };
+      $('[data-blpack]', el).onclick = async () => {
+        if (running || !sel.value) return;
+        const c = await chooseDlg(FLS.blTitle, FLS.blAsk, [{ id: 'no', label: 'Annulla' }, { id: 'ok', label: 'Continua', primary: true }]);
+        if (c !== 'ok') return;
+        runExp('fw/bara/pack', { port: sel.value });
+      };
+    }
     refresh();
   },
 };

@@ -363,6 +363,10 @@ wurden nur die Fakten übernommen, die das Programm braucht, um mit dem Funkger�
 sprechen (Befehle der Verbindung, Positionen und Werte der Einstellungen), keine
 Codezeile, kein Text und kein Bild. Keine Datei von BARA ist enthalten: die Firmware wählt
 der Benutzer. Unabhängiges Programm, nicht mit dem Autor von BARA verbunden.
+Ab 4.76 die BARA-Sprachwahl (bara_lang.go, von Grund auf neu geschrieben): Firmware und
+Textdatei der gewählten Sprache werden nur auf Wunsch des Benutzers von der Seite des
+Autors geladen und mit den vom Autor veröffentlichten SHA-256-Prüfsummen geprüft; das
+Programm enthält sie nicht und verbreitet sie nicht weiter.
 
 OPENGD77 UND WEITERE FIRMWARES DES UV-K5 (4.16): OpenGD77 stammt von Roger Clark VK3KYY
 und anderen; Verbindung und Speicheraufbau stammen aus dem freien Programm qdmr von

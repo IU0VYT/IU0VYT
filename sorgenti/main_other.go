@@ -75,6 +75,10 @@ func main() {
 	if u := os.Getenv("GESTIONE_CANALI_RC_BASE"); u != "" && reTestURL.MatchString(u) {
 		rcDownloadBase = u
 	}
+	// 4.76: pagina delle versioni di BARA simulata (lingue)
+	if u := os.Getenv("GESTIONE_CANALI_BARA_URL"); u != "" && reTestURL.MatchString(u) {
+		baraRelBase = u
+	}
 	app := newApp(st)
 	if t := os.Getenv("GESTIONE_CANALI_TOKEN"); t != "" {
 		app.token = t
@@ -121,6 +125,14 @@ func setupEmulatedRadios() {
 		if b, err := os.ReadFile(p); err == nil {
 			if m, mem, _, err := detectGen(b, os.Getenv("GESTIONE_CANALI_EMU_MODEL")); err == nil {
 				gen, genName = genEmuFor(m, mem), m.Name
+				// 4.76: BARA simulata con la zona della lingua, vuota, per il file indicato
+				if be, ok := gen.(*baraEmu); ok {
+					if raw, err := os.ReadFile(os.Getenv("GESTIONE_CANALI_EMU_BARAPACK")); err == nil {
+						if pk, err := baraPackParse(raw); err == nil {
+							be.ext = newBaraEmuExt(pk.Build, pk.Length, pk.Lang)
+						}
+					}
+				}
 			}
 		}
 	}

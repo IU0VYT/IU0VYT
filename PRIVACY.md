@@ -10,7 +10,7 @@ IU0VYT Flash è un programma che gira solo sul tuo computer. Chi lo sviluppa non
 - **I tuoi dati restano sul PC.** Canali, impostazioni, copie delle radio, archivio dei ponti ed elenchi di contatti che importi stanno nella cartella dei dati del programma (la vedi nella scheda «Info») e nei file che salvi tu. Per cancellarli basta cancellare quei file.
 - **Collegamenti a Internet.** Il programma si collega solo:
   - a GitHub, all'avvio, per sapere se esiste una versione più nuova (si legge solo il numero di versione; il controllo si spegne dalla scheda «Info»);
-  - ai siti che indichi tu, quando chiedi di scaricare un firmware o un elenco di ponti.
+  - ai siti che indichi tu, quando chiedi di scaricare un firmware o un elenco di ponti; per il firmware BARA della Radtel RT-950 Pro, quando scegli una lingua, alla pagina delle versioni del suo autore su GitHub.
   In questi casi il sito contattato riceve l'indirizzo IP del computer e il nome del programma con la versione, come succede per ogni pagina web. Vale la sua informativa (per GitHub: <https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement>).
 - **Sito del programma** (<https://iu0vyt.github.io/IU0VYT/>):
   - non usa cookie, statistiche di visita, pubblicità né strumenti di tracciamento, e non carica caratteri o contenuti da altri servizi, tranne i dati dell'ultima versione letti da GitHub;
@@ -39,7 +39,7 @@ IU0VYT Flash runs only on your computer. Its developer receives no data about yo
 - **Your data stays on your PC.** Channels, settings, radio backups, the repeater archive and any contact lists you import are kept in the program's data folder (shown in the "Info" tab) and in the files you save. Delete those files to delete the data.
 - **Internet connections.** The program only connects:
   - to GitHub, at start-up, to see whether a newer version exists (only the version number is read; you can turn this off in the "Info" tab);
-  - to the sites you choose, when you ask it to download a firmware file or a repeater list.
+  - to the sites you choose, when you ask it to download a firmware file or a repeater list; for the BARA firmware of the Radtel RT-950 Pro, when you choose a language, to its author's releases page on GitHub.
   The contacted site receives your computer's IP address and the program name and version, as with any web page; its own privacy notice applies.
 - **Project website** (<https://iu0vyt.github.io/IU0VYT/en/>):
   - it uses no cookies, visit statistics, ads or tracking tools, and loads no fonts or content from other services, except the latest version's details read from GitHub;

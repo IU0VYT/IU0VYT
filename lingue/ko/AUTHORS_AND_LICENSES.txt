@@ -286,6 +286,7 @@ F4HWN, muzkr의 Quansheng용 자유 펌웨어에서 파생, Apache 2.0 라이선
 사용자가 선택합니다. 독립 프로그램이며 qshosfw나 Quansheng과 관련이 없습니다.
 
 RADTEL RT-950 PRO용 BARA 펌웨어 (4.75): BARA는 KG5ZZB의 작품입니다(https://github.com/jeypnet/KG5ZZB-BARA-RT-950-Pro). «RT-950 Pro (BARA 펌웨어)» 탭은 IU0VYT Flash에서 처음부터 새로 작성했습니다(drv_rt950bara.go, settings_bara.go). 제작자의 BARA App 프로그램에서는 프로그램이 무전기와 통신하는 데 필요한 사실(연결 명령, 설정의 위치와 값)만 가져왔고 코드, 텍스트, 이미지는 전혀 쓰지 않았습니다. BARA 파일은 포함되어 있지 않습니다: 펌웨어는 사용자가 선택합니다. 독립 프로그램이며 BARA 제작자와 관련이 없습니다.
+4.76부터 BARA 언어 선택(bara_lang.go, 처음부터 새로 작성): 선택한 언어의 펌웨어와 텍스트 파일은 사용자가 요청할 때만 제작자 페이지에서 내려받아 제작자가 공개한 SHA-256 체크섬으로 확인합니다. 프로그램은 이 파일들을 포함하지도 재배포하지도 않습니다.
 
 OPENGD77 및 UV-K5의 다른 펌웨어(4.16): OpenGD77은 Roger Clark VK3KYY 등이 만들었습니다. 연결과 메모리 구조는 Hannes Matuschek DM3MAT의 자유 프로그램 qdmr(GNU GPL v3)에서 가져왔습니다. kamilsss655의 NUNU 펌웨어와 joaquim.org의 UV-KX 펌웨어(Apache 2.0): 메모리와 쓰기는 작성자가 공개한 CHIRP용 드라이버(Jacek Lipkowski SQ5BPF의 uvk5.py에서 파생, GNU GPL v2 이상)와 같습니다. 이 작성자들의 펌웨어나 프로그램은 포함되어 있지 않습니다. drv_ogd77.go와 drv_uvkx.go는 IU0VYT Flash에서 작성했습니다. 독립적인 프로그램이며 그들과 관련이 없습니다(https://www.opengd77.com, https://github.com/hmatuschek/qdmr, https://github.com/kamilsss655/uv-k5-firmware-custom, https://github.com/joaquimorg/UV-KX).
 

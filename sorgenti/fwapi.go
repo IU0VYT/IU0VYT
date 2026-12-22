@@ -46,6 +46,9 @@ type fwSession struct {
 	// 4.69: copia intera della RT-950 Pro scelta nella finestra «Scegli» (il
 	// ripristino legge solo questo file, mai un percorso mandato dalla pagina)
 	restorePath string
+	// 4.76: testi della lingua di BARA scelti in questa finestra (scaricati
+	// dalla pagina dell'autore o presi da un file dell'utente; solo in memoria)
+	baraPack *baraPack
 }
 
 type fwIdent struct {
@@ -82,6 +85,11 @@ func (a *App) fwHandlers(mux *http.ServeMux, api func(string, func(*http.Request
 	api("fw/ferrite/parts", a.apiFwFerriteParts)
 	api("fw/ssb/pick", a.apiFwSsbPick)
 	api("fw/ssb", a.apiFwSsb)
+	// 4.76: lingua di BARA (RT-950 Pro)
+	api("fw/bara/langs", a.apiFwBaraLangs)
+	api("fw/bara/get", a.apiFwBaraGet)
+	api("fw/bara/pack/pick", a.apiFwBaraPackPick)
+	api("fw/bara/pack", a.apiFwBaraPack)
 	api("fw/info", func(r *http.Request) (interface{}, error) {
 		return map[string]interface{}{"settings": a.store.Get(), "firmwareDir": a.fwDir(), "backupDir": a.backupDir(),
 			"rt950exp": a.rt950ExpAllowed(), "rt950copy": a.rt950CopyState()}, nil

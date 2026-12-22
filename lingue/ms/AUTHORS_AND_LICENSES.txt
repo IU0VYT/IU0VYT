@@ -350,6 +350,10 @@ settings_bara.go): daripada program BARA App pengarang hanya diambil fakta yang 
 supaya program dapat berhubung dengan radio (arahan sambungan, kedudukan dan nilai
 tetapan), tiada baris kod, tiada teks dan tiada imej. Tiada fail BARA disertakan: perisian
 tegar dipilih oleh pengguna. Program bebas, tidak bergabung dengan pengarang BARA.
+Sejak 4.76, pilihan bahasa BARA (bara_lang.go, ditulis dari awal): perisian tegar dan fail
+teks bahasa yang dipilih dimuat turun dari halaman pengarang hanya atas permintaan
+pengguna dan disemak dengan cap jari SHA-256 yang diterbitkan pengarang; program tidak
+mengandunginya dan tidak mengedarkannya semula.
 
 OPENGD77 DAN PERISIAN TEGAR UV-K5 YANG LAIN (4.16): OpenGD77 ialah hasil Roger Clark
 VK3KYY dan lain-lain; sambungan dan susun atur memori diambil daripada program bebas

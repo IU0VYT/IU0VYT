@@ -7181,7 +7181,6 @@ e581e449	Rádio já em modo de atualização, posto à mão: não pode ser ident
 26d81e75	Fecha este painel. Volta a abrir com um clique num repetidor da lista (tecla Esc: fecha)
 3cff7494	✕ Fechar o painel
 5fd31509	o ficheiro .btf do BARA publicado pelo seu autor (por exemplo rt950-bara-2.2.7-en.btf)
-ef9c91b8	O BARA arranca em inglês. Os textos das outras línguas estão num ficheiro à parte que, por agora, só se carrega com o programa BARA App do autor.
 93a1b510	Firmware BARA, escrito pelo seu autor (KG5ZZB): não é o firmware da Radtel, nem o nicFW950, nem o Ferrite. O programa lê e escreve os canais e as definições; neste separador, com «⬆ Atualizar o firmware…», atualiza-se o BARA com o ficheiro .btf do autor ou substitui-se por outro firmware. Não testado num rádio real.
 bbf90d18	Ligue o rádio com o cabo ligado. Este separador vale só para o RT-950 Pro com o firmware não original BARA (a partir da versão 2.2). Canais de 1 a 960, nas zonas de 99 do BARA: zona 1 = canais 1-99, zona 2 = 100-198 e assim por diante; os canais 961 a 990 não passam pelo cabo e ficam como estão no rádio. Um canal só transmite se a sua frequência de transmissão estiver nas gamas do rádio de série (18-64, 137-175, 200-275 e 350-550 MHz) e não estiver em AM: os outros ficam só de escuta. Os nomes das zonas estão entre as definições. Não testado num rádio real: primeiro só a leitura.
 23396fed	o rádio não tem o firmware BARA
@@ -7247,3 +7246,38 @@ d9520f24	Roger beep
 9f3b4b5b	PTT-ID
 9e66823d	ANI
 36076f42	9600 baud
+fdf24e67	Para ter o BARA noutro idioma usa a caixa «Idioma do BARA» desta janela: escolhe o firmware do idioma e escreve os seus textos no rádio.
+bcef98e7	página de versões do autor no GitHub: um ficheiro .btf por idioma, cada um com o seu ficheiro de textos .ext.bin
+44abbdaa	Idioma do BARA
+9acb7e00	O BARA tem um firmware por idioma e, ao lado, um ficheiro com os textos. Escolhe o idioma: o programa descarrega os dois ficheiros da página do autor, verifica-os com as impressões digitais publicadas pelo autor e prepara o firmware no passo 1.
+2d73e5c9	🌍 Escolher o idioma…
+ad920949	⬇ Descarregar este idioma
+c84fc04c	🈯 Escrever os textos do idioma no rádio…
+81931ea4	📁 Usar um ficheiro .ext.bin já descarregado…
+84a4784c	Idioma pronto. Agora inicia a atualização: quando o rádio reiniciar com o BARA, o programa escreve sozinho os textos do idioma.
+c85bdee9	Mantém o rádio ligado com o BARA (não em modo de atualização) e ligado ao cabo. Os textos são escritos pelo próprio rádio, na parte da memória que o BARA lhes reserva, e verificados linha a linha. Durante a escrita não desligues nem retires o cabo.
+46cde7b2	Textos do idioma escritos e verificados: o rádio mostra agora o idioma escolhido.
+94df32bd	O rádio já tem os textos deste idioma: nada foi escrito.
+0ba49ce0	O firmware que está no rádio não precisa do ficheiro de textos.
+f42e00be	Firmware carregado. Agora o programa espera que o rádio reinicie com o BARA e escreve os textos do idioma: se não reiniciar sozinho, desliga-o e volta a ligá-lo.
+73f5b31c	O firmware foi carregado. Os textos do idioma também podem ser escritos depois, com o rádio ligado, no botão «Escrever os textos do idioma no rádio…».
+c4401ea4	Os textos dos idiomas ficam numa parte da memória que o carregador do rádio não escreve: por isso são escritos depois do firmware, com o rádio ligado. Sem eles o BARA funciona em inglês e indica-o no ecrã. É a mesma parte da memória dos ícones do menu do firmware original: ao voltar ao original os ícones podem aparecer estragados até se recarregar o ficheiro ICON da Radtel com o programa dela.
+7f5457a9	isto não é um ficheiro de idioma do BARA (.ext.bin)
+c71c0c80	este ficheiro de idioma é de outra versão do BARA: é preciso o publicado juntamente com o firmware que está no rádio
+4d211077	bateria demasiado fraca para escrever o idioma: carrega o rádio e tenta de novo
+0ea32331	o rádio está a transmitir: espera que fique em repouso e tenta de novo
+334bb8ed	o firmware BARA do rádio não usa o ficheiro de idioma (é preciso BARA 2.2 ou posterior)
+08967a14	o idioma não foi instalado: o rádio fica em inglês. Tenta de novo
+acfd6345	escolhe primeiro o idioma (ou um ficheiro .ext.bin já descarregado)
+9805c88b	a lista de idiomas do BARA não é legível: tenta mais tarde ou descarrega os ficheiros da página do autor
+e042343f	o ficheiro descarregado não corresponde à impressão digital publicada pelo autor: não é usado
+6944ab9e	Escolhe o ficheiro de idioma do BARA
+399059fc	Ficheiro de idioma do BARA (*.ext.bin)|*.ext.bin;*.bin|Todos os ficheiros|*.*
+b556437a	{0} — BARA {1}
+19c7a1d4	SHA256SUMS.txt
+43a69b94	BEXT
+38c910e9	Português
+07ffda29	Polski
+dc188393	Nederlands
+ef7f8a2a	ok link v1
+159dfe86	ok text

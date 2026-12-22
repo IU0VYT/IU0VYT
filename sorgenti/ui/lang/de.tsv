@@ -7181,7 +7181,6 @@ e581e449	Funkgerät bereits im Aktualisierungsmodus, von Hand versetzt: Es kann 
 26d81e75	Schließt dieses Feld. Es öffnet sich wieder mit einem Klick auf ein Relais der Liste (Esc-Taste: schließt)
 3cff7494	✕ Feld schließen
 5fd31509	die vom Autor veröffentlichte .btf-Datei von BARA (zum Beispiel rt950-bara-2.2.7-en.btf)
-ef9c91b8	BARA startet auf Englisch. Die Texte der anderen Sprachen stehen in einer eigenen Datei, die sich vorerst nur mit dem Programm BARA App des Autors laden lässt.
 93a1b510	Firmware BARA, von ihrem Autor (KG5ZZB) geschrieben: Sie ist weder die Firmware von Radtel noch nicFW950 noch Ferrite. Das Programm liest und schreibt Kanäle und Einstellungen; auf dieser Registerkarte wird BARA mit «⬆ Firmware aktualisieren…» mit der .btf-Datei des Autors aktualisiert oder durch eine andere Firmware ersetzt. Nicht an einem echten Funkgerät getestet.
 bbf90d18	Schalten Sie das Funkgerät mit angeschlossenem Kabel ein. Diese Registerkarte gilt nur für das RT-950 Pro mit der nicht originalen Firmware BARA (ab Version 2.2). Kanäle 1 bis 960 in den 99er-Zonen von BARA: Zone 1 = Kanäle 1-99, Zone 2 = 100-198 und so weiter; die Kanäle 961 bis 990 gehen nicht über das Kabel und bleiben wie im Gerät. Ein Kanal sendet nur, wenn seine Sendefrequenz in den Bereichen des Seriengeräts liegt (18-64, 137-175, 200-275 und 350-550 MHz) und er nicht in AM ist: die anderen bleiben reine Empfangskanäle. Die Zonennamen stehen bei den Einstellungen. Nicht an einem echten Funkgerät getestet: zuerst nur lesen.
 23396fed	das Funkgerät hat nicht die Firmware BARA
@@ -7247,3 +7246,38 @@ d9520f24	Roger beep
 9f3b4b5b	PTT-ID
 9e66823d	ANI
 36076f42	9600 baud
+fdf24e67	Für BARA in einer anderen Sprache verwende den Kasten «BARA-Sprache» in diesem Fenster: Er wählt die Firmware der Sprache und schreibt ihre Texte ins Funkgerät.
+bcef98e7	Versionsseite des Autors auf GitHub: eine .btf-Datei pro Sprache, jede mit ihrer Textdatei .ext.bin
+44abbdaa	BARA-Sprache
+9acb7e00	BARA hat eine Firmware pro Sprache und daneben eine Datei mit den Texten. Wähle die Sprache: Das Programm lädt beide Dateien von der Seite des Autors, prüft sie mit den vom Autor veröffentlichten Prüfsummen und stellt die Firmware in Schritt 1 bereit.
+2d73e5c9	🌍 Sprache wählen…
+ad920949	⬇ Diese Sprache herunterladen
+c84fc04c	🈯 Sprachtexte ins Funkgerät schreiben…
+81931ea4	📁 Bereits geladene .ext.bin-Datei verwenden…
+84a4784c	Sprache bereit. Starte jetzt die Aktualisierung: Wenn das Funkgerät mit BARA neu startet, schreibt das Programm die Sprachtexte von selbst.
+c85bdee9	Lass das Funkgerät mit BARA eingeschaltet (nicht im Aktualisierungsmodus) und am Kabel. Das Funkgerät schreibt die Texte selbst, in den Speicherbereich, den BARA dafür reserviert, und prüft sie Zeile für Zeile. Während des Schreibens nicht ausschalten und nicht abziehen.
+46cde7b2	Sprachtexte geschrieben und geprüft: Das Funkgerät zeigt jetzt die gewählte Sprache.
+94df32bd	Das Funkgerät hat die Texte dieser Sprache bereits: Es wurde nichts geschrieben.
+0ba49ce0	Die Firmware im Funkgerät braucht die Textdatei nicht.
+f42e00be	Firmware geladen. Das Programm wartet jetzt, bis das Funkgerät mit BARA neu startet, und schreibt die Sprachtexte: Startet es nicht von selbst, schalte es aus und wieder ein.
+73f5b31c	Die Firmware wurde geladen. Die Sprachtexte lassen sich auch später schreiben, bei eingeschaltetem Funkgerät, über die Schaltfläche «Sprachtexte ins Funkgerät schreiben…».
+c4401ea4	Die Sprachtexte liegen in einem Speicherbereich, den der Bootloader des Funkgeräts nicht schreibt: Deshalb werden sie nach der Firmware geschrieben, bei eingeschaltetem Funkgerät. Ohne sie arbeitet BARA auf Englisch und meldet das auf dem Display. Es ist derselbe Speicherbereich wie die Menüsymbole der Original-Firmware: Nach der Rückkehr zum Original können die Symbole beschädigt aussehen, bis die ICON-Datei von Radtel mit dessen Programm neu geladen wird.
+7f5457a9	dies ist keine BARA-Sprachdatei (.ext.bin)
+c71c0c80	diese Sprachdatei gehört zu einer anderen BARA-Version: nötig ist die, die zusammen mit der Firmware im Funkgerät veröffentlicht wurde
+4d211077	Akku zu schwach, um die Sprache zu schreiben: Funkgerät laden und erneut versuchen
+0ea32331	das Funkgerät sendet: warte, bis es in Ruhe ist, und versuche es erneut
+334bb8ed	die BARA-Firmware im Funkgerät verwendet die Sprachdatei nicht (nötig ist BARA 2.2 oder neuer)
+08967a14	die Sprache wurde nicht installiert: Das Funkgerät bleibt auf Englisch. Versuche es erneut
+acfd6345	wähle zuerst die Sprache (oder eine bereits geladene .ext.bin-Datei)
+9805c88b	die Liste der BARA-Sprachen ist nicht lesbar: versuche es später erneut oder lade die Dateien von der Seite des Autors
+e042343f	die geladene Datei passt nicht zur vom Autor veröffentlichten Prüfsumme: sie wird nicht verwendet
+6944ab9e	BARA-Sprachdatei wählen
+399059fc	BARA-Sprachdatei (*.ext.bin)|*.ext.bin;*.bin|Alle Dateien|*.*
+b556437a	{0} — BARA {1}
+19c7a1d4	SHA256SUMS.txt
+43a69b94	BEXT
+38c910e9	Português
+07ffda29	Polski
+dc188393	Nederlands
+ef7f8a2a	ok link v1
+159dfe86	ok text
