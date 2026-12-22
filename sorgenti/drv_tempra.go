@@ -120,8 +120,9 @@ func init() {
 			"Non provata su una radio vera: prima la sola lettura."})
 }
 
-// noIdent: «Identifica» non la cerca (la radio risponde come la BJ-8300 di serie
-// e, secondo la versione, a un'altra velocità): la scheda si sceglie a mano
+// noIdent: fuori dai gruppi di «Identifica» fatti in base al saluto (che è
+// quello della BJ-8300 di serie). Dalla 4.73 «Identifica» la cerca con tentativi
+// suoi, uno per velocità, subito dopo la BJ-8300 (identPlan, identify.go)
 func (tempraFam) noIdent() {}
 
 // tpSum: somma di controllo dei record di TEMPRA
@@ -341,7 +342,11 @@ func (tempraFam) afterSettings(img []byte) {
 	if !tpFull(img) {
 		return
 	}
+	tpTextSeal(img)
 	tpSealAll(img)
+	if v := img[tpVfcBase : tpVfcBase+2*tpBlock]; string(v[:4]) == "VFC1" {
+		tpSeal(v, tpVfcLen)
+	}
 	tpNormalize(img)
 }
 
@@ -525,6 +530,23 @@ func (s *rt900Sess) tpCheck() error {
 // velocità sbagliata arrivano alla radio come rumore e non la disturbano)
 func tpOpen(ctx context.Context, m *genModel, port string) (*rt900Sess, error) {
 	bauds := []int{460800, 115200, 57600}
+	// 4.73: «Identifica» prova una velocità per tentativo (vedi tpBaudKey)
+	if b, ok := ctx.Value(tpBaudKey{}).(int); ok && b != 0 {
+		p, err := openPort(port, b)
+		if err != nil {
+			return nil, err
+		}
+		s := &rt900Sess{ctx: ctx, p: p, m: m}
+		if err := s.enter(); err != nil {
+			if !s.silent {
+				s.exit()
+			}
+			p.Close()
+			return nil, genFail("Identificazione", err)
+		}
+		tpBaudSeen.Store(port, b)
+		return s, nil
+	}
 	// la velocità che ha funzionato l'ultima volta su questa porta si prova per
 	// prima: lettura, copia di sicurezza, scrittura e verifica aprono ognuna la
 	// sua sessione, e ogni velocità sbagliata costa alcuni secondi
@@ -562,6 +584,52 @@ func tpOpen(ctx context.Context, m *genModel, port string) (*rt900Sess, error) {
 // tpBaudSeen: porta → velocità dell'ultima sessione riuscita (solo in memoria)
 var tpBaudSeen sync.Map
 
+// tpBaudKey (4.73): velocità imposta dal contesto. «Identifica» abbandona un
+// tentativo dopo meno di un secondo di silenzio: le tre velocità di TEMPRA sono
+// quindi tre tentativi distinti, ognuno con la sua
+type tpBaudKey struct{}
+
+// tpGuard (4.73): durante «Identifica», prima di chiudere una sessione riuscita
+// con una scheda del firmware originale che usa il saluto della BJ-8300
+// («PROGRAMBT11U»: BJ-8300 a 990 canali, BJ-7800, RT-920), una lettura estesa
+// dice se la radio ha TEMPRA: in quel caso risponderebbe anche a quella scheda,
+// e si aprirebbe la scheda sbagliata. Solo in «Identifica»: lettura e scrittura
+// normali restano byte per byte quelle di sempre. Una radio che non risponde
+// come TEMPRA vale «firmware originale»
+func (s *rt900Sess) tpGuard(ctx context.Context) error {
+	if ctx.Value(identRunKey{}) == nil || s.m.ID == tempraID || string(rt900o(s.m).magic) != "PROGRAMBT11U" {
+		return nil
+	}
+	blk, err := s.tpRead(tpVerAddr)
+	if err != nil {
+		return nil
+	}
+	v := tpVersion(blk)
+	if v == "" {
+		v = "?"
+	}
+	return &btTempraErr{ver: v}
+}
+
+// tpBauds: le velocità nell'ordine in cui «Identifica» le prova
+var tpBauds = []int{460800, 115200, 57600}
+
+// quick (4.73): controllo breve con la scheda già aperta (identquick.go, caso
+// 2): ingresso in programmazione, controllo del firmware (due letture) e uscita
+func (f tempraFam) quick(ctx context.Context, m *genModel, port string) error {
+	s, err := tpOpen(ctx, m, port)
+	if err != nil {
+		return err
+	}
+	defer s.p.Close()
+	err = s.tpCheck()
+	s.exit()
+	if err != nil {
+		return genFail("Lettura", err)
+	}
+	return nil
+}
+
 func tpSectorAddrs() []int {
 	l := []int{tpHdrAddr}
 	for n := 0; n < tpBanks; n++ {
@@ -580,6 +648,15 @@ func (f tempraFam) Download(ctx context.Context, m *genModel, port string, prog 
 	fail := func(step string, err error) ([]byte, string, error) {
 		s.exit()
 		return nil, "", genFail(step, err)
+	}
+	// 4.73: in «Identifica» prima il controllo del firmware (due letture): una
+	// radio con il firmware originale si scopre subito e non dopo averla letta
+	// tutta. La lettura normale resta nell'ordine del modulo dell'autore (prima
+	// la memoria, poi il controllo), byte per byte
+	if _, ident := ctx.Value(tpBaudKey{}).(int); ident {
+		if err := s.tpCheck(); err != nil {
+			return fail("Lettura", err)
+		}
 	}
 	key := []byte(btSymbols[1])
 	data := make([]byte, 0, tpImgSize)

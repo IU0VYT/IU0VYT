@@ -328,6 +328,15 @@ Restore» (полная копия памяти и восстановление)
 распространяется. Ни один файл TEMPRA и ни одна прошивка не включены: файлы .anc
 выбирает пользователь. Независимая программа, не связанная с tempraturbo и Bajeton.
 
+ПРОШИВКА DELTAFW ДЛЯ QUANSHENG UV-K1 / UV-K5 V3 (4.73): deltafw создан qshosfw
+(https://github.com/qshosfw/deltafw-k1-k5v3, лицензия GNU GPL v3; основан на свободных
+прошивках для Quansheng от DualTachyon, egzumer, F4HWN и muzkr, лицензия Apache 2.0).
+Вкладка «Quansheng UV-K1 / UV-K5 V3 (firmware deltafw)» использует код, уже имеющийся в
+IU0VYT Flash для памяти F4HWN: из исходников deltafw взяты только факты (ответ на
+приветствие, соответствие адресов, положение пунктов), ни одной строки кода. Ни один
+файл deltafw и ни одна прошивка не включены: файл .bin выбирает пользователь.
+Независимая программа, не связанная с qshosfw или Quansheng.
+
 OPENGD77 И ДРУГИЕ ПРОШИВКИ UV-K5 (4.16): OpenGD77 создана Roger Clark VK3KYY и другими;
 соединение и структура памяти взяты из свободной программы qdmr (Hannes Matuschek
 DM3MAT, GNU GPL v3). Прошивка NUNU от kamilsss655 и прошивка UV-KX от joaquim.org

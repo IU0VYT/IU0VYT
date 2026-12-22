@@ -400,11 +400,6 @@ const Archive = {
         if (t == null) return 'Tono CTCSS non valido (es. 67.0) oppure vuoto';
         np.txTone = t; break;
       }
-      case 'locatore': {
-        const l = pontiLocEdit(val);
-        if (l == null) return PONTI_LOC_ERR;
-        np.locatore = l; break;
-      }
       default: return null;
     }
     if (JSON.stringify(np) === before) return null;

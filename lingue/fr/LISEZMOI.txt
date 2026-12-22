@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANAUX, RELAIS ET FIRMWARE DES RADIOS ÉMETTEURS-RÉCEPTEURS
 =========================================================================
-Version 4.72.0 - un seul fichier exécutable, aucune installation, interface en 13
+Version 4.73.0 - un seul fichier exécutable, aucune installation, interface en 13
 langues.
 Auteur : Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Site web : https://iu0vyt.github.io/IU0VYT/
@@ -10,6 +10,25 @@ AUCUNE GARANTIE) : voir LICENSE.txt et AUTEURS_ET_LICENCES.txt.
 Ceci est la traduction française de LEGGIMI.txt (l'original italien est le texte de
 référence). Les nouveautés des versions précédentes se trouvent dans le CHANGELOG.txt
 italien du dossier principal (CHANGELOG.txt ici contient l'entrée 4.13 traduite).
+Nouveautés de la 4.73.0 :
+- Bajeton BJ-8300 avec TEMPRA, «Identifier» : la radio avec le firmware TEMPRA
+  est maintenant reconnue automatiquement, à chaque vitesse du câble (460800,
+  115200, 57600 bauds), et son onglet s'ouvre ; avec l'onglet du firmware
+  d'origine, une radio avec TEMPRA n'est plus lue par erreur : le programme
+  indique le bon onglet
+- Bajeton BJ-8300, firmware : la radio n'entre en mode mise à jour qu'à la
+  main (allumée en maintenant enfoncées les deux touches PTT latérales) : la
+  fenêtre guide désormais uniquement cette procédure, pour mettre à jour,
+  installer TEMPRA et revenir au firmware d'origine
+- TEMPRA : les réglages comprennent aussi l'indicatif, le destinataire et le
+  dernier message APRS, le dernier message Morse, le canal de C et le VFO de C
+- Quansheng UV-K1 / UV-K5 V3 avec le firmware deltafw : nouvel onglet :
+  canaux, réglages de base, reconnaissance automatique et chargement du
+  fichier .bin de deltafw ; le retour à l'original ou à un autre firmware se
+  fait comme dans les autres onglets
+- Archive des relais : la colonne «Locator» reste visible mais ne se modifie
+  plus dans la ligne : le locator se corrige dans le panneau latéral du relais
+- Galerie : 828 modèles de 64 marques (778 avec canaux, 693 avec réglages).
 Nouveautés de la 4.72.0 :
 - Archive des relais : nouvelle colonne « Locator » dans le tableau de
   l'archive et dans la fenêtre « Importer des relais dans l'archive » ; le

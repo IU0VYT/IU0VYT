@@ -131,6 +131,36 @@ func k5PlausibleVer(s string) bool {
 	return s[0] == '*' || (s[0] >= '0' && s[0] <= '9')
 }
 
+// k5Raw7 (4.73): versione convenzionale di un firmware NON impacchettato per le
+// radio con il caricatore 7.x: va bene per ogni caricatore 7.xx
+const k5Raw7 = "7.x deltafw"
+
+// k5RawDelta (4.73): il file è un firmware .bin di deltafw così come lo pubblica
+// il suo autore, cioè il programma nudo, senza la cifratura, la versione e il
+// CRC dei file di Quansheng (il suo programma di caricamento lo invia così e al
+// caricatore annuncia la versione del caricatore stesso). Si accetta solo se è
+// un programma per il PY32F071 che parte dopo il caricatore e contiene la
+// presentazione di deltafw; ver = la versione dichiarata («v1.8.7»)
+func k5RawDelta(b []byte) (ver string, ok bool) {
+	if len(b) < 0x400 || len(b) > k5MaxFor('7') {
+		return "", false
+	}
+	sp, rv := binary.LittleEndian.Uint32(b), binary.LittleEndian.Uint32(b[4:])
+	if sp>>16 != 0x2000 || rv&^0xFFFF != 0x08000000 || rv&^1 < 0x08002800 {
+		return "", false
+	}
+	const sign = "deltafw by qshosfw "
+	i := bytes.Index(b, []byte(sign))
+	if i < 0 {
+		return "", false
+	}
+	e := i + len(sign)
+	for e < len(b) && e < i+len(sign)+12 && b[e] > 0x20 && b[e] < 0x7F {
+		e++
+	}
+	return string(b[i+len(sign) : e]), true
+}
+
 // k5IsPacked: il file è un firmware .bin della UV-K5 (CRC giusto e versione leggibile)?
 func k5IsPacked(b []byte) bool {
 	ver, _, ok, err := k5Unpack(b)
@@ -159,6 +189,20 @@ func k5Family(c byte) string {
 // analyzeK5 controlla un file .bin della UV-K5 e lo prepara per l'invio
 func analyzeK5(name, origin string, raw []byte) *fwImage {
 	img, info, add := newInfo("k5", "Quansheng UV-K5 / UV-K5(8) / UV-K6 / UV-5R Plus", "UVK5", name, origin, raw)
+	if dv, ok := k5RawDelta(raw); ok {
+		info.Target = "Quansheng " + k5Family('7')
+		info.Version = strings.TrimSpace("deltafw " + dv)
+		info.Hw = "caricatore " + k5Family('7')
+		add("ok", "Firmware libero deltafw %s per %s (%s): file .bin non impacchettato, come lo pubblica il suo autore", dv, k5Family('7'), fmtBytes(len(raw)))
+		add("ok", "Programma per il microcontrollore PY32F071 (avvio a 0x%08X, dopo il caricatore)", binary.LittleEndian.Uint32(raw[4:])&^1)
+		add("ok", "Prima dell'invio il programma controlla che il caricatore della radio sia del tipo indicato dalla versione: altrimenti la radio non viene toccata")
+		add("ok", "Firmware libero deltafw: dopo l'aggiornamento canali e impostazioni si leggono con la scheda «Quansheng UV-K1 / UV-K5 V3 (firmware deltafw)»")
+		img.Info.Models = []string{deltaID}
+		img.Dec = append([]byte{}, raw...)
+		img.Ver = []byte(k5Raw7)
+		info.Valid = true
+		return img
+	}
 	ver, fw, crcOK, err := k5Unpack(raw)
 	if err != nil {
 		add("bad", "%v", err)
@@ -223,6 +267,10 @@ func analyzeK5(name, origin string, raw []byte) *fwImage {
 		// 4.15: F4HWN «Fusion» dalla versione 5 (UV-K1 e UV-K5 V3): memoria nuova
 		add("ok", "Firmware libero F4HWN Fusion: dopo l'aggiornamento canali e impostazioni si leggono con la scheda «Quansheng UV-K1 / UV-K5 V3 (firmware F4HWN Fusion 5.x)»")
 		img.Info.Models = []string{"qs-uvk1-f4hwn5"}
+	case strings.Contains(up, "DELTAFW"):
+		// 4.73
+		add("ok", "Firmware libero deltafw: dopo l'aggiornamento canali e impostazioni si leggono con la scheda «Quansheng UV-K1 / UV-K5 V3 (firmware deltafw)»")
+		img.Info.Models = []string{deltaID}
 	case strings.Contains(up, "F4HWN"):
 		add("ok", "Firmware libero F4HWN: dopo l'aggiornamento canali e impostazioni si leggono con la scheda «Quansheng UV-K5 (firmware F4HWN)»")
 		img.Info.Models = []string{"qs-uvk5-f4hwn"}
@@ -463,6 +511,8 @@ func k5v3Update(ctx context.Context, p Port, bl string, ver, fw []byte, prog Pro
 			vs, bl)
 	case len(vs) < 4 || vs[0] != '7':
 		return 0, rErr("il caricatore di questa radio è il %s (UV-K5 V3 / UV-K1): il firmware %s non è per questa radio. La radio non è stata modificata", bl, vs)
+	case vs == k5Raw7:
+		// 4.73: firmware non impacchettato (deltafw): per ogni caricatore 7.xx
 	case len(bl) < 4 || bl[:4] != vs[:4]:
 		return 0, rErr("il firmware %s è per le radio con il caricatore %s.xx, ma quello di questa radio è il %s: non è per questa radio. La radio non è stata modificata", vs, vs[:4], bl)
 	}

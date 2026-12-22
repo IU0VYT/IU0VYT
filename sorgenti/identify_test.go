@@ -151,7 +151,8 @@ func TestIdentifyEachModel(t *testing.T) {
 			identPortMu.Unlock()
 			for _, p := range plan {
 				for _, k := range p.kinds {
-					if k == m {
+					// 4.73: TEMPRA ha tentativi suoi, uno per velocità
+					if k == m && p.tp == 0 {
 						t.Errorf("%s: non deve essere fra i tentativi di «Identifica»", m.Name)
 					}
 				}

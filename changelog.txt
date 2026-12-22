@@ -3,6 +3,27 @@ IU0VYT FLASH - REGISTRO DELLE MODIFICHE
 Copyright (C) 2026 Daniele "IU0VYT" Bonifazi - GNU GPL v3 o successiva
 
 
+4.73.0 (22/12/2026)
+-------------------
+- Bajeton BJ-8300 con TEMPRA, «Identifica»: la radio con il firmware TEMPRA
+  ora viene riconosciuta da sola, a ogni velocità del cavo (460800, 115200,
+  57600 baud), e si apre la sua scheda; con la scheda del firmware originale
+  una radio con TEMPRA non si legge più per sbaglio: il programma indica la
+  scheda giusta
+- Bajeton BJ-8300, firmware: la radio entra in modalità aggiornamento solo a
+  mano (accesa tenendo premuti insieme i due tasti PTT laterali): la
+  finestra ora guida solo questa procedura, per aggiornare, installare
+  TEMPRA e tornare al firmware originale
+- TEMPRA: fra le impostazioni anche nominativo, destinatario e ultimo
+  messaggio di APRS, ultimo messaggio Morse, canale di C e VFO di C
+- Quansheng UV-K1 / UV-K5 V3 con il firmware deltafw: scheda nuova: canali,
+  impostazioni di base, riconoscimento automatico e caricamento del file
+  .bin di deltafw; si torna all'originale o a un altro firmware come dalle
+  altre schede
+- Archivio ponti: la colonna «Locatore» resta visibile ma non si modifica
+  più nella riga: il locatore si corregge nel pannello a lato del ponte
+- Galleria: 828 modelli di 64 marche (778 con canali, 693 con impostazioni).
+
 4.72.0 (21/12/2026)
 -------------------
 - Archivio ponti: colonna nuova «Locatore» nella tabella dell'archivio e

@@ -23,7 +23,8 @@ func tpGrow(mem []byte) []byte {
 	mem = append(mem[:tpStock:tpStock], bytes.Repeat([]byte{0xFF}, tpImgSize-tpStock)...)
 	tpMaterialize(mem)
 	tpCanon(mem)
-	mem[0x9028] = 1 // «tutti i canali», come lo lascia ogni scrittura nella radio
+	tpVfcMaterialize(mem) // 4.73: come lo lascia la finestra delle impostazioni
+	mem[0x9028] = 1       // «tutti i canali», come lo lascia ogni scrittura nella radio
 	return mem
 }
 

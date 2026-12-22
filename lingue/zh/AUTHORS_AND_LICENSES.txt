@@ -232,6 +232,8 @@ QUANSHENG 引导程序：K5TOOL（4.62、4.63）：Quansheng UV-K5 的 5 系列�
 
 BAJETON BJ-8300 的 TEMPRA 固件（4.72）：TEMPRA 的作者是 tempraturbo（https://github.com/tempraturbo/BajetonBJ8300，MIT 许可证；其 CHIRP 模块派生自 CHIRP，GNU GPL v2 或更高版本）。“Bajeton BJ-8300（TEMPRA 固件）”标签页在 IU0VYT Flash 中从零编写（drv_tempra.go）：只采用了作者文档和模块中的事实（连接的扩展命令、频道库和记录的布局、设置项）；没有使用任何一行代码。测试时把作者的模块加载到 CHIRP 中，但不随程序分发。不包含任何 TEMPRA 文件和固件：.anc 文件由用户自行选择。本程序为独立程序，与 tempraturbo 和 Bajeton 无关。
 
+QUANSHENG UV-K1 / UV-K5 V3 的 DELTAFW 固件（4.73）：deltafw 由 qshosfw 开发（https://github.com/qshosfw/deltafw-k1-k5v3，GNU GPL v3 许可；源自 DualTachyon、egzumer、F4HWN 和 muzkr 的 Quansheng 自由固件，Apache 2.0 许可）。「Quansheng UV-K1 / UV-K5 V3 (firmware deltafw)」选项卡使用 IU0VYT Flash 中已有的 F4HWN 存储代码：从 deltafw 源代码中只取用了事实（握手应答、地址对应关系、各项的位置），没有任何一行代码。不包含任何 deltafw 文件或固件：.bin 文件由用户选择。独立程序，与 qshosfw 和 Quansheng 无隶属关系。
+
 OPENGD77 和 UV-K5 的其他固件（4.16）：OpenGD77 由 Roger Clark VK3KYY 等人开发；连接方式和存储结构取自 Hannes Matuschek DM3MAT 的自由软件 qdmr（GNU GPL v3）。kamilsss655 的 NUNU 固件和 joaquim.org 的 UV-KX 固件（Apache 2.0）：存储结构和写入方式与其作者发布的 CHIRP 驱动相同（源自 Jacek Lipkowski SQ5BPF 的 uvk5.py，GNU GPL v2 或更高版本）。未包含这些作者的任何固件或程序；drv_ogd77.go 和 drv_uvkx.go 在 IU0VYT Flash 中编写。本程序为独立程序，与他们无关联（https://www.opengd77.com, https://github.com/hmatuschek/qdmr, https://github.com/kamilsss655/uv-k5-firmware-custom, https://github.com/joaquimorg/UV-KX）。
 
 KENWOOD TH-F6/F7、TH-G71、TH-D7、TH-K2 和 TK 手持机（4.17）：drv_kwlive.go 使用 CHIRP 的 kenwood_live.py 和 kenwood_d7.py 驱动的命令（Copyright 2010 Dan Smith）；drv_kwtk60.go 和 drv_kwtk_var.go 源自 CHIRP 的 tk270.py 和 tk760g.py（Copyright 2016 Pavel Milanes CO7WT），GNU GPL v3。Radtel RT-860 的目录条目来自与厂商软件的比对，未包含该软件的任何内容。

@@ -274,7 +274,7 @@ const Firmware = {
               <div class="note" style="margin-top:6px"><span data-cpstat></span> <span data-cppath></span></div></div></div>
         </div>
         <div data-panel="anc" style="display:none">
-          <div class="row radiolist"><label class="l">Stato della radio</label><div>
+          <div class="row radiolist" data-modesel><label class="l">Stato della radio</label><div>
             <label><input type="radio" name="fwmode" value="update" checked> <b>Funziona normalmente</b> — viene identificata e portata in modalità aggiornamento</label>
             <label><input type="radio" name="fwmode" value="recovery"> <b>Non si avvia</b> o un aggiornamento precedente si è interrotto — modalità di recupero</label></div></div>
           <div data-upd>
@@ -288,6 +288,14 @@ const Firmware = {
             <ol><li>Collega il cavo alla radio <b>spenta</b>.</li>
             <li>Premi «Avvia aggiornamento».</li>
             <li>Subito dopo porta la radio in modalità aggiornamento secondo le istruzioni del rivenditore (di solito accendendola tenendo premuto un tasto, spesso il PTT).</li></ol>
+          </div>
+          <div data-rec83 class="fwbox" style="display:none">
+            <b>Modalità aggiornamento della BJ-8300.</b> La radio ci entra solo a mano: il programma non può portarcela, con nessun firmware.
+            <ol><li>Spegni la radio e collega il cavo.</li>
+            <li>Tieni premuti insieme i <b>due tasti PTT laterali</b> e accendila: la radio resta in modalità aggiornamento.</li>
+            <li>Premi «Avvia aggiornamento».</li></ol>
+            <div class="note">Vale per ogni passaggio: aggiornare, installare TEMPRA, tornare al firmware originale. Alla fine spegni e riaccendi la radio e usa «Identifica»: si apre la scheda del firmware installato.</div>
+            <div class="note">Prima, con la radio accesa normalmente, leggi la radio e salva una copia di canali e impostazioni.</div>
           </div>
           <div class="row"><label class="l">Velocità</label><select data-baud><option value="115200">115200 baud (predefinita del programma originale)</option><option value="57600">57600 baud</option></select>
             <span class="note">velocità del trasferimento dei dati</span></div>
@@ -403,7 +411,11 @@ const Firmware = {
     const el = m.el;
     const close = () => { clearTimeout(timer); m.close(); };
     const sel = $('[data-port]', el);
-    const mode = () => $('input[name=fwmode]:checked', el).value;
+    // 4.73: la BJ-8300 entra in modalità aggiornamento solo a mano (accesa con i due tasti PTT laterali premuti),
+    // con il firmware originale come con TEMPRA: il comando del programma del costruttore su questa radio non ha
+    // effetto (prove di Daniele sulla radio vera). Per lei resta solo l'attesa della radio già in aggiornamento
+    const is8300 = () => kind() === 'anc' && (fw ? fw.confirm === 'BJ8300' : ['bj-8300', 'bj-8300-tempra'].includes(cardId));
+    const mode = () => is8300() ? 'recovery' : $('input[name=fwmode]:checked', el).value;
     const bfmode = () => $('input[name=bfmode]:checked', el).value;
     const btmode = () => $('input[name=btmode]:checked', el).value;
     if (radioKind && bfModels.some(b => b.id === radioKind)) $('[data-bfmodel]', el).value = radioKind;
@@ -447,7 +459,9 @@ const Firmware = {
       $$('[data-panel]', el).forEach(p => p.style.display = p.dataset.panel === (isBoot(k) ? 'boot' : k) ? '' : 'none');
       const rec = mode() === 'recovery';
       $('[data-upd]', el).style.display = rec ? 'none' : '';
-      $('[data-rec]', el).style.display = rec ? '' : 'none';
+      $('[data-rec]', el).style.display = rec && !is8300() ? '' : 'none';
+      $('[data-rec83]', el).style.display = is8300() ? '' : 'none';
+      $('[data-modesel]', el).style.display = is8300() ? 'none' : '';
       $('[data-skiprow]', el).style.display = k === 'anc' && !rec ? '' : 'none';
       $('[data-typerow]', el).style.display = needTyped() ? '' : 'none';
       $('[data-bfbackup]', el).style.display = bfmode() === 'auto' && bfModels.length ? '' : 'none';
@@ -795,7 +809,8 @@ const Firmware = {
         const rec = mode() === 'recovery';
         req = Object.assign(base, { mode: mode(), baud: +$('[data-baud]', el).value, backup: !rec && $('[data-backup]', el).checked,
           skipIdentify: !rec && $('[data-skip]', el).checked, confirmText: $('[data-typed]', el).value });
-        how = rec ? 'Modalità di recupero: dopo aver premuto «Aggiorna», porta subito la radio in modalità aggiornamento.\n'
+        how = is8300() ? 'La radio deve essere già in modalità aggiornamento (spenta e riaccesa tenendo premuti insieme i due tasti PTT laterali).\n'
+          : rec ? 'Modalità di recupero: dopo aver premuto «Aggiorna», porta subito la radio in modalità aggiornamento.\n'
           : 'La radio verrà prima identificata' + (req.skipIdentify ? ' (identificazione saltata su tua richiesta)' : '') + (req.backup ? ' e ne verrà salvata una copia' : '') + '; poi verrà portata in modalità aggiornamento.\n';
       }
       const what = `${fw.name}${fw.version ? ' (' + fw.version + ')' : ''}`;

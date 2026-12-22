@@ -887,6 +887,20 @@ func identPortLock(port string) *sync.Mutex {
 // iniziale) e tentativo con dati da non scrivere nella diagnosi.
 type probeOpt struct {
 	known, secret bool
+	// patient (4.73): silenzio tollerato prima di abbandonare il tentativo, se
+	// più lungo di identSilentMax (radio che c'è di sicuro: vedi tpPatient)
+	patient time.Duration
+}
+
+// tpPatient: il tentativo di TEMPRA a 57600 baud che segue quello della BJ-8300
+// di serie ha davanti una radio che ha appena chiuso una sessione, e la radio
+// scarta un saluto che arriva subito dopo: si lascia il tempo dei suoi cinque
+// tentativi (rt900Sess.enter) invece di abbandonare al primo silenzio
+func tpPatient(p identProbe, at57600 bool) time.Duration {
+	if p.tp == 57600 && at57600 {
+		return 6 * rt900Timeout
+	}
+	return 0
 }
 
 // identHintKey (4.61): nel contesto di una ricerca, l'indicatore «su questa
@@ -928,8 +942,10 @@ func probe(ctx context.Context, port string, fn func(ctx context.Context) error,
 	pctx, cancel := context.WithCancel(ctx)
 	defer cancel()
 	st = &probeState{key: key, ctx: pctx, prev: identSentTail(key, identEchoTail)}
+	patient := time.Duration(0)
 	for _, o := range opts {
 		st.known, st.secret = o.known, o.secret
+		patient = o.patient
 	}
 	t0 := time.Now()
 	defer func() { st.diagEnd(t0, diagOutcome(err, silent)) }()
@@ -952,6 +968,9 @@ func probe(ctx context.Context, port string, fn func(ctx context.Context) error,
 	timedOut := false
 	var tmu sync.Mutex
 	silentMax := identSilentMax
+	if patient > silentMax {
+		silentMax = patient
+	}
 	go func() {
 		start := time.Now()
 		wait := silentMax
@@ -1320,6 +1339,10 @@ type identProbe struct {
 	k67   bool
 	baud  int // K67: velocità
 	bt    bool
+	// tp (4.73): Bajeton BJ-8300 con TEMPRA, a questa velocità (kinds = la sua
+	// scheda). A 57600 baud risponde anche al saluto della BJ-8300 di serie: quel
+	// tentativo si fa solo se il tentativo «bt» ha visto TEMPRA, o se è nota
+	tp int
 	// known (4.36): radio già riconosciuta, provata senza ascolto iniziale
 	known bool
 }
@@ -1383,6 +1406,11 @@ func (a *App) identPlan(req *identReq) []identProbe {
 		}
 		if identWanted(req, "Bajeton", false) {
 			out = append(out, identProbe{name: "Bajeton BJ-8300 (BT-11)", bt: true})
+			if m := genByID[tempraID]; m != nil {
+				for _, b := range tpBauds {
+					out = append(out, identProbe{name: fmt.Sprintf("%s (%d baud)", m.Name, b), kinds: []*genModel{m}, tp: b})
+				}
+			}
 		}
 	}
 	a.mu.Lock()
@@ -1537,6 +1565,7 @@ func (a *App) identPlan(req *identReq) []identProbe {
 // un minuto). Si sposta solo il gruppo, come per le radio già riconosciute
 var identPopular = map[string]bool{
 	kindXLC: true, kindDAT: true, // K67 Pro e BJ-8300 restano le prime
+	tempraID:  true, // 4.73: subito dopo la BJ-8300 (stessa radio, altro firmware)
 	"qs-uvk5": true, "bf-uv17pro": true, "bf-uv17progps": true, "bf-uv17": true,
 	"bj-9000": true, "td-tdh8": true, "bj-7800": true, "bj-7700": true, "bf-uv5r": true, "bf-888s": true,
 }
@@ -1652,7 +1681,8 @@ func (a *App) knownProbes(plan []identProbe, port string) (idx []int, every int)
 				}
 				k67 = true
 			}
-			if len(out) < limit {
+			// 4.73: le tre velocità di TEMPRA sono una radio sola
+			if len(out) < limit || (p.tp != 0 && len(out) > 0 && plan[out[len(out)-1]].tp != 0) {
 				out = append(out, i)
 			}
 		}
@@ -1709,6 +1739,22 @@ func (a *App) identRun(ctx context.Context, j *cableJob, req *identReq, plan []i
 	ferMoved := false
 	ctx = context.WithValue(ctx, identHintKey{}, &ferHint)
 	plan = append([]identProbe{}, plan...)
+	tpAt57600 := false // 4.73: il tentativo della BJ-8300 di serie ha trovato TEMPRA
+	// tempraSeen: una scheda del firmware originale (BJ-8300, o un modello con lo
+	// stesso saluto) ha trovato TEMPRA nella radio: la radio è a 57600 baud e il
+	// prossimo tentativo è quello di TEMPRA a quella velocità
+	tempraSeen := func(i int, te *btTempraErr) {
+		identDiag.add(probeKey(req.Port), "  la radio ha il firmware TEMPRA (%s): si passa alla sua scheda", te.ver)
+		j.logf("Bajeton BJ-8300: firmware TEMPRA %s", te.ver)
+		tpAt57600 = true
+		tpBaudSeen.Store(req.Port, 57600)
+		if m := genByID[tempraID]; m != nil {
+			next := identProbe{name: fmt.Sprintf("%s (%d baud)", m.Name, 57600), kinds: []*genModel{m}, tp: 57600}
+			plan = append(plan[:i+1], append([]identProbe{next}, plan[i+1:]...)...)
+			j.probeOf.Store(int32(len(plan)))
+		}
+		_ = sleepCtx(ctx, identPause)
+	}
 	for i := 0; i < len(plan); i++ {
 		if !ferMoved && ferHint.Load() {
 			ferMoved = true
@@ -1726,6 +1772,13 @@ func (a *App) identRun(ctx context.Context, j *cableJob, req *identReq, plan []i
 		j.probeAt.Store(int32(i + 1))
 		if ctx.Err() != nil {
 			return nil, errCancelled
+		}
+		// 4.73: TEMPRA. Se il tentativo della BJ-8300 di serie ha trovato TEMPRA
+		// la radio è a 57600 baud: le altre velocità non servono. Altrimenti a
+		// 57600 baud si prova solo una radio già nota (quel saluto lo ha appena
+		// fatto, o lo farà, il tentativo della BJ-8300 di serie)
+		if p.tp != 0 && ((tpAt57600 && p.tp != 57600) || (!tpAt57600 && p.tp == 57600 && !p.known)) {
+			continue
 		}
 		// 4.50: la porta non si apre: inutile provare gli altri protocolli
 		if e := opens.dead(); e != nil {
@@ -1788,6 +1841,15 @@ func (a *App) identRun(ctx context.Context, j *cableJob, req *identReq, plan []i
 			if silent {
 				continue
 			}
+			// 4.73: è una BJ-8300, ma con TEMPRA: si prosegue con il tentativo di
+			// TEMPRA a questa velocità (i tentativi di TEMPRA seguono sempre quello
+			// della BJ-8300; se erano già passati, perché TEMPRA era la radio nota,
+			// avevano già provato i 57600 baud)
+			var te *btTempraErr
+			if p.bt && errors.As(err, &te) {
+				tempraSeen(i, te)
+				continue
+			}
 			if err != nil {
 				answer(p.name, err)
 				if quick && st != nil && st.radioSure() {
@@ -1835,6 +1897,9 @@ func (a *App) identRun(ctx context.Context, j *cableJob, req *identReq, plan []i
 				j.readStart(m.Name)
 				st, silent, err = probe(ctx, req.Port, func(pctx context.Context) error {
 					var e error
+					if p.tp != 0 {
+						pctx = context.WithValue(pctx, tpBaudKey{}, p.tp)
+					}
 					mem, note, e = m.Fam.Download(pctx, m, req.Port, func(done, total int, msg string) {
 						j.mu.Lock()
 						j.Phase = "Lettura: " + m.Name
@@ -1848,7 +1913,7 @@ func (a *App) identRun(ctx context.Context, j *cableJob, req *identReq, plan []i
 						e = fmt.Errorf("dati letti incompleti (%d byte)", len(mem))
 					}
 					return e
-				}, probeOpt{known: p.known})
+				}, probeOpt{known: p.known, patient: tpPatient(p, tpAt57600)})
 				if err != nil || silent {
 					j.readStop()
 				}
@@ -1861,13 +1926,22 @@ func (a *App) identRun(ctx context.Context, j *cableJob, req *identReq, plan []i
 				j.prog(i, len(plan), "Provo: "+qm.Name)
 				identDiag.add(probeKey(req.Port), "  scheda già aperta: controllo breve di %s", qm.Name)
 				st, silent, err := probe(ctx, req.Port, func(pctx context.Context) error {
+					if p.tp != 0 {
+						pctx = context.WithValue(pctx, tpBaudKey{}, p.tp)
+					}
 					return qm.Fam.(genQuicker).quick(pctx, qm, req.Port)
-				}, probeOpt{known: p.known})
+				}, probeOpt{known: p.known, patient: tpPatient(p, tpAt57600)})
 				if err == errCancelled && ctx.Err() != nil {
 					return nil, errCancelled
 				}
 				if silent {
 					continue // nessuna risposta al saluto del gruppo
+				}
+				// 4.73: la scheda aperta è di un modello con il saluto della BJ-8300,
+				// ma la radio ha TEMPRA (vedi tpGuard)
+				if te := (*btTempraErr)(nil); p.tp == 0 && errors.As(err, &te) {
+					tempraSeen(i, te)
+					continue
 				}
 				if err == nil {
 					genIdentFill(qm, nil, nil, "", st, req.Port, res)
@@ -1895,6 +1969,12 @@ func (a *App) identRun(ctx context.Context, j *cableJob, req *identReq, plan []i
 						break // nessuna risposta al saluto del gruppo
 					}
 					continue
+				}
+				// 4.73: come sopra, dopo una lettura intera (vedi tpGuard)
+				if te := (*btTempraErr)(nil); p.tp == 0 && errors.As(err, &te) {
+					j.readStop()
+					tempraSeen(i, te)
+					break
 				}
 				if err != nil {
 					answer(m.Name, err)

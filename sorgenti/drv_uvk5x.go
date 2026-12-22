@@ -327,8 +327,22 @@ func init() {
 	nunu.Notes = "Firmware libero NUNU di kamilsss655 (la radio risponde «NUNU …»), che deriva da egzumer e ne ha la stessa memoria. " +
 		"Accendi la radio, poi collega il cavo al connettore microfono/altoparlante. Il programma prova a 115200 baud e, se la radio " +
 		"non risponde, a 38400 (prime versioni). Come il driver per CHIRP pubblicato da kamilsss655."
-	genRegister(egz, f4, cn, f5, nunu)
+	// 4.73: firmware libero deltafw (qshosfw/deltafw-k1-k5v3, GPL-3.0) per UV-K1 e
+	// UV-K5 V3. Dai sorgenti (solo i fatti): la radio risponde al saluto con
+	// «deltafw v1.x.y»; via cavo presenta la memoria classica da 0x2000 byte
+	// (drivers/bsp/eeprom_compat.c traduce gli indirizzi nei suoi record), con
+	// 200 canali, attributi (banda, compander, tre liste di scansione) e nomi
+	// nella stessa forma di F4HWN 4.x: stesso codice, altra scheda
+	dl := mk(deltaID, "UV-K1 & UV-K5 V3 (deltafw)", "", "", "Quansheng UV-K1 / UV-K5 V3 (firmware deltafw)", k5F4,
+		func(fw string) bool { return strings.HasPrefix(strings.ToLower(fw), "deltafw") }, "deltafw v1.8.7")
+	dl.NoChirp, dl.NoTxOff, dl.Powers = true, true, f4.Powers
+	dl.Notes = "Firmware libero deltafw (la radio risponde «deltafw v1.x»). Accendi la radio, poi collega il cavo. " +
+		"Si legge e si scrive solo con il firmware deltafw; blocco della trasmissione, modulazione e liste di scansione si conservano; la taratura non si scrive mai. " +
+		"Non provata su una radio vera: prima la sola lettura."
+	genRegister(egz, f4, cn, f5, nunu, dl)
 }
+
+const deltaID = "qs-uvk1-deltafw"
 
 // connect (4.16) apre la porta e saluta la radio a ciascuna delle velocità del
 // modello: si passa alla successiva solo se la radio non risponde

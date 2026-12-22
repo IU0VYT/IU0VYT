@@ -6,6 +6,25 @@ Ini ialah terjemahan bahasa Melayu bagi entri terkini CHANGELOG.txt. Sejarah len
 versi terdahulu (1.0 - 4.13) ada dalam teks asal bahasa Itali, CHANGELOG.txt, dalam
 folder utama pakej; berita utama setiap versi juga diringkaskan dalam GUIDE.txt.
 
+4.73.0 (22/12/2026)
+-------------------
+- Bajeton BJ-8300 dengan TEMPRA, «Kenal pasti»: radio dengan perisian tegar
+  TEMPRA kini dikenali secara automatik, pada setiap kelajuan kabel (460800,
+  115200, 57600 baud), dan tabnya dibuka; dengan tab perisian tegar asal, radio
+  TEMPRA tidak lagi dibaca secara tersilap: program menunjukkan tab yang betul
+- Bajeton BJ-8300, perisian tegar: radio hanya memasuki mod kemas kini secara
+  manual (dihidupkan sambil menahan kedua-dua kekunci PTT sisi): tetingkap kini
+  hanya membimbing prosedur ini, untuk mengemas kini, memasang TEMPRA dan
+  kembali kepada perisian tegar asal
+- TEMPRA: tetapan kini merangkumi tanda panggilan, penerima dan mesej terakhir
+  APRS, mesej Morse terakhir, saluran C dan VFO C
+- Quansheng UV-K1 / UV-K5 V3 dengan perisian tegar deltafw: tab baharu: saluran,
+  tetapan asas, pengecaman automatik dan pemuatan fail .bin deltafw; kembali
+  kepada yang asal atau perisian tegar lain adalah seperti dalam tab lain
+- Arkib pengulang: lajur «Lokator» kekal kelihatan tetapi tidak lagi disunting
+  dalam baris: lokator dibetulkan dalam panel sisi pengulang
+- Galeri: 828 model daripada 64 jenama (778 dengan saluran, 693 dengan tetapan).
+
 4.72.0 (21/12/2026)
 -------------------
 - Arkib pengulang: lajur baharu «Lokator» dalam jadual arkib dan dalam tetingkap

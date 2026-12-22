@@ -7141,3 +7141,36 @@ c8c67927	UV-K5 V3 IJV
 5c47af03	TD-H8 nicsure
 eef99138	NICSURE MODH8
 a4122b2c	BJ8300_v4.6TEMPRA
+bf526b61	Mode mise à jour de la BJ-8300.
+8fd84c50	La radio n'y entre qu'à la main : le programme ne peut pas l'y mettre, quel que soit le firmware.
+8340769f	Maintenez enfoncées ensemble les
+1c9db95c	deux touches PTT latérales
+b496ebe0	et allumez-la : la radio reste en mode mise à jour.
+546925dc	Cela vaut pour chaque passage : mettre à jour, installer TEMPRA, revenir au firmware d'origine. À la fin, éteignez et rallumez la radio et utilisez «Identifier» : l'onglet du firmware installé s'ouvre.
+395700a6	Avant, avec la radio allumée normalement, lisez la radio et enregistrez une copie des canaux et des réglages.
+2b295bfd	La radio doit déjà être en mode mise à jour (éteinte puis rallumée en maintenant enfoncées les deux touches PTT latérales).
+ce7e056e	cette radio a le firmware TEMPRA ({0}) : utilisez l'onglet «Bajeton BJ-8300 (firmware TEMPRA)»
+d05c6a28	Firmware libre deltafw (la radio répond «deltafw v1.x»). Allumez la radio, puis branchez le câble. La lecture et l'écriture ne se font qu'avec le firmware deltafw ; le blocage de l'émission, la modulation et les listes de balayage sont conservés ; la calibration n'est jamais écrite. Non testée sur une vraie radio : d'abord la lecture seule.
+4e3e8710	Firmware libre deltafw {0} pour {1} ({2}) : fichier .bin non empaqueté, tel que son auteur le publie
+fe9ece22	Firmware libre deltafw : après la mise à jour, les canaux et les réglages se lisent avec l'onglet «Quansheng UV-K1 / UV-K5 V3 (firmware deltafw)»
+0193ef47	sources de deltafw et table de F4HWN 4.x (uniquement les éléments identiques)
+90cb1c96	Destinataire des messages
+f6a77e82	Dernier message
+0a1b7f37	Canal de C (CH-C)
+6ccb4f50	UV-K1 / UV-K5 V3 (firmware deltafw)
+da122ab0	UV-K1 deltafw
+d8dad6cd	UV-K5 V3 deltafw
+ff2dfb19	Firmware deltafw (qshosfw)
+34665be4	UV-K1 & UV-K5 V3 (deltafw)
+62d56856	Quansheng UV-K1 / UV-K5 V3 (firmware deltafw)
+b5156d86	deltafw v1.8.7
+79c85fc5	7.x deltafw
+e070dd7a	deltafw by qshosfw 
+65b382a4	deltafw {0}
+4892b807	{0} ({1} baud)
+d18911e4	Bajeton BJ-8300: firmware TEMPRA {0}
+4079491f	APRS (SMS)
+19685a45	Morse
+7101eded	VFO A/B/C Channel/VFO C Channel
+0c3ae4aa	VFO A/B/C Channel/VFO B Channel
+1c4d2cd1	firmware deltafw

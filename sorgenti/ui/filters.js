@@ -150,8 +150,9 @@ class PontiFilter {
 document.addEventListener('click', () => $$('.ms-pop.open').forEach(x => x.classList.remove('open')));
 
 // colonne comuni per le tabelle di ponti
-// 4.72: locEdit = nella finestra di importazione si corregge a mano solo il locatore
-function pontiColumns(editable, locEdit) {
+// 4.73: il locatore si vede in tutte le tabelle ma non si modifica più nella riga (era un doppione): si
+// corregge nel pannello che si apre a lato con un clic sul ponte, nell'Archivio
+function pontiColumns(editable) {
   const ed = (o) => editable ? o : undefined;
   return [
     { key: 'warn', title: '⚠', width: 30, html: p => p.p.avvisi && p.p.avvisi.length ? '<span class="ic">⚠</span>' : '', cellTip: r => (r.p.avvisi || []).join('\n'), sort: true, tip: 'Valori dubbi da controllare' },
@@ -161,8 +162,7 @@ function pontiColumns(editable, locEdit) {
     { key: 'localita', title: 'Località', width: 200, text: r => r.p.localita, sort: true, cellTip: r => r.p.localita },
     { key: 'provincia', title: 'Prov.', width: 48, text: r => r.p.provincia, sort: true },
     { key: 'regione', title: 'Regione', width: 120, text: r => r.p.regione, sort: true },
-    { key: 'locatore', title: 'Locatore', width: 84, text: r => r.p.locatore || '', sort: true,
-      edit: editable || locEdit ? { type: 'text', value: r => r.p.locatore || '', maxlength: () => 8 } : undefined },
+    { key: 'locatore', title: 'Locatore', width: 84, text: r => r.p.locatore || '', sort: true },
     { key: 'rx', title: 'RX (MHz)', width: 92, cls: 'num', text: r => fmtMHz(r.p.rx), sort: true, edit: ed({ type: 'text', value: r => fmtMHz(r.p.rx) }) },
     { key: 'shift', title: 'Shift', width: 66, cls: 'num', text: r => fmtShift(r.p.rx, r.p.tx), sort: true, edit: ed({ type: 'text', value: r => fmtShift(r.p.rx, r.p.tx).replace('split', '') }) },
     { key: 'txTone', title: 'Tono', width: 60, cls: 'num', text: r => r.p.txTone, sort: true, tip: 'Subtono CTCSS da trasmettere', edit: ed({ type: 'tone', value: r => r.p.txTone }) },
@@ -196,7 +196,7 @@ function pontiSortFn(key, dir) {
 
 // Selettore con filtri e spunte riga per riga (importazione/esportazione)
 class PontiPicker {
-  // opts: { tipiDefault, statiDefault, onChange, locEdit }
+  // opts: { tipiDefault, statiDefault, onChange }
   constructor(host, opts) {
     this.o = opts || {};
     host.innerHTML = '<div class="filters" data-f></div><div class="gridwrap" data-g style="flex:1"></div>';
@@ -208,16 +208,9 @@ class PontiPicker {
       onChange: () => { this.grid.render(false); this.notify(); },
     });
     this.grid = new Grid($('[data-g]', host), {
-      columns: pontiColumns(false, !!this.o.locEdit),
+      columns: pontiColumns(false),
       checkbox: true,
       getRows: () => this.visible().map(p => ({ id: p.id, p, checked: this.checked.has(p.id), cls: p.avvisi && p.avvisi.length ? 'warn' : (p.stato === 'Non attivo' ? 'off' : '') })),
-      onEdit: (row, col, val) => {
-        if (!this.o.locEdit || col.key !== 'locatore') return null;
-        const l = pontiLocEdit(val);
-        if (l == null) return PONTI_LOC_ERR;
-        row.p.locatore = l;
-        return null;
-      },
       onCheck: (ids, on) => { ids.forEach(id => on ? this.checked.add(id) : this.checked.delete(id)); this.grid.render(); this.notify(); },
       onCheckAll: (on) => { this.visible().forEach(p => on ? this.checked.add(p.id) : this.checked.delete(p.id)); this.grid.render(); this.notify(); },
       onSort: k => { if (this.sortKey === k) this.sortDir = -this.sortDir; else { this.sortKey = k; this.sortDir = 1; } this.grid.render(); },

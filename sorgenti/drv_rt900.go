@@ -855,6 +855,11 @@ func (f rt900Fam) Download(ctx context.Context, m *genModel, port string, prog P
 			data = append(data, area...)
 		}
 	}
+	// 4.73: in «Identifica», radio con TEMPRA che risponde a questa scheda
+	if e := s.tpGuard(ctx); e != nil {
+		s.exit()
+		return nil, "", e
+	}
 	s.exit()
 	prog(total, total, "Lettura completata")
 	return data, "", nil

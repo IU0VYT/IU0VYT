@@ -218,11 +218,16 @@ func rt900Quick(ctx context.Context, m *genModel, port string) error {
 	if err == nil && !bytes.Equal(d[:4], cmd) {
 		err = rErr("risposta inattesa")
 	}
+	// 4.73: radio con TEMPRA che risponde alla scheda del firmware originale
+	var te error
+	if err == nil {
+		te = s.tpGuard(ctx)
+	}
 	s.exit()
 	if err != nil {
 		return genFail("Lettura del primo blocco", err)
 	}
-	return nil
+	return te
 }
 
 func (rt900Fam) quick(ctx context.Context, m *genModel, port string) error {
@@ -298,9 +303,17 @@ func btCheck(ctx context.Context, port string, prog Progress) (btInfo, error) {
 	if err == nil && (buf[1] != req[1] || buf[2] != req[2]) {
 		err = rErr("risposta inattesa")
 	}
+	// 4.73: la radio ha TEMPRA al posto del firmware originale (vedi btTempraErr)
+	tempra := ""
+	if err == nil {
+		tempra = s.tempraVersion()
+	}
 	// la chiusura si manda comunque: la radio è entrata in programmazione
 	if e := s.p.Write([]byte{'E'}); e != nil && err == nil {
 		err = e
+	}
+	if err == nil && tempra != "" {
+		return s.info, &btTempraErr{ver: tempra}
 	}
 	if err != nil {
 		return s.info, btFailMsg("Lettura del primo blocco", err)

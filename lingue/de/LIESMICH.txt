@@ -1,6 +1,6 @@
 IU0VYT FLASH - KANÄLE, RELAIS UND FIRMWARE VON FUNKGERÄTEN
 ==========================================================
-Version 4.72.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
+Version 4.73.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
 Sprachen.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
@@ -11,6 +11,25 @@ Dies ist die deutsche Übersetzung von LEGGIMI.txt (das italienische Original is
 maßgebliche Text). Die Neuerungen früherer Versionen stehen im italienischen
 CHANGELOG.txt im Hauptordner (CHANGELOG.txt hier enthält den übersetzten Eintrag
 4.13).
+Neu in 4.73.0:
+- Bajeton BJ-8300 mit TEMPRA, «Identifizieren»: ein Funkgerät mit der
+  TEMPRA-Firmware wird jetzt automatisch erkannt, bei jeder Kabelgeschwindigkeit
+  (460800, 115200, 57600 Baud), und seine Registerkarte öffnet sich; mit der
+  Registerkarte der Original-Firmware wird ein TEMPRA-Gerät nicht mehr
+  versehentlich gelesen: Das Programm nennt die richtige Registerkarte
+- Bajeton BJ-8300, Firmware: das Funkgerät gelangt nur von Hand in den
+  Aktualisierungsmodus (Einschalten mit gedrückten beiden seitlichen PTT-Tasten):
+  Das Fenster führt jetzt nur noch durch dieses Verfahren, zum Aktualisieren, zum
+  Installieren von TEMPRA und zur Rückkehr zur Original-Firmware
+- TEMPRA: zu den Einstellungen gehören jetzt auch APRS-Rufzeichen, Empfänger und
+  letzte Nachricht, die letzte Morse-Nachricht, der Kanal von C und der VFO von C
+- Quansheng UV-K1 / UV-K5 V3 mit der deltafw-Firmware: neue Registerkarte:
+  Kanäle, Grundeinstellungen, automatische Erkennung und Laden der .bin-Datei von
+  deltafw; die Rückkehr zum Original oder zu einer anderen Firmware funktioniert
+  wie in den anderen Registerkarten
+- Relaisarchiv: die Spalte «Locator» bleibt sichtbar, wird aber nicht mehr in der
+  Zeile bearbeitet: Der Locator wird im Seitenbereich des Relais korrigiert
+- Galerie: 828 Modelle von 64 Marken (778 mit Kanälen, 693 mit Einstellungen).
 Neu in 4.72.0:
 - Relais-Archiv: neue Spalte «Locator» in der Tabelle des Archivs und im Fenster
   «Relais in das Archiv importieren»; der Locator lässt sich per Doppelklick von

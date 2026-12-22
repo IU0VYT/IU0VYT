@@ -327,6 +327,10 @@ func sniffKind(name string, b []byte) fwKind {
 		if k5IsPacked(b) {
 			return fwK5
 		}
+		// 4.73: file .bin non impacchettato di deltafw (UV-K1 / UV-K5 V3)
+		if _, ok := k5RawDelta(b); ok {
+			return fwK5
+		}
 		if tdhPlausible(b) {
 			return fwTDH
 		}

@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANALES, REPETIDORES Y FIRMWARE DE LAS RADIOS TRANSCEPTORAS
 ==========================================================================
-Versión 4.72.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
+Versión 4.73.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sitio web: https://iu0vyt.github.io/IU0VYT/
 Código fuente y versiones: https://github.com/IU0VYT/IU0VYT
@@ -10,6 +10,23 @@ Esta es la traducción al español de LEGGIMI.txt (el original italiano es el te
 referencia). Las novedades de las versiones anteriores están en el CHANGELOG.txt
 italiano de la carpeta principal (CHANGELOG.txt aquí contiene la entrada 4.13
 traducida).
+Novedades de la 4.73.0:
+- Bajeton BJ-8300 con TEMPRA, «Identificar»: la radio con el firmware TEMPRA ahora
+  se reconoce sola, a cada velocidad del cable (460800, 115200, 57600 baudios), y
+  se abre su pestaña; con la pestaña del firmware original una radio con TEMPRA ya
+  no se lee por error: el programa indica la pestaña correcta
+- Bajeton BJ-8300, firmware: la radio solo entra en modo de actualización a mano
+  (encendida manteniendo pulsadas las dos teclas PTT laterales): la ventana guía
+  ahora solo este procedimiento, para actualizar, instalar TEMPRA y volver al
+  firmware original
+- TEMPRA: entre los ajustes también el indicativo, el destinatario y el último
+  mensaje de APRS, el último mensaje Morse, el canal de C y el VFO de C
+- Quansheng UV-K1 / UV-K5 V3 con el firmware deltafw: pestaña nueva: canales,
+  ajustes básicos, reconocimiento automático y carga del archivo .bin de deltafw;
+  se vuelve al original o a otro firmware como en las demás pestañas
+- Archivo de repetidores: la columna «Localizador» sigue visible pero ya no se
+  edita en la fila: el localizador se corrige en el panel lateral del repetidor
+- Galería: 828 modelos de 64 marcas (778 con canales, 693 con ajustes).
 Novedades de la 4.72.0:
 - Archivo de repetidores: nueva columna «Localizador» en la tabla del archivo y en
   la ventana «Importar repetidores al archivo»; el localizador se corrige a mano

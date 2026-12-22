@@ -24,6 +24,17 @@ import (
 )
 
 func noChirpBase(t *testing.T, m *genModel) []byte {
+	// 4.73: deltafw ha la memoria di F4HWN 4.x: con CHIRP l'immagine di prova di quella classe
+	if m.ID == deltaID {
+		if d := os.Getenv("CHIRP_DIR"); d != "" {
+			if b, err := os.ReadFile(filepath.Join(d, "tests/images", "Quansheng_UV-K5_egzumer.img")); err == nil {
+				if mem, _ := splitImg(b); len(mem) >= genMinSize(m) {
+					return mem[:genMinSize(m)]
+				}
+			}
+		}
+		return bytes.Repeat([]byte{0xFF}, genMinSize(m))
+	}
 	if _, uv17 := m.Opt.(*uv17Opt); uv17 && os.Getenv("CHIRP_DIR") != "" {
 		d := os.Getenv("CHIRP_DIR")
 		// immagine di prova di CHIRP della classe con la stessa mappa

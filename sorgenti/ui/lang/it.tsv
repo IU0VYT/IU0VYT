@@ -757,6 +757,14 @@ bcf2b581	La radio non può essere identificata: il programma (come quello origin
 323b6aa6	spenta
 e8909194	Premi «Avvia aggiornamento».
 11f8e314	Subito dopo porta la radio in modalità aggiornamento secondo le istruzioni del rivenditore (di solito accendendola tenendo premuto un tasto, spesso il PTT).
+bf526b61	Modalità aggiornamento della BJ-8300.
+8fd84c50	La radio ci entra solo a mano: il programma non può portarcela, con nessun firmware.
+d2e86ebf	Spegni la radio e collega il cavo.
+8340769f	Tieni premuti insieme i
+1c9db95c	due tasti PTT laterali
+b496ebe0	e accendila: la radio resta in modalità aggiornamento.
+546925dc	Vale per ogni passaggio: aggiornare, installare TEMPRA, tornare al firmware originale. Alla fine spegni e riaccendi la radio e usa «Identifica»: si apre la scheda del firmware installato.
+395700a6	Prima, con la radio accesa normalmente, leggi la radio e salva una copia di canali e impostazioni.
 1180f6bb	115200 baud (predefinita del programma originale)
 8d21ed47	57600 baud
 aff23bd0	velocità del trasferimento dei dati
@@ -768,7 +776,6 @@ e987c8d8	: spenta e riaccesa tenendo premuto il
 ef82c9db	(schermo spento) — anche per una radio che non si avvia
 b1ebd1c8	prima leggi la radio e salva una copia dei canali (.img) come
 46015f4d	Modalità manuale.
-d2e86ebf	Spegni la radio e collega il cavo.
 ac09147a	Riaccendila tenendo premuto il
 412af2aa	: lo schermo resta spento (procedura della UV-5RM/5RH; per le altre radio segui le istruzioni fornite con il firmware).
 6a6966c0	Porta la radio in modalità aggiornamento
@@ -917,6 +924,7 @@ ca63fa06	Potenza scelta: {0}. La radio deve essere già in modalità di aggiorna
 0fb78577	La radio deve essere nel caricatore (spenta e riaccesa tenendo premuti i due tasti laterali, schermo spento).
 e4769258	Dopo l'avvio spegni la radio e riaccendila tenendo premuto il PTT (il programma la aspetta per 60 secondi).
 cedba270	La radio deve essere già in modalità aggiornamento.
+2b295bfd	La radio deve essere già in modalità aggiornamento (spenta e riaccesa tenendo premuti insieme i due tasti PTT laterali).
 cbdbe0e7	Modalità di recupero: dopo aver premuto «Aggiorna», porta subito la radio in modalità aggiornamento.
 5f16c5cd	La radio verrà prima identificata
 a5cd0015	(identificazione saltata su tua richiesta)
@@ -1805,6 +1813,7 @@ dfccf970	Lettura…
 1273f564	Lettura
 c006a899	Chiusura
 d17d0880	Lettura completata
+ce7e056e	questa radio ha il firmware TEMPRA ({0}): usa la scheda «Bajeton BJ-8300 (firmware TEMPRA)»
 5288d1db	ha un canale oltre il 960
 e8fc807e	ha {0} canali oltre il 960
 efcc54ae	ha i nomi delle zone
@@ -2542,6 +2551,10 @@ c8c67927	UV-K5 V3 IJV
 eef99138	NICSURE MODH8
 4d79b5db	File della modifica (nicsure)
 c6644c0c	Modifica del firmware originale della TD-H8 pubblicata da nicsure nel 2023 (file .bin, non più aggiornata). Il programma la carica con «⬆ Aggiorna il firmware…» e, con il file .BIN di TIDRADIO, rimette il firmware originale. Canali e impostazioni usano la gestione della TD-H8 originale: con la modifica potrebbero non leggersi, e in quel caso il programma si ferma senza scrivere. Non provata su una radio vera: prima la sola lettura.
+6ccb4f50	UV-K1 / UV-K5 V3 (firmware deltafw)
+da122ab0	UV-K1 deltafw
+d8dad6cd	UV-K5 V3 deltafw
+ff2dfb19	Firmware deltafw (qshosfw)
 7c9f6115	{0} 128 canali con nomi di 6 caratteri, VHF/UHF.
 e9de9bfc	TH-UV3R 2,5 kHz
 d10461a3	{0} Versione con passo da 2,5 kHz e due potenze.
@@ -4470,6 +4483,10 @@ e902a558	Firmware libero F4HWN «Fusion» dalla versione 5 per UV-K1 e UV-K5 V3:
 759b7361	Quansheng UV-K5 / UV-K6 / UV-5R Plus (firmware NUNU di kamilsss655)
 cc5169db	NUNU v26
 1b10f5b3	Firmware libero NUNU di kamilsss655 (la radio risponde «NUNU …»), che deriva da egzumer e ne ha la stessa memoria. Accendi la radio, poi collega il cavo al connettore microfono/altoparlante. Il programma prova a 115200 baud e, se la radio non risponde, a 38400 (prime versioni). Come il driver per CHIRP pubblicato da kamilsss655.
+34665be4	UV-K1 & UV-K5 V3 (deltafw)
+62d56856	Quansheng UV-K1 / UV-K5 V3 (firmware deltafw)
+b5156d86	deltafw v1.8.7
+d05c6a28	Firmware libero deltafw (la radio risponde «deltafw v1.x»). Accendi la radio, poi collega il cavo. Si legge e si scrive solo con il firmware deltafw; blocco della trasmissione, modulazione e liste di scansione si conservano; la taratura non si scrive mai. Non provata su una radio vera: prima la sola lettura.
 113a7b64	lettura oltre 0x{0} rifiutata (caricatore della radio)
 e45bdfd4	scrittura oltre 0x{0} rifiutata: lì c'è il caricatore della radio
 646fbf1b	l'immagine è di {0} byte: per questi firmware deve essere di {1} byte (leggi prima la radio)
@@ -4927,22 +4944,28 @@ e6bae6c0	blocco nello stato {0}
 8898cb2a	byte inattesi {0}
 9e61e4e5	Retevis RA79 V3, firmware 7.00.16 (RA79 V3.bin, retevis.com)
 23bf280e	file troppo corto per un firmware della UV-K5 ({0} byte)
+79c85fc5	7.x deltafw
+e070dd7a	deltafw by qshosfw
 88b3c4f2	UV-K5 con il caricatore della serie 5
 12b7401a	UV-K5 V3 / UV-K1 / Retevis RA79 V3
 e45582fd	qualsiasi (versione «*»)
 d4e713cb	Quansheng UV-K5 / UV-K5(8) / UV-K6 / UV-5R Plus
+4d872547	Quansheng {0}
+65b382a4	deltafw {0}
+2a60236e	caricatore {0}
+4e3e8710	Firmware libero deltafw {0} per {1} ({2}): file .bin non impacchettato, come lo pubblica il suo autore
+8e9be93b	Programma per il microcontrollore PY32F071 (avvio a 0x{0}, dopo il caricatore)
+0686fa1d	Prima dell'invio il programma controlla che il caricatore della radio sia del tipo indicato dalla versione: altrimenti la radio non viene toccata
+fe9ece22	Firmware libero deltafw: dopo l'aggiornamento canali e impostazioni si leggono con la scheda «Quansheng UV-K1 / UV-K5 V3 (firmware deltafw)»
 1ec01f72	Somma di controllo (CRC) del file errata: il file è danneggiato o non è un firmware .bin di Quansheng
 267a9bc8	Somma di controllo (CRC16) del file corretta
 ff8e0bbd	Versione del firmware non leggibile: non è un firmware della UV-K5
 c19faf30	Firmware troppo grande ({0}): il caricatore accetta al massimo {1}
 887d796c	Il contenuto del file non è un programma per le radio con il caricatore 7.x (avvio a 0x{0}): non è un firmware utilizzabile
-8e9be93b	Programma per il microcontrollore PY32F071 (avvio a 0x{0}, dopo il caricatore)
 23b3a8cb	Versione «{0}»: tipo di radio non riconosciuto (2 = UV-K5, 3 = UV-K5(8)/UV-K6, 4 = UV-5R Plus, 7 = UV-K5 V3 / UV-K1)
-4d872547	Quansheng {0}
 6dc71b02	Versione «*»: il caricatore la accetta su tutte le radio, anche se il firmware non è per quella collegata
 6b9bb4a1	Firmware versione {0} per {1} ({2}, {3} blocchi da 256 byte)
 256688df	Il nome del file non è quello dei firmware di Quansheng (es. k5_v2.01.26_publish.bin): verifica che sia quello giusto
-0686fa1d	Prima dell'invio il programma controlla che il caricatore della radio sia del tipo indicato dalla versione: altrimenti la radio non viene toccata
 ef9bfba0	Caricatore 7.x: il firmware {0} va solo sulle radio con il caricatore {1}.xx (es. UV-K5 V3 e Retevis RA79 V3: 7.00; UV-K1: 7.02 e 7.03); le UV-K5 con il caricatore 2.x o 5.x vengono rifiutate
 17921f64	F4HWN v{0}
 064b5b01	Firmware libero F4HWN Fusion: dopo l'aggiornamento canali e impostazioni si leggono con la scheda «Quansheng UV-K1 / UV-K5 V3 (firmware F4HWN Fusion 5.x)»
@@ -4952,7 +4975,6 @@ eb457d08	Firmware libero F4HWN: dopo l'aggiornamento canali e impostazioni si le
 df5b3443	Firmware IJV {0}: dopo il firmware la radio ha bisogno anche del blocco SYSTEM (V5) o dei moduli (V6), che carica solo RadioManager di IJV; senza, la radio resta incompleta. Per questo firmware usa RadioManager di IJV
 e6cb1155	Firmware IJV {0}: i file IJV si preparano e si installano di solito con RadioManager di IJV; dopo l'aggiornamento canali e impostazioni si leggono con la scheda IJV
 69f0707d	Firmware non di Quansheng: i canali si leggono solo con le schede dei firmware liberi gestiti (egzumer, F4HWN, LOSEHU); con altri firmware il programma, come CHIRP, non li legge
-2a60236e	caricatore {0}
 fc9a2868	dimensione del firmware non valida
 b5fab864	In attesa della radio nel caricatore (radio spenta, accesa tenendo premuto il PTT: torcia accesa, schermo spento)…
 6ad2316d	la radio non si è presentata nel caricatore entro {0} secondi: spegnila, tieni premuto il PTT e riaccendila (la torcia si accende, lo schermo resta spento)
@@ -5199,6 +5221,7 @@ bf90e9a3	Testo inviato dalla radio
 b32ff350	non disponibile: il protocollo di programmazione di questa radio non lo comunica
 be6d48bb	Baofeng K67 Pro / 5RH Pro / BF-K6 ({0} baud)
 e2c9334e	Bajeton BJ-8300 (BT-11)
+4892b807	{0} ({1} baud)
 99af94bf	usb {0}
 01b0a493	(e altri {0} modelli con lo stesso collegamento)
 b2662247	In attesa che la porta sia libera
@@ -5209,6 +5232,7 @@ b2662247	In attesa che la porta sia libera
 8ae5e410	Ricerca della radio ({0} di {1})
 b7f429f1	Provo: {0}
 66fd240f	le informazioni lette dalla radio non sono valide
+d18911e4	Bajeton BJ-8300: firmware TEMPRA {0}
 4ec6c830	Lettura: {0}
 c16f2ebf	{0}: controllo breve non riuscito ({1}): si passa alla lettura normale
 416bef96	{0}: lettura fatta solo dell'eco del cavo, nessuna radio
@@ -5751,6 +5775,7 @@ d7c16464	Tasto {0} (pressione lunga)
 6d6e38f9	Funzione rapida del tasto numerico {0} tenuto premuto.
 dd6aedb9	programmi del costruttore BJ-9000_CPS / RT-950PRO_CPS v1.2.1 e successivi (finestra «Optional Features»)
 b3350823	programmi del costruttore BJ-9000_CPS / RT-950PRO_CPS fino a v1.2.0 (finestra «Optional Features»)
+0193ef47	sorgenti di deltafw e tabella di F4HWN 4.x (solo le voci uguali)
 05541f9c	Fuso orario
 16f40fb5	Formato dell'ora
 3740377f	24 ore
@@ -6918,6 +6943,13 @@ afcc8f6f	TDQ-{0}
 5bd6cb0b	Attivo sull'ascolto A
 5cd6cc9e	Attivo sull'ascolto B
 5dd6ce31	Attivo sull'ascolto C
+4079491f	APRS (SMS)
+90cb1c96	Destinatario dei messaggi
+f6a77e82	Ultimo messaggio
+19685a45	Morse
+7101eded	VFO A/B/C Channel/VFO C Channel
+0a1b7f37	Canale di C (CH-C)
+0c3ae4aa	VFO A/B/C Channel/VFO B Channel
 0bc4f6b8	«T6UV Series EN CPS»
 8317e850	«BF-UVs CPS»
 0dc6b4aa	Off
@@ -7091,6 +7123,7 @@ d162e8f0	copia intera
 56cc953a	due banchi
 9cc1704d	Radioddity GD-77 / GD-77S, Baofeng DM-1801 / RD-5R
 1e48a635	Baofeng DM-1701, TYT MD-UV380 / MD-380 / MD-9600 / MD-2017, Retevis RT3S / RT84
+1c4d2cd1	firmware deltafw
 e3af4e9c	firmware F4HWN Fusion 5.x
 6af9402a	firmware Dondji
 810324ef	firmware egzumer

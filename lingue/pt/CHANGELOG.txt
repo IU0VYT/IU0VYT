@@ -7,6 +7,27 @@ das versões anteriores (1.0 - 4.12) está no original italiano, CHANGELOG.txt, 
 principal do pacote; as principais novidades de cada versão estão também resumidas em
 LEIAME.txt.
 
+4.73.0 (22/12/2026)
+-------------------
+- Bajeton BJ-8300 com TEMPRA, «Identificar»: o rádio com o firmware TEMPRA é
+  agora reconhecido sozinho, a cada velocidade do cabo (460800, 115200, 57600
+  baud), e abre-se o seu separador; com o separador do firmware original um
+  rádio com TEMPRA já não é lido por engano: o programa indica o separador
+  certo
+- Bajeton BJ-8300, firmware: o rádio só entra em modo de atualização à mão
+  (ligado mantendo premidas as duas teclas PTT laterais): a janela guia agora
+  só este procedimento, para atualizar, instalar o TEMPRA e voltar ao firmware
+  original
+- TEMPRA: nas definições também o indicativo, o destinatário e a última
+  mensagem de APRS, a última mensagem Morse, o canal de C e o VFO de C
+- Quansheng UV-K1 / UV-K5 V3 com o firmware deltafw: separador novo: canais,
+  definições básicas, reconhecimento automático e carregamento do ficheiro .bin
+  do deltafw; volta-se ao original ou a outro firmware como nos outros
+  separadores
+- Arquivo de repetidores: a coluna «Localizador» continua visível mas já não se
+  edita na linha: o localizador corrige-se no painel lateral do repetidor
+- Galeria: 828 modelos de 64 marcas (778 com canais, 693 com definições).
+
 4.72.0 (21/12/2026)
 -------------------
 - Arquivo de repetidores: nova coluna «Localizador» na tabela do arquivo e na

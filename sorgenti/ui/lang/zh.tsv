@@ -7141,3 +7141,36 @@ c8c67927	UV-K5 V3 IJV
 5c47af03	TD-H8 nicsure
 eef99138	NICSURE MODH8
 a4122b2c	BJ8300_v4.6TEMPRA
+bf526b61	BJ-8300 的升级模式。
+8fd84c50	电台只能手动进入：无论哪种固件，程序都无法让它进入。
+8340769f	同时按住
+1c9db95c	侧面的两个 PTT 键
+b496ebe0	并开机：电台保持在升级模式。
+546925dc	适用于每一种操作：升级、安装 TEMPRA、恢复原厂固件。完成后将电台关机再开机，并使用「识别」：会打开所安装固件对应的选项卡。
+395700a6	事先在电台正常开机的状态下读取电台，并保存一份信道和设置的副本。
+2b295bfd	电台必须已处于升级模式（关机后同时按住侧面的两个 PTT 键再开机）。
+ce7e056e	此电台装有 TEMPRA 固件（{0}）：请使用 «Bajeton BJ-8300 (firmware TEMPRA)» 选项卡
+d05c6a28	自由固件 deltafw（电台应答「deltafw v1.x」）。先开机，再连接编程线。仅在电台装有 deltafw 固件时读写；发射锁定、调制方式和扫描列表会保留；校准数据从不写入。未在真实电台上测试：请先只读取。
+4e3e8710	自由固件 deltafw {0}，适用于 {1}（{2}）：未打包的 .bin 文件，即作者发布的形式
+fe9ece22	自由固件 deltafw：升级后，信道和设置用 «Quansheng UV-K1 / UV-K5 V3 (firmware deltafw)» 选项卡读取
+0193ef47	deltafw 源代码和 F4HWN 4.x 的表（仅相同的项目）
+90cb1c96	消息收件人
+f6a77e82	上一条消息
+0a1b7f37	C 的信道 (CH-C)
+6ccb4f50	UV-K1 / UV-K5 V3 (firmware deltafw)
+da122ab0	UV-K1 deltafw
+d8dad6cd	UV-K5 V3 deltafw
+ff2dfb19	Firmware deltafw (qshosfw)
+34665be4	UV-K1 & UV-K5 V3 (deltafw)
+62d56856	Quansheng UV-K1 / UV-K5 V3 (firmware deltafw)
+b5156d86	deltafw v1.8.7
+79c85fc5	7.x deltafw
+e070dd7a	deltafw by qshosfw 
+65b382a4	deltafw {0}
+4892b807	{0} ({1} baud)
+d18911e4	Bajeton BJ-8300: firmware TEMPRA {0}
+4079491f	APRS (SMS)
+19685a45	Morse
+7101eded	VFO A/B/C Channel/VFO C Channel
+0c3ae4aa	VFO A/B/C Channel/VFO B Channel
+1c4d2cd1	firmware deltafw

@@ -86,6 +86,14 @@ func TestSettingsAfterCableRead(t *testing.T) {
 			// 4.72 (BJ-8300 con TEMPRA): alle voci del modulo dell'autore si aggiungono,
 			// per ogni banco, il nome e i tre interruttori (settings_tempra.go)
 			want += 4 * tpBanks
+			// 4.73: testi di APRS e Morse, canale di C e voci del VFO di C (la radio
+			// simulata non ha C sul lato B)
+			want += len(tpTexts) + 1
+			for _, d := range tpSettings().Settings {
+				if strings.HasPrefix(d.Key, "vfo_c_") || strings.HasPrefix(d.Key, "vfo.c.") {
+					want++
+				}
+			}
 		}
 		if len(tb.Settings) != want {
 			t.Errorf("%s (%s): %d voci invece di %d", m.ID, m.RClass, len(tb.Settings), want)

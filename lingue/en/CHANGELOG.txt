@@ -7,6 +7,25 @@ history of the earlier versions (1.0 - 4.12) is in the Italian original,
 CHANGELOG.txt, in the main folder of the package; the main news of each version is
 also summarized in GUIDE.txt.
 
+4.73.0 (22/12/2026)
+-------------------
+- Bajeton BJ-8300 with TEMPRA, «Identify»: a radio with the TEMPRA firmware is now
+  recognised automatically, at every cable speed (460800, 115200, 57600 baud), and
+  its tab opens; with the original-firmware tab a TEMPRA radio is no longer read
+  by mistake: the program points to the right tab
+- Bajeton BJ-8300, firmware: the radio enters update mode only by hand (switched
+  on while holding down both side PTT keys): the window now guides only this
+  procedure, for updating, installing TEMPRA and going back to the original
+  firmware
+- TEMPRA: the settings now include the APRS callsign, recipient and last message,
+  the last Morse message, the C channel and VFO C
+- Quansheng UV-K1 / UV-K5 V3 with the deltafw firmware: new tab: channels, basic
+  settings, automatic recognition and loading of the deltafw .bin file; going back
+  to the original or to another firmware works as in the other tabs
+- Repeater archive: the «Locator» column stays visible but is no longer edited in
+  the row: the locator is corrected in the side panel of the repeater
+- Gallery: 828 models of 64 brands (778 with channels, 693 with settings).
+
 4.72.0 (21/12/2026)
 -------------------
 - Repeater archive: new «Locator» column in the archive table and in the «Import

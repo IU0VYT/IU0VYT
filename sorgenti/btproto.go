@@ -227,11 +227,60 @@ func btReadImage(ctx context.Context, port string, prog Progress, s *btSession) 
 		}
 	}
 	s.info.NewFw = s.probeNewFw()
+	tempra := s.tempraVersion()
 	if err := s.p.Write([]byte{'E'}); err != nil {
 		return nil, s.info, btFailMsg("Chiusura", err)
 	}
+	if tempra != "" {
+		return nil, s.info, &btTempraErr{ver: tempra}
+	}
 	prog(len(blocks), len(blocks), "Lettura completata")
 	return img, s.info, nil
+}
+
+// btTempraErr (4.73): la radio che ha risposto come una BJ-8300 ha il firmware
+// non originale TEMPRA. Con la scheda del firmware originale si vedrebbe solo una
+// parte delle impostazioni e una scrittura rimetterebbe le zone, che TEMPRA non
+// ha più: la lettura si ferma e indica la scheda giusta. «Identifica» usa questo
+// errore per passare da sola alla scheda di TEMPRA (identify.go)
+type btTempraErr struct{ ver string }
+
+func (e *btTempraErr) Error() string {
+	return "questa radio ha il firmware TEMPRA (" + e.ver + "): usa la scheda «Bajeton BJ-8300 (firmware TEMPRA)»"
+}
+
+// tempraVersion (4.73): a fine lettura, prima della chiusura, una sola lettura
+// «estesa» di TEMPRA (drv_tempra.go) all'indirizzo della versione. TEMPRA
+// risponde con il quarto byte a 0x40 e 64 byte che cominciano con «TEMPRA »; il
+// firmware originale ripete il byte ricevuto e manda quel numero di byte, che si
+// scartano. È una lettura: nella radio non cambia niente. Sta in coda perché, se
+// una radio originale rispondesse in un altro modo, la memoria è già stata letta
+// tutta. Qualsiasi risposta diversa da quella di TEMPRA vale «firmware originale»
+func (s *btSession) tempraVersion() string {
+	cmd := tpCmd('R', tpVerAddr)
+	if s.p.Write(cmd) != nil {
+		return ""
+	}
+	h := make([]byte, 4)
+	if err := s.p.ReadFull(s.ctx, h, time.Second); err != nil || h[1] != cmd[1] || h[2] != cmd[2] {
+		_ = s.p.Purge()
+		return ""
+	}
+	n := int(h[3])
+	d := make([]byte, n)
+	if err := s.p.ReadFull(s.ctx, d, time.Second); err != nil {
+		_ = s.p.Purge()
+		return ""
+	}
+	if n != tpBlock {
+		return ""
+	}
+	// le prime versioni di TEMPRA non dichiarano la versione: basta la forma
+	// della risposta
+	if v := tpVersion(d); v != "" {
+		return v
+	}
+	return "?"
 }
 
 // probeNewFw (4.25): alla fine della lettura guarda le due aree che solo il

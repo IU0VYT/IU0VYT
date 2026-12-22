@@ -367,6 +367,15 @@ func (e *btEmu) session(p Port) error {
 			if addr+64 > len(e.mem) || (e.oldFw && addr >= 0xC800) {
 				continue // nessuna risposta
 			}
+			// 4.73: lunghezza con il bit 7 (lettura «estesa» di TEMPRA): il
+			// firmware di serie ripete il byte e manda quel numero di byte
+			if n := int(hdr[2]); n&0x80 != 0 {
+				data := bytes.Repeat([]byte{0xFF}, n)
+				copy(data, e.mem[addr:])
+				btCrypt(data, key)
+				p.Write(append([]byte{'W', hdr[0], hdr[1], hdr[2]}, data...))
+				continue
+			}
 			data := append([]byte{}, e.mem[addr:addr+64]...)
 			btCrypt(data, key)
 			p.Write(append([]byte{'W', hdr[0], hdr[1], hdr[2]}, data...))

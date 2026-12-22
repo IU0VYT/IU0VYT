@@ -7141,3 +7141,36 @@ c8c67927	UV-K5 V3 IJV
 5c47af03	TD-H8 nicsure
 eef99138	NICSURE MODH8
 a4122b2c	BJ8300_v4.6TEMPRA
+bf526b61	BJ-8300 update mode.
+8fd84c50	The radio only enters it by hand: the program cannot put it there, with any firmware.
+8340769f	Hold down both
+1c9db95c	side PTT keys
+b496ebe0	and switch it on: the radio stays in update mode.
+546925dc	This applies to every step: updating, installing TEMPRA, going back to the original firmware. At the end switch the radio off and on again and use «Identify»: the tab of the installed firmware opens.
+395700a6	First, with the radio switched on normally, read the radio and save a copy of channels and settings.
+2b295bfd	The radio must already be in update mode (switched off and on again while holding down both side PTT keys).
+ce7e056e	this radio has the TEMPRA firmware ({0}): use the «Bajeton BJ-8300 (firmware TEMPRA)» tab
+d05c6a28	Free deltafw firmware (the radio answers «deltafw v1.x»). Switch on the radio, then connect the cable. Reading and writing work only with the deltafw firmware; transmit lock, modulation and scan lists are kept; the calibration is never written. Not tested on a real radio: read only first.
+4e3e8710	Free deltafw firmware {0} for {1} ({2}): unpacked .bin file, as its author publishes it
+fe9ece22	Free deltafw firmware: after the update, channels and settings are read with the «Quansheng UV-K1 / UV-K5 V3 (firmware deltafw)» tab
+0193ef47	deltafw sources and the F4HWN 4.x table (identical items only)
+90cb1c96	Message recipient
+f6a77e82	Last message
+0a1b7f37	C channel (CH-C)
+6ccb4f50	UV-K1 / UV-K5 V3 (firmware deltafw)
+da122ab0	UV-K1 deltafw
+d8dad6cd	UV-K5 V3 deltafw
+ff2dfb19	Firmware deltafw (qshosfw)
+34665be4	UV-K1 & UV-K5 V3 (deltafw)
+62d56856	Quansheng UV-K1 / UV-K5 V3 (firmware deltafw)
+b5156d86	deltafw v1.8.7
+79c85fc5	7.x deltafw
+e070dd7a	deltafw by qshosfw 
+65b382a4	deltafw {0}
+4892b807	{0} ({1} baud)
+d18911e4	Bajeton BJ-8300: firmware TEMPRA {0}
+4079491f	APRS (SMS)
+19685a45	Morse
+7101eded	VFO A/B/C Channel/VFO C Channel
+0c3ae4aa	VFO A/B/C Channel/VFO B Channel
+1c4d2cd1	firmware deltafw

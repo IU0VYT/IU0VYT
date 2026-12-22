@@ -301,6 +301,15 @@ CHIRP، GNU GPL v2 أو أحدث). علامة التبويب «Bajeton BJ-8300 (
 ملف من TEMPRA ولا أي برنامج ثابت: ملفات ‎.anc يختارها المستخدم. برنامج مستقل، غير تابع
 لـ tempraturbo ولا لـ Bajeton.
 
+البرنامج الثابت DELTAFW لـ QUANSHENG UV-K1 / UV-K5 V3 ‏(4.73): deltafw من عمل qshosfw
+‏(https://github.com/qshosfw/deltafw-k1-k5v3، رخصة GNU GPL v3؛ مشتق من البرامج الثابتة
+الحرة لأجهزة Quansheng من DualTachyon و egzumer و F4HWN و muzkr، رخصة Apache 2.0).
+البطاقة «Quansheng UV-K1 / UV-K5 V3 (firmware deltafw)» تستخدم الشيفرة الموجودة أصلًا في
+IU0VYT Flash لذاكرة F4HWN: أُخذت من مصادر deltafw الحقائق فقط (الرد على التحية، تطابق
+العناوين، موضع العناصر) دون أي سطر من الشيفرة. لا يتضمن البرنامج أي ملف من deltafw ولا
+أي برنامج ثابت: ملف ‎.bin يختاره المستخدم. برنامج مستقل، غير تابع لـ qshosfw ولا لـ
+Quansheng.
+
 OPENGD77 وبرامج ثابتة أخرى لجهاز UV-K5 (4.16): OpenGD77 من إعداد Roger Clark VK3KYY وآخرين؛ الاتصال وبنية الذاكرة مأخوذان من البرنامج الحر qdmr لـ Hannes Matuschek DM3MAT (GNU GPL v3). البرنامج الثابت NUNU من kamilsss655 والبرنامج الثابت UV-KX من joaquim.org (Apache 2.0): الذاكرة والكتابة كما في مشغّلات CHIRP التي نشرها مؤلفوها (المشتقة من uvk5.py لـ Jacek Lipkowski SQ5BPF، GNU GPL v2 أو أحدث). لا يتضمن البرنامج أي برنامج ثابت أو برنامج لهؤلاء المؤلفين؛ الملفان drv_ogd77.go و drv_uvkx.go مكتوبان في IU0VYT Flash. برنامج مستقل غير تابع لهم (https://www.opengd77.com, https://github.com/hmatuschek/qdmr, https://github.com/kamilsss655/uv-k5-firmware-custom, https://github.com/joaquimorg/UV-KX).
 
 KENWOOD TH-F6/F7 و TH-G71 و TH-D7 و TH-K2 وأجهزة TK المحمولة (4.17): يستخدم drv_kwlive.go أوامر مشغّلَي CHIRP kenwood_live.py و kenwood_d7.py (Copyright 2010 Dan Smith)؛ والملفان drv_kwtk60.go و drv_kwtk_var.go مشتقان من tk270.py و tk760g.py من CHIRP (Copyright 2016 Pavel Milanes CO7WT)، GNU GPL v3. مدخل الفهرس لجهاز Radtel RT-860 ناتج عن المقارنة مع برنامج الشركة المصنّعة، ولا يتضمن البرنامج شيئًا منه.

@@ -106,11 +106,17 @@ func (e *tempraEmu) serve(p Port) error {
 	if err != nil {
 		return err
 	}
-	if !bytes.Equal(cs, o.crypt) {
+	// 4.73: come la radio vera accetta anche il pacchetto «SEND» con la chiave
+	// scelta a caso dal programma della BJ-8300 di serie (btproto.go)
+	if string(cs[:4]) != "SEND" {
 		return fmt.Errorf("pacchetto di cifratura inatteso % X", cs)
 	}
+	idx := 2*int(cs[4]&0x0F) + 1
+	if cs[4]&0x20 != 0 {
+		idx++
+	}
 	p.Write([]byte{0x06})
-	key := []byte(btSymbols[1])
+	key := []byte(btSymbols[cs[4+idx]])
 	for {
 		c, err := emuByte(p)
 		if err != nil || c == 'E' {

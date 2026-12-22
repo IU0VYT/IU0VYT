@@ -199,6 +199,7 @@ func TestIdentQuickFamilies(t *testing.T) {
 		"nicfwFam":  true, "nicfw880Fam": true, "ferFam": true, // 4.61
 		"kwlFam": true, "uvk5Fam": true, "uvk5xFam": true, "uvkxFam": true, "rt900Fam": true, "jc8810Fam": true,
 		"dondjiFam": true, // 4.70: come le altre UV-K5 (saluto con la versione del firmware)
+		"tempraFam": true, // 4.73: ingresso, controllo del firmware, uscita (come rt900Fam)
 	}
 	got := map[string]bool{}
 	n := 0
@@ -207,7 +208,8 @@ func TestIdentQuickFamilies(t *testing.T) {
 		if _, ok := m.Fam.(genQuicker); ok {
 			got[k] = true
 			n++
-			if _, no := m.Fam.(interface{ noIdent() }); no {
+			// 4.73: TEMPRA è fuori dai gruppi del saluto ma ha tentativi suoi (identPlan)
+			if _, no := m.Fam.(interface{ noIdent() }); no && m.ID != tempraID {
 				t.Errorf("%s: controllo breve su una famiglia che non passa da «Identifica»", m.ID)
 			}
 		}
@@ -283,8 +285,8 @@ func TestIdentQuickBJ8300(t *testing.T) {
 	if r["kind"] != kindDAT || r["already"] != true || a.autoIdentSession(2) != nil {
 		t.Fatalf("scheda aperta: %v\n%s", r, identDiag.text())
 	}
-	// collegamento, un blocco, chiusura: niente altro
-	if len(quick) != 3 || quick[0] != "HS" || !strings.HasPrefix(quick[1], "R:0000:") || quick[2] != "E" {
+	// collegamento, un blocco, la lettura che riconosce TEMPRA (4.73), chiusura: niente altro
+	if len(quick) != 4 || quick[0] != "HS" || !strings.HasPrefix(quick[1], "R:0000:") || quick[2] != "R:0000:bf" || quick[3] != "E" {
 		t.Fatalf("scheda aperta: passi %v", quick)
 	}
 	// scheda chiusa: di nuovo la lettura intera
