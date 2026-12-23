@@ -37,3 +37,19 @@ IU0VYT Flash V.4.80.0 for Microsoft Windows 10/11
 - The user manual is downloaded from the Internet: the program does not contain it.
 - Independent program, not affiliated with the radio manufacturers.
 - Tests passed: general part and interface tests; comparisons with CHIRP not repeated (drivers unchanged).
+
+---
+
+This version also includes the news of version 4.79.0, which did not have a stable release of its own. Here it is.
+
+## IU0VYT Flash 4.79.0
+
+### What's new
+- **Kenwood TK-7160, TK-8160 and TK-7162**: new tabs for the professional mobile radios (channels, with the CHIRP driver): 128 positions divided into the radio's zones, 16 channels on the TK-7162
+- **Kenwood TK-690, TK-790 and TK-890**: new tabs for the professional mobile radios (channels divided into the radio's groups, power-on message and programmable keys, with the CHIRP driver)
+- **Kenwood TM-D700**: new tab for the mobile radio (channels read and written one at a time with the radio switched on, DCS codes included)
+- **Baojie BJ-318**: settings added (40 items, with the CHIRP driver)
+
+### Notes
+- The new radios are tested with simulated radios and by comparison with CHIRP, not yet on real radios: the first time, only read from the radio.
+- The CHIRP driver for the TK-690, TK-790 and TK-890 is marked as experimental by its authors.

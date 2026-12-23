@@ -37,3 +37,19 @@ IU0VYT Flash V.4.80.0 untuk Microsoft Windows 10/11
 - Manual pengguna dimuat turun dari Internet: program tidak mengandunginya.
 - Program bebas, tidak bergabung dengan pengeluar radio.
 - Ujian lulus: bahagian umum dan ujian antara muka; perbandingan dengan CHIRP tidak diulang (pemacu tidak berubah).
+
+---
+
+Versi ini juga merangkumi perkara baharu versi 4.79.0, yang tidak mempunyai keluaran stabil sendiri. Inilah ia.
+
+## IU0VYT Flash 4.79.0
+
+### Baharu
+- **Kenwood TK-7160, TK-8160 dan TK-7162**: tab baharu untuk radio kenderaan profesional (saluran, dengan pemacu CHIRP): 128 kedudukan dibahagikan kepada zon radio, 16 saluran pada TK-7162
+- **Kenwood TK-690, TK-790 dan TK-890**: tab baharu untuk radio kenderaan profesional (saluran dibahagikan kepada kumpulan radio, mesej semasa dihidupkan dan kekunci boleh atur cara, dengan pemacu CHIRP)
+- **Kenwood TM-D700**: tab baharu untuk radio kenderaan ini (saluran dibaca dan ditulis satu demi satu dengan radio dihidupkan, termasuk kod DCS)
+- **Baojie BJ-318**: tetapan ditambah (40 item, dengan pemacu CHIRP)
+
+### Nota
+- Radio baharu diuji dengan radio simulasi dan melalui perbandingan dengan CHIRP, belum lagi pada radio sebenar: kali pertama, buat bacaan sahaja.
+- Pemacu CHIRP untuk TK-690, TK-790 dan TK-890 ditandakan sebagai eksperimen oleh pengarangnya.

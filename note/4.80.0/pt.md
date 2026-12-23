@@ -37,3 +37,19 @@ IU0VYT Flash V.4.80.0 para Microsoft Windows 10/11
 - O manual do utilizador é descarregado da Internet: o programa não o contém.
 - Programa independente, não afiliado aos fabricantes dos rádios.
 - Testes superados: parte geral e testes da interface; comparações com o CHIRP não repetidas (controladores inalterados).
+
+---
+
+Esta versão inclui também as novidades da versão 4.79.0, que não teve uma versão estável própria. Aqui estão.
+
+## IU0VYT Flash 4.79.0
+
+### Novidades
+- **Kenwood TK-7160, TK-8160 e TK-7162**: separadores novos para os rádios móveis profissionais (canais, com o driver do CHIRP): 128 posições divididas nas zonas do rádio, 16 canais no TK-7162
+- **Kenwood TK-690, TK-790 e TK-890**: separadores novos para os rádios móveis profissionais (canais divididos nos grupos do rádio, mensagem de arranque e teclas programáveis, com o driver do CHIRP)
+- **Kenwood TM-D700**: separador novo para o rádio móvel (canais lidos e escritos um a um com o rádio ligado, também com códigos DCS)
+- **Baojie BJ-318**: definições adicionadas (40 itens, com o driver do CHIRP)
+
+### Notas
+- Os rádios novos foram testados com rádios simulados e por comparação com o CHIRP, ainda não com rádios reais: da primeira vez, fazer apenas a leitura.
+- O driver do CHIRP dos TK-690, TK-790 e TK-890 é indicado como experimental pelos seus autores.

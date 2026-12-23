@@ -37,3 +37,19 @@ IU0VYT Flash V.4.80.0 für Microsoft Windows 10/11
 - Das Benutzerhandbuch wird aus dem Internet heruntergeladen: das Programm enthält es nicht.
 - Unabhängiges Programm, nicht mit den Funkgeräteherstellern verbunden.
 - Tests bestanden: allgemeiner Teil und Tests der Oberfläche; Vergleiche mit CHIRP nicht wiederholt (Treiber unverändert).
+
+---
+
+Diese Version enthält auch die Neuerungen der Version 4.79.0, die keine eigene stabile Veröffentlichung hatte. Hier sind sie.
+
+## IU0VYT Flash 4.79.0
+
+### Neu
+- **Kenwood TK-7160, TK-8160 und TK-7162**: neue Tabs für die Betriebsfunk-Mobilgeräte (Kanäle, mit dem CHIRP-Treiber): 128 Plätze, aufgeteilt in die Zonen des Funkgeräts, 16 Kanäle beim TK-7162
+- **Kenwood TK-690, TK-790 und TK-890**: neue Tabs für die Betriebsfunk-Mobilgeräte (Kanäle in den Gruppen des Funkgeräts, Einschaltmeldung und programmierbare Tasten, mit dem CHIRP-Treiber)
+- **Kenwood TM-D700**: neuer Tab für das Mobilgerät (Kanäle werden einzeln bei eingeschaltetem Funkgerät gelesen und geschrieben, auch mit DCS-Codes)
+- **Baojie BJ-318**: Einstellungen hinzugefügt (40 Einträge, mit dem CHIRP-Treiber)
+
+### Hinweise
+- Die neuen Funkgeräte sind mit simulierten Funkgeräten und im Vergleich mit CHIRP getestet, noch nicht mit echten: beim ersten Mal nur auslesen.
+- Der CHIRP-Treiber für TK-690, TK-790 und TK-890 wird von seinen Autoren als experimentell bezeichnet.
