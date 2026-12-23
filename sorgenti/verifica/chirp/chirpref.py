@@ -174,6 +174,10 @@ def zoned(r):
     if hasattr(r, "_expand_system") and hasattr(r, "_reduce_system"):
         # 4.23: Kenwood TK-481 / TK-981 (tk481.py): 250 posizioni per ognuno dei 32 sistemi
         return "x481"
+    if hasattr(r, "recalculate_index_entry_bitmask"):
+        # 4.79: Kenwood TK-7160 / TK-8160 (tk8160.py): 128 posizioni fisiche e una
+        # tabella non ordinata; la TK-7162 non ha zone ed è una radio normale
+        return "x160" if r._has_zones else None
     if hasattr(r, "check_index") and hasattr(r, "_get_zone") and hasattr(r, "next_slot"):
         return "x140"
     if hasattr(r, "_get_memory_mapping") and hasattr(r, "_compact_mappings") and r.get_features().has_sub_devices:
@@ -304,6 +308,43 @@ def zoned_target(r, pos, delete=False):
         r._memobj.groups[gi].channels += 1
         r._compact_mappings()
         return subs[group], num
+    if zoned(r) == "x160":
+        # la posizione della lista è la posizione fisica; un canale nuovo entra
+        # nella zona del canale che lo precede (la prima zona se non ce n'è, la
+        # zona 1 se la radio è vuota) con il primo numero libero
+        ix = r._memobj.index
+        by_slot = {}
+        for k in range(128):
+            z = int(ix[k].zone)
+            if 1 <= z <= 128:
+                by_slot[int(ix[k].slot)] = (z, int(ix[k].memory))
+        if pos in by_slot:
+            return r._get_zone(by_slot[pos][0]), by_slot[pos][1]
+        if delete:
+            return None, None
+        zone = min((e[0] for e in by_slot.values()), default=1)
+        for k in range(pos - 1, -1, -1):
+            if k in by_slot:
+                zone = by_slot[k][0]
+                break
+        used = set(e[1] for e in by_slot.values() if e[0] == zone)
+        num = min(n for n in range(1, 129) if n not in used)
+        sub = r._get_zone(zone)
+
+        def claim(number, p=pos, sub=sub):
+            # come next_slot di CHIRP, ma nella posizione fisica scelta dalla
+            # lista (CHIRP prende la prima libera)
+            for k in range(128):
+                if not 1 <= int(ix[k].zone) <= 128:
+                    break
+            ix[k].zone = sub._zone
+            ix[k].memory = number
+            ix[k].zero = 0
+            ix[k].slot = p
+            sub.recalculate_index_entry_bitmask()
+            return p
+        sub.next_slot = claim
+        return sub, num
     mems = r._memobj.memories
     if int(mems[pos].memory) != 0xFF:
         return r._get_zone(int(mems[pos].zone)), int(mems[pos].memory)
@@ -463,7 +504,11 @@ def json_to_mem(r, n, c):
                 mem.dtcs = rx[1]
     if c.get("power", -1) >= 0 and rf.valid_power_levels:
         setf("power", rf.valid_power_levels[c["power"]])
-    setf("mode", c.get("mode") or "FM")
+    mode = c.get("mode") or "FM"
+    if mode == "FM" and "FM" not in rf.valid_modes and "NFM" in rf.valid_modes:
+        # 4.79: radio con la sola FM stretta (Kenwood TK-690)
+        mode = "NFM"
+    setf("mode", mode)
     mem.skip = "" if c.get("scan", True) else "S"
     mem.name = c.get("name", "")
     return mem

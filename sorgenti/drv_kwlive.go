@@ -69,6 +69,7 @@ const (
 	kwlK2
 	kwlTM271 // 4.50: TM-271, TM-281, TM-471 (come la TH-K2, numero del canale a tre cifre)
 	kwlD710  // 4.50: TM-D710, TM-D710G, TM-V71
+	kwlD700  // 4.79: TM-D700 (comandi della TH-D7, con i codici DCS)
 )
 
 // kwlD710Tx: campo con la frequenza di trasmissione separata (TM-D710 / TM-V71)
@@ -90,6 +91,7 @@ var kwlIdxs = map[int]*kwlIdx{
 	kwlD7:    {n: 16, num: 2, freq: 3, step: 4, shift: 5, rev: 6, tone: 7, ctcss: 8, dcs: -1, tcode: 10, ccode: 12, dcode: -1, offs: 13, mode: 14, lock: 15, numW: 3, freqW: 11, offsW: 9, codeW: 2, codeB: 1},
 	kwlK2:    {n: 17, num: 0, freq: 1, step: 2, shift: 3, rev: 4, tone: 5, ctcss: 6, dcs: 7, tcode: 8, ccode: 9, dcode: 10, offs: 11, mode: 12, lock: 16, numW: 2, freqW: 10, offsW: 8, codeW: 2},
 	kwlTM271: {n: 17, num: 0, freq: 1, step: 2, shift: 3, rev: 4, tone: 5, ctcss: 6, dcs: 7, tcode: 8, ccode: 9, dcode: 10, offs: 11, mode: 12, lock: 16, numW: 3, freqW: 10, offsW: 8, codeW: 2},
+	kwlD700:  {n: 16, num: 2, freq: 3, step: 4, shift: 5, rev: 6, tone: 7, ctcss: 8, dcs: 9, tcode: 10, ccode: 12, dcode: 11, offs: 13, mode: 14, lock: 15, numW: 3, freqW: 11, offsW: 9, codeW: 2, codeB: 1},
 	kwlD710:  {n: 16, num: 0, freq: 1, step: 2, shift: 3, rev: 4, tone: 5, ctcss: 6, dcs: 7, tcode: 8, ccode: 9, dcode: 10, offs: 11, mode: 12, lock: 15, numW: 3, freqW: 10, offsW: 8, codeW: 2},
 }
 
@@ -114,6 +116,24 @@ type kwlOpt struct {
 	tag   string
 }
 
+// dcsIn, dcsOut: codice DCS nel testo del canale. Di norma è la posizione
+// nell'elenco dei codici (da 0); sulla TM-D700 è la posizione contata da 1
+// seguita da uno zero («0010» = 023), su quattro cifre
+func (o *kwlOpt) dcsIn(s string) int {
+	n := kwlNum(s)
+	if o.kind == kwlD700 {
+		return n/10 - 1
+	}
+	return n
+}
+
+func (o *kwlOpt) dcsOut(k int) (int64, int) {
+	if o.kind == kwlD700 {
+		return int64(k+1) * 10, 4
+	}
+	return int64(k), 3
+}
+
 // imgID: sigla del modello nell'intestazione del file
 func (o *kwlOpt) imgID() string {
 	if o.tag != "" {
@@ -123,6 +143,12 @@ func (o *kwlOpt) imgID() string {
 }
 
 type kwlFam struct{}
+
+// kwlLateFam (4.79, TM-D700): la stessa famiglia, ma in «Identifica» il suo
+// tentativo (che prova quattro velocità) va in coda al giro
+type kwlLateFam struct{ kwlFam }
+
+func (kwlLateFam) identLast() {}
 
 // subtoni delle Kenwood recenti (42) e di quelle vecchie (38 più il 69,3 Hz che
 // la radio non usa)
@@ -210,6 +236,20 @@ func init() {
 		v7("kw-tmv7-uhf", "TM-V7 (UHF)", "Kenwood TM-V7A / TM-V7E (UHF)", 200,
 			[]band{{420000000, 450000000}}, kwlOpt{id: "TM-V7", tag: "TM-V7U", vfo: 1}),
 	)
+	// 4.79: TM-D700 (driver kenwood_d7.py di CHIRP): comandi e campi della TH-D7,
+	// canali numerati da 1 a 200, in più i codici DCS (campo 9 = in uso, campo
+	// 11 = posizione del codice contata da 1, seguita da uno zero). La velocità
+	// della porta del PC si sceglie dal menu della radio: si provano tutte
+	d700 := mk("kw-tmd700", "TM-D700", "Kenwood TM-D700A / TM-D700E", 200, 8, kwlCharsD7,
+		[]band{{118000000, 524000000}, {800000000, 1300000000}}, false, dtcsCodes,
+		kwlOpt{id: "TM-D700", kind: kwlD700, tones: kwlOldTones, steps: kwlStepsOld, maxOffs: 29950000, split: true,
+			bauds: []int{9600, 19200, 38400, 57600}, first: 1},
+		how+"Canali numerati da 1 a 200. Subtono in trasmissione, subtono o codice DCS uguale nei due versi; ponti fino a 29,95 MHz di "+
+			"scostamento, oltre si usa la frequenza di trasmissione separata. "+keep)
+	d700.First = 1
+	d700.Fam = kwlLateFam{}
+	d700.Powers = []genPower{{"Unica", 50, 0}}
+	genRegister(d700)
 	// 4.50: veicolari Kenwood con gli stessi comandi (driver kenwood_live.py di CHIRP)
 	tmNote := func(band string) string {
 		return how + "200 canali (0-199); i nomi ci sono solo se la radio è impostata a 100 canali con nome (in quel caso i canali da 100 " +
@@ -355,7 +395,7 @@ func (f kwlFam) Get(m *genModel, img []byte, i int) *Chan {
 	switch {
 	case ix.dcs >= 0 && kwlInt(fl[ix.dcs]) == 1:
 		code := 23
-		if n := kwlNum(fl[ix.dcode]); n >= 0 && n < len(dtcsCodes) {
+		if n := o.dcsIn(fl[ix.dcode]); n >= 0 && n < len(dtcsCodes) {
 			code = dtcsCodes[n]
 		}
 		c.TxTone = fmt.Sprintf("D%03dN", code)
@@ -457,7 +497,9 @@ func (f kwlFam) tones(m *genModel, c *Chan, old []string) (tone, ctcss, dcs bool
 	if old != nil {
 		tcode, ccode = kwlNum(old[ix.tcode]), kwlNum(old[ix.ccode])
 		if ix.dcode >= 0 {
-			dcode = kwlNum(old[ix.dcode])
+			if dcode = o.dcsIn(old[ix.dcode]); dcode < 0 || dcode >= len(dtcsCodes) {
+				dcode = 0
+			}
 		}
 	}
 	t, e := genToneParse(c.TxTone)
@@ -622,14 +664,15 @@ func (f kwlFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 	set(ix.dcs, b2i(dcs), 1, 10)
 	set(ix.tcode, int64(tcode), ix.codeW, 10)
 	set(ix.ccode, int64(ccode), ix.codeW, 10)
-	set(ix.dcode, int64(dcode), 3, 10)
+	dv, dw := o.dcsOut(dcode)
+	set(ix.dcode, dv, dw, 10)
 	// modo: resta quello del canale se la frequenza non cambia
 	switch o.kind {
 	case kwlF6:
 		if oldCh == nil || oldCh.Rx != c.Rx {
 			set(ix.mode, icx90Mode(c.Rx), 1, 10) // 0 FM, 1 FM larga, 2 AM
 		}
-	case kwlD7:
+	case kwlD7, kwlD700:
 		if oldCh == nil || oldCh.Rx != c.Rx {
 			set(ix.mode, b2i(icx90Mode(c.Rx) == 2), 1, 10) // 0 FM, 1 AM
 		}

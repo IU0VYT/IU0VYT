@@ -2632,6 +2632,8 @@ ff2dfb19	Firmware deltafw (qshosfw)
 fe933179	RT-950 Pro BARA
 bc17500c	Firmware BARA (KG5ZZB)
 93a1b510	Firmware BARA, scritto dal suo autore (KG5ZZB): non è il firmware di Radtel, né nicFW950, né Ferrite. Il programma legge e scrive i canali e le impostazioni; da questa scheda, con «⬆ Aggiorna il firmware…», si aggiorna BARA con il file .btf dell'autore o lo si sostituisce con un altro firmware. Non provata su una radio vera.
+41036da8	TK7160RadioK / TK7160RadioM / TK8160RadioK / TK8160RadioM
+13e08eab	TK690Radio / TK790Radio / TK890Radio
 7c9f6115	{0} 128 canali con nomi di 6 caratteri, VHF/UHF.
 e9de9bfc	TH-UV3R 2,5 kHz
 d10461a3	{0} Versione con passo da 2,5 kHz e due potenze.
@@ -3850,6 +3852,8 @@ ea5a1e35	TM-V7 (VHF)
 bdbde8a8	Kenwood TM-V7A / TM-V7E (VHF)
 b3d7167e	TM-V7 (UHF)
 8837d80b	Kenwood TM-V7A / TM-V7E (UHF)
+149545bb	Kenwood TM-D700A / TM-D700E
+a7abc71b	{0}Canali numerati da 1 a 200. Subtono in trasmissione, subtono o codice DCS uguale nei due versi; ponti fino a 29,95 MHz di scostamento, oltre si usa la frequenza di trasmissione separata. {1}
 9f88fa5a	{0}200 canali (0-199); i nomi ci sono solo se la radio è impostata a 100 canali con nome (in quel caso i canali da 100 in su non esistono e la radio li rifiuta). {1} Subtono in trasmissione, subtono o codice DCS uguale nei due versi; ponti fino a 69,95 MHz di scostamento. Comandi del driver di CHIRP, provati con una radio simulata.
 60e9a2af	{0}1000 canali (0-999): la lettura completa richiede alcuni minuti. Subtono in trasmissione, subtono o codice DCS uguale nei due versi; ponti fino a 99,95 MHz di scostamento, oltre si usa la frequenza di trasmissione separata; FM, FM stretta e AM (banda aerea). La porta è quella del PC sul corpo della radio (non quella del frontalino). {1}
 b5293a05	Kenwood TM-271A / TM-271E
@@ -3869,13 +3873,16 @@ f1f2482e	Kenwood {0}
 154febf8	250 posizioni con nomi di 10 caratteri, divise nei gruppi (zone) della radio. Radio professionale: si programma col cavo di programmazione Kenwood, accendendo la radio dopo aver collegato il cavo. La lista mostra le posizioni della memoria: un canale modificato resta nel suo gruppo con il suo numero; un canale nuovo entra nel gruppo del canale che lo precede nella lista (il primo gruppo se non ce n'è) con il primo numero libero. Segnalazione, compander, blocco del canale occupato e «beat shift» si conservano. I gruppi non si creano e non si cancellano da qui. Driver di CHIRP.
 3241439e	la radio non ha gruppi: creane uno con il programma del costruttore
 20d807b3	il gruppo {0} è pieno
+24d3b18b	Radio professionale veicolare: si programma col cavo di programmazione Kenwood. 128 posizioni con nomi di 8 caratteri, divise nelle zone della radio. La lista mostra le posizioni della memoria: un canale modificato resta nella sua zona con il suo numero; un canale nuovo entra nella zona del canale che lo precede nella lista (la prima zona se non ce n'è) con il primo numero libero. Segnalazione, compander, blocco del canale occupato e «beat shift» si conservano. Driver di CHIRP.
+adf84ac8	Radio professionale veicolare: si programma col cavo di programmazione Kenwood. 16 canali con nomi di 8 caratteri. Segnalazione, compander, blocco del canale occupato e «beat shift» si conservano. Driver di CHIRP.
+adf62e1b	la memoria della radio è piena
+81b03eed	la radio ha rifiutato la modalità di programmazione veloce
 e5195181	{0} La lista ha 250 posizioni per ognuna delle prime 32 zone della radio: la posizione è il numero del canale nella zona. Si possono usare solo le zone che la radio ha già (non si creano e non si cancellano da qui) e in tutto la radio tiene 512 canali. PTT ID e le altre opzioni di un canale esistente si conservano. Le zone di tipo non convenzionale (trunking) non sono gestite: in quel caso la lettura viene rifiutata. Driver di CHIRP.
 4f32391c	Radio professionale portatile: si programma col cavo di programmazione Kenwood.
 4de7f3b2	Radio professionale veicolare: si programma col cavo di programmazione Kenwood.
 c3c8a0a1	la memoria ha zone non convenzionali: non si può modificare
 d3e951f1	la radio ha {0} zone: la zona {1} va creata con il programma del costruttore
 f4423cbf	la radio tiene al massimo {0} canali in tutto
-81b03eed	la radio ha rifiutato la modalità di programmazione veloce
 a3fb98d1	la radio non ha confermato la fine della lettura
 cc054a8c	la radio ha zone non convenzionali (trunking): non sono gestite
 6bfb46e1	la radio non ha confermato la fine della scrittura
@@ -3885,13 +3892,14 @@ ad1777b1	la tabella dei sistemi della radio non è leggibile: la memoria non si 
 008a187b	la radio non ha il sistema {0}: va creato con il programma del costruttore
 a31f50a7	il sistema {0} è a risorse condivise (trunking): non si modifica da qui
 cf3a4d90	il sistema {0} è pieno
-adf62e1b	la memoria della radio è piena
 991a44e8	Radio professionale: si programma col cavo di programmazione Kenwood, accendendo la radio dopo aver collegato il cavo. La versione della radio (banda e numero dei canali) si legge dalla sua memoria; i limiti di frequenza sono quelli del costruttore allargati del 4%, come in CHIRP.
 fb5fd5d7	Canali senza nome. {0}Blocco del canale occupato e «beat shift» si conservano; la segnalazione DTMF / 2 toni dei canali viene azzerata a ogni scrittura, come fa CHIRP. Driver di CHIRP (sperimentale).
 ec4724db	ABCDEFGHIJKLMNOPQRSTUVWXYZ 1234567890_-*()/\+=
 1bbcb671	Canali con nomi di 8 caratteri. {0}Gruppo del canale, compander, blocco del canale occupato e «beat shift» si conservano; i canali nuovi vanno nel gruppo 1. A ogni modifica dei canali le tabelle dei gruppi vengono ricostruite e la segnalazione DTMF / 2 toni dei canali azzerata, come fa CHIRP. Driver di CHIRP (sperimentale).
 23a23be9	versione della radio sconosciuta ({0})
 47b188ff	questa versione della radio ha {0} canali
+56c1f9f5	ABCDEFGHIJKLMNOPQRSTUVWXYZ 1234567890()/\*@-+,.#_
+bcf73941	Radio professionale veicolare: si programma col cavo di programmazione Kenwood, accendendo la radio dopo aver collegato il cavo. 160 canali con nome, divisi nei gruppi della radio: un canale modificato resta nel suo gruppo, un canale nuovo entra nel primo gruppo. La gamma dipende dalla versione della radio, che il programma legge dalla memoria. Segnalazione, compander, blocco del canale occupato e «beat shift» si conservano. Driver di CHIRP.
 522ede55	Canali senza nome. {0}Blocco del canale occupato e segnalazioni del canale si conservano; a ogni scrittura la tabella dei canali attivi viene ricostruita, come fa CHIRP. Driver di CHIRP (sperimentale).
 2df201f8	KYD NC-630A (Plant-Tours MT-700)
 deae1ad9	Accendi la radio con il cavo collegato. 16 canali UHF senza nomi. Driver di CHIRP.

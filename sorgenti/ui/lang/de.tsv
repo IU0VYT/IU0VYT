@@ -7317,3 +7317,11 @@ b3d7167e	TM-V7 (UHF)
 ea5a1e35	TM-V7 (VHF)
 356abf90	MNA {0},{1}
 c8979e00	ext status: needed={0} state={1} build={2} length={3}
+a7abc71b	{0}Kanäle von 1 bis 200 nummeriert. Subton beim Senden, gleicher Subton oder DCS-Code in beiden Richtungen; Relais bis 29,95 MHz Ablage, darüber wird die getrennte Sendefrequenz verwendet. {1}
+24d3b18b	Mobiles Betriebsfunkgerät: Es wird mit dem Kenwood-Programmierkabel programmiert. 128 Plätze mit Namen von 8 Zeichen, aufgeteilt in die Zonen des Funkgeräts. Die Liste zeigt die Speicherplätze: Ein geänderter Kanal bleibt mit seiner Nummer in seiner Zone; ein neuer Kanal kommt in die Zone des Kanals, der in der Liste davor steht (die erste Zone, wenn es keinen gibt), mit der ersten freien Nummer. Signalisierung, Kompander, Sperre bei belegtem Kanal und «Beat Shift» bleiben erhalten. CHIRP-Treiber.
+adf84ac8	Mobiles Betriebsfunkgerät: Es wird mit dem Kenwood-Programmierkabel programmiert. 16 Kanäle mit Namen von 8 Zeichen. Signalisierung, Kompander, Sperre bei belegtem Kanal und «Beat Shift» bleiben erhalten. CHIRP-Treiber.
+bcf73941	Mobiles Betriebsfunkgerät: Es wird mit dem Kenwood-Programmierkabel programmiert; das Funkgerät erst nach dem Anschließen des Kabels einschalten. 160 Kanäle mit Namen, aufgeteilt in die Gruppen des Funkgeräts: Ein geänderter Kanal bleibt in seiner Gruppe, ein neuer Kanal kommt in die erste Gruppe. Der Frequenzbereich hängt von der Version des Funkgeräts ab, die das Programm aus dem Speicher liest. Signalisierung, Kompander, Sperre bei belegtem Kanal und «Beat Shift» bleiben erhalten. CHIRP-Treiber.
+41036da8	TK7160RadioK / TK7160RadioM / TK8160RadioK / TK8160RadioM
+13e08eab	TK690Radio / TK790Radio / TK890Radio
+149545bb	Kenwood TM-D700A / TM-D700E
+56c1f9f5	ABCDEFGHIJKLMNOPQRSTUVWXYZ 1234567890()/\*@-+,.#_

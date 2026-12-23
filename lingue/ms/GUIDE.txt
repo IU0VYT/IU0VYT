@@ -1,6 +1,6 @@
 IU0VYT FLASH - SALURAN, PENGULANG DAN PERISIAN TEGAR RADIO PEMANCAR-PENERIMA
 ===========================================================================
-Versi 4.78.0 - satu fail boleh laku sahaja, tanpa pemasangan, antara muka dalam 13 bahasa.
+Versi 4.79.0 - satu fail boleh laku sahaja, tanpa pemasangan, antara muka dalam 13 bahasa.
 Pengarang: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Laman web: https://iu0vyt.github.io/IU0VYT/
 Kod sumber dan keluaran: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,17 @@ SEBARANG JAMINAN): lihat LICENSE.txt dan AUTHORS_AND_LICENSES.txt.
 Ini ialah terjemahan bahasa Melayu bagi LEGGIMI.txt (teks asal bahasa Itali ialah teks
 rujukan). Berita versi terdahulu ada dalam CHANGELOG.txt bahasa Itali dalam folder
 utama (CHANGELOG.txt di sini mengandungi entri 4.14 yang diterjemahkan).
+Baharu dalam 4.79.0:
+- Kenwood TK-7160, TK-8160 dan TK-7162: tab baharu untuk radio kenderaan
+  profesional (saluran, dengan pemacu CHIRP): 128 kedudukan dibahagikan kepada
+  zon radio, 16 saluran pada TK-7162
+- Kenwood TK-690, TK-790 dan TK-890: tab baharu untuk radio kenderaan
+  profesional (saluran dibahagikan kepada kumpulan radio, mesej semasa
+  dihidupkan dan kekunci boleh atur cara, dengan pemacu CHIRP)
+- Kenwood TM-D700: tab baharu untuk radio kenderaan ini (saluran dibaca dan
+  ditulis satu demi satu dengan radio dihidupkan, termasuk kod DCS)
+- Baojie BJ-318: tetapan ditambah (40 item, dengan pemacu CHIRP)
+- Galeri: 835 model daripada 64 jenama (785 dengan saluran, 703 dengan tetapan).
 Baharu dalam 4.78.0:
 - Radtel RT-950 Pro dengan BARA, teks bahasa selepas perisian tegar: membetulkan
   ralat “perisian tegar BARA dalam radio tidak menggunakan fail bahasa” yang

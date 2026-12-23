@@ -1,6 +1,6 @@
 IU0VYT FLASH - KANÄLE, RELAIS UND FIRMWARE VON FUNKGERÄTEN
 ==========================================================
-Version 4.78.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
+Version 4.79.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
 Sprachen.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
@@ -11,6 +11,18 @@ Dies ist die deutsche Übersetzung von LEGGIMI.txt (das italienische Original is
 maßgebliche Text). Die Neuerungen früherer Versionen stehen im italienischen
 CHANGELOG.txt im Hauptordner (CHANGELOG.txt hier enthält den übersetzten Eintrag
 4.13).
+Neu in 4.79.0:
+- Kenwood TK-7160, TK-8160 und TK-7162: neue Tabs für die
+  Betriebsfunk-Mobilgeräte (Kanäle, mit dem CHIRP-Treiber): 128 Plätze,
+  aufgeteilt in die Zonen des Funkgeräts, 16 Kanäle beim TK-7162
+- Kenwood TK-690, TK-790 und TK-890: neue Tabs für die
+  Betriebsfunk-Mobilgeräte (Kanäle in den Gruppen des Funkgeräts,
+  Einschaltmeldung und programmierbare Tasten, mit dem CHIRP-Treiber)
+- Kenwood TM-D700: neuer Tab für das Mobilgerät (Kanäle werden einzeln bei
+  eingeschaltetem Funkgerät gelesen und geschrieben, auch mit DCS-Codes)
+- Baojie BJ-318: Einstellungen hinzugefügt (40 Einträge, mit dem
+  CHIRP-Treiber)
+- Galerie: 835 Modelle von 64 Marken (785 mit Kanälen, 703 mit Einstellungen).
 Neu in 4.78.0:
 - Radtel RT-950 Pro mit BARA, Sprachtexte nach der Firmware: Fehler „Die
   BARA-Firmware im Funkgerät verwendet die Sprachdatei nicht“ behoben, der

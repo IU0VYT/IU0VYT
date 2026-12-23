@@ -7317,3 +7317,11 @@ b3d7167e	TM-V7 (UHF)
 ea5a1e35	TM-V7 (VHF)
 356abf90	MNA {0},{1}
 c8979e00	ext status: needed={0} state={1} build={2} length={3}
+a7abc71b	{0}Canaux numérotés de 1 à 200. Sous-ton en émission, même sous-ton ou même code DCS dans les deux sens ; relais jusqu'à 29,95 MHz de décalage, au-delà on utilise la fréquence d'émission séparée. {1}
+24d3b18b	Radio professionnelle mobile : elle se programme avec le câble de programmation Kenwood. 128 positions avec des noms de 8 caractères, réparties dans les zones de la radio. La liste montre les positions de la mémoire : un canal modifié reste dans sa zone avec son numéro ; un nouveau canal entre dans la zone du canal qui le précède dans la liste (la première zone s'il n'y en a pas) avec le premier numéro libre. Signalisation, compresseur-expanseur, blocage sur canal occupé et « beat shift » sont conservés. Pilote de CHIRP.
+adf84ac8	Radio professionnelle mobile : elle se programme avec le câble de programmation Kenwood. 16 canaux avec des noms de 8 caractères. Signalisation, compresseur-expanseur, blocage sur canal occupé et « beat shift » sont conservés. Pilote de CHIRP.
+bcf73941	Radio professionnelle mobile : elle se programme avec le câble de programmation Kenwood, en allumant la radio après avoir branché le câble. 160 canaux avec nom, répartis dans les groupes de la radio : un canal modifié reste dans son groupe, un nouveau canal entre dans le premier groupe. La gamme dépend de la version de la radio, que le programme lit dans la mémoire. Signalisation, compresseur-expanseur, blocage sur canal occupé et « beat shift » sont conservés. Pilote de CHIRP.
+41036da8	TK7160RadioK / TK7160RadioM / TK8160RadioK / TK8160RadioM
+13e08eab	TK690Radio / TK790Radio / TK890Radio
+149545bb	Kenwood TM-D700A / TM-D700E
+56c1f9f5	ABCDEFGHIJKLMNOPQRSTUVWXYZ 1234567890()/\*@-+,.#_

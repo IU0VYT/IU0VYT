@@ -16,7 +16,7 @@ var catalog456 = []catItem{
 	{ID: "zt-bj-218", Brand: "Zastone", Name: "BJ-218", Aliases: []string{"BJ218"}, Type: "analog", Drivers: []string{"bj-218"},
 		Notes: chirpNote("Baojie218") + mobCatNote},
 	{ID: "bj-bj-318", Brand: "Baojie", Name: "BJ-318", Aliases: []string{"BJ318"}, Type: "analog", Drivers: []string{"bj-318"},
-		Notes: chirpNoteCh("Baojie318") + mobCatNote},
+		Notes: chirpNote("Baojie318") + mobCatNote},
 	{ID: "rtv-rt98", Brand: "Retevis", Name: "RT98", Aliases: []string{"RT-98", "RT98V", "RT98U", "RT98W", "AnyTone AT-779", "AT-779V", "AT-779U"}, Type: "analog", Drivers: []string{"rt-rt98"},
 		Links: []catLink{info("Programmi Retevis", rtvDown)}, Notes: chirpNote("Rt98Radio") + mobCatNote},
 	{ID: "wx-kg-uv980p", Brand: "Wouxun", Name: "KG-UV980P", Aliases: []string{"KGUV980P", "KG-UV980"}, Type: "analog", Drivers: []string{"wx-kguv980p"},

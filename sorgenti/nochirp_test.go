@@ -135,7 +135,7 @@ func noChirpBase(t *testing.T, m *genModel) []byte {
 		}
 		copy(mem[rdtyZoneTab:], make([]byte, 32))
 	}
-	if _, ok := m.Fam.(kwlFam); ok { // 4.17: Kenwood programmate un canale per volta
+	if _, ok := m.Opt.(*kwlOpt); ok { // 4.17: Kenwood programmate un canale per volta (4.79: anche kwlLateFam)
 		mem = kwlBlank(m)
 	}
 	if b, ok := m.Fam.(interface{ blankImg(*genModel) []byte }); ok { // 4.41: radio «live» con immagine propria

@@ -7317,3 +7317,11 @@ b3d7167e	TM-V7 (UHF)
 ea5a1e35	TM-V7 (VHF)
 356abf90	MNA {0},{1}
 c8979e00	ext status: needed={0} state={1} build={2} length={3}
+a7abc71b	{0}信道编号从 1 到 200。发射亚音，或收发相同的亚音/DCS 码；中继频差最大 29.95 MHz，超出时使用单独的发射频率。{1}
+24d3b18b	专业车载电台：用 Kenwood 编程线编程。128 个位置，名称 8 个字符，分布在电台的各个区域中。列表显示存储位置：修改过的信道留在原来的区域里并保持原编号；新信道进入列表中前一个信道所在的区域（没有则进入第一个区域），使用第一个空闲编号。信令、压扩、繁忙信道锁定和“beat shift”都会保留。CHIRP 驱动。
+adf84ac8	专业车载电台：用 Kenwood 编程线编程。16 个信道，名称 8 个字符。信令、压扩、繁忙信道锁定和“beat shift”都会保留。CHIRP 驱动。
+bcf73941	专业车载电台：用 Kenwood 编程线编程，接好线后再开机。160 个带名称的信道，分布在电台的各个组中：修改过的信道留在原来的组里，新信道进入第一个组。频率范围取决于电台的版本，程序会从存储器中读出。信令、压扩、繁忙信道锁定和“beat shift”都会保留。CHIRP 驱动。
+41036da8	TK7160RadioK / TK7160RadioM / TK8160RadioK / TK8160RadioM
+13e08eab	TK690Radio / TK790Radio / TK890Radio
+149545bb	Kenwood TM-D700A / TM-D700E
+56c1f9f5	ABCDEFGHIJKLMNOPQRSTUVWXYZ 1234567890()/\*@-+,.#_

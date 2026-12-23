@@ -7317,3 +7317,11 @@ b3d7167e	TM-V7 (UHF)
 ea5a1e35	TM-V7 (VHF)
 356abf90	MNA {0},{1}
 c8979e00	ext status: needed={0} state={1} build={2} length={3}
+a7abc71b	{0}Channels numbered from 1 to 200. Subtone on transmit, same subtone or DCS code in both directions; repeaters up to 29.95 MHz offset, beyond that the separate transmit frequency is used. {1}
+24d3b18b	Professional mobile radio: it is programmed with the Kenwood programming cable. 128 positions with 8-character names, divided into the radio's zones. The list shows the memory positions: an edited channel stays in its zone with its number; a new channel goes into the zone of the channel before it in the list (the first zone if there is none) with the first free number. Signalling, compander, busy channel lockout and «beat shift» are kept. CHIRP driver.
+adf84ac8	Professional mobile radio: it is programmed with the Kenwood programming cable. 16 channels with 8-character names. Signalling, compander, busy channel lockout and «beat shift» are kept. CHIRP driver.
+bcf73941	Professional mobile radio: it is programmed with the Kenwood programming cable, switching the radio on after connecting the cable. 160 named channels, divided into the radio's groups: an edited channel stays in its group, a new channel goes into the first group. The frequency range depends on the version of the radio, which the program reads from the memory. Signalling, compander, busy channel lockout and «beat shift» are kept. CHIRP driver.
+41036da8	TK7160RadioK / TK7160RadioM / TK8160RadioK / TK8160RadioM
+13e08eab	TK690Radio / TK790Radio / TK890Radio
+149545bb	Kenwood TM-D700A / TM-D700E
+56c1f9f5	ABCDEFGHIJKLMNOPQRSTUVWXYZ 1234567890()/\*@-+,.#_
