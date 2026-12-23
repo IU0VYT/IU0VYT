@@ -1,6 +1,6 @@
 IU0VYT FLASH - KANÄLE, RELAIS UND FIRMWARE VON FUNKGERÄTEN
 ==========================================================
-Version 4.80.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
+Version 4.81.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
 Sprachen.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
@@ -11,6 +11,18 @@ Dies ist die deutsche Übersetzung von LEGGIMI.txt (das italienische Original is
 maßgebliche Text). Die Neuerungen früherer Versionen stehen im italienischen
 CHANGELOG.txt im Hauptordner (CHANGELOG.txt hier enthält den übersetzten Eintrag
 4.13).
+Neu in 4.81.0:
+- Yaesu FT-7100M: neuer Tab für das Dualband-Mobilgerät (Kanäle und 32
+  Einstellungen, mit dem CHIRP-Treiber). Wie in CHIRP arbeitet man mit den
+  Kanälen, die das Funkgerät schon hat: Sie lassen sich ändern, löschen und
+  neu schreiben; neue werden zuerst am Funkgerät angelegt
+- Retevis RA89G und RA89R: neue Tabs für die beiden Handfunkgeräte, mit dem
+  aus der Herstellersoftware abgeleiteten Protokoll: 200 Kanäle mit Namen; die
+  Einstellungen bleiben die des Funkgeräts. Ein Programmierpasswort, falls
+  gesetzt, wird im Kabelfenster eingegeben
+- Kenwood TK-7162: Einstellungen hinzugefügt (14 Einträge: Sendezeiten,
+  Squelch und programmierbare Tasten, mit dem CHIRP-Treiber)
+- Galerie: 838 Modelle von 64 Marken (788 mit Kanälen, 705 mit Einstellungen).
 Neu in 4.80.0:
 - Fenster «Hilfe»: die Hilfe (Schaltfläche «? Hilfe», Taste F1) ist kürzer und
   übersichtlicher: erste Schritte, Tabs, Kanäle, Sicherheit, häufige Probleme

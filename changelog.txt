@@ -3,6 +3,20 @@ IU0VYT FLASH - REGISTRO DELLE MODIFICHE
 Copyright (C) 2026 Daniele "IU0VYT" Bonifazi - GNU GPL v3 o successiva
 
 
+4.81.0 (23/12/2026)
+-------------------
+- Yaesu FT-7100M: scheda nuova per il veicolare bibanda (canali e 32
+  impostazioni, con il driver di CHIRP). Come in CHIRP si lavora sui canali
+  che la radio ha già: si modificano, si cancellano e si riscrivono; quelli
+  nuovi si creano prima dalla radio
+- Retevis RA89G e RA89R: schede nuove per i due palmari, con il protocollo
+  ricavato dal programma del costruttore: 200 canali con il nome; le
+  impostazioni restano quelle della radio. Una password di programmazione,
+  se c'è, si scrive nella finestra del cavo
+- Kenwood TK-7162: aggiunte le impostazioni (14 voci: tempi di trasmissione,
+  squelch e tasti programmabili, con il driver di CHIRP)
+- Galleria: 838 modelli di 64 marche (788 con canali, 705 con impostazioni).
+
 4.80.0 (23/12/2026)
 -------------------
 - Finestra «Aiuto»: il pulsante «? Guida» ora si chiama «? Aiuto» (tasto

@@ -7,6 +7,20 @@ complet des versions précédentes (1.0 - 4.12) se trouve dans l'original italie
 CHANGELOG.txt, dans le dossier principal du paquet ; les principales nouveautés de
 chaque version sont aussi résumées dans LISEZMOI.txt.
 
+4.81.0 (23/12/2026)
+-------------------
+- Yaesu FT-7100M : nouvelle fiche pour le mobile bibande (canaux et 32
+  réglages, avec le pilote de CHIRP). Comme dans CHIRP, on travaille sur les
+  canaux que la radio a déjà : on les modifie, on les supprime et on les
+  réécrit ; les nouveaux se créent d'abord sur la radio
+- Retevis RA89G et RA89R : nouvelles fiches pour les deux portatifs, avec le
+  protocole tiré du logiciel du constructeur : 200 canaux avec nom ; les
+  réglages restent ceux de la radio. Un mot de passe de programmation, s'il
+  existe, se saisit dans la fenêtre du câble
+- Kenwood TK-7162 : réglages ajoutés (14 entrées : temporisations
+  d'émission, squelch et touches programmables, avec le pilote de CHIRP)
+- Galerie : 838 modèles de 64 marques (788 avec canaux, 705 avec réglages).
+
 4.80.0 (23/12/2026)
 -------------------
 - Fenêtre «Aide» : le bouton «? Guide» s'appelle désormais «? Aide» (touche

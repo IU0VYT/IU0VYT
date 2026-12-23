@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANAIS, REPETIDORES E FIRMWARE DOS RÁDIOS TRANSCETORES
 =====================================================================
-Versão 4.80.0 - um só ficheiro executável, sem instalação, interface em 13 línguas.
+Versão 4.81.0 - um só ficheiro executável, sem instalação, interface em 13 línguas.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sítio web: https://iu0vyt.github.io/IU0VYT/
 Código-fonte e versões: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,18 @@ QUALQUER GARANTIA): ver LICENSE.txt e AUTORES_E_LICENCAS.txt.
 Esta é a tradução portuguesa de LEGGIMI.txt (o original italiano é o texto de
 referência). As novidades das versões anteriores estão no CHANGELOG.txt italiano da
 pasta principal (CHANGELOG.txt aqui contém a entrada 4.13 traduzida).
+Novidades da 4.81.0:
+- Yaesu FT-7100M: separador novo para o rádio móvel bibanda (canais e 32
+  definições, com o controlador do CHIRP). Como no CHIRP, trabalha-se com os
+  canais que o rádio já tem: alteram-se, apagam-se e reescrevem-se; os novos
+  criam-se primeiro no rádio
+- Retevis RA89G e RA89R: separadores novos para os dois portáteis, com o
+  protocolo obtido do programa do fabricante: 200 canais com nome; as
+  definições ficam as do rádio. Uma palavra-passe de programação, se existir,
+  escreve-se na janela do cabo
+- Kenwood TK-7162: definições adicionadas (14 entradas: tempos de
+  transmissão, squelch e teclas programáveis, com o controlador do CHIRP)
+- Galeria: 838 modelos de 64 marcas (788 com canais, 705 com definições).
 Novidades da 4.80.0:
 - Janela «Ajuda»: o botão «? Guia» chama-se agora «? Ajuda» (tecla F1). O
   guia é mais curto e esquemático: primeiros passos, separadores, canais,

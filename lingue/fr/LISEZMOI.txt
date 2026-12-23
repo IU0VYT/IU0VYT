@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANAUX, RELAIS ET FIRMWARE DES RADIOS ÉMETTEURS-RÉCEPTEURS
 =========================================================================
-Version 4.80.0 - un seul fichier exécutable, aucune installation, interface en 13
+Version 4.81.0 - un seul fichier exécutable, aucune installation, interface en 13
 langues.
 Auteur : Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Site web : https://iu0vyt.github.io/IU0VYT/
@@ -10,6 +10,18 @@ AUCUNE GARANTIE) : voir LICENSE.txt et AUTEURS_ET_LICENCES.txt.
 Ceci est la traduction française de LEGGIMI.txt (l'original italien est le texte de
 référence). Les nouveautés des versions précédentes se trouvent dans le CHANGELOG.txt
 italien du dossier principal (CHANGELOG.txt ici contient l'entrée 4.13 traduite).
+Nouveautés de la 4.81.0 :
+- Yaesu FT-7100M : nouvelle fiche pour le mobile bibande (canaux et 32
+  réglages, avec le pilote de CHIRP). Comme dans CHIRP, on travaille sur les
+  canaux que la radio a déjà : on les modifie, on les supprime et on les
+  réécrit ; les nouveaux se créent d'abord sur la radio
+- Retevis RA89G et RA89R : nouvelles fiches pour les deux portatifs, avec le
+  protocole tiré du logiciel du constructeur : 200 canaux avec nom ; les
+  réglages restent ceux de la radio. Un mot de passe de programmation, s'il
+  existe, se saisit dans la fenêtre du câble
+- Kenwood TK-7162 : réglages ajoutés (14 entrées : temporisations
+  d'émission, squelch et touches programmables, avec le pilote de CHIRP)
+- Galerie : 838 modèles de 64 marques (788 avec canaux, 705 avec réglages).
 Nouveautés de la 4.80.0 :
 - Fenêtre «Aide» : le bouton «? Guide» s'appelle désormais «? Aide» (touche
   F1). Le guide est plus court et plus schématique : premiers pas, onglets,

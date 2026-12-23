@@ -1,11 +1,23 @@
 IU0VYT FLASH - CANALI, PONTI E FIRMWARE DELLE RADIO RICETRASMITTENTI
 ====================================================================
-Versione 4.80.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
+Versione 4.81.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
 Autore: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sito web: https://iu0vyt.github.io/IU0VYT/
 Codice sorgente e rilasci: https://github.com/IU0VYT/IU0VYT
 Licenza: GNU General Public License versione 3 o successiva (software libero, SENZA
 ALCUNA GARANZIA): vedi LICENSE.txt e AUTORI_E_LICENZE.txt.
+Novità della 4.81.0:
+- Yaesu FT-7100M: scheda nuova per il veicolare bibanda (canali e 32
+  impostazioni, con il driver di CHIRP). Come in CHIRP si lavora sui canali
+  che la radio ha già: si modificano, si cancellano e si riscrivono; quelli
+  nuovi si creano prima dalla radio
+- Retevis RA89G e RA89R: schede nuove per i due palmari, con il protocollo
+  ricavato dal programma del costruttore: 200 canali con il nome; le
+  impostazioni restano quelle della radio. Una password di programmazione,
+  se c'è, si scrive nella finestra del cavo
+- Kenwood TK-7162: aggiunte le impostazioni (14 voci: tempi di trasmissione,
+  squelch e tasti programmabili, con il driver di CHIRP)
+- Galleria: 838 modelli di 64 marche (788 con canali, 705 con impostazioni).
 Novità della 4.80.0:
 - Finestra «Aiuto»: il pulsante «? Guida» ora si chiama «? Aiuto» (tasto
   F1). La guida è più breve e schematica: primi passi, schede, canali,

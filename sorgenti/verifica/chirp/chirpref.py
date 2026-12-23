@@ -187,6 +187,10 @@ def zoned(r):
         # CG2 170, BC 10; i canali speciali L/U e «home» hanno i numeri in coda
         # a quelli normali): in IU0VYT Flash una lista sola di 260 posizioni
         return "vx1"
+    if type(r).__name__ == "FT7100Radio":
+        # 4.81: Yaesu FT-7100M (ft7100.py): banda VHF e banda UHF, ognuna con i
+        # soli canali che la radio ha in uso; in IU0VYT Flash 120 posizioni per banda
+        return "ft7100"
     if type(r).__name__ in FIXED_SUBS:
         # 4.39: radio con sotto-radio fisse, ognuna con i suoi canali (Icom IC-W32:
         # VHF e UHF): in IU0VYT Flash una lista sola, una sotto-radio dopo l'altra
@@ -246,6 +250,12 @@ def zoned_target(r, pos, delete=False):
     (None, None) per la cancellazione di una posizione già vuota."""
     if zoned(r) == "vx1":
         return vx1_target(r, pos)
+    if zoned(r) == "ft7100":
+        sub = r.get_sub_devices()[pos // 120]
+        num = pos % 120 + 1
+        if num > sub.get_features().memory_bounds[1]:
+            return None, None
+        return sub, num
     if zoned(r) == "fixed":
         subs, lo, n = fixed_subs(r)
         p = pos + 1 - lo  # pos è il numero del canale meno uno; il primo canale ha il numero lo
@@ -368,6 +378,13 @@ def decode(r):
         for sub, n in zip(r.get_sub_devices(), VX1_SIZES):
             for k in range(1, n + 1):
                 out.append(mem_to_json(sub, sub.get_memory(k)))
+        return out
+    if zoned(r) == "ft7100":
+        out = []
+        for sub in r.get_sub_devices():
+            hi = sub.get_features().memory_bounds[1]
+            for k in range(1, 121):
+                out.append(mem_to_json(sub, sub.get_memory(k)) if k <= hi else None)
         return out
     if zoned(r) == "fixed":
         subs, lo, n = fixed_subs(r)

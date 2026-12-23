@@ -20,7 +20,7 @@ var catalog479 = []catItem{
 		Notes: chirpNoteCh("TK7160RadioK / TK7160RadioM / TK8160RadioK / TK8160RadioM") + btmCatNote},
 	{ID: "kw-tk-7162", Brand: "Kenwood", Name: "TK-7162", Aliases: []string{"TK-7162"},
 		Type: "analog", Drivers: []string{"kw-tk7162"}, Links: []catLink{info("Sito Kenwood", kenwoodWeb)},
-		Notes: chirpNoteCh("TK7162Radio") + btmCatNote},
+		Notes: chirpNote("TK7162Radio") + btmCatNote},
 	// Kenwood TK-690 / TK-790 / TK-890 (tk690.py di CHIRP, drv_kwtk690.go)
 	{ID: "kw-tk-690", Brand: "Kenwood", Name: "TK-690 / TK-790 / TK-890", Aliases: []string{"TK-690", "TK-790", "TK-890", "TK-690H", "TK-790H", "TK-890H"},
 		Type: "analog", Drivers: []string{"kw-tk690", "kw-tk790", "kw-tk890"}, Links: []catLink{info("Sito Kenwood", kenwoodWeb)},

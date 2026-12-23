@@ -7,6 +7,20 @@ das versões anteriores (1.0 - 4.12) está no original italiano, CHANGELOG.txt, 
 principal do pacote; as principais novidades de cada versão estão também resumidas em
 LEIAME.txt.
 
+4.81.0 (23/12/2026)
+-------------------
+- Yaesu FT-7100M: separador novo para o rádio móvel bibanda (canais e 32
+  definições, com o controlador do CHIRP). Como no CHIRP, trabalha-se com os
+  canais que o rádio já tem: alteram-se, apagam-se e reescrevem-se; os novos
+  criam-se primeiro no rádio
+- Retevis RA89G e RA89R: separadores novos para os dois portáteis, com o
+  protocolo obtido do programa do fabricante: 200 canais com nome; as
+  definições ficam as do rádio. Uma palavra-passe de programação, se existir,
+  escreve-se na janela do cabo
+- Kenwood TK-7162: definições adicionadas (14 entradas: tempos de
+  transmissão, squelch e teclas programáveis, com o controlador do CHIRP)
+- Galeria: 838 modelos de 64 marcas (788 com canais, 705 com definições).
+
 4.80.0 (23/12/2026)
 -------------------
 - Janela «Ajuda»: o botão «? Guia» chama-se agora «? Ajuda» (tecla F1). O

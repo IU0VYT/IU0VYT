@@ -1,6 +1,6 @@
 IU0VYT FLASH - SALURAN, PENGULANG DAN PERISIAN TEGAR RADIO PEMANCAR-PENERIMA
 ===========================================================================
-Versi 4.80.0 - satu fail boleh laku sahaja, tanpa pemasangan, antara muka dalam 13 bahasa.
+Versi 4.81.0 - satu fail boleh laku sahaja, tanpa pemasangan, antara muka dalam 13 bahasa.
 Pengarang: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Laman web: https://iu0vyt.github.io/IU0VYT/
 Kod sumber dan keluaran: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,18 @@ SEBARANG JAMINAN): lihat LICENSE.txt dan AUTHORS_AND_LICENSES.txt.
 Ini ialah terjemahan bahasa Melayu bagi LEGGIMI.txt (teks asal bahasa Itali ialah teks
 rujukan). Berita versi terdahulu ada dalam CHANGELOG.txt bahasa Itali dalam folder
 utama (CHANGELOG.txt di sini mengandungi entri 4.14 yang diterjemahkan).
+Baharu dalam 4.81.0:
+- Yaesu FT-7100M: tab baharu untuk radio kenderaan dwijalur (saluran dan 32
+  tetapan, dengan pemacu CHIRP). Seperti dalam CHIRP, kerja dibuat pada saluran
+  yang sudah ada pada radio: ia boleh diubah, dipadam dan ditulis semula;
+  saluran baharu dicipta dahulu pada radio
+- Retevis RA89G dan RA89R: tab baharu untuk dua radio genggam, dengan protokol
+  yang diperoleh daripada perisian pengeluar: 200 saluran dengan nama; tetapan
+  kekal seperti pada radio. Kata laluan pengaturcaraan, jika ada, ditaip dalam
+  tetingkap kabel
+- Kenwood TK-7162: tetapan ditambah (14 butiran: pemasa pemancaran, squelch dan
+  kekunci boleh atur cara, dengan pemacu CHIRP)
+- Galeri: 838 model daripada 64 jenama (788 dengan saluran, 705 dengan tetapan).
 Baharu dalam 4.80.0:
 - Tetingkap «Bantuan»: butang «? Panduan» kini dinamakan «? Bantuan» (kekunci
   F1). Panduan lebih ringkas dan tersusun: langkah pertama, tab, saluran,

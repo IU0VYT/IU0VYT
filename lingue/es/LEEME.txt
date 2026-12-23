@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANALES, REPETIDORES Y FIRMWARE DE LAS RADIOS TRANSCEPTORAS
 ==========================================================================
-Versión 4.80.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
+Versión 4.81.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sitio web: https://iu0vyt.github.io/IU0VYT/
 Código fuente y versiones: https://github.com/IU0VYT/IU0VYT
@@ -10,6 +10,18 @@ Esta es la traducción al español de LEGGIMI.txt (el original italiano es el te
 referencia). Las novedades de las versiones anteriores están en el CHANGELOG.txt
 italiano de la carpeta principal (CHANGELOG.txt aquí contiene la entrada 4.13
 traducida).
+Novedades de la 4.81.0:
+- Yaesu FT-7100M: pestaña nueva para la emisora móvil bibanda (canales y 32
+  ajustes, con el controlador de CHIRP). Como en CHIRP, se trabaja con los
+  canales que la radio ya tiene: se modifican, se borran y se reescriben; los
+  nuevos se crean antes en la radio
+- Retevis RA89G y RA89R: pestañas nuevas para los dos portátiles, con el
+  protocolo obtenido del programa del fabricante: 200 canales con nombre; los
+  ajustes siguen siendo los de la radio. Una contraseña de programación, si la
+  hay, se escribe en la ventana del cable
+- Kenwood TK-7162: ajustes añadidos (14 entradas: tiempos de transmisión,
+  squelch y teclas programables, con el controlador de CHIRP)
+- Galería: 838 modelos de 64 marcas (788 con canales, 705 con ajustes).
 Novedades de la 4.80.0:
 - Ventana «Ayuda»: el botón «? Guía» ahora se llama «? Ayuda» (tecla F1). La
   guía es más breve y esquemática: primeros pasos, pestañas, canales,

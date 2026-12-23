@@ -7,6 +7,20 @@ completa de las versiones anteriores (1.0 - 4.12) está en el original italiano,
 CHANGELOG.txt, en la carpeta principal del paquete; las principales novedades de cada
 versión también se resumen en LEEME.txt.
 
+4.81.0 (23/12/2026)
+-------------------
+- Yaesu FT-7100M: pestaña nueva para la emisora móvil bibanda (canales y 32
+  ajustes, con el controlador de CHIRP). Como en CHIRP, se trabaja con los
+  canales que la radio ya tiene: se modifican, se borran y se reescriben; los
+  nuevos se crean antes en la radio
+- Retevis RA89G y RA89R: pestañas nuevas para los dos portátiles, con el
+  protocolo obtenido del programa del fabricante: 200 canales con nombre; los
+  ajustes siguen siendo los de la radio. Una contraseña de programación, si la
+  hay, se escribe en la ventana del cable
+- Kenwood TK-7162: ajustes añadidos (14 entradas: tiempos de transmisión,
+  squelch y teclas programables, con el controlador de CHIRP)
+- Galería: 838 modelos de 64 marcas (788 con canales, 705 con ajustes).
+
 4.80.0 (23/12/2026)
 -------------------
 - Ventana «Ayuda»: el botón «? Guía» ahora se llama «? Ayuda» (tecla F1). La

@@ -1,6 +1,6 @@
 IU0VYT FLASH - CHANNELS, REPEATERS AND FIRMWARE OF TRANSCEIVER RADIOS
 =====================================================================
-Version 4.80.0 - a single executable file, no installation, interface in 13 languages.
+Version 4.81.0 - a single executable file, no installation, interface in 13 languages.
 Author: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
 Source code and releases: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,18 @@ WARRANTY): see LICENSE.txt and AUTHORS_AND_LICENSES.txt.
 This is the English translation of LEGGIMI.txt (the Italian original is the reference
 text). The news of the earlier versions is in the Italian CHANGELOG.txt in the main
 folder (CHANGELOG.txt here contains the translated 4.13 entry).
+What's new in 4.81.0:
+- Yaesu FT-7100M: new tab for the dual-band mobile radio (channels and 32
+  settings, with the CHIRP driver). As in CHIRP, you work on the channels the
+  radio already has: they can be edited, deleted and rewritten; new ones must
+  first be created on the radio
+- Retevis RA89G and RA89R: new tabs for the two handhelds, with the protocol
+  derived from the manufacturer's software: 200 channels with name; the settings
+  stay as they are on the radio. A programming password, if set, is typed in the
+  cable window
+- Kenwood TK-7162: settings added (14 items: transmit timers, squelch and
+  programmable keys, with the CHIRP driver)
+- Gallery: 838 models of 64 brands (788 with channels, 705 with settings).
 What's new in 4.80.0:
 - «Help» window: the «? Guide» button is now called «? Help» (F1 key). The guide
   is shorter and more schematic: first steps, tabs, channels, safety, common
