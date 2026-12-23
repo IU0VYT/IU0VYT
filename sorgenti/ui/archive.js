@@ -597,7 +597,7 @@ function compatBanner(name, chk, words) {
   const list = arr => {
     const reasons = new Map();
     for (const b of arr) reasons.set(b.why, (reasons.get(b.why) || []).concat(b.p));
-    return [...reasons].map(([why, ps]) => `<li><b>${ps.length} ${ps.length === 1 ? W.one : W.many}</b>: ${esc(why)}
+    return [...reasons].map(([why, ps]) => `<li><b>${ps.length} ${ps.length === 1 ? W.one : W.many}</b>: <span>${esc(why)}</span>
       <span class="note">(${esc(ps.slice(0, 6).map(p => p.nome || p.sigla || (p.rx / 1e6).toFixed(4)).join(', '))}${ps.length > 6 ? ', …' : ''})</span></li>`).join('');
   };
   const usable = chk.ok.length + chk.warn.length;
@@ -610,7 +610,8 @@ function compatBanner(name, chk, words) {
         : 'Hai scelto un dispositivo non compatibile con i dati che stai cercando di inviare alla radio.'}</b><br>
         Radio scelta: ${esc(name)}. Nella radio non è stato scritto nulla.</div>`;
   const okBtn = onlyWarn ? (usable === 1 ? `Scrivi comunque il ${W.one}` : `Scrivi comunque i ${usable} ${W.many}`)
-    : usable === 1 ? `Invia solo il ${W.one} ${chk.warn.length ? 'utilizzabile' : 'compatibile'}` : `Invia solo i ${usable} ${chk.warn.length ? 'utilizzabili' : 'compatibili'}`;
+    : usable === 1 ? (chk.warn.length ? `Invia solo il ${W.one} utilizzabile` : `Invia solo il ${W.one} compatibile`)
+      : (chk.warn.length ? `Invia solo i ${usable} utilizzabili` : `Invia solo i ${usable} compatibili`); // 4.80: frasi intere, così si traducono
   return new Promise(res => {
     const m = openModal(`<div class="dialog mid"><header>⚠ ${onlyWarn ? 'Radio venduta come ' + (chk.cat === 'gmrs' ? 'GMRS' : 'PMR446') : 'Radio non compatibile con i dati da inviare'}</header><div class="body">
       ${head}

@@ -75,7 +75,7 @@ class PontiFilter {
     const tipiList = (App.init ? App.init.tipi : []).filter(t => ct.get(t) || (!s.tipiAll && s.tipi.has(t)));
     const chip = (grp, v, on, n) => `<span class="chip ${on ? 'on' : ''}" data-g="${grp}" data-v="${esc(v)}">${esc(v)}<span class="n">${n || 0}</span></span>`;
     this.el.innerHTML = `
-      <div class="fgroup"><span class="lbl">Banda</span>${BANDE.map(b => chip('bande', b, s.bande.has(b), cb.get(b))).join('')}</div>
+      <div class="fgroup"><span class="lbl">Bande</span>${BANDE.map(b => chip('bande', b, s.bande.has(b), cb.get(b))).join('')}</div>
       <div class="fgroup"><span class="lbl">Tipo</span><span class="chip ${s.tipiAll ? 'on' : ''}" data-g="tipiAll">Tutti</span>${tipiList.map(t => chip('tipi', t, !s.tipiAll && s.tipi.has(t), ct.get(t))).join('')}</div>
       <div class="fgroup"><span class="lbl">Stato</span>${STATI.filter(x => cs.get(x) || !s.stati.has(x)).map(x => chip('stati', x, s.stati.has(x), cs.get(x))).join('')}</div>
       <div class="fgroup">

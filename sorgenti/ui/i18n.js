@@ -78,10 +78,10 @@ const I18N = {
       // parti variabili: {0}, {1}… (messaggi) e $1, $2… (nomi delle impostazioni)
       if (!/\{\d+\}|\$\d/.test(t)) continue;
       const parts = t.split(/(\{\d+\}|\$\d)/);
-      let re = '^', lit = '', order = [];
+      let re = '^', re2 = '^', lit = '', order = [];
       for (let i = 0; i < parts.length; i++) {
         // una parte variabile può anche essere vuota (pezzi facoltativi del messaggio)
-        if (i % 2) { re += '(.*?)'; order.push(parts[i]); continue; }
+        if (i % 2) { re += '(.*?)'; re2 += '(.*?)'; order.push(parts[i]); continue; }
         lit += ' ' + parts[i];
         // 4.50: parti variabili vuote in coda («… ({1} s). {2} {3}» senza {3}, o
         // senza {2} e {3}): lo spazio che le separa nel testo a schermo non c'è,
@@ -90,15 +90,21 @@ const I18N = {
         // attempts (0 s). La radio non ha risposto a nessun protocollo.»:
         // segnalazione di un utente, 30/11/2026)
         const restBlank = parts.slice(i + 1).every((x, k) => k % 2 === 0 || !/\S/.test(x));
-        if (i > 0 && restBlank && /\s$/.test(parts[i])) re += reEsc(parts[i].replace(/\s+$/, '')) + ' ?';
-        else re += reEsc(parts[i]);
+        // 4.80: vale anche per il primo pezzo («solo nelle posizioni libere {0}» con
+        // {0} vuoto restava in italiano: a schermo lo spazio finale non c'è)
+        // 4.80: la forma «larga» (spazio facoltativo) è una seconda espressione, provata
+        // solo se quella esatta non corrisponde: altrimenti in «Scrivi comunque i {0} {1}»
+        // la prima parte variabile restava vuota e la seconda prendeva «3 ponti»
+        re += reEsc(parts[i]);
+        if (restBlank && /\s$/.test(parts[i])) re2 += reEsc(parts[i].replace(/\s+$/, '')) + ' ?';
+        else re2 += reEsc(parts[i]);
       }
       const words = (lit.match(/[\p{L}]{3,}/gu) || []);
       if (!words.length) continue; // solo parti variabili: non si traduce
       // «{0} canale {1}»: una sola parola fra due parti variabili prenderebbe
       // qualsiasi frase che la contiene
       if (words.length < 2 && /^(\{\d+\}|\$\d)/.test(t) && /(\{\d+\}|\$\d)$/.test(t)) continue;
-      const p = { re: new RegExp(re + '$', 'u'), key, order, len: lit.length };
+      const p = { re: new RegExp(re + '$', 'u'), re2: re2 === re ? null : new RegExp(re2 + '$', 'u'), key, order, len: lit.length };
       pats.push(p);
       // indice: la parola più lunga del testo fisso
       const w = words.reduce((a, b) => (b.length > a.length ? b : a)).toLowerCase();
@@ -158,6 +164,14 @@ const I18N = {
         if (t != null) res = m[1] + t;
       }
     }
+    // 4.80: simbolo in coda («Regione: tutte ▾» nei filtri dell'archivio)
+    if (res === undefined) {
+      const m = /^(.*\p{L}.*?)((?:\s[\p{So}]+)+)$/su.exec(n);
+      if (m) {
+        const t = this.tr(m[1], depth);
+        if (t != null) res = t + m[2];
+      }
+    }
     if (res === undefined) {
       const m = /^(.*\S) (\d+ ?%)$/su.exec(n);
       if (m) {
@@ -201,6 +215,25 @@ const I18N = {
       if (t !== undefined && t !== null && m) res = (this.tr(m[1], (depth || 0) + 1) ?? m[1]) + ' ' + t;
     }
     if (res === undefined) res = this.trPattern(n, depth || 0);
+    // 4.80: frase con parti variabili seguita dal punto messo dal testo che la contiene
+    // («7 ponti sono compatibili.»)
+    if (res == null && /[^.]\.$/.test(n)) {
+      const t = this.trPattern(n.slice(0, -1), depth || 0);
+      if (t != null) res = t + (/[\u3000-\u9fff]$/.test(t) ? '。' : '.');
+    }
+    // 4.80: testo noto con un'aggiunta fra parentesi («ponte solo digitale (DMR)»)
+    if (res == null) {
+      const m = /^(.*\S) (\([^()]+\))$/.exec(n);
+      const t = m && this.dict.get(this.hash(m[1]));
+      if (t !== undefined && t !== null && m) res = t + ' ' + (this.tr(m[2], (depth || 0) + 1) ?? m[2]);
+    }
+    // 4.80: numero seguito da un testo noto («1 ponte», «8 ponti», «2 canali scritti»):
+    // prima restavano in italiano nelle altre lingue
+    if (res == null) {
+      const m = /^(\d+) (\p{L}.*)$/su.exec(n);
+      const t = m && this.dict.get(this.hash(m[2]));
+      if (t !== undefined && t !== null && m) res = m[1] + ' ' + t;
+    }
     if (res == null && (depth || 0) < 3) res = this.trSplit(n, depth || 0);
     if (res === undefined) res = null;
     if (this.cache.size > 20000) this.cache.clear();
@@ -232,7 +265,11 @@ const I18N = {
       for (const p of l) {
         if (best && p.len <= best.len) break;
         if (!this.dict.has(p.key)) continue;
-        const m = p.re.exec(n);
+        // 4.80: la forma esatta vale solo se ogni parte variabile è una parola sola
+        // («Scrivi comunque i 3 ponti»); altrimenti la forma larga, come prima («… (0 s).
+        // La radio non ha risposto…» con l'ultima parte variabile vuota)
+        let m = p.re.exec(n);
+        if (p.re2 && !(m && m.slice(1).every(x => x && !/\s/.test(x)))) m = p.re2.exec(n);
         if (m) { best = p; bm = m; break; }
       }
     }
@@ -241,11 +278,14 @@ const I18N = {
   // parte variabile di un testo: tradotta se è un testo noto, anche se le manca il
   // punto finale (preso dal testo che la contiene) o se comincia con « — », «: »…
   trPart(v, depth) {
+    // 4.80: lo spazio davanti alla parte variabile si conserva («…file aperto{0}.» con
+    // {0} = « (menu, VFO, DTMF…)» diventava «…written(menus, VFO, DTMF…)»)
+    const lead = /^\s/.test(v) ? ' ' : '';
     let t = this.tr(v, depth);
-    if (t != null) return t;
+    if (t != null) return lead + t;
     if (/[^.]$/.test(v)) {
       t = this.tr(v + '.', depth);
-      if (t != null) return t.replace(/[.。]$/, '');
+      if (t != null) return lead + t.replace(/[.。]$/, '');
     }
     const mm = v.match(/^([\s—–·:;,.(\-]+)(.*\S.*)$/su);
     if (mm) {

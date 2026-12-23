@@ -1,11 +1,28 @@
 IU0VYT FLASH - CANALI, PONTI E FIRMWARE DELLE RADIO RICETRASMITTENTI
 ====================================================================
-Versione 4.79.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
+Versione 4.80.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
 Autore: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sito web: https://iu0vyt.github.io/IU0VYT/
 Codice sorgente e rilasci: https://github.com/IU0VYT/IU0VYT
 Licenza: GNU General Public License versione 3 o successiva (software libero, SENZA
 ALCUNA GARANZIA): vedi LICENSE.txt e AUTORI_E_LICENZE.txt.
+Novità della 4.80.0:
+- Finestra «Aiuto»: il pulsante «? Guida» ora si chiama «? Aiuto» (tasto
+  F1). La guida è più breve e schematica: primi passi, schede, canali,
+  sicurezza, problemi comuni e tasti rapidi
+- Manuale utente in PDF: si scarica dalla finestra «Aiuto», dal sito e dai
+  README: in italiano con l'interfaccia in italiano, in inglese con le altre
+  lingue. È sempre quello dell'ultima versione stabile pubblicata, allegato
+  alla release
+- Testi rimasti in italiano nelle altre lingue: ora tradotti in
+  «Identifica», nei filtri dell'archivio, in «Converti», nell'inoltro dei
+  canali, nell'importazione e nel controllo di compatibilità dei ponti; in
+  inglese il filtro «Bande» dell'archivio non è più «Bandwidth»
+- Radtel RT-950 Pro: nella finestra del firmware la conferma nomina la radio
+  della scheda aperta (prima «Bajeton BJ-9000»)
+- Autori e licenze: aggiunti i crediti di 58 file di driver di CHIRP usati
+  dalle radio aggiunte dalla 4.50 alla 4.79
+- Galleria: 835 modelli di 64 marche (785 con canali, 703 con impostazioni).
 Novità della 4.79.0:
 - Kenwood TK-7160, TK-8160 e TK-7162: schede nuove per i veicolari
   professionali (canali, con il driver di CHIRP): 128 posizioni divise nelle
@@ -2913,7 +2930,7 @@ IDENTIFICAZIONE AUTOMATICA (4.0 - 4.7)
   il programma chiede prima di sostituirle.
 - Dalla 4.2, dopo il riconoscimento la ricerca si FERMA (la funzione resta attiva):
   per cercare un'altra radio sullo stesso cavo premi il pulsante giallo
-  "🔎 Identifica Radio" in alto a destra, accanto a "? Guida" (dalla 4.4; è
+  "🔎 Identifica Radio" in alto a destra, accanto a "? Aiuto" (dalla 4.4; è
   grigio e non si può premere se l'identificazione automatica è disattivata; con molte
   schede aperte si restringe fino alla sola lente). Un cavo collegato al PC dopo (anche lo stesso,
   staccato e ricollegato) viene cercato da solo.

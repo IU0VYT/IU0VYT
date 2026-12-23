@@ -28,7 +28,11 @@
 <img src="https://img.shields.io/badge/languages-13-orange" alt="13 languages">
 </p>
 
-**الإصدار 4.79.0** · Windows · واجهة بـ 13 لغة (italiano، English، Français، Deutsch، Español، Português، Русский، 中文، 日本語، 한국어، العربية، Bahasa Melayu، हिन्दी) · ملف تنفيذي واحد، دون تثبيت
+<p align="center">
+<a href="https://github.com/IU0VYT/IU0VYT/releases/latest/download/User_Manual_IU0VYT_Flash_EN.pdf"><img src="https://img.shields.io/badge/%F0%9F%93%98%20%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%AE%D8%AF%D9%85-PDF-c2255c?style=for-the-badge" alt="دليل المستخدم (PDF)"></a>
+</p>
+
+**الإصدار 4.80.0** · Windows · واجهة بـ 13 لغة (italiano، English، Français، Deutsch، Español، Português، Русский، 中文، 日本語، 한국어، العربية، Bahasa Melayu، हिन्दी) · ملف تنفيذي واحد، دون تثبيت
 
 برنامج لهواة اللاسلكي ومستخدمي أجهزة الإرسال والاستقبال من **64 علامة تجارية** (**Baofeng** و**Bajeton** و**Quansheng** و**Retevis** و**Radtel** و**Radioddity** و**TIDRADIO** و**TYT** و**Hiroyasu** وTalkpod وAnysecu وMaxTalker وAbbree وIntek وMaverick وBTECH وWLN وZastone وLuiton وTID وExplorer وMMLradio وJJCC وSocotran وJianpai وBoristone وHamGeek وSenhaiX وCignus وPuxing وFeidaxin وKYD وKSUN وLanchonlh وBoblov وWouxun وAnyTone وQYT وRugged وBaojie وMTC وZartek وRuyage وTDXone وYaesu وIcom وKenwood وAlinco وAOR): يقرأ القنوات والترددات والإعدادات ويكتبها عبر كابل البرمجة، ويدير أرشيفًا للمرحّلات الإيطالية، ويحدّث البرنامج الثابت للأجهزة المدعومة.
 

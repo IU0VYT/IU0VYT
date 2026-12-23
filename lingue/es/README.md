@@ -28,7 +28,11 @@
 <img src="https://img.shields.io/badge/languages-13-orange" alt="13 languages">
 </p>
 
-**Versión 4.79.0** · Windows · interfaz en 13 idiomas (italiano, English, Français, Deutsch, Español, Português, Русский, 中文, 日本語, 한국어, العربية, Bahasa Melayu, हिन्दी) · un solo archivo ejecutable, sin instalación
+<p align="center">
+<a href="https://github.com/IU0VYT/IU0VYT/releases/latest/download/User_Manual_IU0VYT_Flash_EN.pdf"><img src="https://img.shields.io/badge/%F0%9F%93%98%20Manual%20de%20usuario-PDF-c2255c?style=for-the-badge" alt="Manual de usuario (PDF)"></a>
+</p>
+
+**Versión 4.80.0** · Windows · interfaz en 13 idiomas (italiano, English, Français, Deutsch, Español, Português, Русский, 中文, 日本語, 한국어, العربية, Bahasa Melayu, हिन्दी) · un solo archivo ejecutable, sin instalación
 
 Programa para radioaficionados y usuarios de transceptores de **64 marcas** (**Baofeng**, **Bajeton**, **Quansheng**, **Retevis**, **Radtel**, **Radioddity**, **TIDRADIO**, **TYT**, **Hiroyasu**, Talkpod, Anysecu, MaxTalker, Abbree, Intek, Maverick, BTECH, WLN, Zastone, Luiton, TID, Explorer, MMLradio, JJCC, Socotran, Jianpai, Boristone, HamGeek, SenhaiX, Cignus, Puxing, Feidaxin, KYD, KSUN, Lanchonlh, Boblov, Wouxun, AnyTone, QYT, Rugged, Baojie, MTC, Zartek, Ruyage, TDXone, Yaesu, Icom, Kenwood, Alinco, AOR): lee y escribe canales, frecuencias y ajustes por el cable de programación, gestiona un archivo de los repetidores italianos y actualiza el firmware de las radios compatibles.
 

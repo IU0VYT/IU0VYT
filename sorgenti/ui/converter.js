@@ -132,7 +132,7 @@ const Converter = {
       { busyText: 'Conversione…', save: true, suggest: '' });
     const kind = t.id.startsWith('baj-') ? 'baj' : t.id;
     const canOpen = App.radioDef(kind) && !['chirp', 'xlsx', 'csv'].includes(t.id);
-    $('[data-res]', page).innerHTML = `<div class="convok"><span>✔ Salvato <b>${esc(r.path)}</b>: ${r.count} ${r.count === 1 ? 'canale' : 'canali'}.</span>
+    $('[data-res]', page).innerHTML = `<div class="convok"><span>✔ Salvato <b>${esc(r.path)}</b>: <span>${r.count} ${r.count === 1 ? 'canale' : 'canali'}</span>.</span>
       ${canOpen ? '<button class="btn" data-openres>Apri nella scheda della radio</button>' : ''}</div>
       ${r.warnings && r.warnings.length ? `<p>Adattamenti per la radio di destinazione (${r.warnings.length}):</p><ul class="warnlist">${r.warnings.map(w => '<li>' + esc(w) + '</li>').join('')}</ul>`
         : '<p class="note">Nessun adattamento necessario.</p>'}`;

@@ -173,8 +173,6 @@ eba6c88c	Radio dipilih: {0}. Tiada apa-apa ditulis ke radio.
 5f4dff94	Anda memilih peranti yang tidak serasi dengan data yang anda cuba hantar ke radio.
 8d0fd419	Tulis {0} juga
 453ecaec	Tulis {0} {1} juga
-7d0412d7	Hantar hanya {0} {1}
-3c89658f	Hantar hanya {0} {1}
 3144f27f	Radio dijual sebagai
 e06ec7fe	GMRS
 1e871468	Radio tidak serasi dengan data yang hendak dihantar
@@ -240,8 +238,6 @@ a08cda3c	Radio yang sudah dibuka dalam program ditanda dengan ●. Jika radio be
 4c4d6311	pengendalian: {0}
 f8e483e0	Tiada model ditemui.
 142cdb12	Sahkan radio sasaran
-52ce35f6	Anda memilih: {0} Adakah anda pasti ini betul-betul model radio yang hendak ditulis?
-3718c6f9	Dengan model yang salah, radio tidak bertindak balas atau saluran yang ditulis tidak dapat dibaca.
 76b0174b	Adakah radio sudah disambungkan ke kabel pengaturcaraan dan dihidupkan?
 e1ea85c4	Ya: model betul dan radio disambungkan
 17e83671	Saluran radio selepas pemajuan: jika anda mahu menyimpan salinan, simpan ke dalam fail.
@@ -309,13 +305,7 @@ ac216d00	kabel USB
 a23d1be4	radio ke PC
 3f381150	Sambungkan kabel pengaturcaraan ke PC dan ke radio
 1f181050	dan kekalkan kelantangan pada separuh
-b6f1c98b	Akan dimajukan
 a6f44251	{0} saluran
-57b1984a	daripada {0} {1}, disesuaikan dengan radio.
-8f62e833	menggantikan semua saluran
-32207280	radio (yang sedia ada akan dipadam)
-a53c008e	kedudukan kosong
-899d9feb	radio (saluran sedia ada kekal)
 54965c73	Akan ditulis
 57fb7029	: saluran dalam radio akan digantikan dengan saluran dalam jadual.
 7acecc63	Saluran yang dibaca akan muncul dalam jadual: kemudian anda boleh mengeditnya dan menyimpannya ke dalam fail.
@@ -358,9 +348,6 @@ eec861ba	Pemacu WinUSB dengan Zadig
 f1f6b231	1) hidupkan radio yang disambungkan ke PC; 2) dalam Zadig: Options → List All Devices; 3) pilih peranti dengan ID USB 0483 DF11 (selalunya «STM32 BOOTLOADER» atau «DM-1701»);
 e464810d	4) pemacu «WinUSB», kemudian «Install Driver» (atau «Replace Driver»). Amaran: selepas ini program pengeluar tidak lagi dapat melihat radio sehingga anda memasang semula pemacunya.
 7a9a1458	Pemajuan selesai:
-f1b44046	{0} dalam {1}
-1a7b8652	1 saluran ditulis
-cc188609	saluran ditulis
 a3a4c4b4	({0} tidak dimajukan: lihat notis)
 c07046e7	⚠ Bacaan semula untuk pengesahan gagal (radio belum bersedia selepas penulisan): lihat notis.
 c77b7641	Pengesahan menemui perbezaan
@@ -436,108 +423,21 @@ c7011ac3	yang dipilih ({0})
 f6b14b8c	Nama yang anda edit secara manual akan digantikan (anda boleh buat asal dengan Ctrl+Z).
 86283f58	Jana semula
 ad1e5c13	{0} pengulang dinamakan semula.
-6ca4d928	Panduan ringkas
-a0cd474c	Dengan
-98d05a96	kabel pengaturcaraan
-2e120797	anda boleh membaca saluran dari radio («📻 Baca dari radio»), mengeditnya dan menulisnya («📻 Tulis ke radio»). Anda juga boleh bekerja pada
-9e8ad317	program asal (K67 Pro:
-6b9ad4e2	; Bajeton 8300:
-10d03253	): buka, edit dan simpan. Sebelum menyimpan di atas sesuatu fail, satu salinannya disimpan
 d430a0f7	Model radio
-b0ebf5cb	Semasa dimulakan, skrin «🏠 Utama» muncul. Tab radio (termasuk Baofeng K67 Pro dan Bajeton 8300) dibuka daripada galeri model dan ditutup dengan ×.
-41969058	Tab «📻 Model» menyenaraikan radio semua jenama (Baofeng, Bajeton, Quansheng, Retevis, Radtel, Radioddity, TIDRADIO dan lain-lain; pilih jenama daripada menu «Semua jenama»), dibahagikan kepada «MODEL SERASI» dan «MODEL TIDAK SERASI» (dengan bilangan model) dan, dalam setiap bahagian, mengikut jenis (Amatur radio, DMR, GMRS / FRS, PMR446 dan tanpa lesen, Untuk kanak-kanak); dalam setiap jenis, model dikumpulkan mengikut jenama (Baofeng dan Bajeton dahulu, kemudian yang lain), mengikut susunan abjad. Setiap model mempunyai kadnya sendiri, walaupun ia dikendalikan seperti model lain (cth. UV-5RA seperti UV-5R; model setara yang disenaraikan dalam jadual CHIRP dinyatakan pada kad). Cari model dan tapis mengikut jenama, jenis dan ciri. Klik pada radio untuk membuka tab salurannya, mengemas kini perisian tegarnya atau memuat turun program dan manual pengeluar.
-f1fe51ce	Radio yang dikendalikan dengan pemacu
 9007593f	CHIRP
-6684be5b	(lebih 70 model) dibaca dan ditulis melalui kabel dan disimpan ke dalam fail
-3ea71bcb	, yang juga boleh dibuka dengan CHIRP; fail .img yang disimpan dengan CHIRP juga boleh dibuka. Tetapan radio kekal seperti yang dibaca: saluran dan pengulang yang diedit.
-35ec8099	Jika sesebuah radio wujud dalam beberapa versi (cth. UV-5RX3), pilih yang betul: jika tidak, radio tidak bertindak balas dan tidak diubah.
-c9e33f93	Saluran terima sahaja: tulis OFF dalam lajur TX (jika radio membenarkannya). Saluran disalin antara radio yang terbuka dengan Salin dan Tampal (Ctrl+C, Ctrl+V).
-b8c95a99	Setiap saluran mempunyai kotak di sebelah kiri untuk menandanya; kotak di bahagian atas lajur menanda saluran yang kelihatan, «☑ Pilih semua» dan «☐ Nyahpilih semua» berkuat kuasa pada semua saluran radio (juga dalam zon lain). Operasi pada saluran yang dipilih («Majukan ke radio lain», «→ Arkib») menggunakan saluran yang ditanda atau, jika tiada yang ditanda, yang dipilih dengan klik.
-cec99a61	«📻 Majukan ke radio lain» menulis saluran yang dipilih ke radio lain yang disambungkan dengan kabel: pilih jenama dan model daripada menu juntai bawah dan sama ada hendak meletakkannya di kedudukan kosong atau menggantikan semua saluran, sahkan model dan bahawa radio disambungkan; program menyemak keserasian (julat frekuensi, peranti PMR446 / GMRS, saluran digital), membaca radio dan menyimpan salinan sandaran, menyesuaikan saluran (nama, ton, tahap kuasa…), menulisnya dan membaca semula radio untuk menyemaknya. Tetapan radio kekal seperti yang dibaca; jika sesuatu tidak kena sebelum menulis, tiada apa-apa ditulis ke radio.
-c22b6bc3	Radio melalui kabel
-051c2f61	Pilih port COM kabel (jika tidak muncul, sambungkan kabel, pasang pemacu dan tekan «Muat semula»). Hidupkan radio sebelum bermula.
-aeb54d4b	Sebelum menulis, secara lalai program membaca radio dan menyimpan salinan sandaran; selepas menulis ia membaca semula radio dan menyemak saluran. Salinan berada dalam folder «copie_radio» di sebelah arkib.
-9857fabc	Tetapan umum fail yang terbuka ditulis bersama saluran: untuk mengekalkan tetapan radio, baca radio dahulu.
-9ec4a416	K67 Pro: jika kata laluan pengaturcaraan ditetapkan dalam radio, taipkannya dalam tetingkap. Seperti dalam program asal, penulisan ditolak jika jalur frekuensi radio berbeza daripada jalur fail: dalam hal itu baca radio dahulu dan bekerja pada saluran yang dibaca.
-45fbe818	Kemas kini perisian tegar Baofeng
-a5ad10d1	, pemuat KDH): mod automatik dengan radio dihidupkan, atau mod manual dengan radio dihidupkan sambil menekan PTT. Perisian tegar mestilah yang sesuai untuk cip RF radio anda (BK4819, AT1846S…): versinya tidak boleh ditukar ganti. Pemuat yang sama digunakan untuk radio daripada keluarga yang sama (K5 Plus, UV-5RM Plus, UV-17R, UV-17R Plus, UV-21R, UV-21L, UV-21, BF-T60 / TR-988UV) dengan fail yang dibekalkan oleh pengeluar: model dikenali daripada nama fail dan mesti disahkan dengan menaipnya.
 f557a428	UV-25 Plus
-f8de2a82	dan radio program «BF-UVs Pro CPS» (
-21409ebc	UV-28 Pro, UV-29 Pro / SW-9, AR-152 Pro, UV-7B, UV-32
-fba63388	; fail
-fbab5094	, pemuat «Baofeng Bootloader Pro», platform H802). Baofeng menerbitkan perisian tegar hanya untuk UV-25 Plus: untuk radio lain anda memerlukan fail pengeluar dan model yang ditunjukkan oleh nama fail mesti ditaip untuk pengesahan.
-1888f5dc	(fail .kdh) dan
 627df068	Bajeton BJ-9000
-aeede3d5	(fail .Firmware) dengan pemuat masing-masing.
 685545a9	5RH Pro / K67 Pro
-ac1fc04d	«BF_5RH»): radio mesti berada dalam mod kemas kini; ia mengisytiharkan elektroniknya (V1 atau V2) dan, jika fail itu untuk yang satu lagi, kemas kini tidak bermula.
-dd3df312	Kemas kini perisian tegar Quansheng
-f5304994	UV-K5, UV-K5(8), UV-K6, UV-5R Plus
-2737fb07	daripada Quansheng): matikan radio, hidupkan semula sambil menekan PTT (lampu suluh menyala, skrin padam) dan mulakan kemas kini. Jika perisian tegar bukan untuk jenis pemuat radio itu, radio tidak disentuh.
-676fcd5f	Kemas kini perisian tegar Radtel dan TIDRADIO (4.3)
-8d9ce808	Radtel RT-470, RT-470L, RT-470X, RT-495, RT-630
-017e3931	daripada Radtel): pemuat «JJCC Bootloader Pro», seperti UV-25 Plus; dalam mod manual hidupkan radio sambil menekan kekunci sisi 2 dan 3. RT-470: perisian tegar 1.x hanya untuk papan lama, 2.x hanya untuk papan baharu (menu 55).
-b79598a3	TIDRADIO TD-H3, TD-H8, Radtel RT-730
-e4078847	): mulakan kemas kini dan hidupkan radio sambil menekan PTT. Pemuat tidak menyemak model: taip model yang ditunjukkan oleh fail.
-b71ef217	Kemas kini perisian tegar Retevis (4.4 dan 4.5)
-5f3045e7	daripada Retevis, pemuat 7.x seperti UV-K5 V3 dan UV-K1): radio dimatikan dan dihidupkan semula sambil menekan PTT; program menghantar perisian tegar hanya jika pemuat daripada keluarga yang sama (cth. 7.00).
-192623c1	daripada Retevis): radio dalam mod kemas kini seperti yang ditunjukkan oleh Retevis, kemudian «Mulakan kemas kini». Jika penghantaran terganggu, jangan hidupkan radio seperti biasa: ulangi kemas kini dengan segera.
-a79df1df	daripada Retevis, 4.5): radio dimatikan dan dihidupkan sambil menekan PTT dan P1 (penunjuk hijau); pilih kuasa radio (5 W atau 10 W, seperti dalam program Retevis) dan tekan «Mulakan kemas kini». Jika penghantaran terganggu, jangan hidupkan radio: ulangi kemas kini dengan segera.
-5abbf637	Kemas kini perisian tegar (Bajeton BJ-8300 dan BJ-7800)
-18c71f5b	BJ-7800 menggunakan program kemas kini yang sama dengan BJ-8300 (fail
-93f79e4b	, cth. BJ7800_CN_EN_V0.17_20251126.anc): ia dikemas kini dengan cara yang sama, dari tabnya atau dari galeri model. Model dikenali daripada nama fail.
-ba1633c1	Dalam tab Bajeton 8300 (dari galeri model) tekan «⬆ Kemas kini perisian tegar». Pilih fail
-c8eda081	dari PC atau muat turun dari Internet (juga pautan Google Drive atau Dropbox): ia boleh berada di dalam arkib
-6256ae35	, malah satu di dalam yang lain. Program menyemak format fail, platform, nama dan cap jari perisian tegar rasmi yang diketahui; perisian tegar yang dimuat turun disimpan dalam folder «firmware» di sebelah arkib.
-58d0b832	Sebelum menghantar perisian tegar, radio
 49bcaffa	dikenal pasti
-0b797285	dengan protokol pengaturcaraan Bajeton 8300 (dan, secara lalai, salinan salurannya disimpan); jika ia tidak bertindak balas seperti Bajeton 8300, kemas kini tidak bermula. Anda masih perlu mengesahkan bahawa radio itu ialah BJ-8300.
-6ae9726c	Mod pemulihan, untuk radio yang tidak dapat dihidupkan: radio tidak dapat dikenal pasti, jadi ia mesti disahkan dengan menaip BJ8300.
-9ea5d63a	Semasa kemas kini, jangan matikan radio dan jangan cabut kabel. Protokolnya ialah protokol program asal «BinTe ANC Bootloader» V1.1.
-478d1005	Klik dua kali,
 fae64524	Enter
-f3c16997	untuk mengedit sel; anda juga boleh terus menaip.
 caa03a5e	Esc
-ec36c12d	membatalkan perubahan.
-6ee94376	Frekuensi dalam MHz (145.600 atau 145,600). Anjakan ditulis sebagai -0.6, +1.6, +5: TX dikira. Ton ialah subton CTCSS (cth. 88.5) atau kod DCS (cth. D023N, D023I songsang); kosong = OFF.
-976a0d18	Pemilihan: klik,
-a00a9387	Shift
-d05c9fb9	+klik untuk satu julat,
 8644f384	Ctrl
-1f875584	+klik untuk menambah,
-40313bc1	salin, potong, tampal (juga antara dua radio dan dari arkib, dengan penyesuaian dilaporkan);
 0d23a392	Del
 fb741ab7	Ins
-76ed0c1c	memasukkan satu baris;
 7dafeffc	Alt
-03b305a2	membuat asal atau membuat semula perubahan terakhir;
-9cdddeef	menyimpan fail.
-0ee34f77	Bajeton: 15 zon dengan 64 saluran; pilih zon dari bar di atas jadual, «Semua» untuk melihat semuanya bersama, «Pindah ke zon» untuk memindahkan yang dipilih. Dengan fail BT-11_CPS v1.0.9 yang ditetapkan kepada «semua saluran» (⚙ Tetapan → Pembahagian saluran), 960 saluran berada dalam satu senarai, seperti dalam program asal.
-16817b03	Nama: maksimum 16 aksara pada K67 dan 12 pada Bajeton. Kuasa sederhana hanya pada Bajeton (pada K67 ia menjadi Tinggi).
-f0c8d97c	«✎ Edit pukal» mengubah kuasa, lebar jalur, imbasan, subton, anjakan atau pemancaran bagi saluran yang ditanda (atau dipilih) sekali gus: hanya item yang dipilih berubah, selebihnya bagi setiap saluran kekal seperti sedia ada (buat asal dengan
-e9f18966	«✎ Nama zon» (Radtel RT-950 Pro, RT-950, RT-920, RT-910, Bajeton BJ-9000 dan BJ-7700, HI-UV850 Pro; zon radio DMR RD-5R, DM-1801 dan DM-32UV) memberi setiap zon satu nama menggantikan «Zon 1», «Zon 2»…; juga dengan klik dua kali pada zon. Nama dibaca dan ditulis melalui kabel bersama saluran dan disimpan dalam fail .img.
 06e1cc67	Kenal pasti radio
-338f1a9c	Tab «🔎 Kenal pasti»: pilih port kabel (atau «USB» untuk RD-5R, DM-1801, DM-1701) dan tekan «Kenal pasti radio». Program mencuba protokol bacaan semua radio yang dikenalinya, membaca radio yang bertindak balas dan menunjukkan jenama, model, jenis, julat, perisian tegar atau pengecam, saluran dan, bagi radio DMR USB, ID DMR dan nama. Tiada data ditulis ke radio. Tanpa radio, carian penuh mengambil masa kira-kira 50 saat; radio yang pernah dikenali sebelum ini dicuba dahulu.
 4ade63e6	Pengenalpastian automatik
-325d1dfa	(«🔄 Dayakan pengenalpastian automatik», pilihan diingati): dalam mana-mana tab program sentiasa mendengar pada semua port kabel: ia mengenali radio walaupun anda menghidupkannya kemudian, dan beberapa radio pada kabel berbeza serentak, dan membuka tab masing-masing (jika tab sudah terbuka, «Radio sudah dikenal pasti!! Tab radio sudah terbuka» muncul). Kotak «Pengenalpastian Radio Sedang Berjalan» muncul hanya untuk kabel yang disambungkan kepada radio yang bertindak balas (tidak sekali-kali untuk kabel tanpa radio). Selepas pengecaman, port radio itu berhenti: untuk radio lain pada kabel yang sama tekan «🔎 Kenal pasti Radio» di kanan atas, di sebelah «? Panduan» (kelabu jika fungsi dilumpuhkan; dengan banyak tab terbuka ia mengecil menjadi kanta pembesar sahaja).
-50ca13ac	Jika beberapa model mempunyai protokol dan memori yang sama, pilih model anda daripada senarai sebelum membuka saluran.
-82e47852	DM-1701: dalam tetingkap «Baca dari radio» terdapat status pemacu USB, «Pasang pemacu USB…» (pakej pengeluar) atau WinUSB dengan Zadig.
-a3495df1	BTECH DMR-6X2 / PRO: dalam galeri, «🧭 Kemas kini berpandu…» menyemak fail perisian tegar rasmi dan memandu program BTECH langkah demi langkah.
-0f14a55c	Tukar, import dan eksport
-469975b0	Tab «🔁 Tukar»: pilih fail (K67 .xlc, Bajeton .dat v1.0.8 atau v1.0.9, imej .img mana-mana radio juga yang disimpan dengan CHIRP, CSV CHIRP, jadual Excel/CSV) atau tab yang terbuka, kemudian format sasaran: CSV CHIRP (universal), Excel, CSV, fail K67 .xlc, Bajeton .dat atau imej .img mana-mana radio yang serasi. Saluran disesuaikan dengan radio sasaran dan perubahan disenaraikan.
-787117bf	Untuk imej .img sesebuah radio anda memerlukan imej radio itu, iaitu salinan lengkap memorinya (dibaca melalui kabel dengan «Baca dari radio», juga daripada butang «📻 Baca radio yang disambungkan sekarang…» pada penukar, atau dibuka daripada fail .img yang disimpan dari sini atau dari CHIRP): ia mengandungi tetapan dan penentukuran, yang tidak boleh direka. Hanya saluran yang diubah.
-24965fd4	«📥 Import…» dalam tab radio memasukkan saluran daripada mana-mana fail ini, yang telah disesuaikan, ke kedudukan yang anda pilih.
-e9a3bc2c	«Eksport…» menyimpan saluran dalam Excel, CSV atau CSV CHIRP; «🔁 Untuk radio lain…» membuka penukar dengan saluran tab itu.
 f566b744	Arkib pengulang
-d09a7a1e	Senarai terkini pengulang radio Itali disediakan kepada semua orang, secara percuma, oleh
-dfc92537	(www.ik2ane.it): berkat usaha beliaulah arkib pengulang ini dapat diwujudkan.
-5ce920a9	«Import» membaca senarai IK2ANE dari Internet (alamat sudah ditetapkan, boleh diedit) atau daripada fail .xls/.xlsx/.csv, juga yang dieksport dari CHIRP atau dari program ini.
-9c4fd873	Anjakan dan ton yang ditulis secara tidak seragam ditafsirkan; baris yang diragui berwarna kuning dengan ⚠ dan amaran menerangkan apa yang telah diputuskan.
-8b7aba4f	Tapis mengikut jalur, jenis, status, rantau, wilayah, rangkaian atau teks, kemudian tanda pengulang yang anda minati (kotak di sebelah kiri, atau «☑ Pilih semua» / «☐ Nyahpilih semua»: «Pilih semua» menanda pengulang yang kelihatan dengan penapis, «Nyahpilih semua» menyahtanda kesemuanya, juga yang disembunyikan oleh penapis; bar di bahagian bawah menunjukkan bilangan yang ditanda tetapi tersembunyi; tanda kekal disimpan dalam arkib).
-d9de2e37	«🗑 Padam» membuang pengulang yang ditanda daripada arkib (atau, jika tiada yang ditanda, yang dipilih; kekunci Del memadam baris yang dipilih); «🗑 Padam semua» mengosongkan arkib, juga pengulang yang disembunyikan oleh penapis. Kedua-duanya meminta pengesahan dan boleh dibuat asal dengan ↶ (Ctrl+Z).
-c36e402b	«📻 Majukan ke radio» menulis pengulang yang ditanda (atau, jika tiada yang ditanda, yang dipilih) ke radio sasaran yang ditunjukkan di atas jadual: jika radio sudah dipilih, ia meminta anda mengesahkan, jika tidak anda boleh memilihnya daripada senarai semua radio yang serasi, dibahagikan mengikut jenama dan jenis, dengan setiap model disenaraikan satu per satu mengikut abjad.
-c6d292c0	Sebelum menulis, program menyemak bahawa pengulang serasi dengan radio yang dipilih: frekuensi dalam julat radio, tiada pengulang amatur pada peranti PMR446 / tanpa lesen atau GMRS, tiada pengulang digital sahaja (DMR, C4FM, D-Star, NXDN) pada radio analog sahaja (pada radio DMR, pengulang DMR sahaja menjadi saluran DMR). Jika ada yang tidak kena, amaran muncul: anda boleh membatalkan, memilih radio lain atau, jika sebahagian pengulang serasi, menghantar bahagian itu sahaja. Radio yang dijual sebagai PMR446 / tanpa lesen atau GMRS yang juga menerima frekuensi amatur (julat pemacu diambil daripada program pengeluar) mendapat amaran kuning dan bukannya sekatan: anda masih boleh menulis pengulang, sama ada dengan «Majukan ke radio» atau dari tab radio. Patuhi peraturan: di Itali, memancar pada frekuensi amatur memerlukan lesen dan peranti PMR446 yang diluluskan tidak boleh diubah suai.
-96949b1e	Saluran digital (DMR pada DM-32UV, digital tersulit pada radio PMR siri D): lajur «Mod»; subton hanya terpakai pada saluran analog dan saluran digital tidak disalin ke radio analog sahaja.
 9d362095	Arkib disimpan sendiri di:
 41cb87c4	Excel (.xlsx)
 6e8a5ae2	Excel 97-2003 (.xls)
@@ -1307,7 +1207,6 @@ d41fb720	Skrin utama
 a2fee67e	Semua model radio: saluran, pengulang dan perisian tegar
 bca837b3	Kenali radio yang disambungkan: jenama, model, jenis, perisian tegar dan maklumat lain
 52bcaf6a	Tukar saluran mana-mana radio atau fail ke format mana-mana radio lain
-6f8a340e	Panduan ringkas dan pintasan (F1)
 d64e2776	Tutup program
 365bce91	Menghentikan carian ini (ia bermula semula sendiri pada sambungan seterusnya; untuk berhenti menggunakannya: tab Kenal pasti)
 33bfcebe	🏠 Utama
@@ -1315,7 +1214,6 @@ dff32150	📻 Model
 db6f7e33	🔁 Tukar
 4349aea2	ℹ Maklumat
 51197016	Kenal pasti Radio
-8b76160e	? Panduan
 313ba495	Keluar
 31a78887	Pengenalpastian Radio Sedang Berjalan. Sila tunggu.
 89522b8f	keadaan {0}: arahan tidak dijangka {1}
@@ -7325,3 +7223,72 @@ bcf73941	Radio profesional kenderaan: diprogram dengan kabel pengaturcaraan Kenw
 13e08eab	TK690Radio / TK790Radio / TK890Radio
 149545bb	Kenwood TM-D700A / TM-D700E
 56c1f9f5	ABCDEFGHIJKLMNOPQRSTUVWXYZ 1234567890()/\*@-+,.#_
+3d0e40e9	pengulang
+490e53cd	pengulang
+0414e6df	saluran
+0814ed2b	saluran
+36d2d905	semua
+2b1a4e7b	percubaan
+311a57ed	percubaan
+6fb760b9	Jalur
+78a45683	Bantuan
+1e66d7d2	? Bantuan
+eb8bc588	Panduan ringkas, pintasan papan kekunci dan manual pengguna (F1)
+d9e325de	Manual pengguna (PDF)
+88cacb38	Panduan lengkap dengan tangkapan skrin dan contoh, dalam bahasa Inggeris. Dimuat turun dari Internet.
+de38a445	⬇ Muat turun manual pengguna
+4d9617d9	Dalam 5 langkah
+4c3ee2e2	Sambungkan kabel pengaturcaraan dan hidupkan radio.
+3d893971	Buka «📻 Model», cari radio anda dan buka tabnya.
+a19df441	Tekan «📻 Baca dari radio», kemudian terus simpan satu salinan dalam fail.
+4968df79	Sunting saluran: klik dua kali pada sel.
+cb2a668e	Tekan «📻 Tulis ke radio» dan biarkan kedua-dua kotak «Keselamatan» bertanda.
+e8660bb8	Tab-tab
+442800de	Pengulang anda, untuk ditapis dan dihantar ke radio
+e080420e	Versi, kemas kini, hubungan dan lesen
+c71e3e3f	Frekuensi dalam MHz: 145.600 atau 145,600.
+ca0aff09	Anjakan: -0.6, +1.6, +5. Frekuensi pemancaran dikira secara automatik.
+71e44087	Nada: 88.5 untuk CTCSS, D023N untuk DCS. Sel kosong: tiada nada.
+94a2def5	Dengar sahaja: taip OFF dalam lajur TX, jika radio membenarkannya.
+e3eff79a	Tandakan saluran untuk menyuntingnya secara pukal, memajukannya ke radio lain atau memasukkannya ke dalam arkib.
+856474c6	Salin dan tampal juga berfungsi antara radio yang berlainan.
+515d6332	Sebelum menulis, program menyimpan satu salinan radio. Selepas itu ia membaca semula dan menyemak.
+cb9c84d6	Semasa bar bergerak, jangan matikan radio dan jangan cabut kabel.
+5911994f	Firmware: gunakan hanya fail yang tepat untuk radio anda dan ikut arahan dalam tetingkap.
+54c2d495	Patuhi peraturan negara anda tentang penggunaan frekuensi.
+4a8db62e	Jika ada masalah
+821957f3	Port kabel tidak muncul: tukar soket USB, pasang pemacu kabel dan tekan «Muat semula».
+1a721a28	Radio tidak menjawab: tolak palam sehingga habis, tetapkan kelantangan separuh dan semak model.
+c67836d4	Untuk kembali seperti asal: buka satu salinan dari folder «copie_radio» dan tulis ke radio.
+8d59fc25	Untuk meminta bantuan: tab «ℹ Maklumat», «✉ Tulis kepada pengarang».
+cac55829	Pintasan papan kekunci
+ddee3b98	Membuka tetingkap ini
+2ee988b5	Menyunting sel
+e0432528	Membatalkan suntingan sel
+afc0833b	Menyimpan fail
+a494d0cd	Membuat asal atau mengulang perubahan terakhir
+1067f1db	Salin, potong, tampal
+df78fe0e	Memilih semua saluran
+ca59513a	Mengosongkan saluran / menyisipkan baris
+648ba8fb	Mengalihkan saluran yang dipilih
+f4afd17a	Memuat turun manual pengguna…
+400231e2	📘 Manual pengguna telah dimuat turun
+2e85a67a	Manual telah disimpan di
+ca449d23	Buka manual
+b1e7f4cd	Fail tidak dapat dibuka: buka dari folder tempat anda menyimpannya.
+fe6f0f5b	manual pengguna belum tersedia pada pelayan: cuba lagi kemudian
+480c9c5f	pelayan mengembalikan halaman web dan bukannya manual PDF
+7545753b	Simpan manual pengguna
+e354c8a0	Dokumen PDF (*.pdf)|*.pdf
+43f84418	1 saluran ditulis ke {0}
+58e4e368	{0} saluran ditulis ke {1}
+eef2ac3d	Manuale_IU0VYT_Flash_IT.pdf
+45d0fd64	User_Manual_IU0VYT_Flash_EN.pdf
+9efd8e4f	Anda memilih: {0}
+32cb3bae	Adakah anda pasti ini betul-betul model radio yang hendak ditulis? Dengan model yang salah, radio tidak bertindak balas atau saluran yang ditulis tidak dapat dibaca.
+3e9b6088	Hantar hanya {0} yang boleh digunakan
+15c8fcf3	Hantar hanya {0} yang serasi
+5c032b64	Hantar hanya {0} yang boleh digunakan
+f4816e8f	Hantar hanya {0} yang serasi
+4b90d645	{0} saluran {1} akan dimajukan menggantikan semua saluran radio (yang sedia ada akan dipadam), disesuaikan dengan radio.
+c15c7f65	{0} saluran {1} akan dimajukan ke kedudukan kosong radio (saluran sedia ada kekal), disesuaikan dengan radio.

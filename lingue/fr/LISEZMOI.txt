@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANAUX, RELAIS ET FIRMWARE DES RADIOS ÉMETTEURS-RÉCEPTEURS
 =========================================================================
-Version 4.79.0 - un seul fichier exécutable, aucune installation, interface en 13
+Version 4.80.0 - un seul fichier exécutable, aucune installation, interface en 13
 langues.
 Auteur : Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Site web : https://iu0vyt.github.io/IU0VYT/
@@ -10,6 +10,24 @@ AUCUNE GARANTIE) : voir LICENSE.txt et AUTEURS_ET_LICENCES.txt.
 Ceci est la traduction française de LEGGIMI.txt (l'original italien est le texte de
 référence). Les nouveautés des versions précédentes se trouvent dans le CHANGELOG.txt
 italien du dossier principal (CHANGELOG.txt ici contient l'entrée 4.13 traduite).
+Nouveautés de la 4.80.0 :
+- Fenêtre «Aide» : le bouton «? Guide» s'appelle désormais «? Aide» (touche
+  F1). Le guide est plus court et plus schématique : premiers pas, onglets,
+  canaux, sécurité, problèmes courants et raccourcis clavier
+- Manuel d'utilisation en PDF : il se télécharge depuis la fenêtre «Aide»,
+  depuis le site et depuis les README : en italien avec l'interface en
+  italien, en anglais avec les autres langues. C'est toujours celui de la
+  dernière version stable publiée, joint à la release
+- Textes restés en italien dans les autres langues : désormais traduits dans
+  «Identifier», dans les filtres de l'archive, dans «Convertir», dans le
+  transfert des canaux, dans l'importation et dans le contrôle de
+  compatibilité des relais ; en anglais le filtre «Bandes» de l'archive
+  n'est plus «Bandwidth»
+- Radtel RT-950 Pro : dans la fenêtre du firmware, la confirmation nomme la
+  radio de l'onglet ouvert (auparavant «Bajeton BJ-9000»)
+- Auteurs et licences : ajout des crédits de 58 fichiers de pilotes de CHIRP
+  utilisés par les radios ajoutées de la 4.50 à la 4.79
+- Galerie : 835 modèles de 64 marques (785 avec canaux, 703 avec réglages).
 Nouveautés de la 4.79.0 :
 - Kenwood TK-7160, TK-8160 et TK-7162 : nouvelles fiches pour les mobiles
   professionnels (canaux, avec le pilote de CHIRP) : 128 positions réparties
@@ -2035,7 +2053,7 @@ IDENTIFICATION AUTOMATIQUE (4.0 - 4.7)
   enregistrées le programme demande avant de les remplacer.
 - Depuis la 4.2, après la reconnaissance la recherche S'ARRÊTE (la fonction reste
   active) : pour rechercher une autre radio sur le même câble appuyez sur le bouton
-  jaune « 🔎 Identifier la radio » en haut à droite, à côté de « ? Guide » (depuis la
+  jaune « 🔎 Identifier la radio » en haut à droite, à côté de « ? Aide » (depuis la
   4.4 ; il est gris et ne peut pas être pressé si l'identification automatique est
   désactivée ; avec beaucoup d'onglets ouverts il se réduit à la seule loupe). Un
   câble branché au PC ensuite (même le même, débranché et rebranché) est recherché

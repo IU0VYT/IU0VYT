@@ -173,8 +173,6 @@ eba6c88c	Gewähltes Funkgerät: {0}. In das Funkgerät wurde nichts geschrieben.
 5f4dff94	Sie haben ein Gerät gewählt, das mit den Daten, die Sie an das Funkgerät senden möchten, nicht kompatibel ist.
 8d0fd419	{0} trotzdem schreiben
 453ecaec	Die {0} {1} trotzdem schreiben
-7d0412d7	Nur den {0} {1} senden
-3c89658f	Nur die {0} {1} senden
 3144f27f	Funkgerät verkauft als
 e06ec7fe	GMRS
 1e871468	Funkgerät nicht kompatibel mit den zu sendenden Daten
@@ -240,8 +238,6 @@ a08cda3c	Bereits im Programm geöffnete Funkgeräte sind mit ● markiert. Wurde
 4c4d6311	Verwaltung: {0}
 f8e483e0	Kein Modell gefunden.
 142cdb12	Zielfunkgerät bestätigen
-52ce35f6	Sie haben gewählt: {0} Sind Sie sicher, dass dies genau das Modell des zu beschreibenden Funkgeräts ist?
-3718c6f9	Mit einem falschen Modell antwortet das Funkgerät nicht oder die geschriebenen Kanäle sind nicht lesbar.
 76b0174b	Ist das Funkgerät bereits mit dem Programmierkabel verbunden und eingeschaltet?
 e1ea85c4	Ja: richtiges Modell und Funkgerät verbunden
 17e83671	Kanäle des Funkgeräts nach der Weitergabe: Wenn Sie eine Kopie behalten möchten, speichern Sie sie in einer Datei.
@@ -309,13 +305,7 @@ ac216d00	USB-Kabel
 a23d1be4	des Funkgeräts an den PC an
 3f381150	Programmierkabel an PC und Funkgerät anschließen
 1f181050	und lassen Sie die Lautstärke auf halber Stellung
-b6f1c98b	Weitergegeben werden
 a6f44251	{0} Kanäle
-57b1984a	von {0} {1}, an das Funkgerät angepasst.
-8f62e833	anstelle aller Kanäle
-32207280	des Funkgeräts (die vorhandenen werden gelöscht)
-a53c008e	freie Positionen
-899d9feb	des Funkgeräts (die vorhandenen Kanäle bleiben)
 54965c73	Geschrieben werden
 57fb7029	: Die Kanäle im Funkgerät werden durch die der Tabelle ersetzt.
 7acecc63	Die gelesenen Kanäle erscheinen in der Tabelle: Dann können Sie sie bearbeiten und in einer Datei speichern.
@@ -358,9 +348,6 @@ eec861ba	WinUSB-Treiber mit Zadig
 f1f6b231	1) das am PC angeschlossene Funkgerät einschalten; 2) in Zadig: Options → List All Devices; 3) das Gerät mit der USB-ID 0483 DF11 wählen (oft «STM32 BOOTLOADER» oder «DM-1701»);
 e464810d	4) Treiber «WinUSB», dann «Install Driver» (oder «Replace Driver»). Achtung: Danach sieht das Herstellerprogramm das Funkgerät nicht mehr, bis Sie dessen Treiber neu installieren.
 7a9a1458	Weitergabe abgeschlossen:
-f1b44046	{0} in {1}
-1a7b8652	1 Kanal geschrieben
-cc188609	Kanäle geschrieben
 a3a4c4b4	({0} nicht weitergegeben: siehe Hinweise)
 c07046e7	⚠ Die Kontroll-Lesung ist fehlgeschlagen (das Funkgerät war nach dem Schreiben nicht bereit): siehe Hinweise.
 c77b7641	Die Prüfung hat Unterschiede gefunden
@@ -436,108 +423,21 @@ c7011ac3	ausgewählt ({0})
 f6b14b8c	Die von Hand geänderten Namen werden ersetzt (Rückgängig mit Strg+Z).
 86283f58	Neu erzeugen
 ad1e5c13	{0} Relais umbenannt.
-6ca4d928	Kurzanleitung
-a0cd474c	Mit dem
-98d05a96	Programmierkabel
-2e120797	können Sie die Kanäle aus dem Funkgerät lesen («📻 Aus Funkgerät lesen»), bearbeiten und schreiben («📻 In Funkgerät schreiben»). Sie können auch mit den
-9e8ad317	des Originalprogramms arbeiten (K67 Pro:
-6b9ad4e2	; Bajeton 8300:
-10d03253	): öffnen, bearbeiten und speichern. Bevor eine Datei überschrieben wird, wird eine Kopie aufbewahrt
 d430a0f7	Funkgerätemodelle
-b0ebf5cb	Beim Start erscheint der Bildschirm «🏠 Home». Die Registerkarten der Funkgeräte (auch Baofeng K67 Pro und Bajeton 8300) öffnen sich aus der Modellgalerie und schließen sich mit ×.
-41969058	Die Registerkarte «📻 Modelle» listet die Funkgeräte aller Marken auf (Baofeng, Bajeton, Quansheng, Retevis, Radtel, Radioddity, TIDRADIO und weitere; Marke im Menü «Alle Marken» wählen), aufgeteilt in «KOMPATIBLE MODELLE» und «NICHT KOMPATIBLE MODELLE» (mit Anzahl der Modelle) und in jedem Teil nach Typ (Amateurfunk, DMR, GMRS / FRS, PMR446 und anmeldefrei, Für Kinder); innerhalb jedes Typs sind die Modelle nach Marke gruppiert (zuerst Baofeng und Bajeton, dann die anderen), alphabetisch. Jedes Modell hat eine eigene Karte, auch wenn es wie ein anderes behandelt wird (z. B. UV-5RA wie UV-5R; die in der CHIRP-Tabelle genannten gleichwertigen Modelle sagen es auf der Karte). Modell suchen und nach Marke, Typ und Funktionen filtern. Auf das Funkgerät klicken, um seine Kanal-Registerkarte zu öffnen, die Firmware zu aktualisieren oder Programme und Handbücher des Herstellers herunterzuladen.
-f1fe51ce	Die mit den Treibern von
 9007593f	CHIRP
-6684be5b	(über 70 Modelle) verwalteten Funkgeräte werden per Kabel gelesen und geschrieben und in Dateien gespeichert
-3ea71bcb	, die sich auch mit CHIRP öffnen lassen; auch mit CHIRP gespeicherte .img-Dateien lassen sich öffnen. Die Einstellungen des Funkgeräts bleiben wie gelesen: Kanäle und Relais werden bearbeitet.
-35ec8099	Gibt es ein Funkgerät in mehreren Versionen (z. B. UV-5RX3), die richtige wählen: sonst antwortet das Funkgerät nicht und wird nicht verändert.
-c9e33f93	Nur-Empfangs-Kanäle: in der Spalte TX OFF eintragen (wenn das Funkgerät es erlaubt). Kanäle werden zwischen geöffneten Funkgeräten mit Kopieren und Einfügen (Strg+C, Strg+V) übertragen.
-b8c95a99	Jeder Kanal hat links ein Kästchen zum Anhaken; das Kästchen im Spaltenkopf hakt die sichtbaren Kanäle an, «☑ Alle auswählen» und «☐ Auswahl aufheben» gelten für alle Kanäle des Funkgeräts (auch in den anderen Zonen). Die Aktionen für die gewählten Kanäle («An ein anderes Funkgerät weitergeben», «→ Archiv») verwenden die angehakten Kanäle oder, wenn keine angehakt sind, die per Klick ausgewählten.
-cec99a61	«📻 An ein anderes Funkgerät weitergeben» schreibt die gewählten Kanäle in ein anderes per Kabel angeschlossenes Funkgerät: Marke und Modell aus den Auswahlmenüs wählen und ob sie in die freien Positionen oder anstelle aller Kanäle kommen, Modell und Verbindung bestätigen; das Programm prüft die Kompatibilität (Frequenzbereiche, PMR446- / GMRS-Geräte, digitale Kanäle), liest das Funkgerät und speichert eine Sicherungskopie, passt die Kanäle an (Namen, Töne, Leistungen…), schreibt sie und liest das Funkgerät zur Kontrolle erneut. Die Einstellungen des Funkgeräts bleiben wie gelesen; geht vor dem Schreiben etwas schief, wird nichts geschrieben.
-c22b6bc3	Funkgerät per Kabel
-051c2f61	COM-Anschluss des Kabels wählen (erscheint er nicht, Kabel anschließen, Treiber installieren und «Aktualisieren» drücken). Funkgerät vor dem Start einschalten.
-aeb54d4b	Vor dem Schreiben liest das Programm standardmäßig das Funkgerät und speichert eine Sicherungskopie; nach dem Schreiben liest es das Funkgerät erneut und prüft die Kanäle. Die Kopien liegen im Ordner «copie_radio» neben dem Archiv.
-9857fabc	Mit den Kanälen werden auch die allgemeinen Einstellungen der geöffneten Datei geschrieben: um die des Funkgeräts zu behalten, zuerst das Funkgerät lesen.
-9ec4a416	K67 Pro: Ist im Funkgerät ein Programmierpasswort eingestellt, im Fenster eingeben. Wie im Originalprogramm wird das Schreiben abgelehnt, wenn das Frequenzband des Funkgeräts von dem der Datei abweicht: dann zuerst das Funkgerät lesen und mit den gelesenen Kanälen arbeiten.
-45fbe818	Baofeng-Firmware-Aktualisierung
-a5ad10d1	, KDH-Lader): Automatikmodus mit eingeschaltetem Funkgerät oder manuell mit gedrückt gehaltener PTT beim Einschalten. Die Firmware muss zum Funkchip Ihres Funkgeräts passen (BK4819, AT1846S…): Die Versionen sind nicht austauschbar. Derselbe Lader wird für die Funkgeräte derselben Familie verwendet (K5 Plus, UV-5RM Plus, UV-17R, UV-17R Plus, UV-21R, UV-21L, UV-21, BF-T60 / TR-988UV) mit den Dateien des Herstellers: Das Modell wird am Dateinamen erkannt und muss durch Eintippen bestätigt werden.
 f557a428	UV-25 Plus
-f8de2a82	und Funkgeräte des Programms «BF-UVs Pro CPS» (
-21409ebc	UV-28 Pro, UV-29 Pro / SW-9, AR-152 Pro, UV-7B, UV-32
-fba63388	; Datei
-fbab5094	, Lader «Baofeng Bootloader Pro», Plattform H802). Baofeng veröffentlicht die Firmware nur für die UV-25 Plus: Für die anderen Funkgeräte braucht man die Dateien des Herstellers, und das im Dateinamen genannte Modell muss zur Bestätigung eingetippt werden.
-1888f5dc	(.kdh-Datei) und
 627df068	Bajeton BJ-9000
-aeede3d5	(.Firmware-Datei) mit ihren Ladern.
 685545a9	5RH Pro / K67 Pro
-ac1fc04d	«BF_5RH»): Das Funkgerät muss im Aktualisierungsmodus sein; es meldet seine Elektronik (V1 oder V2), und ist die Datei für die andere, startet die Aktualisierung nicht.
-dd3df312	Quansheng-Firmware-Aktualisierung
-f5304994	UV-K5, UV-K5(8), UV-K6, UV-5R Plus
-2737fb07	von Quansheng): Funkgerät ausschalten, mit gedrückter PTT wieder einschalten (Taschenlampe an, Display aus) und die Aktualisierung starten. Passt die Firmware nicht zum Ladertyp des Funkgeräts, wird das Funkgerät nicht verändert.
-676fcd5f	Radtel- und TIDRADIO-Firmware-Aktualisierung (4.3)
-8d9ce808	Radtel RT-470, RT-470L, RT-470X, RT-495, RT-630
-017e3931	von Radtel): Lader «JJCC Bootloader Pro», wie bei der UV-25 Plus; manuell das Funkgerät mit gedrückten Seitentasten 2 und 3 einschalten. RT-470: Firmware 1.x nur für die alte Platine, 2.x nur für die neue (Menü 55).
-b79598a3	TIDRADIO TD-H3, TD-H8, Radtel RT-730
-e4078847	): Aktualisierung starten und Funkgerät mit gedrückter PTT einschalten. Der Lader prüft das Modell nicht: das von der Datei angegebene eintippen.
-b71ef217	Retevis-Firmware-Aktualisierung (4.4 und 4.5)
-5f3045e7	von Retevis, Lader 7.x wie UV-K5 V3 und UV-K1): Funkgerät aus- und mit gedrückter PTT wieder einschalten; das Programm sendet die Firmware nur, wenn der Lader zur selben Familie gehört (z. B. 7.00).
-192623c1	von Retevis): Funkgerät im Aktualisierungsmodus wie von Retevis angegeben, dann «Aktualisierung starten». Bricht die Übertragung ab, das Funkgerät nicht normal einschalten: die Aktualisierung sofort wiederholen.
-a79df1df	von Retevis, 4.5): Funkgerät aus und mit gedrückten PTT und P1 einschalten (grüne Anzeige); Leistung des Funkgeräts wählen (5 W oder 10 W, wie im Retevis-Programm) und «Aktualisierung starten» drücken. Bricht die Übertragung ab, das Funkgerät nicht einschalten: die Aktualisierung sofort wiederholen.
-5abbf637	Firmware-Aktualisierung (Bajeton BJ-8300 und BJ-7800)
-18c71f5b	Die BJ-7800 verwendet dasselbe Aktualisierungsprogramm wie die BJ-8300 (Datei
-93f79e4b	, z. B. BJ7800_CN_EN_V0.17_20251126.anc): Sie wird genauso aktualisiert, über ihre Registerkarte oder die Modellgalerie. Das Modell wird am Dateinamen erkannt.
-ba1633c1	In der Registerkarte Bajeton 8300 (aus der Modellgalerie) «⬆ Firmware aktualisieren» drücken. Die Datei
-c8eda081	vom PC wählen oder aus dem Internet herunterladen (auch Google-Drive- oder Dropbox-Links): sie kann in Archiven liegen
-6256ae35	, auch ineinander verschachtelt. Das Programm prüft Dateiformat, Plattform, Namen und Prüfsumme der bekannten offiziellen Firmwares; heruntergeladene Firmwares werden im Ordner «firmware» neben dem Archiv aufbewahrt.
-58d0b832	Vor dem Senden der Firmware wird das Funkgerät
 49bcaffa	identifiziert
-0b797285	mit dem Programmierprotokoll der Bajeton 8300 (und standardmäßig wird eine Kopie seiner Kanäle gespeichert); antwortet es nicht wie eine Bajeton 8300, startet die Aktualisierung nicht. Sie müssen trotzdem bestätigen, dass das Funkgerät eine BJ-8300 ist.
-6ae9726c	Wiederherstellungsmodus für ein Funkgerät, das nicht startet: Das Funkgerät kann nicht identifiziert werden und muss daher durch Eintippen von BJ8300 bestätigt werden.
-9ea5d63a	Während der Aktualisierung das Funkgerät nicht ausschalten und das Kabel nicht trennen. Das Protokoll ist das des Originalprogramms «BinTe ANC Bootloader» V1.1.
-478d1005	Doppelklick,
 fae64524	Enter
-f3c16997	zum Bearbeiten einer Zelle; man kann auch direkt lostippen.
 caa03a5e	Esc
-ec36c12d	bricht die Änderung ab.
-6ee94376	Frequenzen in MHz (145.600 oder 145,600). Die Ablage wird als -0.6, +1.6, +5 geschrieben: TX wird berechnet. Töne sind CTCSS-Subtöne (z. B. 88.5) oder DCS-Codes (z. B. D023N, D023I invertiert); leer = OFF.
-976a0d18	Auswahl: Klick,
-a00a9387	Umschalt
-d05c9fb9	+Klick für einen Bereich,
 8644f384	Strg
-1f875584	+Klick zum Hinzufügen,
-40313bc1	Kopieren, Ausschneiden, Einfügen (auch zwischen den beiden Funkgeräten und aus dem Archiv, mit Hinweis auf die Anpassungen);
 0d23a392	Entf
 fb741ab7	Einfg
-76ed0c1c	fügt eine Zeile ein;
 7dafeffc	Alt
-03b305a2	macht die letzte Änderung rückgängig oder wiederholt sie;
-9cdddeef	speichert die Datei.
-0ee34f77	Bajeton: 15 Zonen zu 64 Kanälen; die Zone in der Leiste über der Tabelle wählen, «Alle», um sie zusammen zu sehen, «In Zone verschieben», um die ausgewählten zu verschieben. Mit Dateien von BT-11_CPS v1.0.9 mit der Einstellung «alle Kanäle» (⚙ Einstellungen → Kanalaufteilung) stehen die 960 Kanäle in einer einzigen Liste, wie im Originalprogramm.
-16817b03	Namen: höchstens 16 Zeichen beim K67 und 12 bei der Bajeton. Mittlere Leistung nur bei der Bajeton (beim K67 wird sie zu Hoch).
-f0c8d97c	«✎ Sammelbearbeitung» ändert Leistung, Bandbreite, Suchlauf, Subtöne, Ablage oder Senden der angehakten (oder ausgewählten) Kanäle gemeinsam: Nur die gewählten Punkte ändern sich, der Rest jedes Kanals bleibt, wie er ist (rückgängig mit
-e9f18966	«✎ Zonennamen» (Radtel RT-950 Pro, RT-950, RT-920, RT-910, Bajeton BJ-9000 und BJ-7700, HI-UV850 Pro; Zonen der DMR-Funkgeräte RD-5R, DM-1801 und DM-32UV) gibt jeder Zone einen Namen statt «Zone 1», «Zone 2»…; auch per Doppelklick auf die Zone. Die Namen werden mit den Kanälen per Kabel gelesen und geschrieben und in der .img-Datei gespeichert.
 06e1cc67	Funkgerät identifizieren
-338f1a9c	Registerkarte «🔎 Identifizieren»: den Anschluss des Kabels wählen (oder «USB» für RD-5R, DM-1801, DM-1701) und «Funkgerät identifizieren» drücken. Das Programm probiert die Leseprotokolle aller bekannten Funkgeräte, liest das antwortende und zeigt Marke, Modell, Typ, Bereiche, Firmware oder Kennung, Kanäle und bei USB-DMR-Funkgeräten DMR-ID und Namen. Es werden keine Daten in das Funkgerät geschrieben. Ohne Funkgerät dauert die vollständige Suche etwa 50 Sekunden; früher erkannte Funkgeräte werden zuerst probiert.
 4ade63e6	Automatische Identifizierung
-325d1dfa	(«🔄 Automatische Identifizierung aktivieren», Wahl wird gespeichert): In jeder Registerkarte hört das Programm ständig alle Kabelanschlüsse ab: Es erkennt das Funkgerät auch, wenn man es später einschaltet, und mehrere Funkgeräte an verschiedenen Kabeln gleichzeitig, und öffnet ihre Registerkarten (ist eine bereits offen, erscheint «Funkgerät bereits identifiziert!! Registerkarte bereits geöffnet»). Das Feld «Identifizierung des Funkgeräts läuft» erscheint nur für das Kabel, an dem ein antwortendes Funkgerät hängt (nie für ein Kabel ohne Funkgerät). Nach der Erkennung pausiert der Anschluss dieses Funkgeräts: Für ein anderes Funkgerät am selben Kabel oben rechts «🔎 Funkgerät identifizieren» neben «? Hilfe» drücken (grau, wenn die Funktion deaktiviert ist; bei vielen offenen Registerkarten schrumpft es auf die Lupe).
-50ca13ac	Haben mehrere Modelle dasselbe Protokoll und denselben Speicher, vor dem Öffnen der Kanäle das eigene aus der Liste wählen.
-82e47852	DM-1701: Im Fenster «Vom Funkgerät lesen» der Status des USB-Treibers, «USB-Treiber installieren…» (Paket des Herstellers) oder WinUSB mit Zadig.
-a3495df1	BTECH DMR-6X2 / PRO: In der Galerie prüft «🧭 Geführte Aktualisierung…» die offiziellen Firmware-Dateien und führt Schritt für Schritt durch das BTECH-Programm.
-0f14a55c	Konvertieren, importieren und exportieren
-469975b0	Registerkarte «🔁 Konvertieren»: eine Datei (K67 .xlc, Bajeton .dat v1.0.8 oder v1.0.9, .img-Abbilder beliebiger Funkgeräte, auch mit CHIRP gespeichert, CHIRP-CSV, Excel-/CSV-Tabellen) oder eine offene Registerkarte wählen, dann das Zielformat: CHIRP-CSV (universell), Excel, CSV, die .xlc-Datei des K67, die .dat der Bajeton oder das .img-Abbild eines beliebigen kompatiblen Funkgeräts. Die Kanäle werden an das Zielgerät angepasst und die Änderungen aufgelistet.
-787117bf	Für das .img-Abbild eines Funkgeräts braucht man ein Abbild genau dieses Funkgeräts, also die vollständige Kopie seines Speichers (per Kabel mit «Vom Funkgerät lesen» gelesen, auch über die Schaltfläche «📻 Angeschlossenes Funkgerät jetzt lesen…» des Konverters, oder aus einer hier oder mit CHIRP gespeicherten .img-Datei geöffnet): Es enthält Einstellungen und Kalibrierung, die man nicht erfinden kann. Nur die Kanäle werden geändert.
-24965fd4	«📥 Importieren…» in der Registerkarte eines Funkgeräts fügt die Kanäle einer dieser Dateien angepasst an den gewählten Positionen ein.
-e9a3bc2c	«Exportieren…» speichert die Kanäle als Excel, CSV oder CHIRP-CSV; «🔁 Für ein anderes Funkgerät…» öffnet den Konverter mit den Kanälen der Registerkarte.
 f566b744	Relais-Archiv
-d09a7a1e	Die aktuelle Liste der italienischen Relais wird allen kostenlos zur Verfügung gestellt von
-dfc92537	(www.ik2ane.it): Seiner Arbeit ist es zu verdanken, dass das Relais-Archiv möglich ist.
-5ce920a9	«Importieren» liest die IK2ANE-Liste aus dem Internet (Adresse bereits eingestellt, änderbar) oder aus .xls-/.xlsx-/.csv-Dateien, auch aus CHIRP oder diesem Programm exportiert.
-9c4fd873	Unregelmäßig geschriebene Ablagen und Töne werden interpretiert; zweifelhafte Zeilen sind gelb mit ⚠, und der Hinweis erklärt, was entschieden wurde.
-8b7aba4f	Nach Band, Typ, Status, Region, Provinz, Netz oder Text filtern, dann die gewünschten Relais anhaken (Kästchen links oder «☑ Alle auswählen» / «☐ Auswahl aufheben»: «Alle auswählen» hakt die mit den Filtern sichtbaren Relais an, «Auswahl aufheben» entfernt alle Haken, auch bei durch Filter ausgeblendeten; die Leiste unten zeigt, wie viele angehakte ausgeblendet sind; die Haken bleiben im Archiv gespeichert).
-d9de2e37	«🗑 Löschen» entfernt die angehakten Relais aus dem Archiv (oder, wenn keine angehakt sind, die ausgewählten; die Entf-Taste löscht die ausgewählten Zeilen); «🗑 Alle löschen» leert das Archiv, auch von den durch Filter ausgeblendeten Relais. Beide fragen nach Bestätigung und lassen sich mit ↶ (Strg+Z) rückgängig machen.
-c36e402b	«📻 An das Funkgerät weitergeben» schreibt die angehakten Relais (oder, wenn keine angehakt sind, die ausgewählten) in das über der Tabelle angegebene Zielgerät: Ist bereits ein Funkgerät gewählt, wird um Bestätigung gebeten, sonst kann man es aus der Liste aller kompatiblen Funkgeräte wählen, nach Marke und Typ gegliedert, jedes Modell einzeln in alphabetischer Reihenfolge.
-c6d292c0	Vor dem Schreiben wird geprüft, ob die Relais mit dem gewählten Funkgerät kompatibel sind: Frequenzen innerhalb der Bereiche des Funkgeräts, kein Amateurfunkrelais auf einem PMR446- / Jedermannfunk- oder GMRS-Gerät, kein rein digitales Relais (DMR, C4FM, D-Star, NXDN) auf einem rein analogen Funkgerät (bei DMR-Funkgeräten werden reine DMR-Relais zu DMR-Kanälen). Stimmt etwas nicht, erscheint ein Hinweis: Man kann abbrechen, ein anderes Funkgerät wählen oder, wenn ein Teil der Relais kompatibel ist, nur diesen senden. Als PMR446 / Jedermannfunk oder GMRS verkaufte Funkgeräte, die auch Amateurfunkfrequenzen annehmen (Treiberbereiche aus dem Herstellerprogramm), erhalten statt einer Sperre einen gelben Hinweis: Die Relais lassen sich trotzdem schreiben, sowohl mit «An das Funkgerät weitergeben» als auch aus der Registerkarte des Funkgeräts. Halten Sie die Vorschriften ein: In Italien erfordert das Senden auf Amateurfunkfrequenzen eine Lizenz, und ein zugelassenes PMR446-Gerät darf nicht verändert werden.
-96949b1e	Digitale Kanäle (DMR bei der DM-32UV, verschlüsselt digital bei den PMR-Geräten der D-Serie): Spalte «Modus»; Subtöne gelten nur für analoge Kanäle, und digitale Kanäle werden nicht auf rein analoge Funkgeräte kopiert.
 9d362095	Das Archiv speichert sich selbst in:
 41cb87c4	Excel (.xlsx)
 6e8a5ae2	Excel 97-2003 (.xls)
@@ -1307,7 +1207,6 @@ d41fb720	Startbildschirm
 a2fee67e	Alle Funkgerätemodelle: Kanäle, Relais und Firmware
 bca837b3	Angeschlossenes Funkgerät erkennen: Marke, Modell, Typ, Firmware und weitere Informationen
 52bcaf6a	Kanäle beliebiger Funkgeräte oder Dateien in das Format eines beliebigen anderen Funkgeräts konvertieren
-6f8a340e	Kurzanleitung und Tastenkürzel (F1)
 d64e2776	Programm beenden
 365bce91	Beendet diese Suche (sie startet beim nächsten Anschluss von selbst; um sie nicht mehr zu nutzen: Registerkarte Identifizieren)
 33bfcebe	🏠 Start
@@ -1315,7 +1214,6 @@ dff32150	📻 Modelle
 db6f7e33	🔁 Konvertieren
 4349aea2	ℹ Info
 51197016	Funkgerät identifizieren
-8b76160e	? Hilfe
 313ba495	Beenden
 31a78887	Identifizierung des Funkgeräts läuft. Bitte warten.
 89522b8f	Zustand {0}: unerwarteter Befehl {1}
@@ -7325,3 +7223,72 @@ bcf73941	Mobiles Betriebsfunkgerät: Es wird mit dem Kenwood-Programmierkabel pr
 13e08eab	TK690Radio / TK790Radio / TK890Radio
 149545bb	Kenwood TM-D700A / TM-D700E
 56c1f9f5	ABCDEFGHIJKLMNOPQRSTUVWXYZ 1234567890()/\*@-+,.#_
+3d0e40e9	Relais
+490e53cd	Relais
+0414e6df	Kanal
+0814ed2b	Kanäle
+36d2d905	alle
+2b1a4e7b	Versuch
+311a57ed	Versuchen
+6fb760b9	Bänder
+78a45683	Hilfe
+1e66d7d2	? Hilfe
+eb8bc588	Kurzanleitung, Tastenkürzel und Benutzerhandbuch (F1)
+d9e325de	Benutzerhandbuch (PDF)
+88cacb38	Die vollständige Anleitung mit Bildschirmfotos und Beispielen, auf Englisch. Sie wird aus dem Internet heruntergeladen.
+de38a445	⬇ Benutzerhandbuch herunterladen
+4d9617d9	In 5 Schritten
+4c3ee2e2	Programmierkabel anschließen und das Funkgerät einschalten.
+3d893971	«📻 Modelle» öffnen, das eigene Funkgerät suchen und seinen Tab öffnen.
+a19df441	«📻 Vom Funkgerät lesen» drücken und sofort eine Kopie in einer Datei speichern.
+4968df79	Kanäle bearbeiten: Doppelklick auf eine Zelle.
+cb2a668e	«📻 In das Funkgerät schreiben» drücken und beide Kästchen «Sicherheit» aktiviert lassen.
+e8660bb8	Die Tabs
+442800de	Ihre Relais, zum Filtern und Senden an das Funkgerät
+e080420e	Version, Aktualisierungen, Kontakt und Lizenz
+c71e3e3f	Frequenzen in MHz: 145.600 oder 145,600.
+ca0aff09	Shift: -0.6, +1.6, +5. Die Sendefrequenz wird automatisch berechnet.
+71e44087	Töne: 88.5 für CTCSS, D023N für DCS. Leere Zelle: kein Ton.
+94a2def5	Nur Empfang: OFF in die Spalte TX schreiben, falls das Funkgerät es erlaubt.
+e3eff79a	Kanäle ankreuzen, um sie gemeinsam zu bearbeiten, an ein anderes Funkgerät weiterzugeben oder ins Archiv zu legen.
+856474c6	Kopieren und Einfügen funktionieren auch zwischen verschiedenen Funkgeräten.
+515d6332	Vor dem Schreiben speichert das Programm eine Kopie des Funkgeräts. Danach liest es erneut und prüft.
+cb9c84d6	Solange der Balken läuft, das Funkgerät nicht ausschalten und das Kabel nicht abziehen.
+5911994f	Firmware: nur die genau passende Datei für das eigene Funkgerät verwenden und den Anweisungen im Fenster folgen.
+54c2d495	Die Vorschriften des eigenen Landes zur Frequenznutzung beachten.
+4a8db62e	Wenn etwas nicht klappt
+821957f3	Der Anschluss des Kabels erscheint nicht: andere USB-Buchse verwenden, Kabeltreiber installieren und «Aktualisieren» drücken.
+1a721a28	Das Funkgerät antwortet nicht: Stecker ganz einstecken, Lautstärke auf die Hälfte stellen und das Modell prüfen.
+c67836d4	Zurück zum alten Stand: eine Kopie aus dem Ordner «copie_radio» öffnen und in das Funkgerät schreiben.
+8d59fc25	Hilfe anfordern: Tab «ℹ Info», «✉ Dem Autor schreiben».
+cac55829	Tastenkürzel
+ddee3b98	Öffnet dieses Fenster
+2ee988b5	Zelle bearbeiten
+e0432528	Bearbeitung der Zelle abbrechen
+afc0833b	Datei speichern
+a494d0cd	Letzte Änderung rückgängig machen oder wiederholen
+1067f1db	Kopieren, ausschneiden, einfügen
+df78fe0e	Alle Kanäle auswählen
+ca59513a	Kanal löschen / Zeile einfügen
+648ba8fb	Ausgewählte Kanäle verschieben
+f4afd17a	Benutzerhandbuch wird heruntergeladen…
+400231e2	📘 Benutzerhandbuch heruntergeladen
+2e85a67a	Das Handbuch wurde gespeichert in
+ca449d23	Handbuch öffnen
+b1e7f4cd	Die Datei konnte nicht geöffnet werden: bitte aus dem Ordner öffnen, in dem sie gespeichert wurde.
+fe6f0f5b	das Benutzerhandbuch ist auf dem Server noch nicht verfügbar: später erneut versuchen
+480c9c5f	der Server hat eine Webseite statt des PDF-Handbuchs geliefert
+7545753b	Benutzerhandbuch speichern
+e354c8a0	PDF-Dokument (*.pdf)|*.pdf
+43f84418	1 Kanal in das Gerät {0} geschrieben
+58e4e368	{0} Kanäle in das Gerät {1} geschrieben
+eef2ac3d	Manuale_IU0VYT_Flash_IT.pdf
+45d0fd64	User_Manual_IU0VYT_Flash_EN.pdf
+9efd8e4f	Sie haben gewählt: {0}
+32cb3bae	Sind Sie sicher, dass dies genau das Modell des zu beschreibenden Funkgeräts ist? Mit einem falschen Modell antwortet das Funkgerät nicht oder die geschriebenen Kanäle sind nicht lesbar.
+3e9b6088	Nur das verwendbare {0} senden
+15c8fcf3	Nur das kompatible {0} senden
+5c032b64	Nur die {0} verwendbaren senden
+f4816e8f	Nur die {0} kompatiblen senden
+4b90d645	{0} Kanäle des {1} werden anstelle aller Kanäle des Funkgeräts weitergegeben (die vorhandenen werden gelöscht) und an das Funkgerät angepasst.
+c15c7f65	{0} Kanäle des {1} werden in die freien Positionen des Funkgeräts weitergegeben (die vorhandenen Kanäle bleiben) und an das Funkgerät angepasst.

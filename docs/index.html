@@ -239,6 +239,12 @@ h2 { margin: 0 0 8px; text-align: center; font: 900 clamp(26px, 5vw, 38px)/1.1 "
   box-shadow: 0 0 18px rgba(255,210,63,.55), 0 4px 0 #a3471a; transition: transform .1s, box-shadow .1s; }
 .btn:hover { transform: translateY(-2px); box-shadow: 0 0 28px rgba(255,210,63,.8), 0 6px 0 #a3471a; }
 .btn:active { transform: translateY(2px); box-shadow: 0 0 12px rgba(255,210,63,.5), 0 1px 0 #a3471a; }
+/* manuale utente in PDF (4.80): pulsante secondario sotto quello del download */
+.man { margin-top: 16px; }
+.btn2 { display: inline-flex; align-items: center; gap: 8px; font: 700 14px/1 var(--mono); letter-spacing: .06em; text-decoration: none;
+  color: var(--cyan); border: 1px solid var(--cyan); border-radius: 8px; padding: 10px 16px; transition: box-shadow .15s, background .15s; }
+.btn2:hover { background: rgba(0,229,255,.08); box-shadow: 0 0 14px rgba(0,229,255,.45); }
+:lang(ar) .btn2 { letter-spacing: 0; }
 .links { margin-top: 18px; display: flex; gap: 8px 18px; justify-content: center; flex-wrap: wrap; font-size: 14px; }
 .hash { margin: 22px auto 0; text-align: start; background: rgba(0,0,0,.35); border: 1px dashed rgba(0,229,255,.35); border-radius: 8px;
   padding: 12px 14px; font: 12.5px/1.5 var(--mono); color: var(--ink2); overflow-wrap: anywhere; }
@@ -357,6 +363,7 @@ h2, .tag { text-wrap: balance; }
       <a href="#scarica" data-t>Scarica</a>
       <a href="#funzioni" data-t>Funzioni</a>
       <a href="#come" data-t>Come si usa</a>
+      <a href="https://github.com/IU0VYT/IU0VYT/releases/latest/download/Manuale_IU0VYT_Flash_IT.pdf" data-t data-ta="href">Manuale</a>
       <a href="#info" data-t>Info</a>
     </nav>
     <!-- sito:lingue: generato da sito/genera.go (bandiere di sorgenti/ui/i18n.js) -->
@@ -414,6 +421,7 @@ h2, .tag { text-wrap: balance; }
       <div class="dl-ver js-ver">3.9.2</div>
       <div class="dl-meta" id="dl-meta" data-ta="data-pub data-last" data-pub="pubblicata il {0}" data-last="ultima disponibile"><span class="nw">Windows 10 / 11 · 64 bit</span></div>
       <a class="btn" id="dl-btn" href="https://github.com/IU0VYT/IU0VYT/releases/latest/download/IU0VYT.Flash.zip" data-t>⬇ SCARICA IU0VYT.Flash.zip</a>
+      <div class="man"><a class="btn2" id="dl-manual" href="https://github.com/IU0VYT/IU0VYT/releases/latest/download/Manuale_IU0VYT_Flash_IT.pdf" data-t data-ta="href">📘 Manuale utente (PDF)</a></div>
       <div class="links">
         <a id="dl-notes" href="https://github.com/IU0VYT/IU0VYT/releases/latest" data-t>Note della versione</a>
         <a href="https://github.com/IU0VYT/IU0VYT/blob/main/changelog.txt" data-t>Registro delle modifiche</a>

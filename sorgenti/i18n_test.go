@@ -60,6 +60,12 @@ func uiCandidate(s string) bool {
 	case "dopo", "verde", "spenta", "identificata", "file":
 		return true
 	}
+	// 4.80: parole minuscole usate da sole dentro una frase composta («1 tentativo»,
+	// «Regione: tutte», «8 ponti», «7 canali»): restavano in italiano nelle altre lingue
+	switch s {
+	case "tentativo", "tentativi", "tutte", "ponte", "ponti", "canale", "canali":
+		return true
+	}
 	if !reLetters3.MatchString(s) {
 		return false
 	}

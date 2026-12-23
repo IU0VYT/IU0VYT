@@ -28,7 +28,11 @@
 <img src="https://img.shields.io/badge/languages-13-orange" alt="13 languages">
 </p>
 
-**バージョン 4.79.0** · Windows · 13 言語のインターフェース（italiano, English, Français, Deutsch, Español, Português, Русский, 中文, 日本語、한국어、العربية、Bahasa Melayu、हिन्दी）· 実行ファイル 1 つだけ、インストール不要
+<p align="center">
+<a href="https://github.com/IU0VYT/IU0VYT/releases/latest/download/User_Manual_IU0VYT_Flash_EN.pdf"><img src="https://img.shields.io/badge/%F0%9F%93%98%20%E3%83%A6%E3%83%BC%E3%82%B6%E3%83%BC%E3%83%9E%E3%83%8B%E3%83%A5%E3%82%A2%E3%83%AB-PDF-c2255c?style=for-the-badge" alt="ユーザーマニュアル (PDF)"></a>
+</p>
+
+**バージョン 4.80.0** · Windows · 13 言語のインターフェース（italiano, English, Français, Deutsch, Español, Português, Русский, 中文, 日本語、한국어、العربية、Bahasa Melayu、हिन्दी）· 実行ファイル 1 つだけ、インストール不要
 
 アマチュア無線家と **64 ブランド**のトランシーバーの利用者のためのプログラムです（**Baofeng**, **Bajeton**, **Quansheng**, **Retevis**, **Radtel**, **Radioddity**, **TIDRADIO**, **TYT**, **Hiroyasu**, Talkpod, Anysecu, MaxTalker, Abbree, Intek, Maverick, BTECH, WLN, Zastone, Luiton, TID, Explorer, MMLradio, JJCC, Socotran, Jianpai, Boristone, HamGeek, SenhaiX, Cignus, Puxing, Feidaxin, KYD, KSUN, Lanchonlh, Boblov, Wouxun, AnyTone, QYT, Rugged, Baojie, MTC, Zartek, Ruyage, TDXone, Yaesu, Icom, Kenwood, Alinco, AOR）。プログラミングケーブルでチャンネル、周波数、設定を読み書きし、イタリアのレピーターのアーカイブを管理し、対応する無線機のファームウェアを更新します。
 

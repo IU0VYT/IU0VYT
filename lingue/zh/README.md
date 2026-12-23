@@ -28,7 +28,11 @@
 <img src="https://img.shields.io/badge/languages-13-orange" alt="13 languages">
 </p>
 
-**版本 4.79.0** · Windows · 界面支持 13 种语言（italiano, English, Français, Deutsch, Español, Português, Русский, 中文, 日本語、한국어、العربية、Bahasa Melayu、हिन्दी）· 只有一个可执行文件，无需安装
+<p align="center">
+<a href="https://github.com/IU0VYT/IU0VYT/releases/latest/download/User_Manual_IU0VYT_Flash_EN.pdf"><img src="https://img.shields.io/badge/%F0%9F%93%98%20%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C-PDF-c2255c?style=for-the-badge" alt="用户手册 (PDF)"></a>
+</p>
+
+**版本 4.80.0** · Windows · 界面支持 13 种语言（italiano, English, Français, Deutsch, Español, Português, Русский, 中文, 日本語、한국어、العربية、Bahasa Melayu、हिन्दी）· 只有一个可执行文件，无需安装
 
 面向业余无线电爱好者和 **64 个品牌**对讲机用户的程序（**Baofeng**, **Bajeton**, **Quansheng**, **Retevis**, **Radtel**, **Radioddity**, **TIDRADIO**, **TYT**, **Hiroyasu**, Talkpod, Anysecu, MaxTalker, Abbree, Intek, Maverick, BTECH, WLN, Zastone, Luiton, TID, Explorer, MMLradio, JJCC, Socotran, Jianpai, Boristone, HamGeek, SenhaiX, Cignus, Puxing, Feidaxin, KYD, KSUN, Lanchonlh, Boblov, Wouxun, AnyTone, QYT, Rugged, Baojie, MTC, Zartek, Ruyage, TDXone, Yaesu, Icom, Kenwood, Alinco, AOR）：通过编程线读取和写入信道、频率和设置，管理意大利中继台档案，并为支持的电台升级固件。
 

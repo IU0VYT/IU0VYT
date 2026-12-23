@@ -291,6 +291,16 @@ const Firmware = {
     };
     const kind = () => (fw && fw.kind) || expect || '';
     const radioName = () => (radioKind && App.defs[radioKind] && App.defs[radioKind].name) || TARGET[expect] || 'questa radio';
+    // 4.80: BJ-9000 e RT-950 Pro hanno lo stesso caricatore e lo stesso codice del modello: nella
+    // conferma va il nome della radio della scheda aperta (dalla scheda della RT-950 Pro si leggeva
+    // «Confermo che la radio collegata è una Bajeton BJ-9000»)
+    const shownTarget = k => {
+      if ((k || expect) === 'bj9000' && (!fw || fw.confirm === 'BJ9000')) {
+        if (cardFlavor) return 'Radtel RT-950 Pro';
+        if (/^bj-9000/.test(radioKind || '') || /^bj-9000/.test(cardId || '')) return 'Bajeton BJ-9000';
+      }
+      return fw ? fw.target : TARGET[k];
+    };
     const m = openModal(`<div class="dialog mid fwdlg"><header>⬆ Aggiornamento del firmware${expect ? ' — ' + esc(cardFlavor ? 'Radtel ' + FL[cardFlavor].card : TARGET[expect]) : ''}</header><div class="body">
       <div data-setup>
         ${cardFlavor ? `<div data-flavor class="fwbox flbox"><b>Radtel RT-950 Pro — scheda con ${esc(FL[cardFlavor].name)}.</b> Da qui gestisci il firmware di questa scheda:
@@ -550,7 +560,7 @@ const Firmware = {
       $('[data-warnok]', el).style.display = fw && fw.warnings ? '' : 'none';
       const rt85 = k === 'th8600' && !!(fw && fw.power);
       $$('[data-th]', el).forEach(x => x.style.display = (x.dataset.th === 'rt85') === rt85 ? '' : 'none');
-      const target = fw ? fw.target : TARGET[k];
+      const target = shownTarget(k);
       $('[data-conftext]', el).textContent = k === 'kdh9g' || k === 'btu'
         ? `Confermo che la radio collegata è una ${target}${fw && fw.hw ? ' (' + fw.hw + ')' : ''}: il suo caricatore non controlla il firmware che riceve.`
         : k === 'bf'
@@ -924,7 +934,7 @@ const Firmware = {
       if (cardFlavor && flMode() === 'replace' && (ferLike(cardFlavor) || ferLike(flWanted())) && rt950copy && rt950copy.ok && !(await copyFromConfirm(rt950copy.from))) return;
       const what = `${fw.name}${fw.version ? ' (' + fw.version + ')' : ''}`;
       const c = await chooseDlg('Conferma l\'aggiornamento del firmware',
-        `Vuoi installare ${what} nella ${fw.target} collegata a ${req.port}?\n` + how +
+        `Vuoi installare ${what} nella ${shownTarget(kind())} collegata a ${req.port}?\n` + how +
         'Durante l\'aggiornamento non spegnere la radio e non scollegare il cavo.',
         [{ id: 'no', label: 'Annulla' }, { id: 'ok', label: 'Aggiorna', primary: true }]);
       if (c !== 'ok') return;

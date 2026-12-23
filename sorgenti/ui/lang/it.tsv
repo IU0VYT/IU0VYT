@@ -85,6 +85,7 @@ f2221b62	Inserito a mano
 e04b2c6c	Eliminare {0} {1} dall'archivio?
 a3950dce	il ponte
 4b60b068	i {0} ponti
+3d0e40e9	ponti
 6ea40f9f	{0} dai filtri attuali.
 260ea6b2	Uno di questi è nascosto
 c34f98e6	di questi sono nascosti
@@ -155,9 +156,12 @@ b7bb7226	Escape
 ebd01b62	D-STAR
 6e0b3382	D-Star
 bf561709	NXDN
+490e53cd	ponte
 6b279c1f	ponte solo digitale
 e2d515b3	i ponti radio non si possono caricare
 7c6d4207	le frequenze dei ponti radio che stai inviando
+0414e6df	canale
+0814ed2b	canali
 801a7692	canale digitale
 7b0289fc	questi canali non si possono caricare
 c0fa47de	le frequenze dei canali che stai inviando
@@ -178,8 +182,10 @@ eba6c88c	Radio scelta: {0}. Nella radio non è stato scritto nulla.
 5f4dff94	Hai scelto un dispositivo non compatibile con i dati che stai cercando di inviare alla radio.
 8d0fd419	Scrivi comunque il {0}
 453ecaec	Scrivi comunque i {0} {1}
-7d0412d7	Invia solo il {0} {1}
-3c89658f	Invia solo i {0} {1}
+3e9b6088	Invia solo il {0} utilizzabile
+15c8fcf3	Invia solo il {0} compatibile
+5c032b64	Invia solo i {0} utilizzabili
+f4816e8f	Invia solo i {0} compatibili
 3144f27f	Radio venduta come
 e06ec7fe	GMRS
 1e871468	Radio non compatibile con i dati da inviare
@@ -245,8 +251,8 @@ a08cda3c	Le radio già aperte nel programma sono indicate con ●. Se la radio n
 4c4d6311	gestione: {0}
 f8e483e0	Nessun modello trovato.
 142cdb12	Conferma la radio di destinazione
-52ce35f6	Hai scelto: {0} Sei sicuro che sia proprio questo il modello della radio in cui scrivere?
-3718c6f9	Con un modello sbagliato la radio non risponde oppure i canali scritti non sono leggibili.
+9efd8e4f	Hai scelto: {0}
+32cb3bae	Sei sicuro che sia proprio questo il modello della radio in cui scrivere? Con un modello sbagliato la radio non risponde oppure i canali scritti non sono leggibili.
 76b0174b	La radio è già collegata al cavo di programmazione e accesa?
 e1ea85c4	Sì: modello giusto e radio collegata
 17e83671	Canali della radio dopo l'inoltro: se vuoi conservarne una copia salvali in un file.
@@ -303,6 +309,8 @@ f4b64ed4	Inoltra ad altra radio —
 5fe8c676	Inoltra ad altra radio — {0}
 4486b9f8	Scrivi nella radio
 2a61e0b6	Leggi dalla radio
+4b90d645	Saranno inoltrati {0} canali del {1} al posto di tutti i canali della radio (quelli presenti verranno cancellati), adattati alla radio.
+c15c7f65	Saranno inoltrati {0} canali del {1} nelle posizioni libere della radio (i canali già presenti restano), adattati alla radio.
 fc810659	Cerca di nuovo le porte (dopo aver collegato il cavo)
 b3853b93	{0}, poi
 d76061ba	accendi la radio
@@ -315,14 +323,8 @@ ac216d00	cavo USB
 a23d1be4	della radio al PC
 3f381150	Collega il cavo di programmazione al PC e alla radio
 1f181050	e tieni il volume a metà
-b6f1c98b	Saranno inoltrati
-a6f44251	{0} canali
-57b1984a	del {0} {1}, adattati alla radio.
-8f62e833	al posto di tutti i canali
-32207280	della radio (quelli presenti verranno cancellati)
-a53c008e	posizioni libere
-899d9feb	della radio (i canali già presenti restano)
 54965c73	Saranno scritti
+a6f44251	{0} canali
 57fb7029	: i canali presenti nella radio verranno sostituiti da quelli della tabella.
 7acecc63	I canali letti compariranno nella tabella: poi potrai modificarli e salvarli in un file.
 83bde09b	Collegamento
@@ -363,10 +365,9 @@ eec861ba	Driver WinUSB con Zadig
 48abda0b	Zadig è un programma gratuito che installa il driver generico WinUSB, usato anche da dmrconfig.
 f1f6b231	1) accendi la radio collegata al PC; 2) in Zadig: Options → List All Devices; 3) scegli il dispositivo con ID USB 0483 DF11 (spesso «STM32 BOOTLOADER» o «DM-1701»);
 e464810d	4) driver «WinUSB», poi «Install Driver» (o «Replace Driver»). Attenzione: dopo questa operazione il programma del costruttore non vedrà più la radio finché non reinstalli il suo driver.
+43f84418	1 canale scritto nella {0}
+58e4e368	{0} canali scritti nella {1}
 7a9a1458	Inoltro completato:
-f1b44046	{0} nella {1}
-1a7b8652	1 canale scritto
-cc188609	canali scritti
 a3a4c4b4	({0} non inoltrati: vedi le segnalazioni)
 c07046e7	⚠ La rilettura di verifica non è riuscita (la radio non era pronta dopo la scrittura): vedi le segnalazioni.
 c77b7641	La verifica ha trovato differenze
@@ -468,110 +469,68 @@ c7011ac3	selezionati ({0})
 f6b14b8c	I nomi che hai modificato a mano verranno sostituiti (puoi annullare con Ctrl+Z).
 86283f58	Rigenera
 ad1e5c13	Rinominati {0} ponti.
-6ca4d928	Guida rapida
-a0cd474c	Con il
-98d05a96	cavo di programmazione
-2e120797	puoi leggere i canali dalla radio («📻 Leggi dalla radio»), modificarli e scriverli («📻 Scrivi nella radio»). Puoi anche lavorare sui
-9e8ad317	del programma originale (K67 Pro:
-6b9ad4e2	; Bajeton 8300:
-10d03253	): aprili, modificali e salvali. Prima di salvare sopra un file ne viene conservata una copia
-d430a0f7	Modelli di radio
-b0ebf5cb	All'avvio compare la schermata «🏠 Home». Le schede delle radio (anche Baofeng K67 Pro e Bajeton 8300) si aprono dalla galleria dei modelli e si chiudono con ×.
-41969058	La scheda «📻 Modelli» elenca le radio di tutte le marche (Baofeng, Bajeton, Quansheng, Retevis, Radtel, Radioddity, TIDRADIO e altre; scegli la marca dal menu «Tutte le marche»), divise tra «MODELLI COMPATIBILI» e «MODELLI NON COMPATIBILI» (con il numero di modelli) e, in ciascuna parte, per tipologia (Radioamatoriali, DMR, GMRS / FRS, PMR446 e uso libero, Per bambini); dentro ogni tipologia i modelli sono separati per marca (prima Baofeng e Bajeton, poi le altre), in ordine alfabetico. Ogni modello ha la sua scheda, anche quando la gestione è la stessa di un altro (es. UV-5RA come UV-5R; i modelli equivalenti indicati dalla tabella di CHIRP lo dicono nella scheda). Cerca il modello e filtra per marca, tipo e funzioni. Clic sulla radio per aprirne la scheda dei canali, aggiornarne il firmware o scaricare programmi e manuali del costruttore.
-f1fe51ce	Le radio gestite con i driver di
-9007593f	CHIRP
-6684be5b	(oltre 70 modelli) si leggono e si scrivono via cavo e si salvano in file
-3ea71bcb	, apribili anche con CHIRP; si aprono anche i file .img salvati con CHIRP. Le impostazioni della radio restano quelle lette: si modificano canali e ponti.
-35ec8099	Se una radio esiste in più versioni (es. UV-5RX3) scegli quella giusta: se non lo è, la radio non risponde e non viene modificata.
-c9e33f93	Canali di sola ricezione: nella colonna TX scrivi OFF (se la radio lo permette). I canali si copiano tra le radio aperte con Copia e Incolla (Ctrl+C, Ctrl+V).
-b8c95a99	Ogni canale ha una casella a sinistra per spuntarlo; la casella in testa alla colonna spunta i canali visibili, «☑ Seleziona tutti» e «☐ Deseleziona tutti» valgono per tutti i canali della radio (anche nelle altre zone). Le operazioni sui canali scelti («Inoltra ad altra radio», «→ Archivio») usano i canali spuntati oppure, se non ne hai spuntati, quelli selezionati con il clic.
-cec99a61	«📻 Inoltra ad altra radio» scrive i canali scelti in un'altra radio collegata con il cavo: scegli marca e modello dai menu a tendina e se metterli nelle posizioni libere o al posto di tutti i canali, conferma il modello e che la radio sia collegata; il programma controlla la compatibilità (gamme di frequenza, apparati PMR446 / GMRS, canali digitali), legge la radio e ne salva una copia di sicurezza, adatta i canali (nomi, toni, potenze…), li scrive e rilegge la radio per verificarli. Le impostazioni della radio restano quelle lette; se qualcosa non va prima della scrittura, nella radio non viene scritto nulla.
-c22b6bc3	Radio via cavo
-051c2f61	Scegli la porta COM del cavo (se non compare, collega il cavo, installa il driver e premi «Aggiorna»). Accendi la radio prima di iniziare.
-aeb54d4b	Prima di scrivere, di serie il programma legge la radio e ne salva una copia di sicurezza; dopo la scrittura rilegge la radio e verifica i canali. Le copie si trovano nella cartella «copie_radio» accanto all'archivio.
-9857fabc	Con i canali vengono scritte anche le impostazioni generali del file aperto: per conservare quelle della radio, leggi prima la radio.
-9ec4a416	K67 Pro: se nella radio è impostata una password di programmazione, scrivila nella finestra. Come nel programma originale, la scrittura viene rifiutata se la banda di frequenza della radio è diversa da quella del file: in quel caso leggi prima la radio e lavora sui canali letti.
-45fbe818	Aggiornamento del firmware Baofeng
-a5ad10d1	, caricatore KDH): modalità automatica con la radio accesa, oppure manuale con la radio accesa tenendo premuto il PTT. Il firmware deve essere quello del chip radio della tua radio (BK4819, AT1846S…): le versioni non sono intercambiabili. Lo stesso caricatore si usa per le radio della stessa famiglia (K5 Plus, UV-5RM Plus, UV-17R, UV-17R Plus, UV-21R, UV-21L, UV-21, BF-T60 / TR-988UV) con i file forniti dal costruttore: il modello è riconosciuto dal nome del file e va confermato scrivendolo.
-f557a428	UV-25 Plus
-f8de2a82	e radio del programma «BF-UVs Pro CPS» (
-21409ebc	UV-28 Pro, UV-29 Pro / SW-9, AR-152 Pro, UV-7B, UV-32
-fba63388	; file
-fbab5094	, caricatore «Baofeng Bootloader Pro», piattaforma H802). Baofeng pubblica il firmware solo per la UV-25 Plus: per le altre radio servono i file del costruttore e il modello indicato dal nome del file va scritto per confermare.
-1888f5dc	(file .kdh) e
-627df068	Bajeton BJ-9000
-aeede3d5	(file .Firmware) con i loro caricatori.
-685545a9	5RH Pro / K67 Pro
-ac1fc04d	«BF_5RH»): la radio deve essere in modalità aggiornamento; dichiara la sua elettronica (V1 o V2) e, se il file è per l'altra, l'aggiornamento non parte.
-dd3df312	Aggiornamento del firmware Quansheng
-f5304994	UV-K5, UV-K5(8), UV-K6, UV-5R Plus
-2737fb07	di Quansheng): spegni la radio, riaccendila tenendo premuto il PTT (torcia accesa, schermo spento) e avvia l'aggiornamento. Se il firmware non è per il tipo di caricatore della radio, la radio non viene toccata.
-676fcd5f	Aggiornamento del firmware Radtel e TIDRADIO (4.3)
-8d9ce808	Radtel RT-470, RT-470L, RT-470X, RT-495, RT-630
-017e3931	di Radtel): caricatore «JJCC Bootloader Pro», come la UV-25 Plus; in manuale accendi la radio tenendo premuti i tasti laterali 2 e 3. RT-470: firmware 1.x solo per la scheda vecchia, 2.x solo per la nuova (menu 55).
-b79598a3	TIDRADIO TD-H3, TD-H8, Radtel RT-730
-e4078847	): avvia l'aggiornamento e accendi la radio tenendo premuto il PTT. Il caricatore non controlla il modello: scrivi quello indicato dal file.
-b71ef217	Aggiornamento del firmware Retevis (4.4 e 4.5)
-5f3045e7	di Retevis, caricatore 7.x come UV-K5 V3 e UV-K1): radio spenta e riaccesa tenendo premuto il PTT; il programma invia il firmware solo se il caricatore è della stessa famiglia (es. 7.00).
-192623c1	di Retevis): radio in modalità di aggiornamento come indicato da Retevis, poi «Avvia aggiornamento». Se l'invio si interrompe non accendere la radio normalmente: ripeti subito l'aggiornamento.
-a79df1df	di Retevis, 4.5): radio spenta e accesa tenendo premuti PTT e P1 (indicatore verde); scegli la potenza della radio (5 W o 10 W, come nel programma di Retevis) e premi «Avvia aggiornamento». Se l'invio si interrompe non accendere la radio: ripeti subito l'aggiornamento.
-5abbf637	Aggiornamento del firmware (Bajeton BJ-8300 e BJ-7800)
-18c71f5b	La BJ-7800 usa lo stesso programma di aggiornamento della BJ-8300 (file
-93f79e4b	, es. BJ7800_CN_EN_V0.17_20251126.anc): si aggiorna allo stesso modo, dalla sua scheda o dalla galleria dei modelli. Il modello è riconosciuto dal nome del file.
-ba1633c1	Nella scheda Bajeton 8300 (dalla galleria dei modelli) premi «⬆ Aggiorna firmware». Scegli il file
-c8eda081	dal PC o scaricalo da Internet (anche link di Google Drive o Dropbox): può essere dentro archivi
-6256ae35	, anche uno dentro l'altro. Il programma controlla il formato del file, la piattaforma, il nome e l'impronta dei firmware ufficiali conosciuti; i firmware scaricati vengono conservati nella cartella «firmware» accanto all'archivio.
-58d0b832	Prima di inviare il firmware la radio viene
-49bcaffa	identificata
-0b797285	con il protocollo di programmazione della Bajeton 8300 (e, di serie, ne viene salvata una copia dei canali); se non risponde come una Bajeton 8300 l'aggiornamento non parte. Devi comunque confermare che la radio è una BJ-8300.
-6ae9726c	Modalità di recupero, per una radio che non si avvia: la radio non può essere identificata, quindi va confermata scrivendo BJ8300.
-9ea5d63a	Durante l'aggiornamento non spegnere la radio e non scollegare il cavo. Il protocollo è quello del programma originale «BinTe ANC Bootloader» V1.1.
-478d1005	Doppio clic,
-fae64524	Invio
-f3c16997	per modificare una cella; si può anche iniziare a scrivere direttamente.
-caa03a5e	Esc
-ec36c12d	annulla la modifica.
-6ee94376	Frequenze in MHz (145.600 o 145,600). Lo shift si scrive come -0.6, +1.6, +5: il TX viene calcolato. I toni sono subtoni CTCSS (es. 88.5) o codici DCS (es. D023N, D023I invertito); vuoto = OFF.
-976a0d18	Selezione: clic,
-a00a9387	Maiusc
-d05c9fb9	+clic per un intervallo,
-8644f384	Ctrl
-1f875584	+clic per aggiungere,
-40313bc1	copia, taglia, incolla (anche tra le due radio e dall'archivio, con gli adattamenti segnalati);
-0d23a392	Canc
-fb741ab7	Ins
-76ed0c1c	inserisce una riga;
-7dafeffc	Alt
-03b305a2	annulla o ripete l'ultima modifica;
-9cdddeef	salva il file.
-0ee34f77	Bajeton: 15 zone da 64 canali; scegli la zona dalla barra sopra la tabella, «Tutte» per vederle insieme, «Sposta in zona» per spostare i selezionati. Con i file della v1.0.9 di BT-11_CPS impostati su «tutti i canali» (⚙ Impostazioni → Divisione dei canali) i 960 canali sono in un unico elenco, come nel programma originale.
-16817b03	Nomi: massimo 16 caratteri sul K67 e 12 sulla Bajeton. Potenza Media solo sulla Bajeton (sul K67 diventa Alta).
-f0c8d97c	«✎ Modifica in blocco» cambia insieme potenza, banda, scansione, subtoni, shift o trasmissione dei canali spuntati (o selezionati): si cambiano solo le voci scelte, il resto di ogni canale resta com'è (si annulla con
-e9f18966	«✎ Nomi delle zone» (Radtel RT-950 Pro, RT-950, RT-920, RT-910, Bajeton BJ-9000 e BJ-7700, HI-UV850 Pro; zone delle radio DMR RD-5R, DM-1801 e DM-32UV) dà un nome a ogni zona al posto di «Zona 1», «Zona 2»…; anche con un doppio clic sulla zona. I nomi si leggono e si scrivono via cavo con i canali e si salvano nel file .img.
-06e1cc67	Identifica la radio
-338f1a9c	Scheda «🔎 Identifica»: scegli la porta del cavo (o «USB» per RD-5R, DM-1801, DM-1701) e premi «Identifica la radio». Il programma prova i protocolli di lettura di tutte le radio che conosce, legge quella che risponde e mostra marca, modello, tipo, gamme, firmware o identificativo, canali e, per le radio DMR USB, ID DMR e nome. Nessun dato viene scritto nella radio. Senza radio la ricerca completa dura circa 50 secondi; le radio già riconosciute in passato si provano per prime.
-4ade63e6	Identificazione automatica
-325d1dfa	(«🔄 Abilita identificazione automatica», scelta ricordata): in qualsiasi scheda il programma ascolta di continuo tutte le porte dei cavi: riconosce la radio anche se la accendi dopo, e più radio su cavi diversi insieme, e apre le loro schede (se una scheda è già aperta compare «Radio già identificata!! Scheda Radio già aperta»). Il riquadro «Identificazione Radio In Corso» compare solo per il cavo a cui è collegata una radio che risponde (mai per un cavo senza radio). Dopo il riconoscimento la porta di quella radio si ferma: per un'altra radio sullo stesso cavo premi «🔎 Identifica Radio» in alto a destra, accanto a «? Guida» (grigio se la funzione è disattivata; con molte schede aperte si restringe alla sola lente).
-50ca13ac	Se più modelli hanno lo stesso protocollo e la stessa memoria, scegli il tuo dall'elenco prima di aprire i canali.
-82e47852	DM-1701: nella finestra «Leggi dalla radio» lo stato del driver USB, «Installa il driver USB…» (pacchetto del costruttore) o WinUSB con Zadig.
-a3495df1	BTECH DMR-6X2 / PRO: nella galleria «🧭 Aggiornamento guidato…» controlla i file del firmware ufficiale e guida passo per passo il programma BTECH.
-0f14a55c	Converti, importa ed esporta
-469975b0	Scheda «🔁 Converti»: scegli un file (K67 .xlc, Bajeton .dat v1.0.8 o v1.0.9, immagini .img di qualsiasi radio anche salvate con CHIRP, CSV di CHIRP, tabelle Excel/CSV) o una scheda aperta, poi il formato di destinazione: CSV di CHIRP (universale), Excel, CSV, il file .xlc del K67, il .dat della Bajeton o l'immagine .img di qualsiasi radio compatibile. I canali vengono adattati alla radio di destinazione e le modifiche elencate.
-787117bf	Per l'immagine .img di una radio serve un'immagine di quella radio, cioè la copia completa della sua memoria (letta via cavo con «Leggi dalla radio», anche dal pulsante «📻 Leggi adesso la radio collegata…» del convertitore, o aperta da un file .img salvato da qui o da CHIRP): contiene impostazioni e taratura, che non si possono inventare. Si cambiano solo i canali.
-24965fd4	«📥 Importa…» nella scheda di una radio inserisce i canali di qualsiasi di questi file, adattati, nelle posizioni che scegli.
-e9a3bc2c	«Esporta…» salva i canali in Excel, CSV o CSV di CHIRP; «🔁 Per un'altra radio…» apre il convertitore con i canali della scheda.
-f566b744	Archivio ponti
-d09a7a1e	L'elenco aggiornato dei ponti radio italiani è messo a disposizione di tutti, gratuitamente, da
-dfc92537	(www.ik2ane.it): è grazie al suo lavoro che l'archivio ponti è possibile.
-5ce920a9	«Importa» legge l'elenco di IK2ANE da Internet (indirizzo già impostato, modificabile) o da file .xls/.xlsx/.csv, anche esportati da CHIRP o da questo programma.
-9c4fd873	Shift e toni scritti in modo irregolare vengono interpretati; le righe dubbie sono in giallo con ⚠ e l'avviso spiega cosa è stato deciso.
-8b7aba4f	Filtra per banda, tipo, stato, regione, provincia, rete o testo, poi spunta i ponti che ti interessano (casella a sinistra, oppure «☑ Seleziona tutti» / «☐ Deseleziona tutti»: «Seleziona tutti» spunta i ponti visibili con i filtri, «Deseleziona tutti» toglie la spunta a tutti, anche a quelli nascosti dai filtri; la barra in basso indica quanti spuntati sono nascosti; le spunte restano salvate nell'archivio).
-d9de2e37	«🗑 Elimina» toglie dall'archivio i ponti spuntati (o, se non ne hai spuntati, quelli selezionati; il tasto Canc elimina le righe selezionate); «🗑 Elimina tutti» svuota l'archivio, anche dei ponti nascosti dai filtri. Entrambi chiedono conferma e si possono annullare con ↶ (Ctrl+Z).
-c36e402b	«📻 Inoltra alla radio» scrive i ponti spuntati (o, se non ne hai spuntati, quelli selezionati) nella radio di destinazione indicata sopra la tabella: se c'è già una radio scelta ti chiede la conferma, altrimenti puoi sceglierla dall'elenco di tutte le radio compatibili, diviso per marca e per tipologia, con ogni modello elencato singolarmente in ordine alfabetico.
-c6d292c0	Prima di scrivere viene controllato che i ponti siano compatibili con la radio scelta: frequenze dentro le gamme della radio, nessun ponte radioamatoriale su un apparato PMR446 / di uso libero o GMRS, nessun ponte solo digitale (DMR, C4FM, D-Star, NXDN) su una radio solo analogica (sulle radio DMR i ponti solo DMR diventano canali DMR). Se qualcosa non va compare un avviso: puoi annullare, scegliere un'altra radio o, se una parte dei ponti è compatibile, inviare solo quella. Le radio vendute come PMR446 / uso libero o GMRS che accettano anche le frequenze radioamatoriali (gamme del driver ricavate dal programma del costruttore) ricevono un avviso giallo invece del blocco: puoi scrivere comunque i ponti, sia con «Inoltra alla radio» sia dalla scheda della radio. Rispetta le norme: in Italia la trasmissione sulle frequenze radioamatoriali richiede la licenza e un apparato PMR446 omologato non va modificato.
-96949b1e	Canali digitali (DMR sulla DM-32UV, digitali criptati sulle PMR della serie D): colonna «Modo»; i subtoni valgono solo per i canali analogici e i canali digitali non si copiano sulle radio solo analogiche.
+78a45683	Aiuto
+d9e325de	Manuale utente (PDF)
+88cacb38	La guida completa, con le schermate e gli esempi. Si scarica da Internet.
+de38a445	⬇ Scarica il manuale utente
+4d9617d9	In 5 passi
+4c3ee2e2	Collega il cavo di programmazione e accendi la radio.
+3d893971	Apri «📻 Modelli», cerca la tua radio e apri la sua scheda.
+a19df441	Premi «📻 Leggi dalla radio», poi salva subito una copia in un file.
+4968df79	Modifica i canali: doppio clic su una cella.
+cb2a668e	Premi «📻 Scrivi nella radio» e lascia accese le due caselle «Sicurezza».
+e8660bb8	Le schede
+c71e3e3f	Frequenze in MHz: 145.600 oppure 145,600.
+ca0aff09	Shift: -0.6, +1.6, +5. La frequenza di trasmissione si calcola da sola.
+71e44087	Toni: 88.5 per il CTCSS, D023N per il DCS. Cella vuota: nessun tono.
+94a2def5	Solo ascolto: scrivi OFF nella colonna TX, se la radio lo permette.
+e3eff79a	Spunta i canali per modificarli in blocco, inoltrarli a un'altra radio o metterli nell'archivio.
+856474c6	Copia e incolla funzionano anche fra radio diverse.
+515d6332	Prima di scrivere il programma salva una copia della radio. Dopo, rilegge e verifica.
+cb9c84d6	Mentre la barra avanza non spegnere la radio e non staccare il cavo.
+5911994f	Firmware: usa solo il file esatto della tua radio e segui le istruzioni della finestra.
+54c2d495	Rispetta le norme del tuo Paese sull'uso delle frequenze.
+4a8db62e	Se qualcosa non va
+821957f3	La porta del cavo non compare: cambia presa USB, installa il driver del cavo e premi «Aggiorna».
+1a721a28	La radio non risponde: spingi lo spinotto fino in fondo, metti il volume a metà e controlla il modello.
+c67836d4	Per tornare indietro: apri una copia dalla cartella «copie_radio» e scrivila nella radio.
+8d59fc25	Per chiedere aiuto: scheda «ℹ Info», «✉ Scrivi all'autore».
+cac55829	Tasti rapidi
 9d362095	L'archivio si salva da solo in:
 96662824	IU0VYT Flash, versione {0} (verifica degli aggiornamenti nella scheda «ℹ Info»; licenza GNU GPL v3 o successiva). Conserva sempre le copie di sicurezza.
+33bfcebe	🏠 Home
+d41fb720	Schermata iniziale
+dff32150	📻 Modelli
+a2fee67e	Tutti i modelli di radio: canali, ponti e firmware
+8a64c3ba	🔎 Identifica
+bca837b3	Riconosci la radio collegata: marca, modello, tipo, firmware e altre informazioni
+db6f7e33	🔁 Converti
+52bcaf6a	Converti i canali di qualsiasi radio o file nel formato di qualsiasi altra radio
+f566b744	Archivio ponti
+442800de	I tuoi ponti radio, da filtrare e inviare alla radio
+4349aea2	ℹ Info
+e080420e	Versione, aggiornamenti, contatti e licenza
+ddee3b98	Apre questa finestra
+fae64524	Invio
+2ee988b5	Modifica la cella
+caa03a5e	Esc
+e0432528	Annulla la modifica della cella
+8644f384	Ctrl
+afc0833b	Salva il file
+a494d0cd	Annulla o ripete l'ultima modifica
+1067f1db	Copia, taglia, incolla
+df78fe0e	Seleziona tutti i canali
+0d23a392	Canc
+fb741ab7	Ins
+ca59513a	Cancella il canale / inserisce una riga
+7dafeffc	Alt
+648ba8fb	Sposta i canali selezionati
+f4afd17a	Download del manuale utente…
+400231e2	📘 Manuale utente scaricato
+2e85a67a	Il manuale è stato salvato in
+af9df3a3	📂 Mostra nella cartella
+ca449d23	Apri il manuale
+b1e7f4cd	Impossibile aprire il file: aprilo dalla cartella in cui lo hai salvato.
 41cb87c4	Excel (.xlsx)
 6e8a5ae2	Excel 97-2003 (.xls)
 9b300327	CSV per Excel (separatore ;)
@@ -583,9 +542,11 @@ bd6f8c3d	Altre
 b36f7c7f	Altro
 483fc39a	Cerca (nome, località, nominativo…)
 ab50dc62	Mostra solo i ponti con valori dubbi da controllare
+6fb760b9	Bande
 c7432ef1	Tutti
 59b5f0e8	solo con avvisi ⚠
 c12ca0f6	Azzera filtri
+36d2d905	tutte
 065e9b9b	{0} scelte
 0f61d45f	Cerca…
 c34328a5	Tutte
@@ -607,6 +568,7 @@ fbd12f0d	Controllo del firmware…
 9f5f56a6	Baofeng UV-5RM / UV-5RH e radio con lo stesso caricatore
 d473d251	Baofeng 5RH Pro / K67 Pro
 f1d5d86f	Baofeng UV-25 Plus, Radtel RT-470 / RT-495 / RT-630 e radio con il caricatore «Bootloader Pro»
+627df068	Bajeton BJ-9000
 ef5b1a79	Baofeng UV-9G
 78999756	Quansheng UV-K5 / UV-K5(8) / UV-K6 / UV-5R Plus / UV-K5 V3, Retevis RA79
 b4b24377	Retevis RA89 / RT85
@@ -771,6 +733,7 @@ ce7db99d	Questo file è {0}.
 191017e5	di aggiornare {0}
 1f6ff7a2	di passare a {0}
 dd2bc867	questa radio
+82ebbc1d	Radtel RT-950 Pro
 f9ac41b1	https://… (anche link di Google Drive o Dropbox)
 ada9c3e2	Cerca di nuovo le porte
 83e8e996	⬆ Aggiornamento del firmware{0}
@@ -1083,6 +1046,7 @@ c59ad46e	Bajeton
 94be7bed	<rect x="26" y="6" width="5" height="18" rx="2.5" fill="
 a337b50f	<rect x="27" y="3" width="3.5" height="21" rx="1.7" fill="
 2a283f69	Cerca marca o modello (es. UV-5R, UV-K5, RT-22, BJ-7800)…
+d430a0f7	Modelli di radio
 04cbfb95	Scegli la tua radio per gestire canali e ponti (via cavo o con i file .img, compatibili con CHIRP) o aggiornarne il firmware.
 a55d5993	Tutte le marche ({0})
 8508ae7a	con canali via cavo
@@ -1131,7 +1095,6 @@ c167e031	PLAYER SELECT · {0} MARCHE
 c15e9622	▶ PRESS START
 ef56c387	📻 {0} radio
 d9236adb	Canali e frequenze letti e scritti via cavo, file compatibili con CHIRP. Galleria di {0} modelli di {1} marche ({2}) con programmi e manuali ufficiali.
-8a64c3ba	🔎 Identifica
 61a7a8d2	Collega una radio: il programma la riconosce da solo e mostra marca, modello, firmware e le altre informazioni che comunica.
 bdf1613d	📡 Ponti radio
 f9c4dcd4	Archivio dei ponti italiani (elenco gratuito di IK2ANE), filtri, nomi automatici e inserimento nelle radio.
@@ -1150,6 +1113,7 @@ c1cef063	non indicata
 d592c003	· compilata il {0}
 23f2b6f0	Salva in un file di testo i tempi e i primi byte scambiati con la radio nelle ultime ricerche: serve a chi sviluppa il programma per capire un'identificazione lenta o sbagliata. Non contiene i canali della radio né dati personali.
 2000f47f	Il programma prova per prime le radio che ha già riconosciuto su questo cavo. Se usi lo stesso cavo con radio diverse e una viene riconosciuta a fatica, falle dimenticare: la ricerca riparte nell'ordine solito.
+06e1cc67	Identifica la radio
 174584c3	Riconosce la radio collegata e ne mostra marca, modello, tipo e firmware. Usa solo comandi di lettura:
 8584251c	nella radio non viene scritto nulla.
 8ac6a684	1. Collegamento
@@ -1160,6 +1124,7 @@ a98cab0f	radio analogiche e DMR
 49585ee4	solo radio analogiche
 dad41bf2	solo radio DMR
 408e37a8	meno radio = ricerca più veloce
+4ade63e6	Identificazione automatica
 cb490c05	🔄 Abilita identificazione automatica
 f841c2d5	Collega il cavo: la radio viene riconosciuta da sola, anche se la accendi dopo, e si apre la sua scheda con i canali letti.
 8c51a753	Più cavi: ogni radio viene cercata sul suo cavo, tutte insieme.
@@ -1202,6 +1167,8 @@ a2c24314	Radio già identificata: la sua scheda è già aperta. La memoria non �
 6277ad4b	Canali presenti
 a2e17f3f	Apri i canali nella scheda della radio
 eaca0fcf	come «Leggi dalla radio»: poi puoi modificarli e salvarli
+2b1a4e7b	tentativo
+311a57ed	tentativi
 d1ed37b2	Copia della lettura
 5cdbe3ab	Apertura…
 28b12cd7	Ricerca interrotta. Per riprenderla premi «Identifica Radio».
@@ -1263,7 +1230,6 @@ bab1042c	Chiudi IU0VYT Flash.
 ad3a69ec	Estrai l'archivio .zip.
 8552989a	Sostituisci il vecchio «IU0VYT Flash.exe» con quello nuovo.
 4501d72f	Archivio ponti, impostazioni e copie di sicurezza restano dove sono.
-af9df3a3	📂 Mostra nella cartella
 589b12f1	Canali e ponti delle radio ricetrasmittenti di {0} marche · archivio ponti · aggiornamento del firmware
 b55ce31c	Data di compilazione
 531151cb	Autore
@@ -1538,6 +1504,7 @@ ca4751b9	Aggiungi all'archivio
 f93c1ba8	Lettura delle impostazioni…
 eb86ce5e	Impostazioni della radio
 42dcf8e8	Impostazioni non disponibili.
+9007593f	CHIRP
 e0004bfa	Tabella ricavata dal codice di CHIRP per questa radio e verificata con esso.
 3c8dfdbf	Tabella ricavata dal codice di CHIRP e verificata sul
 b3907a40	Tabella ricavata dal codice di CHIRP e verificata sul {0}: sono mostrate solo le voci su cui i due concordano.
@@ -1582,19 +1549,11 @@ fbed7cfc	Errore
 d10fcaa3	Media
 f1705521	Bassa
 85cb0a36	footer button
-d41fb720	Schermata iniziale
-a2fee67e	Tutti i modelli di radio: canali, ponti e firmware
-bca837b3	Riconosci la radio collegata: marca, modello, tipo, firmware e altre informazioni
-52bcaf6a	Converti i canali di qualsiasi radio o file nel formato di qualsiasi altra radio
-6f8a340e	Guida rapida e scorciatoie (F1)
+eb8bc588	Guida breve, tasti rapidi e manuale utente (F1)
 d64e2776	Chiudi il programma
 365bce91	Interrompe questa ricerca (riparte da sola al prossimo collegamento; per non usarla più: scheda Identifica)
-33bfcebe	🏠 Home
-dff32150	📻 Modelli
-db6f7e33	🔁 Converti
-4349aea2	ℹ Info
 51197016	Identifica Radio
-8b76160e	? Guida
+1e66d7d2	? Aiuto
 313ba495	Esci
 a3aa945a	l'indirizzo risponde, ma nell'elenco non c'è nessun ponte importabile
 deb5464b	richiesta non valida
@@ -2056,6 +2015,7 @@ af02d6fc	UV-13 Pro / TP-8Plus
 16f73dd8	UV-13Pro
 a8e608ec	TP-8Plus
 cd5ce956	UV-13 Pro
+685545a9	5RH Pro / K67 Pro
 9a1def02	K67 Pro
 7a1bb29d	UV-5RH Pro
 06880ba5	5RH Pro
@@ -2093,6 +2053,7 @@ eede0e76	Il programma del costruttore è lo stesso della BF-T17 PMR446 (cambia s
 fd9de52c	W31D (GMRS)
 444d2866	Versione digitale (serie D) per gli USA: 30 canali. Protocollo del programma del costruttore «BF Series CPS», presente anche in CHIRP («Baofeng digital»).
 d1d536b3	Versione digitale (serie D) della BF-T20: 30 canali. Protocollo del programma del costruttore «BF Series CPS», presente anche in CHIRP («Baofeng digital»).
+f557a428	UV-25 Plus
 1fee9910	Aggiornamento del firmware (guida e programma)
 a412407c	Canali secondo il programma del costruttore «BF-UVs CPS». Firmware .kdhx con il protocollo del programma «Baofeng Bootloader Pro».
 c4bd1ebb	UV-5RM Plus GPS
@@ -3937,7 +3898,6 @@ d7c84c5d	{0} con il firmware libero nicFW880 / nicFW950: 999 canali con nomi fin
 af95c12e	Radtel RT-880 / RT-880G (firmware nicFW880)
 d95de8c6	Radtel RT-880 e RT-880G (e iRadio UV-98)
 91fd00ac	Radtel RT-950 Pro (firmware nicFW950)
-82ebbc1d	Radtel RT-950 Pro
 b9ae89b8	Radioddity GD-77
 38c31cf1	Radioddity GD-77S
 7aaa4cf7	Baofeng DM-1801
@@ -5335,6 +5295,7 @@ d18911e4	Bajeton BJ-8300: firmware TEMPRA {0}
 8ae5e410	Ricerca della radio ({0} di {1})
 b7f429f1	Provo: {0}
 66fd240f	le informazioni lette dalla radio non sono valide
+49bcaffa	identificata
 4ec6c830	Lettura: {0}
 c16f2ebf	{0}: controllo breve non riuscito ({1}): si passa alla lettura normale
 416bef96	{0}: lettura fatta solo dell'eco del cavo, nessuna radio
@@ -5422,6 +5383,12 @@ b1f95df4	Impossibile creare la cartella dei dati:
 8431427a	Impossibile avviare il programma:
 dc7b312a	Il programma è aperto nel browser (il componente WebView2 di Windows non è disponibile).
 8350c88c	Premi OK quando hai finito, per chiudere il programma.
+eef2ac3d	Manuale_IU0VYT_Flash_IT.pdf
+45d0fd64	User_Manual_IU0VYT_Flash_EN.pdf
+fe6f0f5b	il manuale utente non è ancora disponibile sul server: riprova più tardi
+480c9c5f	il server ha restituito una pagina web invece del manuale in PDF
+7545753b	Salva il manuale utente
+e354c8a0	Documento PDF (*.pdf)|*.pdf
 732a0f1b	NONE
 e966261e	MONTE
 ab76205e	Monte

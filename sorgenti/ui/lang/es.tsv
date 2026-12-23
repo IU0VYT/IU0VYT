@@ -173,8 +173,6 @@ eba6c88c	Radio elegida: {0}. No se ha escrito nada en la radio.
 5f4dff94	Has elegido un dispositivo no compatible con los datos que intentas enviar a la radio.
 8d0fd419	Escribir igualmente el {0}
 453ecaec	Escribir igualmente los {0} {1}
-7d0412d7	Enviar solo el {0} {1}
-3c89658f	Enviar solo los {0} {1}
 3144f27f	Radio vendida como
 e06ec7fe	GMRS
 1e871468	Radio no compatible con los datos que enviar
@@ -240,8 +238,6 @@ a08cda3c	Las radios ya abiertas en el programa están marcadas con ●. Si la ra
 4c4d6311	gestión: {0}
 f8e483e0	No se encontró ningún modelo.
 142cdb12	Confirma la radio de destino
-52ce35f6	Has elegido: {0} ¿Seguro que es exactamente el modelo de la radio en la que escribir?
-3718c6f9	Con un modelo equivocado la radio no responde o los canales escritos no se pueden leer.
 76b0174b	¿La radio ya está conectada al cable de programación y encendida?
 e1ea85c4	Sí: modelo correcto y radio conectada
 17e83671	Canales de la radio después del envío: si quieres conservar una copia, guárdalos en un archivo.
@@ -309,13 +305,7 @@ ac216d00	cable USB
 a23d1be4	de la radio al PC
 3f381150	Conecta el cable de programación al PC y a la radio
 1f181050	y deja el volumen a la mitad
-b6f1c98b	Se enviarán
 a6f44251	{0} canales
-57b1984a	de la {0} {1}, adaptados a la radio.
-8f62e833	en lugar de todos los canales
-32207280	de la radio (los existentes se borrarán)
-a53c008e	posiciones libres
-899d9feb	de la radio (los canales existentes se quedan)
 54965c73	Se escribirán
 57fb7029	: los canales de la radio se sustituirán por los de la tabla.
 7acecc63	Los canales leídos aparecerán en la tabla: luego podrás modificarlos y guardarlos en un archivo.
@@ -358,9 +348,6 @@ eec861ba	Controlador WinUSB con Zadig
 f1f6b231	1) enciende la radio conectada al PC; 2) en Zadig: Options → List All Devices; 3) elige el dispositivo con ID USB 0483 DF11 (a menudo «STM32 BOOTLOADER» o «DM-1701»);
 e464810d	4) controlador «WinUSB», luego «Install Driver» (o «Replace Driver»). Atención: después de esto el programa del fabricante no verá la radio hasta que reinstales su controlador.
 7a9a1458	Envío completado:
-f1b44046	{0} en la {1}
-1a7b8652	1 canal escrito
-cc188609	canales escritos
 a3a4c4b4	({0} no enviados: ver los avisos)
 c07046e7	⚠ La relectura de verificación no ha funcionado (la radio no estaba lista después de escribir): ver los avisos.
 c77b7641	La verificación ha encontrado diferencias
@@ -436,108 +423,21 @@ c7011ac3	seleccionados ({0})
 f6b14b8c	Los nombres que has modificado a mano se sustituirán (puedes deshacer con Ctrl+Z).
 86283f58	Regenerar
 ad1e5c13	Renombrados {0} repetidores.
-6ca4d928	Guía rápida
-a0cd474c	Con el
-98d05a96	cable de programación
-2e120797	puedes leer los canales de la radio («📻 Leer de la radio»), modificarlos y escribirlos («📻 Escribir en la radio»). También puedes trabajar con los
-9e8ad317	del programa original (K67 Pro:
-6b9ad4e2	; Bajeton 8300:
-10d03253	): ábrelos, modifícalos y guárdalos. Antes de guardar encima de un archivo se conserva una copia
 d430a0f7	Modelos de radio
-b0ebf5cb	Al iniciar aparece la pantalla «🏠 Home». Las pestañas de las radios (también Baofeng K67 Pro y Bajeton 8300) se abren desde la galería de modelos y se cierran con ×.
-41969058	La pestaña «📻 Modelos» enumera las radios de todas las marcas (Baofeng, Bajeton, Quansheng, Retevis, Radtel, Radioddity, TIDRADIO y otras; elige la marca en el menú «Todas las marcas»), divididas entre «MODELOS COMPATIBLES» y «MODELOS NO COMPATIBLES» (con el número de modelos) y, en cada parte, por tipo (Radioaficionado, DMR, GMRS / FRS, PMR446 y uso libre, Para niños); dentro de cada tipo los modelos se agrupan por marca (primero Baofeng y Bajeton, luego las demás), en orden alfabético. Cada modelo tiene su propia ficha, aunque se gestione como otro (p. ej. UV-5RA como UV-5R; los modelos equivalentes indicados en la tabla de CHIRP lo dicen en la ficha). Busca el modelo y filtra por marca, tipo y funciones. Haz clic en la radio para abrir su pestaña de canales, actualizar su firmware o descargar los programas y manuales del fabricante.
-f1fe51ce	Las radios gestionadas con los controladores de
 9007593f	CHIRP
-6684be5b	(más de 70 modelos) se leen y se escriben por cable y se guardan en archivos
-3ea71bcb	, que también se abren con CHIRP; también se abren los archivos .img guardados con CHIRP. Los ajustes de la radio se quedan como se leyeron: se modifican canales y repetidores.
-35ec8099	Si una radio existe en varias versiones (p. ej. UV-5RX3), elige la correcta: si no lo es, la radio no responde y no se modifica.
-c9e33f93	Canales solo de recepción: escribe OFF en la columna TX (si la radio lo permite). Los canales se copian entre las radios abiertas con Copiar y Pegar (Ctrl+C, Ctrl+V).
-b8c95a99	Cada canal tiene una casilla a la izquierda para marcarlo; la casilla de la cabecera de la columna marca los canales visibles, «☑ Seleccionar todos» y «☐ Deseleccionar todos» valen para todos los canales de la radio (también en las otras zonas). Las operaciones con los canales elegidos («Enviar a otra radio», «→ Archivo») usan los canales marcados o, si no has marcado ninguno, los seleccionados con un clic.
-cec99a61	«📻 Enviar a otra radio» escribe los canales elegidos en otra radio conectada con el cable: elige marca y modelo en los menús desplegables y si ponerlos en las posiciones libres o en lugar de todos los canales, confirma el modelo y que la radio esté conectada; el programa comprueba la compatibilidad (rangos de frecuencia, equipos PMR446 / GMRS, canales digitales), lee la radio y guarda una copia de seguridad, adapta los canales (nombres, tonos, potencias…), los escribe y vuelve a leer la radio para comprobarlos. Los ajustes de la radio se quedan como se leyeron; si algo va mal antes de escribir, no se escribe nada en la radio.
-c22b6bc3	Radio por cable
-051c2f61	Elige el puerto COM del cable (si no aparece, conecta el cable, instala el controlador y pulsa «Actualizar»). Enciende la radio antes de empezar.
-aeb54d4b	Antes de escribir, por defecto el programa lee la radio y guarda una copia de seguridad; después de escribir vuelve a leer la radio y comprueba los canales. Las copias están en la carpeta «copie_radio» junto al archivo.
-9857fabc	Con los canales se escriben también los ajustes generales del archivo abierto: para conservar los de la radio, lee primero la radio.
-9ec4a416	K67 Pro: si en la radio hay una contraseña de programación, escríbela en la ventana. Como en el programa original, la escritura se rechaza si la banda de frecuencia de la radio es distinta de la del archivo: en ese caso lee primero la radio y trabaja con los canales leídos.
-45fbe818	Actualización del firmware Baofeng
-a5ad10d1	, cargador KDH): modo automático con la radio encendida, o manual con la radio encendida manteniendo pulsado el PTT. El firmware debe ser el del chip de radio de tu radio (BK4819, AT1846S…): las versiones no son intercambiables. El mismo cargador se usa para las radios de la misma familia (K5 Plus, UV-5RM Plus, UV-17R, UV-17R Plus, UV-21R, UV-21L, UV-21, BF-T60 / TR-988UV) con los archivos del fabricante: el modelo se reconoce por el nombre del archivo y hay que confirmarlo escribiéndolo.
 f557a428	UV-25 Plus
-f8de2a82	y radios del programa «BF-UVs Pro CPS» (
-21409ebc	UV-28 Pro, UV-29 Pro / SW-9, AR-152 Pro, UV-7B, UV-32
-fba63388	; archivo
-fbab5094	, cargador «Baofeng Bootloader Pro», plataforma H802). Baofeng publica el firmware solo para la UV-25 Plus: para las demás radios hacen falta los archivos del fabricante y el modelo indicado por el nombre del archivo hay que escribirlo para confirmar.
-1888f5dc	(archivo .kdh) y
 627df068	Bajeton BJ-9000
-aeede3d5	(archivo .Firmware) con sus cargadores.
 685545a9	5RH Pro / K67 Pro
-ac1fc04d	«BF_5RH»): la radio debe estar en modo de actualización; declara su electrónica (V1 o V2) y, si el archivo es para la otra, la actualización no empieza.
-dd3df312	Actualización del firmware Quansheng
-f5304994	UV-K5, UV-K5(8), UV-K6, UV-5R Plus
-2737fb07	de Quansheng): apaga la radio, vuelve a encenderla manteniendo pulsado el PTT (linterna encendida, pantalla apagada) y empieza la actualización. Si el firmware no es para el tipo de cargador de la radio, la radio no se toca.
-676fcd5f	Actualización del firmware Radtel y TIDRADIO (4.3)
-8d9ce808	Radtel RT-470, RT-470L, RT-470X, RT-495, RT-630
-017e3931	de Radtel): cargador «JJCC Bootloader Pro», como la UV-25 Plus; en manual enciende la radio manteniendo pulsadas las teclas laterales 2 y 3. RT-470: firmware 1.x solo para la placa antigua, 2.x solo para la nueva (menú 55).
-b79598a3	TIDRADIO TD-H3, TD-H8, Radtel RT-730
-e4078847	): empieza la actualización y enciende la radio manteniendo pulsado el PTT. El cargador no comprueba el modelo: escribe el indicado por el archivo.
-b71ef217	Actualización del firmware Retevis (4.4 y 4.5)
-5f3045e7	de Retevis, cargador 7.x como UV-K5 V3 y UV-K1): radio apagada y vuelta a encender manteniendo pulsado el PTT; el programa envía el firmware solo si el cargador es de la misma familia (p. ej. 7.00).
-192623c1	de Retevis): radio en modo de actualización según indica Retevis, luego «Iniciar actualización». Si el envío se interrumpe no enciendas la radio normalmente: repite enseguida la actualización.
-a79df1df	de Retevis, 4.5): radio apagada y encendida manteniendo pulsados PTT y P1 (indicador verde); elige la potencia de la radio (5 W o 10 W, como en el programa de Retevis) y pulsa «Iniciar actualización». Si el envío se interrumpe no enciendas la radio: repite enseguida la actualización.
-5abbf637	Actualización del firmware (Bajeton BJ-8300 y BJ-7800)
-18c71f5b	La BJ-7800 usa el mismo programa de actualización que la BJ-8300 (archivo
-93f79e4b	, p. ej. BJ7800_CN_EN_V0.17_20251126.anc): se actualiza igual, desde su pestaña o desde la galería de modelos. El modelo se reconoce por el nombre del archivo.
-ba1633c1	En la pestaña Bajeton 8300 (desde la galería de modelos) pulsa «⬆ Actualizar firmware». Elige el archivo
-c8eda081	del PC o descárgalo de Internet (también enlaces de Google Drive o Dropbox): puede estar dentro de archivos comprimidos
-6256ae35	, incluso uno dentro de otro. El programa comprueba el formato del archivo, la plataforma, el nombre y la huella de los firmwares oficiales conocidos; los firmwares descargados se guardan en la carpeta «firmware» junto al archivo.
-58d0b832	Antes de enviar el firmware, la radio se
 49bcaffa	identifica
-0b797285	con el protocolo de programación de la Bajeton 8300 (y, por defecto, se guarda una copia de sus canales); si no responde como una Bajeton 8300 la actualización no empieza. Igualmente debes confirmar que la radio es una BJ-8300.
-6ae9726c	Modo de recuperación, para una radio que no arranca: la radio no puede identificarse, así que hay que confirmarla escribiendo BJ8300.
-9ea5d63a	Durante la actualización no apagues la radio ni desconectes el cable. El protocolo es el del programa original «BinTe ANC Bootloader» V1.1.
-478d1005	Doble clic,
 fae64524	Intro
-f3c16997	para modificar una celda; también puedes empezar a escribir directamente.
 caa03a5e	Esc
-ec36c12d	cancela la modificación.
-6ee94376	Frecuencias en MHz (145.600 o 145,600). El shift se escribe -0.6, +1.6, +5: el TX se calcula. Los tonos son subtonos CTCSS (p. ej. 88.5) o códigos DCS (p. ej. D023N, D023I invertido); vacío = OFF.
-976a0d18	Selección: clic,
-a00a9387	Mayús
-d05c9fb9	+clic para un intervalo,
 8644f384	Ctrl
-1f875584	+clic para añadir,
-40313bc1	copiar, cortar, pegar (también entre las dos radios y desde el archivo, con las adaptaciones indicadas);
 0d23a392	Supr
 fb741ab7	Insert
-76ed0c1c	inserta una fila;
 7dafeffc	Alt
-03b305a2	deshace o rehace la última modificación;
-9cdddeef	guarda el archivo.
-0ee34f77	Bajeton: 15 zonas de 64 canales; elige la zona en la barra sobre la tabla, «Todas» para verlas juntas, «Mover a zona» para mover los seleccionados. Con los archivos de BT-11_CPS v1.0.9 configurados en «todos los canales» (⚙ Ajustes → División de los canales) los 960 canales están en una sola lista, como en el programa original.
-16817b03	Nombres: máximo 16 caracteres en la K67 y 12 en la Bajeton. Potencia media solo en la Bajeton (en la K67 pasa a Alta).
-f0c8d97c	«✎ Edición en bloque» cambia a la vez potencia, ancho de banda, escaneo, subtonos, desplazamiento o transmisión de los canales marcados (o seleccionados): solo cambian los elementos elegidos, el resto de cada canal queda como está (se deshace con
-e9f18966	«✎ Nombres de las zonas» (Radtel RT-950 Pro, RT-950, RT-920, RT-910, Bajeton BJ-9000 y BJ-7700, HI-UV850 Pro; zonas de las radios DMR RD-5R, DM-1801 y DM-32UV) da un nombre a cada zona en lugar de «Zona 1», «Zona 2»…; también con doble clic en la zona. Los nombres se leen y escriben por cable junto con los canales y se guardan en el archivo .img.
 06e1cc67	Identificar la radio
-338f1a9c	Pestaña «🔎 Identificar»: elige el puerto del cable (o «USB» para RD-5R, DM-1801, DM-1701) y pulsa «Identificar la radio». El programa prueba los protocolos de lectura de todas las radios que conoce, lee la que responde y muestra marca, modelo, tipo, rangos, firmware o identificador, canales y, en las radios DMR USB, ID DMR y nombre. No se escribe ningún dato en la radio. Sin radio la búsqueda completa dura unos 50 segundos; las radios ya reconocidas antes se prueban primero.
 4ade63e6	Identificación automática
-325d1dfa	(«🔄 Activar identificación automática», opción recordada): en cualquier pestaña el programa escucha continuamente todos los puertos de los cables: reconoce la radio aunque la enciendas después, y varias radios en cables distintos a la vez, y abre sus pestañas (si una pestaña ya está abierta aparece «¡¡Radio ya identificada!! Pestaña de la radio ya abierta»). El recuadro «Identificación de la radio en curso» aparece solo para el cable al que está conectada una radio que responde (nunca para un cable sin radio). Tras el reconocimiento el puerto de esa radio se detiene: para otra radio en el mismo cable pulsa «🔎 Identificar radio» arriba a la derecha, junto a «? Guía» (gris si la función está desactivada; con muchas pestañas abiertas se reduce a la lupa).
-50ca13ac	Si varios modelos tienen el mismo protocolo y la misma memoria, elige el tuyo de la lista antes de abrir los canales.
-82e47852	DM-1701: en la ventana «Leer de la radio» el estado del controlador USB, «Instalar el controlador USB…» (paquete del fabricante) o WinUSB con Zadig.
-a3495df1	BTECH DMR-6X2 / PRO: en la galería «🧭 Actualización guiada…» comprueba los archivos del firmware oficial y guía paso a paso el programa de BTECH.
-0f14a55c	Convertir, importar y exportar
-469975b0	Pestaña «🔁 Convertir»: elige un archivo (K67 .xlc, Bajeton .dat v1.0.8 o v1.0.9, imágenes .img de cualquier radio incluso guardadas con CHIRP, CSV de CHIRP, tablas Excel/CSV) o una pestaña abierta, y luego el formato de destino: CSV de CHIRP (universal), Excel, CSV, el archivo .xlc de la K67, el .dat de la Bajeton o la imagen .img de cualquier radio compatible. Los canales se adaptan a la radio de destino y se listan los cambios.
-787117bf	Para la imagen .img de una radio hace falta una imagen de esa radio, es decir, la copia completa de su memoria (leída por cable con «Leer de la radio», también desde el botón «📻 Leer ahora la radio conectada…» del convertidor, o abierta desde un archivo .img guardado aquí o con CHIRP): contiene ajustes y calibración, que no se pueden inventar. Solo se cambian los canales.
-24965fd4	«📥 Importar…» en la pestaña de una radio inserta los canales de cualquiera de estos archivos, adaptados, en las posiciones que elijas.
-e9a3bc2c	«Exportar…» guarda los canales en Excel, CSV o CSV de CHIRP; «🔁 Para otra radio…» abre el convertidor con los canales de la pestaña.
 f566b744	Archivo de repetidores
-d09a7a1e	La lista actualizada de los repetidores italianos la pone a disposición de todos, gratuitamente,
-dfc92537	(www.ik2ane.it): gracias a su trabajo es posible el archivo de repetidores.
-5ce920a9	«Importar» lee la lista de IK2ANE de Internet (dirección ya configurada, modificable) o de archivos .xls/.xlsx/.csv, también exportados desde CHIRP o desde este programa.
-9c4fd873	Los shifts y tonos escritos de forma irregular se interpretan; las filas dudosas aparecen en amarillo con ⚠ y el aviso explica qué se ha decidido.
-8b7aba4f	Filtra por banda, tipo, estado, región, provincia, red o texto y luego marca los repetidores que te interesen (casilla a la izquierda, o «☑ Seleccionar todos» / «☐ Deseleccionar todos»: «Seleccionar todos» marca los repetidores visibles con los filtros, «Deseleccionar todos» desmarca todos, también los ocultos por los filtros; la barra inferior indica cuántos marcados están ocultos; las marcas quedan guardadas en el archivo).
-d9de2e37	«🗑 Eliminar» quita del archivo los repetidores marcados (o, si no has marcado ninguno, los seleccionados; la tecla Supr elimina las filas seleccionadas); «🗑 Eliminar todos» vacía el archivo, también de los repetidores ocultos por los filtros. Ambos piden confirmación y se pueden deshacer con ↶ (Ctrl+Z).
-c36e402b	«📻 Enviar a la radio» escribe los repetidores marcados (o, si no has marcado ninguno, los seleccionados) en la radio de destino indicada sobre la tabla: si ya hay una radio elegida te pide confirmación; si no, puedes elegirla en la lista de todas las radios compatibles, dividida por marca y tipo, con cada modelo listado por separado en orden alfabético.
-c6d292c0	Antes de escribir se comprueba que los repetidores sean compatibles con la radio elegida: frecuencias dentro de los rangos de la radio, ningún repetidor de radioaficionado en un equipo PMR446 / de uso libre o GMRS, ningún repetidor solo digital (DMR, C4FM, D-Star, NXDN) en una radio solo analógica (en las radios DMR los repetidores solo DMR pasan a ser canales DMR). Si algo no cuadra aparece un aviso: puedes cancelar, elegir otra radio o, si parte de los repetidores es compatible, enviar solo esa parte. Las radios vendidas como PMR446 / uso libre o GMRS que aceptan también las frecuencias de radioaficionado (rangos del controlador obtenidos del programa del fabricante) reciben un aviso amarillo en lugar del bloqueo: puedes escribir igualmente los repetidores, tanto con «Enviar a la radio» como desde la pestaña de la radio. Respeta la normativa: en Italia transmitir en frecuencias de radioaficionado requiere licencia y un equipo PMR446 homologado no debe modificarse.
-96949b1e	Canales digitales (DMR en la DM-32UV, digitales cifrados en las PMR de la serie D): columna «Modo»; los subtonos solo valen para los canales analógicos y los canales digitales no se copian en las radios solo analógicas.
 9d362095	El archivo se guarda solo en:
 41cb87c4	Excel (.xlsx)
 6e8a5ae2	Excel 97-2003 (.xls)
@@ -1307,7 +1207,6 @@ d41fb720	Pantalla de inicio
 a2fee67e	Todos los modelos de radio: canales, repetidores y firmware
 bca837b3	Reconocer la radio conectada: marca, modelo, tipo, firmware y otra información
 52bcaf6a	Convertir los canales de cualquier radio o archivo al formato de cualquier otra radio
-6f8a340e	Guía rápida y atajos (F1)
 d64e2776	Cerrar el programa
 365bce91	Detiene esta búsqueda (se reanuda sola en la próxima conexión; para no usarla más: pestaña Identificar)
 33bfcebe	🏠 Inicio
@@ -1315,7 +1214,6 @@ dff32150	📻 Modelos
 db6f7e33	🔁 Convertir
 4349aea2	ℹ Info
 51197016	Identificar radio
-8b76160e	? Guía
 313ba495	Salir
 31a78887	Identificación de la radio en curso. Espera, por favor.
 89522b8f	estado {0}: comando {1} inesperado
@@ -7325,3 +7223,72 @@ bcf73941	Radio profesional móvil: se programa con el cable de programación Ken
 13e08eab	TK690Radio / TK790Radio / TK890Radio
 149545bb	Kenwood TM-D700A / TM-D700E
 56c1f9f5	ABCDEFGHIJKLMNOPQRSTUVWXYZ 1234567890()/\*@-+,.#_
+3d0e40e9	repetidores
+490e53cd	repetidor
+0414e6df	canal
+0814ed2b	canales
+36d2d905	todas
+2b1a4e7b	intento
+311a57ed	intentos
+6fb760b9	Bandas
+78a45683	Ayuda
+1e66d7d2	? Ayuda
+eb8bc588	Guía breve, atajos de teclado y manual de usuario (F1)
+d9e325de	Manual de usuario (PDF)
+88cacb38	La guía completa, con capturas de pantalla y ejemplos, en inglés. Se descarga de Internet.
+de38a445	⬇ Descargar el manual de usuario
+4d9617d9	En 5 pasos
+4c3ee2e2	Conecta el cable de programación y enciende la radio.
+3d893971	Abre «📻 Modelos», busca tu radio y abre su pestaña.
+a19df441	Pulsa «📻 Leer de la radio» y guarda enseguida una copia en un archivo.
+4968df79	Edita los canales: doble clic en una celda.
+cb2a668e	Pulsa «📻 Escribir en la radio» y deja marcadas las dos casillas de «Seguridad».
+e8660bb8	Las pestañas
+442800de	Tus repetidores, para filtrar y enviar a la radio
+e080420e	Versión, actualizaciones, contactos y licencia
+c71e3e3f	Frecuencias en MHz: 145.600 o 145,600.
+ca0aff09	Shift: -0.6, +1.6, +5. La frecuencia de transmisión se calcula sola.
+71e44087	Tonos: 88.5 para CTCSS, D023N para DCS. Celda vacía: ningún tono.
+94a2def5	Solo escucha: escribe OFF en la columna TX, si la radio lo permite.
+e3eff79a	Marca los canales para editarlos en bloque, reenviarlos a otra radio o añadirlos al archivo.
+856474c6	Copiar y pegar funcionan también entre radios distintas.
+515d6332	Antes de escribir, el programa guarda una copia de la radio. Después la vuelve a leer y la comprueba.
+cb9c84d6	Mientras la barra avanza, no apagues la radio ni desconectes el cable.
+5911994f	Firmware: usa solo el archivo exacto de tu radio y sigue las instrucciones de la ventana.
+54c2d495	Respeta las normas de tu país sobre el uso de las frecuencias.
+4a8db62e	Si algo va mal
+821957f3	El puerto del cable no aparece: cambia de toma USB, instala el controlador del cable y pulsa «Actualizar».
+1a721a28	La radio no responde: introduce el conector hasta el fondo, pon el volumen a la mitad y comprueba el modelo.
+c67836d4	Para volver atrás: abre una copia de la carpeta «copie_radio» y escríbela en la radio.
+8d59fc25	Para pedir ayuda: pestaña «ℹ Info», «✉ Escribir al autor».
+cac55829	Atajos de teclado
+ddee3b98	Abre esta ventana
+2ee988b5	Edita la celda
+e0432528	Cancela la edición de la celda
+afc0833b	Guarda el archivo
+a494d0cd	Deshace o rehace el último cambio
+1067f1db	Copiar, cortar, pegar
+df78fe0e	Selecciona todos los canales
+ca59513a	Borra el canal / inserta una fila
+648ba8fb	Mueve los canales seleccionados
+f4afd17a	Descargando el manual de usuario…
+400231e2	📘 Manual de usuario descargado
+2e85a67a	El manual se ha guardado en
+ca449d23	Abrir el manual
+b1e7f4cd	No se pudo abrir el archivo: ábrelo desde la carpeta donde lo guardaste.
+fe6f0f5b	el manual de usuario aún no está disponible en el servidor: inténtalo más tarde
+480c9c5f	el servidor devolvió una página web en lugar del manual en PDF
+7545753b	Guardar el manual de usuario
+e354c8a0	Documento PDF (*.pdf)|*.pdf
+43f84418	1 canal escrito en la {0}
+58e4e368	{0} canales escritos en la {1}
+eef2ac3d	Manuale_IU0VYT_Flash_IT.pdf
+45d0fd64	User_Manual_IU0VYT_Flash_EN.pdf
+9efd8e4f	Has elegido: {0}
+32cb3bae	¿Seguro que es exactamente el modelo de la radio en la que escribir? Con un modelo equivocado la radio no responde o los canales escritos no se pueden leer.
+3e9b6088	Enviar solo el {0} utilizable
+15c8fcf3	Enviar solo el {0} compatible
+5c032b64	Enviar solo los {0} utilizables
+f4816e8f	Enviar solo los {0} compatibles
+4b90d645	Se reenviarán {0} canales del {1} en lugar de todos los canales de la radio (los existentes se borrarán), adaptados a la radio.
+c15c7f65	Se reenviarán {0} canales del {1} a las posiciones libres de la radio (los canales ya presentes se conservan), adaptados a la radio.

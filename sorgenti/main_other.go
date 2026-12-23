@@ -79,6 +79,10 @@ func main() {
 	if u := os.Getenv("GESTIONE_CANALI_BARA_URL"); u != "" && reTestURL.MatchString(u) {
 		baraRelBase = u
 	}
+	// 4.80: indirizzo dei manuali simulato
+	if u := os.Getenv("GESTIONE_CANALI_MAN_BASE"); u != "" && reTestURL.MatchString(u) {
+		manualBase = u
+	}
 	app := newApp(st)
 	if t := os.Getenv("GESTIONE_CANALI_TOKEN"); t != "" {
 		app.token = t

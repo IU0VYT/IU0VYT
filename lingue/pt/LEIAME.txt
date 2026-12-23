@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANAIS, REPETIDORES E FIRMWARE DOS RÁDIOS TRANSCETORES
 =====================================================================
-Versão 4.79.0 - um só ficheiro executável, sem instalação, interface em 13 línguas.
+Versão 4.80.0 - um só ficheiro executável, sem instalação, interface em 13 línguas.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sítio web: https://iu0vyt.github.io/IU0VYT/
 Código-fonte e versões: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,23 @@ QUALQUER GARANTIA): ver LICENSE.txt e AUTORES_E_LICENCAS.txt.
 Esta é a tradução portuguesa de LEGGIMI.txt (o original italiano é o texto de
 referência). As novidades das versões anteriores estão no CHANGELOG.txt italiano da
 pasta principal (CHANGELOG.txt aqui contém a entrada 4.13 traduzida).
+Novidades da 4.80.0:
+- Janela «Ajuda»: o botão «? Guia» chama-se agora «? Ajuda» (tecla F1). O
+  guia é mais curto e esquemático: primeiros passos, separadores, canais,
+  segurança, problemas comuns e atalhos de teclado
+- Manual do utilizador em PDF: descarrega-se a partir da janela «Ajuda», do
+  site e dos README: em italiano com a interface em italiano, em inglês com
+  as outras línguas. É sempre o da última versão estável publicada, anexado à
+  release
+- Textos que ficavam em italiano nas outras línguas: agora traduzidos em
+  «Identificar», nos filtros do arquivo, em «Converter», no reencaminhamento
+  de canais, na importação e na verificação de compatibilidade dos
+  repetidores; em inglês o filtro «Bandas» do arquivo já não é «Bandwidth»
+- Radtel RT-950 Pro: na janela do firmware a confirmação indica o rádio do
+  separador aberto (antes «Bajeton BJ-9000»)
+- Autores e licenças: adicionados os créditos de 58 ficheiros de
+  controladores do CHIRP usados pelos rádios adicionados da 4.50 à 4.79
+- Galeria: 835 modelos de 64 marcas (785 com canais, 703 com definições).
 Novidades da 4.79.0:
 - Kenwood TK-7160, TK-8160 e TK-7162: separadores novos para os rádios móveis
   profissionais (canais, com o driver do CHIRP): 128 posições divididas nas
@@ -1920,7 +1937,7 @@ IDENTIFICAÇÃO AUTOMÁTICA (4.0 - 4.7)
   programa pergunta antes de as substituir.
 - Desde a 4.2, depois do reconhecimento a pesquisa PARA (a função continua ativa):
   para procurar outro rádio no mesmo cabo prima o botão amarelo «🔎 Identificar rádio»
-  em cima à direita, ao lado de «? Guia» (desde a 4.4; fica cinzento e não pode ser
+  em cima à direita, ao lado de «? Ajuda» (desde a 4.4; fica cinzento e não pode ser
   premido se a identificação automática estiver desativada; com muitos separadores
   abertos reduz-se só à lupa). Um cabo ligado ao PC depois (mesmo o mesmo, desligado e
   voltado a ligar) é procurado sozinho.

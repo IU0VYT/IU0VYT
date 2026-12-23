@@ -107,8 +107,9 @@ const Dialogs = {
       if (!pick) return null;
       Dialogs.lastForward = pick;
       const c = await chooseDlg('Conferma la radio di destinazione',
-        `Hai scelto: ${pick.label}\n\nSei sicuro che sia proprio questo il modello della radio in cui scrivere? ` +
-        'Con un modello sbagliato la radio non risponde oppure i canali scritti non sono leggibili.\n\n' +
+        // 4.80: un testo per ogni capoverso, così ognuno si traduce per intero
+        `Hai scelto: ${pick.label}` + '\n\n' +
+        'Sei sicuro che sia proprio questo il modello della radio in cui scrivere? Con un modello sbagliato la radio non risponde oppure i canali scritti non sono leggibili.' + '\n\n' +
         'La radio è già collegata al cavo di programmazione e accesa?',
         [{ id: 'no', label: 'Annulla' }, { id: 'other', label: 'Cambia radio…' }, { id: 'ok', label: 'Sì: modello giusto e radio collegata', primary: true }]);
       if (!c || c === 'no') return null;
@@ -325,11 +326,15 @@ const Dialogs = {
     const title = fwd ? 'Inoltra ad altra radio — ' + fw.label : (write ? 'Scrivi nella radio' : 'Leggi dalla radio') + ' — ' + view.def.name;
     return new Promise(resolve => {
       let running = false, result = null, timer = null, finished = false;
+      // 4.80: la frase dell'inoltro è un testo intero (prima era spezzata dai grassetti e
+      // nelle altre lingue restava a metà in italiano)
+      const fwdText = !fwd ? '' : fw.mode === 'replace'
+        ? `Saranno inoltrati ${n} canali del ${esc(fw.from)} al posto di tutti i canali della radio (quelli presenti verranno cancellati), adattati alla radio.`
+        : `Saranno inoltrati ${n} canali del ${esc(fw.from)} nelle posizioni libere della radio (i canali già presenti restano), adattati alla radio.`;
       const m = openModal(`<div class="dialog mid" data-cable><header>📻 ${esc(title)}</header><div class="body">
         <div data-setup>
           <p>${usb ? 'Collega il <b>cavo USB</b> della radio al PC' : 'Collega il cavo di programmazione al PC e alla radio'}, poi <b>accendi la radio</b>${usb ? '' : ' e tieni il volume a metà'}.
-          ${fwd ? `Saranno inoltrati <b>${n} canali</b> del ${esc(fw.from)} ${fw.mode === 'replace' ? '<b>al posto di tutti i canali</b> della radio (quelli presenti verranno cancellati)'
-            : 'nelle <b>posizioni libere</b> della radio (i canali già presenti restano)'}, adattati alla radio.`
+          ${fwd ? `<span>${fwdText}</span>`
             : write ? `Saranno scritti <b>${n} canali</b>: i canali presenti nella radio verranno sostituiti da quelli della tabella.` : 'I canali letti compariranno nella tabella: poi potrai modificarli e salvarli in un file.'}</p>
           ${usb ? `<div class="row"><label class="l">Collegamento</label><span><b>USB</b> — ${usb === 'dfu'
             ? 'serve il driver USB del costruttore (cartella «DM-1701 USB Driver» del suo pacchetto) oppure il driver WinUSB (Zadig): vedi qui sotto'
@@ -451,11 +456,14 @@ const Dialogs = {
           if (fwd) {
             const r = st.result || {};
             const v = r.verified;
-            fin.innerHTML = `✅ <b>Inoltro completato:</b> ${r.count === 1 ? '1 canale scritto' : (r.count || 0) + ' canali scritti'} nella ${esc(fw.label)}` +
-              (r.skipped ? ` (${r.skipped} non inoltrati: vedi le segnalazioni)` : '') + '. ' +
+            // 4.80: ogni frase in un suo elemento, così si traduce per intero (prima «2 canali
+            // scritti nella …» restava in italiano nelle altre lingue)
+            const what = r.count === 1 ? `1 canale scritto nella ${esc(fw.label)}` : `${r.count || 0} canali scritti nella ${esc(fw.label)}`;
+            fin.innerHTML = `✅ <b>Inoltro completato:</b> <span>${what}</span>` +
+              (r.skipped ? ` <span>(${r.skipped} non inoltrati: vedi le segnalazioni)</span>` : '') + '. <span>' +
               (r.verifyNoRead ? '⚠ La rilettura di verifica non è riuscita (la radio non era pronta dopo la scrittura): vedi le segnalazioni.'
                 : v === false ? '⚠ <b>La verifica ha trovato differenze</b>: controlla le segnalazioni.'
-                : v ? 'I canali riletti dalla radio corrispondono a quelli scritti. Puoi spegnere e riaccendere la radio.' : '');
+                : v ? 'I canali riletti dalla radio corrispondono a quelli scritti. Puoi spegnere e riaccendere la radio.' : '') + '</span>';
             if (fw.adopt && r.radio && fw.onShow) {
               const sb = $('[data-show]', el);
               sb.style.display = '';
@@ -795,142 +803,90 @@ const Dialogs = {
     };
   },
 
+  // 4.80: «Aiuto» (prima «? Guida»): guida breve e schematica, più il pulsante che
+  // scarica il manuale utente in PDF (italiano con l'interfaccia in italiano,
+  // inglese con tutte le altre lingue). La guida completa è il manuale.
   help() {
-    const m = openModal(`<div class="dialog mid help"><header>Guida rapida</header><div class="body">
-      <p>Con il <b>cavo di programmazione</b> puoi leggere i canali dalla radio («📻 Leggi dalla radio»), modificarli e scriverli («📻 Scrivi nella radio»).
-      Puoi anche lavorare sui <b>file</b> del programma originale (K67 Pro: <b>.xlc</b>; Bajeton 8300: <b>.dat</b>): aprili, modificali e salvali.
-      Prima di salvare sopra un file ne viene conservata una copia <b>.bak</b>.</p>
-      <h4>Modelli di radio</h4><ul>
-        <li>All'avvio compare la schermata «🏠 Home». Le schede delle radio (anche Baofeng K67 Pro e Bajeton 8300) si aprono dalla galleria dei modelli
-          e si chiudono con ×.</li>
-        <li>La scheda «📻 Modelli» elenca le radio di tutte le marche (Baofeng, Bajeton, Quansheng, Retevis, Radtel, Radioddity, TIDRADIO e altre; scegli la marca dal menu «Tutte le marche»), divise tra «MODELLI COMPATIBILI» e «MODELLI NON COMPATIBILI» (con il numero di modelli) e,
-          in ciascuna parte, per tipologia (Radioamatoriali, DMR, GMRS / FRS, PMR446 e uso libero, Per bambini); dentro ogni tipologia i modelli sono separati per marca (prima Baofeng e Bajeton, poi le altre),
-          in ordine alfabetico. Ogni modello ha la sua
-          scheda, anche quando la gestione è la stessa di un altro (es. UV-5RA come UV-5R; i modelli equivalenti indicati dalla tabella di CHIRP lo dicono nella scheda).
-          Cerca il modello e filtra per marca, tipo e funzioni. Clic sulla radio per aprirne la scheda dei canali, aggiornarne il firmware o scaricare programmi e manuali del costruttore.</li>
-        <li>Le radio gestite con i driver di <b>CHIRP</b> (oltre 70 modelli) si leggono e si scrivono via cavo e si salvano in file <b>.img</b>, apribili anche con CHIRP;
-          si aprono anche i file .img salvati con CHIRP. Le impostazioni della radio restano quelle lette: si modificano canali e ponti.</li>
-        <li>Se una radio esiste in più versioni (es. UV-5RX3) scegli quella giusta: se non lo è, la radio non risponde e non viene modificata.</li>
-        <li>Canali di sola ricezione: nella colonna TX scrivi OFF (se la radio lo permette). I canali si copiano tra le radio aperte con Copia e Incolla (Ctrl+C, Ctrl+V).</li>
-        <li>Ogni canale ha una casella a sinistra per spuntarlo; la casella in testa alla colonna spunta i canali visibili, «☑ Seleziona tutti» e «☐ Deseleziona tutti»
-          valgono per tutti i canali della radio (anche nelle altre zone). Le operazioni sui canali scelti («Inoltra ad altra radio», «→ Archivio») usano i canali
-          spuntati oppure, se non ne hai spuntati, quelli selezionati con il clic.</li>
-        <li>«📻 Inoltra ad altra radio» scrive i canali scelti in un'altra radio collegata con il cavo: scegli marca e modello dai menu a tendina e se metterli nelle
-          posizioni libere o al posto di tutti i canali, conferma il modello e che la radio sia collegata; il programma controlla la compatibilità (gamme di frequenza,
-          apparati PMR446 / GMRS, canali digitali), legge la radio e ne salva una copia di sicurezza, adatta i canali (nomi, toni, potenze…), li scrive e rilegge la radio
-          per verificarli. Le impostazioni della radio restano quelle lette; se qualcosa non va prima della scrittura, nella radio non viene scritto nulla.</li>
-      </ul>
-      <h4>Radio via cavo</h4><ul>
-        <li>Scegli la porta COM del cavo (se non compare, collega il cavo, installa il driver e premi «Aggiorna»). Accendi la radio prima di iniziare.</li>
-        <li>Prima di scrivere, di serie il programma legge la radio e ne salva una copia di sicurezza; dopo la scrittura rilegge la radio e verifica i canali.
-          Le copie si trovano nella cartella «copie_radio» accanto all'archivio.</li>
-        <li>Con i canali vengono scritte anche le impostazioni generali del file aperto: per conservare quelle della radio, leggi prima la radio.</li>
-        <li>K67 Pro: se nella radio è impostata una password di programmazione, scrivila nella finestra. Come nel programma originale, la scrittura
-          viene rifiutata se la banda di frequenza della radio è diversa da quella del file: in quel caso leggi prima la radio e lavora sui canali letti.</li>
-      </ul>
-      <h4>Aggiornamento del firmware Baofeng</h4><ul>
-        <li><b>UV-5RM / UV-5RH</b> (file <b>.BF</b>, caricatore KDH): modalità automatica con la radio accesa, oppure manuale con la radio accesa tenendo premuto il PTT.
-          Il firmware deve essere quello del chip radio della tua radio (BK4819, AT1846S…): le versioni non sono intercambiabili.
-          Lo stesso caricatore si usa per le radio della stessa famiglia (K5 Plus, UV-5RM Plus, UV-17R, UV-17R Plus, UV-21R, UV-21L, UV-21, BF-T60 / TR-988UV)
-          con i file forniti dal costruttore: il modello è riconosciuto dal nome del file e va confermato scrivendolo.</li>
-        <li><b>UV-25 Plus</b> e radio del programma «BF-UVs Pro CPS» (<b>UV-28 Pro, UV-29 Pro / SW-9, AR-152 Pro, UV-7B, UV-32</b>; file <b>.kdhx</b>, caricatore
-          «Baofeng Bootloader Pro», piattaforma H802). Baofeng pubblica il firmware solo per la UV-25 Plus: per le altre radio servono i file del costruttore
-          e il modello indicato dal nome del file va scritto per confermare. <b>UV-9G</b> (file .kdh) e <b>Bajeton BJ-9000</b> (file .Firmware) con i loro caricatori.</li>
-        <li><b>5RH Pro / K67 Pro</b> (file <b>.dat</b> «BF_5RH»): la radio deve essere in modalità aggiornamento; dichiara la sua elettronica (V1 o V2) e, se il file
-          è per l'altra, l'aggiornamento non parte.</li>
-      </ul>
-      <h4>Aggiornamento del firmware Quansheng</h4><ul>
-        <li><b>UV-K5, UV-K5(8), UV-K6, UV-5R Plus</b> (file <b>.bin</b> di Quansheng): spegni la radio, riaccendila tenendo premuto il PTT (torcia accesa,
-          schermo spento) e avvia l'aggiornamento. Se il firmware non è per il tipo di caricatore della radio, la radio non viene toccata.</li>
-      </ul>
-      <h4>Aggiornamento del firmware Radtel e TIDRADIO (4.3)</h4><ul>
-        <li><b>Radtel RT-470, RT-470L, RT-470X, RT-495, RT-630</b> (file <b>.kdhx</b> di Radtel): caricatore «JJCC Bootloader Pro», come la UV-25 Plus; in manuale
-          accendi la radio tenendo premuti i tasti laterali 2 e 3. RT-470: firmware 1.x solo per la scheda vecchia, 2.x solo per la nuova (menu 55).</li>
-        <li><b>TIDRADIO TD-H3, TD-H8, Radtel RT-730</b> (file <b>.BIN</b>): avvia l'aggiornamento e accendi la radio tenendo premuto il PTT. Il caricatore non
-          controlla il modello: scrivi quello indicato dal file.</li>
-      </ul>
-      <h4>Aggiornamento del firmware Retevis (4.4 e 4.5)</h4><ul>
-        <li><b>RA79 V3</b> (file <b>.bin</b> di Retevis, caricatore 7.x come UV-K5 V3 e UV-K1): radio spenta e riaccesa tenendo premuto il PTT; il programma
-          invia il firmware solo se il caricatore è della stessa famiglia (es. 7.00).</li>
-        <li><b>RA89</b> (file <b>.bin</b> di Retevis): radio in modalità di aggiornamento come indicato da Retevis, poi «Avvia aggiornamento». Se l'invio si
-          interrompe non accendere la radio normalmente: ripeti subito l'aggiornamento.</li>
-        <li><b>RT85</b> (file <b>.hex</b> di Retevis, 4.5): radio spenta e accesa tenendo premuti PTT e P1 (indicatore verde); scegli la potenza della radio
-          (5 W o 10 W, come nel programma di Retevis) e premi «Avvia aggiornamento». Se l'invio si interrompe non accendere la radio: ripeti subito
-          l'aggiornamento.</li>
-      </ul>
-      <h4>Aggiornamento del firmware (Bajeton BJ-8300 e BJ-7800)</h4><ul>
-        <li>La BJ-7800 usa lo stesso programma di aggiornamento della BJ-8300 (file <b>.anc</b>, es. BJ7800_CN_EN_V0.17_20251126.anc): si aggiorna allo stesso modo,
-          dalla sua scheda o dalla galleria dei modelli. Il modello è riconosciuto dal nome del file.</li>
-        <li>Nella scheda Bajeton 8300 (dalla galleria dei modelli) premi «⬆ Aggiorna firmware». Scegli il file <b>.anc</b> dal PC o scaricalo da Internet (anche link di Google Drive
-          o Dropbox): può essere dentro archivi <b>.zip</b> o <b>.rar</b>, anche uno dentro l'altro. Il programma controlla il formato del file, la piattaforma,
-          il nome e l'impronta dei firmware ufficiali conosciuti; i firmware scaricati vengono conservati nella cartella «firmware» accanto all'archivio.</li>
-        <li>Prima di inviare il firmware la radio viene <b>identificata</b> con il protocollo di programmazione della Bajeton 8300 (e, di serie, ne viene salvata
-          una copia dei canali); se non risponde come una Bajeton 8300 l'aggiornamento non parte. Devi comunque confermare che la radio è una BJ-8300.</li>
-        <li>Modalità di recupero, per una radio che non si avvia: la radio non può essere identificata, quindi va confermata scrivendo BJ8300.</li>
-        <li>Durante l'aggiornamento non spegnere la radio e non scollegare il cavo. Il protocollo è quello del programma originale «BinTe ANC Bootloader» V1.1.</li>
-      </ul>
+    const k = (...keys) => keys.map(x => `<kbd>${x}</kbd>`).join('+');
+    const tab = (name, what) => `<tr><td class="hk"><b>${name}</b></td><td>${what}</td></tr>`;
+    const key = (keys, what) => `<tr><td class="hk">${keys}</td><td>${what}</td></tr>`;
+    const m = openModal(`<div class="dialog mid help"><header>Aiuto</header><div class="body">
+      <div class="helpman">
+        <div><b>Manuale utente (PDF)</b><br><span class="note">La guida completa, con le schermate e gli esempi. Si scarica da Internet.</span></div>
+        <button class="btn primary" data-man>⬇ Scarica il manuale utente</button>
+      </div>
+      <h4>In 5 passi</h4><ol>
+        <li>Collega il cavo di programmazione e accendi la radio.</li>
+        <li>Apri «📻 Modelli», cerca la tua radio e apri la sua scheda.</li>
+        <li>Premi «📻 Leggi dalla radio», poi salva subito una copia in un file.</li>
+        <li>Modifica i canali: doppio clic su una cella.</li>
+        <li>Premi «📻 Scrivi nella radio» e lascia accese le due caselle «Sicurezza».</li>
+      </ol>
+      <h4>Le schede</h4><table class="helptab">
+        ${tab('🏠 Home', 'Schermata iniziale')}
+        ${tab('📻 Modelli', 'Tutti i modelli di radio: canali, ponti e firmware')}
+        ${tab('🔎 Identifica', 'Riconosci la radio collegata: marca, modello, tipo, firmware e altre informazioni')}
+        ${tab('🔁 Converti', 'Converti i canali di qualsiasi radio o file nel formato di qualsiasi altra radio')}
+        ${tab('Archivio ponti', 'I tuoi ponti radio, da filtrare e inviare alla radio')}
+        ${tab('ℹ Info', 'Versione, aggiornamenti, contatti e licenza')}
+      </table>
       <h4>Canali</h4><ul>
-        <li>Doppio clic, <kbd>Invio</kbd> o <kbd>F2</kbd> per modificare una cella; si può anche iniziare a scrivere direttamente. <kbd>Esc</kbd> annulla la modifica.</li>
-        <li>Frequenze in MHz (145.600 o 145,600). Lo shift si scrive come -0.6, +1.6, +5: il TX viene calcolato. I toni sono subtoni CTCSS (es. 88.5) o codici DCS (es. D023N, D023I invertito); vuoto = OFF.</li>
-        <li>Selezione: clic, <kbd>Maiusc</kbd>+clic per un intervallo, <kbd>Ctrl</kbd>+clic per aggiungere, <kbd>Ctrl</kbd>+<kbd>A</kbd> tutti.</li>
-        <li><kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>X</kbd> / <kbd>V</kbd> copia, taglia, incolla (anche tra le due radio e dall'archivio, con gli adattamenti segnalati);
-          <kbd>Canc</kbd> cancella; <kbd>Ins</kbd> inserisce una riga; <kbd>Alt</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd> sposta; <kbd>Ctrl</kbd>+<kbd>Z</kbd>/<kbd>Y</kbd> annulla o ripete l'ultima modifica; <kbd>Ctrl</kbd>+<kbd>S</kbd> salva il file.</li>
-        <li>Bajeton: 15 zone da 64 canali; scegli la zona dalla barra sopra la tabella, «Tutte» per vederle insieme, «Sposta in zona» per spostare i selezionati.
-          Con i file della v1.0.9 di BT-11_CPS impostati su «tutti i canali» (⚙ Impostazioni → Divisione dei canali) i 960 canali sono in un unico elenco, come nel programma originale.</li>
-        <li>Nomi: massimo 16 caratteri sul K67 e 12 sulla Bajeton. Potenza Media solo sulla Bajeton (sul K67 diventa Alta).</li>
-        <li>«✎ Modifica in blocco» cambia insieme potenza, banda, scansione, subtoni, shift o trasmissione dei canali spuntati (o selezionati): si cambiano solo le voci scelte, il resto di ogni canale resta com'è (si annulla con <kbd>Ctrl</kbd>+<kbd>Z</kbd>).</li>
-        <li>«✎ Nomi delle zone» (Radtel RT-950 Pro, RT-950, RT-920, RT-910, Bajeton BJ-9000 e BJ-7700, HI-UV850 Pro; zone delle radio DMR RD-5R, DM-1801 e DM-32UV) dà un nome a ogni zona al posto di «Zona 1», «Zona 2»…;
-          anche con un doppio clic sulla zona. I nomi si leggono e si scrivono via cavo con i canali e si salvano nel file .img.</li>
+        <li>Frequenze in MHz: 145.600 oppure 145,600.</li>
+        <li>Shift: -0.6, +1.6, +5. La frequenza di trasmissione si calcola da sola.</li>
+        <li>Toni: 88.5 per il CTCSS, D023N per il DCS. Cella vuota: nessun tono.</li>
+        <li>Solo ascolto: scrivi OFF nella colonna TX, se la radio lo permette.</li>
+        <li>Spunta i canali per modificarli in blocco, inoltrarli a un'altra radio o metterli nell'archivio.</li>
+        <li>Copia e incolla funzionano anche fra radio diverse.</li>
       </ul>
-      <h4>Identifica la radio</h4><ul>
-        <li>Scheda «🔎 Identifica»: scegli la porta del cavo (o «USB» per RD-5R, DM-1801, DM-1701) e premi «Identifica la radio». Il programma prova i protocolli
-          di lettura di tutte le radio che conosce, legge quella che risponde e mostra marca, modello, tipo, gamme, firmware o identificativo, canali e, per le
-          radio DMR USB, ID DMR e nome. Nessun dato viene scritto nella radio. Senza radio la ricerca completa dura circa 50 secondi; le radio già riconosciute in passato si provano per prime.</li>
-        <li><b>Identificazione automatica</b> («🔄 Abilita identificazione automatica», scelta ricordata): in qualsiasi scheda il programma ascolta di continuo tutte le porte dei cavi:
-          riconosce la radio anche se la accendi dopo, e più radio su cavi diversi insieme, e apre le loro schede (se una scheda è già aperta compare «Radio già
-          identificata!! Scheda Radio già aperta»). Il riquadro «Identificazione Radio In Corso» compare solo per il cavo a cui è collegata una radio che risponde (mai per un
-          cavo senza radio). Dopo il riconoscimento la porta di quella radio si ferma: per un'altra radio sullo stesso cavo premi «🔎 Identifica Radio» in alto a
-          destra, accanto a «? Guida» (grigio se la funzione è disattivata; con molte schede aperte si restringe alla sola lente).</li>
-        <li>Se più modelli hanno lo stesso protocollo e la stessa memoria, scegli il tuo dall'elenco prima di aprire i canali.</li>
-        <li>DM-1701: nella finestra «Leggi dalla radio» lo stato del driver USB, «Installa il driver USB…» (pacchetto del costruttore) o WinUSB con Zadig.</li>
-        <li>BTECH DMR-6X2 / PRO: nella galleria «🧭 Aggiornamento guidato…» controlla i file del firmware ufficiale e guida passo per passo il programma BTECH.</li>
+      <h4>Sicurezza</h4><ul>
+        <li>Prima di scrivere il programma salva una copia della radio. Dopo, rilegge e verifica.</li>
+        <li>Mentre la barra avanza non spegnere la radio e non staccare il cavo.</li>
+        <li>Firmware: usa solo il file esatto della tua radio e segui le istruzioni della finestra.</li>
+        <li>Rispetta le norme del tuo Paese sull'uso delle frequenze.</li>
       </ul>
-      <h4>Converti, importa ed esporta</h4><ul>
-        <li>Scheda «🔁 Converti»: scegli un file (K67 .xlc, Bajeton .dat v1.0.8 o v1.0.9, immagini .img di qualsiasi radio anche salvate con CHIRP, CSV di CHIRP,
-          tabelle Excel/CSV) o una scheda aperta, poi il formato di destinazione: CSV di CHIRP (universale), Excel, CSV, il file .xlc del K67, il .dat della Bajeton
-          o l'immagine .img di qualsiasi radio compatibile. I canali vengono adattati alla radio di destinazione e le modifiche elencate.</li>
-        <li>Per l'immagine .img di una radio serve un'immagine di quella radio, cioè la copia completa della sua memoria (letta via cavo con «Leggi dalla radio»,
-          anche dal pulsante «📻 Leggi adesso la radio collegata…» del convertitore, o aperta da un file .img salvato da qui o da CHIRP): contiene impostazioni e
-          taratura, che non si possono inventare. Si cambiano solo i canali.</li>
-        <li>«📥 Importa…» nella scheda di una radio inserisce i canali di qualsiasi di questi file, adattati, nelle posizioni che scegli.</li>
-        <li>«Esporta…» salva i canali in Excel, CSV o CSV di CHIRP; «🔁 Per un'altra radio…» apre il convertitore con i canali della scheda.</li>
+      <h4>Se qualcosa non va</h4><ul>
+        <li>La porta del cavo non compare: cambia presa USB, installa il driver del cavo e premi «Aggiorna».</li>
+        <li>La radio non risponde: spingi lo spinotto fino in fondo, metti il volume a metà e controlla il modello.</li>
+        <li>Per tornare indietro: apri una copia dalla cartella «copie_radio» e scrivila nella radio.</li>
+        <li>Per chiedere aiuto: scheda «ℹ Info», «✉ Scrivi all'autore».</li>
       </ul>
-      <h4>Archivio ponti</h4><ul>
-        <li>L'elenco aggiornato dei ponti radio italiani è messo a disposizione di tutti, gratuitamente, da <b>IK2ANE</b> (www.ik2ane.it): è grazie al suo lavoro che
-          l'archivio ponti è possibile.</li>
-        <li>«Importa» legge l'elenco di IK2ANE da Internet (indirizzo già impostato, modificabile) o da file .xls/.xlsx/.csv, anche esportati da CHIRP o da questo programma.</li>
-        <li>Shift e toni scritti in modo irregolare vengono interpretati; le righe dubbie sono in giallo con ⚠ e l'avviso spiega cosa è stato deciso.</li>
-        <li>Filtra per banda, tipo, stato, regione, provincia, rete o testo, poi spunta i ponti che ti interessano (casella a sinistra, oppure «☑ Seleziona tutti» /
-          «☐ Deseleziona tutti»: «Seleziona tutti» spunta i ponti visibili con i filtri, «Deseleziona tutti» toglie la spunta a tutti, anche a quelli nascosti dai filtri;
-          la barra in basso indica quanti spuntati sono nascosti; le spunte restano salvate nell'archivio).</li>
-        <li>«🗑 Elimina» toglie dall'archivio i ponti spuntati (o, se non ne hai spuntati, quelli selezionati; il tasto Canc elimina le righe selezionate);
-          «🗑 Elimina tutti» svuota l'archivio, anche dei ponti nascosti dai filtri. Entrambi chiedono conferma e si possono annullare con ↶ (Ctrl+Z).</li>
-        <li>«📻 Inoltra alla radio» scrive i ponti spuntati (o, se non ne hai spuntati, quelli selezionati) nella radio di destinazione indicata sopra la tabella:
-          se c'è già una radio scelta ti chiede la conferma, altrimenti puoi sceglierla dall'elenco di tutte le radio compatibili, diviso per marca e per tipologia,
-          con ogni modello elencato singolarmente in ordine alfabetico.</li>
-        <li>Prima di scrivere viene controllato che i ponti siano compatibili con la radio scelta: frequenze dentro le gamme della radio, nessun ponte radioamatoriale
-          su un apparato PMR446 / di uso libero o GMRS, nessun ponte solo digitale (DMR, C4FM, D-Star, NXDN) su una radio solo analogica (sulle radio DMR i ponti solo
-          DMR diventano canali DMR). Se qualcosa non va compare un avviso: puoi annullare, scegliere un'altra radio o, se una parte dei ponti è compatibile, inviare solo quella.
-          Le radio vendute come PMR446 / uso libero o GMRS che accettano anche le frequenze radioamatoriali (gamme del driver ricavate dal programma del
-          costruttore) ricevono un avviso giallo invece del blocco: puoi scrivere comunque i ponti, sia con «Inoltra alla radio» sia dalla scheda della radio.
-          Rispetta le norme: in Italia la trasmissione sulle frequenze radioamatoriali richiede la licenza e un apparato PMR446 omologato non va modificato.</li>
-        <li>Canali digitali (DMR sulla DM-32UV, digitali criptati sulle PMR della serie D): colonna «Modo»; i subtoni valgono solo per i canali analogici e i canali
-          digitali non si copiano sulle radio solo analogiche.</li>
-        <li>L'archivio si salva da solo in: <span class="note">${esc(App.init.archivePath)}</span></li>
-      </ul>
+      <h4>Tasti rapidi</h4><table class="helptab">
+        ${key(k('F1'), 'Apre questa finestra')}
+        ${key(k('Invio') + ' / ' + k('F2'), 'Modifica la cella')}
+        ${key(k('Esc'), 'Annulla la modifica della cella')}
+        ${key(k('Ctrl', 'S'), 'Salva il file')}
+        ${key(k('Ctrl', 'Z') + ' / ' + k('Ctrl', 'Y'), 'Annulla o ripete l\'ultima modifica')}
+        ${key(k('Ctrl', 'C') + ' / ' + k('X') + ' / ' + k('V'), 'Copia, taglia, incolla')}
+        ${key(k('Ctrl', 'A'), 'Seleziona tutti i canali')}
+        ${key(k('Canc') + ' / ' + k('Ins'), 'Cancella il canale / inserisce una riga')}
+        ${key(k('Alt', '↑') + ' / ' + k('Alt', '↓'), 'Sposta i canali selezionati')}
+      </table>
+      <ul style="margin-top:12px"><li>L'archivio si salva da solo in: <span class="note">${esc(App.init.archivePath)}</span></li></ul>
       <p class="note">IU0VYT Flash, versione ${esc(App.init.version)} (verifica degli aggiornamenti nella scheda «ℹ Info»; licenza GNU GPL v3 o successiva). Conserva sempre le copie di sicurezza.</p>
       </div><footer><button class="btn primary" data-ok>Chiudi</button></footer></div>`);
     $('[data-ok]', m.el).onclick = () => m.close();
+    $('[data-man]', m.el).onclick = () => this.manual();
+  },
+
+  // 4.80: scarica il manuale utente (il programma sceglie da solo l'indirizzo: quello
+  // del sito per una copia stabile, quello della versione di prova per una copia di prova)
+  async manual() {
+    try {
+      const r = await api('manual/save', { lang: I18N.lang || 'it' }, { save: true, suggest: '', busyText: 'Download del manuale utente…' });
+      const m = openModal(`<div class="dialog mid"><header>📘 Manuale utente scaricato</header><div class="body">
+        <p>Il manuale è stato salvato in<br><b>${esc(r.path)}</b></p></div>
+        <footer><button class="btn" data-show>📂 Mostra nella cartella</button><button class="btn" data-no>Chiudi</button><button class="btn primary" data-view>Apri il manuale</button></footer></div>`);
+      $('[data-no]', m.el).onclick = () => m.close();
+      const open = async show => {
+        try {
+          const o = await api('manual/open', { file: r.path, show }, { quiet: true });
+          if (!o || !o.opened) toast('Impossibile aprire il file: aprilo dalla cartella in cui lo hai salvato.', true);
+          else if (!show) m.close();
+        } catch (er) { reportError(er); }
+      };
+      $('[data-show]', m.el).onclick = () => open(true);
+      $('[data-view]', m.el).onclick = () => open(false);
+    } catch (e) { reportError(e); }
   },
 };
 

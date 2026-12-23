@@ -28,7 +28,11 @@
 <img src="https://img.shields.io/badge/languages-13-orange" alt="13 languages">
 </p>
 
-**संस्करण 4.79.0** · Windows · 13 भाषाओं में इंटरफ़ेस (italiano, English, Français, Deutsch, Español, Português, Русский, 中文, 日本語, 한국어, العربية, Bahasa Melayu, हिन्दी) · केवल एक निष्पादन योग्य फ़ाइल, बिना इंस्टॉलेशन
+<p align="center">
+<a href="https://github.com/IU0VYT/IU0VYT/releases/latest/download/User_Manual_IU0VYT_Flash_EN.pdf"><img src="https://img.shields.io/badge/%F0%9F%93%98%20%E0%A4%89%E0%A4%AA%E0%A4%AF%E0%A5%8B%E0%A4%97%E0%A4%95%E0%A4%B0%E0%A5%8D%E0%A4%A4%E0%A4%BE%20%E0%A4%AA%E0%A5%81%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A4%BF%E0%A4%95%E0%A4%BE-PDF-c2255c?style=for-the-badge" alt="उपयोगकर्ता पुस्तिका (PDF)"></a>
+</p>
+
+**संस्करण 4.80.0** · Windows · 13 भाषाओं में इंटरफ़ेस (italiano, English, Français, Deutsch, Español, Português, Русский, 中文, 日本語, 한국어, العربية, Bahasa Melayu, हिन्दी) · केवल एक निष्पादन योग्य फ़ाइल, बिना इंस्टॉलेशन
 
 शौक़िया रेडियो ऑपरेटरों और **64 ब्रांडों** (**Baofeng**, **Bajeton**, **Quansheng**, **Retevis**, **Radtel**, **Radioddity**, **TIDRADIO**, **TYT**, **Hiroyasu**, Talkpod, Anysecu, MaxTalker, Abbree, Intek, Maverick, BTECH, WLN, Zastone, Luiton, TID, Explorer, MMLradio, JJCC, Socotran, Jianpai, Boristone, HamGeek, SenhaiX, Cignus, Puxing, Feidaxin, KYD, KSUN, Lanchonlh, Boblov, Wouxun, AnyTone, QYT, Rugged, Baojie, MTC, Zartek, Ruyage, TDXone, Yaesu, Icom, Kenwood, Alinco, AOR) के ट्रांसीवर रेडियो के उपयोगकर्ताओं के लिए प्रोग्राम: यह प्रोग्रामिंग केबल से चैनल, फ़्रीक्वेंसी और सेटिंग्स पढ़ता और लिखता है, इतालवी रिपीटरों का संग्रह संभालता है और समर्थित रेडियो का फ़र्मवेयर अपडेट करता है।
 

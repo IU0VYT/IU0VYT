@@ -107,6 +107,8 @@ func (a *App) infoHandlers(api func(string, func(*http.Request) (interface{}, er
 	api("update/check", a.apiUpdateCheck)
 	api("update/save", a.apiUpdateSave)
 	api("open", a.apiOpen2)
+	api("manual/save", a.apiManualSave) // 4.80: manuale utente in PDF
+	api("manual/open", a.apiManualOpen)
 }
 
 func (a *App) apiInfo(r *http.Request) (interface{}, error) {
