@@ -3,6 +3,23 @@ IU0VYT FLASH - REGISTRO DELLE MODIFICHE
 Copyright (C) 2026 Daniele "IU0VYT" Bonifazi - GNU GPL v3 o successiva
 
 
+4.84.0 (24/12/2026)
+-------------------
+- Menu «Ordina» dei canali: in ogni scheda ora si ordina anche per frequenza
+  di trasmissione, tono in ricezione, potenza, larghezza di banda e
+  scansione e, dove la radio tiene questi dati per ogni canale, per zona,
+  locatore, banco e modo analogico / digitale (prima solo per frequenza,
+  nome e tono). I canali senza il dato vanno in fondo; a parità di valore
+  l'ordine resta com'è, quindi due ordinamenti di seguito valgono come due
+  criteri
+- Retevis RA89G / RA89R: impostazioni ricavate dal programma del
+  costruttore: squelch, bip dei tasti, TOT, spegnimento automatico, coda
+  dello squelch, roger beep, retroilluminazione e luminosità,
+  visualizzazione del canale, modo di scansione, doppio ascolto, blocco
+  automatico dei tasti, guida vocale, VOX, risparmio della batteria e
+  guadagno del microfono (16 voci), disponibili dopo la lettura della radio
+- Galleria: 847 modelli di 64 marche (797 con canali, 708 con impostazioni).
+
 4.83.0 (24/12/2026)
 -------------------
 - Kenwood NX-700 / NX-800: scheda nuova per i veicolari analogici e NXDN

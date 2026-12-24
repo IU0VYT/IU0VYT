@@ -1,11 +1,26 @@
 IU0VYT FLASH - CANALI, PONTI E FIRMWARE DELLE RADIO RICETRASMITTENTI
 ====================================================================
-Versione 4.83.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
+Versione 4.84.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
 Autore: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sito web: https://iu0vyt.github.io/IU0VYT/
 Codice sorgente e rilasci: https://github.com/IU0VYT/IU0VYT
 Licenza: GNU General Public License versione 3 o successiva (software libero, SENZA
 ALCUNA GARANZIA): vedi LICENSE.txt e AUTORI_E_LICENZE.txt.
+Novità della 4.84.0:
+- Menu «Ordina» dei canali: in ogni scheda ora si ordina anche per frequenza
+  di trasmissione, tono in ricezione, potenza, larghezza di banda e
+  scansione e, dove la radio tiene questi dati per ogni canale, per zona,
+  locatore, banco e modo analogico / digitale (prima solo per frequenza,
+  nome e tono). I canali senza il dato vanno in fondo; a parità di valore
+  l'ordine resta com'è, quindi due ordinamenti di seguito valgono come due
+  criteri
+- Retevis RA89G / RA89R: impostazioni ricavate dal programma del
+  costruttore: squelch, bip dei tasti, TOT, spegnimento automatico, coda
+  dello squelch, roger beep, retroilluminazione e luminosità,
+  visualizzazione del canale, modo di scansione, doppio ascolto, blocco
+  automatico dei tasti, guida vocale, VOX, risparmio della batteria e
+  guadagno del microfono (16 voci), disponibili dopo la lettura della radio
+- Galleria: 847 modelli di 64 marche (797 con canali, 708 con impostazioni).
 Novità della 4.83.0:
 - Kenwood NX-700 / NX-800: scheda nuova per i veicolari analogici e NXDN
   (driver di CHIRP): canali nelle zone che la radio ha già, con frequenze,

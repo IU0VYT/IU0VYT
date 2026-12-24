@@ -7,6 +7,22 @@ das versões anteriores (1.0 - 4.12) está no original italiano, CHANGELOG.txt, 
 principal do pacote; as principais novidades de cada versão estão também resumidas em
 LEIAME.txt.
 
+4.84.0 (24/12/2026)
+-------------------
+- Menu «Ordenar» dos canais: cada separador ordena agora também por
+  frequência de transmissão, tom de receção, potência, largura de banda e
+  varrimento e, onde o rádio guarda estes dados para cada canal, por zona,
+  localizador, banco e modo analógico / digital (antes só frequência, nome e
+  tom). Os canais sem o dado vão para o fim; com valor igual a ordem
+  mantém-se, por isso duas ordenações seguidas valem como dois critérios
+- Retevis RA89G / RA89R: definições obtidas do programa do fabricante:
+  squelch, bip das teclas, TOT, desligar automático, cauda do squelch, roger
+  beep, retroiluminação e brilho, visualização do canal, modo de varrimento,
+  dupla escuta, bloqueio automático das teclas, guia de voz, VOX, poupança
+  de bateria e ganho do microfone (16 itens), disponíveis depois de ler o
+  rádio
+- Galeria: 847 modelos de 64 marcas (797 com canais, 708 com definições).
+
 4.83.0 (24/12/2026)
 -------------------
 - Kenwood NX-700 / NX-800: nova ficha para os rádios móveis analógicos e

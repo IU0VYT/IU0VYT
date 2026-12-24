@@ -7,6 +7,23 @@ complet des versions précédentes (1.0 - 4.12) se trouve dans l'original italie
 CHANGELOG.txt, dans le dossier principal du paquet ; les principales nouveautés de
 chaque version sont aussi résumées dans LISEZMOI.txt.
 
+4.84.0 (24/12/2026)
+-------------------
+- Menu « Trier » des canaux : chaque onglet trie maintenant aussi par
+  fréquence d'émission, tonalité de réception, puissance, largeur de bande
+  et balayage et, là où la radio garde ces données pour chaque canal, par
+  zone, locator, banque et mode analogique / numérique (avant : seulement
+  fréquence, nom et tonalité). Les canaux sans la donnée vont à la fin ; à
+  valeur égale l'ordre est conservé, donc deux tris de suite valent deux
+  critères
+- Retevis RA89G / RA89R : réglages tirés du logiciel du constructeur :
+  squelch, bip des touches, TOT, extinction automatique, queue de squelch,
+  roger beep, rétroéclairage et luminosité, affichage du canal, mode de
+  balayage, double veille, verrouillage automatique des touches, guide
+  vocal, VOX, économie de batterie et gain du microphone (16 éléments),
+  disponibles après la lecture de la radio
+- Galerie : 847 modèles de 64 marques (797 avec canaux, 708 avec réglages).
+
 4.83.0 (24/12/2026)
 -------------------
 - Kenwood NX-700 / NX-800 : nouvelle fiche pour les mobiles analogiques et

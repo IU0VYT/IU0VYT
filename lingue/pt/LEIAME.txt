@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANAIS, REPETIDORES E FIRMWARE DOS RÁDIOS TRANSCETORES
 =====================================================================
-Versão 4.83.0 - um só ficheiro executável, sem instalação, interface em 13 línguas.
+Versão 4.84.0 - um só ficheiro executável, sem instalação, interface em 13 línguas.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sítio web: https://iu0vyt.github.io/IU0VYT/
 Código-fonte e versões: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,20 @@ QUALQUER GARANTIA): ver LICENSE.txt e AUTORES_E_LICENCAS.txt.
 Esta é a tradução portuguesa de LEGGIMI.txt (o original italiano é o texto de
 referência). As novidades das versões anteriores estão no CHANGELOG.txt italiano da
 pasta principal (CHANGELOG.txt aqui contém a entrada 4.13 traduzida).
+Novidades da 4.84.0:
+- Menu «Ordenar» dos canais: cada separador ordena agora também por
+  frequência de transmissão, tom de receção, potência, largura de banda e
+  varrimento e, onde o rádio guarda estes dados para cada canal, por zona,
+  localizador, banco e modo analógico / digital (antes só frequência, nome e
+  tom). Os canais sem o dado vão para o fim; com valor igual a ordem
+  mantém-se, por isso duas ordenações seguidas valem como dois critérios
+- Retevis RA89G / RA89R: definições obtidas do programa do fabricante:
+  squelch, bip das teclas, TOT, desligar automático, cauda do squelch, roger
+  beep, retroiluminação e brilho, visualização do canal, modo de varrimento,
+  dupla escuta, bloqueio automático das teclas, guia de voz, VOX, poupança
+  de bateria e ganho do microfone (16 itens), disponíveis depois de ler o
+  rádio
+- Galeria: 847 modelos de 64 marcas (797 com canais, 708 com definições).
 Novidades da 4.83.0:
 - Kenwood NX-700 / NX-800: nova ficha para os rádios móveis analógicos e
   NXDN (driver do CHIRP): canais nas zonas que o rádio já tem, com

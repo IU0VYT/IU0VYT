@@ -282,3 +282,73 @@ function locNorm(s) {
   if (!(la >= -90 && la <= 90 && lo >= -180 && lo <= 180)) return null;
   return f[0] + ', ' + f[1];
 }
+
+// ------------------------------------------------------------ ordinamento dei canali
+// chanSortKinds (4.84): le voci del menu «Ordina» di una scheda. Ogni radio ha solo
+// quelle dei dati che tiene davvero per canale (zona, locatore, banchi, modo…)
+function chanSortKinds(d) {
+  const k = [
+    { key: 'rx', label: 'Per frequenza' },
+    { key: 'tx', label: 'Per frequenza di trasmissione' },
+    { key: 'name', label: 'Per nome' },
+    { key: 'tone', label: 'Per tono' },
+    { key: 'rxTone', label: 'Per tono in ricezione' },
+  ];
+  if (d.powers && d.powers.length > 1) k.push({ key: 'power', label: 'Per potenza' });
+  if (d.digital) k.push({ key: 'mode', label: 'Per modo' });
+  if (d.narrow !== false) k.push({ key: 'narrow', label: 'Per larghezza di banda' });
+  if (d.hasScan) k.push({ key: 'scan', label: 'Per scansione' });
+  if (d.chanZones) k.push({ key: 'czone', label: 'Per zona' });
+  if (d.chanLoc) k.push({ key: 'loc', label: 'Per locatore' });
+  if (d.chanBanks) k.push({ key: 'banks', label: 'Per banco' });
+  return k;
+}
+// valore di un subtono per l'ordinamento: prima i CTCSS per frequenza, poi i DCS
+// per codice (normale prima di invertito), in fondo i canali senza subtono
+function toneRank(t, dig) {
+  t = dig ? '' : String(t || '');
+  let m = /^(\d+(\.\d+)?)$/.exec(t);
+  if (m) return [0, +m[1], ''];
+  m = /^D(\d+)([NI]?)$/i.exec(t);
+  if (m) return [1, +m[1], m[2].toUpperCase() === 'I' ? 'b' : 'a'];
+  return t ? [2, 0, t] : [3, 0, ''];
+}
+function cmpRank(a, b) {
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] === b[i]) continue;
+    return typeof a[i] === 'number' ? a[i] - b[i] : (a[i] < b[i] ? -1 : 1);
+  }
+  return 0;
+}
+// chanSortFn (4.84): confronto fra due canali per la chiave scelta. I canali senza
+// il dato (senza zona, senza locatore, senza subtono, sola ricezione…) vanno in
+// fondo; a parità di valore i canali restano nell'ordine in cui erano (frequenza e
+// nome, come prima, hanno il secondo criterio fisso)
+function chanSortFn(key) {
+  const str = (x, y) => String(x || '').localeCompare(String(y || ''), 'it');
+  const last = (x, y) => (x ? 0 : 1) - (y ? 0 : 1); // chi non ha il dato va in fondo
+  switch (key) {
+    case 'name': return (x, y) => str(x.name, y.name) || x.rx - y.rx;
+    case 'tone': return (x, y) => cmpRank(toneRank(x.txTone, x.dig), toneRank(y.txTone, y.dig)) || x.rx - y.rx;
+    case 'rxTone': return (x, y) => cmpRank(toneRank(x.rxTone, x.dig), toneRank(y.rxTone, y.dig)) || x.rx - y.rx;
+    case 'tx': return (x, y) => last(!x.txOff, !y.txOff) || (x.txOff ? 0 : x.tx - y.tx);
+    case 'power': return (x, y) => (x.power || 0) - (y.power || 0);
+    case 'mode': return (x, y) => (x.dig ? 1 : 0) - (y.dig ? 1 : 0);
+    case 'narrow': return (x, y) => (x.narrow ? 1 : 0) - (y.narrow ? 1 : 0);
+    case 'scan': return (x, y) => (x.scan ? 0 : 1) - (y.scan ? 0 : 1);
+    case 'czone': return (x, y) => last(x.zone, y.zone) || (x.zone || 0) - (y.zone || 0);
+    case 'loc': return (x, y) => last(x.loc, y.loc) || str(String(x.loc || '').toUpperCase(), String(y.loc || '').toUpperCase());
+    case 'banks': {
+      const nums = c => String(c.banks || '').split(',').filter(Boolean).map(Number);
+      return (x, y) => {
+        const a = nums(x), b = nums(y);
+        if (!a.length || !b.length) return last(a.length, b.length);
+        for (let i = 0; i < Math.min(a.length, b.length); i++) if (a[i] !== b[i]) return a[i] - b[i];
+        return a.length - b.length;
+      };
+    }
+  }
+  return (x, y) => x.rx - y.rx || str(x.name, y.name);
+}
+// per le prove con Node (verifica/ordina/ordina.js): nel browser non fa niente
+if (typeof module === 'object' && module && module.exports) module.exports = { chanSortKinds, chanSortFn };

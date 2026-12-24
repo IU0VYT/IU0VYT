@@ -1,6 +1,6 @@
 IU0VYT FLASH - CHANNELS, REPEATERS AND FIRMWARE OF TRANSCEIVER RADIOS
 =====================================================================
-Version 4.83.0 - a single executable file, no installation, interface in 13 languages.
+Version 4.84.0 - a single executable file, no installation, interface in 13 languages.
 Author: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
 Source code and releases: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,18 @@ WARRANTY): see LICENSE.txt and AUTHORS_AND_LICENSES.txt.
 This is the English translation of LEGGIMI.txt (the Italian original is the reference
 text). The news of the earlier versions is in the Italian CHANGELOG.txt in the main
 folder (CHANGELOG.txt here contains the translated 4.13 entry).
+What's new in 4.84.0:
+- Channel «Sort» menu: every tab can now also sort by transmit frequency,
+  receive tone, power, bandwidth and scan and, where the radio keeps these data
+  for each channel, by zone, locator, bank and analog / digital mode (before:
+  only frequency, name and tone). Channels without the value go to the bottom;
+  equal values keep their order, so two sorts in a row work as two criteria
+- Retevis RA89G / RA89R: settings worked out from the manufacturer's software:
+  squelch, key beep, TOT, auto power off, squelch tail, roger beep, backlight
+  and brightness, channel display, scan mode, dual watch, auto key lock, voice
+  prompt, VOX, battery saver and microphone gain (16 items), available after
+  reading the radio
+- Gallery: 847 models of 64 brands (797 with channels, 708 with settings).
 What's new in 4.83.0:
 - Kenwood NX-700 / NX-800: new card for the analog and NXDN mobile radios (CHIRP
   driver): channels in the zones the radio already has, with frequencies, tones,

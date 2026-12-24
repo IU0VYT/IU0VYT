@@ -1301,6 +1301,7 @@ e63bb895	Legge i canali dalla radio collegata con il cavo di programmazione
 f143cede	Elimina i canali selezionati e fa risalire quelli successivi
 8add2d9b	Sposta su (Alt+↑)
 3bad23c9	Sposta giù (Alt+↓)
+0c5b93fe	Riordina i canali della vista (o solo quelli selezionati) secondo il dato scelto: chi non ha quel dato va in fondo
 92e050d2	Elimina le posizioni vuote tra i canali
 92092117	Copia (Ctrl+C)
 86ac441c	Taglia (Ctrl+X)
@@ -1348,9 +1349,6 @@ ea35e69c	File per BT-11_CPS
 bf6d3bed	Come il programma del costruttore: canali divisi in {0} zone da {1} oppure tutti i {2} canali in un unico elenco. È un'impostazione della radio: cambia anche il modo in cui la radio mostra i canali.
 1c99bb6e	in {0} zone da {1}
 3e1b1aea	Sposta in zona ▾
-64e8adb7	Per frequenza
-4d53bdb5	Per nome
-65f53d1a	Per tono
 40a6b757	Conversione del file…
 8b5fbd40	File convertito per BT-11_CPS v{0}: salvalo per usarlo con quella versione del programma.
 fe1e3e51	I nuovi file e le letture dalla radio saranno nel formato di BT-11_CPS v{0}.
@@ -1549,6 +1547,18 @@ fbed7cfc	Errore
 d10fcaa3	Media
 f1705521	Bassa
 85cb0a36	footer button
+64e8adb7	Per frequenza
+e6a4d069	Per frequenza di trasmissione
+4d53bdb5	Per nome
+65f53d1a	Per tono
+67e7b365	Per tono in ricezione
+d9247eed	Per potenza
+617c43cd	Per modo
+3e411b87	Per larghezza di banda
+c94c6663	Per scansione
+4d4df78e	Per zona
+3c8ea529	Per locatore
+5915a75f	Per banco
 eb8bc588	Guida breve, tasti rapidi e manuale utente (F1)
 d64e2776	Chiudi il programma
 365bce91	Interrompe questa ricerca (riparte da sola al prossimo collegamento; per non usarla più: scheda Identifica)
@@ -6710,6 +6720,12 @@ c37e6b8b	Mostra il tono ricevuto
 56af356e	Blocco dei tasti
 c556b943	documentazione pubblicata dall'autore del firmware nicFW (nicsure/nicfw2docs)
 2cc30838	Password
+7e35a238	1 ora
+1a741a29	2 ore
+86e06e78	Modo di scansione
+91329094	Retevis RA89G
+7e3272ab	Retevis RA89R
+d0e2b5a6	programma del costruttore {0}
 9435ad5f	Chiamate e tempi
 0a78f6a1	Scansione, risparmio e display
 5047f224	RDTY
@@ -6763,7 +6779,6 @@ cb705067	Trasmetti sul canale attivo
 b3a180a5	Durante la scansione o il doppio ascolto trasmette sul canale su cui la radio si è fermata.
 eec3807c	Animazione all'accensione
 252c2913	Mostra l'animazione all'accensione.
-86e06e78	Modo di scansione
 1c4f321c	Quando la scansione riprende: dopo un tempo, alla fine del segnale (portante) o si ferma (ricerca).
 11fab337	A portante
 29db218e	Si ferma
@@ -6777,7 +6792,6 @@ daf6364d	Prima riga del messaggio mostrato all'accensione (10 caratteri).
 7730bf65	Seconda riga del messaggio mostrato all'accensione (10 caratteri).
 040009f9	Tasto laterale 2 (PF2)
 120ed745	Chiamata
-d0e2b5a6	programma del costruttore {0}
 b0fc9273	Sorveglianza ambientale (baby monitor)
 c229ea63	Sorveglianza ambientale: livello
 ce43b5c7	Sorveglianza ambientale: tempo

@@ -7319,3 +7319,17 @@ c229ea63	Raumüberwachung: Pegel
 ce43b5c7	Raumüberwachung: Zeit
 f5d943a8	Professionelles Mobilfunkgerät, analog und NXDN: Es wird mit dem Kenwood-Programmierkabel programmiert. Die Liste hat 250 Plätze für jede der ersten 32 Zonen des Geräts: Der Platz ist die Kanalnummer in der Zone. Zonen lassen sich hier weder anlegen noch löschen; insgesamt fasst das Gerät 512 Kanäle. Bei einem NXDN-Kanal lassen sich Frequenzen, Name und Leistung ändern: RAN und Bandbreite bleiben, wie sie sind. Trunking-Zonen werden nicht unterstützt: In diesem Fall wird das Lesen abgelehnt. CHIRP-Treiber, noch wenig erprobt; nur Kanäle. Nicht an einem echten Gerät getestet: zuerst nur lesen.
 91a3ebce	Lizenzfreies Handfunkgerät (PMR446 oder FRS je nach Version). Nicht in CHIRP enthalten. Protokoll und Speicher aus der Herstellersoftware abgeleitet: Kanäle ohne Namen. Ist am Funkgerät ein Programmierpasswort gesetzt, gib es im Kabelfenster ein. Nicht an einem echten Gerät getestet: zuerst nur lesen.
+e6a4d069	Nach Sendefrequenz
+67e7b365	Nach Empfangston
+d9247eed	Nach Leistung
+617c43cd	Nach Modus
+3e411b87	Nach Bandbreite
+c94c6663	Nach Scan
+4d4df78e	Nach Zone
+3c8ea529	Nach Locator
+5915a75f	Nach Bank
+0c5b93fe	Ordnet die Kanäle der Ansicht (oder nur die ausgewählten) nach dem gewählten Wert neu: Kanäle ohne diesen Wert kommen ans Ende
+7e35a238	1 Stunde
+1a741a29	2 Stunden
+91329094	Retevis RA89G
+7e3272ab	Retevis RA89R

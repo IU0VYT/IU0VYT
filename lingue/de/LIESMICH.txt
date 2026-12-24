@@ -1,6 +1,6 @@
 IU0VYT FLASH - KANÄLE, RELAIS UND FIRMWARE VON FUNKGERÄTEN
 ==========================================================
-Version 4.83.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
+Version 4.84.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
 Sprachen.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
@@ -11,6 +11,20 @@ Dies ist die deutsche Übersetzung von LEGGIMI.txt (das italienische Original is
 maßgebliche Text). Die Neuerungen früherer Versionen stehen im italienischen
 CHANGELOG.txt im Hauptordner (CHANGELOG.txt hier enthält den übersetzten Eintrag
 4.13).
+Neu in 4.84.0:
+- Kanalmenü «Sortieren»: jede Registerkarte sortiert jetzt auch nach
+  Sendefrequenz, Empfangston, Leistung, Bandbreite und Scan und, wo das
+  Funkgerät diese Daten pro Kanal speichert, nach Zone, Locator, Bank und
+  Modus analog / digital (bisher nur Frequenz, Name und Ton). Kanäle ohne den
+  Wert kommen ans Ende; bei gleichem Wert bleibt die Reihenfolge erhalten,
+  zwei Sortierungen nacheinander wirken also wie zwei Kriterien
+- Retevis RA89G / RA89R: Einstellungen aus der Herstellersoftware ermittelt:
+  Squelch, Tastenton, TOT, automatisches Ausschalten, Squelch-Ende,
+  Roger-Piep, Hintergrundbeleuchtung und Helligkeit, Kanalanzeige, Scan-Modus,
+  Dual Watch, automatische Tastensperre, Sprachansage, VOX, Batteriesparen und
+  Mikrofonverstärkung (16 Einträge), verfügbar nach dem Auslesen des
+  Funkgeräts
+- Galerie: 847 Modelle von 64 Marken (797 mit Kanälen, 708 mit Einstellungen).
 Neu in 4.83.0:
 - Kenwood NX-700 / NX-800: neue Karte für die analogen und NXDN-Mobilgeräte
   (CHIRP-Treiber): Kanäle in den Zonen, die das Gerät bereits hat, mit

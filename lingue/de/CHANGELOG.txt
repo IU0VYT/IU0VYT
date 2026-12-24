@@ -7,6 +7,22 @@ vollständige Geschichte der früheren Versionen (1.0 - 4.12) steht im italienis
 Original CHANGELOG.txt im Hauptordner des Pakets; die wichtigsten Neuerungen jeder
 Version sind auch in LIESMICH.txt zusammengefasst.
 
+4.84.0 (24.12.2026)
+-------------------
+- Kanalmenü «Sortieren»: jede Registerkarte sortiert jetzt auch nach
+  Sendefrequenz, Empfangston, Leistung, Bandbreite und Scan und, wo das
+  Funkgerät diese Daten pro Kanal speichert, nach Zone, Locator, Bank und
+  Modus analog / digital (bisher nur Frequenz, Name und Ton). Kanäle ohne den
+  Wert kommen ans Ende; bei gleichem Wert bleibt die Reihenfolge erhalten,
+  zwei Sortierungen nacheinander wirken also wie zwei Kriterien
+- Retevis RA89G / RA89R: Einstellungen aus der Herstellersoftware ermittelt:
+  Squelch, Tastenton, TOT, automatisches Ausschalten, Squelch-Ende,
+  Roger-Piep, Hintergrundbeleuchtung und Helligkeit, Kanalanzeige, Scan-Modus,
+  Dual Watch, automatische Tastensperre, Sprachansage, VOX, Batteriesparen und
+  Mikrofonverstärkung (16 Einträge), verfügbar nach dem Auslesen des
+  Funkgeräts
+- Galerie: 847 Modelle von 64 Marken (797 mit Kanälen, 708 mit Einstellungen).
+
 4.83.0 (24.12.2026)
 -------------------
 - Kenwood NX-700 / NX-800: neue Karte für die analogen und NXDN-Mobilgeräte

@@ -7319,3 +7319,17 @@ c229ea63	Room monitoring: level
 ce43b5c7	Room monitoring: time
 f5d943a8	Professional mobile radio, analog and NXDN: it is programmed with the Kenwood programming cable. The list has 250 positions for each of the first 32 zones of the radio: the position is the channel number inside the zone. Zones cannot be created or deleted from here; the radio holds 512 channels in all. For an NXDN channel you can change frequencies, name and power: RAN and bandwidth stay as they are. Trunking zones are not handled: in that case reading is refused. CHIRP driver, still little tested; channels only. Not tested on a real radio: read only first.
 91a3ebce	Licence-free handheld (PMR446 or FRS depending on the version). It is not in CHIRP. Protocol and memory derived from the manufacturer's software: channels without name. If a programming password is set on the radio, type it in the cable window. Not tested on a real radio: read only first.
+e6a4d069	By transmit frequency
+67e7b365	By receive tone
+d9247eed	By power
+617c43cd	By mode
+3e411b87	By bandwidth
+c94c6663	By scan
+4d4df78e	By zone
+3c8ea529	By locator
+5915a75f	By bank
+0c5b93fe	Reorders the channels in the view (or only the selected ones) by the chosen value: channels without that value go to the bottom
+7e35a238	1 hour
+1a741a29	2 hours
+91329094	Retevis RA89G
+7e3272ab	Retevis RA89R

@@ -7319,3 +7319,17 @@ c229ea63	Surveillance de pièce : niveau
 ce43b5c7	Surveillance de pièce : durée
 f5d943a8	Radio professionnelle mobile, analogique et NXDN : elle se programme avec le câble de programmation Kenwood. La liste a 250 positions pour chacune des 32 premières zones de la radio : la position est le numéro du canal dans la zone. Les zones ne se créent pas et ne se suppriment pas d'ici ; la radio contient 512 canaux en tout. D'un canal NXDN on peut changer les fréquences, le nom et la puissance : le RAN et la largeur restent tels quels. Les zones trunking ne sont pas gérées : dans ce cas la lecture est refusée. Pilote de CHIRP, encore peu testé ; canaux uniquement. Non testée sur une vraie radio : d'abord la lecture seule.
 91a3ebce	Portatif sans licence (PMR446 ou FRS selon la version). Il n'est pas dans CHIRP. Protocole et mémoire tirés du logiciel du constructeur : canaux sans nom. Si un mot de passe de programmation est défini sur la radio, saisissez-le dans la fenêtre du câble. Non testée sur une vraie radio : d'abord la lecture seule.
+e6a4d069	Par fréquence d'émission
+67e7b365	Par tonalité de réception
+d9247eed	Par puissance
+617c43cd	Par mode
+3e411b87	Par largeur de bande
+c94c6663	Par balayage
+4d4df78e	Par zone
+3c8ea529	Par locator
+5915a75f	Par banque
+0c5b93fe	Réordonne les canaux de la vue (ou seulement ceux sélectionnés) selon la donnée choisie : ceux qui n'ont pas cette donnée vont à la fin
+7e35a238	1 heure
+1a741a29	2 heures
+91329094	Retevis RA89G
+7e3272ab	Retevis RA89R

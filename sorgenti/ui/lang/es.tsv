@@ -7319,3 +7319,17 @@ c229ea63	Vigilancia de ambiente: nivel
 ce43b5c7	Vigilancia de ambiente: tiempo
 f5d943a8	Radio profesional móvil, analógica y NXDN: se programa con el cable de programación Kenwood. La lista tiene 250 posiciones para cada una de las primeras 32 zonas de la radio: la posición es el número del canal dentro de la zona. Las zonas no se crean ni se borran desde aquí; en total la radio admite 512 canales. De un canal NXDN se pueden cambiar frecuencias, nombre y potencia: el RAN y el ancho de banda se quedan como están. Las zonas trunking no están soportadas: en ese caso se rechaza la lectura. Driver de CHIRP, todavía poco probado; solo canales. No probada en una radio real: primero solo lectura.
 91a3ebce	Portátil sin licencia (PMR446 o FRS según la versión). No está en CHIRP. Protocolo y memoria obtenidos del programa del fabricante: canales sin nombre. Si en la radio hay una contraseña de programación, escríbela en la ventana del cable. No probada en una radio real: primero solo lectura.
+e6a4d069	Por frecuencia de transmisión
+67e7b365	Por tono de recepción
+d9247eed	Por potencia
+617c43cd	Por modo
+3e411b87	Por ancho de banda
+c94c6663	Por escaneo
+4d4df78e	Por zona
+3c8ea529	Por localizador
+5915a75f	Por banco
+0c5b93fe	Reordena los canales de la vista (o solo los seleccionados) según el dato elegido: los que no tienen ese dato van al final
+7e35a238	1 hora
+1a741a29	2 horas
+91329094	Retevis RA89G
+7e3272ab	Retevis RA89R

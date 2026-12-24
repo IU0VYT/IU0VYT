@@ -157,7 +157,7 @@ class RadioView {
         <span class="sep"></span>
         <button class="btn" data-a="up" title="Sposta su (Alt+↑)">↑</button>
         <button class="btn" data-a="down" title="Sposta giù (Alt+↓)">↓</button>
-        <button class="btn" data-a="sort">Ordina ▾</button>
+        <button class="btn" data-a="sort" title="Riordina i canali della vista (o solo quelli selezionati) secondo il dato scelto: chi non ha quel dato va in fondo">Ordina ▾</button>
         <button class="btn" data-a="compact" title="Elimina le posizioni vuote tra i canali">Compatta</button>
         ${d.zones ? '<button class="btn" data-a="tozone">Sposta in zona ▾</button>' : ''}
         <span class="sep"></span>
@@ -183,11 +183,8 @@ class RadioView {
     $$('[data-a]', this.page).forEach(b => {
       const a = b.dataset.a;
       if (a === 'sort') {
-        attachMenu(b, [
-          { label: 'Per frequenza', run: () => this.sort('rx') },
-          { label: 'Per nome', run: () => this.sort('name') },
-          { label: 'Per tono', run: () => this.sort('tone') },
-        ]);
+        // 4.84: una voce per ogni dato che la radio tiene per canale (zona, locatore, banchi, modo…)
+        attachMenu(b, chanSortKinds(d).map(k => ({ label: k.label, run: () => this.sort(k.key) })));
       } else if (a === 'tozone') {
         const items = [];
         for (let z = 0; z < d.zones; z++) items.push({ label: 'Zona ' + (z + 1), run: () => this.moveToZone(z) });
@@ -875,11 +872,7 @@ class RadioView {
     this.grid.ensureVisible();
   }
 
-  sortKey(key) {
-    if (key === 'name') return (x, y) => (x.name || '').localeCompare(y.name || '', 'it') || x.rx - y.rx;
-    if (key === 'tone') return (x, y) => (parseFloat(x.txTone) || 0) - (parseFloat(y.txTone) || 0) || x.rx - y.rx;
-    return (x, y) => x.rx - y.rx || (x.name || '').localeCompare(y.name || '', 'it');
-  }
+  sortKey(key) { return chanSortFn(key); }
 
   sort(key) {
     if (!this.loaded) return;

@@ -7,6 +7,20 @@ history of the earlier versions (1.0 - 4.12) is in the Italian original,
 CHANGELOG.txt, in the main folder of the package; the main news of each version is
 also summarized in GUIDE.txt.
 
+4.84.0 (24/12/2026)
+-------------------
+- Channel «Sort» menu: every tab can now also sort by transmit frequency,
+  receive tone, power, bandwidth and scan and, where the radio keeps these data
+  for each channel, by zone, locator, bank and analog / digital mode (before:
+  only frequency, name and tone). Channels without the value go to the bottom;
+  equal values keep their order, so two sorts in a row work as two criteria
+- Retevis RA89G / RA89R: settings worked out from the manufacturer's software:
+  squelch, key beep, TOT, auto power off, squelch tail, roger beep, backlight
+  and brightness, channel display, scan mode, dual watch, auto key lock, voice
+  prompt, VOX, battery saver and microphone gain (16 items), available after
+  reading the radio
+- Gallery: 847 models of 64 brands (797 with channels, 708 with settings).
+
 4.83.0 (24/12/2026)
 -------------------
 - Kenwood NX-700 / NX-800: new card for the analog and NXDN mobile radios (CHIRP

@@ -1,0 +1,58 @@
+// IU0VYT Flash — prova dell'ordinamento dei canali (ui/util.js, chanSortKinds e
+// chanSortFn). Uso: node verifica/ordina/ordina.js — stampa una riga per prova,
+// «OK» in fondo se sono tutte giuste. La lancia TestOrdinaCanali484.
+'use strict';
+const path = require('path');
+global.location = { search: '' };
+global.document = { addEventListener() {} };
+const U = require(path.join(__dirname, '..', '..', 'ui', 'util.js'));
+
+let bad = 0;
+function check(nome, got, want) {
+  const g = JSON.stringify(got), w = JSON.stringify(want);
+  if (g !== w) { bad++; console.log('ERRORE ' + nome + ': ' + g + ' invece di ' + w); } else console.log('ok ' + nome);
+}
+const ch = (name, rx, o) => Object.assign({ name, rx, tx: rx, txTone: '', rxTone: '', power: 0, narrow: false, scan: true }, o || {});
+const names = (list, key) => list.slice().sort(U.chanSortFn(key)).map(c => c.name);
+
+// voci del menu: solo i dati che la radio tiene
+const keys = d => U.chanSortKinds(d).map(k => k.key);
+check('menu radio semplice', keys({ powers: [0], narrow: false }), ['rx', 'tx', 'name', 'tone', 'rxTone']);
+check('menu radio comune', keys({ powers: [0, 2], hasScan: true }), ['rx', 'tx', 'name', 'tone', 'rxTone', 'power', 'narrow', 'scan']);
+check('menu Ferrite', keys({ powers: [0, 1, 2], hasScan: true, chanZones: 512, chanLoc: true }),
+  ['rx', 'tx', 'name', 'tone', 'rxTone', 'power', 'narrow', 'scan', 'czone', 'loc']);
+check('menu TEMPRA', keys({ powers: [0, 2], hasScan: true, chanBanks: 16 }), ['rx', 'tx', 'name', 'tone', 'rxTone', 'power', 'narrow', 'scan', 'banks']);
+check('menu DMR', keys({ powers: [0, 2], digital: 'DMR' }), ['rx', 'tx', 'name', 'tone', 'rxTone', 'power', 'mode', 'narrow']);
+const lab = U.chanSortKinds({ powers: [0, 2], hasScan: true, digital: 'DMR', chanZones: 1, chanLoc: true, chanBanks: 2 }).map(k => k.label);
+check('etichette tutte diverse', new Set(lab).size, lab.length);
+
+const L = [
+  ch('C', 145500000, { zone: 2, loc: 'JN61FV', txTone: '88.5', rxTone: 'D023N', power: 2, banks: '2,3' }),
+  ch('A', 433000000, { zone: 0, loc: '', txTone: '', power: 0, narrow: true, banks: '' }),
+  ch('B', 145500000, { zone: 1, loc: 'jn45aa', txTone: 'D023I', rxTone: '71.9', power: 1, scan: false, banks: '1,3' }),
+  ch('D', 430000000, { zone: 2, loc: '41.9028, 12.4964', txTone: '71.9', tx: 431600000, dig: true, banks: '1' }),
+  ch('E', 446006250, { zone: 1, loc: 'JN61', txTone: 'D023N', txOff: true, banks: '10' }),
+];
+check('frequenza (poi nome)', names(L, 'rx'), ['B', 'C', 'D', 'A', 'E']);
+check('nome', names(L, 'name'), ['A', 'B', 'C', 'D', 'E']);
+check('trasmissione (sola ricezione in fondo)', names(L, 'tx'), ['C', 'B', 'D', 'A', 'E']);
+// D è digitale: il suo subtono non conta; CTCSS, poi DCS (N prima di I), poi senza
+check('tono', names(L, 'tone'), ['C', 'E', 'B', 'D', 'A']);
+check('tono in ricezione', names(L, 'rxTone'), ['B', 'C', 'D', 'A', 'E']);
+check('potenza (a parità resta l\'ordine)', names(L, 'power'), ['A', 'D', 'E', 'B', 'C']);
+check('modo', names(L, 'mode'), ['C', 'A', 'B', 'E', 'D']);
+check('larghezza di banda', names(L, 'narrow'), ['C', 'B', 'D', 'E', 'A']);
+check('scansione', names(L, 'scan'), ['C', 'A', 'D', 'E', 'B']);
+check('zona (senza zona in fondo, ordine conservato)', names(L, 'czone'), ['B', 'E', 'C', 'D', 'A']);
+check('locatore (vuoto in fondo, maiuscole e minuscole uguali)', names(L, 'loc'), ['D', 'B', 'E', 'C', 'A']);
+check('banco (senza banchi in fondo; 10 dopo 2)', names(L, 'banks'), ['D', 'B', 'C', 'E', 'A']);
+check('chiave sconosciuta = frequenza', names(L, 'boh'), names(L, 'rx'));
+// due passate: prima per frequenza, poi per zona = zone in ordine, frequenze in ordine dentro la zona
+const due = L.slice().sort(U.chanSortFn('rx')).sort(U.chanSortFn('czone')).map(c => c.name);
+check('frequenza e poi zona', due, ['B', 'E', 'C', 'D', 'A']);
+// l'ordinamento non tocca i canali
+const prima = JSON.stringify(L);
+for (const k of U.chanSortKinds({ powers: [0, 2], hasScan: true, digital: 'DMR', chanZones: 1, chanLoc: true, chanBanks: 2 })) L.slice().sort(U.chanSortFn(k.key));
+check('canali non modificati', JSON.stringify(L), prima);
+console.log(bad ? 'FALLITE ' + bad : 'OK');
+process.exit(bad ? 1 : 0);

@@ -32,7 +32,7 @@
 <a href="https://github.com/IU0VYT/IU0VYT/releases/latest/download/User_Manual_IU0VYT_Flash_EN.pdf"><img src="https://img.shields.io/badge/%F0%9F%93%98%20Manuel%20d%27utilisation-PDF-c2255c?style=for-the-badge" alt="Manuel d'utilisation (PDF)"></a>
 </p>
 
-**Version 4.83.0** · Windows · interface en 13 langues (italiano, English, Français, Deutsch, Español, Português, Русский, 中文, 日本語, 한국어, العربية, Bahasa Melayu, हिन्दी) · un seul fichier exécutable, aucune installation
+**Version 4.84.0** · Windows · interface en 13 langues (italiano, English, Français, Deutsch, Español, Português, Русский, 中文, 日本語, 한국어, العربية, Bahasa Melayu, हिन्दी) · un seul fichier exécutable, aucune installation
 
 Programme pour radioamateurs et utilisateurs d'émetteurs-récepteurs de **64 marques** (**Baofeng**, **Bajeton**, **Quansheng**, **Retevis**, **Radtel**, **Radioddity**, **TIDRADIO**, **TYT**, **Hiroyasu**, Talkpod, Anysecu, MaxTalker, Abbree, Intek, Maverick, BTECH, WLN, Zastone, Luiton, TID, Explorer, MMLradio, JJCC, Socotran, Jianpai, Boristone, HamGeek, SenhaiX, Cignus, Puxing, Feidaxin, KYD, KSUN, Lanchonlh, Boblov, Wouxun, AnyTone, QYT, Rugged, Baojie, MTC, Zartek, Ruyage, TDXone, Yaesu, Icom, Kenwood, Alinco, AOR) : il lit et écrit canaux, fréquences et réglages par le câble de programmation, gère une archive des relais italiens et met à jour le firmware des radios prises en charge.
 
@@ -43,7 +43,7 @@ Programme pour radioamateurs et utilisateurs d'émetteurs-récepteurs de **64 ma
 ## Fonctions
 
 - **Canaux et fréquences** de 797 modèles (y compris radios PMR numériques et DMR, aussi par USB) : lecture et écriture par câble, fichiers `.img` compatibles avec CHIRP, fichiers d'origine du Baofeng K67 Pro (`.xlc`) et de la Bajeton 8300 (`.dat`).
-- **Réglages des radios** (menus, écran, VOX, squelch, TOT, DTMF, touches…) pour 706 modèles, avec la description de chaque élément et un avertissement à confirmer pour les éléments sensibles.
+- **Réglages des radios** (menus, écran, VOX, squelch, TOT, DTMF, touches…) pour 708 modèles, avec la description de chaque élément et un avertissement à confirmer pour les éléments sensibles.
 - **Identification de la radio branchée** : le programme la reconnaît tout seul et affiche marque, modèle, type, firmware et les autres informations qu'elle communique (pour les radios DMR USB aussi ID DMR et nom). Avec l'**identification automatique** (bouton dans l'onglet « Identifier », choix mémorisé) il suffit de brancher le câble, quel que soit l'onglet : le programme écoute tous les ports des câbles ensemble, reconnaît aussi une radio allumée après le branchement du câble et plusieurs radios branchées à des câbles différents, essaie d'abord les radios déjà reconnues et les plus répandues, ne se laisse pas tromper par les radios en mode de mise à jour du firmware et ouvre l'onglet de chacune avec les canaux lus ; le cadre « Identification de la radio en cours » n'apparaît que pour le câble avec une radio qui répond ; pour une autre radio il y a le bouton **« 🔎 Identifier la radio »** en haut à droite.
 - **Transfert vers une autre radio** : les canaux cochés dans une radio sont écrits directement dans une autre radio branchée, choisie par marque et modèle, avec contrôle de compatibilité, adaptation, copie de sécurité et vérification.
 - **Convertisseur universel** : les canaux de n'importe quelle radio ou fichier (K67 `.xlc`, Bajeton `.dat`, images `.img` même de CHIRP, CSV de CHIRP, Excel/CSV) au format de n'importe quelle autre radio, adaptés à ses règles.
