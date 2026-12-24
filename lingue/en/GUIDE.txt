@@ -1,6 +1,6 @@
 IU0VYT FLASH - CHANNELS, REPEATERS AND FIRMWARE OF TRANSCEIVER RADIOS
 =====================================================================
-Version 4.81.0 - a single executable file, no installation, interface in 13 languages.
+Version 4.82.0 - a single executable file, no installation, interface in 13 languages.
 Author: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
 Source code and releases: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,25 @@ WARRANTY): see LICENSE.txt and AUTHORS_AND_LICENSES.txt.
 This is the English translation of LEGGIMI.txt (the Italian original is the reference
 text). The news of the earlier versions is in the Italian CHANGELOG.txt in the main
 folder (CHANGELOG.txt here contains the translated 4.13 entry).
+What's new in 4.82.0:
+- TYT MD-380 family: new tabs for the TYT MD-380 (also Retevis RT3 and RT8), TYT
+  MD-390, Zastone D900, Zastone DP880 and Radtel RT-27D: single-band DMR radios
+  connected by USB in DFU mode. You can edit the channels (frequencies, names,
+  analog / DMR mode, power, bandwidth, tones); contacts, groups and settings
+  stay as they are on the radio. Memory and connection compared byte for byte
+  with the free program dmrconfig
+- Retevis RT45P: new tab for the licence-free handheld (PMR446 or FRS), with the
+  protocol derived from the manufacturer's software: channels with tones, power
+  and bandwidth; the settings stay as they are on the radio. A programming
+  password, if set, is typed in the cable window
+- Radtel RT-950 Pro with the BARA firmware: tried on a real RT-950 Pro in
+  December 2026: the tab no longer carries the “not tested on a real radio”
+  warning
+- Home: in languages other than Italian the list of brands no longer has spaces
+  before the commas (“Baofeng , Bajeton”: a defect present since 4.80)
+- Website: the data for search engines and the preview image now show the
+  current version
+- Gallery: 846 models of 64 brands (796 with channels, 705 with settings).
 What's new in 4.81.0:
 - Yaesu FT-7100M: new tab for the dual-band mobile radio (channels and 32
   settings, with the CHIRP driver). As in CHIRP, you work on the channels the

@@ -7,6 +7,28 @@ completa de las versiones anteriores (1.0 - 4.12) está en el original italiano,
 CHANGELOG.txt, en la carpeta principal del paquete; las principales novedades de cada
 versión también se resumen en LEEME.txt.
 
+4.82.0 (24/12/2026)
+-------------------
+- Familia TYT MD-380: fichas nuevas para TYT MD-380 (también Retevis RT3 y
+  RT8), TYT MD-390, Zastone D900, Zastone DP880 y Radtel RT-27D: radios DMR de
+  una banda conectadas por USB en modo DFU. Se modifican los canales
+  (frecuencias, nombres, modo analógico / DMR, potencia, ancho de banda,
+  tonos); contactos, grupos y ajustes siguen siendo los de la radio. Memoria y
+  conexión comparadas byte a byte con el programa libre dmrconfig
+- Retevis RT45P: ficha nueva para el portátil sin licencia (PMR446 o FRS), con
+  el protocolo obtenido del programa del fabricante: canales con tonos,
+  potencia y ancho de banda; los ajustes siguen siendo los de la radio. Una
+  contraseña de programación, si la hay, se escribe en la ventana del cable
+- Radtel RT-950 Pro con el firmware BARA: probado en una RT-950 Pro real en
+  diciembre de 2026: la ficha ya no lleva el aviso «no probado en una radio
+  real»
+- Home: en los idiomas distintos del italiano la lista de marcas ya no tiene
+  espacios delante de las comas («Baofeng , Bajeton»: defecto presente desde
+  la 4.80)
+- Sitio web: los datos para los buscadores y la imagen de vista previa
+  muestran la versión actual
+- Galería: 846 modelos de 64 marcas (796 con canales, 705 con ajustes).
+
 4.81.0 (23/12/2026)
 -------------------
 - Yaesu FT-7100M: pestaña nueva para la emisora móvil bibanda (canales y 32

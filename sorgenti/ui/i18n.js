@@ -96,8 +96,15 @@ const I18N = {
         // solo se quella esatta non corrisponde: altrimenti in «Scrivi comunque i {0} {1}»
         // la prima parte variabile restava vuota e la seconda prendeva «3 ponti»
         re += reEsc(parts[i]);
-        if (restBlank && /\s$/.test(parts[i])) re2 += reEsc(parts[i].replace(/\s+$/, '')) + ' ?';
-        else re2 += reEsc(parts[i]);
+        // 4.82: dopo un pezzo che finisce con una parola lo spazio può mancare solo se
+        // dopo non c'è più niente (parti variabili vuote in coda). Con «' ?'» la parte
+        // variabile poteva restare attaccata alla parola: «Baofeng {0}» prendeva
+        // «Baofeng,» e l'elenco delle marche della Home usciva «Baofeng , Bajeton» nelle
+        // altre lingue. Un pezzo di soli spazi fra due parti variabili resta facoltativo
+        // (se la prima è vuota, a schermo quello spazio non c'è)
+        if (restBlank && /\s$/.test(parts[i])) {
+          re2 += reEsc(parts[i].replace(/\s+$/, '')) + (/\S/.test(parts[i]) ? '(?: |(?=$))' : ' ?');
+        } else re2 += reEsc(parts[i]);
       }
       const words = (lit.match(/[\p{L}]{3,}/gu) || []);
       if (!words.length) continue; // solo parti variabili: non si traduce

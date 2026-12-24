@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANALES, REPETIDORES Y FIRMWARE DE LAS RADIOS TRANSCEPTORAS
 ==========================================================================
-Versión 4.81.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
+Versión 4.82.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sitio web: https://iu0vyt.github.io/IU0VYT/
 Código fuente y versiones: https://github.com/IU0VYT/IU0VYT
@@ -10,6 +10,26 @@ Esta es la traducción al español de LEGGIMI.txt (el original italiano es el te
 referencia). Las novedades de las versiones anteriores están en el CHANGELOG.txt
 italiano de la carpeta principal (CHANGELOG.txt aquí contiene la entrada 4.13
 traducida).
+Novedades de la 4.82.0:
+- Familia TYT MD-380: fichas nuevas para TYT MD-380 (también Retevis RT3 y
+  RT8), TYT MD-390, Zastone D900, Zastone DP880 y Radtel RT-27D: radios DMR de
+  una banda conectadas por USB en modo DFU. Se modifican los canales
+  (frecuencias, nombres, modo analógico / DMR, potencia, ancho de banda,
+  tonos); contactos, grupos y ajustes siguen siendo los de la radio. Memoria y
+  conexión comparadas byte a byte con el programa libre dmrconfig
+- Retevis RT45P: ficha nueva para el portátil sin licencia (PMR446 o FRS), con
+  el protocolo obtenido del programa del fabricante: canales con tonos,
+  potencia y ancho de banda; los ajustes siguen siendo los de la radio. Una
+  contraseña de programación, si la hay, se escribe en la ventana del cable
+- Radtel RT-950 Pro con el firmware BARA: probado en una RT-950 Pro real en
+  diciembre de 2026: la ficha ya no lleva el aviso «no probado en una radio
+  real»
+- Home: en los idiomas distintos del italiano la lista de marcas ya no tiene
+  espacios delante de las comas («Baofeng , Bajeton»: defecto presente desde
+  la 4.80)
+- Sitio web: los datos para los buscadores y la imagen de vista previa
+  muestran la versión actual
+- Galería: 846 modelos de 64 marcas (796 con canales, 705 con ajustes).
 Novedades de la 4.81.0:
 - Yaesu FT-7100M: pestaña nueva para la emisora móvil bibanda (canales y 32
   ajustes, con el controlador de CHIRP). Como en CHIRP, se trabaja con los

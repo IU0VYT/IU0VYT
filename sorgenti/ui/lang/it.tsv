@@ -2261,7 +2261,7 @@ b3258a71	MD-UV380 / MD-UV390 / MD-380 / MD-2017 / MD-9600 (firmware OpenGD77)
 9785f3bc	Retevis RT3
 17fa422d	Retevis RT82
 8ff72d7e	Retevis RT90
-f023d637	{0} Con il firmware originale MD-UV380, MD-UV390, MD-2017 e MD-9600 hanno la loro scheda; la MD-380 non è gestita.
+25dce1bc	{0} Con il firmware originale MD-UV380, MD-UV390, MD-380, MD-2017 e MD-9600 hanno la loro scheda.
 b3a8e214	Canali letti e scritti un canale per volta con i comandi del PC, come fanno i driver di CHIRP per queste radio: la radio resta accesa normalmente (9600 baud) e si scrivono solo i canali cambiati. Provato con una radio simulata, non su una radio vera.
 51b9b9e9	Radio professionale: banda e numero dei canali dipendono dalla versione, letta dalla memoria della radio.
 5aae083d	La RT-860 si legge e si scrive con la scheda «Radtel RT-880G»: il programma di Radtel usa lo stesso collegamento e la stessa memoria dei canali della RT-880G (confronto con il programma del costruttore, non provato su una radio vera).
@@ -2592,7 +2592,7 @@ d8dad6cd	UV-K5 V3 deltafw
 ff2dfb19	Firmware deltafw (qshosfw)
 fe933179	RT-950 Pro BARA
 bc17500c	Firmware BARA (KG5ZZB)
-93a1b510	Firmware BARA, scritto dal suo autore (KG5ZZB): non è il firmware di Radtel, né nicFW950, né Ferrite. Il programma legge e scrive i canali e le impostazioni; da questa scheda, con «⬆ Aggiorna il firmware…», si aggiorna BARA con il file .btf dell'autore o lo si sostituisce con un altro firmware. Non provata su una radio vera.
+eb930f13	Firmware BARA, scritto dal suo autore (KG5ZZB): non è il firmware di Radtel, né nicFW950, né Ferrite. Il programma legge e scrive i canali e le impostazioni; da questa scheda, con «⬆ Aggiorna il firmware…», si aggiorna BARA con il file .btf dell'autore o lo si sostituisce con un altro firmware. Provato dal vero su una RT-950 Pro a dicembre 2026.
 41036da8	TK7160RadioK / TK7160RadioM / TK8160RadioK / TK8160RadioM
 13e08eab	TK690Radio / TK790Radio / TK890Radio
 7c9f6115	{0} 128 canali con nomi di 6 caratteri, VHF/UHF.
@@ -2634,6 +2634,9 @@ e9b20044	{0} 99 canali UHF senza nomi. In CHIRP la lettura via cavo non funziona
 29824d19	{0} 99 canali UHF senza nomi. In CHIRP la lettura via cavo non funziona con Python 3: qui il protocollo è quello del suo driver, provato con la radio simulata (da verificare con una radio vera). Verificata con lo stesso codice dei modelli con immagine di prova di CHIRP (FD-268A/B, FD-288B).
 be5179f5	Non è in CHIRP. Protocollo e memoria ricavati dal programma del costruttore: canali con il nome, senza le impostazioni generali. Se nella radio c'è una password di programmazione va scritta nella finestra del cavo. Non provata su una radio vera: prima la sola lettura.
 48f43c06	RA89 GMRS
+a286050d	Retevis RT8
+f4a22d9b	TYT MD-380
+7618440d	Palmare senza licenza (PMR446 o FRS secondo la versione). Non è in CHIRP. Protocollo e memoria ricavati dal programma del costruttore: canali senza nome, senza le impostazioni generali. Se nella radio c'è una password di programmazione va scritta nella finestra del cavo. Non provata su una radio vera: prima la sola lettura.
 71de35eb	Radio per gli Stati Uniti: in Italia queste frequenze non sono ammesse in trasmissione.
 56816592	KG-UVD1P
 de4b4736	KG-UVD1
@@ -3892,6 +3895,14 @@ ca9d56c8	{0}Veicolare a due bande: i canali 1-128 sono quelli della banda superi
 a23d81e0	ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789#*-+
 e5da44c4	PROGRA
 910b16dd	999 canali (1-999) con nomi di 6 caratteri. Veicolare: collega il cavo di programmazione e accendi la radio. Subtono o codice DCS anche diversi fra trasmissione e ricezione. A ogni modifica di un canale restano passo, compander, scrambler, «talk around» e segnalazioni; le altre opzioni tornano ai valori di un canale nuovo (come in CHIRP). {0}
+8e856bba	Radio DMR a una banda. USB in modalità DFU: serve il driver USB del programma del costruttore (STTub30) oppure WinUSB installato con Zadig. Memoria come nel programma libero dmrconfig, confrontata con il suo codice. Si modificano frequenze, nomi (16 caratteri), modo (analogico / DMR), potenza, banda, toni e solo ricezione; per i canali DMR color code, slot, contatto e lista dei gruppi restano quelli impostati (i canali DMR nuovi: color code 1, slot 1, senza contatto). Contatti, gruppi, messaggi, rubrica e impostazioni della radio non si toccano. Se la radio risponde con un altro nome il programma si ferma prima di leggere o scrivere. Non provata su una radio vera: prima la sola lettura.
+86b8a3a2	TYT MD-380 / Retevis RT3 / RT8
+ee9fe592	TYT MD-390
+39472ff4	Zastone D900
+1274e6e5	Zastone DP880
+305b1e51	Radtel RT-27D
+a7ce5425	blocco {0} incompleto
+874ff183	Cancellazione della memoria dei canali…
 0de6d70b	Alta (massima)
 88a00d13	Media (metà)
 d5db917d	Bassa (un quinto)
@@ -3915,7 +3926,6 @@ b9ae89b8	Radioddity GD-77
 d016c282	Baofeng DM-1801A
 395b1ba5	TYT MD-9600
 123293fe	TYT MD-UV380
-f4a22d9b	TYT MD-380
 a23ee16e	Baofeng DM-1701
 f24ec890	Baofeng DM-1701 (RGB)
 c1ba3e92	Bassa 500 mW
@@ -4077,6 +4087,8 @@ d8ac74e9	128 canali con nomi di 7 caratteri (maiuscole, cifre e simboli). Blocco
 fe1ad29c	PROIUAM
 93e16d7b	Retevis RT26
 66369328	16 canali UHF senza nome. Copia a 4800 baud. Blocco del canale occupato, eliminazione della coda (STE) e PTT ID si conservano. Driver di CHIRP.
+ce89f10c	Retevis RT45P
+98e91164	Palmare senza licenza (PMR446 o FRS secondo la versione). Collega il cavo e accendi la radio. Protocollo ricavato dal programma del costruttore: canali senza nome; le impostazioni e i limiti di frequenza restano quelli della radio. Non provata su una radio vera: prima la sola lettura.
 b6bcffc3	Radtel {0}
 165a67a8	Protocollo e memoria ricavati dal programma del costruttore «Radio Programing Software» (versioni 1.5.2 e 1.5.3). Accendi la radio con il cavo collegato. Canali da 0 a 255, come nel programma del costruttore; frequenze a passi di 1,25 kHz. Qui si modificano frequenze, nome, potenza, banda, scansione e toni; codice di segnalazione, PTT ID, scrambler e blocco su canale occupato restano quelli impostati. Si scrivono canali, nomi e le impostazioni generali; VFO, tasti laterali e DTMF della radio non si toccano.
 bc8e418f	la radio non può memorizzare la frequenza {0} MHz (multipli di 1,25 kHz)
@@ -4160,7 +4172,7 @@ c7b15fc5	identificativo secondario della radio sconosciuto ({0})
 79e4da26	Controllo dei nomi delle zone…
 c0638f61	nella radio l'area dei nomi delle zone contiene dati che non sono nomi: il firmware della radio potrebbe non avere i nomi delle zone. Nessun dato è stato scritto. Lascia i nomi delle zone come li hai letti dalla radio (o leggi di nuovo la radio), oppure aggiorna il firmware
 4b1d9133	Radtel RT-950 Pro (firmware BARA)
-bbf90d18	Accendi la radio con il cavo collegato. Questa scheda vale solo per la RT-950 Pro con il firmware non originale BARA (dalla versione 2.2). Canali da 1 a 960, nelle zone da 99 di BARA: zona 1 = canali 1-99, zona 2 = 100-198 e così via; i canali da 961 a 990 non passano dal cavo e restano quelli della radio. Un canale trasmette solo se la sua frequenza di trasmissione è nelle gamme della radio di serie (18-64, 137-175, 200-275 e 350-550 MHz) e non è in AM: gli altri restano di solo ascolto. I nomi delle zone sono fra le impostazioni. Non provata su una radio vera: prima la sola lettura.
+8902633d	Accendi la radio con il cavo collegato. Questa scheda vale solo per la RT-950 Pro con il firmware non originale BARA (dalla versione 2.2). Canali da 1 a 960, nelle zone da 99 di BARA: zona 1 = canali 1-99, zona 2 = 100-198 e così via; i canali da 961 a 990 non passano dal cavo e restano quelli della radio. Un canale trasmette solo se la sua frequenza di trasmissione è nelle gamme della radio di serie (18-64, 137-175, 200-275 e 350-550 MHz) e non è in AM: gli altri restano di solo ascolto. I nomi delle zone sono fra le impostazioni. Provato dal vero su una RT-950 Pro a dicembre 2026.
 23396fed	la radio non ha il firmware BARA
 04b9da38	la radio è nella console di soccorso di BARA (gli ultimi avvii non sono riusciti): spegnila e riaccendila, oppure ricarica il firmware
 c622e490	le impostazioni del file sono di un'altra versione di BARA rispetto a quella della radio: leggi di nuovo la radio e rifai le modifiche. Nessun dato è stato scritto
@@ -4436,8 +4448,6 @@ e1a6939d	Kenwood TM-D750A / TM-D750E
 5fcd787f	risposta USB troppo lunga
 5c42bfed	stato DFU non valido
 e92ef7fe	la radio non torna pronta (DFU)
-a7ce5425	blocco {0} incompleto
-874ff183	Cancellazione della memoria dei canali…
 c5eb2cdb	TYT TH-UVF1
 7bcb6e8e	Accendi la radio con il cavo collegato. 128 canali con nomi di 7 caratteri; PTT ID, VOX, blocco del canale occupato e scrambler di ogni canale si conservano. La scrittura controlla che la radio sia quella letta (identificativo). Driver di CHIRP.
 d1f67665	la radio collegata non è quella da cui è stata letta questa memoria (identificativo diverso): nessun dato è stato scritto
@@ -4934,7 +4944,6 @@ b9f3ca69	aggiornamento interrotto ({0} inviati): il caricatore della radio è in
 bee16430	TYT MD-2017 GPS
 05cae09e	TYT MD-UV380 / UV390 GPS
 99191842	TYT MD-UV380 / UV390
-ee9fe592	TYT MD-390
 68037d28	TYT MD-380 / MD-446
 760ac770	TYT MD-280
 00b528a0	Baofeng DM-1701, firmware V02.06 con la rubrica dei contatti (CSV) (DM-1701(CSV)-V02.06.bin)

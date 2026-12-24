@@ -6077,7 +6077,6 @@ ed27abff	Rádio DMR da plataforma «MD-1702» (USB 0483:5780). A ligação USB f
 bd9e89ea	Rádio DMR da marca BTECH (BaofengTech, Estados Unidos), derivado dos AnyTone. Os canais e as zonas leem-se e escrevem-se a partir daqui com o cabo USB do rádio (memória e protocolo do programa livre dmrconfig, verificados com o seu código original). Firmware: atualização guiada com o programa oficial «Firmware_Update» do pacote: aqui verificam-se os ficheiros (modelo, versão, integridade) e segue-se o procedimento; a escrita é feita pelo programa da BTECH. A atualização apaga a programação: guarde primeiro a memória do rádio.
 14f85b7a	Segunda série do DMR-6X2 (firmware «DMR_6X2II», identificador «D6X2UV2»): o firmware é um ficheiro diferente, não use o do outro rádio. Atualização guiada com o programa oficial, como para o DMR-6X2. Canais e zonas (experimental): como para o DMR-6X2, com os endereços que o programa livre qdmr usa para este modelo.
 25dd7543	MD1702-tools (ferramentas de OK2MOP para a ligação USB)
-f023d637	{0} Com o firmware original o MD-UV380, o MD-UV390, o MD-2017 e o MD-9600 têm a sua própria ficha; o MD-380 não é suportado.
 c3827a39	Com o firmware original: mesma memória e mesmo protocolo do Baofeng DM-1701, por USB em modo DFU (o programa livre dmrconfig usa o mesmo código para estes modelos).
 5732831a	AT-D878UV / AT-D878UV Plus
 3ce8fe8d	AT-D878UV Plus
@@ -7072,8 +7071,6 @@ e581e449	Rádio já em modo de atualização, posto à mão: não pode ser ident
 26d81e75	Fecha este painel. Volta a abrir com um clique num repetidor da lista (tecla Esc: fecha)
 3cff7494	✕ Fechar o painel
 5fd31509	o ficheiro .btf do BARA publicado pelo seu autor (por exemplo rt950-bara-2.2.7-en.btf)
-93a1b510	Firmware BARA, escrito pelo seu autor (KG5ZZB): não é o firmware da Radtel, nem o nicFW950, nem o Ferrite. O programa lê e escreve os canais e as definições; neste separador, com «⬆ Atualizar o firmware…», atualiza-se o BARA com o ficheiro .btf do autor ou substitui-se por outro firmware. Não testado num rádio real.
-bbf90d18	Ligue o rádio com o cabo ligado. Este separador vale só para o RT-950 Pro com o firmware não original BARA (a partir da versão 2.2). Canais de 1 a 960, nas zonas de 99 do BARA: zona 1 = canais 1-99, zona 2 = 100-198 e assim por diante; os canais 961 a 990 não passam pelo cabo e ficam como estão no rádio. Um canal só transmite se a sua frequência de transmissão estiver nas gamas do rádio de série (18-64, 137-175, 200-275 e 350-550 MHz) e não estiver em AM: os outros ficam só de escuta. Os nomes das zonas estão entre as definições. Não testado num rádio real: primeiro só a leitura.
 23396fed	o rádio não tem o firmware BARA
 04b9da38	o rádio está na consola de socorro do BARA (os últimos arranques não terminaram): desligue-o e volte a ligá-lo, ou recarregue o firmware
 c622e490	as definições do ficheiro são de outra versão do BARA diferente da do rádio: leia de novo o rádio e refaça as alterações. Nenhum dado foi escrito
@@ -7306,3 +7303,15 @@ f71f790c	Liga o cabo e liga o rádio. Protocolo obtido do programa do fabricante
 f19dd55a	Yaesu FT-7100M
 2e12b9a8	Alta 35 W
 405484b2	[REV] («CLONE RX»)
+8e856bba	Rádio DMR de uma banda. USB em modo DFU: é preciso o controlador USB do programa do fabricante (STTub30) ou o WinUSB instalado com o Zadig. Memória como no programa livre dmrconfig, comparada com o seu código. Modificam-se frequências, nomes (16 caracteres), modo (analógico / DMR), potência, largura de banda, tons e só receção; nos canais DMR o color code, o slot, o contacto e a lista de grupos ficam como definidos (canais DMR novos: color code 1, slot 1, sem contacto). Contactos, grupos, mensagens, agenda e definições do rádio não são alterados. Se o rádio responder com outro nome, o programa para antes de ler ou escrever. Não testado num rádio real: primeiro só a leitura.
+98e91164	Portátil sem licença (PMR446 ou FRS conforme a versão). Liga o cabo e liga o rádio. Protocolo obtido do programa do fabricante: canais sem nome; as definições e os limites de frequência ficam os do rádio. Não testado num rádio real: primeiro só a leitura.
+7618440d	Portátil sem licença (PMR446 ou FRS conforme a versão). Não está no CHIRP. Protocolo e memória obtidos do programa do fabricante: canais sem nome, sem as definições gerais. Se no rádio estiver definida uma palavra-passe de programação, escreva-a na janela do cabo. Não testado num rádio real: primeiro só a leitura.
+25dce1bc	{0} Com o firmware original o MD-UV380, o MD-UV390, o MD-380, o MD-2017 e o MD-9600 têm a sua própria ficha.
+eb930f13	Firmware BARA, escrito pelo seu autor (KG5ZZB): não é o firmware da Radtel, nem o nicFW950, nem o Ferrite. O programa lê e escreve os canais e as definições; neste separador, com «⬆ Atualizar o firmware…», atualiza-se o BARA com o ficheiro .btf do autor ou substitui-se por outro firmware. Testado num RT-950 Pro real em dezembro de 2026.
+8902633d	Ligue o rádio com o cabo ligado. Este separador vale só para o RT-950 Pro com o firmware não original BARA (a partir da versão 2.2). Canais de 1 a 960, nas zonas de 99 do BARA: zona 1 = canais 1-99, zona 2 = 100-198 e assim por diante; os canais 961 a 990 não passam pelo cabo e ficam como estão no rádio. Um canal só transmite se a sua frequência de transmissão estiver nas gamas do rádio de série (18-64, 137-175, 200-275 e 350-550 MHz) e não estiver em AM: os outros ficam só de escuta. Os nomes das zonas estão entre as definições. Testado num RT-950 Pro real em dezembro de 2026.
+a286050d	Retevis RT8
+86b8a3a2	TYT MD-380 / Retevis RT3 / RT8
+39472ff4	Zastone D900
+1274e6e5	Zastone DP880
+305b1e51	Radtel RT-27D
+ce89f10c	Retevis RT45P

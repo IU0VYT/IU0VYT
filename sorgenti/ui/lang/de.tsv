@@ -6077,7 +6077,6 @@ ed27abff	DMR-Funkgerät der Plattform «MD-1702» (USB 0483:5780). Die USB-Verbi
 bd9e89ea	DMR-Funkgerät der Marke BTECH (BaofengTech, USA), von den AnyTone-Geräten abgeleitet. Kanäle und Zonen werden von hier aus mit dem USB-Kabel des Funkgeräts gelesen und geschrieben (Speicher und Protokoll des freien Programms dmrconfig, mit dessen Originalcode geprüft). Firmware: geführte Aktualisierung mit dem offiziellen Programm «Firmware_Update» des Pakets: Hier werden die Dateien geprüft (Modell, Version, Integrität) und der Ablauf wird befolgt; das Schreiben übernimmt das BTECH-Programm. Die Aktualisierung löscht die Programmierung: vorher den Speicher des Funkgeräts sichern.
 14f85b7a	Zweite Serie des DMR-6X2 (Firmware «DMR_6X2II», Kennung «D6X2UV2»): Die Firmware ist eine andere Datei, nicht die des anderen Funkgeräts verwenden. Geführte Aktualisierung mit dem offiziellen Programm, wie beim DMR-6X2. Kanäle und Zonen (experimentell): wie beim DMR-6X2, mit den Adressen, die das freie Programm qdmr für dieses Modell verwendet.
 25dd7543	MD1702-tools (Werkzeuge von OK2MOP für die USB-Verbindung)
-f023d637	{0} Mit der Original-Firmware haben MD-UV380, MD-UV390, MD-2017 und MD-9600 ihre eigene Karte; das MD-380 wird nicht unterstützt.
 c3827a39	Mit der Original-Firmware: gleicher Speicher und gleiches Protokoll wie beim Baofeng DM-1701, per USB im DFU-Modus (das freie Programm dmrconfig verwendet für diese Modelle denselben Code).
 5732831a	AT-D878UV / AT-D878UV Plus
 3ce8fe8d	AT-D878UV Plus
@@ -7072,8 +7071,6 @@ e581e449	Funkgerät bereits im Aktualisierungsmodus, von Hand versetzt: Es kann 
 26d81e75	Schließt dieses Feld. Es öffnet sich wieder mit einem Klick auf ein Relais der Liste (Esc-Taste: schließt)
 3cff7494	✕ Feld schließen
 5fd31509	die vom Autor veröffentlichte .btf-Datei von BARA (zum Beispiel rt950-bara-2.2.7-en.btf)
-93a1b510	Firmware BARA, von ihrem Autor (KG5ZZB) geschrieben: Sie ist weder die Firmware von Radtel noch nicFW950 noch Ferrite. Das Programm liest und schreibt Kanäle und Einstellungen; auf dieser Registerkarte wird BARA mit «⬆ Firmware aktualisieren…» mit der .btf-Datei des Autors aktualisiert oder durch eine andere Firmware ersetzt. Nicht an einem echten Funkgerät getestet.
-bbf90d18	Schalten Sie das Funkgerät mit angeschlossenem Kabel ein. Diese Registerkarte gilt nur für das RT-950 Pro mit der nicht originalen Firmware BARA (ab Version 2.2). Kanäle 1 bis 960 in den 99er-Zonen von BARA: Zone 1 = Kanäle 1-99, Zone 2 = 100-198 und so weiter; die Kanäle 961 bis 990 gehen nicht über das Kabel und bleiben wie im Gerät. Ein Kanal sendet nur, wenn seine Sendefrequenz in den Bereichen des Seriengeräts liegt (18-64, 137-175, 200-275 und 350-550 MHz) und er nicht in AM ist: die anderen bleiben reine Empfangskanäle. Die Zonennamen stehen bei den Einstellungen. Nicht an einem echten Funkgerät getestet: zuerst nur lesen.
 23396fed	das Funkgerät hat nicht die Firmware BARA
 04b9da38	das Funkgerät ist in der Rettungskonsole von BARA (die letzten Starts sind nicht gelungen): aus- und wieder einschalten oder die Firmware neu laden
 c622e490	die Einstellungen der Datei stammen von einer anderen BARA-Version als der des Funkgeräts: das Funkgerät erneut lesen und die Änderungen wiederholen. Es wurden keine Daten geschrieben
@@ -7306,3 +7303,15 @@ f71f790c	Kabel anschließen und Funkgerät einschalten. Protokoll aus der Herste
 f19dd55a	Yaesu FT-7100M
 2e12b9a8	Alta 35 W
 405484b2	[REV] («CLONE RX»)
+8e856bba	Einband-DMR-Funkgerät. USB im DFU-Modus: Benötigt wird der USB-Treiber des Herstellerprogramms (STTub30) oder mit Zadig installiertes WinUSB. Speicher wie im freien Programm dmrconfig, mit dessen Code verglichen. Geändert werden Frequenzen, Namen (16 Zeichen), Modus (analog / DMR), Leistung, Bandbreite, Töne und Nur-Empfang; bei DMR-Kanälen bleiben Color Code, Slot, Kontakt und Gruppenliste wie eingestellt (neue DMR-Kanäle: Color Code 1, Slot 1, ohne Kontakt). Kontakte, Gruppen, Nachrichten, Adressbuch und Einstellungen des Funkgeräts werden nicht angetastet. Antwortet das Funkgerät mit einem anderen Namen, hält das Programm vor dem Lesen oder Schreiben an. Nicht an einem echten Gerät getestet: zuerst nur lesen.
+98e91164	Lizenzfreies Handfunkgerät (PMR446 oder FRS je nach Version). Kabel anschließen und Funkgerät einschalten. Protokoll aus der Herstellersoftware abgeleitet: Kanäle ohne Namen; die Einstellungen und die Frequenzgrenzen bleiben die des Funkgeräts. Nicht an einem echten Gerät getestet: zuerst nur lesen.
+7618440d	Lizenzfreies Handfunkgerät (PMR446 oder FRS je nach Version). Nicht in CHIRP enthalten. Protokoll und Speicher aus der Herstellersoftware abgeleitet: Kanäle ohne Namen, ohne die allgemeinen Einstellungen. Ist am Funkgerät ein Programmierpasswort gesetzt, gib es im Kabelfenster ein. Nicht an einem echten Gerät getestet: zuerst nur lesen.
+25dce1bc	{0} Mit der Original-Firmware haben MD-UV380, MD-UV390, MD-380, MD-2017 und MD-9600 ihre eigene Karte.
+eb930f13	Firmware BARA, von ihrem Autor (KG5ZZB) geschrieben: Sie ist weder die Firmware von Radtel noch nicFW950 noch Ferrite. Das Programm liest und schreibt Kanäle und Einstellungen; auf dieser Registerkarte wird BARA mit «⬆ Firmware aktualisieren…» mit der .btf-Datei des Autors aktualisiert oder durch eine andere Firmware ersetzt. Im Dezember 2026 an einem echten RT-950 Pro getestet.
+8902633d	Schalten Sie das Funkgerät mit angeschlossenem Kabel ein. Diese Registerkarte gilt nur für das RT-950 Pro mit der nicht originalen Firmware BARA (ab Version 2.2). Kanäle 1 bis 960 in den 99er-Zonen von BARA: Zone 1 = Kanäle 1-99, Zone 2 = 100-198 und so weiter; die Kanäle 961 bis 990 gehen nicht über das Kabel und bleiben wie im Gerät. Ein Kanal sendet nur, wenn seine Sendefrequenz in den Bereichen des Seriengeräts liegt (18-64, 137-175, 200-275 und 350-550 MHz) und er nicht in AM ist: die anderen bleiben reine Empfangskanäle. Die Zonennamen stehen bei den Einstellungen. Im Dezember 2026 an einem echten RT-950 Pro getestet.
+a286050d	Retevis RT8
+86b8a3a2	TYT MD-380 / Retevis RT3 / RT8
+39472ff4	Zastone D900
+1274e6e5	Zastone DP880
+305b1e51	Radtel RT-27D
+ce89f10c	Retevis RT45P

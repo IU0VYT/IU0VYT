@@ -1,11 +1,31 @@
 IU0VYT FLASH - CANALI, PONTI E FIRMWARE DELLE RADIO RICETRASMITTENTI
 ====================================================================
-Versione 4.81.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
+Versione 4.82.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
 Autore: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sito web: https://iu0vyt.github.io/IU0VYT/
 Codice sorgente e rilasci: https://github.com/IU0VYT/IU0VYT
 Licenza: GNU General Public License versione 3 o successiva (software libero, SENZA
 ALCUNA GARANZIA): vedi LICENSE.txt e AUTORI_E_LICENZE.txt.
+Novità della 4.82.0:
+- Famiglia TYT MD-380: schede nuove per TYT MD-380 (anche Retevis RT3 e
+  RT8), TYT MD-390, Zastone D900, Zastone DP880 e Radtel RT-27D: radio DMR a
+  una banda collegate via USB in modalità DFU. Si modificano i canali
+  (frequenze, nomi, modo analogico / DMR, potenza, banda, toni); contatti,
+  gruppi e impostazioni restano quelli della radio. Memoria e collegamento
+  confrontati byte per byte con il programma libero dmrconfig
+- Retevis RT45P: scheda nuova per il palmare senza licenza (PMR446 o FRS),
+  con il protocollo ricavato dal programma del costruttore: canali con toni,
+  potenza e banda; le impostazioni restano quelle della radio. Una password
+  di programmazione, se c'è, si scrive nella finestra del cavo
+- Radtel RT-950 Pro con il firmware BARA: provato dal vero su una RT-950 Pro
+  a dicembre 2026: la scheda non porta più l'avviso «non provata su una
+  radio vera»
+- Home: nelle lingue diverse dall'italiano l'elenco delle marche non ha più
+  spazi davanti alle virgole («Baofeng , Bajeton»: difetto presente dalla
+  4.80)
+- Sito: i dati per i motori di ricerca e l'immagine di anteprima riportano
+  la versione corrente
+- Galleria: 846 modelli di 64 marche (796 con canali, 705 con impostazioni).
 Novità della 4.81.0:
 - Yaesu FT-7100M: scheda nuova per il veicolare bibanda (canali e 32
   impostazioni, con il driver di CHIRP). Come in CHIRP si lavora sui canali

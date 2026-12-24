@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANAIS, REPETIDORES E FIRMWARE DOS RÁDIOS TRANSCETORES
 =====================================================================
-Versão 4.81.0 - um só ficheiro executável, sem instalação, interface em 13 línguas.
+Versão 4.82.0 - um só ficheiro executável, sem instalação, interface em 13 línguas.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sítio web: https://iu0vyt.github.io/IU0VYT/
 Código-fonte e versões: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,25 @@ QUALQUER GARANTIA): ver LICENSE.txt e AUTORES_E_LICENCAS.txt.
 Esta é a tradução portuguesa de LEGGIMI.txt (o original italiano é o texto de
 referência). As novidades das versões anteriores estão no CHANGELOG.txt italiano da
 pasta principal (CHANGELOG.txt aqui contém a entrada 4.13 traduzida).
+Novidades da 4.82.0:
+- Família TYT MD-380: fichas novas para TYT MD-380 (também Retevis RT3 e
+  RT8), TYT MD-390, Zastone D900, Zastone DP880 e Radtel RT-27D: rádios DMR
+  de uma banda ligados por USB em modo DFU. Modificam-se os canais
+  (frequências, nomes, modo analógico / DMR, potência, largura de banda,
+  tons); contactos, grupos e definições ficam os do rádio. Memória e ligação
+  comparadas byte a byte com o programa livre dmrconfig
+- Retevis RT45P: ficha nova para o portátil sem licença (PMR446 ou FRS), com
+  o protocolo obtido do programa do fabricante: canais com tons, potência e
+  largura de banda; as definições ficam as do rádio. Uma palavra-passe de
+  programação, se existir, escreve-se na janela do cabo
+- Radtel RT-950 Pro com o firmware BARA: testado num RT-950 Pro real em
+  dezembro de 2026: a ficha já não tem o aviso «não testado num rádio real»
+- Home: nas línguas diferentes do italiano a lista de marcas já não tem
+  espaços antes das vírgulas («Baofeng , Bajeton»: defeito presente desde a
+  4.80)
+- Site: os dados para os motores de busca e a imagem de pré-visualização
+  mostram a versão atual
+- Galeria: 846 modelos de 64 marcas (796 com canais, 705 com definições).
 Novidades da 4.81.0:
 - Yaesu FT-7100M: separador novo para o rádio móvel bibanda (canais e 32
   definições, com o controlador do CHIRP). Como no CHIRP, trabalha-se com os

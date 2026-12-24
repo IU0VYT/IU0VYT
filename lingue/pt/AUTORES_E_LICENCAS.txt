@@ -538,7 +538,7 @@ PARTES DERIVADAS DO DMRCONFIG E DO QDMR (desde a 3.6)
 A memória e o protocolo por USB dos rádios DMR RD-5R, DM-1801 e DM-1701 derivam de:
 - dmrconfig (https://github.com/OpenRTX/dmrconfig), Copyright (C) 2018-2019 Serge
   Vakulenko KK6ABQ, licença BSD de 3 cláusulas (texto abaixo): rd5r.c, dm1801.c,
-  uv380.c, hid.c, hid-windows.c, dfu-libusb.c, dfu-windows.c;
+  uv380.c, md380.c, hid.c, hid-windows.c, dfu-libusb.c, dfu-windows.c;
 - qdmr (https://github.com/hmatuschek/qdmr), Hannes Matuschek DM3MAT, GNU GPL v3:
   radioddity_interface.cc, dm1701_codeplug.cc, tyt_interface.cc (comparação).
 Ficheiros do IU0VYT Flash com partes derivadas: drv_rdty.go, drv_tyt.go,

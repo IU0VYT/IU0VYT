@@ -1,6 +1,6 @@
 IU0VYT FLASH - KANÄLE, RELAIS UND FIRMWARE VON FUNKGERÄTEN
 ==========================================================
-Version 4.81.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
+Version 4.82.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
 Sprachen.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
@@ -11,6 +11,26 @@ Dies ist die deutsche Übersetzung von LEGGIMI.txt (das italienische Original is
 maßgebliche Text). Die Neuerungen früherer Versionen stehen im italienischen
 CHANGELOG.txt im Hauptordner (CHANGELOG.txt hier enthält den übersetzten Eintrag
 4.13).
+Neu in 4.82.0:
+- TYT-MD-380-Familie: neue Karten für TYT MD-380 (auch Retevis RT3 und RT8),
+  TYT MD-390, Zastone D900, Zastone DP880 und Radtel RT-27D:
+  Einband-DMR-Funkgeräte, per USB im DFU-Modus verbunden. Geändert werden die
+  Kanäle (Frequenzen, Namen, Modus analog / DMR, Leistung, Bandbreite, Töne);
+  Kontakte, Gruppen und Einstellungen bleiben die des Funkgeräts. Speicher und
+  Verbindung Byte für Byte mit dem freien Programm dmrconfig verglichen
+- Retevis RT45P: neue Karte für das lizenzfreie Handfunkgerät (PMR446 oder
+  FRS), mit dem aus der Herstellersoftware abgeleiteten Protokoll: Kanäle mit
+  Tönen, Leistung und Bandbreite; die Einstellungen bleiben die des
+  Funkgeräts. Ein Programmierpasswort, falls gesetzt, wird im Kabelfenster
+  eingegeben
+- Radtel RT-950 Pro mit der BARA-Firmware: im Dezember 2026 an einem echten
+  RT-950 Pro getestet: die Karte trägt nicht mehr den Hinweis „nicht an einem
+  echten Funkgerät getestet“
+- Home: in anderen Sprachen als Italienisch hat die Markenliste keine
+  Leerzeichen mehr vor den Kommas („Baofeng , Bajeton“: Fehler seit der 4.80)
+- Website: die Daten für Suchmaschinen und das Vorschaubild zeigen die
+  aktuelle Version
+- Galerie: 846 Modelle von 64 Marken (796 mit Kanälen, 705 mit Einstellungen).
 Neu in 4.81.0:
 - Yaesu FT-7100M: neuer Tab für das Dualband-Mobilgerät (Kanäle und 32
   Einstellungen, mit dem CHIRP-Treiber). Wie in CHIRP arbeitet man mit den

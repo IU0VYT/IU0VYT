@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANAUX, RELAIS ET FIRMWARE DES RADIOS ÉMETTEURS-RÉCEPTEURS
 =========================================================================
-Version 4.81.0 - un seul fichier exécutable, aucune installation, interface en 13
+Version 4.82.0 - un seul fichier exécutable, aucune installation, interface en 13
 langues.
 Auteur : Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Site web : https://iu0vyt.github.io/IU0VYT/
@@ -10,6 +10,28 @@ AUCUNE GARANTIE) : voir LICENSE.txt et AUTEURS_ET_LICENCES.txt.
 Ceci est la traduction française de LEGGIMI.txt (l'original italien est le texte de
 référence). Les nouveautés des versions précédentes se trouvent dans le CHANGELOG.txt
 italien du dossier principal (CHANGELOG.txt ici contient l'entrée 4.13 traduite).
+Nouveautés de la 4.82.0 :
+- Famille TYT MD-380 : nouvelles fiches pour les TYT MD-380 (aussi Retevis
+  RT3 et RT8), TYT MD-390, Zastone D900, Zastone DP880 et Radtel RT-27D :
+  radios DMR monobande reliées par USB en mode DFU. On modifie les canaux
+  (fréquences, noms, mode analogique / DMR, puissance, largeur de bande,
+  tonalités) ; contacts, groupes et réglages restent ceux de la radio.
+  Mémoire et liaison comparées octet par octet avec le logiciel libre
+  dmrconfig
+- Retevis RT45P : nouvelle fiche pour le portatif sans licence (PMR446 ou
+  FRS), avec le protocole tiré du logiciel du constructeur : canaux avec
+  tonalités, puissance et largeur de bande ; les réglages restent ceux de la
+  radio. Un mot de passe de programmation, s'il existe, se saisit dans la
+  fenêtre du câble
+- Radtel RT-950 Pro avec le firmware BARA : essayé sur une vraie RT-950 Pro
+  en décembre 2026 : la fiche ne porte plus l'avertissement « non testé sur
+  une vraie radio »
+- Home : dans les langues autres que l'italien, la liste des marques n'a
+  plus d'espaces devant les virgules (« Baofeng , Bajeton » : défaut présent
+  depuis la 4.80)
+- Site : les données pour les moteurs de recherche et l'image d'aperçu
+  indiquent la version actuelle
+- Galerie : 846 modèles de 64 marques (796 avec canaux, 705 avec réglages).
 Nouveautés de la 4.81.0 :
 - Yaesu FT-7100M : nouvelle fiche pour le mobile bibande (canaux et 32
   réglages, avec le pilote de CHIRP). Comme dans CHIRP, on travaille sur les

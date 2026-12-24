@@ -16,5 +16,5 @@ var catalog475 = []catItem{
 		Drivers: []string{baraID}, FW: "bj9000", Links: []catLink{info("Firmware BARA (KG5ZZB)", "https://github.com/jeypnet/KG5ZZB-BARA-RT-950-Pro/releases")},
 		Notes: "Firmware BARA, scritto dal suo autore (KG5ZZB): non è il firmware di Radtel, né nicFW950, né Ferrite. " +
 			"Il programma legge e scrive i canali e le impostazioni; da questa scheda, con «⬆ Aggiorna il firmware…», si aggiorna BARA con il file .btf dell'autore o lo si sostituisce con un altro firmware. " +
-			"Non provata su una radio vera."},
+			"Provato dal vero su una RT-950 Pro a dicembre 2026."},
 }

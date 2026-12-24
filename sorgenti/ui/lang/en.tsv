@@ -6077,7 +6077,6 @@ ed27abff	DMR radio of the «MD-1702» platform (USB 0483:5780). The USB link was
 bd9e89ea	DMR radio of the BTECH brand (BaofengTech, United States), derived from the AnyTone radios. Channels and zones are read and written from here with the radio's USB cable (memory and protocol of the free program dmrconfig, verified with its original code). Firmware: guided update with the official «Firmware_Update» program of the package: here the files are checked (model, version, integrity) and the procedure is followed; the writing is done by the BTECH program. The update erases the programming: save the radio's memory first.
 14f85b7a	Second series of the DMR-6X2 (firmware «DMR_6X2II», identifier «D6X2UV2»): the firmware is a different file, do not use the one for the other radio. Guided update with the official program, as for the DMR-6X2. Channels and zones (experimental): as for the DMR-6X2, with the addresses that the free program qdmr uses for this model.
 25dd7543	MD1702-tools (OK2MOP's tools for the USB link)
-f023d637	{0} With the original firmware the MD-UV380, MD-UV390, MD-2017 and MD-9600 have their own tab; the MD-380 is not supported.
 c3827a39	With the original firmware: same memory and same protocol as the Baofeng DM-1701, via USB in DFU mode (the free program dmrconfig uses the same code for these models).
 5732831a	AT-D878UV / AT-D878UV Plus
 3ce8fe8d	AT-D878UV Plus
@@ -7072,8 +7071,6 @@ e581e449	Radio already in update mode, set by hand: it cannot be identified, con
 26d81e75	Closes this panel. It opens again with a click on a repeater in the list (Esc key: closes)
 3cff7494	✕ Close the panel
 5fd31509	the BARA .btf file published by its author (for example rt950-bara-2.2.7-en.btf)
-93a1b510	BARA firmware, written by its author (KG5ZZB): it is not Radtel's firmware, nor nicFW950, nor Ferrite. The program reads and writes channels and settings; from this tab, with «⬆ Update firmware…», you update BARA with the author's .btf file or replace it with another firmware. Not tested on a real radio.
-bbf90d18	Switch the radio on with the cable connected. This tab is only for the RT-950 Pro with the non-original BARA firmware (version 2.2 or later). Channels 1 to 960, in BARA's zones of 99: zone 1 = channels 1-99, zone 2 = 100-198 and so on; channels 961 to 990 do not pass through the cable and stay as they are in the radio. A channel transmits only if its transmit frequency is within the stock radio's ranges (18-64, 137-175, 200-275 and 350-550 MHz) and it is not AM: the others stay receive-only. Zone names are among the settings. Not tested on a real radio: start with reading only.
 23396fed	the radio does not have the BARA firmware
 04b9da38	the radio is in BARA's rescue console (the last boots did not finish): switch it off and on again, or reload the firmware
 c622e490	the settings in the file are from a different BARA version than the radio's: read the radio again and redo the changes. No data was written
@@ -7306,3 +7303,15 @@ f71f790c	Connect the cable and switch the radio on. Protocol derived from the ma
 f19dd55a	Yaesu FT-7100M
 2e12b9a8	Alta 35 W
 405484b2	[REV] («CLONE RX»)
+8e856bba	Single-band DMR radio. USB in DFU mode: you need the USB driver of the manufacturer's program (STTub30) or WinUSB installed with Zadig. Memory as in the free program dmrconfig, checked against its code. You can change frequencies, names (16 characters), mode (analog / DMR), power, bandwidth, tones and receive only; for DMR channels color code, slot, contact and group list stay as set (new DMR channels: color code 1, slot 1, no contact). Contacts, groups, messages, address book and radio settings are not touched. If the radio answers with a different name, the program stops before reading or writing. Not tested on a real radio: read only first.
+98e91164	Licence-free handheld (PMR446 or FRS depending on the version). Connect the cable and switch the radio on. Protocol derived from the manufacturer's software: channels without name; the settings and the frequency limits stay as they are on the radio. Not tested on a real radio: read only first.
+7618440d	Licence-free handheld (PMR446 or FRS depending on the version). It is not in CHIRP. Protocol and memory derived from the manufacturer's software: channels without name, without the general settings. If a programming password is set on the radio, type it in the cable window. Not tested on a real radio: read only first.
+25dce1bc	{0} With the original firmware the MD-UV380, MD-UV390, MD-380, MD-2017 and MD-9600 have their own tab.
+eb930f13	BARA firmware, written by its author (KG5ZZB): it is not Radtel's firmware, nor nicFW950, nor Ferrite. The program reads and writes channels and settings; from this tab, with «⬆ Update firmware…», you update BARA with the author's .btf file or replace it with another firmware. Tried on a real RT-950 Pro in December 2026.
+8902633d	Switch the radio on with the cable connected. This tab is only for the RT-950 Pro with the non-original BARA firmware (version 2.2 or later). Channels 1 to 960, in BARA's zones of 99: zone 1 = channels 1-99, zone 2 = 100-198 and so on; channels 961 to 990 do not pass through the cable and stay as they are in the radio. A channel transmits only if its transmit frequency is within the stock radio's ranges (18-64, 137-175, 200-275 and 350-550 MHz) and it is not AM: the others stay receive-only. Zone names are among the settings. Tried on a real RT-950 Pro in December 2026.
+a286050d	Retevis RT8
+86b8a3a2	TYT MD-380 / Retevis RT3 / RT8
+39472ff4	Zastone D900
+1274e6e5	Zastone DP880
+305b1e51	Radtel RT-27D
+ce89f10c	Retevis RT45P

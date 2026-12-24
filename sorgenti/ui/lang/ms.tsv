@@ -6077,7 +6077,6 @@ ed27abff	Radio DMR platform «MD-1702» (USB 0483:5780). Sambungan USB telah dib
 bd9e89ea	Radio DMR jenama BTECH (BaofengTech, Amerika Syarikat), terbitan daripada AnyTone. Saluran dan zon dibaca dan ditulis dari sini dengan kabel USB radio (memori dan protokol program bebas dmrconfig, disahkan dengan kod asalnya). Perisian tegar: kemas kini berpandu dengan program rasmi «Firmware_Update» dalam pakej: di sini fail diperiksa (model, versi, integriti) dan prosedur diikuti; penulisan dilakukan oleh program BTECH. Kemas kini memadamkan pengaturcaraan: simpan memori radio dahulu.
 14f85b7a	Siri kedua DMR-6X2 (perisian tegar «DMR_6X2II», pengecam «D6X2UV2»): perisian tegarnya fail yang berbeza, jangan gunakan fail radio yang satu lagi. Kemas kini berpandu dengan program rasmi, seperti DMR-6X2. Saluran dan zon (eksperimen): seperti DMR-6X2, dengan alamat yang digunakan oleh program bebas qdmr untuk model ini.
 25dd7543	MD1702-tools (alat OK2MOP untuk sambungan USB)
-f023d637	{0} Dengan perisian tegar asal, MD-UV380, MD-UV390, MD-2017 dan MD-9600 mempunyai kad sendiri; MD-380 tidak disokong.
 c3827a39	Dengan perisian tegar asal: memori dan protokol yang sama seperti Baofeng DM-1701, melalui USB dalam mod DFU (program bebas dmrconfig menggunakan kod yang sama untuk model-model ini).
 5732831a	AT-D878UV / AT-D878UV Plus
 3ce8fe8d	AT-D878UV Plus
@@ -7072,8 +7071,6 @@ e581e449	Radio sudah berada dalam mod kemas kini, dimasukkan secara manual: ia t
 26d81e75	Menutup panel ini. Ia dibuka semula dengan satu klik pada pengulang dalam senarai (kekunci Esc: tutup)
 3cff7494	✕ Tutup panel
 5fd31509	fail .btf BARA yang diterbitkan oleh pengarangnya (contohnya rt950-bara-2.2.7-en.btf)
-93a1b510	Perisian tegar BARA, ditulis oleh pengarangnya (KG5ZZB): ia bukan perisian tegar Radtel, bukan nicFW950 dan bukan Ferrite. Program membaca dan menulis saluran dan tetapan; dari tab ini, dengan «⬆ Kemas kini perisian tegar…», BARA dikemas kini dengan fail .btf pengarang atau digantikan dengan perisian tegar lain. Belum diuji pada radio sebenar.
-bbf90d18	Hidupkan radio dengan kabel disambungkan. Tab ini hanya untuk RT-950 Pro dengan perisian tegar bukan asal BARA (dari versi 2.2). Saluran 1 hingga 960, dalam zon 99 saluran BARA: zon 1 = saluran 1-99, zon 2 = 100-198 dan seterusnya; saluran 961 hingga 990 tidak melalui kabel dan kekal seperti dalam radio. Sesuatu saluran hanya memancar jika frekuensi pancarannya berada dalam julat radio asal (18-64, 137-175, 200-275 dan 350-550 MHz) dan bukan AM: yang lain kekal terima sahaja. Nama zon ada dalam tetapan. Belum diuji pada radio sebenar: mulakan dengan bacaan sahaja.
 23396fed	radio tidak mempunyai perisian tegar BARA
 04b9da38	radio berada dalam konsol penyelamat BARA (but terakhir tidak selesai): matikan dan hidupkan semula, atau muat semula perisian tegar
 c622e490	tetapan dalam fail adalah daripada versi BARA yang berbeza dengan radio: baca radio semula dan buat semula perubahan. Tiada data ditulis
@@ -7306,3 +7303,15 @@ f71f790c	Sambungkan kabel dan hidupkan radio. Protokol diperoleh daripada perisi
 f19dd55a	Yaesu FT-7100M
 2e12b9a8	Alta 35 W
 405484b2	[REV] («CLONE RX»)
+8e856bba	Radio DMR satu jalur. USB dalam mod DFU: pemacu USB program pengeluar (STTub30) atau WinUSB yang dipasang dengan Zadig diperlukan. Memori seperti dalam perisian bebas dmrconfig, dibandingkan dengan kodnya. Anda boleh mengubah frekuensi, nama (16 aksara), mod (analog / DMR), kuasa, lebar jalur, ton dan terima sahaja; bagi saluran DMR, kod warna, slot, kenalan dan senarai kumpulan kekal seperti yang ditetapkan (saluran DMR baharu: kod warna 1, slot 1, tiada kenalan). Kenalan, kumpulan, mesej, buku alamat dan tetapan radio tidak disentuh. Jika radio menjawab dengan nama lain, program berhenti sebelum membaca atau menulis. Belum diuji pada radio sebenar: baca sahaja dahulu.
+98e91164	Radio genggam tanpa lesen (PMR446 atau FRS mengikut versi). Sambungkan kabel dan hidupkan radio. Protokol diperoleh daripada perisian pengeluar: saluran tanpa nama; tetapan dan had frekuensi kekal seperti pada radio. Belum diuji pada radio sebenar: baca sahaja dahulu.
+7618440d	Radio genggam tanpa lesen (PMR446 atau FRS mengikut versi). Tiada dalam CHIRP. Protokol dan memori diperoleh daripada perisian pengeluar: saluran tanpa nama, tanpa tetapan umum. Jika kata laluan pengaturcaraan ditetapkan pada radio, taipkannya dalam tetingkap kabel. Belum diuji pada radio sebenar: baca sahaja dahulu.
+25dce1bc	{0} Dengan perisian tegar asal, MD-UV380, MD-UV390, MD-380, MD-2017 dan MD-9600 mempunyai kad sendiri.
+eb930f13	Perisian tegar BARA, ditulis oleh pengarangnya (KG5ZZB): ia bukan perisian tegar Radtel, bukan nicFW950 dan bukan Ferrite. Program membaca dan menulis saluran dan tetapan; dari tab ini, dengan «⬆ Kemas kini perisian tegar…», BARA dikemas kini dengan fail .btf pengarang atau digantikan dengan perisian tegar lain. Dicuba pada RT-950 Pro sebenar pada Disember 2026.
+8902633d	Hidupkan radio dengan kabel disambungkan. Tab ini hanya untuk RT-950 Pro dengan perisian tegar bukan asal BARA (dari versi 2.2). Saluran 1 hingga 960, dalam zon 99 saluran BARA: zon 1 = saluran 1-99, zon 2 = 100-198 dan seterusnya; saluran 961 hingga 990 tidak melalui kabel dan kekal seperti dalam radio. Sesuatu saluran hanya memancar jika frekuensi pancarannya berada dalam julat radio asal (18-64, 137-175, 200-275 dan 350-550 MHz) dan bukan AM: yang lain kekal terima sahaja. Nama zon ada dalam tetapan. Dicuba pada RT-950 Pro sebenar pada Disember 2026.
+a286050d	Retevis RT8
+86b8a3a2	TYT MD-380 / Retevis RT3 / RT8
+39472ff4	Zastone D900
+1274e6e5	Zastone DP880
+305b1e51	Radtel RT-27D
+ce89f10c	Retevis RT45P

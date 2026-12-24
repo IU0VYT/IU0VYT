@@ -1,6 +1,6 @@
 IU0VYT FLASH - SALURAN, PENGULANG DAN PERISIAN TEGAR RADIO PEMANCAR-PENERIMA
 ===========================================================================
-Versi 4.81.0 - satu fail boleh laku sahaja, tanpa pemasangan, antara muka dalam 13 bahasa.
+Versi 4.82.0 - satu fail boleh laku sahaja, tanpa pemasangan, antara muka dalam 13 bahasa.
 Pengarang: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Laman web: https://iu0vyt.github.io/IU0VYT/
 Kod sumber dan keluaran: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,24 @@ SEBARANG JAMINAN): lihat LICENSE.txt dan AUTHORS_AND_LICENSES.txt.
 Ini ialah terjemahan bahasa Melayu bagi LEGGIMI.txt (teks asal bahasa Itali ialah teks
 rujukan). Berita versi terdahulu ada dalam CHANGELOG.txt bahasa Itali dalam folder
 utama (CHANGELOG.txt di sini mengandungi entri 4.14 yang diterjemahkan).
+Baharu dalam 4.82.0:
+- Keluarga TYT MD-380: tab baharu untuk TYT MD-380 (juga Retevis RT3 dan RT8),
+  TYT MD-390, Zastone D900, Zastone DP880 dan Radtel RT-27D: radio DMR satu
+  jalur yang disambung melalui USB dalam mod DFU. Saluran boleh diubah
+  (frekuensi, nama, mod analog / DMR, kuasa, lebar jalur, nada); kenalan,
+  kumpulan dan tetapan kekal seperti pada radio. Memori dan sambungan
+  dibandingkan bait demi bait dengan perisian bebas dmrconfig
+- Retevis RT45P: tab baharu untuk radio genggam tanpa lesen (PMR446 atau FRS),
+  dengan protokol yang diperoleh daripada perisian pengeluar: saluran dengan
+  nada, kuasa dan lebar jalur; tetapan kekal seperti pada radio. Kata laluan
+  pengaturcaraan, jika ada, ditaip dalam tetingkap kabel
+- Radtel RT-950 Pro dengan perisian tegar BARA: dicuba pada RT-950 Pro sebenar
+  pada Disember 2026: tab tidak lagi membawa amaran «belum diuji pada radio
+  sebenar»
+- Home: dalam bahasa selain bahasa Itali, senarai jenama tidak lagi mempunyai
+  ruang sebelum koma («Baofeng , Bajeton»: kecacatan sejak 4.80)
+- Laman web: data untuk enjin carian dan imej pratonton menunjukkan versi semasa
+- Galeri: 846 model daripada 64 jenama (796 dengan saluran, 705 dengan tetapan).
 Baharu dalam 4.81.0:
 - Yaesu FT-7100M: tab baharu untuk radio kenderaan dwijalur (saluran dan 32
   tetapan, dengan pemacu CHIRP). Seperti dalam CHIRP, kerja dibuat pada saluran

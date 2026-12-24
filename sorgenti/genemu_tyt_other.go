@@ -25,7 +25,7 @@ import (
 type tytEmu struct {
 	mu       sync.Mutex
 	m        *genModel
-	mem      []byte // memoria come l'immagine (0xD0000)
+	mem      []byte // memoria come l'immagine (0xD0000; famiglia MD-380: 0x40000)
 	state    byte
 	addr     uint32
 	cmd      []byte // ultimo DNLOAD a valore 0 (comando)
@@ -45,12 +45,20 @@ func (e *tytEmu) image() []byte {
 	return append([]byte{}, e.mem...)
 }
 
+// 4.82: famiglia MD-380, stessa radio simulata con la memoria da 0x40000 byte
+// (niente memoria estesa: i blocchi e i settori oltre 256 KB sono un errore)
+func (md380Fam) emu(m *genModel, img []byte) genEmu {
+	mem := bytes.Repeat([]byte{0xFF}, md380MemSize)
+	copy(mem, img)
+	return &tytEmu{m: m, mem: mem, state: dfuStIdle}
+}
+
 // indirizzo fisico (blocchi da 1 KB) -> posizione nell'immagine
-func tytEmuOff(phys int) int {
+func (e *tytEmu) off(phys int) int {
 	switch {
-	case phys < 256:
+	case phys >= 0 && phys < 256:
 		return phys * 1024
-	case phys >= 1088 && phys < 1088+(tytMemSize/1024-256):
+	case phys >= 1088 && phys < 1088+(len(e.mem)/1024-256):
 		return (phys - 832) * 1024
 	}
 	return -1
@@ -114,10 +122,10 @@ func (e *tytEmu) serve(p Port) error {
 				case a >= 0x110000 && a < 0x1E0000:
 					off = int(a) - 0x110000 + 0x40000
 				}
-				if off < 0 || a%0x10000 != 0 {
+				if off < 0 || off >= len(e.mem) || a%0x10000 != 0 {
 					e.state = dfuStError
 				} else {
-					for k := off; k < off+0x10000 && k < tytMemSize; k++ {
+					for k := off; k < off+0x10000 && k < len(e.mem); k++ {
 						e.mem[k] = 0xFF
 					}
 				}
@@ -126,7 +134,7 @@ func (e *tytEmu) serve(p Port) error {
 			}
 			err = reply(int32(len(out)), nil)
 		case !in && rq == dfuDnload:
-			off := tytEmuOff(value - 2)
+			off := e.off(value - 2)
 			if e.addr != 0 || off < 0 || len(out) != 1024 {
 				e.state = dfuStError
 				err = reply(-9, nil)
@@ -145,7 +153,7 @@ func (e *tytEmu) serve(p Port) error {
 			e.state = 9
 			err = reply(64, ident)
 		case in && rq == dfuUpload:
-			off := tytEmuOff(value - 2)
+			off := e.off(value - 2)
 			if e.addr != 0 || off < 0 || n != 1024 {
 				err = reply(-9, nil)
 				break

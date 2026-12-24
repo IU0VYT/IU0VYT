@@ -121,7 +121,7 @@ func init() {
 			"Canali da 1 a 960, nelle zone da 99 di BARA: zona 1 = canali 1-99, zona 2 = 100-198 e così via; i canali da 961 a 990 non passano dal cavo e restano quelli della radio. " +
 			"Un canale trasmette solo se la sua frequenza di trasmissione è nelle gamme della radio di serie (18-64, 137-175, 200-275 e 350-550 MHz) e non è in AM: gli altri restano di solo ascolto. " +
 			"I nomi delle zone sono fra le impostazioni. " +
-			"Non provata su una radio vera: prima la sola lettura."})
+			"Provato dal vero su una RT-950 Pro a dicembre 2026."})
 }
 
 // baraTxAllowed: frequenza di trasmissione dentro le gamme della radio di serie

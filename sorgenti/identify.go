@@ -1209,7 +1209,7 @@ func dmrInfo(m *genModel, mem []byte, r *identResult) {
 		if n := mem[atOffRadioID+5]; n != 0 && n != 0xFF {
 			r.add("Nome della radio", "%s", identText(mem[atOffRadioID+5:atOffRadioID+21]))
 		}
-	case tytFam:
+	case tytFam, md380Fam: // 4.82: la famiglia MD-380 ha gli stessi dati agli stessi indirizzi
 		const ts, gs = 0x2001, 0x2040
 		if len(mem) < gs+0x90 {
 			return
@@ -2274,7 +2274,7 @@ func identCanMatch(m *genModel) bool {
 		return true
 	}
 	switch m.Fam.(type) {
-	case rdtyFam, uvb5Fam, bft1Fam, rt22Fam, uv3rFam, tytFam:
+	case rdtyFam, uvb5Fam, bft1Fam, rt22Fam, uv3rFam, tytFam, md380Fam:
 		return true
 	case atFam: // 4.45: il modello è scritto in testa alla memoria
 		return true
