@@ -1,11 +1,16 @@
 IU0VYT FLASH - 收发信机电台的信道、中继台与固件
 ================================================
-版本 4.82.0 - 单个可执行文件，无需安装，界面支持 13 种语言。
+版本 4.83.0 - 单个可执行文件，无需安装，界面支持 13 种语言。
 作者：Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 网站：https://iu0vyt.github.io/IU0VYT/
 源代码与发布：https://github.com/IU0VYT/IU0VYT
 许可证：GNU General Public License 第 3 版或更高版本（自由软件，不提供任何担保）：见 LICENSE.txt 和 AUTHORS_AND_LICENSES.txt。
 本文件是 LEGGIMI.txt 的中文译本（以意大利文原文为准）。以前版本的新内容见主文件夹中的意大利文 CHANGELOG.txt（这里的 CHANGELOG.txt 包含 4.13 条目的译文）。
+4.83.0 的新内容：
+- Kenwood NX-700 / NX-800：模拟和 NXDN 车载电台的新卡片(CHIRP
+  驱动):在电台已有的区域中编辑信道,包括频率、亚音、名称、功率、带宽和模拟 / NXDN 模式;不含设置。每个存储块都写回到读取它的地址
+- Retevis RT45P：取自厂家软件的设置:音量、按键音、双守、静噪尾音、呼叫音、VOX 和房间监听(11 项),读取电台后可用
+- 图库：64 个品牌 847 个型号（797 个支持信道，706 个支持设置）。
 4.82.0 的新内容：
 - TYT MD-380 系列：新增 TYT MD-380（也即 Retevis RT3 和 RT8）、TYT MD-390、Zastone D900、Zastone
   DP880 和 Radtel RT-27D 的选项卡：通过 USB 以 DFU 模式连接的单频段 DMR 电台。可修改信道（频率、名称、模拟 / DMR

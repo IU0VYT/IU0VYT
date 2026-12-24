@@ -20,14 +20,15 @@ import (
 // controlla sigla, somme, ordine dei comandi e confini dei blocchi; rifiuta
 // ogni scrittura da 0x300 in su (dati di fabbrica).
 type rt45pEmu struct {
-	pw     []byte // password di programmazione impostata (4 byte; nil = nessuna)
-	badSum int    // numero del blocco letto mandato con la somma sbagliata (0 = mai)
-	mute   int    // numero del blocco scritto a cui non risponde (0 = mai)
-	mu     sync.Mutex
-	img    []byte
-	read   int
-	wrote  int
-	ended  bool
+	readAll int    // blocchi letti in tutte le sessioni (read riparte a ogni saluto)
+	pw      []byte // password di programmazione impostata (4 byte; nil = nessuna)
+	badSum  int    // numero del blocco letto mandato con la somma sbagliata (0 = mai)
+	mute    int    // numero del blocco scritto a cui non risponde (0 = mai)
+	mu      sync.Mutex
+	img     []byte
+	read    int
+	wrote   int
+	ended   bool
 }
 
 func (f rt45pFam) emu(m *genModel, img []byte) genEmu {
@@ -153,6 +154,7 @@ func (e *rt45pEmu) serve(p Port) error {
 			e.mu.Lock()
 			out := append(append([]byte{}, body...), e.img[a:a+rt45pBlock]...)
 			e.read++
+			e.readAll++
 			spoil := e.read == e.badSum
 			e.mu.Unlock()
 			s := e.sum(out)

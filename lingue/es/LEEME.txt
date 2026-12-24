@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANALES, REPETIDORES Y FIRMWARE DE LAS RADIOS TRANSCEPTORAS
 ==========================================================================
-Versión 4.82.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
+Versión 4.83.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sitio web: https://iu0vyt.github.io/IU0VYT/
 Código fuente y versiones: https://github.com/IU0VYT/IU0VYT
@@ -10,6 +10,16 @@ Esta es la traducción al español de LEGGIMI.txt (el original italiano es el te
 referencia). Las novedades de las versiones anteriores están en el CHANGELOG.txt
 italiano de la carpeta principal (CHANGELOG.txt aquí contiene la entrada 4.13
 traducida).
+Novedades de la 4.83.0:
+- Kenwood NX-700 / NX-800: nueva ficha para las radios móviles analógicas y
+  NXDN (driver de CHIRP): canales en las zonas que la radio ya tiene, con
+  frecuencias, tonos, nombre, potencia, ancho de banda y modo analógico /
+  NXDN; sin los ajustes. Cada bloque de la memoria vuelve a la dirección de la
+  que se leyó
+- Retevis RT45P: ajustes obtenidos del programa del fabricante: volumen,
+  pitido de teclas, doble escucha, cola de squelch, tono de llamada, VOX y
+  vigilancia de ambiente (11 elementos), disponibles después de leer la radio
+- Galería: 847 modelos de 64 marcas (797 con canales, 706 con ajustes).
 Novedades de la 4.82.0:
 - Familia TYT MD-380: fichas nuevas para TYT MD-380 (también Retevis RT3 y
   RT8), TYT MD-390, Zastone D900, Zastone DP880 y Radtel RT-27D: radios DMR de

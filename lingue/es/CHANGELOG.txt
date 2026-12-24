@@ -7,6 +7,18 @@ completa de las versiones anteriores (1.0 - 4.12) está en el original italiano,
 CHANGELOG.txt, en la carpeta principal del paquete; las principales novedades de cada
 versión también se resumen en LEEME.txt.
 
+4.83.0 (24/12/2026)
+-------------------
+- Kenwood NX-700 / NX-800: nueva ficha para las radios móviles analógicas y
+  NXDN (driver de CHIRP): canales en las zonas que la radio ya tiene, con
+  frecuencias, tonos, nombre, potencia, ancho de banda y modo analógico /
+  NXDN; sin los ajustes. Cada bloque de la memoria vuelve a la dirección de la
+  que se leyó
+- Retevis RT45P: ajustes obtenidos del programa del fabricante: volumen,
+  pitido de teclas, doble escucha, cola de squelch, tono de llamada, VOX y
+  vigilancia de ambiente (11 elementos), disponibles después de leer la radio
+- Galería: 847 modelos de 64 marcas (797 con canales, 706 con ajustes).
+
 4.82.0 (24/12/2026)
 -------------------
 - Familia TYT MD-380: fichas nuevas para TYT MD-380 (también Retevis RT3 y

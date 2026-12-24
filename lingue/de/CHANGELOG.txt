@@ -7,6 +7,18 @@ vollständige Geschichte der früheren Versionen (1.0 - 4.12) steht im italienis
 Original CHANGELOG.txt im Hauptordner des Pakets; die wichtigsten Neuerungen jeder
 Version sind auch in LIESMICH.txt zusammengefasst.
 
+4.83.0 (24.12.2026)
+-------------------
+- Kenwood NX-700 / NX-800: neue Karte für die analogen und NXDN-Mobilgeräte
+  (CHIRP-Treiber): Kanäle in den Zonen, die das Gerät bereits hat, mit
+  Frequenzen, Tönen, Name, Leistung, Bandbreite und Modus analog / NXDN; ohne
+  Einstellungen. Jeder Speicherblock geht an die Adresse zurück, von der er
+  gelesen wurde
+- Retevis RT45P: Einstellungen aus der Herstellersoftware: Lautstärke,
+  Tastenton, Dual Watch, Squelch-Ende, Rufton, VOX und Raumüberwachung (11
+  Einträge), verfügbar nach dem Lesen des Geräts
+- Galerie: 847 Modelle von 64 Marken (797 mit Kanälen, 706 mit Einstellungen).
+
 4.82.0 (24.12.2026)
 -------------------
 - TYT-MD-380-Familie: neue Karten für TYT MD-380 (auch Retevis RT3 und RT8),

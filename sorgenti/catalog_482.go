@@ -31,6 +31,6 @@ var catalog482 = []catItem{
 	{ID: "rtv-rt45p", Brand: "Retevis", Name: "RT45P", Aliases: []string{"RT-45P"}, Type: "pmr", Drivers: []string{"rt-rt45p"},
 		Links: []catLink{info("Programmi Retevis", rtvDown)},
 		Notes: "Palmare senza licenza (PMR446 o FRS secondo la versione). Non è in CHIRP. Protocollo e memoria ricavati dal programma del " +
-			"costruttore: canali senza nome, senza le impostazioni generali. Se nella radio c'è una password di programmazione va scritta nella " +
+			"costruttore: canali senza nome. Se nella radio c'è una password di programmazione va scritta nella " +
 			"finestra del cavo. Non provata su una radio vera: prima la sola lettura."},
 }

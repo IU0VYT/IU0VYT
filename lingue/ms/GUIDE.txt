@@ -1,6 +1,6 @@
 IU0VYT FLASH - SALURAN, PENGULANG DAN PERISIAN TEGAR RADIO PEMANCAR-PENERIMA
 ===========================================================================
-Versi 4.82.0 - satu fail boleh laku sahaja, tanpa pemasangan, antara muka dalam 13 bahasa.
+Versi 4.83.0 - satu fail boleh laku sahaja, tanpa pemasangan, antara muka dalam 13 bahasa.
 Pengarang: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Laman web: https://iu0vyt.github.io/IU0VYT/
 Kod sumber dan keluaran: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,15 @@ SEBARANG JAMINAN): lihat LICENSE.txt dan AUTHORS_AND_LICENSES.txt.
 Ini ialah terjemahan bahasa Melayu bagi LEGGIMI.txt (teks asal bahasa Itali ialah teks
 rujukan). Berita versi terdahulu ada dalam CHANGELOG.txt bahasa Itali dalam folder
 utama (CHANGELOG.txt di sini mengandungi entri 4.14 yang diterjemahkan).
+Baharu dalam 4.83.0:
+- Kenwood NX-700 / NX-800: kad baharu untuk radio kenderaan analog dan NXDN
+  (pemacu CHIRP): saluran dalam zon yang sudah ada pada radio, dengan frekuensi,
+  nada, nama, kuasa, lebar jalur dan mod analog / NXDN; tanpa tetapan. Setiap
+  blok memori kembali ke alamat tempat ia dibaca
+- Retevis RT45P: tetapan yang diperoleh daripada perisian pengeluar:
+  kelantangan, bip kekunci, dwi pantau, ekor squelch, nada panggilan, VOX dan
+  pemantauan bilik (11 item), tersedia selepas radio dibaca
+- Galeri: 847 model daripada 64 jenama (797 dengan saluran, 706 dengan tetapan).
 Baharu dalam 4.82.0:
 - Keluarga TYT MD-380: tab baharu untuk TYT MD-380 (juga Retevis RT3 dan RT8),
   TYT MD-390, Zastone D900, Zastone DP880 dan Radtel RT-27D: radio DMR satu

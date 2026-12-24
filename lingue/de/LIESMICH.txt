@@ -1,6 +1,6 @@
 IU0VYT FLASH - KANÄLE, RELAIS UND FIRMWARE VON FUNKGERÄTEN
 ==========================================================
-Version 4.82.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
+Version 4.83.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
 Sprachen.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
@@ -11,6 +11,16 @@ Dies ist die deutsche Übersetzung von LEGGIMI.txt (das italienische Original is
 maßgebliche Text). Die Neuerungen früherer Versionen stehen im italienischen
 CHANGELOG.txt im Hauptordner (CHANGELOG.txt hier enthält den übersetzten Eintrag
 4.13).
+Neu in 4.83.0:
+- Kenwood NX-700 / NX-800: neue Karte für die analogen und NXDN-Mobilgeräte
+  (CHIRP-Treiber): Kanäle in den Zonen, die das Gerät bereits hat, mit
+  Frequenzen, Tönen, Name, Leistung, Bandbreite und Modus analog / NXDN; ohne
+  Einstellungen. Jeder Speicherblock geht an die Adresse zurück, von der er
+  gelesen wurde
+- Retevis RT45P: Einstellungen aus der Herstellersoftware: Lautstärke,
+  Tastenton, Dual Watch, Squelch-Ende, Rufton, VOX und Raumüberwachung (11
+  Einträge), verfügbar nach dem Lesen des Geräts
+- Galerie: 847 Modelle von 64 Marken (797 mit Kanälen, 706 mit Einstellungen).
 Neu in 4.82.0:
 - TYT-MD-380-Familie: neue Karten für TYT MD-380 (auch Retevis RT3 und RT8),
   TYT MD-390, Zastone D900, Zastone DP880 und Radtel RT-27D:

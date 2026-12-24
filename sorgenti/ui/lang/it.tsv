@@ -2636,7 +2636,7 @@ be5179f5	Non è in CHIRP. Protocollo e memoria ricavati dal programma del costru
 48f43c06	RA89 GMRS
 a286050d	Retevis RT8
 f4a22d9b	TYT MD-380
-7618440d	Palmare senza licenza (PMR446 o FRS secondo la versione). Non è in CHIRP. Protocollo e memoria ricavati dal programma del costruttore: canali senza nome, senza le impostazioni generali. Se nella radio c'è una password di programmazione va scritta nella finestra del cavo. Non provata su una radio vera: prima la sola lettura.
+91a3ebce	Palmare senza licenza (PMR446 o FRS secondo la versione). Non è in CHIRP. Protocollo e memoria ricavati dal programma del costruttore: canali senza nome. Se nella radio c'è una password di programmazione va scritta nella finestra del cavo. Non provata su una radio vera: prima la sola lettura.
 71de35eb	Radio per gli Stati Uniti: in Italia queste frequenze non sono ammesse in trasmissione.
 56816592	KG-UVD1P
 de4b4736	KG-UVD1
@@ -3843,23 +3843,25 @@ a0e87eb4	la radio non ha questa combinazione di toni (mai il solo tono in ricezi
 c4fad8d7	MNA {0}
 356abf90	MNA {0},{1}
 c2efd81a	la radio è un altro modello ({0})
+f5d943a8	Radio professionale veicolare, analogica e NXDN: si programma col cavo di programmazione Kenwood. La lista ha 250 posizioni per ognuna delle prime 32 zone della radio: la posizione è il numero del canale nella zona. Le zone non si creano e non si cancellano da qui; in tutto la radio tiene 512 canali. Di un canale NXDN si cambiano frequenze, nome e potenza: RAN e larghezza restano quelli che ha. Le zone trunking non sono gestite: in quel caso la lettura viene rifiutata. Driver di CHIRP, ancora poco provato; solo canali. Non provata su una radio vera: prima la sola lettura.
 f1f2482e	Kenwood {0}
+c3c8a0a1	la memoria ha zone non convenzionali: non si può modificare
+d3e951f1	la radio ha {0} zone: la zona {1} va creata con il programma del costruttore
+32548688	frequenza non valida
+f4423cbf	la radio tiene al massimo {0} canali in tutto
+81b03eed	la radio ha rifiutato la modalità di programmazione veloce
+a3fb98d1	la radio non ha confermato la fine della lettura
+cc054a8c	la radio ha zone non convenzionali (trunking): non sono gestite
+6bfb46e1	la radio non ha confermato la fine della scrittura
 154febf8	250 posizioni con nomi di 10 caratteri, divise nei gruppi (zone) della radio. Radio professionale: si programma col cavo di programmazione Kenwood, accendendo la radio dopo aver collegato il cavo. La lista mostra le posizioni della memoria: un canale modificato resta nel suo gruppo con il suo numero; un canale nuovo entra nel gruppo del canale che lo precede nella lista (il primo gruppo se non ce n'è) con il primo numero libero. Segnalazione, compander, blocco del canale occupato e «beat shift» si conservano. I gruppi non si creano e non si cancellano da qui. Driver di CHIRP.
 3241439e	la radio non ha gruppi: creane uno con il programma del costruttore
 20d807b3	il gruppo {0} è pieno
 24d3b18b	Radio professionale veicolare: si programma col cavo di programmazione Kenwood. 128 posizioni con nomi di 8 caratteri, divise nelle zone della radio. La lista mostra le posizioni della memoria: un canale modificato resta nella sua zona con il suo numero; un canale nuovo entra nella zona del canale che lo precede nella lista (la prima zona se non ce n'è) con il primo numero libero. Segnalazione, compander, blocco del canale occupato e «beat shift» si conservano. Driver di CHIRP.
 adf84ac8	Radio professionale veicolare: si programma col cavo di programmazione Kenwood. 16 canali con nomi di 8 caratteri. Segnalazione, compander, blocco del canale occupato e «beat shift» si conservano. Driver di CHIRP.
 adf62e1b	la memoria della radio è piena
-81b03eed	la radio ha rifiutato la modalità di programmazione veloce
 e5195181	{0} La lista ha 250 posizioni per ognuna delle prime 32 zone della radio: la posizione è il numero del canale nella zona. Si possono usare solo le zone che la radio ha già (non si creano e non si cancellano da qui) e in tutto la radio tiene 512 canali. PTT ID e le altre opzioni di un canale esistente si conservano. Le zone di tipo non convenzionale (trunking) non sono gestite: in quel caso la lettura viene rifiutata. Driver di CHIRP.
 4f32391c	Radio professionale portatile: si programma col cavo di programmazione Kenwood.
 4de7f3b2	Radio professionale veicolare: si programma col cavo di programmazione Kenwood.
-c3c8a0a1	la memoria ha zone non convenzionali: non si può modificare
-d3e951f1	la radio ha {0} zone: la zona {1} va creata con il programma del costruttore
-f4423cbf	la radio tiene al massimo {0} canali in tutto
-a3fb98d1	la radio non ha confermato la fine della lettura
-cc054a8c	la radio ha zone non convenzionali (trunking): non sono gestite
-6bfb46e1	la radio non ha confermato la fine della scrittura
 e5e465e2	ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz 1234567890_-*()/\+=.
 04b304aa	Alta 4 W
 ad1777b1	la tabella dei sistemi della radio non è leggibile: la memoria non si può modificare
@@ -4709,7 +4711,6 @@ cea319b9	Accendi la radio con il cavo collegato. 128 canali con nomi di 6 caratt
 f1950c80	TYT TH-UV3R-25 (passo 2,5 kHz)
 bff69448	Bassa 0,8 W
 86f787dd	{0} Per canale anche blocco del canale occupato, VOX, eliminazione della coda e compander/scrambler (si conservano).
-32548688	frequenza non valida
 8aeec75a	scostamento troppo grande per questa radio (massimo {0} MHz)
 122de4e1	Spegni la radio, collega il cavo, riaccendila e mettila su un canale senza segnali.
 4f0da823	KG-UVD1P / KG-UV2D / KG-UV3D
@@ -6777,6 +6778,9 @@ daf6364d	Prima riga del messaggio mostrato all'accensione (10 caratteri).
 040009f9	Tasto laterale 2 (PF2)
 120ed745	Chiamata
 d0e2b5a6	programma del costruttore {0}
+b0fc9273	Sorveglianza ambientale (baby monitor)
+c229ea63	Sorveglianza ambientale: livello
+ce43b5c7	Sorveglianza ambientale: tempo
 bba8dc05	La radio non trasmette se sul canale c'è già un segnale.
 ba2a90b3	Bip di trasmissione («Tx Beep»)
 78a976ee	Tono di chiamata dei ponti

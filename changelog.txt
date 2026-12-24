@@ -3,6 +3,18 @@ IU0VYT FLASH - REGISTRO DELLE MODIFICHE
 Copyright (C) 2026 Daniele "IU0VYT" Bonifazi - GNU GPL v3 o successiva
 
 
+4.83.0 (24/12/2026)
+-------------------
+- Kenwood NX-700 / NX-800: scheda nuova per i veicolari analogici e NXDN
+  (driver di CHIRP): canali nelle zone che la radio ha già, con frequenze,
+  toni, nome, potenza, banda e modo analogico / NXDN; senza le impostazioni.
+  Ogni blocco della memoria torna all'indirizzo da cui è stato letto
+- Retevis RT45P: impostazioni ricavate dal programma del costruttore:
+  volume, bip dei tasti, doppio ascolto, coda dello squelch, tono di
+  chiamata, VOX e sorveglianza ambientale (11 voci), disponibili dopo la
+  lettura della radio
+- Galleria: 847 modelli di 64 marche (797 con canali, 706 con impostazioni).
+
 4.82.0 (24/12/2026)
 -------------------
 - Famiglia TYT MD-380: schede nuove per TYT MD-380 (anche Retevis RT3 e

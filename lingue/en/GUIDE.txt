@@ -1,6 +1,6 @@
 IU0VYT FLASH - CHANNELS, REPEATERS AND FIRMWARE OF TRANSCEIVER RADIOS
 =====================================================================
-Version 4.82.0 - a single executable file, no installation, interface in 13 languages.
+Version 4.83.0 - a single executable file, no installation, interface in 13 languages.
 Author: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
 Source code and releases: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,15 @@ WARRANTY): see LICENSE.txt and AUTHORS_AND_LICENSES.txt.
 This is the English translation of LEGGIMI.txt (the Italian original is the reference
 text). The news of the earlier versions is in the Italian CHANGELOG.txt in the main
 folder (CHANGELOG.txt here contains the translated 4.13 entry).
+What's new in 4.83.0:
+- Kenwood NX-700 / NX-800: new card for the analog and NXDN mobile radios (CHIRP
+  driver): channels in the zones the radio already has, with frequencies, tones,
+  name, power, bandwidth and analog / NXDN mode; no settings. Every memory block
+  goes back to the address it was read from
+- Retevis RT45P: settings derived from the manufacturer's software: volume, key
+  beep, dual watch, squelch tail, call tone, VOX and room monitoring (11 items),
+  available after reading the radio
+- Gallery: 847 models of 64 brands (797 with channels, 706 with settings).
 What's new in 4.82.0:
 - TYT MD-380 family: new tabs for the TYT MD-380 (also Retevis RT3 and RT8), TYT
   MD-390, Zastone D900, Zastone DP880 and Radtel RT-27D: single-band DMR radios

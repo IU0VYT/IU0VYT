@@ -41,6 +41,7 @@ package main
 import (
 	"bytes"
 	"context"
+	"encoding/binary"
 	"fmt"
 	"time"
 )
@@ -78,6 +79,9 @@ const (
 	rt45pSize  = 0x400 // memoria letta
 	rt45pWrite = 0x300 // fine della parte che si scrive
 	rt45pBlock = 32
+	rt45pChans = 31 // canali mostrati (il trentaduesimo non si tocca)
+	rt45pRec   = 21
+	rt45pSetAt = 0x2C0 // impostazioni generali, 5 byte
 )
 
 var (
@@ -106,6 +110,12 @@ func (rt45pFam) blankImg(m *genModel) []byte {
 	mem := bytes.Repeat([]byte{0xFF}, rt45pSize)
 	for i := 0; i < 4; i++ {
 		mem[0x2A0+i] = 0
+	}
+	// limiti di frequenza come in una radio (400-480 MHz in decine di Hz): senza,
+	// la memoria è presa per una scheda nuova (rt45pFresh)
+	for k := 0; k < 2; k++ {
+		binary.LittleEndian.PutUint32(mem[0x2F0+8*k:], 40000000)
+		binary.LittleEndian.PutUint32(mem[0x2F4+8*k:], 48000000)
 	}
 	return mem
 }
@@ -371,9 +381,49 @@ func (f rt45pFam) Download(ctx context.Context, m *genModel, port string, prog P
 	return data, "", nil
 }
 
+// rt45pFresh: scheda nuova, non letta da una radio (mancano i limiti di
+// frequenza, che ogni radio ha a 0x2F0)
+func rt45pFresh(img []byte) bool {
+	return len(img) == rt45pSize && bytes.Equal(img[0x2F0:0x300], bytes.Repeat([]byte{0xFF}, 16))
+}
+
+// rt45pPause: attesa fra la lettura e la scrittura di una scheda nuova (nelle
+// prove è zero)
+var rt45pPause = 2 * time.Second
+
+// rt45pMerge: i 31 canali e la loro mappa «in uso» della scheda dentro la
+// memoria letta dalla radio; tutto il resto (trentaduesimo canale, canale del
+// VFO, impostazioni, limiti di frequenza) resta quello della radio
+func rt45pMerge(radio, card []byte) []byte {
+	out := append([]byte{}, radio...)
+	copy(out[:rt45pChans*rt45pRec], card[:rt45pChans*rt45pRec])
+	for i := 0; i < rt45pChans; i++ {
+		bit := byte(1) << (i % 8)
+		out[0x2A0+i/8] = out[0x2A0+i/8]&^bit | card[0x2A0+i/8]&bit
+	}
+	return out
+}
+
 func (f rt45pFam) Upload(ctx context.Context, m *genModel, port string, img []byte, prog Progress) (string, error) {
 	if len(img) != rt45pSize {
 		return "", fmt.Errorf("immagine della memoria non valida (%d byte)", len(img))
+	}
+	if rt45pFresh(img) {
+		// 4.83, protezione in più (il programma parte sempre da una memoria letta
+		// dalla radio): una memoria senza limiti di frequenza ha a FF tutto quello
+		// che non è un canale; scritta così com'è cancellerebbe nella radio
+		// impostazioni e limiti. Prima si legge la radio, poi si scrivono solo i canali
+		cur, _, err := f.Download(ctx, m, port, func(int, int, string) {})
+		if err != nil {
+			return "", err
+		}
+		if rt45pFresh(cur) {
+			return "", rErr("risposta inattesa della radio")
+		}
+		img = rt45pMerge(cur, img)
+		if err := sleepCtx(ctx, rt45pPause); err != nil {
+			return "", errCancelled
+		}
 	}
 	s, err := rawOpen(ctx, port, m.Baud)
 	if err != nil {

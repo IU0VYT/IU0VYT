@@ -276,8 +276,13 @@ def zoned_target(r, pos, delete=False):
     if zoned(r) == "x180":
         subs = r.get_sub_devices()
         z, num = pos // 250, pos % 250 + 1
-        if z >= len(subs) or (delete and subs[z]._get_raw_memory(num) is None):
+        if z >= len(subs):
             return None, None
+        if delete:
+            # 4.83: le zone di nx800.py non hanno _get_raw_memory
+            raw = getattr(subs[z], "_get_raw_memory", None)
+            if (raw(num) if raw else subs[z]._resolve_channel(num)) is None:
+                return None, None
         return subs[z], num
     if zoned(r) == "x80":
         subs = x80_groups(r)

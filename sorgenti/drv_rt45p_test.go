@@ -103,8 +103,9 @@ func TestRT45P482(t *testing.T) {
 	}
 	// fuori dai 31 canali e dalla mappa non cambia niente (anche il posto del
 	// trentaduesimo record resta com'è)
+	ref := f.blankImg(m) // 4.83: la memoria vuota ha i limiti di frequenza a 0x2F0
 	for a := range base {
-		if in := a < 31*21 || (a >= 0x2A0 && a < 0x2A4); !in && (base[a] != 0xFF || out[a] != 0xFF) {
+		if in := a < 31*21 || (a >= 0x2A0 && a < 0x2A4); !in && (base[a] != ref[a] || out[a] != ref[a]) {
 			t.Fatalf("byte 0x%04X cambiato", a)
 		}
 	}

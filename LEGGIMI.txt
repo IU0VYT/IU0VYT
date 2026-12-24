@@ -1,11 +1,21 @@
 IU0VYT FLASH - CANALI, PONTI E FIRMWARE DELLE RADIO RICETRASMITTENTI
 ====================================================================
-Versione 4.82.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
+Versione 4.83.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
 Autore: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sito web: https://iu0vyt.github.io/IU0VYT/
 Codice sorgente e rilasci: https://github.com/IU0VYT/IU0VYT
 Licenza: GNU General Public License versione 3 o successiva (software libero, SENZA
 ALCUNA GARANZIA): vedi LICENSE.txt e AUTORI_E_LICENZE.txt.
+Novità della 4.83.0:
+- Kenwood NX-700 / NX-800: scheda nuova per i veicolari analogici e NXDN
+  (driver di CHIRP): canali nelle zone che la radio ha già, con frequenze,
+  toni, nome, potenza, banda e modo analogico / NXDN; senza le impostazioni.
+  Ogni blocco della memoria torna all'indirizzo da cui è stato letto
+- Retevis RT45P: impostazioni ricavate dal programma del costruttore:
+  volume, bip dei tasti, doppio ascolto, coda dello squelch, tono di
+  chiamata, VOX e sorveglianza ambientale (11 voci), disponibili dopo la
+  lettura della radio
+- Galleria: 847 modelli di 64 marche (797 con canali, 706 con impostazioni).
 Novità della 4.82.0:
 - Famiglia TYT MD-380: schede nuove per TYT MD-380 (anche Retevis RT3 e
   RT8), TYT MD-390, Zastone D900, Zastone DP880 e Radtel RT-27D: radio DMR a
