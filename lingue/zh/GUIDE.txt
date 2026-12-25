@@ -1,11 +1,18 @@
 IU0VYT FLASH - 收发信机电台的信道、中继台与固件
 ================================================
-版本 4.85.0 - 单个可执行文件，无需安装，界面支持 13 种语言。
+版本 4.86.0 - 单个可执行文件，无需安装，界面支持 13 种语言。
 作者：Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 网站：https://iu0vyt.github.io/IU0VYT/
 源代码与发布：https://github.com/IU0VYT/IU0VYT
 许可证：GNU General Public License 第 3 版或更高版本（自由软件，不提供任何担保）：见 LICENSE.txt 和 AUTHORS_AND_LICENSES.txt。
 本文件是 LEGGIMI.txt 的中文译本（以意大利文原文为准）。以前版本的新内容见主文件夹中的意大利文 CHANGELOG.txt（这里的 CHANGELOG.txt 包含 4.13 条目的译文）。
+4.86.0 的新内容：
+- AnyTone AT-D578UV / AT-D578UV II：车载 DMR 电台，数据来自自由软件 qdmr：4000 个模拟和 DMR
+  信道、区域和扫描列表，设置中还有 ID、名称和开机文字。信道和区域的读写已与 qdmr 对比。电台的常规设置不会被改动。
+- Icom IC-2730A / IC-2730E：使用 CHIRP 驱动的 75 项设置（静噪、显示、提示音、手咪按键、A 和 B
+  频段、蓝牙、CI-V），已与 CHIRP 对比。
+- Kenwood TK-7160 / TK-8160：设置中加入九个可编程按键（位置和功能来自 CHIRP 驱动，CHIRP 只显示而不写入）。
+- 图库：64 个品牌 852 个型号（802 个支持信道，713 个支持设置）。
 4.85.0 的新内容：
 - Icom IC-F621-2：专业 UHF 车载电台（440-490 MHz），使用 CHIRP 驱动：256 个信道，名称 10
   个字符，发射和接收亚音相互独立，68 项设置（按键、显示、提示音、静噪、定时器、扰频）。与 CHIRP 相同，电台的各个信道组会合并为一个 256

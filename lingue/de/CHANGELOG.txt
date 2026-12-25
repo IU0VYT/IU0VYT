@@ -7,6 +7,21 @@ vollständige Geschichte der früheren Versionen (1.0 - 4.12) steht im italienis
 Original CHANGELOG.txt im Hauptordner des Pakets; die wichtigsten Neuerungen jeder
 Version sind auch in LIESMICH.txt zusammengefasst.
 
+4.86.0 (25.12.2026)
+-------------------
+- AnyTone AT-D578UV / AT-D578UV II: DMR-Mobilfunkgeräte mit den Daten des
+  freien Programms qdmr: 4000 analoge und DMR-Kanäle, Zonen und
+  Suchlauflisten, dazu ID, Name und Einschalttext bei den Einstellungen. Lesen
+  und Schreiben von Kanälen und Zonen sind mit qdmr verglichen. Die
+  allgemeinen Einstellungen des Funkgeräts werden nicht angetastet.
+- Icom IC-2730A / IC-2730E: 75 Einstellungen mit dem CHIRP-Treiber (Squelch,
+  Display, Pieptöne, Mikrofontasten, Bänder A und B, Bluetooth, CI-V), mit
+  CHIRP verglichen.
+- Kenwood TK-7160 / TK-8160: die neun programmierbaren Tasten bei den
+  Einstellungen (Positionen und Funktionen aus dem CHIRP-Treiber, der sie
+  anzeigt, aber nicht schreibt).
+- Galerie: 852 Modelle von 64 Marken (802 mit Kanälen, 713 mit Einstellungen).
+
 4.85.0 (24.12.2026)
 -------------------
 - Icom IC-F621-2: professionelles UHF-Mobilfunkgerät (440-490 MHz) mit dem

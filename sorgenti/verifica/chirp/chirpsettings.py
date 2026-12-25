@@ -89,7 +89,10 @@ def load(cls, data):
 
 
 def raw(r):
-    m = r.get_mmap()
+    # 4.86: nei driver Icom con _highbit_flip (IC-2730, ID-5100…) get_mmap()
+    # restituisce la copia con il bit alto rovesciato (quella che va nel file);
+    # qui serve la memoria com'è, quella che load() ha caricato
+    m = r._mmap if getattr(r, "_highbit_flip", False) else r.get_mmap()
     if hasattr(m, "get_byte_compatible"):
         m = m.get_byte_compatible()
     return bytes(m.get_packed())

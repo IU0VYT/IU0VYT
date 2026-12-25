@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANALES, REPETIDORES Y FIRMWARE DE LAS RADIOS TRANSCEPTORAS
 ==========================================================================
-Versión 4.85.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
+Versión 4.86.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sitio web: https://iu0vyt.github.io/IU0VYT/
 Código fuente y versiones: https://github.com/IU0VYT/IU0VYT
@@ -10,6 +10,19 @@ Esta es la traducción al español de LEGGIMI.txt (el original italiano es el te
 referencia). Las novedades de las versiones anteriores están en el CHANGELOG.txt
 italiano de la carpeta principal (CHANGELOG.txt aquí contiene la entrada 4.13
 traducida).
+Novedades de la 4.86.0:
+- AnyTone AT-D578UV / AT-D578UV II: móviles DMR con los datos del programa
+  libre qdmr: 4000 canales analógicos y DMR, zonas y listas de escaneo, además
+  de ID, nombre y texto de encendido entre los ajustes. La lectura y la
+  escritura de canales y zonas se comparan con qdmr. Los ajustes generales de
+  la radio no se tocan.
+- Icom IC-2730A / IC-2730E: 75 ajustes con el controlador de CHIRP (squelch,
+  pantalla, pitidos, teclas del micrófono, bandas A y B, Bluetooth, CI-V),
+  comparados con CHIRP.
+- Kenwood TK-7160 / TK-8160: las nueve teclas programables entre los ajustes
+  (posiciones y funciones del controlador de CHIRP, que las muestra pero no
+  las escribe).
+- Galería: 852 modelos de 64 marcas (802 con canales, 713 con ajustes).
 Novedades de la 4.85.0:
 - Icom IC-F621-2: radio móvil profesional UHF (440-490 MHz) con el controlador
   de CHIRP: 256 canales con nombres de 10 caracteres, tonos de transmisión y

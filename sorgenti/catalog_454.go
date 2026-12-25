@@ -13,7 +13,7 @@ package main
 // ftm7250d.py, kgwv50.py, ft2800.py, ft2900.py, ft8100.py e ft90.py.
 var catalog454 = []catItem{
 	{ID: "ic-2730", Brand: "Icom", Name: "IC-2730A / IC-2730E", Aliases: []string{"IC-2730", "IC-2730A", "IC-2730E"}, Type: "analog", Drivers: []string{"ic-2730a", "ic-2730e"},
-		Links: []catLink{info("Sito Icom", icomWeb)}, Notes: chirpNoteCh("IC2730Radio") + icMobCatNote},
+		Links: []catLink{info("Sito Icom", icomWeb)}, Notes: chirpNote("IC2730Radio") + icMobCatNote},
 	{ID: "ys-ftm-3200d", Brand: "Yaesu", Name: "FTM-3200DR / FTM-3200DE", Aliases: []string{"FTM-3200D", "FTM-3200DR", "FTM-3200DE", "FTM-3200"}, Type: "analog", Drivers: []string{"ys-ftm3200d"},
 		Links: []catLink{info("Sito Yaesu", yaesuWeb)}, Notes: chirpNoteCh("FTM3200Radio") + mobCatNote},
 	{ID: "ys-ftm-7250d", Brand: "Yaesu", Name: "FTM-7250DR / FTM-7250DE", Aliases: []string{"FTM-7250D", "FTM-7250DR", "FTM-7250DE", "FTM-7250"}, Type: "analog", Drivers: []string{"ys-ftm7250d"},

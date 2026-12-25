@@ -8,7 +8,7 @@
 // 3 clausole, Copyright (C) 2018 Serge Vakulenko KK6ABQ): anytone_ht.c,
 // anytone_ht-map.h, serial.c; confrontate con qdmr (https://github.com/hmatuschek/qdmr,
 // GNU GPL v3, Hannes Matuschek DM3MAT): anytone_interface.cc, anytone_codeplug.hh,
-// d868uv_codeplug.cc, dmr6x2uv_codeplug.hh.
+// d868uv_codeplug.cc, dmr6x2uv_codeplug.hh, d578uv_codeplug.hh.
 // Modifiche: riscritte in Go e adattate a IU0VYT Flash da Daniele "IU0VYT" Bonifazi,
 // novembre 2026 (elenco delle modifiche per versione in CHANGELOG.txt).
 
@@ -161,6 +161,12 @@ var atRegions = func() []atRegion {
 type atOpt struct {
 	ident string // modello dichiarato dalla radio (e scritto in testa alla memoria)
 	x6    bool   // DMR-6X2: otto liste di scansione per canale
+	// 4.86: veicolare AT-D578UV. Canale, zone, liste di scansione, ID e righe
+	// di accensione agli stessi indirizzi delle portatili (in qdmr il codeplug
+	// della D578UV deriva da quello della D878UV e nel canale aggiunge solo
+	// voci dal byte 0x34 in poi, che qui non si toccano); le impostazioni
+	// generali invece hanno un'altra disposizione e non si offrono.
+	mob bool
 }
 
 func ato(m *genModel) *atOpt { return m.Opt.(*atOpt) }
@@ -182,15 +188,27 @@ func init() {
 			DCS: dtcsAll(), Baud: 115200, Fam: atFam{}, Opt: &atOpt{ident: ident, x6: x6}, Digital: "DMR",
 			Notes: extra + atNoteCommon}
 	}
+	// 4.86: veicolari (potenze: bassa 1 W, media 10 W, alta 25 W; la «turbo»,
+	// 50 W, si legge «alta» e resta com'è se il livello non cambia)
+	mob := func(id, model, name, ident string) *genModel {
+		m := mk(id, "AnyTone", model, name, ident, false, atQdmrNote)
+		m.Opt.(*atOpt).mob = true
+		m.Powers = []genPower{{"Alta", 25, 0}, {"Media", 10, 1}, {"Bassa", 1, 2}}
+		return m
+	}
 	genRegister(
 		mk("at-d868uv", "AnyTone", "AT-D868UV", "AnyTone AT-D868UV", "D868UVE", false, ""),
 		mk("at-d878uv", "AnyTone", "AT-D878UV", "AnyTone AT-D878UV / AT-D878UV Plus", "D878UV", false, ""),
 		mk("at-d878uv2", "AnyTone", "AT-D878UV II", "AnyTone AT-D878UV II Plus", "D878UV2", false, ""),
 		mk("bt-dmr6x2", "BTECH", "DMR-6X2", "BTECH DMR-6X2", "D6X2UV", true, ""),
-		mk("bt-dmr6x2pro", "BTECH", "DMR-6X2 PRO", "BTECH DMR-6X2 PRO", "D6X2UV2", true,
-			"Sperimentale: modello non presente in dmrconfig, indirizzi del programma libero qdmr. "),
+		mk("bt-dmr6x2pro", "BTECH", "DMR-6X2 PRO", "BTECH DMR-6X2 PRO", "D6X2UV2", true, atQdmrNote),
+		mob("at-d578uv", "AT-D578UV", "AnyTone AT-D578UV / AT-D578UV Pro", "D578UV"),
+		mob("at-d578uv2", "AT-D578UV II", "AnyTone AT-D578UV II", "D578UV2"),
 	)
 }
+
+// modelli che dmrconfig non conosce: i fatti vengono da qdmr
+const atQdmrNote = "Sperimentale: modello non presente in dmrconfig, indirizzi del programma libero qdmr. "
 
 // atFam non passa da «Identifica» con le altre: è provata per ultima (la radio ha
 // la sua porta USB e non usa il cavo di programmazione delle altre)

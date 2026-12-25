@@ -1,11 +1,24 @@
 IU0VYT FLASH - CANALI, PONTI E FIRMWARE DELLE RADIO RICETRASMITTENTI
 ====================================================================
-Versione 4.85.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
+Versione 4.86.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
 Autore: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sito web: https://iu0vyt.github.io/IU0VYT/
 Codice sorgente e rilasci: https://github.com/IU0VYT/IU0VYT
 Licenza: GNU General Public License versione 3 o successiva (software libero, SENZA
 ALCUNA GARANZIA): vedi LICENSE.txt e AUTORI_E_LICENZE.txt.
+Novità della 4.86.0:
+- AnyTone AT-D578UV / AT-D578UV II: veicolari DMR con i dati del programma
+  libero qdmr: 4000 canali analogici e DMR, zone e liste di scansione, più
+  ID, nome e testo di accensione fra le impostazioni. Lettura e scrittura di
+  canali e zone sono confrontate con qdmr. Le impostazioni generali della
+  radio non vengono toccate.
+- Icom IC-2730A / IC-2730E: 75 impostazioni con il driver di CHIRP (squelch,
+  display, bip, tasti del microfono, bande A e B, Bluetooth, CI-V),
+  confrontate con CHIRP.
+- Kenwood TK-7160 / TK-8160: i nove tasti programmabili fra le impostazioni
+  (posizioni e funzioni dal driver di CHIRP, che li mostra ma non li
+  scrive).
+- Galleria: 852 modelli di 64 marche (802 con canali, 713 con impostazioni).
 Novità della 4.85.0:
 - Icom IC-F621-2: veicolare professionale UHF (440-490 MHz) con il driver di
   CHIRP: 256 canali con nomi di 10 caratteri, toni di trasmissione e di

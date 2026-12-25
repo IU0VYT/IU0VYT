@@ -1,6 +1,6 @@
 IU0VYT FLASH - SALURAN, PENGULANG DAN PERISIAN TEGAR RADIO PEMANCAR-PENERIMA
 ===========================================================================
-Versi 4.85.0 - satu fail boleh laku sahaja, tanpa pemasangan, antara muka dalam 13 bahasa.
+Versi 4.86.0 - satu fail boleh laku sahaja, tanpa pemasangan, antara muka dalam 13 bahasa.
 Pengarang: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Laman web: https://iu0vyt.github.io/IU0VYT/
 Kod sumber dan keluaran: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,18 @@ SEBARANG JAMINAN): lihat LICENSE.txt dan AUTHORS_AND_LICENSES.txt.
 Ini ialah terjemahan bahasa Melayu bagi LEGGIMI.txt (teks asal bahasa Itali ialah teks
 rujukan). Berita versi terdahulu ada dalam CHANGELOG.txt bahasa Itali dalam folder
 utama (CHANGELOG.txt di sini mengandungi entri 4.14 yang diterjemahkan).
+Baharu dalam 4.86.0:
+- AnyTone AT-D578UV / AT-D578UV II: radio DMR mudah alih kenderaan dengan data
+  program bebas qdmr: 4000 saluran analog dan DMR, zon dan senarai imbasan,
+  serta ID, nama dan teks permulaan dalam tetapan. Pembacaan dan penulisan
+  saluran dan zon dibandingkan dengan qdmr. Tetapan umum radio tidak disentuh.
+- Icom IC-2730A / IC-2730E: 75 tetapan dengan pemacu CHIRP (squelch, paparan,
+  bip, kekunci mikrofon, jalur A dan B, Bluetooth, CI-V), dibandingkan dengan
+  CHIRP.
+- Kenwood TK-7160 / TK-8160: sembilan kekunci boleh atur cara dalam tetapan
+  (kedudukan dan fungsi daripada pemacu CHIRP, yang memaparkannya tetapi tidak
+  menulisnya).
+- Galeri: 852 model daripada 64 jenama (802 dengan saluran, 713 dengan tetapan).
 Baharu dalam 4.85.0:
 - Icom IC-F621-2: radio mudah alih profesional UHF (440-490 MHz) dengan pemacu
   CHIRP: 256 saluran dengan nama 10 aksara, nada pemancaran dan penerimaan yang

@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANAUX, RELAIS ET FIRMWARE DES RADIOS ÉMETTEURS-RÉCEPTEURS
 =========================================================================
-Version 4.85.0 - un seul fichier exécutable, aucune installation, interface en 13
+Version 4.86.0 - un seul fichier exécutable, aucune installation, interface en 13
 langues.
 Auteur : Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Site web : https://iu0vyt.github.io/IU0VYT/
@@ -10,6 +10,19 @@ AUCUNE GARANTIE) : voir LICENSE.txt et AUTEURS_ET_LICENCES.txt.
 Ceci est la traduction française de LEGGIMI.txt (l'original italien est le texte de
 référence). Les nouveautés des versions précédentes se trouvent dans le CHANGELOG.txt
 italien du dossier principal (CHANGELOG.txt ici contient l'entrée 4.13 traduite).
+Nouveautés de la 4.86.0 :
+- AnyTone AT-D578UV / AT-D578UV II : mobiles DMR avec les données du
+  programme libre qdmr : 4000 canaux analogiques et DMR, zones et listes de
+  balayage, plus l'ID, le nom et le texte d'allumage parmi les réglages. La
+  lecture et l'écriture des canaux et des zones sont comparées avec qdmr.
+  Les réglages généraux de la radio ne sont pas touchés.
+- Icom IC-2730A / IC-2730E : 75 réglages avec le pilote de CHIRP (squelch,
+  affichage, bips, touches du microphone, bandes A et B, Bluetooth, CI-V),
+  comparés avec CHIRP.
+- Kenwood TK-7160 / TK-8160 : les neuf touches programmables parmi les
+  réglages (positions et fonctions du pilote de CHIRP, qui les affiche mais
+  ne les écrit pas).
+- Galerie : 852 modèles de 64 marques (802 avec canaux, 713 avec réglages).
 Nouveautés de la 4.85.0 :
 - Icom IC-F621-2 : radio mobile professionnelle UHF (440-490 MHz) avec le
   pilote de CHIRP : 256 canaux avec des noms de 10 caractères, tonalités

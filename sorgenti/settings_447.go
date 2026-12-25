@@ -115,6 +115,22 @@ func atSettings(x6 bool) *setTable {
 
 var atSetTables = [2]*setTable{atSettings(false), atSettings(true)}
 
+// 4.86: veicolari AT-D578UV: solo ID, nome e righe di accensione (le prime
+// quattro voci, che stanno fuori dalle impostazioni generali: indirizzi comuni
+// a tutta la famiglia). Le impostazioni generali della D578UV hanno un'altra
+// disposizione: non si offrono, e così in scrittura non cambiano mai.
+var atSetTableMob = func() *setTable {
+	full := atSettings(false)
+	t := &setTable{Class: "ANYTONE-M", Size: full.Size, Source: full.Source}
+	for _, d := range full.Settings {
+		switch d.Key {
+		case "radio_id", "radio_name", "intro1", "intro2":
+			t.Settings = append(t.Settings, d)
+		}
+	}
+	return t
+}()
+
 // atSetSpans: le tre parti della memoria che le impostazioni possono cambiare
 // (indirizzo nella radio, posizione nell'immagine, lunghezza). In scrittura si
 // rileggono dalla radio e si scrivono solo le righe da 16 byte diverse: chi non
@@ -138,6 +154,9 @@ func init() {
 		get: func(kind string, img []byte) *setTable {
 			if len(img) != atSize {
 				return nil
+			}
+			if ato(genByID[kind]).mob {
+				return atSetTableMob
 			}
 			if ato(genByID[kind]).x6 {
 				return atSetTables[1]

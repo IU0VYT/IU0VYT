@@ -404,7 +404,7 @@ func atWithEmu(t *testing.T, e genEmu) {
 
 // cancellazioni e canali nuovi: zone, canale A e B, liste di scansione
 func TestAnytoneZones(t *testing.T) {
-	for _, id := range []string{"at-d878uv", "bt-dmr6x2pro"} {
+	for _, id := range []string{"at-d878uv", "bt-dmr6x2pro", "at-d578uv"} {
 		m := genByID[id]
 		img := atTestImg(t, m)
 		// cancello il canale 11: è il canale A della zona 2 e il primo della lista 2,

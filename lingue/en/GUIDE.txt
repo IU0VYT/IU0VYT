@@ -1,6 +1,6 @@
 IU0VYT FLASH - CHANNELS, REPEATERS AND FIRMWARE OF TRANSCEIVER RADIOS
 =====================================================================
-Version 4.85.0 - a single executable file, no installation, interface in 13 languages.
+Version 4.86.0 - a single executable file, no installation, interface in 13 languages.
 Author: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
 Source code and releases: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,19 @@ WARRANTY): see LICENSE.txt and AUTHORS_AND_LICENSES.txt.
 This is the English translation of LEGGIMI.txt (the Italian original is the reference
 text). The news of the earlier versions is in the Italian CHANGELOG.txt in the main
 folder (CHANGELOG.txt here contains the translated 4.13 entry).
+What's new in 4.86.0:
+- AnyTone AT-D578UV / AT-D578UV II: DMR mobile radios with the data of the
+  free program qdmr: 4000 analog and DMR channels, zones and scan lists, plus
+  ID, name and power-on text among the settings. Reading and writing of
+  channels and zones are compared with qdmr. The general settings of the radio
+  are not touched.
+- Icom IC-2730A / IC-2730E: 75 settings with the CHIRP driver (squelch,
+  display, beeps, microphone keys, A and B bands, Bluetooth, CI-V), compared
+  with CHIRP.
+- Kenwood TK-7160 / TK-8160: the nine programmable keys among the settings
+  (positions and functions from the CHIRP driver, which shows them but does
+  not write them).
+- Gallery: 852 models of 64 brands (802 with channels, 713 with settings).
 What's new in 4.85.0:
 - Icom IC-F621-2: professional UHF mobile radio (440-490 MHz) with the CHIRP
   driver: 256 channels with 10-character names, independent transmit and

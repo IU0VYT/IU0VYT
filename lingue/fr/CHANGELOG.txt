@@ -7,6 +7,21 @@ complet des versions précédentes (1.0 - 4.12) se trouve dans l'original italie
 CHANGELOG.txt, dans le dossier principal du paquet ; les principales nouveautés de
 chaque version sont aussi résumées dans LISEZMOI.txt.
 
+4.86.0 (25/12/2026)
+-------------------
+- AnyTone AT-D578UV / AT-D578UV II : mobiles DMR avec les données du
+  programme libre qdmr : 4000 canaux analogiques et DMR, zones et listes de
+  balayage, plus l'ID, le nom et le texte d'allumage parmi les réglages. La
+  lecture et l'écriture des canaux et des zones sont comparées avec qdmr.
+  Les réglages généraux de la radio ne sont pas touchés.
+- Icom IC-2730A / IC-2730E : 75 réglages avec le pilote de CHIRP (squelch,
+  affichage, bips, touches du microphone, bandes A et B, Bluetooth, CI-V),
+  comparés avec CHIRP.
+- Kenwood TK-7160 / TK-8160 : les neuf touches programmables parmi les
+  réglages (positions et fonctions du pilote de CHIRP, qui les affiche mais
+  ne les écrit pas).
+- Galerie : 852 modèles de 64 marques (802 avec canaux, 713 avec réglages).
+
 4.85.0 (24/12/2026)
 -------------------
 - Icom IC-F621-2 : radio mobile professionnelle UHF (440-490 MHz) avec le
