@@ -3,6 +3,21 @@ IU0VYT FLASH - REGISTRO DELLE MODIFICHE
 Copyright (C) 2026 Daniele "IU0VYT" Bonifazi - GNU GPL v3 o successiva
 
 
+4.85.0 (24/12/2026)
+-------------------
+- Icom IC-F621-2: veicolare professionale UHF (440-490 MHz) con il driver di
+  CHIRP: 256 canali con nomi di 10 caratteri, toni di trasmissione e di
+  ricezione indipendenti e 68 impostazioni (tasti, display, bip, squelch,
+  temporizzatori, scrambler). Come in CHIRP, i banchi della radio vengono
+  riuniti in uno solo da 256 canali.
+- Retevis RB68 / RB668: canali (16, senza nomi) con il protocollo ricavato
+  dal programma del costruttore. Una password di programmazione già presente
+  non ferma la lettura né la scrittura. Per ora senza le impostazioni.
+- Correzione: nelle impostazioni un testo di più parole riempito con spazi
+  si leggeva solo fino al primo spazio (commento della Icom IC-T10); ora si
+  legge per intero.
+- Galleria: 850 modelli di 64 marche (800 con canali, 709 con impostazioni).
+
 4.84.0 (24/12/2026)
 -------------------
 - Menu «Ordina» dei canali: in ogni scheda ora si ordina anche per frequenza

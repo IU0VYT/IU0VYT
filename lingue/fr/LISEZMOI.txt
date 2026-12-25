@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANAUX, RELAIS ET FIRMWARE DES RADIOS ÉMETTEURS-RÉCEPTEURS
 =========================================================================
-Version 4.84.0 - un seul fichier exécutable, aucune installation, interface en 13
+Version 4.85.0 - un seul fichier exécutable, aucune installation, interface en 13
 langues.
 Auteur : Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Site web : https://iu0vyt.github.io/IU0VYT/
@@ -10,6 +10,19 @@ AUCUNE GARANTIE) : voir LICENSE.txt et AUTEURS_ET_LICENCES.txt.
 Ceci est la traduction française de LEGGIMI.txt (l'original italien est le texte de
 référence). Les nouveautés des versions précédentes se trouvent dans le CHANGELOG.txt
 italien du dossier principal (CHANGELOG.txt ici contient l'entrée 4.13 traduite).
+Nouveautés de la 4.85.0 :
+- Icom IC-F621-2 : radio mobile professionnelle UHF (440-490 MHz) avec le
+  pilote de CHIRP : 256 canaux avec des noms de 10 caractères, tonalités
+  d'émission et de réception indépendantes et 68 réglages (touches,
+  affichage, bip, squelch, temporisations, brouilleur). Comme dans CHIRP,
+  les banques de la radio sont réunies en une seule de 256 canaux.
+- Retevis RB68 / RB668 : canaux (16, sans noms) avec le protocole tiré du
+  programme du constructeur. Un mot de passe de programmation déjà présent
+  n'empêche ni la lecture ni l'écriture. Pour l'instant sans les réglages.
+- Correction : dans les réglages, un texte de plusieurs mots complété par
+  des espaces n'était lu que jusqu'au premier espace (commentaire de l'Icom
+  IC-T10) ; il est maintenant lu en entier.
+- Galerie : 850 modèles de 64 marques (800 avec canaux, 709 avec réglages).
 Nouveautés de la 4.84.0 :
 - Menu « Trier » des canaux : chaque onglet trie maintenant aussi par
   fréquence d'émission, tonalité de réception, puissance, largeur de bande

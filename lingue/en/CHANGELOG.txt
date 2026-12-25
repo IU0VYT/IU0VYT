@@ -7,6 +7,21 @@ history of the earlier versions (1.0 - 4.12) is in the Italian original,
 CHANGELOG.txt, in the main folder of the package; the main news of each version is
 also summarized in GUIDE.txt.
 
+4.85.0 (24/12/2026)
+-------------------
+- Icom IC-F621-2: professional UHF mobile radio (440-490 MHz) with the CHIRP
+  driver: 256 channels with 10-character names, independent transmit and
+  receive tones and 68 settings (keys, display, beep, squelch, timers,
+  scrambler). As in CHIRP, the radio's banks are merged into a single bank of
+  256 channels.
+- Retevis RB68 / RB668: channels (16, without names) with the protocol taken
+  from the manufacturer's program. A programming password already set does not
+  stop reading or writing. No settings for now.
+- Fix: in the settings, a text of several words padded with spaces was read
+  only up to the first space (comment of the Icom IC-T10); it is now read in
+  full.
+- Gallery: 850 models of 64 brands (800 with channels, 709 with settings).
+
 4.84.0 (24/12/2026)
 -------------------
 - Channel «Sort» menu: every tab can now also sort by transmit frequency,

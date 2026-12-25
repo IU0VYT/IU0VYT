@@ -3647,6 +3647,9 @@ d02456ba	somma di controllo errata nel blocco 0x{0}: ripeti la lettura
 43be7cd5	la radio ha inviato più dati del previsto (0x{0})
 2ea938b0	la radio ha rifiutato i dati scritti
 cccf8e56	Cavo Icom OPC-478 (o compatibile) nella presa dell'altoparlante, 9600 baud; la radio va accesa normalmente e durante la copia mostra «CLONE».
+1841e3a8	Icom IC-F621-2
+671d7763	Alta 45 W
+048a0ec7	Veicolare professionale UHF: 256 canali con nomi di 10 caratteri, toni di trasmissione e di ricezione indipendenti. Serve il cavo di programmazione Icom adatto a questa radio (9600 baud). I banchi della radio vengono riuniti in uno solo da 256 canali, come fa CHIRP; le altre voci del canale restano come sono. I watt delle potenze media e bassa sono indicativi. Driver di CHIRP, provato con una radio simulata: prima la sola lettura.
 7839b844	Icom Inc.A8
 84903fdf	Icom IC-P7
 15481803	1000 canali (da 0 a 999) con nomi di 6 caratteri; ricevitore a larga banda. {0}{1}{2}{3}Driver di CHIRP.
@@ -4237,6 +4240,7 @@ f6bb8e0d	il canale {0} della {1} è un canale {2} fisso: frequenza non modificab
 0938a654	la radio non ha risposto al passo della password
 74ebbabb	conferma mancante dopo il passo della password
 fa4c2140	Baofeng UV-3R
+2d69246c	GTOGRAM
 c3fee951	Baofeng BF-V8A
 d0b0874b	Baofeng BF-T20FRS
 3ac457b0	Radtel T18
@@ -4287,6 +4291,9 @@ d4509c13	Retevis RT617
 64583a88	Retevis RT667
 f6419a75	Retevis RB635
 e150b08a	Retevis RT618
+e60ba3e7	Retevis RB68
+773a16c3	Retevis RB668
+6d3c7d1e	Radio senza licenza; protocollo ricavato dal programma del costruttore: canali senza nomi, per ora senza le impostazioni. Una password di programmazione già presente non ferma la lettura né la scrittura (come in CHIRP). Non provata su una radio vera: prima la sola lettura.
 e1204470	Radio senza nomi dei canali. Stesso programma del costruttore della Retevis {0}, che CHIRP conosce: dialogo e memoria sono quelli. Non provata su una radio vera: prima la sola lettura.
 d2bfc173	nella posizione {0} della {1} la frequenza {2} MHz non è ammessa (canali fissi)
 51c1ed42	Baofeng BF-T20

@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANALES, REPETIDORES Y FIRMWARE DE LAS RADIOS TRANSCEPTORAS
 ==========================================================================
-Versión 4.84.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
+Versión 4.85.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sitio web: https://iu0vyt.github.io/IU0VYT/
 Código fuente y versiones: https://github.com/IU0VYT/IU0VYT
@@ -10,6 +10,19 @@ Esta es la traducción al español de LEGGIMI.txt (el original italiano es el te
 referencia). Las novedades de las versiones anteriores están en el CHANGELOG.txt
 italiano de la carpeta principal (CHANGELOG.txt aquí contiene la entrada 4.13
 traducida).
+Novedades de la 4.85.0:
+- Icom IC-F621-2: radio móvil profesional UHF (440-490 MHz) con el controlador
+  de CHIRP: 256 canales con nombres de 10 caracteres, tonos de transmisión y
+  de recepción independientes y 68 ajustes (teclas, pantalla, pitido, squelch,
+  temporizadores, scrambler). Como en CHIRP, los bancos de la radio se reúnen
+  en uno solo de 256 canales.
+- Retevis RB68 / RB668: canales (16, sin nombres) con el protocolo obtenido
+  del programa del fabricante. Una contraseña de programación ya presente no
+  impide la lectura ni la escritura. Por ahora sin los ajustes.
+- Corrección: en los ajustes, un texto de varias palabras rellenado con
+  espacios se leía solo hasta el primer espacio (comentario de la Icom
+  IC-T10); ahora se lee entero.
+- Galería: 850 modelos de 64 marcas (800 con canales, 709 con ajustes).
 Novedades de la 4.84.0:
 - Menú «Ordenar» de los canales: cada pestaña ordena ahora también por
   frecuencia de transmisión, tono de recepción, potencia, ancho de banda y

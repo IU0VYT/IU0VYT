@@ -7,6 +7,21 @@ das versões anteriores (1.0 - 4.12) está no original italiano, CHANGELOG.txt, 
 principal do pacote; as principais novidades de cada versão estão também resumidas em
 LEIAME.txt.
 
+4.85.0 (24/12/2026)
+-------------------
+- Icom IC-F621-2: rádio móvel profissional UHF (440-490 MHz) com o driver do
+  CHIRP: 256 canais com nomes de 10 caracteres, tons de transmissão e de
+  receção independentes e 68 definições (teclas, ecrã, bip, squelch,
+  temporizadores, scrambler). Como no CHIRP, os bancos do rádio são reunidos
+  num só de 256 canais.
+- Retevis RB68 / RB668: canais (16, sem nomes) com o protocolo obtido do
+  programa do fabricante. Uma palavra-passe de programação já presente não
+  impede a leitura nem a escrita. Por enquanto sem as definições.
+- Correção: nas definições, um texto de várias palavras preenchido com
+  espaços era lido só até ao primeiro espaço (comentário do Icom IC-T10);
+  agora é lido por inteiro.
+- Galeria: 850 modelos de 64 marcas (800 com canais, 709 com definições).
+
 4.84.0 (24/12/2026)
 -------------------
 - Menu «Ordenar» dos canais: cada separador ordena agora também por

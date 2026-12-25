@@ -7333,3 +7333,10 @@ c94c6663	By scan
 1a741a29	2 hours
 91329094	Retevis RA89G
 7e3272ab	Retevis RA89R
+671d7763	High 45 W
+6d3c7d1e	Licence-free radio; protocol taken from the manufacturer's program: channels without names, for now without the settings. A programming password already set does not stop reading or writing (as in CHIRP). Not tested on a real radio: read only first.
+048a0ec7	Professional UHF mobile radio: 256 channels with 10-character names, independent transmit and receive tones. You need the Icom programming cable suited to this radio (9600 baud). The radio's banks are merged into a single bank of 256 channels, as CHIRP does; the other channel options stay as they are. The watts of the medium and low power levels are indicative. CHIRP driver, tested with a simulated radio: read only first.
+1841e3a8	Icom IC-F621-2
+2d69246c	GTOGRAM
+e60ba3e7	Retevis RB68
+773a16c3	Retevis RB668

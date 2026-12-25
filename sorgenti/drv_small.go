@@ -1210,6 +1210,22 @@ type rbSpec struct {
 	// al saluto: se torna indietro il saluto stesso, da lì in poi i byte inviati si
 	// scartano. Vale per una sessione: rbDownload e rbUpload lavorano su una copia
 	echoAuto bool
+	// 4.85 (RB68, RB668; programma nativo del costruttore): softAck: dopo ogni 06
+	// inviato alla radio (conferma dell'identificativo, passo della password, blocco
+	// letto) il programma del costruttore legge e scarta per 100 ms quello che arriva,
+	// senza controllarlo. Qui si fa lo stesso: una risposta mancante o diversa da 06
+	// non ferma il dialogo
+	softAck bool
+}
+
+// rbAckOK: esito della conferma attesa dalla radio dopo un 06 (vedi softAck)
+func (s *rawSess) rbAckOK(sp *rbSpec, want byte) bool {
+	if sp.softAck {
+		readUpTo(s.ctx, s.p, 1, 100*time.Millisecond)
+		return true
+	}
+	b := readUpTo(s.ctx, s.p, 1, sp.to)
+	return len(b) == 1 && b[0] == want
 }
 
 // rbSend: invia e, con i cavi che restituiscono i byte inviati, li scarta
@@ -1316,8 +1332,7 @@ func (s *rawSess) rbEnter(sp *rbSpec) error {
 	if sp.enterAck != 0 {
 		want = sp.enterAck
 	}
-	b := readUpTo(s.ctx, s.p, 1, sp.to)
-	if len(b) != 1 || b[0] != want {
+	if !s.rbAckOK(sp, want) {
 		if !sp.quiet {
 			_ = s.send(sp.exitCmd())
 		}
@@ -1335,7 +1350,7 @@ func (s *rawSess) rbEnter(sp *rbSpec) error {
 		if err := s.rbSend(sp, []byte{0x06}); err != nil {
 			return err
 		}
-		if b := readUpTo(s.ctx, s.p, 1, sp.to); len(b) != 1 || b[0] != 0x06 {
+		if !s.rbAckOK(sp, 0x06) {
 			return rErr("conferma mancante dopo il passo della password")
 		}
 	}
@@ -1397,8 +1412,7 @@ func rbDownload(ctx context.Context, port string, baud int, sp *rbSpec, prog Pro
 				if err := s.rbSend(sp, []byte{0x06}); err != nil {
 					return nil, err
 				}
-				ack := readUpTo(ctx, s.p, 1, sp.to)
-				if len(ack) != 1 || ack[0] != 0x06 {
+				if !s.rbAckOK(sp, 0x06) {
 					if !sp.quiet {
 						_ = s.send(sp.exitCmd())
 					}
@@ -1826,6 +1840,7 @@ type t18Opt struct {
 	// scritto conserva la potenza che aveva (nuovo: bassa) (RT647)
 	power    string
 	reset    byte     // primo dei 4 byte finali del canale nuovo (0xF9; 0x09 BF-V8A/BF-T20FRS; 0xF7 RB29/RB629)
+	vend485  bool     // 4.85: RB68 / RB668, dal programma nativo del costruttore (solo canali)
 	reserved bool     // gli ultimi 3 byte del canale si conservano anche cancellandolo (H777H)
 	extras   []string // bit del canale conservati se il canale esisteva (impostazioni «extra» di CHIRP)
 	lock     string   // canali con frequenza fissa: frs, frs16, murs, pmr, gmrs
@@ -1937,6 +1952,18 @@ func init() {
 		o.spec, o.twin = sp, of
 		return o
 	}
+	// 4.85: Retevis RB68 (FRS) e RB668 (PMR446), sigla «GTOGRAM». Un solo programma
+	// nativo del costruttore per le due (cambia il file di fabbrica). Dialogo letto nel
+	// programma: quello della famiglia, con il passo della password (05) e la conferma
+	// 06 dopo ogni blocco letto; le risposte della radio alle conferme non si controllano
+	// (softAck); gli 8 byte di identificazione non si controllano; si legge e si scrive
+	// da 0x0000 a 0x03EF. Canale da 16 byte da 0x0010 come la T18 (controllato sui due
+	// file di fabbrica). Scheda: APPOGGIO, ANALISI_Retevis_RB68_RB668_2026-12-24.md
+	rb68 := func() t18Opt {
+		sp := spec("GTOGRAM", nil, 8, true, "b", false, 0x03F0, all)
+		sp.anyID, sp.pwStep, sp.echoAuto, sp.softAck = true, true, true, true
+		return t18Opt{spec: sp, power: "rw", reset: 0xFB, reserved: true, vend485: true, extras: append([]string{"bcl"}, sc...)}
+	}
 	list := []v{
 		{"bf-v8a", "Baofeng", "BF-V8A", "BFV8ARadio", "Baofeng BF-V8A", 16, pmr(2, 0.5), uhf,
 			t18Opt{format: t18FormatN(16), spec: spec("PROGRAM", [][]byte{[]byte("P3107\xF7\x00\x00")}, 8, true, "b", false, 0x03F0, all),
@@ -2045,6 +2072,9 @@ func init() {
 				o.twin = "RT18"
 				return o
 			}()},
+		// 4.85: in coda, così in «Identifica» il loro saluto viene dopo quelli già presenti
+		{"rt-rb68", "Retevis", "RB68", "IU0VYT_Retevis_RB68", "Retevis RB68", 16, pw447, uhf, rb68()},
+		{"rt-rb668", "Retevis", "RB668", "IU0VYT_Retevis_RB668", "Retevis RB668", 16, pw447, uhf, rb68()},
 	}
 	for _, x := range list {
 		o := x.o
@@ -2060,12 +2090,20 @@ func init() {
 		if o.twin != "" {
 			m.NoChirp, m.Notes = true, twinNote448(o.twin)
 		}
+		if o.vend485 {
+			m.NoChirp, m.Notes = true, rb68Note485
+		}
 		if x.rclass == "RT647Radio" {
 			o.spec.enterAck = 0xF0
 		}
 		genRegister(m)
 	}
 }
+
+// rb68Note485: nota di RB68 e RB668 (scheda e catalogo)
+const rb68Note485 = "Radio senza licenza; protocollo ricavato dal programma del costruttore: canali senza nomi, per ora senza le impostazioni. " +
+	"Una password di programmazione già presente non ferma la lettura né la scrittura (come in CHIRP). " +
+	"Non provata su una radio vera: prima la sola lettura."
 
 // twinNote448: note delle gemelle ricavate dai programmi nativi del costruttore
 func twinNote448(of string) string {

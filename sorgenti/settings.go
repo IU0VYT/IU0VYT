@@ -500,10 +500,13 @@ func readSetting(d *setDef, img []byte) (string, error) {
 				}
 				continue
 			}
-			if e.Pad != nil && b == *e.Pad {
+			c, ok := rev[b]
+			// 4.85: il byte di riempimento chiude il testo solo se non è anche un
+			// carattere ammesso (con lo spazio come riempimento un testo di più
+			// parole si fermava alla prima; gli spazi in coda si tolgono alla fine)
+			if e.Pad != nil && b == *e.Pad && !ok {
 				break
 			}
-			c, ok := rev[b]
 			if !ok {
 				// 4.15: campo mai scritto o riempito dalla radio (solo 0xFF, 0x00 o
 				// spazi fino alla fine): il testo finisce qui

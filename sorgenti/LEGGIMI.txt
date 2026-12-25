@@ -1,11 +1,24 @@
 IU0VYT FLASH - CANALI, PONTI E FIRMWARE DELLE RADIO RICETRASMITTENTI
 ====================================================================
-Versione 4.84.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
+Versione 4.85.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
 Autore: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sito web: https://iu0vyt.github.io/IU0VYT/
 Codice sorgente e rilasci: https://github.com/IU0VYT/IU0VYT
 Licenza: GNU General Public License versione 3 o successiva (software libero, SENZA
 ALCUNA GARANZIA): vedi LICENSE.txt e AUTORI_E_LICENZE.txt.
+Novità della 4.85.0:
+- Icom IC-F621-2: veicolare professionale UHF (440-490 MHz) con il driver di
+  CHIRP: 256 canali con nomi di 10 caratteri, toni di trasmissione e di
+  ricezione indipendenti e 68 impostazioni (tasti, display, bip, squelch,
+  temporizzatori, scrambler). Come in CHIRP, i banchi della radio vengono
+  riuniti in uno solo da 256 canali.
+- Retevis RB68 / RB668: canali (16, senza nomi) con il protocollo ricavato
+  dal programma del costruttore. Una password di programmazione già presente
+  non ferma la lettura né la scrittura. Per ora senza le impostazioni.
+- Correzione: nelle impostazioni un testo di più parole riempito con spazi
+  si leggeva solo fino al primo spazio (commento della Icom IC-T10); ora si
+  legge per intero.
+- Galleria: 850 modelli di 64 marche (800 con canali, 709 con impostazioni).
 Novità della 4.84.0:
 - Menu «Ordina» dei canali: in ogni scheda ora si ordina anche per frequenza
   di trasmissione, tono in ricezione, potenza, larghezza di banda e

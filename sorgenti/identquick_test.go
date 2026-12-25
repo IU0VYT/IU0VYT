@@ -196,6 +196,7 @@ func TestIdentQuickFamilies(t *testing.T) {
 		"ic2100Fam": true, "ic2200Fam": true, "ic208Fam": true, "ic2720Fam": true, "ic2300Fam": true, "ic2820Fam": true,
 		"id800Fam": true, "id5100Fam": true,
 		"ic2730Fam": true,                                      // 4.54
+		"icf621Fam": true,                                      // 4.85
 		"nicfwFam":  true, "nicfw880Fam": true, "ferFam": true, // 4.61
 		"kwlFam": true, "kwlLateFam": true, "uvk5Fam": true, "uvk5xFam": true, "uvkxFam": true, "rt900Fam": true, "jc8810Fam": true,
 		"dondjiFam": true, // 4.70: come le altre UV-K5 (saluto con la versione del firmware)

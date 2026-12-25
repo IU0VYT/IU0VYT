@@ -1,6 +1,6 @@
 IU0VYT FLASH - KANÄLE, RELAIS UND FIRMWARE VON FUNKGERÄTEN
 ==========================================================
-Version 4.84.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
+Version 4.85.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
 Sprachen.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
@@ -11,6 +11,20 @@ Dies ist die deutsche Übersetzung von LEGGIMI.txt (das italienische Original is
 maßgebliche Text). Die Neuerungen früherer Versionen stehen im italienischen
 CHANGELOG.txt im Hauptordner (CHANGELOG.txt hier enthält den übersetzten Eintrag
 4.13).
+Neu in 4.85.0:
+- Icom IC-F621-2: professionelles UHF-Mobilfunkgerät (440-490 MHz) mit dem
+  CHIRP-Treiber: 256 Kanäle mit Namen aus 10 Zeichen, unabhängige Sende- und
+  Empfangstöne und 68 Einstellungen (Tasten, Anzeige, Signalton, Squelch,
+  Timer, Scrambler). Wie in CHIRP werden die Bänke des Funkgeräts zu einer
+  einzigen mit 256 Kanälen zusammengelegt.
+- Retevis RB68 / RB668: Kanäle (16, ohne Namen) mit dem aus dem Programm des
+  Herstellers ermittelten Protokoll. Ein bereits gesetztes Programmierpasswort
+  verhindert weder das Lesen noch das Schreiben. Vorerst ohne die
+  Einstellungen.
+- Korrektur: in den Einstellungen wurde ein mit Leerzeichen aufgefüllter Text
+  aus mehreren Wörtern nur bis zum ersten Leerzeichen gelesen (Kommentar des
+  Icom IC-T10); jetzt wird er vollständig gelesen.
+- Galerie: 850 Modelle von 64 Marken (800 mit Kanälen, 709 mit Einstellungen).
 Neu in 4.84.0:
 - Kanalmenü «Sortieren»: jede Registerkarte sortiert jetzt auch nach
   Sendefrequenz, Empfangston, Leistung, Bandbreite und Scan und, wo das

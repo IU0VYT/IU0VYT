@@ -6,6 +6,21 @@ Ini ialah terjemahan bahasa Melayu bagi entri terkini CHANGELOG.txt. Sejarah len
 versi terdahulu (1.0 - 4.13) ada dalam teks asal bahasa Itali, CHANGELOG.txt, dalam
 folder utama pakej; berita utama setiap versi juga diringkaskan dalam GUIDE.txt.
 
+4.85.0 (24/12/2026)
+-------------------
+- Icom IC-F621-2: radio mudah alih profesional UHF (440-490 MHz) dengan pemacu
+  CHIRP: 256 saluran dengan nama 10 aksara, nada pemancaran dan penerimaan yang
+  berasingan serta 68 tetapan (kekunci, paparan, bip, squelch, pemasa,
+  scrambler). Seperti dalam CHIRP, bank radio digabungkan menjadi satu bank 256
+  saluran.
+- Retevis RB68 / RB668: saluran (16, tanpa nama) dengan protokol yang diambil
+  daripada program pengeluar. Kata laluan pengaturcaraan yang sudah ada tidak
+  menghalang pembacaan atau penulisan. Buat masa ini tanpa tetapan.
+- Pembetulan: dalam tetapan, teks beberapa perkataan yang diisi dengan ruang
+  kosong hanya dibaca hingga ruang pertama (komen Icom IC-T10); kini dibaca
+  sepenuhnya.
+- Galeri: 850 model daripada 64 jenama (800 dengan saluran, 709 dengan tetapan).
+
 4.84.0 (24/12/2026)
 -------------------
 - Menu «Isih» saluran: setiap tab kini boleh mengisih juga mengikut frekuensi

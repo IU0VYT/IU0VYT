@@ -7,6 +7,22 @@ vollständige Geschichte der früheren Versionen (1.0 - 4.12) steht im italienis
 Original CHANGELOG.txt im Hauptordner des Pakets; die wichtigsten Neuerungen jeder
 Version sind auch in LIESMICH.txt zusammengefasst.
 
+4.85.0 (24.12.2026)
+-------------------
+- Icom IC-F621-2: professionelles UHF-Mobilfunkgerät (440-490 MHz) mit dem
+  CHIRP-Treiber: 256 Kanäle mit Namen aus 10 Zeichen, unabhängige Sende- und
+  Empfangstöne und 68 Einstellungen (Tasten, Anzeige, Signalton, Squelch,
+  Timer, Scrambler). Wie in CHIRP werden die Bänke des Funkgeräts zu einer
+  einzigen mit 256 Kanälen zusammengelegt.
+- Retevis RB68 / RB668: Kanäle (16, ohne Namen) mit dem aus dem Programm des
+  Herstellers ermittelten Protokoll. Ein bereits gesetztes Programmierpasswort
+  verhindert weder das Lesen noch das Schreiben. Vorerst ohne die
+  Einstellungen.
+- Korrektur: in den Einstellungen wurde ein mit Leerzeichen aufgefüllter Text
+  aus mehreren Wörtern nur bis zum ersten Leerzeichen gelesen (Kommentar des
+  Icom IC-T10); jetzt wird er vollständig gelesen.
+- Galerie: 850 Modelle von 64 Marken (800 mit Kanälen, 709 mit Einstellungen).
+
 4.84.0 (24.12.2026)
 -------------------
 - Kanalmenü «Sortieren»: jede Registerkarte sortiert jetzt auch nach

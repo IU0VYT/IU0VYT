@@ -7333,3 +7333,10 @@ c94c6663	Par balayage
 1a741a29	2 heures
 91329094	Retevis RA89G
 7e3272ab	Retevis RA89R
+671d7763	Haute 45 W
+6d3c7d1e	Radio sans licence ; protocole tiré du programme du constructeur : canaux sans noms, pour l'instant sans les réglages. Un mot de passe de programmation déjà présent n'empêche ni la lecture ni l'écriture (comme dans CHIRP). Non testée sur une vraie radio : d'abord la lecture seule.
+048a0ec7	Radio mobile professionnelle UHF : 256 canaux avec des noms de 10 caractères, tonalités d'émission et de réception indépendantes. Il faut le câble de programmation Icom adapté à cette radio (9600 bauds). Les banques de la radio sont réunies en une seule de 256 canaux, comme le fait CHIRP ; les autres options du canal restent telles quelles. Les watts des puissances moyenne et basse sont indicatifs. Pilote de CHIRP, testé avec une radio simulée : d'abord la lecture seule.
+1841e3a8	Icom IC-F621-2
+2d69246c	GTOGRAM
+e60ba3e7	Retevis RB68
+773a16c3	Retevis RB668
