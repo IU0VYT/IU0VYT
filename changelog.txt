@@ -3,6 +3,18 @@ IU0VYT FLASH - REGISTRO DELLE MODIFICHE
 Copyright (C) 2026 Daniele "IU0VYT" Bonifazi - GNU GPL v3 o successiva
 
 
+4.87.0 (26/12/2026)
+-------------------
+- Retevis RT68D / RT668D / P4 / P64: palmari DMR e analogici (16 zone da 16
+  canali) con il protocollo ricavato dai programmi del costruttore: 256
+  canali analogici e DMR con nomi di 16 caratteri, nomi delle zone e 8
+  impostazioni generali (squelch, modo di scansione, VOX, tono di fine
+  trasmissione, risparmio della batteria, guida vocale; 6 su P4 e P64). Un
+  canale nuovo entra nella prima zona con un posto libero, un canale
+  cancellato esce da zone e liste di scansione. Contatti, gruppi, chiavi e
+  password restano quelli della radio.
+- Galleria: 856 modelli di 64 marche (806 con canali, 717 con impostazioni).
+
 4.86.0 (25/12/2026)
 -------------------
 - AnyTone AT-D578UV / AT-D578UV II: veicolari DMR con i dati del programma

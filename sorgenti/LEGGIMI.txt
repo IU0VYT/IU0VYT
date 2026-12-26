@@ -1,11 +1,21 @@
 IU0VYT FLASH - CANALI, PONTI E FIRMWARE DELLE RADIO RICETRASMITTENTI
 ====================================================================
-Versione 4.86.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
+Versione 4.87.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
 Autore: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sito web: https://iu0vyt.github.io/IU0VYT/
 Codice sorgente e rilasci: https://github.com/IU0VYT/IU0VYT
 Licenza: GNU General Public License versione 3 o successiva (software libero, SENZA
 ALCUNA GARANZIA): vedi LICENSE.txt e AUTORI_E_LICENZE.txt.
+Novità della 4.87.0:
+- Retevis RT68D / RT668D / P4 / P64: palmari DMR e analogici (16 zone da 16
+  canali) con il protocollo ricavato dai programmi del costruttore: 256
+  canali analogici e DMR con nomi di 16 caratteri, nomi delle zone e 8
+  impostazioni generali (squelch, modo di scansione, VOX, tono di fine
+  trasmissione, risparmio della batteria, guida vocale; 6 su P4 e P64). Un
+  canale nuovo entra nella prima zona con un posto libero, un canale
+  cancellato esce da zone e liste di scansione. Contatti, gruppi, chiavi e
+  password restano quelli della radio.
+- Galleria: 856 modelli di 64 marche (806 con canali, 717 con impostazioni).
 Novità della 4.86.0:
 - AnyTone AT-D578UV / AT-D578UV II: veicolari DMR con i dati del programma
   libero qdmr: 4000 canali analogici e DMR, zone e liste di scansione, più

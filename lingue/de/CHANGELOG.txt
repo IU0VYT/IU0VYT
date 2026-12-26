@@ -7,6 +7,18 @@ vollständige Geschichte der früheren Versionen (1.0 - 4.12) steht im italienis
 Original CHANGELOG.txt im Hauptordner des Pakets; die wichtigsten Neuerungen jeder
 Version sind auch in LIESMICH.txt zusammengefasst.
 
+4.87.0 (26.12.2026)
+-------------------
+- Retevis RT68D / RT668D / P4 / P64: DMR- und Analog-Handfunkgeräte (16 Zonen
+  mit je 16 Kanälen) mit dem aus den Programmen des Herstellers ermittelten
+  Protokoll: 256 analoge und DMR-Kanäle mit Namen aus 16 Zeichen, Zonennamen
+  und 8 allgemeine Einstellungen (Squelch, Suchlaufmodus, VOX, Ton am
+  Sendeende, Akkusparmodus, Sprachansage; 6 bei P4 und P64). Ein neuer Kanal
+  kommt in die erste Zone mit einem freien Platz, ein gelöschter Kanal wird
+  aus Zonen und Suchlauflisten entfernt. Kontakte, Gruppen, Schlüssel und
+  Passwort bleiben die des Funkgeräts.
+- Galerie: 856 Modelle von 64 Marken (806 mit Kanälen, 717 mit Einstellungen).
+
 4.86.0 (25.12.2026)
 -------------------
 - AnyTone AT-D578UV / AT-D578UV II: DMR-Mobilfunkgeräte mit den Daten des

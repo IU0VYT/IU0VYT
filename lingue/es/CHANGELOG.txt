@@ -7,6 +7,18 @@ completa de las versiones anteriores (1.0 - 4.12) está en el original italiano,
 CHANGELOG.txt, en la carpeta principal del paquete; las principales novedades de cada
 versión también se resumen en LEEME.txt.
 
+4.87.0 (26/12/2026)
+-------------------
+- Retevis RT68D / RT668D / P4 / P64: portátiles DMR y analógicos (16 zonas de
+  16 canales) con el protocolo obtenido de los programas del fabricante: 256
+  canales analógicos y DMR con nombres de 16 caracteres, nombres de las zonas
+  y 8 ajustes generales (squelch, modo de exploración, VOX, tono de fin de
+  transmisión, ahorro de batería, guía de voz; 6 en los P4 y P64). Un canal
+  nuevo entra en la primera zona con un sitio libre, un canal borrado sale de
+  las zonas y de las listas de exploración. Contactos, grupos, claves y
+  contraseña siguen siendo los de la radio.
+- Galería: 856 modelos de 64 marcas (806 con canales, 717 con ajustes).
+
 4.86.0 (25/12/2026)
 -------------------
 - AnyTone AT-D578UV / AT-D578UV II: móviles DMR con los datos del programa

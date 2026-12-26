@@ -141,6 +141,9 @@ func noChirpBase(t *testing.T, m *genModel) []byte {
 	if b, ok := m.Fam.(interface{ blankImg(*genModel) []byte }); ok { // 4.41: radio «live» con immagine propria
 		mem = b.blankImg(m)
 	}
+	if _, ok := m.Fam.(rt68dFam); ok { // 4.87: una radio ha sempre il blocco dell'identità (senza, è una scheda nuova)
+		rt68dPutStr(mem[rt68dOff[1]:], 16, m.Model)
+	}
 	if _, ok := m.Fam.(fagciFam); ok { // 4.18: firmware R3b0rn di fagci (EEPROM originale di 8 KiB)
 		mem = fagciBlank(2)
 	}
@@ -210,7 +213,11 @@ func TestNoChirpModels(t *testing.T) {
 			}
 			for i, c := range chs {
 				g := m.Fam.Get(m, want, i)
-				if _, tyt := m.Opt.(*tytOpt); tyt && c != nil && c.Name == "" && g != nil && g.Name == fmt.Sprintf("CH %d", i+1) {
+				_, tyt := m.Opt.(*tytOpt)
+				if _, rt68d := m.Fam.(rt68dFam); rt68d {
+					tyt = true // 4.87: anche RT68D / P4 (il programma del costruttore vuole un nome per ogni canale)
+				}
+				if tyt && c != nil && c.Name == "" && g != nil && g.Name == fmt.Sprintf("CH %d", i+1) {
 					g.Name = "" // la DM-1701 vuole un nome: si usa «CH n»
 				}
 				if c == nil && g != nil || c != nil && (g == nil || g.Rx != c.Rx || g.Name != c.Name || g.TxTone != c.TxTone || g.RxTone != c.RxTone) {

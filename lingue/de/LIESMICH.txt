@@ -1,6 +1,6 @@
 IU0VYT FLASH - KANÄLE, RELAIS UND FIRMWARE VON FUNKGERÄTEN
 ==========================================================
-Version 4.86.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
+Version 4.87.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
 Sprachen.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
@@ -11,6 +11,16 @@ Dies ist die deutsche Übersetzung von LEGGIMI.txt (das italienische Original is
 maßgebliche Text). Die Neuerungen früherer Versionen stehen im italienischen
 CHANGELOG.txt im Hauptordner (CHANGELOG.txt hier enthält den übersetzten Eintrag
 4.13).
+Neu in 4.87.0:
+- Retevis RT68D / RT668D / P4 / P64: DMR- und Analog-Handfunkgeräte (16 Zonen
+  mit je 16 Kanälen) mit dem aus den Programmen des Herstellers ermittelten
+  Protokoll: 256 analoge und DMR-Kanäle mit Namen aus 16 Zeichen, Zonennamen
+  und 8 allgemeine Einstellungen (Squelch, Suchlaufmodus, VOX, Ton am
+  Sendeende, Akkusparmodus, Sprachansage; 6 bei P4 und P64). Ein neuer Kanal
+  kommt in die erste Zone mit einem freien Platz, ein gelöschter Kanal wird
+  aus Zonen und Suchlauflisten entfernt. Kontakte, Gruppen, Schlüssel und
+  Passwort bleiben die des Funkgeräts.
+- Galerie: 856 Modelle von 64 Marken (806 mit Kanälen, 717 mit Einstellungen).
 Neu in 4.86.0:
 - AnyTone AT-D578UV / AT-D578UV II: DMR-Mobilfunkgeräte mit den Daten des
   freien Programms qdmr: 4000 analoge und DMR-Kanäle, Zonen und

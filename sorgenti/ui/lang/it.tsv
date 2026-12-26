@@ -2652,6 +2652,8 @@ f4a22d9b	TYT MD-380
 d15162e7	AT-D578UV Pro
 ee38f55d	D578UV Pro
 06d62f5a	AT-D578UVII
+83c75366	MateTalk P4
+c0c3a69c	MateTalk P64
 71de35eb	Radio per gli Stati Uniti: in Italia queste frequenze non sono ammesse in trasmissione.
 56816592	KG-UVD1P
 de4b4736	KG-UVD1
@@ -4143,6 +4145,11 @@ a7f04ce8	Scrittura: zone…
 9cd943ab	codice DCS {0} non ammesso da questa radio
 13b1a26f	la radio ha rifiutato il comando {0}
 735691ef	risposta della radio troppo corta ({0} byte invece di {1})
+b2aae05b	Palmare DMR e analogico, 16 zone da 16 canali. Collega il cavo di programmazione e accendi la radio. Protocollo ricavato dal programma del costruttore. Un canale nuovo entra nella prima zona con un posto libero; un canale cancellato esce da zone e liste di scansione. Contatti, gruppi, chiavi e il resto restano quelli della radio. Non provata su una radio vera: prima la sola lettura.
+03e67e12	non c'è posto in nessuna zona (la radio tiene {0} zone da {1} canali)
+a916c443	nella memoria non ci sono zone
+c12ce408	servono {0} nomi, ricevuti {1}
+7c905978	la zona {0} contiene un canale che non esiste ({1})
 bbb3f0bc	999 canali con nomi di 12 caratteri, 19200 baud. Protocollo e memoria ricavati dal programma del costruttore «RT-69 GPS» e provati con una radio simulata, non su una radio vera. Qui si modificano frequenze, nome, toni, potenza, banda e scansione; il resto del canale e le impostazioni della radio restano come sono. Prima di scrivere si controlla, come fa il programma, che ogni canale stia nelle bande della radio. Una password già impostata sulla radio non ferma la lettura né la scrittura e resta com'è.
 2dedccf9	Radtel RT-69 GPS
 9b4191c0	Retevis RT76P (GMRS)
@@ -6904,6 +6911,7 @@ a226ce12	Banda B: modo di lavoro
 d1f25d27	Tasto laterale 3, pressione breve
 3721a7de	Tasto laterale 3, pressione lunga
 ec87d22c	«RT-5D CPS» 2.0.5
+c43e3a0f	Ritardo del risparmio della batteria
 d6151086	Nel programma del costruttore questa voce è letta in modo diverso da come è scritta: qui si segue la scrittura. Se sulla radio l'effetto non è quello atteso, rimetti il valore di prima.
 4c6be8c8	Livello di voce che fa partire la trasmissione con il VOX.
 361de9e5	Tono di trasmissione
@@ -7310,10 +7318,8 @@ d102432f	«{0}»: troppo lungo, al massimo {1} byte (ogni carattere cinese ne oc
 5002cc34	«{0}»: troppo lungo, al massimo {1} caratteri
 ce495534	questa radio non ha nomi delle zone
 fa01433a	il file aperto non contiene i nomi delle zone: leggi di nuovo la radio via cavo
-c12ce408	servono {0} nomi, ricevuti {1}
 3c2ab7be	Per dare un nome alle zone leggi prima la radio via cavo (o apri un suo file).
 d8d764d0	zona {0}: il nome non può essere vuoto
-a916c443	nella memoria non ci sono zone
 63f94611	FRS, USA
 5bf8b9a1	firmware UV-5R
 0ce70622	senza Bluetooth

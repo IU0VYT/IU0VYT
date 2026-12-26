@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANAIS, REPETIDORES E FIRMWARE DOS RÁDIOS TRANSCETORES
 =====================================================================
-Versão 4.86.0 - um só ficheiro executável, sem instalação, interface em 13 línguas.
+Versão 4.87.0 - um só ficheiro executável, sem instalação, interface em 13 línguas.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sítio web: https://iu0vyt.github.io/IU0VYT/
 Código-fonte e versões: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,16 @@ QUALQUER GARANTIA): ver LICENSE.txt e AUTORES_E_LICENCAS.txt.
 Esta é a tradução portuguesa de LEGGIMI.txt (o original italiano é o texto de
 referência). As novidades das versões anteriores estão no CHANGELOG.txt italiano da
 pasta principal (CHANGELOG.txt aqui contém a entrada 4.13 traduzida).
+Novidades da 4.87.0:
+- Retevis RT68D / RT668D / P4 / P64: portáteis DMR e analógicos (16 zonas de
+  16 canais) com o protocolo obtido dos programas do fabricante: 256 canais
+  analógicos e DMR com nomes de 16 caracteres, nomes das zonas e 8
+  definições gerais (squelch, modo de varrimento, VOX, tom de fim de
+  transmissão, poupança de bateria, guia de voz; 6 nos P4 e P64). Um canal
+  novo entra na primeira zona com um lugar livre, um canal apagado sai das
+  zonas e das listas de varrimento. Contactos, grupos, chaves e
+  palavra-passe ficam os do rádio.
+- Galeria: 856 modelos de 64 marcas (806 com canais, 717 com definições).
 Novidades da 4.86.0:
 - AnyTone AT-D578UV / AT-D578UV II: móveis DMR com os dados do programa
   livre qdmr: 4000 canais analógicos e DMR, zonas e listas de varrimento,

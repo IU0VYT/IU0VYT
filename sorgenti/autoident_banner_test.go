@@ -192,7 +192,10 @@ func TestAutoIdentBanner(t *testing.T) {
 	c.must("identify/auto", map[string]bool{"enabled": true})
 	seen := watch(0, nil)
 	t0 := time.Now()
-	for time.Since(t0) < 60*time.Second {
+	// 4.87: limite da 60 a 90 s. Due giri completi su due cavi muti duravano già
+	// 60,7 s nella 4.86 (la prova passava per il secondo di tolleranza del ciclo)
+	// e ogni saluto nuovo in «Identifica» allunga il giro di una frazione di secondo
+	for time.Since(t0) < 90*time.Second {
 		s := watch(time.Second, nil)
 		for k, v := range s {
 			seen[k] += v
