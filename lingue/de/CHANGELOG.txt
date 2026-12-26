@@ -7,6 +7,22 @@ vollständige Geschichte der früheren Versionen (1.0 - 4.12) steht im italienis
 Original CHANGELOG.txt im Hauptordner des Pakets; die wichtigsten Neuerungen jeder
 Version sind auch in LIESMICH.txt zusammengefasst.
 
+4.88.0 (26.12.2026)
+-------------------
+- Retevis RT83: DMR- und Analog-Handfunkgerät (64 Zonen mit je 16 Kanälen) mit
+  dem aus dem Programm des Herstellers ermittelten Protokoll: 1024 analoge und
+  DMR-Kanäle mit Namen aus 10 Zeichen, Zonennamen und 8 allgemeine
+  Einstellungen (Squelch, VOX, Sendezeitbegrenzung, Akkusparmodus und dessen
+  Verzögerung, Hintergrundbeleuchtung, Tastensperre, Sprache). Ein Kanal in
+  einer Zone, die es noch nicht gibt, legt die fehlenden Zonen an. Kontakte,
+  Gruppen, Schlüssel, Suchlauflisten und Passwörter bleiben die des
+  Funkgeräts.
+- Kopieren von Relais und Kanälen: auf Retevis RT68D, RT668D, P4 und P64,
+  Kenwood NX-700 / NX-800 und Yaesu FT-7100M wurden Relais aus dem Archiv und
+  Kanäle von einem anderen Funkgerät immer verworfen („Kanal nicht kopiert“).
+  Behoben.
+- Galerie: 857 Modelle von 64 Marken (807 mit Kanälen, 718 mit Einstellungen).
+
 4.87.0 (26.12.2026)
 -------------------
 - Retevis RT68D / RT668D / P4 / P64: DMR- und Analog-Handfunkgeräte (16 Zonen

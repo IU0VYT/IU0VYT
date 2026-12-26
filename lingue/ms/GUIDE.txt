@@ -1,6 +1,6 @@
 IU0VYT FLASH - SALURAN, PENGULANG DAN PERISIAN TEGAR RADIO PEMANCAR-PENERIMA
 ===========================================================================
-Versi 4.87.0 - satu fail boleh laku sahaja, tanpa pemasangan, antara muka dalam 13 bahasa.
+Versi 4.88.0 - satu fail boleh laku sahaja, tanpa pemasangan, antara muka dalam 13 bahasa.
 Pengarang: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Laman web: https://iu0vyt.github.io/IU0VYT/
 Kod sumber dan keluaran: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,19 @@ SEBARANG JAMINAN): lihat LICENSE.txt dan AUTHORS_AND_LICENSES.txt.
 Ini ialah terjemahan bahasa Melayu bagi LEGGIMI.txt (teks asal bahasa Itali ialah teks
 rujukan). Berita versi terdahulu ada dalam CHANGELOG.txt bahasa Itali dalam folder
 utama (CHANGELOG.txt di sini mengandungi entri 4.14 yang diterjemahkan).
+Baharu dalam 4.88.0:
+- Retevis RT83: radio genggam DMR dan analog (64 zon dengan 16 saluran setiap
+  satu) dengan protokol yang diambil daripada program pengeluar: 1024 saluran
+  analog dan DMR dengan nama 10 aksara, nama zon dan 8 tetapan umum (squelch,
+  VOX, had masa penghantaran, penjimat bateri dan lengahnya, lampu latar, kunci
+  kekunci, bahasa). Saluran yang diletakkan dalam zon yang belum wujud akan
+  mencipta zon yang tiada. Kenalan, kumpulan, kunci, senarai imbasan dan kata
+  laluan kekal seperti pada radio.
+- Menyalin pengulang dan saluran: ke Retevis RT68D, RT668D, P4 dan P64, Kenwood
+  NX-700 / NX-800 dan Yaesu FT-7100M, pengulang daripada Arkib dan saluran yang
+  diambil daripada radio lain sentiasa dibuang ("saluran tidak disalin").
+  Dibetulkan.
+- Galeri: 857 model daripada 64 jenama (807 dengan saluran, 718 dengan tetapan).
 Baharu dalam 4.87.0:
 - Retevis RT68D / RT668D / P4 / P64: radio genggam DMR dan analog (16 zon dengan
   16 saluran setiap satu) dengan protokol yang diambil daripada program

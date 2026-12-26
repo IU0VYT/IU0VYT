@@ -4156,6 +4156,10 @@ bbb3f0bc	999 canali con nomi di 12 caratteri, 19200 baud. Protocollo e memoria r
 87ab3755	Radio GMRS per gli Stati Uniti: in Italia la banda GMRS non è ammessa. Come in CHIRP: fuori dalle frequenze GMRS solo ricezione, sui canali dei ponti simplex o +5 MHz, sui 467 MHz banda stretta e bassa potenza. Blocco del canale occupato, PTT ID, compander e ANI si conservano. Driver di CHIRP.
 9015bc86	canale {0}: sulle frequenze GMRS la trasmissione non si può disabilitare
 e94e12f6	canale {0}: su questa frequenza GMRS solo simplex o +5 MHz (ponti)
+9f344e2c	Palmare DMR e analogico, 64 zone da 16 canali, 57600 baud. Collega il cavo di programmazione e accendi la radio. Protocollo ricavato dal programma del costruttore. Qui si modificano i canali (nome, frequenze, potenza, toni, banda, sola ricezione), i nomi delle zone e alcune impostazioni generali; contatti, gruppi, chiavi, liste di scansione e il resto restano quelli della radio. Un canale messo in una zona che non c'è ancora crea le zone che mancano. La lettura di tutta la memoria dura circa un minuto. Non provata su una radio vera: prima la sola lettura.
+16fa409a	Retevis RT83
+a83256ee	frequenza {0} MHz fuori dalla gamma dichiarata dalla radio ({1}-{2} MHz)
+c0af0255	questa memoria non è stata letta da una radio: leggi prima la radio, poi modifica e scrivi
 e4f7aecc	Radio senza nomi dei canali (128 canali). Protocollo e memoria ricavati dal programma del costruttore. Qui si modificano frequenze, potenza, banda, scansione e toni; limite di trasmissione, cifratura, tipo di DCS e codice di silenziamento del canale restano quelli impostati. Impostazioni e VFO della radio tornano come sono. Una password già impostata sulla radio non ferma la lettura né la scrittura e resta com'è.
 12fa3a4e	Retevis RT87
 eb030d31	128 canali con nomi di 10 caratteri. Blocco del canale occupato, PTT ID, VOX, compander/scrambler si conservano. Driver di CHIRP.
@@ -4726,7 +4730,6 @@ ca0139c9	Frequenze fra 462 e 468 MHz: i canali di fabbrica sono i 22 FRS / GMRS 
 56cc3712	Retevis C66
 eb9232ff	Radioddity Echo-DE / Echo-IT
 a7046703	Frequenze fra 400 e 520 MHz, entro la gamma che la radio dichiara: ricorda che in PMR446 sono ammessi solo i 16 canali fra 446,00625 e 446,19375 MHz.
-a83256ee	frequenza {0} MHz fuori dalla gamma dichiarata dalla radio ({1}-{2} MHz)
 a0693d6a	{0}: risposta inattesa della radio ({1})
 e91f6279	somma di controllo errata nel blocco {0}
 d2423b8e	la radio ha risposto all'aggancio in modo diverso da quello atteso: non è il modello di questa scheda

@@ -7386,3 +7386,6 @@ b2aae05b	DMR and analog handheld, 16 zones of 16 channels. Connect the programmi
 c43e3a0f	Battery saver delay
 83c75366	MateTalk P4
 c0c3a69c	MateTalk P64
+9f344e2c	DMR and analog handheld, 64 zones of 16 channels, 57600 baud. Connect the programming cable and switch the radio on. Protocol derived from the manufacturer's software. Here you change the channels (name, frequencies, power, tones, bandwidth, receive only), the zone names and some general settings; contacts, groups, keys, scan lists and the rest stay as they are on the radio. A channel put into a zone that does not exist yet creates the missing zones. Reading the whole memory takes about one minute. Not tested on a real radio: read only first.
+c0af0255	this memory was not read from a radio: read the radio first, then edit and write
+16fa409a	Retevis RT83

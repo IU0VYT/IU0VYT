@@ -1,11 +1,23 @@
 IU0VYT FLASH - CANALI, PONTI E FIRMWARE DELLE RADIO RICETRASMITTENTI
 ====================================================================
-Versione 4.87.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
+Versione 4.88.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
 Autore: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sito web: https://iu0vyt.github.io/IU0VYT/
 Codice sorgente e rilasci: https://github.com/IU0VYT/IU0VYT
 Licenza: GNU General Public License versione 3 o successiva (software libero, SENZA
 ALCUNA GARANZIA): vedi LICENSE.txt e AUTORI_E_LICENZE.txt.
+Novità della 4.88.0:
+- Retevis RT83: palmare DMR e analogico (64 zone da 16 canali) con il
+  protocollo ricavato dal programma del costruttore: 1024 canali analogici e
+  DMR con nomi di 10 caratteri, nomi delle zone e 8 impostazioni generali
+  (squelch, VOX, tempo massimo di trasmissione, risparmio della batteria e
+  suo ritardo, retroilluminazione, blocco dei tasti, lingua). Un canale
+  messo in una zona che non c'è ancora crea le zone che mancano. Contatti,
+  gruppi, chiavi, liste di scansione e password restano quelli della radio.
+- Copia di ponti e canali: verso Retevis RT68D, RT668D, P4 e P64, Kenwood
+  NX-700 / NX-800 e Yaesu FT-7100M i ponti dell'Archivio e i canali presi da
+  un'altra radio venivano sempre scartati («canale non copiato»). Corretto.
+- Galleria: 857 modelli di 64 marche (807 con canali, 718 con impostazioni).
 Novità della 4.87.0:
 - Retevis RT68D / RT668D / P4 / P64: palmari DMR e analogici (16 zone da 16
   canali) con il protocollo ricavato dai programmi del costruttore: 256

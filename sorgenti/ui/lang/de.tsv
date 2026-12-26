@@ -7386,3 +7386,6 @@ b2aae05b	DMR- und Analog-Handfunkgerät, 16 Zonen mit je 16 Kanälen. Programmie
 c43e3a0f	Verzögerung des Akkusparmodus
 83c75366	MateTalk P4
 c0c3a69c	MateTalk P64
+9f344e2c	DMR- und Analog-Handfunkgerät, 64 Zonen mit je 16 Kanälen, 57600 Baud. Programmierkabel anschließen und Funkgerät einschalten. Protokoll aus der Herstellersoftware abgeleitet. Hier werden die Kanäle (Name, Frequenzen, Leistung, Töne, Bandbreite, nur Empfang), die Zonennamen und einige allgemeine Einstellungen geändert; Kontakte, Gruppen, Schlüssel, Suchlauflisten und alles Übrige bleiben die des Funkgeräts. Ein Kanal in einer Zone, die es noch nicht gibt, legt die fehlenden Zonen an. Das Lesen des gesamten Speichers dauert etwa eine Minute. Nicht an einem echten Gerät getestet: zuerst nur lesen.
+c0af0255	dieser Speicher wurde nicht aus einem Funkgerät gelesen: zuerst das Funkgerät lesen, dann ändern und schreiben
+16fa409a	Retevis RT83

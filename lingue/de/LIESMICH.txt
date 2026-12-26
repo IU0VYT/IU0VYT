@@ -1,6 +1,6 @@
 IU0VYT FLASH - KANÄLE, RELAIS UND FIRMWARE VON FUNKGERÄTEN
 ==========================================================
-Version 4.87.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
+Version 4.88.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
 Sprachen.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
@@ -11,6 +11,20 @@ Dies ist die deutsche Übersetzung von LEGGIMI.txt (das italienische Original is
 maßgebliche Text). Die Neuerungen früherer Versionen stehen im italienischen
 CHANGELOG.txt im Hauptordner (CHANGELOG.txt hier enthält den übersetzten Eintrag
 4.13).
+Neu in 4.88.0:
+- Retevis RT83: DMR- und Analog-Handfunkgerät (64 Zonen mit je 16 Kanälen) mit
+  dem aus dem Programm des Herstellers ermittelten Protokoll: 1024 analoge und
+  DMR-Kanäle mit Namen aus 10 Zeichen, Zonennamen und 8 allgemeine
+  Einstellungen (Squelch, VOX, Sendezeitbegrenzung, Akkusparmodus und dessen
+  Verzögerung, Hintergrundbeleuchtung, Tastensperre, Sprache). Ein Kanal in
+  einer Zone, die es noch nicht gibt, legt die fehlenden Zonen an. Kontakte,
+  Gruppen, Schlüssel, Suchlauflisten und Passwörter bleiben die des
+  Funkgeräts.
+- Kopieren von Relais und Kanälen: auf Retevis RT68D, RT668D, P4 und P64,
+  Kenwood NX-700 / NX-800 und Yaesu FT-7100M wurden Relais aus dem Archiv und
+  Kanäle von einem anderen Funkgerät immer verworfen („Kanal nicht kopiert“).
+  Behoben.
+- Galerie: 857 Modelle von 64 Marken (807 mit Kanälen, 718 mit Einstellungen).
 Neu in 4.87.0:
 - Retevis RT68D / RT668D / P4 / P64: DMR- und Analog-Handfunkgeräte (16 Zonen
   mit je 16 Kanälen) mit dem aus den Programmen des Herstellers ermittelten

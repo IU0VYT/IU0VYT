@@ -7,6 +7,22 @@ complet des versions précédentes (1.0 - 4.12) se trouve dans l'original italie
 CHANGELOG.txt, dans le dossier principal du paquet ; les principales nouveautés de
 chaque version sont aussi résumées dans LISEZMOI.txt.
 
+4.88.0 (26/12/2026)
+-------------------
+- Retevis RT83 : portatif DMR et analogique (64 zones de 16 canaux) avec le
+  protocole tiré du programme du constructeur : 1024 canaux analogiques et
+  DMR avec des noms de 10 caractères, noms des zones et 8 réglages généraux
+  (squelch, VOX, durée maximale d'émission, économie de la batterie et son
+  délai, rétroéclairage, verrouillage des touches, langue). Un canal placé
+  dans une zone qui n'existe pas encore crée les zones manquantes. Contacts,
+  groupes, clés, listes de balayage et mots de passe restent ceux de la
+  radio.
+- Copie des relais et des canaux : vers les Retevis RT68D, RT668D, P4 et
+  P64, Kenwood NX-700 / NX-800 et Yaesu FT-7100M, les relais de l'Archive et
+  les canaux pris sur une autre radio étaient toujours écartés (« canal non
+  copié »). Corrigé.
+- Galerie : 857 modèles de 64 marques (807 avec canaux, 718 avec réglages).
+
 4.87.0 (26/12/2026)
 -------------------
 - Retevis RT68D / RT668D / P4 / P64 : portatifs DMR et analogiques (16 zones

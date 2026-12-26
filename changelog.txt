@@ -3,6 +3,20 @@ IU0VYT FLASH - REGISTRO DELLE MODIFICHE
 Copyright (C) 2026 Daniele "IU0VYT" Bonifazi - GNU GPL v3 o successiva
 
 
+4.88.0 (26/12/2026)
+-------------------
+- Retevis RT83: palmare DMR e analogico (64 zone da 16 canali) con il
+  protocollo ricavato dal programma del costruttore: 1024 canali analogici e
+  DMR con nomi di 10 caratteri, nomi delle zone e 8 impostazioni generali
+  (squelch, VOX, tempo massimo di trasmissione, risparmio della batteria e
+  suo ritardo, retroilluminazione, blocco dei tasti, lingua). Un canale
+  messo in una zona che non c'è ancora crea le zone che mancano. Contatti,
+  gruppi, chiavi, liste di scansione e password restano quelli della radio.
+- Copia di ponti e canali: verso Retevis RT68D, RT668D, P4 e P64, Kenwood
+  NX-700 / NX-800 e Yaesu FT-7100M i ponti dell'Archivio e i canali presi da
+  un'altra radio venivano sempre scartati («canale non copiato»). Corretto.
+- Galleria: 857 modelli di 64 marche (807 con canali, 718 con impostazioni).
+
 4.87.0 (26/12/2026)
 -------------------
 - Retevis RT68D / RT668D / P4 / P64: palmari DMR e analogici (16 zone da 16

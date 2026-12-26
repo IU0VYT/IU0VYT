@@ -7,6 +7,21 @@ history of the earlier versions (1.0 - 4.12) is in the Italian original,
 CHANGELOG.txt, in the main folder of the package; the main news of each version is
 also summarized in GUIDE.txt.
 
+4.88.0 (26/12/2026)
+-------------------
+- Retevis RT83: DMR and analog handheld (64 zones of 16 channels) with the
+  protocol taken from the manufacturer's program: 1024 analog and DMR
+  channels with 10-character names, zone names and 8 general settings
+  (squelch, VOX, transmit time-out, battery saver and its delay, backlight,
+  key lock, language). A channel put into a zone that does not exist yet
+  creates the missing zones. Contacts, groups, keys, scan lists and passwords
+  stay as they are on the radio.
+- Copying repeaters and channels: to the Retevis RT68D, RT668D, P4 and P64,
+  Kenwood NX-700 / NX-800 and Yaesu FT-7100M, repeaters from the Archive and
+  channels taken from another radio were always discarded ("channel not
+  copied"). Fixed.
+- Gallery: 857 models of 64 brands (807 with channels, 718 with settings).
+
 4.87.0 (26/12/2026)
 -------------------
 - Retevis RT68D / RT668D / P4 / P64: DMR and analog handhelds (16 zones of 16

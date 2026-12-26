@@ -732,3 +732,7 @@ func (f kwnxFam) Upload(ctx context.Context, m *genModel, port string, img []byt
 	prog(kwnxSize, kwnxSize, "Scrittura completata")
 	return "", nil
 }
+
+// tryUndecided (4.88): le zone sono quelle della radio; la prova di scrittura su una memoria vuota
+// non decide (genTrySet)
+func (kwnxFam) tryUndecided() {}

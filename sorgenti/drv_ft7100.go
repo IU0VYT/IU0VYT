@@ -534,3 +534,7 @@ func (f ft71Fam) Upload(ctx context.Context, m *genModel, port string, img []byt
 	prog(ft71Size, ft71Size, "Scrittura completata")
 	return "", nil
 }
+
+// tryUndecided (4.88): i canali sono quelli che la radio ha già; la prova di scrittura su una memoria vuota
+// non decide (genTrySet)
+func (ft71Fam) tryUndecided() {}

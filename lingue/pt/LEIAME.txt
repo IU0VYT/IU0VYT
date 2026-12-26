@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANAIS, REPETIDORES E FIRMWARE DOS RÁDIOS TRANSCETORES
 =====================================================================
-Versão 4.87.0 - um só ficheiro executável, sem instalação, interface em 13 línguas.
+Versão 4.88.0 - um só ficheiro executável, sem instalação, interface em 13 línguas.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sítio web: https://iu0vyt.github.io/IU0VYT/
 Código-fonte e versões: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,19 @@ QUALQUER GARANTIA): ver LICENSE.txt e AUTORES_E_LICENCAS.txt.
 Esta é a tradução portuguesa de LEGGIMI.txt (o original italiano é o texto de
 referência). As novidades das versões anteriores estão no CHANGELOG.txt italiano da
 pasta principal (CHANGELOG.txt aqui contém a entrada 4.13 traduzida).
+Novidades da 4.88.0:
+- Retevis RT83: portátil DMR e analógico (64 zonas de 16 canais) com o
+  protocolo obtido do programa do fabricante: 1024 canais analógicos e DMR
+  com nomes de 10 caracteres, nomes das zonas e 8 definições gerais
+  (squelch, VOX, tempo máximo de transmissão, poupança de bateria e o seu
+  atraso, retroiluminação, bloqueio das teclas, idioma). Um canal posto numa
+  zona que ainda não existe cria as zonas em falta. Contactos, grupos,
+  chaves, listas de varrimento e palavras-passe ficam os do rádio.
+- Cópia de repetidores e canais: para os Retevis RT68D, RT668D, P4 e P64,
+  Kenwood NX-700 / NX-800 e Yaesu FT-7100M, os repetidores do Arquivo e os
+  canais tirados de outro rádio eram sempre rejeitados («canal não
+  copiado»). Corrigido.
+- Galeria: 857 modelos de 64 marcas (807 com canais, 718 com definições).
 Novidades da 4.87.0:
 - Retevis RT68D / RT668D / P4 / P64: portáteis DMR e analógicos (16 zonas de
   16 canais) com o protocolo obtido dos programas do fabricante: 256 canais

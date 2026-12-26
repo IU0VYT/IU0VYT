@@ -303,6 +303,13 @@ func genTrySet(m *genModel, c *Chan) (err error) {
 			err = nil // la prova non decide: vale il controllo fatto alla scrittura
 		}
 	}()
+	// 4.88: radio dove ciò che si può scrivere dipende da come è fatta la memoria
+	// di QUELLA radio (zone che ci sono, canali che esistono già): una memoria di
+	// lavoro vuota non può decidere e rifiutava ogni canale. Decide la scrittura
+	// vera, posizione per posizione (LockedImg e Set sulla memoria letta).
+	if _, ok := m.Fam.(interface{ tryUndecided() }); ok {
+		return nil
+	}
 	n := *c
 	slot := 0
 	if f, ok := m.Fam.(interface {
@@ -314,7 +321,21 @@ func genTrySet(m *genModel, c *Chan) (err error) {
 	// l'immagine di lavoro (la più piccola ammessa) può non avere il suo posto
 	n.Loc = ""
 	n.Banks = "" // 4.72: come sopra
-	return m.Fam.Set(m, make([]byte, genMinSize(m)), slot, &n)
+	return m.Fam.Set(m, genTryImg(m), slot, &n)
+}
+
+// genTryImg (4.88): memoria di lavoro per la prova di scrittura. Di norma è una
+// memoria a zero della dimensione minima; le famiglie senza una dimensione
+// dichiarata ma con una «scheda nuova» (blankImg: Retevis RT68D, RT668D, P4, P64)
+// usano quella: prima la prova partiva da zero byte e rifiutava ogni canale.
+func genTryImg(m *genModel) []byte {
+	if n := genMinSize(m); n > 0 {
+		return make([]byte, n)
+	}
+	if b, ok := m.Fam.(interface{ blankImg(*genModel) []byte }); ok {
+		return b.blankImg(m)
+	}
+	return nil
 }
 
 // ---------------------------------------------------------------- cavo
