@@ -344,7 +344,8 @@ var catalog = []catItem{
 		Links: []catLink{cps(s3 + "Baofeng_BF-D_Series_CPS.zip")}, Notes: notesSerieD},
 	{ID: "bf-c2", Brand: "Baofeng", Name: "BF-C2 (BF-V2)", Aliases: []string{"BF-V2"}, Type: "pmr", Drivers: []string{"bf-c2"},
 		Links: []catLink{cps(s3 + "BAOFENG_BF-V2_CPS_20231019.zip"), manual(s3 + "BAOFENG_BF_V2_User_Manual_20231019_EN.pdf")}},
-	{ID: "bf-v", Brand: "Baofeng", Name: "BF-V1 / V3 / V4 / V5 / V6A", Aliases: []string{"BF-V1", "BF-V3", "BF-V4", "BF-V5", "BF-V6A"}, Models: []string{"BF-V1", "BF-V3", "BF-V4", "BF-V5", "BF-V6A"}, Type: "pmr"},
+	{ID: "bf-v1", Brand: "Baofeng", Name: "BF-V1", Aliases: []string{"V1"}, Type: "pmr", Drivers: []string{"bf-v1"}},
+	{ID: "bf-v", Brand: "Baofeng", Name: "BF-V3 / V4 / V5 / V6A", Aliases: []string{"BF-V3", "BF-V4", "BF-V5", "BF-V6A"}, Models: []string{"BF-V3", "BF-V4", "BF-V5", "BF-V6A"}, Type: "pmr"},
 	{ID: "bf-88st", Brand: "Baofeng", Name: "BF-88ST / BF-88ST Pro", Aliases: []string{"BF-88ST Pro"}, Models: []string{"BF-88ST", "BF-88ST Pro"}, Type: "pmr", Drivers: []string{"bf-88st"},
 		Links: []catLink{cps(s3 + "Baofeng%20BF-88ST%20Programming%20Software_20200722.zip"), manual(s3 + "Baofeng%20BF-88ST%20User%20Manual_20200723.pdf")}},
 	{ID: "bf-88a", Brand: "Baofeng", Name: "BF-88A / BF-88E", Aliases: []string{"BF-88E"}, Models: []string{"BF-88A", "BF-88E"}, Type: "pmr", Drivers: []string{"bf-888s"},
@@ -625,6 +626,7 @@ func init() {
 	catalog = append(catalog, catalog487...) // 4.87
 	catalog = append(catalog, catalog488...) // 4.88
 	catalog = append(catalog, catalog489...) // 4.89
+	catalog = append(catalog, catalog490...) // 4.90
 	for i := range catalog {
 		c := &catalog[i]
 		if n, ok := fwFamily[c.FW]; ok && c.ID != "uv-25-plus" && c.ID != "uv-5rm" && c.ID != "uv-5rh" && c.Brand != "Radtel" {

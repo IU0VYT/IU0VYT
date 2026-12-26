@@ -1,6 +1,6 @@
 IU0VYT FLASH - KANÄLE, RELAIS UND FIRMWARE VON FUNKGERÄTEN
 ==========================================================
-Version 4.89.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
+Version 4.90.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
 Sprachen.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
@@ -11,6 +11,24 @@ Dies ist die deutsche Übersetzung von LEGGIMI.txt (das italienische Original is
 maßgebliche Text). Die Neuerungen früherer Versionen stehen im italienischen
 CHANGELOG.txt im Hauptordner (CHANGELOG.txt hier enthält den übersetzten Eintrag
 4.13).
+Neu in 4.90.0:
+- Retevis, 11 neue Geräte: RB37, RB637, RB689, RT48H, RT648H, RT46, C5B, C65B,
+  die europäischen Versionen von RT86S (PMR446) und RT86A sowie das Mobilgerät
+  R1: Kanäle und Einstellungen, Protokoll und Speicher aus den
+  Herstellerprogrammen ermittelt.
+- Radtel und Baofeng, 7 neue Geräte: Radtel KDC70 (KD-C1 Plus), RT12, RT-67
+  (H300), A09, N1 / RT519A, RT88; Baofeng BF-V1. Kanäle und Einstellungen,
+  einschließlich Programmierpasswort, wo vorhanden.
+- Retevis RB68 und RB668: jetzt auch mit Einstellungen (Squelch, TOT,
+  Suchlauf, Sprachansage, VOX, vier Funktionen der Seitentasten) und
+  Programmierpasswort.
+- Korrekturen für die Retevis-RT21-Familie: bei RB626, RB89, RT86, RT86S,
+  RT86A, RB28B und RB628B änderte das Löschen oder Verschieben eines Kanals
+  einige Geräteeinstellungen (Squelch, TOT, Sprachansage): Das passiert nicht
+  mehr. RT86A: Suchlauf und Leistung der Kanäle wurden an der falschen Stelle
+  gelesen und geschrieben (CHIRP hat denselben Fehler), jetzt gibt es drei
+  Leistungsstufen. RT86S: VOX-Pegel und -Verzögerung an der richtigen Stelle.
+- Galerie: 873 Modelle von 64 Marken (824 mit Kanälen, 737 mit Einstellungen).
 Neu in 4.89.0:
 - Retevis RT83: 29 neue Einstellungen (37 insgesamt): Funktion der gelben,
   blauen und schwarzen Taste sowie von P1 und P2 bei kurzem und langem Druck,

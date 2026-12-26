@@ -23,6 +23,7 @@ import (
 	"context"
 	"fmt"
 	"math"
+	"strings"
 	"time"
 )
 
@@ -177,9 +178,16 @@ func init() {
 	for _, v := range []struct{ id, model, name string }{
 		{"bf-c2", "BF-C2", "Baofeng BF-C2 / BF-V2"},
 		{"bf-88st", "BF-88ST", "Baofeng BF-88ST"},
+		// 4.90: il programma «BF_V1_FH» è quello che Radtel pubblica per la RT88 (cartella «V1»)
+		{"bf-v1", "BF-V1", "Baofeng BF-V1"},
+		{"rtl-rt88", "RT88", "Radtel RT88"},
 	} {
 		x := mk(v.id, v.model, "H777Radio", v.name, 16, std, pmr, []band{{400000000, 490000000}})
 		x.NoChirp = true
+		if strings.HasPrefix(v.id, "rtl-") {
+			x.Vendor = "Radtel"
+			x.Powers = []genPower{{"Bassa", 0, 2}, {"Alta", 0, 0}}
+		}
 		x.Notes = "Radio senza display: i canali non hanno nome. Ricavato dal programma del costruttore: " +
 			"stessa memoria della BF-888S di CHIRP (nei file .img compare come BF-888)."
 		genRegister(x)

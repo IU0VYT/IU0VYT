@@ -2020,8 +2020,6 @@ faaf126f	{0} UHF 和 VHF 版，16 个无名称信道，10 W。
 ad157d1f	{0} 22 个 FRS 信道。{1}
 79a17cb4	{0} 16 个 PMR446 信道。{1}
 8e6e45c7	{0} 22 个 GMRS 信道。{1}
-f46d596c	{0} 30 个无名称信道，三档功率。
-dfe5383e	{0} 30 个无名称信道；高或中功率（与 CHIRP 相同）。
 0a1ad0a4	{0} 999 个信道，名称 16 个字符，接收 0.15 至 1160 MHz（AM、SSB 和 CW 保持不变），三档功率。
 28f260ec	固件：Radtel 的 .kdhx 文件，使用“JJCC Bootloader Pro”引导程序（与 UV-25 Plus 的“Bootloader Pro”协议相同，自动握手 JJCC 平台）。手动模式：按住侧键 2 和 3 开机。RT-470 有两种主板：1.x 固件仅用于旧主板，2.x 仅用于新主板（版本见菜单 55）：用错文件会使电台锁死。
 5045e305	固件：厂家的 .BIN 文件，使用 TD-H3、TD-H8 和 RT-730 共用的引导程序（与 TIDRADIO“H8_IAP”及 Radtel“RT730 Update tool”程序相同）：关机后按住 PTT 重新开机。引导程序不检查固件型号：必须输入文件所示的型号。如果发送中断，电台会停留在引导程序中，可重新升级。
@@ -2580,7 +2578,6 @@ ea81ce5b	Retevis RT40B
 13fa3be1	Retevis RT86
 24ebf936	Retevis RT86S
 12ebdce0	Retevis RT86A
-a2d371ba	高或中功率（与 CHIRP 相同）。
 abb7629c	连接数据线后开机。无信道名称的电台（CHIRP 的 Retevis RT21 系列驱动）。
 1b8179b6	固定 FRS 信道 1-22：频率和带宽不可修改（与 CHIRP 相同）。
 4c2f7018	固定 PMR446 信道 1-16：频率、带宽和功率不可修改（与 CHIRP 相同）。
@@ -3949,7 +3946,6 @@ aa6bf6c0	电压$1时禁止发射
 552644bf	电池电压过$1时禁止发射（保护电台）。
 c7ca87f2	(carrier )?squelch( level)?
 088999c2	音频开启门限：电平越高，信号必须越强才能听到。设为 0 时音频始终打开（会听到噪声）。
-a6af9d6e	vox( switch)?
 a688830a	开启 VOX 后，电台听到声音就会自动发射，无需按 PTT。如果是电平：OFF = 关闭，数字越小越灵敏。
 430955af	vox (level|gain|sensitivity)
 43a92045	VOX 触发发射的声音电平（通常数字越小越灵敏；如有 OFF 则关闭 VOX）。
@@ -3964,7 +3960,6 @@ e0a0552c	TOT 预警
 69e6d1a6	达到最长发射时间前几秒发出提示音。
 e4ad4324	(busy channel lockout|busy lockout|bcl)
 2b4cccd5	启用后，信道上已有信号时电台不会发射。
-97005e52	(squelch tail eliminate( \(ht to ht\))?|tail clear|ste)
 cf197672	消除对方电台停止发射时听到的短暂噪声（需双方电台有同样的功能）。
 2e4fd7b7	squelch tail eliminate \(repeater\)
 174f61bc	消除中继台的尾音。
@@ -4082,7 +4077,6 @@ ac469c46	firmware message (\d)
 d408b969	开机画面时长
 8bd01c50	开机画面停留的时间。
 e08e7fb5	(beep|key beep|beep tone|beep prompt)
-d47c45db	(voice|voice prompts?|voice alert|enable voice)
 58cd78b2	(language|voice language)
 d7710a6d	菜单和/或语音提示的语言。
 32974205	volume level
@@ -4100,7 +4094,6 @@ cc88021c	报警：$1
 81669ca7	对接收到的紧急信号作出响应。
 109a94d8	振铃
 c30982ef	收到选呼时的振铃时长。
-b1195871	(save mode|battery save( mode)?|battery saver)
 72ac64fc	noise reduction
 497045ca	hang-up time
 fe8de9af	挂断时间
@@ -7334,7 +7327,6 @@ c94c6663	按扫描
 91329094	Retevis RA89G
 7e3272ab	Retevis RA89R
 671d7763	高 45 W
-6d3c7d1e	免执照电台；协议取自厂家程序：信道无名称，暂不含设置。已设置的编程密码不会阻止读取或写入（与 CHIRP 相同）。未在真机上测试：请先只读取。
 048a0ec7	专业 UHF 车载电台：256 个信道，名称 10 个字符，发射和接收亚音相互独立。需要适用于本电台的 Icom 编程线（9600 波特）。电台的各个信道组会合并为一个 256 信道的组，与 CHIRP 的做法相同；信道的其他选项保持原样。中、低功率的瓦数仅供参考。CHIRP 驱动，已用模拟电台测试：请先只读取。
 1841e3a8	Icom IC-F621-2
 2d69246c	GTOGRAM
@@ -7432,3 +7424,69 @@ fdf0d578	低电量提示音
 6b50c816	这只是厂家软件自己做的检查：即使设置了密码，本程序仍可读写电台（与 CHIRP 相同）。六位数字；“655350”是出厂值，对厂家软件来说表示“无密码”。写入电台时修改才会生效。
 c6caeb82	4000 信道的手持 DMR 电台，用自带的 USB 线连接（串口）。存储和协议依据自由软件 qdmr，在该软件中它是差别很小的 AT-D878UV。功率：低 0.2 W、中 1 W、高 2.5 W；“Turbo”（5 W）读作“高”，不改变档位时保持原样。写入信道、区域和扫描列表；设置中只有 ID、名称和开机文字在你修改过时才写入。“识别”会在其他所有电台之后才尝试它。未在真实电台上测试：请先只读取。
 6f5a1887	AnyTone AT-D168UV
+6b835aa6	16 个信道，无名称。协议和内存来自厂家软件：信道、设置和编程密码；该密码不会阻止读取或写入。未在真实电台上测试：请先只读取。
+5eefe2f3	车载台：厂家软件及其出厂内存与 RT9000D 400-490 MHz 逐字节相同。未在真实电台上测试：请先只读取。
+422bb59d	{0} 30 个信道，无名称，三档功率；PMR446 版本（软件“A9295B”，16 个信道）有单独的条目。
+ebd88ee8	{0} 30 个信道，无名称，三档功率；欧洲版（两个区，各 16 个信道）有单独的条目。扫描和功率的位置以厂家软件为准，而不是 CHIRP 查找的位置。
+94a95405	两个区，各 16 个信道：1-16 和 17-32。
+5762fa7e	无信道名称的电台。协议和内存来自厂家软件：信道和设置。请接好数据线后再开机。未在真实电台上测试：请先只读取。
+278af5d5	键盘锁类型
+debb8269	数值越大，发射时您的声音越大。
+5d015cb2	报警键的作用：只在本机响，或同一信道上的其他电台也响。
+326d9220	可以不用数据线把信道从一台电台复制到另一台。
+11cc97b9	切换区
+eccb9835	组呼
+e88d0274	侧键 $1（短按）
+fed000c4	短按侧键 $1 的功能。
+300a89ff	侧键 $1
+58d213ae	侧键 $1 的功能。
+73875290	MateTalk C5B
+5bdeaf14	MateTalk C65B
+a06848a8	Retevis R1
+9ccbd27f	KD-C1 Plus
+ba61f15a	Radtel H300
+4cacbd45	Baofeng BF-V1
+5bb88ad9	Radtel RT88
+5aff9023	Retevis RB37
+f441974f	Retevis RB637
+0252f67a	Retevis RB689
+99cdcda0	Retevis RT86S (PMR446)
+1ab77ced	Retevis RT86A (EU)
+c46e0ad1	Retevis RT48H
+cb41482d	PHOGRHF
+bf25abcd	Retevis RT648H
+bca10d64	Retevis Mate Talk C5B
+72d5cd58	Retevis Mate Talk C65B
+13dc26cd	Retevis RT46
+3b63066f	Radtel KDC70 (KD-C1 Plus)
+cfa1e826	Radtel RT12
+1f216a9d	Radtel RT-67 (H300)
+bfc0e9ad	Radtel A09
+40fd6feb	Radtel N1 / RT519A
+07a12011	Warn
+ad53a6c6	Power Change
+50acd3a3	Channel Lock
+5baa9cdd	Zone Change
+b63e5856	vox( switch| function)?
+42bac083	mic gain
+836dce0c	warn mode
+3f0ac16d	pf(\d) short press
+6f4a0741	pf(\d) long press
+ebc5294e	pf(\d) key (set|function)
+305c51ea	wireless copy
+86ba51c6	power change
+175a0623	channel lock
+e03f891d	zone change
+3b0348de	native warn
+f8fe9e05	remote warn
+3d24a20b	key lock
+84dd6e64	group call
+17af0bfb	尾音消除：方式
+cca6a294	省电方式
+6b3ab338	增强
+af755e7b	(squelch tail eliminate( \(ht to ht\))?|tail clear|ste|qt/dqt tail)
+2bfd848f	qt/dqt tail mode
+2ad21cdd	(voice|voice prompts?|voice annu[mn]ciation|voice alert|enable voice)
+be75dc02	battery save mode
+f082012c	(save mode|battery save|battery saver)
+4c422a5d	vox delay

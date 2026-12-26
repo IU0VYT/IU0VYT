@@ -194,6 +194,8 @@ var t17Settings = map[string]*setTable{
 	// 4.42: gemelle della BF-888S con un programma «AnaCps» proprio (vedi anaSetDefs)
 	"bf-88st":  t17SetTableSize(anaSetDefs(0x3C0), t17Src("«BF-889» (20200722)"), bfdMemsize),
 	"bf-c2":    t17SetTableSize(anaSetDefs(0x3C0), t17Src("«BF_V1_FH» v1.0.8"), bfdMemsize),
+	"bf-v1":    t17SetTableSize(anaSetDefs(0x3C0), t17Src("«BF_V1_FH» v1.0.8"), bfdMemsize), // 4.90
+	"rtl-rt88": t17SetTableSize(anaSetDefs(0x3C0), t17Src("«BF_V1_FH» v1.0.8"), bfdMemsize), // 4.90
 	"bf-gt68":  t17SetTableSize(anaSetDefs(0x3C0), t17Src("«BF_V1_FH» v1.0.8"), bfdMemsize),
 	"rtl-rt13": t17SetTableSize(rt13SetDefs(), t17Src("«RT-13» V1.7"), rt13Size),
 	"rt-rt7":   t17SetTableSize(rt7SetDefs(), t17Src("«RT7 Programming Software»"), 0x03E0), // 4.49

@@ -2020,8 +2020,6 @@ faaf126f	{0} Versões UHF e VHF, 16 canais sem nome, 10 W.
 ad157d1f	{0} 22 canais FRS.{1}
 79a17cb4	{0} 16 canais PMR446.{1}
 8e6e45c7	{0} 22 canais GMRS.{1}
-f46d596c	{0} 30 canais sem nome, três potências.
-dfe5383e	{0} 30 canais sem nome; potência alta ou média (como o CHIRP).
 0a1ad0a4	{0} 999 canais com nomes de 16 caracteres, receção de 0,15 a 1160 MHz (AM, SSB e CW ficam como estão), três potências.
 28f260ec	Firmware: ficheiro .kdhx da Radtel com o carregador «JJCC Bootloader Pro» (mesmo protocolo do «Bootloader Pro» do UV-25 Plus, apresentação automática da plataforma JJCC). Modo manual: rádio ligado mantendo premidas as teclas laterais 2 e 3. O RT-470 tem duas placas: o firmware 1.x é só para a placa antiga, o 2.x só para a nova (versão no menu 55): um ficheiro errado bloqueia o rádio.
 5045e305	Firmware: ficheiro .BIN do fabricante com o carregador comum a TD-H3, TD-H8 e RT-730 (o mesmo dos programas «H8_IAP» da TIDRADIO e «RT730 Update tool» da Radtel): rádio desligado e novamente ligado mantendo premido o PTT. O carregador não verifica o modelo do firmware: é preciso escrever o modelo indicado pelo ficheiro. Se o envio for interrompido o rádio fica no carregador e repete-se a atualização.
@@ -2580,7 +2578,6 @@ ea81ce5b	Retevis RT40B
 13fa3be1	Retevis RT86
 24ebf936	Retevis RT86S
 12ebdce0	Retevis RT86A
-a2d371ba	Potência alta ou média (como o CHIRP).
 abb7629c	Ligue o rádio com o cabo conectado. Rádio sem nomes de canal (controlador do CHIRP da família Retevis RT21).
 1b8179b6	Canais FRS fixos 1-22: frequência e banda não alteráveis (como o CHIRP).
 4c2f7018	Canais PMR446 fixos 1-16: frequência, banda e potência não alteráveis (como o CHIRP).
@@ -3949,7 +3946,6 @@ aa6bf6c0	Bloqueio da transmissão com tensão $1
 552644bf	Impede transmitir quando a tensão da bateria é demasiado $1 (protege o rádio).
 c7ca87f2	(carrier )?squelch( level)?
 088999c2	Limiar de abertura do áudio: quanto mais alto o nível, mais forte tem de ser um sinal para ser ouvido. A 0 o áudio fica sempre aberto (ouve-se o ruído).
-a6af9d6e	vox( switch)?
 a688830a	Com o VOX o rádio transmite sozinho quando ouve a voz, sem premir o PTT. Se for um nível: OFF = desligado, números mais baixos = mais sensível.
 430955af	vox (level|gain|sensitivity)
 43a92045	Nível de voz que inicia a transmissão com o VOX (normalmente números baixos = mais sensível; OFF, se existir, desliga o VOX).
@@ -3964,7 +3960,6 @@ e0a0552c	Pré-aviso do TOT
 69e6d1a6	Bipe de aviso alguns segundos antes de se atingir o tempo máximo de transmissão.
 e4ad4324	(busy channel lockout|busy lockout|bcl)
 2b4cccd5	Se ativo, o rádio não transmite enquanto já houver um sinal no canal.
-97005e52	(squelch tail eliminate( \(ht to ht\))?|tail clear|ste)
 cf197672	Elimina o breve ruído que se ouve quando o outro rádio deixa de transmitir (entre rádios com a mesma função).
 2e4fd7b7	squelch tail eliminate \(repeater\)
 174f61bc	Elimina a cauda de ruído dos repetidores.
@@ -4082,7 +4077,6 @@ ac469c46	firmware message (\d)
 d408b969	Duração do ecrã de arranque
 8bd01c50	Quanto tempo fica o ecrã de arranque.
 e08e7fb5	(beep|key beep|beep tone|beep prompt)
-d47c45db	(voice|voice prompts?|voice alert|enable voice)
 58cd78b2	(language|voice language)
 d7710a6d	Língua dos menus e/ou do guia de voz.
 32974205	volume level
@@ -4100,7 +4094,6 @@ cc88021c	Alarme: $1
 81669ca7	Reage aos sinais de emergência recebidos.
 109a94d8	Toque
 c30982ef	Duração do toque ao receber uma chamada seletiva.
-b1195871	(save mode|battery save( mode)?|battery saver)
 72ac64fc	noise reduction
 497045ca	hang-up time
 fe8de9af	Tempo de desligar
@@ -7334,7 +7327,6 @@ c94c6663	Por varrimento
 91329094	Retevis RA89G
 7e3272ab	Retevis RA89R
 671d7763	Alta 45 W
-6d3c7d1e	Rádio sem licença; protocolo obtido do programa do fabricante: canais sem nomes, por enquanto sem as definições. Uma palavra-passe de programação já presente não impede a leitura nem a escrita (como no CHIRP). Não testado num rádio real: primeiro só a leitura.
 048a0ec7	Rádio móvel profissional UHF: 256 canais com nomes de 10 caracteres, tons de transmissão e de receção independentes. É necessário o cabo de programação Icom adequado a este rádio (9600 baud). Os bancos do rádio são reunidos num só de 256 canais, como faz o CHIRP; as outras opções do canal ficam como estão. Os watts das potências média e baixa são indicativos. Driver do CHIRP, testado com um rádio simulado: primeiro só leitura.
 1841e3a8	Icom IC-F621-2
 2d69246c	GTOGRAM
@@ -7432,3 +7424,69 @@ fdf0d578	Aviso de bateria fraca
 6b50c816	É uma verificação feita apenas pelo programa do fabricante: este programa lê e escreve o rádio mesmo quando ela existe (como o CHIRP). Seis algarismos; «655350» é o valor de fábrica e para o programa do fabricante significa «sem palavra-passe». A alteração chega ao rádio quando o escrever.
 c6caeb82	Portátil DMR com 4000 canais, ligado com o seu cabo USB (porta série). Memória e protocolo do programa livre qdmr, para o qual é um AT-D878UV com poucas diferenças. Potências: baixa 0,2 W, média 1 W, alta 2,5 W; a «turbo» (5 W) lê-se «alta» e fica como está se não mudar de nível. Escrevem-se canais, zonas e listas de varrimento; das definições apenas o ID, o nome e o texto de arranque, se os tiver alterado. «Identificar» experimenta-o depois de todos os outros rádios. Não testado num rádio real: primeiro só a leitura.
 6f5a1887	AnyTone AT-D168UV
+6b835aa6	16 canais sem nome. Protocolo e memória obtidos do programa do fabricante: canais, definições e palavra-passe de programação, que não impede nem a leitura nem a escrita. Não testado num rádio real: primeiro só a leitura.
+5eefe2f3	Rádio móvel: o programa do fabricante e a sua memória de fábrica são os mesmos, byte a byte, da RT9000D 400-490 MHz. Não testado num rádio real: primeiro só a leitura.
+422bb59d	{0} 30 canais sem nome, três potências; a versão PMR446 (programa «A9295B», 16 canais) tem uma ficha própria.
+ebd88ee8	{0} 30 canais sem nome, três potências; a versão europeia (duas zonas de 16 canais) tem uma ficha própria. A varredura e a potência estão onde o programa do fabricante as coloca, não onde o CHIRP as procura.
+94a95405	Duas zonas de 16 canais: 1-16 e 17-32.
+5762fa7e	Rádio sem nomes de canais. Protocolo e memória obtidos do programa do fabricante: canais e definições. Liga o rádio com o cabo ligado. Não testado num rádio real: primeiro só a leitura.
+278af5d5	Tipo de bloqueio das teclas
+debb8269	Quanto maior o valor, mais forte é a tua voz na transmissão.
+5d015cb2	O que faz a tecla de alarme: toca só neste rádio ou também nos outros do mesmo canal.
+326d9220	Permite copiar os canais de um rádio para outro sem cabo.
+11cc97b9	Mudança de zona
+eccb9835	Chamada de grupo
+e88d0274	Tecla lateral $1 (toque curto)
+fed000c4	Função da tecla lateral $1 com um toque curto.
+300a89ff	Tecla lateral $1
+58d213ae	Função da tecla lateral $1.
+73875290	MateTalk C5B
+5bdeaf14	MateTalk C65B
+a06848a8	Retevis R1
+9ccbd27f	KD-C1 Plus
+ba61f15a	Radtel H300
+4cacbd45	Baofeng BF-V1
+5bb88ad9	Radtel RT88
+5aff9023	Retevis RB37
+f441974f	Retevis RB637
+0252f67a	Retevis RB689
+99cdcda0	Retevis RT86S (PMR446)
+1ab77ced	Retevis RT86A (EU)
+c46e0ad1	Retevis RT48H
+cb41482d	PHOGRHF
+bf25abcd	Retevis RT648H
+bca10d64	Retevis Mate Talk C5B
+72d5cd58	Retevis Mate Talk C65B
+13dc26cd	Retevis RT46
+3b63066f	Radtel KDC70 (KD-C1 Plus)
+cfa1e826	Radtel RT12
+1f216a9d	Radtel RT-67 (H300)
+bfc0e9ad	Radtel A09
+40fd6feb	Radtel N1 / RT519A
+07a12011	Warn
+ad53a6c6	Power Change
+50acd3a3	Channel Lock
+5baa9cdd	Zone Change
+b63e5856	vox( switch| function)?
+42bac083	mic gain
+836dce0c	warn mode
+3f0ac16d	pf(\d) short press
+6f4a0741	pf(\d) long press
+ebc5294e	pf(\d) key (set|function)
+305c51ea	wireless copy
+86ba51c6	power change
+175a0623	channel lock
+e03f891d	zone change
+3b0348de	native warn
+f8fe9e05	remote warn
+3d24a20b	key lock
+84dd6e64	group call
+17af0bfb	Eliminação da cauda de ruído: tipo
+cca6a294	Tipo de poupança da bateria
+6b3ab338	Reforçado
+af755e7b	(squelch tail eliminate( \(ht to ht\))?|tail clear|ste|qt/dqt tail)
+2bfd848f	qt/dqt tail mode
+2ad21cdd	(voice|voice prompts?|voice annu[mn]ciation|voice alert|enable voice)
+be75dc02	battery save mode
+f082012c	(save mode|battery save|battery saver)
+4c422a5d	vox delay

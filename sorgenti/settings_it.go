@@ -73,7 +73,7 @@ var itRules = []itRule{
 	itR(`(high|low) voltage inhibit (tx|transmit)`, "Blocco della trasmissione con tensione $1", "Impedisce di trasmettere quando la tensione della batteria è troppo $1 (protegge la radio).", wVolt),
 	// --- squelch, VOX, tempi di trasmissione
 	itR(`(carrier )?squelch( level)?`, "Livello squelch", "Soglia di apertura dell'audio: più alto il livello, più forte deve essere un segnale per essere ascoltato. A 0 l'audio resta sempre aperto (si sente il fruscio).", ""),
-	itR(`vox( switch)?`, "VOX (trasmissione a voce)", "Con il VOX la radio trasmette da sola quando sente la voce, senza premere il PTT. Se è un livello: OFF = spento, numeri più bassi = più sensibile.", wVOX),
+	itR(`vox( switch| function)?`, "VOX (trasmissione a voce)", "Con il VOX la radio trasmette da sola quando sente la voce, senza premere il PTT. Se è un livello: OFF = spento, numeri più bassi = più sensibile.", wVOX),
 	itR(`vox (level|gain|sensitivity)`, "Sensibilità del VOX", "Livello di voce che fa partire la trasmissione con il VOX (di solito numeri bassi = più sensibile; OFF, se c'è, spegne il VOX).", wVOX),
 	itR(`vox delay( time)?( \(old \| new\))?`, "Ritardo del VOX", "Quanto tempo la radio continua a trasmettere dopo che hai smesso di parlare.", ""),
 	itR(`(rx disable vox|inhibit vox on receive)`, "VOX disattivato durante la ricezione", "Il VOX non fa trasmettere mentre la radio sta ricevendo un segnale.", ""),
@@ -81,7 +81,8 @@ var itRules = []itRule{
 	itR(`timeout timer alarm`, "Preavviso del TOT", "Beep di avviso qualche secondo prima che scatti il tempo massimo di trasmissione.", ""),
 	itR(`(busy channel lockout|busy lockout|bcl)`, "Blocco su canale occupato", "Se attivo, la radio non trasmette mentre sul canale c'è già un segnale.", ""),
 	// --- code e ponti
-	itR(`(squelch tail eliminate( \(ht to ht\))?|tail clear|ste)`, "Eliminazione della coda di rumore", "Elimina il breve rumore che si sente quando l'altra radio smette di trasmettere (tra radio con la stessa funzione).", ""),
+	itR(`(squelch tail eliminate( \(ht to ht\))?|tail clear|ste|qt/dqt tail)`, "Eliminazione della coda di rumore", "Elimina il breve rumore che si sente quando l'altra radio smette di trasmettere (tra radio con la stessa funzione).", ""),
+	itR(`qt/dqt tail mode`, "Eliminazione della coda di rumore: tipo", "Elimina il breve rumore che si sente quando l'altra radio smette di trasmettere (tra radio con la stessa funzione).", ""),
 	itR(`squelch tail eliminate \(repeater\)`, "Eliminazione della coda del ponte (RP-STE)", "Elimina la coda di rumore dei ponti ripetitori.", ""),
 	itR(`(ste repeater delay|rpt tail delay|repeater tail delay( \(ms\))?)`, "Ritardo della coda del ponte (RPT-RL)", "Ritardo con cui la radio riconosce ed elimina la coda di un ponte ripetitore.", ""),
 	itR(`(rpt tail clear|repeater tail revert( \(ms\))?)`, "Eliminazione della coda del ponte", "Durata del tono che elimina la coda di rumore dei ponti ripetitori.", ""),
@@ -128,7 +129,7 @@ var itRules = []itRule{
 	itR(`power on tone`, "Suono di accensione", "Suono all'accensione.", ""),
 	itR(`power on time`, "Durata della schermata di accensione", "Per quanto tempo resta la schermata di accensione.", ""),
 	itR(`(beep|key beep|beep tone|beep prompt)`, "Suono dei tasti", "Beep alla pressione dei tasti.", ""),
-	itR(`(voice|voice prompts?|voice alert|enable voice)`, "Guida vocale", "La radio annuncia a voce i menu e i canali.", ""),
+	itR(`(voice|voice prompts?|voice annu[mn]ciation|voice alert|enable voice)`, "Guida vocale", "La radio annuncia a voce i menu e i canali.", ""),
 	itR(`(language|voice language)`, "Lingua", "Lingua dei menu e/o della guida vocale.", ""),
 	itR(`volume level`, "Volume", "Volume.", ""),
 	itR(`am rx`, "Ricezione AM", "Ricezione in AM (banda aeronautica).", ""),
@@ -136,7 +137,8 @@ var itRules = []itRule{
 	itR(`alarm (mode|time|code)`, "Allarme: $1", "Funzionamento del tasto di allarme (solo sulla radio o con trasmissione di un suono o di un codice).", wAlarm),
 	itR(`rx emergency`, "Ricezione delle emergenze", "Reagisce ai segnali di emergenza ricevuti.", ""),
 	itR(`ring`, "Squillo", "Durata dello squillo alla ricezione di una chiamata selettiva.", ""),
-	itR(`(save mode|battery save( mode)?|battery saver)`, "Risparmio della batteria", "La radio spegne il ricevitore per brevi intervalli quando il canale è libero: più risparmio, ma i primi istanti di una chiamata possono andare persi.", ""),
+	itR(`battery save mode`, "Tipo di risparmio della batteria", "La radio spegne il ricevitore per brevi intervalli quando il canale è libero: più risparmio, ma i primi istanti di una chiamata possono andare persi.", ""),
+	itR(`(save mode|battery save|battery saver)`, "Risparmio della batteria", "La radio spegne il ricevitore per brevi intervalli quando il canale è libero: più risparmio, ma i primi istanti di una chiamata possono andare persi.", ""),
 	itR(`noise reduction`, "Riduzione del rumore", "Riduce il rumore di fondo dell'audio ricevuto.", ""),
 	itR(`hang-up time`, "Tempo di riaggancio", "Tempo dopo il quale termina una chiamata selettiva.", ""),
 	// --- tasti e menu
@@ -173,6 +175,13 @@ var itRules = []itRule{
 	itR(`vfo (a|b) (bandwidth|power|shift|tuning step|ptt-id|s-code)`, "VFO $1: $2", "Impostazione del VFO $1 (frequenza libera).", ""),
 	itR(`(bandwidth|power|tx power|shift|offset direction|tuning step|step freq|s-code|signal code|rx ctcss/dcs|tx ctcss/dcs|rx modulation|scramble|rx gain|modulation mode)`, "$1", "Impostazione del canale o della frequenza libera (VFO) indicata dal gruppo.", ""),
 	itR(`voice privacy - subtone encryption`, "Cifratura dei subtoni", "Cifratura semplice dei toni.", ""),
+	// --- 4.90: voci della famiglia Retevis RT21 (RB26, RB89, RT86S, RT86A e gemelle)
+	itR(`mic gain`, "Guadagno del microfono", "Più alto è il valore, più forte è la tua voce in trasmissione.", ""),
+	itR(`warn mode`, "Allarme", "Che cosa fa il tasto dell'allarme: suona solo questa radio, oppure anche le altre sullo stesso canale.", ""),
+	itR(`pf(\d) short press`, "Tasto laterale $1 (pressione breve)", "Funzione del tasto laterale $1 con una pressione breve.", ""),
+	itR(`pf(\d) long press`, "Tasto laterale $1 (pressione lunga)", "Funzione del tasto laterale $1 tenuto premuto.", ""),
+	itR(`pf(\d) key (set|function)`, "Tasto laterale $1", "Funzione del tasto laterale $1.", ""),
+	itR(`wireless copy`, "Copia via radio", "Permette di copiare i canali da una radio all'altra senza cavo.", ""),
 }
 
 // traduzione delle parti del nome inglese riportate nelle regole ($1, $2…)
@@ -289,6 +298,9 @@ var itOpts = map[string]string{
 	"super": "Super", "rx": "Ricezione", "tx": "Trasmissione", "ptt only": "Solo PTT", "sk only": "Solo tasto laterale", "sk + ptt": "Tasto laterale + PTT",
 	"kb side tone": "Tasti", "ani side tone": "Codice ANI", "kb + ani side tone": "Tasti + ANI", "dt-st": "Tasti", "ani-st": "Codice ANI", "dt+ani": "Tasti + ANI",
 	"general": "Generale", "factory": "Fabbrica", "beep": "Beep", "tone1200": "Tono 1200 Hz", "voice": "Voce", "station id": "Identificativo di stazione",
+	// 4.90, tasti e allarme della famiglia Retevis RT21
+	"power change": "Cambio di potenza", "channel lock": "Blocco del canale", "zone change": "Cambio di zona", "warn": "Allarme",
+	"native warn": "Allarme locale", "remote warn": "Allarme a distanza", "lamp": "Torcia", "key lock": "Blocco dei tasti", "group call": "Chiamata di gruppo", "vox delay": "Ritardo del VOX", "enhanced": "Potenziato",
 	"off (if supported by radio)": "OFF (se la radio lo prevede)",
 }
 

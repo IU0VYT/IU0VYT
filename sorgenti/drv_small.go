@@ -1964,6 +1964,11 @@ func init() {
 		sp.anyID, sp.pwStep, sp.echoAuto, sp.softAck = true, true, true, true
 		return t18Opt{spec: sp, power: "rw", reset: 0xFB, reserved: true, vend485: true, extras: append([]string{"bcl"}, sc...)}
 	}
+	nat490 := func(magic string, ack bool) t18Opt {
+		sp := spec(magic, nil, 8, ack, "b", false, 0x03F0, all)
+		sp.anyID, sp.pwStep, sp.echoAuto, sp.softAck = true, true, true, true
+		return t18Opt{spec: sp, power: "rw", reset: 0xFB, reserved: true, vend485: true, extras: append([]string{"bcl"}, sc...)}
+	}
 	list := []v{
 		{"bf-v8a", "Baofeng", "BF-V8A", "BFV8ARadio", "Baofeng BF-V8A", 16, pmr(2, 0.5), uhf,
 			t18Opt{format: t18FormatN(16), spec: spec("PROGRAM", [][]byte{[]byte("P3107\xF7\x00\x00")}, 8, true, "b", false, 0x03F0, all),
@@ -2075,6 +2080,20 @@ func init() {
 		// 4.85: in coda, così in «Identifica» il loro saluto viene dopo quelli già presenti
 		{"rt-rb68", "Retevis", "RB68", "IU0VYT_Retevis_RB68", "Retevis RB68", 16, pw447, uhf, rb68()},
 		{"rt-rb668", "Retevis", "RB668", "IU0VYT_Retevis_RB668", "Retevis RB668", 16, pw447, uhf, rb68()},
+		// 4.90, stessa famiglia di programmi nativi (scheda
+		// ANALISI_Retevis_Radtel_native_2026-12-26.md). RT46: stesso codice della RB68 (byte
+		// per byte, cambiano le finestre). Gli altri li distribuisce Radtel: stesso canale e
+		// stesse posizioni delle impostazioni, letti funzione per funzione; cambiano la sigla
+		// e la conferma 06 dopo ogni blocco letto (RT12 e H300 la mandano, KDC70 e A09 no)
+		{"rt-rt46", "Retevis", "RT46", "IU0VYT_Retevis_RT46", "Retevis RT46", 16, pw447, uhf, nat490("GTOGRAM", true)},
+		{"rtl-kdc70", "Radtel", "KDC70", "IU0VYT_Radtel_KDC70", "Radtel KDC70 (KD-C1 Plus)", 16, pw447, uhf, nat490("9COGRAM", false)},
+		{"rtl-rt12", "Radtel", "RT12", "IU0VYT_Radtel_RT12", "Radtel RT12", 16, pw447, []band{{400000000, 480000000}}, nat490("KAOGRAM", true)},
+		{"rtl-rt67", "Radtel", "RT-67", "IU0VYT_Radtel_RT67", "Radtel RT-67 (H300)", 16, pw447, []band{{400000000, 520000000}, {136000000, 174000000}}, nat490("H300H30", true)},
+		{"rtl-a09", "Radtel", "A09", "IU0VYT_Radtel_A09", "Radtel A09", 16, pw447, uhf, nat490("A09GRAM", false)},
+		// Radtel N1 (anche RT519A): programma .NET della famiglia «Analog1», blocchi da 8 byte.
+		// Lo stesso programma, se la radio non risponde alla prima sigla, ne prova una seconda
+		// per un'altra scheda elettronica con una memoria diversa: quella non è gestita
+		{"rtl-n1", "Radtel", "N1", "IU0VYT_Radtel_N1", "Radtel N1 / RT519A", 16, pw447, []band{{400000000, 520000000}}, vend447("HZ3GRAN")},
 	}
 	for _, x := range list {
 		o := x.o
@@ -2101,9 +2120,8 @@ func init() {
 }
 
 // rb68Note485: nota di RB68 e RB668 (scheda e catalogo)
-const rb68Note485 = "Radio senza licenza; protocollo ricavato dal programma del costruttore: canali senza nomi, per ora senza le impostazioni. " +
-	"Una password di programmazione già presente non ferma la lettura né la scrittura (come in CHIRP). " +
-	"Non provata su una radio vera: prima la sola lettura."
+// (dalla 4.90 anche dei modelli della stessa famiglia: canali e impostazioni)
+const rb68Note485 = rtv447b
 
 // twinNote448: note delle gemelle ricavate dai programmi nativi del costruttore
 func twinNote448(of string) string {

@@ -7,6 +7,26 @@ vollständige Geschichte der früheren Versionen (1.0 - 4.12) steht im italienis
 Original CHANGELOG.txt im Hauptordner des Pakets; die wichtigsten Neuerungen jeder
 Version sind auch in LIESMICH.txt zusammengefasst.
 
+4.90.0 (26.12.2026)
+-------------------
+- Retevis, 11 neue Geräte: RB37, RB637, RB689, RT48H, RT648H, RT46, C5B, C65B,
+  die europäischen Versionen von RT86S (PMR446) und RT86A sowie das Mobilgerät
+  R1: Kanäle und Einstellungen, Protokoll und Speicher aus den
+  Herstellerprogrammen ermittelt.
+- Radtel und Baofeng, 7 neue Geräte: Radtel KDC70 (KD-C1 Plus), RT12, RT-67
+  (H300), A09, N1 / RT519A, RT88; Baofeng BF-V1. Kanäle und Einstellungen,
+  einschließlich Programmierpasswort, wo vorhanden.
+- Retevis RB68 und RB668: jetzt auch mit Einstellungen (Squelch, TOT,
+  Suchlauf, Sprachansage, VOX, vier Funktionen der Seitentasten) und
+  Programmierpasswort.
+- Korrekturen für die Retevis-RT21-Familie: bei RB626, RB89, RT86, RT86S,
+  RT86A, RB28B und RB628B änderte das Löschen oder Verschieben eines Kanals
+  einige Geräteeinstellungen (Squelch, TOT, Sprachansage): Das passiert nicht
+  mehr. RT86A: Suchlauf und Leistung der Kanäle wurden an der falschen Stelle
+  gelesen und geschrieben (CHIRP hat denselben Fehler), jetzt gibt es drei
+  Leistungsstufen. RT86S: VOX-Pegel und -Verzögerung an der richtigen Stelle.
+- Galerie: 873 Modelle von 64 Marken (824 mit Kanälen, 737 mit Einstellungen).
+
 4.89.0 (26.12.2026)
 -------------------
 - Retevis RT83: 29 neue Einstellungen (37 insgesamt): Funktion der gelben,

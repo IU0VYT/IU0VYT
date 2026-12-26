@@ -1,6 +1,6 @@
 IU0VYT FLASH - SALURAN, PENGULANG DAN PERISIAN TEGAR RADIO PEMANCAR-PENERIMA
 ===========================================================================
-Versi 4.89.0 - satu fail boleh laku sahaja, tanpa pemasangan, antara muka dalam 13 bahasa.
+Versi 4.90.0 - satu fail boleh laku sahaja, tanpa pemasangan, antara muka dalam 13 bahasa.
 Pengarang: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Laman web: https://iu0vyt.github.io/IU0VYT/
 Kod sumber dan keluaran: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,24 @@ SEBARANG JAMINAN): lihat LICENSE.txt dan AUTHORS_AND_LICENSES.txt.
 Ini ialah terjemahan bahasa Melayu bagi LEGGIMI.txt (teks asal bahasa Itali ialah teks
 rujukan). Berita versi terdahulu ada dalam CHANGELOG.txt bahasa Itali dalam folder
 utama (CHANGELOG.txt di sini mengandungi entri 4.14 yang diterjemahkan).
+Baharu dalam 4.90.0:
+- Retevis, 11 radio baharu: RB37, RB637, RB689, RT48H, RT648H, RT46, C5B, C65B,
+  versi Eropah RT86S (PMR446) dan RT86A, serta radio kenderaan R1: saluran dan
+  tetapan, dengan protokol dan memori yang diperoleh daripada perisian
+  pengeluar.
+- Radtel dan Baofeng, 7 radio baharu: Radtel KDC70 (KD-C1 Plus), RT12, RT-67
+  (H300), A09, N1 / RT519A, RT88; Baofeng BF-V1. Saluran dan tetapan, termasuk
+  kata laluan pengaturcaraan jika ada.
+- Retevis RB68 dan RB668: kini tetapan juga tersedia (squelch, TOT, imbasan,
+  panduan suara, VOX, empat fungsi kekunci sisi) serta kata laluan
+  pengaturcaraan.
+- Pembetulan untuk keluarga Retevis RT21: pada RB626, RB89, RT86, RT86S, RT86A,
+  RB28B dan RB628B, memadam atau memindahkan saluran mengubah beberapa tetapan
+  radio (squelch, TOT, panduan suara): ini tidak berlaku lagi. RT86A: imbasan
+  dan kuasa saluran dibaca dan ditulis di tempat yang salah (CHIRP mempunyai
+  ralat yang sama), dan kini ada tiga aras kuasa. RT86S: aras dan lengah VOX di
+  tempat yang betul.
+- Galeri: 873 model daripada 64 jenama (824 dengan saluran, 737 dengan tetapan).
 Baharu dalam 4.89.0:
 - Retevis RT83: 29 tetapan baharu (37 semuanya): fungsi kekunci kuning, biru,
   hitam, P1 dan P2 dengan tekan pendek dan tekan lama, tempoh tekan lama, bunyi

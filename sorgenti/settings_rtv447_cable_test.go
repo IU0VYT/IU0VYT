@@ -24,7 +24,11 @@ func TestSettingsRetevisCable447(t *testing.T) {
 			t.Fatalf("%s: nessuna radio simulata", id)
 		}
 		tb := settingsFor(id, got)
-		if tb == nil || len(tb.Settings) != len(defs)+1 { // in coda c'è la password di programmazione
+		n := len(defs)
+		if _, ok := rtvPwDefs[id]; ok {
+			n++
+		}
+		if tb == nil || len(tb.Settings) != n { // in coda c'è la password di programmazione
 			t.Fatalf("%s: tabella assente o incompleta con la memoria letta via cavo (%d byte)", id, len(got))
 		}
 		for i := range tb.Settings {

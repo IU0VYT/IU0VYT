@@ -7,6 +7,26 @@ completa de las versiones anteriores (1.0 - 4.12) está en el original italiano,
 CHANGELOG.txt, en la carpeta principal del paquete; las principales novedades de cada
 versión también se resumen en LEEME.txt.
 
+4.90.0 (26/12/2026)
+-------------------
+- Retevis, 11 radios nuevas: RB37, RB637, RB689, RT48H, RT648H, RT46, C5B,
+  C65B, las versiones europeas de la RT86S (PMR446) y la RT86A, y la móvil
+  R1: canales y ajustes, con protocolo y memoria obtenidos de los programas
+  del fabricante.
+- Radtel y Baofeng, 7 radios nuevas: Radtel KDC70 (KD-C1 Plus), RT12, RT-67
+  (H300), A09, N1 / RT519A, RT88; Baofeng BF-V1. Canales y ajustes, incluida
+  la contraseña de programación cuando existe.
+- Retevis RB68 y RB668: ahora también están los ajustes (squelch, TOT,
+  escaneo, guía de voz, VOX, cuatro funciones de las teclas laterales) y la
+  contraseña de programación.
+- Correcciones para la familia Retevis RT21: en RB626, RB89, RT86, RT86S,
+  RT86A, RB28B y RB628B, borrar o mover un canal cambiaba algunos ajustes de
+  la radio (squelch, TOT, guía de voz): ya no ocurre. RT86A: el escaneo y la
+  potencia de los canales se leían y escribían en el lugar equivocado (CHIRP
+  tiene el mismo error) y ahora hay tres potencias. RT86S: nivel y retardo
+  del VOX en el lugar correcto.
+- Galería: 873 modelos de 64 marcas (824 con canales, 737 con ajustes).
+
 4.89.0 (26/12/2026)
 -------------------
 - Retevis RT83: 29 ajustes nuevos (37 en total): función de las teclas

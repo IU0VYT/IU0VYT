@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANAUX, RELAIS ET FIRMWARE DES RADIOS ÉMETTEURS-RÉCEPTEURS
 =========================================================================
-Version 4.89.0 - un seul fichier exécutable, aucune installation, interface en 13
+Version 4.90.0 - un seul fichier exécutable, aucune installation, interface en 13
 langues.
 Auteur : Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Site web : https://iu0vyt.github.io/IU0VYT/
@@ -10,6 +10,24 @@ AUCUNE GARANTIE) : voir LICENSE.txt et AUTEURS_ET_LICENCES.txt.
 Ceci est la traduction française de LEGGIMI.txt (l'original italien est le texte de
 référence). Les nouveautés des versions précédentes se trouvent dans le CHANGELOG.txt
 italien du dossier principal (CHANGELOG.txt ici contient l'entrée 4.13 traduite).
+Nouveautés de la 4.90.0 :
+- Retevis, 11 nouvelles radios : RB37, RB637, RB689, RT48H, RT648H, RT46,
+  C5B, C65B, les versions européennes de la RT86S (PMR446) et de la RT86A,
+  et la mobile R1 : canaux et réglages, avec protocole et mémoire tirés des
+  logiciels du fabricant.
+- Radtel et Baofeng, 7 nouvelles radios : Radtel KDC70 (KD-C1 Plus), RT12,
+  RT-67 (H300), A09, N1 / RT519A, RT88 ; Baofeng BF-V1. Canaux et réglages,
+  y compris le mot de passe de programmation quand il existe.
+- Retevis RB68 et RB668 : les réglages sont maintenant disponibles (squelch,
+  TOT, balayage, guide vocal, VOX, quatre fonctions des touches latérales),
+  ainsi que le mot de passe de programmation.
+- Corrections pour la famille Retevis RT21 : sur RB626, RB89, RT86, RT86S,
+  RT86A, RB28B et RB628B, supprimer ou déplacer un canal modifiait certains
+  réglages de la radio (squelch, TOT, guide vocal) : ce n'est plus le cas.
+  RT86A : le balayage et la puissance des canaux étaient lus et écrits au
+  mauvais endroit (CHIRP a la même erreur) et il y a maintenant trois
+  puissances. RT86S : niveau et retard du VOX au bon endroit.
+- Galerie : 873 modèles de 64 marques (824 avec canaux, 737 avec réglages).
 Nouveautés de la 4.89.0 :
 - Retevis RT83 : 29 nouveaux réglages (37 en tout) : fonction des touches
   jaune, bleue, noire, P1 et P2 avec appui court et long, durée de l'appui

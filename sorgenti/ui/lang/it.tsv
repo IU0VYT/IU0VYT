@@ -2735,6 +2735,13 @@ ef30e8ae	{0} Famiglia iRadio UV-5118plus.
 ac677ebe	{0} Portatile da 15 W; i file .img devono venire da una lettura della radio (versione del firmware nei metadati).
 2170533a	TH-350 (USA)
 f91ae192	{0} Versione americana con nomi di 8 caratteri.
+6b835aa6	16 canali senza nome. Protocollo e memoria ricavati dal programma del costruttore: canali, impostazioni e password di programmazione, che non ferma né la lettura né la scrittura. Non provata su una radio vera: prima la sola lettura.
+5eefe2f3	Veicolare: il programma del costruttore e la sua memoria di fabbrica sono gli stessi, byte per byte, della RT9000D 400-490 MHz. Non provata su una radio vera: prima la sola lettura.
+73875290	MateTalk C5B
+5bdeaf14	MateTalk C65B
+a06848a8	Retevis R1
+9ccbd27f	KD-C1 Plus
+ba61f15a	Radtel H300
 f4fe3894	30 canali GMRS senza nome. I canali con una frequenza GMRS fissa non si cancellano e non cambiano frequenza (come in CHIRP).
 bc7c87a1	Canali e impostazioni con il driver di CHIRP (classe {0}), verificato con i test automatici: lettura, scrittura e byte scambiati con la radio identici a CHIRP. I file .img si aprono anche con CHIRP.
 d0b9ada6	Canali con il driver di CHIRP (classe {0}), verificato con i test automatici: lettura, scrittura e byte scambiati con la radio identici a CHIRP. I file .img si aprono anche con CHIRP.
@@ -2858,8 +2865,8 @@ faaf126f	{0} Versioni UHF e VHF, 16 canali senza nome, 10 W.
 ad157d1f	{0} 22 canali FRS.{1}
 79a17cb4	{0} 16 canali PMR446.{1}
 8e6e45c7	{0} 22 canali GMRS.{1}
-f46d596c	{0} 30 canali senza nome, tre potenze.
-dfe5383e	{0} 30 canali senza nome; potenza alta o media (come CHIRP).
+422bb59d	{0} 30 canali senza nome, tre potenze; per la versione PMR446 (programma «A9295B», 16 canali) c'è una scheda propria.
+ebd88ee8	{0} 30 canali senza nome, tre potenze; per la versione europea (due zone da 16 canali) c'è una scheda propria. Scansione e potenza sono dove le mette il programma del costruttore, non dove le cerca CHIRP.
 0a1ad0a4	{0} 999 canali con nome di 16 caratteri, ricezione da 0,15 a 1160 MHz (AM, SSB e CW restano come sono), tre potenze.
 28f260ec	Firmware: file .kdhx di Radtel con il caricatore «JJCC Bootloader Pro» (stesso protocollo del «Bootloader Pro» della UV-25 Plus, presentazione automatica della piattaforma JJCC). Modalità manuale: radio accesa tenendo premuti i tasti laterali 2 e 3. La RT-470 ha due schede: il firmware 1.x è solo per la scheda vecchia, il 2.x solo per la nuova (versione nel menu 55): un file sbagliato blocca la radio.
 5045e305	Firmware: file .BIN del costruttore con il caricatore comune a TD-H3, TD-H8 e RT-730 (lo stesso dei programmi «H8_IAP» di TIDRADIO e «RT730 Update tool» di Radtel): radio spenta e riaccesa tenendo premuto il PTT. Il caricatore non controlla il modello del firmware: si deve scrivere il modello indicato dal file. Se l'invio si interrompe la radio resta nel caricatore e si ripete l'aggiornamento.
@@ -3539,6 +3546,8 @@ c27e0466	Radio senza display: i canali non hanno nome.
 a101c841	Radio senza display: i canali non hanno nome. Stessa memoria della BF-1909 di CHIRP (nei file .img compare come BF-1909); driver segnalato a CHIRP da un utente che lo usa in lettura e scrittura sulle sue BF-9700.
 ef8025d3	Baofeng BF-C2 / BF-V2
 7e45ce33	Baofeng BF-88ST
+4cacbd45	Baofeng BF-V1
+5bb88ad9	Radtel RT88
 0869da75	Radio senza display: i canali non hanno nome. Ricavato dal programma del costruttore: stessa memoria della BF-888S di CHIRP (nei file .img compare come BF-888).
 7943ebe3	Baofeng GT-68 (FRS)
 e9bd8709	Radio senza display: i canali non hanno nome. Ricavata dal programma del costruttore «BF_V1_FH» (pacchetto GT-68): stessa memoria e stesso protocollo della BF-888S di CHIRP (nei file .img compare come BF-888).
@@ -4096,11 +4105,22 @@ ea81ce5b	Retevis RT40B
 13fa3be1	Retevis RT86
 24ebf936	Retevis RT86S
 12ebdce0	Retevis RT86A
-a2d371ba	Potenza alta o media (come CHIRP).
+5aff9023	Retevis RB37
+f441974f	Retevis RB637
+0252f67a	Retevis RB689
+99cdcda0	Retevis RT86S (PMR446)
+1ab77ced	Retevis RT86A (EU)
+94a95405	Due zone da 16 canali: 1-16 e 17-32.
+c46e0ad1	Retevis RT48H
+cb41482d	PHOGRHF
+bf25abcd	Retevis RT648H
+bca10d64	Retevis Mate Talk C5B
+72d5cd58	Retevis Mate Talk C65B
 abb7629c	Accendi la radio con il cavo collegato. Radio senza nomi dei canali (driver di CHIRP della famiglia Retevis RT21).
 1b8179b6	Canali 1-22 FRS fissi: frequenza e banda non modificabili (come CHIRP).
 4c2f7018	Canali 1-16 PMR446 fissi: frequenza, banda e potenza non modificabili (come CHIRP).
 3c05b3fd	Canali 1-{0} GMRS fissi: frequenza non modificabile (come CHIRP).
+5762fa7e	Radio senza nomi dei canali. Protocollo e memoria ricavati dal programma del costruttore: canali e impostazioni. Accendi la radio con il cavo collegato. Non provata su una radio vera: prima la sola lettura.
 6c1784ba	il canale {0} della {1} è un canale {2} fisso: non si può cancellare
 fc563091	il canale {0} della {1} è un canale {2} fisso: frequenza {3} MHz non modificabile
 9169d129	il canale {0} della {1} è un canale {2} fisso: sempre a banda stretta
@@ -4313,7 +4333,12 @@ f6419a75	Retevis RB635
 e150b08a	Retevis RT618
 e60ba3e7	Retevis RB68
 773a16c3	Retevis RB668
-6d3c7d1e	Radio senza licenza; protocollo ricavato dal programma del costruttore: canali senza nomi, per ora senza le impostazioni. Una password di programmazione già presente non ferma la lettura né la scrittura (come in CHIRP). Non provata su una radio vera: prima la sola lettura.
+13dc26cd	Retevis RT46
+3b63066f	Radtel KDC70 (KD-C1 Plus)
+cfa1e826	Radtel RT12
+1f216a9d	Radtel RT-67 (H300)
+bfc0e9ad	Radtel A09
+40fd6feb	Radtel N1 / RT519A
 e1204470	Radio senza nomi dei canali. Stesso programma del costruttore della Retevis {0}, che CHIRP conosce: dialogo e memoria sono quelli. Non provata su una radio vera: prima la sola lettura.
 d2bfc173	nella posizione {0} della {1} la frequenza {2} MHz non è ammessa (canali fissi)
 51c1ed42	Baofeng BF-T20
@@ -5638,6 +5663,42 @@ c4f1815c	Per vedere e modificare le impostazioni leggi prima la radio via cavo (
 d63b0d31	impostazioni non disponibili per questa radio
 0a1d1912	{0}: impostazione sconosciuta
 d518fd3d	impostazioni non applicate: {0}
+08975d81	Livello dello squelch
+ab87998f	Tempo massimo di trasmissione (TOT)
+6af4461c	Livello del VOX
+9d6237aa	Ritardo del VOX
+0b30eeb1	Bip dei tasti
+4edaa503	Risparmio della batteria
+86e06e78	Modo di scansione
+e853e79b	Portante (CO)
+e46095f7	A tempo
+69aee291	Guida vocale
+2a66a563	Tono di fine trasmissione (roger beep)
+49ec873a	Monitor finché tieni premuto
+c58ba65d	Torcia
+c7aa184e	Tono 1750 Hz
+67902898	Tasto laterale 1 (pressione breve)
+cb94e8d5	Tasto laterale 2 (pressione breve)
+b0cb1137	Tasto laterale 1 (pressione lunga)
+f31df526	Tasto laterale 2 (pressione lunga)
+9e84c73f	Potenza alta / bassa
+45da89b4	Allarme di emergenza
+56c28520	Allarme a distanza
+e60c8ab9	Monitor
+76ef509c	Cambio di potenza
+31db0d08	Tasto laterale
+f41134b1	Allarme
+080bd455	Allarme locale
+c3d3983c	Blocco del canale
+b26d2b6b	Tasto laterale 1
+b36d2cfe	Tasto laterale 2
+304ff7fb	None
+07a12011	Warn
+ad53a6c6	Power Change
+50acd3a3	Channel Lock
+5baa9cdd	Zone Change
+278af5d5	Tipo di blocco dei tasti
+458196f1	Automatico
 a1ffae22	Radio e identificativo DMR
 0f04dab2	Funzionamento
 0664e2f4	Toni e segnalazioni
@@ -5667,10 +5728,8 @@ dc697424	Blocco automatico dei tasti
 28ee8049	60 minuti
 19cc8f62	120 minuti
 46a6651c	Spegnimento automatico
-4edaa503	Risparmio della batteria
 d710bd69	Squelch della banda A
 d410b8b0	Squelch della banda B
-6af4461c	Livello del VOX
 acc5a606	Guadagno del microfono
 ae8b682e	Audio migliorato
 8415fec3	GPS
@@ -5716,22 +5775,17 @@ aadeb108	Luminosità in uso
 66c6478b	Giorno
 1e15024d	Notte
 fc8883bd	programmi del costruttore «RB39 CPS» e «Retevis Analog CPS» (finestra «System Information»)
-ab87998f	Tempo massimo di trasmissione (TOT)
 5a49217d	Dopo questo tempo di trasmissione continua la radio smette di trasmettere da sola.
 629b3c59	Con il VOX la radio trasmette da sola quando sente la voce, senza premere il PTT.
 9289035a	Sensibilità del VOX
 43a92045	Livello di voce che fa partire la trasmissione con il VOX (di solito numeri bassi = più sensibile; OFF, se c'è, spegne il VOX).
-9d6237aa	Ritardo del VOX
 ed3eb70a	Quanto tempo la radio continua a trasmettere dopo che hai smesso di parlare (evita di tagliare la fine delle frasi).
 78730f88	Compander
 4ea54f89	Comprime la voce in trasmissione e la espande in ricezione per ridurre il rumore di fondo: funziona bene solo se anche le altre radio lo usano.
 3a2d9774	Monitor (squelch aperto)
 3410aeb6	Tiene aperto lo squelch: si sente tutto quello che c'è sul canale, anche il fruscio e i segnali senza il tono giusto.
 8b42d3c6	Spenta
-69aee291	Guida vocale
 6114e898	La radio annuncia a voce i menu e i canali.
-f41134b1	Allarme
-e60c8ab9	Monitor
 efbcdf5c	Tasto laterale (pressione lunga)
 c9363874	Funzione del tasto laterale tenuto premuto.
 a603c107	La radio spegne il ricevitore per brevi intervalli quando il canale è libero: più risparmio, ma i primi istanti di una chiamata possono andare persi.
@@ -5797,9 +5851,7 @@ b91a39a5	Tastiera bloccata all'accensione.
 13d47bc9	Con la tastiera bloccata i tasti non rispondono finché non la sblocchi con la combinazione indicata nel manuale.
 e9b55ed6	Blocco automatico della tastiera
 1e9febef	Blocca la tastiera dopo il tempo indicato senza usarla.
-cb94e8d5	Tasto laterale 2 (pressione breve)
 00526c20	Funzione del tasto laterale 2 premuto brevemente.
-f31df526	Tasto laterale 2 (pressione lunga)
 ac231f2a	Funzione del tasto laterale 2 tenuto premuto.
 ae1a9b6e	Tasto laterale 3 (pressione breve)
 52b51057	Funzione del tasto laterale 3 premuto brevemente.
@@ -5872,7 +5924,6 @@ c4b4b1ab	Coda del ponte (decimi di secondo)
 d9520f24	Roger beep
 4f6c976e	Tono di chiamata
 67485796	Ritardo del VOX (decimi di secondo)
-08975d81	Livello dello squelch
 6e9d9e95	Squelch in banda aerea
 8ac338e1	Guadagno automatico
 6fae2a69	Ricevitore HF: volume
@@ -5885,7 +5936,6 @@ bd5d621e	LSB
 7d049a18	Scansione di tutti i canali
 b85a9c20	Ripresa della scansione
 8e7c8cde	Alla caduta della portante
-e46095f7	A tempo
 fb536dd3	Ferma sul segnale
 9f3b4b5b	PTT-ID
 751c12f4	Tutti e due
@@ -5902,12 +5952,10 @@ ab61022b	Velocità dei pacchetti
 d2bde6e7	Identificativo DTMF della stazione
 2206661e	programma dell'autore del firmware (solo i fatti)
 e414d862	Tasti laterali
-45da89b4	Allarme di emergenza
 42594813	«B3S» (Setup 1125) e «B63S» (Setup 1124)
 54cb6532	Durata della retroilluminazione
 7ed9880d	Il programma del costruttore mostra i valori da 1 a 10 senza unità di misura.
 f095d260	Tempo (TO)
-e853e79b	Portante (CO)
 9ade48a0	Tasto laterale 1, pressione lunga
 41618fef	Tasto laterale 2, pressione lunga
 03cb7a08	Nel programma del costruttore «Guida vocale» e «Suono dei tasti» risultano scambiate fra la lettura e la scrittura: qui si segue la scrittura, come nelle altre radio della stessa famiglia. Se sulla radio l'effetto è scambiato, usa l'altra voce.
@@ -5919,8 +5967,6 @@ d8059263	Prima lingua della radio
 1cb9fd6b	Seconda lingua della radio
 5a846d28	Lingua della guida vocale. Ogni radio ha una coppia di lingue (di solito inglese e cinese): quale sia la prima dipende dalla versione della radio.
 b0e3754d	Filtro che attenua il rumore di fondo dell'audio.
-76ef509c	Cambio di potenza
-31db0d08	Tasto laterale
 96a49cd5	Funzione del tasto laterale.
 cddf33a5	Allarme («Rx Emergency»)
 fb443a2f	Accende o spegne la funzione di allarme: nel programma del costruttore la voce si chiama «Rx Emergency» in inglese e «interruttore dell'allarme» in cinese.
@@ -5951,9 +5997,7 @@ d5ebb706	Solo ricezione
 69c4df05	Solo trasmissione
 db585229	Salvataggio del tono trovato con la scansione
 476f0317	Dove salvare il tono CTCSS/DCS trovato con la scansione dei toni: in ricezione e trasmissione, solo in ricezione o solo in trasmissione.
-67902898	Tasto laterale 1 (pressione breve)
 9af95d79	Funzione del tasto laterale 1 premuto brevemente.
-b0cb1137	Tasto laterale 1 (pressione lunga)
 c87fa46f	Funzione del tasto laterale 1 tenuto premuto.
 783cdf3d	Zona attiva della banda A
 fba51fd7	Zona di canali selezionata sulla banda A.
@@ -5997,7 +6041,6 @@ ec266ec8	Watch
 16579552	Night red
 5fefb2ba	Cyberpunk
 2ecca61d	Colour
-458196f1	Automatico
 45755236	Risparmio automatico sotto il livello della batteria
 8feb0d53	Luce della tastiera
 1cf9f2ed	Con lo schermo
@@ -6130,7 +6173,6 @@ fe8f7e3e	Doppio collegato (DW LINK)
 390406c1	Triplo collegato (TW LINK)
 deaff3e7	Schermata all'accensione
 a7ca2115	Modo VFO
-c58ba65d	Torcia
 83508657	Cambio VFO
 7a31c960	Scambio VFO
 aed0c96b	Squelch +
@@ -6144,7 +6186,6 @@ f3122804	Scrambler
 2f6a861f	Rubrica
 9f3ff85c	Chiamata CQ in CW
 9d56b202	Deviazione in trasmissione (0 normale, 9 massima)
-0b30eeb1	Bip dei tasti
 9e7c5071	AFC (controllo automatico della frequenza)
 a8b566a5	Blocco delle frequenze di trasmissione (F-Lock)
 c2809dfe	A tempo (5 s)
@@ -6224,7 +6265,7 @@ aa6bf6c0	Blocco della trasmissione con tensione $1
 552644bf	Impedisce di trasmettere quando la tensione della batteria è troppo $1 (protegge la radio).
 c7ca87f2	(carrier )?squelch( level)?
 088999c2	Soglia di apertura dell'audio: più alto il livello, più forte deve essere un segnale per essere ascoltato. A 0 l'audio resta sempre aperto (si sente il fruscio).
-a6af9d6e	vox( switch)?
+b63e5856	vox( switch| function)?
 a688830a	Con il VOX la radio trasmette da sola quando sente la voce, senza premere il PTT. Se è un livello: OFF = spento, numeri più bassi = più sensibile.
 430955af	vox (level|gain|sensitivity)
 a508f936	vox delay( time)?( \(old \| new\))?
@@ -6238,8 +6279,10 @@ e0a0552c	Preavviso del TOT
 69e6d1a6	Beep di avviso qualche secondo prima che scatti il tempo massimo di trasmissione.
 e4ad4324	(busy channel lockout|busy lockout|bcl)
 2b4cccd5	Se attivo, la radio non trasmette mentre sul canale c'è già un segnale.
-97005e52	(squelch tail eliminate( \(ht to ht\))?|tail clear|ste)
+af755e7b	(squelch tail eliminate( \(ht to ht\))?|tail clear|ste|qt/dqt tail)
 cf197672	Elimina il breve rumore che si sente quando l'altra radio smette di trasmettere (tra radio con la stessa funzione).
+2bfd848f	qt/dqt tail mode
+17af0bfb	Eliminazione della coda di rumore: tipo
 2e4fd7b7	squelch tail eliminate \(repeater\)
 174f61bc	Elimina la coda di rumore dei ponti ripetitori.
 0e4be9f6	(ste repeater delay|rpt tail delay|repeater tail delay( \(ms\))?)
@@ -6353,7 +6396,7 @@ ac469c46	firmware message (\d)
 d408b969	Durata della schermata di accensione
 8bd01c50	Per quanto tempo resta la schermata di accensione.
 e08e7fb5	(beep|key beep|beep tone|beep prompt)
-d47c45db	(voice|voice prompts?|voice alert|enable voice)
+2ad21cdd	(voice|voice prompts?|voice annu[mn]ciation|voice alert|enable voice)
 58cd78b2	(language|voice language)
 d7710a6d	Lingua dei menu e/o della guida vocale.
 32974205	volume level
@@ -6371,7 +6414,9 @@ cc88021c	Allarme: $1
 81669ca7	Reagisce ai segnali di emergenza ricevuti.
 109a94d8	Squillo
 c30982ef	Durata dello squillo alla ricezione di una chiamata selettiva.
-b1195871	(save mode|battery save( mode)?|battery saver)
+be75dc02	battery save mode
+cca6a294	Tipo di risparmio della batteria
+f082012c	(save mode|battery save|battery saver)
 72ac64fc	noise reduction
 497045ca	hang-up time
 fe8de9af	Tempo di riaggancio
@@ -6454,6 +6499,20 @@ ef57db1a	Impostazione del canale o della frequenza libera (VFO) indicata dal gru
 d864bdf9	voice privacy - subtone encryption
 e4141e1e	Cifratura dei subtoni
 4b8226f0	Cifratura semplice dei toni.
+42bac083	mic gain
+debb8269	Più alto è il valore, più forte è la tua voce in trasmissione.
+836dce0c	warn mode
+5d015cb2	Che cosa fa il tasto dell'allarme: suona solo questa radio, oppure anche le altre sullo stesso canale.
+3f0ac16d	pf(\d) short press
+e88d0274	Tasto laterale $1 (pressione breve)
+fed000c4	Funzione del tasto laterale $1 con una pressione breve.
+6f4a0741	pf(\d) long press
+ebc5294e	pf(\d) key (set|function)
+300a89ff	Tasto laterale $1
+58d213ae	Funzione del tasto laterale $1.
+305c51ea	wireless copy
+84bc0aa8	Copia via radio
+326d9220	Permette di copiare i canali da una radio all'altra senza cavo.
 0bd19b10	modalità
 70ba5c67	speed units
 3a2cb420	unità di velocità
@@ -6562,9 +6621,7 @@ a1fe307a	batt voltage
 dd6e5bb7	Locale
 17a10331	Remoto
 c97a5a45	local alarm
-080bd455	Allarme locale
 5ed506c6	remote alarm
-56c28520	Allarme a distanza
 46cf0feb	on site
 c1d68d1c	send sound
 81d86adc	send code
@@ -6613,12 +6670,23 @@ d741f42a	Generale
 8a54bbe5	Fabbrica
 cbc9be52	Voce
 4a5d704c	station id
+86ba51c6	power change
+175a0623	channel lock
+e03f891d	zone change
+11cc97b9	Cambio di zona
+3b0348de	native warn
+f8fe9e05	remote warn
+3d24a20b	key lock
+56af356e	Blocco dei tasti
+84dd6e64	group call
+eccb9835	Chiamata di gruppo
+4c422a5d	vox delay
+6b3ab338	Potenziato
 aa42795e	off (if supported by radio)
 64c6d33b	OFF (se la radio lo prevede)
 98ede1ba	Livello {0}
 b607240c	Frequenza e nome
 23ecc6e2	Misura di frequenza
-c7aa184e	Tono 1750 Hz
 b2f68710	Allarme di caduta
 09c79afe	Chiamata rapida
 7900ccf4	Cambio zona
@@ -6677,7 +6745,6 @@ a78ddf47	Tono di chiamata (burst)
 d3c80bdf	Frequenza del tono di chiamata inviato con il tasto «1750 Hz», usato per aprire alcuni ponti radio analogici (in Italia di solito 1750 Hz).
 d2325ef9	Annunci vocali della radio (numero del canale, funzioni dei menu).
 72556254	Segnale acustico alla pressione dei tasti.
-2a66a563	Tono di fine trasmissione (roger beep)
 48099fbe	Breve tono inviato quando si rilascia il PTT, per segnalare la fine del proprio passaggio. Su molti ponti radio non è gradito.
 b722f794	Tipo 1
 ba22fc4d	Tipo 2
@@ -6766,7 +6833,6 @@ fb9c01fb	Call 2
 866d8fb0	Send the GPS
 3eb3fcf8	Volume Up
 ad7a5a4d	Volume Down
-304ff7fb	None
 6ff99281	KWX160-{0}
 602b32ed	Keys
 48573d19	Doppio ascolto (Dual Watch)
@@ -6776,12 +6842,10 @@ c37e6b8b	Mostra il tono ricevuto
 945242e3	Icona
 7a9f4017	Percentuale
 06f13811	Indicatore della batteria
-56af356e	Blocco dei tasti
 c556b943	documentazione pubblicata dall'autore del firmware nicFW (nicsure/nicfw2docs)
 2cc30838	Password
 7e35a238	1 ora
 1a741a29	2 ore
-86e06e78	Modo di scansione
 91329094	Retevis RA89G
 7e3272ab	Retevis RA89R
 d0e2b5a6	programma del costruttore {0}
@@ -6921,7 +6985,6 @@ c227c504	Nessuna funzione
 75e7a636	Riattiva una radio
 82f74fff	Controllo di una radio
 24f98b3d	Disattiva una radio
-9e84c73f	Potenza alta / bassa
 1243453e	Emergenza: avvia
 d3dd4e2c	Emergenza: ferma
 1d680711	Chiamata rapida 1
@@ -7096,14 +7159,12 @@ c07d51a5	Con i comandi remoti attivi chi conosce i codici può agire sulla radio
 2700c301	«Radtel RT-871A CPS» (250707)
 35a06be1	rs871Pick: {0}
 cfd00999	rs871Pick: manca {0}
-c3d3983c	Blocco del canale
 292132fd	Annuncio del canale
 08013239	Controllo del codice (Code switch)
 8173efb6	Tipo di codice speciale (Spec mode)
 f189824c	Spec Code 1
 f4898705	Spec Code 2
 01cf6eba	Tasto giù (pressione lunga)
-49ec873a	Monitor finché tieni premuto
 7f905037	Spec Code
 fb9fa33a	Cifratura
 df368834	LCD
@@ -7126,8 +7187,6 @@ be542c64	«T20 FRS» v1.0.1
 760bbadb	«CPS_F8_FRS» v1.0
 3be417d2	«RT7 Programming Software»
 fff42a63	Rapporto fra il tempo in cui il ricevitore resta acceso e quello in cui è spento quando il canale è libero (1:4 = acceso una parte su quattro): più risparmio, ma i primi istanti di una chiamata possono andare persi.
-b26d2b6b	Tasto laterale 1
-b36d2cfe	Tasto laterale 2
 82cf4523	Spia che pulsa in attesa («breathing light»)
 f552ed5e	La spia della radio pulsa lentamente mentre la radio è accesa e in attesa.
 a2b85cca	Abilita o disabilita la radio FM (ascolto delle stazioni di radiodiffusione).
@@ -7194,7 +7253,6 @@ bc3ed66a	Se l'allarme suona soltanto dall'altoparlante della radio oppure viene 
 f6862d4a	Chiamata 1
 f5862bb7	Chiamata 2
 9a160905	Scansione delle frequenze
-84bc0aa8	Copia via radio
 3dbc701b	Preavviso del tempo massimo
 afcc8f6f	TDQ-{0}
 7ed7b2f7	modulo dell'autore di TEMPRA per CHIRP (solo i fatti)

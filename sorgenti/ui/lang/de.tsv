@@ -2020,8 +2020,6 @@ faaf126f	{0} UHF- und VHF-Versionen, 16 Kanäle ohne Namen, 10 W.
 ad157d1f	{0} 22 FRS-Kanäle.{1}
 79a17cb4	{0} 16 PMR446-Kanäle.{1}
 8e6e45c7	{0} 22 GMRS-Kanäle.{1}
-f46d596c	{0} 30 Kanäle ohne Namen, drei Leistungsstufen.
-dfe5383e	{0} 30 Kanäle ohne Namen; hohe oder mittlere Leistung (wie CHIRP).
 0a1ad0a4	{0} 999 Kanäle mit Namen aus 16 Zeichen, Empfang von 0,15 bis 1160 MHz (AM, SSB und CW bleiben, wie sie sind), drei Leistungsstufen.
 28f260ec	Firmware: .kdhx-Datei von Radtel mit dem Lader «JJCC Bootloader Pro» (gleiches Protokoll wie «Bootloader Pro» der UV-25 Plus, automatische Anmeldung der Plattform JJCC). Manueller Modus: Funkgerät mit gedrückten Seitentasten 2 und 3 einschalten. Die RT-470 hat zwei Platinen: Firmware 1.x nur für die alte Platine, 2.x nur für die neue (Version in Menü 55): Eine falsche Datei blockiert das Funkgerät.
 5045e305	Firmware: .BIN-Datei des Herstellers mit dem gemeinsamen Lader von TD-H3, TD-H8 und RT-730 (derselbe wie in den Programmen «H8_IAP» von TIDRADIO und «RT730 Update tool» von Radtel): Funkgerät aus- und mit gedrückter PTT wieder einschalten. Der Lader prüft das Modell der Firmware nicht: Das von der Datei angegebene Modell muss eingetippt werden. Bricht die Übertragung ab, bleibt das Funkgerät im Lader und die Aktualisierung wird wiederholt.
@@ -2580,7 +2578,6 @@ ea81ce5b	Retevis RT40B
 13fa3be1	Retevis RT86
 24ebf936	Retevis RT86S
 12ebdce0	Retevis RT86A
-a2d371ba	Hohe oder mittlere Leistung (wie CHIRP).
 abb7629c	Funkgerät bei angeschlossenem Kabel einschalten. Funkgerät ohne Kanalnamen (CHIRP-Treiber der Familie Retevis RT21).
 1b8179b6	Feste FRS-Kanäle 1-22: Frequenz und Bandbreite nicht änderbar (wie CHIRP).
 4c2f7018	Feste PMR446-Kanäle 1-16: Frequenz, Bandbreite und Leistung nicht änderbar (wie CHIRP).
@@ -3949,7 +3946,6 @@ aa6bf6c0	Sendesperre bei $1 Spannung
 552644bf	Verhindert das Senden, wenn die Akkuspannung zu $1 ist (schützt das Funkgerät).
 c7ca87f2	(carrier )?squelch( level)?
 088999c2	Öffnungsschwelle des Tons: Je höher der Pegel, desto stärker muss ein Signal sein, um gehört zu werden. Bei 0 bleibt der Ton immer offen (man hört das Rauschen).
-a6af9d6e	vox( switch)?
 a688830a	Mit VOX sendet das Funkgerät von selbst, wenn es die Stimme hört, ohne die PTT-Taste zu drücken. Wenn es ein Pegel ist: OFF = aus, niedrigere Zahlen = empfindlicher.
 430955af	vox (level|gain|sensitivity)
 43a92045	Sprachpegel, der mit VOX das Senden auslöst (meist niedrige Zahlen = empfindlicher; OFF, falls vorhanden, schaltet VOX aus).
@@ -3964,7 +3960,6 @@ e0a0552c	TOT-Vorwarnung
 69e6d1a6	Warnton einige Sekunden bevor die maximale Sendezeit erreicht ist.
 e4ad4324	(busy channel lockout|busy lockout|bcl)
 2b4cccd5	Wenn aktiv, sendet das Funkgerät nicht, solange auf dem Kanal schon ein Signal ist.
-97005e52	(squelch tail eliminate( \(ht to ht\))?|tail clear|ste)
 cf197672	Entfernt das kurze Rauschen, wenn das andere Funkgerät aufhört zu senden (zwischen Funkgeräten mit derselben Funktion).
 2e4fd7b7	squelch tail eliminate \(repeater\)
 174f61bc	Entfernt den Rauschnachlauf von Relais.
@@ -4082,7 +4077,6 @@ ac469c46	firmware message (\d)
 d408b969	Dauer des Einschaltbildschirms
 8bd01c50	Wie lange der Einschaltbildschirm bleibt.
 e08e7fb5	(beep|key beep|beep tone|beep prompt)
-d47c45db	(voice|voice prompts?|voice alert|enable voice)
 58cd78b2	(language|voice language)
 d7710a6d	Sprache der Menüs und/oder der Sprachansage.
 32974205	volume level
@@ -4100,7 +4094,6 @@ cc88021c	Alarm: $1
 81669ca7	Reagiert auf empfangene Notrufsignale.
 109a94d8	Klingeln
 c30982ef	Dauer des Klingelns beim Empfang eines Selektivrufs.
-b1195871	(save mode|battery save( mode)?|battery saver)
 72ac64fc	noise reduction
 497045ca	hang-up time
 fe8de9af	Auflegezeit
@@ -7334,7 +7327,6 @@ c94c6663	Nach Scan
 91329094	Retevis RA89G
 7e3272ab	Retevis RA89R
 671d7763	Hoch 45 W
-6d3c7d1e	Lizenzfreies Funkgerät; Protokoll aus dem Programm des Herstellers ermittelt: Kanäle ohne Namen, vorerst ohne die Einstellungen. Ein bereits gesetztes Programmierpasswort verhindert weder das Lesen noch das Schreiben (wie in CHIRP). Nicht an einem echten Gerät getestet: zuerst nur lesen.
 048a0ec7	Professionelles UHF-Mobilfunkgerät: 256 Kanäle mit Namen aus 10 Zeichen, unabhängige Sende- und Empfangstöne. Nötig ist das zu diesem Funkgerät passende Icom-Programmierkabel (9600 Baud). Die Bänke des Funkgeräts werden zu einer einzigen mit 256 Kanälen zusammengelegt, wie es CHIRP macht; die übrigen Kanaloptionen bleiben unverändert. Die Wattangaben der mittleren und niedrigen Leistung sind Richtwerte. CHIRP-Treiber, mit einem simulierten Funkgerät getestet: zuerst nur lesen.
 1841e3a8	Icom IC-F621-2
 2d69246c	GTOGRAM
@@ -7432,3 +7424,69 @@ fdf0d578	Warnton bei schwachem Akku
 6b50c816	Das prüft nur das Programm des Herstellers: Dieses Programm liest und schreibt das Funkgerät auch dann, wenn eines gesetzt ist (wie CHIRP). Sechs Ziffern; «655350» ist der Werkswert und bedeutet für das Programm des Herstellers «kein Passwort». Die Änderung erreicht das Funkgerät, wenn du es schreibst.
 c6caeb82	DMR-Handfunkgerät mit 4000 Kanälen, mit seinem eigenen USB-Kabel angeschlossen (serieller Anschluss). Speicher und Protokoll des freien Programms qdmr, für das es ein AT-D878UV mit wenigen Unterschieden ist. Leistungen: niedrig 0,2 W, mittel 1 W, hoch 2,5 W; «Turbo» (5 W) wird als «hoch» gelesen und bleibt, wie es ist, wenn die Stufe nicht geändert wird. Geschrieben werden Kanäle, Zonen und Suchlauflisten; von den Einstellungen nur ID, Name und Einschalttext, wenn sie geändert wurden. «Identifizieren» probiert es nach allen anderen Funkgeräten. Nicht an einem echten Funkgerät getestet: zuerst nur lesen.
 6f5a1887	AnyTone AT-D168UV
+6b835aa6	16 Kanäle ohne Namen. Protokoll und Speicher aus der Herstellersoftware ermittelt: Kanäle, Einstellungen und Programmierpasswort, das weder Lesen noch Schreiben verhindert. Nicht an einem echten Gerät getestet: zuerst nur lesen.
+5eefe2f3	Mobilgerät: Die Herstellersoftware und ihr Werksspeicher sind Byte für Byte dieselben wie bei der RT9000D 400-490 MHz. Nicht an einem echten Gerät getestet: zuerst nur lesen.
+422bb59d	{0} 30 Kanäle ohne Namen, drei Leistungsstufen; die PMR446-Version (Software „A9295B“, 16 Kanäle) hat einen eigenen Eintrag.
+ebd88ee8	{0} 30 Kanäle ohne Namen, drei Leistungsstufen; die europäische Version (zwei Zonen zu 16 Kanälen) hat einen eigenen Eintrag. Suchlauf und Leistung liegen dort, wo die Herstellersoftware sie ablegt, nicht dort, wo CHIRP sie sucht.
+94a95405	Zwei Zonen zu 16 Kanälen: 1-16 und 17-32.
+5762fa7e	Funkgerät ohne Kanalnamen. Protokoll und Speicher aus der Herstellersoftware ermittelt: Kanäle und Einstellungen. Gerät mit angeschlossenem Kabel einschalten. Nicht an einem echten Gerät getestet: zuerst nur lesen.
+278af5d5	Art der Tastensperre
+debb8269	Je höher der Wert, desto lauter ist deine Stimme beim Senden.
+5d015cb2	Was die Alarmtaste tut: Der Alarm ertönt nur an diesem Gerät oder auch an den anderen auf demselben Kanal.
+326d9220	Erlaubt es, Kanäle ohne Kabel von einem Gerät auf ein anderes zu kopieren.
+11cc97b9	Zonenwechsel
+eccb9835	Gruppenruf
+e88d0274	Seitentaste $1 (kurz drücken)
+fed000c4	Funktion der Seitentaste $1 bei kurzem Druck.
+300a89ff	Seitentaste $1
+58d213ae	Funktion der Seitentaste $1.
+73875290	MateTalk C5B
+5bdeaf14	MateTalk C65B
+a06848a8	Retevis R1
+9ccbd27f	KD-C1 Plus
+ba61f15a	Radtel H300
+4cacbd45	Baofeng BF-V1
+5bb88ad9	Radtel RT88
+5aff9023	Retevis RB37
+f441974f	Retevis RB637
+0252f67a	Retevis RB689
+99cdcda0	Retevis RT86S (PMR446)
+1ab77ced	Retevis RT86A (EU)
+c46e0ad1	Retevis RT48H
+cb41482d	PHOGRHF
+bf25abcd	Retevis RT648H
+bca10d64	Retevis Mate Talk C5B
+72d5cd58	Retevis Mate Talk C65B
+13dc26cd	Retevis RT46
+3b63066f	Radtel KDC70 (KD-C1 Plus)
+cfa1e826	Radtel RT12
+1f216a9d	Radtel RT-67 (H300)
+bfc0e9ad	Radtel A09
+40fd6feb	Radtel N1 / RT519A
+07a12011	Warn
+ad53a6c6	Power Change
+50acd3a3	Channel Lock
+5baa9cdd	Zone Change
+b63e5856	vox( switch| function)?
+42bac083	mic gain
+836dce0c	warn mode
+3f0ac16d	pf(\d) short press
+6f4a0741	pf(\d) long press
+ebc5294e	pf(\d) key (set|function)
+305c51ea	wireless copy
+86ba51c6	power change
+175a0623	channel lock
+e03f891d	zone change
+3b0348de	native warn
+f8fe9e05	remote warn
+3d24a20b	key lock
+84dd6e64	group call
+17af0bfb	Unterdrückung des Rauschens am Ende: Art
+cca6a294	Art der Batterieschonung
+6b3ab338	Verstärkt
+af755e7b	(squelch tail eliminate( \(ht to ht\))?|tail clear|ste|qt/dqt tail)
+2bfd848f	qt/dqt tail mode
+2ad21cdd	(voice|voice prompts?|voice annu[mn]ciation|voice alert|enable voice)
+be75dc02	battery save mode
+f082012c	(save mode|battery save|battery saver)
+4c422a5d	vox delay

@@ -316,8 +316,8 @@ var catalogOther = []catItem{
 	{ID: "rtv-rb28b", Brand: "Retevis", Name: "RB28B", Type: "gmrs", Drivers: []string{"rt-rb28b"}, Links: []catLink{info("Programmi Retevis", rtvDown)}, Notes: chirpNote("RB28BRadio") + " 22 canali FRS." + fixedNote("FRS")},
 	{ID: "rtv-rb628b", Brand: "Retevis", Name: "RB628B", Type: "pmr", Drivers: []string{"rt-rb628b"}, Links: []catLink{info("Programmi Retevis", rtvDown)}, Notes: chirpNote("RB628BRadio") + " 16 canali PMR446." + fixedNote("PMR446")},
 	{ID: "rtv-rt86", Brand: "Retevis", Name: "RT86", Type: "pmr", Drivers: []string{"rt-rt86"}, Links: []catLink{info("Programmi Retevis", rtvDown)}, Notes: chirpNote("RT86Radio") + " 16 canali UHF senza nome."},
-	{ID: "rtv-rt86s", Brand: "Retevis", Name: "RT86S", Type: "pmr", Drivers: []string{"rt-rt86s"}, Links: []catLink{info("Programmi Retevis", rtvDown)}, Notes: chirpNote("RT86SRadio") + " 30 canali senza nome, tre potenze."},
-	{ID: "rtv-rt86a", Brand: "Retevis", Name: "RT86A", Type: "pmr", Drivers: []string{"rt-rt86a"}, Links: []catLink{info("Programmi Retevis", rtvDown)}, Notes: chirpNote("RT86ARadio") + " 30 canali senza nome; potenza alta o media (come CHIRP)."},
+	{ID: "rtv-rt86s", Brand: "Retevis", Name: "RT86S", Type: "pmr", Drivers: []string{"rt-rt86s", "rt-rt86s-eu"}, Links: []catLink{info("Programmi Retevis", rtvDown)}, Notes: chirpNote("RT86SRadio") + " 30 canali senza nome, tre potenze; per la versione PMR446 (programma «A9295B», 16 canali) c'è una scheda propria."},
+	{ID: "rtv-rt86a", Brand: "Retevis", Name: "RT86A", Type: "pmr", Drivers: []string{"rt-rt86a", "rt-rt86a-eu"}, Links: []catLink{info("Programmi Retevis", rtvDown)}, Notes: chirpNote("RT86ARadio") + " 30 canali senza nome, tre potenze; per la versione europea (due zone da 16 canali) c'è una scheda propria. Scansione e potenza sono dove le mette il programma del costruttore, non dove le cerca CHIRP."},
 
 	// ------------------------------------------------ 4.2: Quansheng TK11 (tk11.py)
 	{ID: "qs-tk11", Brand: "Quansheng", Name: "TK11", Type: "analog", Drivers: []string{"qs-tk11"}, Links: []catLink{info("Download center Quansheng", qsDown)},

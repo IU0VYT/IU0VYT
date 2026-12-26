@@ -23,7 +23,8 @@ import (
 func TestSettingsRetevis447(t *testing.T) {
 	ids := []string{"rt-b3b", "rt-b63b", "rt-rt22p", "rt-rt622p", "rt-rb666", "rt-rb666p", "rt-rb45", "rt-rb645", "rt-rb47",
 		"rt-b3h", "rt-b63h", "rt-rb647", "rt-rt68h", "rt-rt668h", "rt-nr10", "rt-nr610", "rt-rb66s", "rt-rb666s", "rt-rb65",
-		"rt-rb66", "rt-rb66p", "rt-rt68b", "rt-rt668b", "rt-rb669"}
+		"rt-rb66", "rt-rb66p", "rt-rt68b", "rt-rt668b", "rt-rb669",
+		"rt-rb68", "rt-rb668", "rt-rt46", "rtl-kdc70", "rtl-rt12", "rtl-rt67", "rtl-a09", "rtl-n1", "rt-c5b", "rt-c65b"} // 4.90
 	if len(rtvSetDefs) != len(ids) {
 		t.Fatalf("%d tabelle, attese %d", len(rtvSetDefs), len(ids))
 	}
@@ -47,7 +48,8 @@ func TestSettingsRetevis447(t *testing.T) {
 		tb := settingsFor(id, base)
 		// le voci della tabella generata e, sempre per ultima, la password di programmazione
 		// (prove sue in settings_rtvpw447_test.go)
-		if tb == nil || len(tb.Settings) != len(rtvSetDefs[id])+1 || len(rtvSetDefs[id]) < 5 || tb.Settings[len(tb.Settings)-1].Key != "progpw" {
+		_, hasPw := rtvPwDefs[id] // C5B e C65B (4.90) non l'hanno
+		if tb == nil || len(tb.Settings) != len(rtvSetDefs[id])+map[bool]int{true: 1}[hasPw] || len(rtvSetDefs[id]) < 5 || hasPw && tb.Settings[len(tb.Settings)-1].Key != "progpw" {
 			t.Fatalf("%s: tabella assente o corta", id)
 		}
 		pw := rtvPwDefs[id]
@@ -59,6 +61,8 @@ func TestSettingsRetevis447(t *testing.T) {
 		case *t18Opt:
 			ranges = o.spec.ranges
 		case *rb65Opt:
+			ranges = o.spec.ranges
+		case *rt21Opt:
 			ranges = o.spec.ranges
 		}
 		used := map[int]byte{} // bit già occupati da un'altra voce
@@ -121,7 +125,7 @@ func TestSettingsRetevis447(t *testing.T) {
 			}
 		}
 	}
-	if total != 241 {
+	if total != 336 { // 241 fino alla 4.89, 95 nella 4.90
 		t.Fatalf("%d voci in tutto: se sono cambiate va aggiornata anche la scheda", total)
 	}
 	// posizioni e valori scritti a mano dalla scheda

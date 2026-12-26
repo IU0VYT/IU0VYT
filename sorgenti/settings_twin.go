@@ -61,9 +61,15 @@ type twinSet struct {
 	// 4.43: gemelle con una classe propria (RClass diversa) ma con il blocco delle
 	// impostazioni allo stesso indirizzo di una classe di CHIRP
 	anyClass bool
-	within   [2]int              // se non zero: solo le voci con tutti i byte in [inizio, fine)
-	size     int                 // se non zero: lunghezza minima dell'immagine (al posto di quella di CHIRP)
-	repl     map[string]twinRepl // scelte del programma del costruttore al posto di quelle di CHIRP
+	within   [2]int   // se non zero: solo le voci con tutti i byte in [inizio, fine)
+	size     int      // se non zero: lunghezza minima dell'immagine (al posto di quella di CHIRP)
+	extra    []rtvSet // 4.90: voci che la classe di CHIRP non ha, ricavate dal programma
+	// 4.90: voce di CHIRP → posizione giusta (il programma del costruttore e la memoria
+	// di una radio vera dicono che quella di CHIRP è sbagliata). Vale anche per un modello
+	// che CHIRP ha, purché own sia vero
+	at   map[string]int
+	own  bool
+	repl map[string]twinRepl // scelte del programma del costruttore al posto di quelle di CHIRP
 }
 
 // twinRepl: le scelte di una voce come le ha il programma del costruttore (valori
@@ -198,6 +204,15 @@ func twinTable(tw twinSet) *setTable {
 				continue
 			}
 		}
+		if at, ok := tw.at[d.Key]; ok {
+			_, masks, err := d.Enc.fields()
+			if err != nil || len(masks) != 1 {
+				panic("settings_twin: " + d.Key)
+			}
+			e := *d.Enc
+			e.Fields = [][2]interface{}{{float64(at), hex.EncodeToString([]byte(masks[0]))}}
+			d.Enc = &e
+		}
 		if r, ok := tw.repl[d.Key]; ok {
 			offs, _, err := d.Enc.fields()
 			if err != nil || len(offs) != 1 || d.Type != "list" {
@@ -222,6 +237,9 @@ func twinTable(tw twinSet) *setTable {
 		}
 		t.Settings = append(t.Settings, d)
 	}
+	if len(tw.extra) > 0 {
+		t.Settings = append(t.Settings, rtvBuildTable(tw.class, t.Size, "", tw.extra).Settings...)
+	}
 	return t
 }
 
@@ -238,7 +256,7 @@ func twinTablesMap() map[string]*setTable {
 		byDef := map[string]*setTable{}
 		for id, tw := range twinSettings {
 			m := genByID[id]
-			if m == nil || !m.NoChirp || (m.RClass != tw.class && !tw.anyClass) {
+			if m == nil || !m.NoChirp && !tw.own || (m.RClass != tw.class && !tw.anyClass) {
 				continue // la gemella deve dichiarare la stessa classe di CHIRP
 			}
 			k := id

@@ -163,6 +163,26 @@ u8 skipflags[4];
      unused_2:3;
   u8 reserved[3];`) + " memory[30];\n"
 		},
+		// 4.90: RT86A e le radio con la stessa memoria (due zone da 16 canali): scansione a
+		// 0x0200 e potenza a 0x0290, non a 0x01F0 e 0x0330 come nella RT86S
+		"rt86a": func(n int) string {
+			return "#seekto 0x0000;\n" + rec(`  u8 audio:2,
+     highpower:1,
+     wide:1,
+     bcl:1,
+     scramble_type:3;
+  u8 reserved[3];`) + fmt.Sprintf(" memory[%d];\n#seekto 0x0200;\nu8 skipflags[4];\n#seekto 0x0290;\nstruct {\n  u8 txpower;\n} levels[%d];\n", n, n)
+		},
+		// 4.90: Mate Talk C5B e C65B: scansione a 0x02C0, potenza nel record
+		"c5b": func(n int) string {
+			return "#seekto 0x0000;\n" + rec(`  u8 opt_80:1,
+     opt_40:1,
+     highpower:1,
+     wide:1,
+     bcl:1,
+     opt_low:3;
+  u8 reserved[3];`) + fmt.Sprintf(" memory[%d];\n#seekto 0x02C0;\nu8 skipflags[4];\n#seekto 0x035F;\nu8 last;\n", n)
+		},
 		"rt86": func(n int) string {
 			s := "#seekto 0x0000;\n" + rec(`  u8 audio:2,
      highpower:1,
@@ -211,6 +231,13 @@ func init() {
 			memsize: memsize, ranges: [][2]int{{0, end}}, tries: 1, to: time.Second, quiet: true}
 	}
 	f2 := []string{"P32073\x02\xFF"}
+	// 4.90, modelli dai programmi del costruttore: dell'identificativo quei programmi
+	// controllano solo l'inizio («P3») e l'ultimo byte; le potenze non hanno i watt
+	p3x := []string{"P3"}
+	pwn := []genPower{{"Alta", 0, 0}, {"Bassa", 0, 2}}
+	pw3 := []genPower{{"Alta", 0, 0}, {"Media", 0, 1}, {"Bassa", 0, 2}}
+	// RT86S EU: la memoria della RT86S con i soli primi 16 canali
+	rt86s16 := func(f string) string { return strings.Replace(f, "memory[30]", "memory[16]", 1) }
 	list := []v{
 		{"rt-rt21", "Retevis", "RT21", "RT21Radio", "Retevis RT21", 16, fm["rt21"](16), sp("PRMZUNE", []string{"P3207s\xF8\xFF"}, 0x10, true, 0x400, 0x400),
 			p2(2.5, 1), uhf, base, true, false, "", "", ""},
@@ -248,10 +275,32 @@ func init() {
 			p2(2, 0.5), uhf, extra, true, true, "", "", ""},
 		{"rt-rt86s", "Retevis", "RT86S", "RT86SRadio", "Retevis RT86S", 30, fm["rt86"](30), sp("PHOGR\xA7\xB8", []string{"P32073\x00\xFF", "P32073\x03\xFF"}, 0x20, false, 0x360, 0x350),
 			p3(2, 1, 0.5), []band{{400000000, 520000000}}, extra, true, true, "", "rt86s", ""},
-		// RT86A: in CHIRP la potenza usa il solo bit «alta» (le scelte di
-		// retevis_rt21.py controllano il nome «RT86S»): alta o media
-		{"rt-rt86a", "Retevis", "RT86A", "RT86ARadio", "Retevis RT86A", 30, fm["rt86"](30), sp("PHOGR6\x83", f2, 0x20, false, 0x360, 0x350),
-			p3(2, 1, 0.5)[:2], []band{{400000000, 520000000}}, extra, true, true, "", "", " Potenza alta o media (come CHIRP)."},
+		// RT86A: corretta nella 4.90. CHIRP (e questo programma fino alla 4.89) usa la mappa
+		// della RT86S; nel programma del costruttore (versione US, 8/10/2024) la scansione è a
+		// 0x0200 e la potenza a 0x0290, e l'immagine di prova di CHIRP, letta da una radio
+		// vera, lo conferma (FF FF FF 3F a 0x0200, zeri a 0x01F0)
+		{"rt-rt86a", "Retevis", "RT86A", "RT86ARadio", "Retevis RT86A", 30, fm["rt86a"](30), sp("PHOGR6\x83", f2, 0x20, false, 0x360, 0x350),
+			p3(2, 1, 0.5), []band{{400000000, 520000000}}, extra, true, true, "", "rt86s", ""},
+		// 4.90: dai programmi del costruttore (famiglia «PHOGR»); scheda in
+		// ANALISI_Retevis_PHOGR_2026-12-26.md
+		{"rt-rb37", "Retevis", "RB37", "IU0VYT_Retevis_RB37", "Retevis RB37", 30, fm["rb26"](30) + "#seekto 0x01F0;\nu8 skipflags[4];\n#seekto 0x031F;\nu8 last;\n", sp("PHOGR\x010", p3x, 0x20, false, 0x320, 0x320),
+			pwn, uhf, extra, true, true, "", "", ""},
+		{"rt-rb637", "Retevis", "RB637", "IU0VYT_Retevis_RB637", "Retevis RB637", 30, fm["rb26"](30) + "#seekto 0x01F0;\nu8 skipflags[4];\n#seekto 0x031F;\nu8 last;\n", sp("PHOGR\x010", p3x, 0x20, false, 0x320, 0x320),
+			pwn, uhf, extra, true, true, "", "", ""},
+		{"rt-rb689", "Retevis", "RB689", "IU0VYT_Retevis_RB689", "Retevis RB689", 30, fm["rb26"](30) + "#seekto 0x01F0;\nu8 skipflags[4];\n#seekto 0x033F;\nu8 last;\n", sp("PHOGR\x010", p3x, 0x20, false, 0x340, 0x340),
+			pwn, uhf, base, true, true, "", "", ""},
+		{"rt-rt86s-eu", "Retevis", "RT86S EU", "IU0VYT_Retevis_RT86S_EU", "Retevis RT86S (PMR446)", 16, rt86s16(fm["rt86"](30)), sp("PHOGR\xB8\xA7", p3x, 0x20, false, 0x360, 0x350),
+			pw3, uhf, extra, true, true, "", "rt86s", ""},
+		{"rt-rt86a-eu", "Retevis", "RT86A EU", "IU0VYT_Retevis_RT86A_EU", "Retevis RT86A (EU)", 32, fm["rt86a"](32), sp("PHOGR\x68\x62", p3x, 0x20, false, 0x360, 0x350),
+			pw3, uhf, extra, true, true, "", "rt86s", " Due zone da 16 canali: 1-16 e 17-32."},
+		{"rt-rt48h", "Retevis", "RT48H", "IU0VYT_Retevis_RT48H", "Retevis RT48H", 22, fm["rt86a"](22), sp("PHOGR"+"\x48\x46", p3x, 0x20, false, 0x360, 0x350),
+			pwn, uhf, extra, true, true, "", "rt48h", ""},
+		{"rt-rt648h", "Retevis", "RT648H", "IU0VYT_Retevis_RT648H", "Retevis RT648H", 16, fm["rt86a"](16), sp("PHOGR\x64\x68", p3x, 0x20, false, 0x360, 0x350),
+			pwn, uhf, extra, true, true, "", "rt48h", ""},
+		{"rt-c5b", "Retevis", "C5B", "IU0VYT_Retevis_C5B", "Retevis Mate Talk C5B", 30, fm["c5b"](30), sp("PHOGR\xC5\x5B", p3x, 0x20, false, 0x360, 0x360),
+			pwn, uhf, extra, true, true, "", "", ""},
+		{"rt-c65b", "Retevis", "C65B", "IU0VYT_Retevis_C65B", "Retevis Mate Talk C65B", 32, fm["c5b"](32), sp("PHOGR\x5B\xC5", p3x, 0x20, false, 0x360, 0x360),
+			pwn, uhf, extra, true, true, "", "", ""},
 	}
 	for _, x := range list {
 		if x.id == "rt-rt40b" {
@@ -266,7 +315,11 @@ func init() {
 		case "gmrs":
 			note += fmt.Sprintf(" Canali 1-%d GMRS fissi: frequenza non modificabile (come CHIRP).", min(x.slots, 30))
 		}
-		genRegister(&genModel{ID: x.id, Vendor: x.vendor, Model: x.model, RClass: x.rclass, Name: x.name, Slots: x.slots, First: 1,
+		vendor490 := strings.HasPrefix(x.rclass, "IU0VYT_")
+		if vendor490 {
+			note = rt21Note490
+		}
+		genRegister(&genModel{ID: x.id, Vendor: x.vendor, NoChirp: vendor490, Model: x.model, RClass: x.rclass, Name: x.name, Slots: x.slots, First: 1,
 			Powers: x.pw, Bands: x.bands, Narrow: true, HasScan: x.skip, DCS: x.dcs, Baud: 9600, Fam: rt21Fam{},
 			Opt:   &rt21Opt{model: x.model, format: x.format, spec: x.spec, skip: x.skip, reserved: x.reserved, lock: x.lock, power: x.power},
 			Notes: note + x.note})
@@ -293,8 +346,26 @@ func (f rt21Fam) rec(m *genModel, i int) *bwEl {
 	return b.F("memory").I(i)
 }
 
+// keepOpt: il byte delle opzioni del canale (0x0C) si conserva, con tutti i suoi bit
+func (f rt21Fam) keepOpt(m *genModel) bool {
+	o := rt21o(m)
+	return o.power == "rt86s" || o.power == "rt48h" || m.NoChirp && o.reserved
+}
+
 func (f rt21Fam) skipOff(m *genModel, i int) (int, byte) {
 	return f.mem(m).F("skipflags").Off + i/8, byte(1) << (i % 8)
+}
+
+// hops: la radio ha davvero i byte del salto di frequenza (a 0x100). Il formato di CHIRP
+// li elenca anche per le radio con più di 16 canali, dove a 0x100 c'è il canale 17: lì non
+// si toccano (fino alla 4.89 spostare un canale fra 1 e 16 li riscriveva)
+func (f rt21Fam) hops(m *genModel, i int) bool {
+	b := f.mem(m)
+	if !b.Has("freqhops") || i >= b.F("freqhops").Len() {
+		return false
+	}
+	end := b.F("memory").I(m.Slots - 1)
+	return b.F("freqhops").Off >= end.Off+16
 }
 
 // record del canale, poi (se esistono) il bit di scansione e il salto di frequenza
@@ -305,7 +376,7 @@ func (f rt21Fam) Rec(m *genModel, img []byte, i int) []byte {
 		off, b := f.skipOff(m, i)
 		out = append(out, img[off]&b)
 	}
-	if f.mem(m).Has("freqhops") && i < f.mem(m).F("freqhops").Len() {
+	if f.hops(m, i) {
 		out = append(out, f.mem(m).F("freqhops").I(i).Raw(img)...)
 	}
 	return out
@@ -313,7 +384,13 @@ func (f rt21Fam) Rec(m *genModel, img []byte, i int) []byte {
 
 func (f rt21Fam) PutRec(m *genModel, img []byte, i int, raw []byte) {
 	o := rt21o(m)
-	f.rec(m, i).SetRaw(img, raw[:16])
+	r := f.rec(m, i)
+	if o.reserved {
+		// 4.90: gli ultimi tre byte del record sono impostazioni della radio (squelch, tempo
+		// massimo, tasti…), non del canale: restano dove sono
+		raw = append(append(append([]byte{}, raw[:13]...), r.Raw(img)[13:16]...), raw[16:]...)
+	}
+	r.SetRaw(img, raw[:16])
 	k := 16
 	if o.skip {
 		off, b := f.skipOff(m, i)
@@ -324,7 +401,7 @@ func (f rt21Fam) PutRec(m *genModel, img []byte, i int, raw []byte) {
 		}
 		k++
 	}
-	if f.mem(m).Has("freqhops") && i < f.mem(m).F("freqhops").Len() && k < len(raw) {
+	if k < len(raw) && f.hops(m, i) {
 		f.mem(m).F("freqhops").I(i).SetRaw(img, raw[k:k+1])
 	}
 }
@@ -378,6 +455,10 @@ func rt21ToneEnc(t genTone) (int64, error) {
 	}
 	return 0xFFFF, nil
 }
+
+// rt21Note490: nota dei modelli ricavati dai programmi del costruttore (4.90)
+const rt21Note490 = "Radio senza nomi dei canali. Protocollo e memoria ricavati dal programma del costruttore: canali e impostazioni. " +
+	"Accendi la radio con il cavo collegato. Non provata su una radio vera: prima la sola lettura."
 
 // rt21Fixed: canale fisso (CHIRP: immutable) e campi bloccati
 func rt21Fixed(o *rt21Opt, n int) (fixed, dup, mode, power bool) {
@@ -472,6 +553,11 @@ func (f rt21Fam) Get(m *genModel, img []byte, i int) *Chan {
 		pidx = map[int64]int{1: 0, 0: 1, 2: 2}[r.F("txpower").Int(img)]
 	case "rt86s":
 		pidx = map[int64]int{2: 0, 1: 1, 0: 2}[f.mem(m).F("levels").I(i).F("txpower").Int(img)]
+	case "rt48h": // due livelli: 2 alta, ogni altro valore bassa
+		pidx = 1
+		if f.mem(m).F("levels").I(i).F("txpower").Int(img) == 2 {
+			pidx = 0
+		}
 	default:
 		pidx = 1 - int(r.F("highpower").Int(img))
 	}
@@ -549,14 +635,16 @@ func (f rt21Fam) Set(m *genModel, img []byte, i int, c *Chan) error {
 	rsvd := append([]byte{}, raw[13:16]...)
 	byteC := raw[12]
 	if c == nil {
-		switch o.model {
-		case "RB23", "RB26", "RB626", "RT40B", "RT76", "RT86", "AR-63":
-			r.SetRaw(img, append(bytes.Repeat([]byte{0xFF}, 13), rsvd...))
-		case "RT19", "RT619":
-			r.SetRaw(img, append(bytes.Repeat([]byte{0xFF}, 13), rsvd...))
-			f.mem(m).F("freqhops").I(i).SetRaw(img, []byte{0})
-		default:
+		if !o.reserved {
 			r.Fill(img, 0xFF)
+			return nil
+		}
+		// 4.90: gli ultimi tre byte sono impostazioni della radio e restano sempre. CHIRP
+		// (e questo programma fino alla 4.89) in RB89, RT86S, RT86A, RB28B e RB628B li
+		// porta a FF: cancellare il canale 3 cambiava squelch e tempo massimo
+		r.SetRaw(img, append(bytes.Repeat([]byte{0xFF}, 13), rsvd...))
+		if o.model == "RT19" || o.model == "RT619" {
+			f.mem(m).F("freqhops").I(i).SetRaw(img, []byte{0})
 		}
 		return nil
 	}
@@ -584,7 +672,10 @@ func (f rt21Fam) Set(m *genModel, img []byte, i int, c *Chan) error {
 	switch {
 	case o.model == "RB17A":
 		r.SetRaw(img, append(make([]byte, 14), 0xFF, 0xFF))
-	case o.reserved && o.model == "RT86S":
+	case o.reserved && f.keepOpt(m):
+		if !was && o.model != "RT86S" {
+			byteC = 0x20 // canale nuovo: nessuna opzione (il bit 5 è a 1 nelle radio lette)
+		}
 		r.SetRaw(img, append(append(make([]byte, 12), byteC), rsvd...))
 	case o.reserved:
 		r.SetRaw(img, append(make([]byte, 13), rsvd...))
@@ -606,10 +697,16 @@ func (f rt21Fam) Set(m *genModel, img []byte, i int, c *Chan) error {
 		r.F("txpower").SetInt(img, []int64{1, 0, 2}[pidx])
 	case "rt86s":
 		f.mem(m).F("levels").I(i).F("txpower").SetInt(img, []int64{2, 1, 0}[pidx])
+	case "rt48h":
+		// il valore si riscrive solo se cambia livello
+		if l := f.mem(m).F("levels").I(i).F("txpower"); (l.Int(img) == 2) != (pidx == 0) {
+			l.SetInt(img, []int64{2, 0}[pidx])
+		}
 	default:
 		// CHIRP: mem.power == POWER_LEVELS[0] confronta i watt (RB628B: due
 		// livelli da 0,5 W, sempre «alta»)
-		r.F("highpower").SetBool(img, m.Powers[pidx].Watts == m.Powers[0].Watts)
+		// (4.90: se i watt non sono dichiarati conta il livello)
+		r.F("highpower").SetBool(img, pidx == 0 || m.Powers[0].Watts != 0 && m.Powers[pidx].Watts == m.Powers[0].Watts)
 	}
 	if o.skip {
 		off, b := f.skipOff(m, i)

@@ -3,6 +3,26 @@ IU0VYT FLASH - REGISTRO DELLE MODIFICHE
 Copyright (C) 2026 Daniele "IU0VYT" Bonifazi - GNU GPL v3 o successiva
 
 
+4.90.0 (26/12/2026)
+-------------------
+- Retevis, 11 radio nuove: RB37, RB637, RB689, RT48H, RT648H, RT46, C5B,
+  C65B, le versioni europee di RT86S (PMR446) e RT86A, e la veicolare R1:
+  canali e impostazioni, con protocollo e memoria ricavati dai programmi del
+  costruttore.
+- Radtel e Baofeng, 7 radio nuove: Radtel KDC70 (KD-C1 Plus), RT12, RT-67
+  (H300), A09, N1 / RT519A, RT88; Baofeng BF-V1. Canali e impostazioni,
+  compresa la password di programmazione dove c'è.
+- Retevis RB68 e RB668: ora ci sono anche le impostazioni (squelch, TOT,
+  scansione, guida vocale, VOX, quattro funzioni dei tasti laterali) e la
+  password di programmazione.
+- Correzioni per la famiglia Retevis RT21: in RB626, RB89, RT86, RT86S,
+  RT86A, RB28B e RB628B cancellare o spostare un canale cambiava alcune
+  impostazioni della radio (squelch, TOT, guida vocale): non succede più.
+  RT86A: scansione e potenza dei canali erano lette e scritte nel posto
+  sbagliato (lo stesso errore è in CHIRP) e ora ci sono tre potenze. RT86S:
+  livello e ritardo del VOX nel posto giusto.
+- Galleria: 873 modelli di 64 marche (824 con canali, 737 con impostazioni).
+
 4.89.0 (26/12/2026)
 -------------------
 - Retevis RT83: 29 impostazioni nuove (37 in tutto): funzione dei tasti

@@ -1,6 +1,6 @@
 IU0VYT FLASH - CHANNELS, REPEATERS AND FIRMWARE OF TRANSCEIVER RADIOS
 =====================================================================
-Version 4.89.0 - a single executable file, no installation, interface in 13 languages.
+Version 4.90.0 - a single executable file, no installation, interface in 13 languages.
 Author: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
 Source code and releases: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,24 @@ WARRANTY): see LICENSE.txt and AUTHORS_AND_LICENSES.txt.
 This is the English translation of LEGGIMI.txt (the Italian original is the reference
 text). The news of the earlier versions is in the Italian CHANGELOG.txt in the main
 folder (CHANGELOG.txt here contains the translated 4.13 entry).
+What's new in 4.90.0:
+- Retevis, 11 new radios: RB37, RB637, RB689, RT48H, RT648H, RT46, C5B, C65B,
+  the European versions of the RT86S (PMR446) and RT86A, and the R1 mobile:
+  channels and settings, with protocol and memory worked out from the
+  manufacturer's programs.
+- Radtel and Baofeng, 7 new radios: Radtel KDC70 (KD-C1 Plus), RT12, RT-67
+  (H300), A09, N1 / RT519A, RT88; Baofeng BF-V1. Channels and settings,
+  including the programming password where there is one.
+- Retevis RB68 and RB668: the settings are now there too (squelch, TOT, scan,
+  voice prompts, VOX, four side key functions), together with the programming
+  password.
+- Fixes for the Retevis RT21 family: on the RB626, RB89, RT86, RT86S, RT86A,
+  RB28B and RB628B, deleting or moving a channel changed some radio settings
+  (squelch, TOT, voice prompts): this no longer happens. RT86A: channel scan
+  and power were read and written in the wrong place (CHIRP has the same
+  error), and there are now three power levels. RT86S: VOX level and delay
+  are now in the right place.
+- Gallery: 873 models of 64 brands (824 with channels, 737 with settings).
 What's new in 4.89.0:
 - Retevis RT83: 29 new settings (37 in all): function of the yellow, blue,
   black, P1 and P2 keys with short and long press, long press duration,

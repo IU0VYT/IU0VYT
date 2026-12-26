@@ -43,8 +43,10 @@ func rtvPwSet(t *testing.T, id string, img []byte) *setDef {
 func TestSettingsRetevisPassword447(t *testing.T) {
 	ids := []string{"rt-h777v4", "rt-b3b", "rt-b63b", "rt-rt22p", "rt-rt622p", "rt-rb666", "rt-rb666p", "rt-rb45", "rt-rb645", "rt-rb47",
 		"rt-b3h", "rt-b63h", "rt-rb647", "rt-rt68h", "rt-rt668h", "rt-nr10", "rt-nr610", "rt-rb66s", "rt-rb666s", "rt-rb65",
-		"rt-rb66", "rt-rb66p", "rt-rt68b", "rt-rt668b", "rt-rb669"}
-	if len(rtvPwDefs) != len(ids) || len(rtvSetDefs)+1 != len(ids) {
+		"rt-rb66", "rt-rb66p", "rt-rt68b", "rt-rt668b", "rt-rb669",
+		"rt-rb68", "rt-rb668", "rt-rt46", "rtl-kdc70", "rtl-rt12", "rtl-rt67", "rtl-a09", "rtl-n1"} // 4.90
+	// fuori dai conti: la H777 nuova versione ha la password e la tabella di CHIRP, C5B e C65B il contrario
+	if len(rtvPwDefs) != len(ids) || len(rtvSetDefs)+1-2 != len(ids) {
 		t.Fatalf("%d modelli con la password, attesi %d", len(rtvPwDefs), len(ids))
 	}
 	const all = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
@@ -54,7 +56,8 @@ func TestSettingsRetevisPassword447(t *testing.T) {
 		digits, hidden bool
 	}
 	lims := map[string]lim{"rt-rb45": {3, false, true}, "rt-rb645": {3, false, true}, "rt-rb47": {3, false, false}, "rt-rb66p": {4, false, false},
-		"rt-rb66": {3, true, true}, "rt-rb65": {6, true, false}, "rt-rb666": {6, false, true}, "rt-b3h": {6, false, true}, "rt-b63h": {6, false, true}}
+		"rt-rb66": {3, true, true}, "rt-rb65": {6, true, false}, "rt-rb666": {6, false, true}, "rt-b3h": {6, false, true}, "rt-b63h": {6, false, true},
+		"rt-rb68": {6, false, true}, "rt-rb668": {6, false, true}}
 	for _, id := range ids {
 		m := genByID[id]
 		if m == nil || !settingsAvailable(id) {

@@ -422,6 +422,14 @@ func rtvPwByte(tab byte, i int) int {
 		return 82 - i // «A» (10) = 72 … «z» (61) = 21
 	case 'C':
 		return int(rtvPwTabC[i])
+	case 'D': // 4.90, Radtel N1: cifre 11-20, A-I 2-10, J-Z 63-47, a-z 46-21
+		switch {
+		case i < 10:
+			return 11 + i
+		case i < 19:
+			return i - 8
+		}
+		return 82 - i
 	}
 	return i
 }
@@ -485,6 +493,8 @@ func rtvMemSize(m *genModel) int {
 	case *t18Opt:
 		return o.spec.memsize
 	case *rb65Opt:
+		return o.spec.memsize
+	case *rt21Opt: // 4.90, C5B e C65B
 		return o.spec.memsize
 	}
 	return 0

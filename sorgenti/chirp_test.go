@@ -805,6 +805,9 @@ func TestChirpLayout(t *testing.T) {
 			}
 			n, bad := 0, 0
 			root.Leaves("", func(path string, x *bwEl) {
+				if m.ID == "rt-rt86a" && (strings.HasPrefix(path, "skipflags") || strings.HasPrefix(path, "levels") || strings.HasSuffix(path, "scramble_type")) {
+					return // 4.90: spostati apposta (TestRT86A490)
+				}
 				// array di tipi semplici: CHIRP li riporta come un unico elemento
 				base := path
 				if i := strings.LastIndexByte(path, '['); i > 0 && strings.HasSuffix(path, "]") && x.Bits == 0 {

@@ -2020,8 +2020,6 @@ faaf126f	{0} UHF 版と VHF 版、名前なしの 16 チャンネル、10 W。
 ad157d1f	{0} FRS 22 チャンネル。{1}
 79a17cb4	{0} PMR446 16 チャンネル。{1}
 8e6e45c7	{0} GMRS 22 チャンネル。{1}
-f46d596c	{0} 名前なしの 30 チャンネル、出力 3 段階。
-dfe5383e	{0} 名前なしの 30 チャンネル。出力は高または中（CHIRP と同じ）。
 0a1ad0a4	{0} 999 チャンネル、名前 16 文字、0.15～1160 MHz を受信（AM・SSB・CW はそのまま）、出力 3 段階。
 28f260ec	ファームウェア：Radtel の .kdhx ファイルを「JJCC Bootloader Pro」ローダーで書き込みます（UV-25 Plus の「Bootloader Pro」と同じプロトコル、JJCC プラットフォームを自動で接続）。手動モード：側面キー 2 と 3 を押しながら電源オン。RT-470 には 2 種類の基板があり、ファームウェア 1.x は旧基板専用、2.x は新基板専用です（バージョンはメニュー 55）。間違ったファイルは無線機を動かなくします。
 5045e305	ファームウェア：メーカーの .BIN ファイルを TD-H3、TD-H8、RT-730 共通のローダー（TIDRADIO の「H8_IAP」や Radtel の「RT730 Update tool」と同じ）で書き込みます。電源を切り、PTT を押しながら入れ直します。ローダーはファームウェアの機種を確認しないため、ファイルが示す機種を入力する必要があります。送信が中断しても無線機はローダーのままなので、更新をやり直せます。
@@ -2580,7 +2578,6 @@ ea81ce5b	Retevis RT40B
 13fa3be1	Retevis RT86
 24ebf936	Retevis RT86S
 12ebdce0	Retevis RT86A
-a2d371ba	出力は高または中（CHIRP と同じ）。
 abb7629c	ケーブルを接続した状態で無線機の電源を入れてください。チャンネル名のない無線機（CHIRP の Retevis RT21 系ドライバー）。
 1b8179b6	固定 FRS チャンネル 1-22：周波数と帯域は変更できません（CHIRP と同じ）。
 4c2f7018	固定 PMR446 チャンネル 1-16：周波数・帯域・出力は変更できません（CHIRP と同じ）。
@@ -3949,7 +3946,6 @@ aa6bf6c0	電圧$1での送信禁止
 552644bf	バッテリー電圧が$1すぎるときに送信を禁止します（無線機を保護）。
 c7ca87f2	(carrier )?squelch( level)?
 088999c2	音声が開くしきい値です。レベルが高いほど、強い信号でないと聞こえません。0 では常に開いたままです（ノイズが聞こえます）。
-a6af9d6e	vox( switch)?
 a688830a	VOX では、PTT を押さなくても声を検知すると無線機が自動で送信します。レベルの場合：OFF = オフ、数字が小さいほど敏感です。
 430955af	vox (level|gain|sensitivity)
 43a92045	VOX で送信を始める声のレベルです（通常は数字が小さいほど敏感。OFF があれば VOX をオフにします）。
@@ -3964,7 +3960,6 @@ e0a0552c	TOT の予告
 69e6d1a6	最大送信時間になる数秒前に警告のビープを鳴らします。
 e4ad4324	(busy channel lockout|busy lockout|bcl)
 2b4cccd5	オンにすると、チャンネルにすでに信号があるときは送信しません。
-97005e52	(squelch tail eliminate( \(ht to ht\))?|tail clear|ste)
 cf197672	相手の無線機が送信を止めたときに聞こえる短いノイズを消します（同じ機能を持つ無線機どうし）。
 2e4fd7b7	squelch tail eliminate \(repeater\)
 174f61bc	レピーターのノイズテールを消します。
@@ -4082,7 +4077,6 @@ ac469c46	firmware message (\d)
 d408b969	起動画面の表示時間
 8bd01c50	起動画面を表示しておく時間。
 e08e7fb5	(beep|key beep|beep tone|beep prompt)
-d47c45db	(voice|voice prompts?|voice alert|enable voice)
 58cd78b2	(language|voice language)
 d7710a6d	メニューや音声ガイドの言語。
 32974205	volume level
@@ -4100,7 +4094,6 @@ cc88021c	アラーム：$1
 81669ca7	受信した緊急信号に反応します。
 109a94d8	呼び出し音
 c30982ef	選択呼び出しを受信したときの呼び出し音の長さ。
-b1195871	(save mode|battery save( mode)?|battery saver)
 72ac64fc	noise reduction
 497045ca	hang-up time
 fe8de9af	切断時間
@@ -7334,7 +7327,6 @@ c94c6663	スキャン順
 91329094	Retevis RA89G
 7e3272ab	Retevis RA89R
 671d7763	高 45 W
-6d3c7d1e	免許不要の無線機です。プロトコルはメーカーのプログラムから調べました。チャンネルに名前はありません。今のところ設定には対応していません。すでにプログラミング用パスワードがあっても、読み込みと書き込みは止まりません（CHIRP と同じ）。実機では未確認です。まず読み込みだけにしてください。
 048a0ec7	業務用 UHF 車載無線機：256 チャンネル、名前は 10 文字、送信トーンと受信トーンは独立。この無線機に合った Icom のプログラミングケーブルが必要です（9600 ボー）。無線機のバンクは CHIRP と同じく 256 チャンネルの 1 つにまとめられます。チャンネルのその他の項目はそのまま残ります。中・低出力のワット数は目安です。CHIRP のドライバー、模擬無線機でテスト済み：まず読み取りだけにしてください。
 1841e3a8	Icom IC-F621-2
 2d69246c	GTOGRAM
@@ -7432,3 +7424,69 @@ fdf0d578	電池残量警告音
 6b50c816	これはメーカーのソフトだけが行う確認です。パスワードが設定されていても、このプログラムは無線機を読み書きします（CHIRP と同じ）。数字 6 桁で、「655350」は工場出荷値、メーカーのソフトでは「パスワードなし」を意味します。変更は無線機に書き込んだときに反映されます。
 c6caeb82	4000 チャンネルのハンディ DMR 機で、専用の USB ケーブル（シリアルポート）で接続します。メモリーとプロトコルはフリーソフト qdmr のもので、qdmr では違いの少ない AT-D878UV として扱われます。出力：低 0.2 W、中 1 W、高 2.5 W。「ターボ」（5 W）は「高」と読み込まれ、レベルを変えなければそのまま残ります。チャンネル、ゾーン、スキャンリストを書き込み、設定は ID、名前、起動時のテキストだけを、変更した場合に書き込みます。「識別」では他のすべての無線機の後に試します。実機では未確認です。まず読み出しだけを行ってください。
 6f5a1887	AnyTone AT-D168UV
+6b835aa6	16チャンネル、名前なし。プロトコルとメモリーはメーカーのソフトから解析：チャンネル、設定、プログラミング用パスワード（読み込みも書き込みも妨げません）。実機では未検証：まず読み込みだけを行ってください。
+5eefe2f3	車載機：メーカーのソフトと出荷時メモリーは RT9000D 400-490 MHz と1バイトも違いません。実機では未検証：まず読み込みだけを行ってください。
+422bb59d	{0} 名前なしの30チャンネル、出力3段階。PMR446版（ソフト「A9295B」、16チャンネル）は別項目です。
+ebd88ee8	{0} 名前なしの30チャンネル、出力3段階。欧州版（16チャンネルのゾーン2つ）は別項目です。スキャンと出力の位置は CHIRP ではなくメーカーのソフトに従います。
+94a95405	16チャンネルのゾーンが2つ：1-16 と 17-32。
+5762fa7e	チャンネル名のない無線機。プロトコルとメモリーはメーカーのソフトから解析：チャンネルと設定。ケーブルをつないでから電源を入れてください。実機では未検証：まず読み込みだけを行ってください。
+278af5d5	キーロックの種類
+debb8269	値が大きいほど、送信時の声が大きくなります。
+5d015cb2	アラームキーの動作：この無線機だけで鳴るか、同じチャンネルの他の無線機でも鳴るか。
+326d9220	ケーブルなしで無線機から別の無線機へチャンネルをコピーできます。
+11cc97b9	ゾーン切り替え
+eccb9835	グループ呼び出し
+e88d0274	サイドキー $1（短押し）
+fed000c4	サイドキー $1 の短押しの機能。
+300a89ff	サイドキー $1
+58d213ae	サイドキー $1 の機能。
+73875290	MateTalk C5B
+5bdeaf14	MateTalk C65B
+a06848a8	Retevis R1
+9ccbd27f	KD-C1 Plus
+ba61f15a	Radtel H300
+4cacbd45	Baofeng BF-V1
+5bb88ad9	Radtel RT88
+5aff9023	Retevis RB37
+f441974f	Retevis RB637
+0252f67a	Retevis RB689
+99cdcda0	Retevis RT86S (PMR446)
+1ab77ced	Retevis RT86A (EU)
+c46e0ad1	Retevis RT48H
+cb41482d	PHOGRHF
+bf25abcd	Retevis RT648H
+bca10d64	Retevis Mate Talk C5B
+72d5cd58	Retevis Mate Talk C65B
+13dc26cd	Retevis RT46
+3b63066f	Radtel KDC70 (KD-C1 Plus)
+cfa1e826	Radtel RT12
+1f216a9d	Radtel RT-67 (H300)
+bfc0e9ad	Radtel A09
+40fd6feb	Radtel N1 / RT519A
+07a12011	Warn
+ad53a6c6	Power Change
+50acd3a3	Channel Lock
+5baa9cdd	Zone Change
+b63e5856	vox( switch| function)?
+42bac083	mic gain
+836dce0c	warn mode
+3f0ac16d	pf(\d) short press
+6f4a0741	pf(\d) long press
+ebc5294e	pf(\d) key (set|function)
+305c51ea	wireless copy
+86ba51c6	power change
+175a0623	channel lock
+e03f891d	zone change
+3b0348de	native warn
+f8fe9e05	remote warn
+3d24a20b	key lock
+84dd6e64	group call
+17af0bfb	テールノイズ除去：種類
+cca6a294	節電の種類
+6b3ab338	強化
+af755e7b	(squelch tail eliminate( \(ht to ht\))?|tail clear|ste|qt/dqt tail)
+2bfd848f	qt/dqt tail mode
+2ad21cdd	(voice|voice prompts?|voice annu[mn]ciation|voice alert|enable voice)
+be75dc02	battery save mode
+f082012c	(save mode|battery save|battery saver)
+4c422a5d	vox delay
