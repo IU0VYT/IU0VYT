@@ -7389,3 +7389,46 @@ c0c3a69c	MateTalk P64
 9f344e2c	DMR and analog handheld, 64 zones of 16 channels, 57600 baud. Connect the programming cable and switch the radio on. Protocol derived from the manufacturer's software. Here you change the channels (name, frequencies, power, tones, bandwidth, receive only), the zone names and some general settings; contacts, groups, keys, scan lists and the rest stay as they are on the radio. A channel put into a zone that does not exist yet creates the missing zones. Reading the whole memory takes about one minute. Not tested on a real radio: read only first.
 c0af0255	this memory was not read from a radio: read the radio first, then edit and write
 16fa409a	Retevis RT83
+75e7a636	Radio enable
+82f74fff	Radio check
+24f98b3d	Radio disable
+9e84c73f	High / low power
+1243453e	Emergency: start
+d3dd4e2c	Emergency: stop
+1d680711	One-touch call 1
+cc897aa2	Tone 1
+1a680258	One-touch call 2
+cb89790f	Tone 2
+1b6803eb	One-touch call 3
+ca89777c	Tone 3
+20680bca	One-touch call 4
+c98975e9	Tone 4
+21680d5d	One-touch call 5
+c8897456	Tone 5
+9e200135	Bit error rate (BER)
+c7a53505	Repeater / direct (talk around)
+6a72024b	Sounds
+034cedd7	Name and power-on
+d601b2c3	Long press duration
+ac0d6317	Key {0} (short press)
+10c5b665	Yellow key (short press)
+73cd1256	Yellow key (long press)
+a343882c	Blue key (short press)
+937b5c43	Blue key (long press)
+84eef59f	Black key (short press)
+f830792c	Black key (long press)
+cf531df6	Sound profile
+8a55a5b9	Message tone
+60177a52	Private call tone
+4d45d69d	Group call tone
+327ba5d8	Key beep volume
+fdf0d578	Low battery alert
+2377f682	Low battery alert volume
+5d524a69	Hang time after a group call
+2c850d42	Hang time after a private call
+57013456	Image and text
+6cd8a9cf	Read password enabled
+80f6c4c3	Write password enabled
+6b50c816	It is a check made only by the manufacturer's program: this program reads and writes the radio even when it is set (like CHIRP). Six digits; «655350» is the factory value and for the manufacturer's program it means «no password». The change reaches the radio when you write it.
+c6caeb82	Handheld DMR radio with 4000 channels, connected with its own USB cable (serial port). Memory and protocol of the free program qdmr, for which it is an AT-D878UV with few differences. Power levels: low 0.2 W, medium 1 W, high 2.5 W; «turbo» (5 W) is read as «high» and stays as it is if you do not change the level. Channels, zones and scan lists are written; of the settings only ID, name and power-on text, if you changed them. «Identify» tries it after all the other radios. Not tested on a real radio: read only first.
+6f5a1887	AnyTone AT-D168UV

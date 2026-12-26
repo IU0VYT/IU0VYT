@@ -620,7 +620,7 @@ func TestRT83Impostazioni488(t *testing.T) {
 		t.Fatal("impostazioni non dichiarate, o offerte per una memoria non letta da una radio")
 	}
 	tb := settingsFor(id, img)
-	if tb == nil || len(tb.Settings) != 8 {
+	if tb == nil || len(tb.Settings) < 8 {
 		t.Fatalf("tabella delle impostazioni %v", tb)
 	}
 	fab := map[string]struct {
@@ -638,7 +638,7 @@ func TestRT83Impostazioni488(t *testing.T) {
 		d := &tb.Settings[i]
 		w, ok := fab[d.Key]
 		if !ok {
-			t.Fatalf("voce non prevista: %s", d.Key)
+			continue // voci della 4.89: rt83_489_test.go
 		}
 		if used[w.off]&w.mask != 0 {
 			t.Errorf("%s: bit già usati da un'altra voce", d.Key)

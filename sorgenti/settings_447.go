@@ -155,7 +155,7 @@ func init() {
 			if len(img) != atSize {
 				return nil
 			}
-			if ato(genByID[kind]).mob {
+			if o := ato(genByID[kind]); o.mob || o.lim { // veicolari e, dalla 4.89, AT-D168UV
 				return atSetTableMob
 			}
 			if ato(genByID[kind]).x6 {

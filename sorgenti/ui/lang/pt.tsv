@@ -7389,3 +7389,46 @@ c0c3a69c	MateTalk P64
 9f344e2c	Portátil DMR e analógico, 64 zonas de 16 canais, 57600 baud. Liga o cabo de programação e liga o rádio. Protocolo obtido do programa do fabricante. Aqui modificam-se os canais (nome, frequências, potência, tons, largura de banda, só receção), os nomes das zonas e algumas definições gerais; contactos, grupos, chaves, listas de varrimento e o resto ficam os do rádio. Um canal posto numa zona que ainda não existe cria as zonas em falta. A leitura de toda a memória demora cerca de um minuto. Não testado num rádio real: primeiro só a leitura.
 c0af0255	esta memória não foi lida de um rádio: leia primeiro o rádio, depois modifique e escreva
 16fa409a	Retevis RT83
+75e7a636	Reativar um rádio
+82f74fff	Verificação de um rádio
+24f98b3d	Desativar um rádio
+9e84c73f	Potência alta / baixa
+1243453e	Emergência: iniciar
+d3dd4e2c	Emergência: parar
+1d680711	Chamada rápida 1
+cc897aa2	Som 1
+1a680258	Chamada rápida 2
+cb89790f	Som 2
+1b6803eb	Chamada rápida 3
+ca89777c	Som 3
+20680bca	Chamada rápida 4
+c98975e9	Som 4
+21680d5d	Chamada rápida 5
+c8897456	Som 5
+9e200135	Taxa de erro (BER)
+c7a53505	Repetidor / direto (talk around)
+6a72024b	Sons
+034cedd7	Nome e arranque
+d601b2c3	Duração da pressão longa
+ac0d6317	Tecla {0} (pressão curta)
+10c5b665	Tecla amarela (pressão curta)
+73cd1256	Tecla amarela (pressão longa)
+a343882c	Tecla azul (pressão curta)
+937b5c43	Tecla azul (pressão longa)
+84eef59f	Tecla preta (pressão curta)
+f830792c	Tecla preta (pressão longa)
+cf531df6	Perfil de sons
+8a55a5b9	Som das mensagens
+60177a52	Som das chamadas privadas
+4d45d69d	Som das chamadas de grupo
+327ba5d8	Volume do bip das teclas
+fdf0d578	Aviso de bateria fraca
+2377f682	Volume do aviso de bateria fraca
+5d524a69	Espera após uma chamada de grupo
+2c850d42	Espera após uma chamada privada
+57013456	Imagem e texto
+6cd8a9cf	Palavra-passe de leitura ativa
+80f6c4c3	Palavra-passe de escrita ativa
+6b50c816	É uma verificação feita apenas pelo programa do fabricante: este programa lê e escreve o rádio mesmo quando ela existe (como o CHIRP). Seis algarismos; «655350» é o valor de fábrica e para o programa do fabricante significa «sem palavra-passe». A alteração chega ao rádio quando o escrever.
+c6caeb82	Portátil DMR com 4000 canais, ligado com o seu cabo USB (porta série). Memória e protocolo do programa livre qdmr, para o qual é um AT-D878UV com poucas diferenças. Potências: baixa 0,2 W, média 1 W, alta 2,5 W; a «turbo» (5 W) lê-se «alta» e fica como está se não mudar de nível. Escrevem-se canais, zonas e listas de varrimento; das definições apenas o ID, o nome e o texto de arranque, se os tiver alterado. «Identificar» experimenta-o depois de todos os outros rádios. Não testado num rádio real: primeiro só a leitura.
+6f5a1887	AnyTone AT-D168UV

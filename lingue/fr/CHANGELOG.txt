@@ -7,6 +7,23 @@ complet des versions précédentes (1.0 - 4.12) se trouve dans l'original italie
 CHANGELOG.txt, dans le dossier principal du paquet ; les principales nouveautés de
 chaque version sont aussi résumées dans LISEZMOI.txt.
 
+4.89.0 (26/12/2026)
+-------------------
+- Retevis RT83 : 29 nouveaux réglages (37 en tout) : fonction des touches
+  jaune, bleue, noire, P1 et P2 avec appui court et long, durée de l'appui
+  long, sons (profil, messages, appels, bip des touches et alerte de
+  batterie faible avec leur volume), attentes après les appels, nom de la
+  radio, écran et texte d'allumage, mots de passe de lecture et d'écriture
+  du programme du constructeur.
+- Retevis RT68D, RT668D, P4 et P64 : le mot de passe de programmation fait
+  partie des réglages : on le voit, on le change ou on l'enlève (jusqu'à 8
+  chiffres). C'est un contrôle fait uniquement par le programme du
+  constructeur : d'ici la radio se lit et s'écrit quand même.
+- AnyTone AT-D168UV : nouvelle fiche pour le portatif DMR à 4000 canaux
+  (mémoire et protocole du programme libre qdmr) : canaux, zones et listes
+  de balayage ; parmi les réglages, ID, nom et texte d'allumage.
+- Galerie : 858 modèles de 64 marques (808 avec canaux, 719 avec réglages).
+
 4.88.0 (26/12/2026)
 -------------------
 - Retevis RT83 : portatif DMR et analogique (64 zones de 16 canaux) avec le

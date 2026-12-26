@@ -7389,3 +7389,46 @@ c0c3a69c	MateTalk P64
 9f344e2c	Portátil DMR y analógico, 64 zonas de 16 canales, 57600 baudios. Conecta el cable de programación y enciende la radio. Protocolo obtenido del programa del fabricante. Aquí se modifican los canales (nombre, frecuencias, potencia, tonos, ancho de banda, solo recepción), los nombres de las zonas y algunos ajustes generales; contactos, grupos, claves, listas de exploración y lo demás siguen siendo los de la radio. Un canal puesto en una zona que todavía no existe crea las zonas que faltan. La lectura de toda la memoria dura alrededor de un minuto. No probada en una radio real: primero solo lectura.
 c0af0255	esta memoria no se ha leído de una radio: lee primero la radio, después modifica y escribe
 16fa409a	Retevis RT83
+75e7a636	Reactivar una radio
+82f74fff	Comprobación de una radio
+24f98b3d	Desactivar una radio
+9e84c73f	Potencia alta / baja
+1243453e	Emergencia: iniciar
+d3dd4e2c	Emergencia: detener
+1d680711	Llamada rápida 1
+cc897aa2	Sonido 1
+1a680258	Llamada rápida 2
+cb89790f	Sonido 2
+1b6803eb	Llamada rápida 3
+ca89777c	Sonido 3
+20680bca	Llamada rápida 4
+c98975e9	Sonido 4
+21680d5d	Llamada rápida 5
+c8897456	Sonido 5
+9e200135	Tasa de error (BER)
+c7a53505	Repetidor / directo (talk around)
+6a72024b	Sonidos
+034cedd7	Nombre y encendido
+d601b2c3	Duración de la pulsación larga
+ac0d6317	Tecla {0} (pulsación corta)
+10c5b665	Tecla amarilla (pulsación corta)
+73cd1256	Tecla amarilla (pulsación larga)
+a343882c	Tecla azul (pulsación corta)
+937b5c43	Tecla azul (pulsación larga)
+84eef59f	Tecla negra (pulsación corta)
+f830792c	Tecla negra (pulsación larga)
+cf531df6	Perfil de sonidos
+8a55a5b9	Sonido de los mensajes
+60177a52	Sonido de las llamadas privadas
+4d45d69d	Sonido de las llamadas de grupo
+327ba5d8	Volumen del pitido de las teclas
+fdf0d578	Aviso de batería baja
+2377f682	Volumen del aviso de batería baja
+5d524a69	Espera tras una llamada de grupo
+2c850d42	Espera tras una llamada privada
+57013456	Imagen y texto
+6cd8a9cf	Contraseña de lectura activa
+80f6c4c3	Contraseña de escritura activa
+6b50c816	Es una comprobación que hace solo el programa del fabricante: este programa lee y escribe la radio aunque la haya (como CHIRP). Seis cifras; «655350» es el valor de fábrica y para el programa del fabricante significa «sin contraseña». El cambio llega a la radio cuando la escribes.
+c6caeb82	Portátil DMR con 4000 canales, conectado con su cable USB (puerto serie). Memoria y protocolo del programa libre qdmr, para el que es una AT-D878UV con pocas diferencias. Potencias: baja 0,2 W, media 1 W, alta 2,5 W; la «turbo» (5 W) se lee «alta» y se queda como está si no cambias de nivel. Se escriben canales, zonas y listas de escaneo; de los ajustes solo el ID, el nombre y el texto de encendido, si los has cambiado. «Identificar» la prueba después de todas las demás radios. No probada en una radio real: primero solo la lectura.
+6f5a1887	AnyTone AT-D168UV

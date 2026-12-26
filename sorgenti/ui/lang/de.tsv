@@ -7389,3 +7389,46 @@ c0c3a69c	MateTalk P64
 9f344e2c	DMR- und Analog-Handfunkgerät, 64 Zonen mit je 16 Kanälen, 57600 Baud. Programmierkabel anschließen und Funkgerät einschalten. Protokoll aus der Herstellersoftware abgeleitet. Hier werden die Kanäle (Name, Frequenzen, Leistung, Töne, Bandbreite, nur Empfang), die Zonennamen und einige allgemeine Einstellungen geändert; Kontakte, Gruppen, Schlüssel, Suchlauflisten und alles Übrige bleiben die des Funkgeräts. Ein Kanal in einer Zone, die es noch nicht gibt, legt die fehlenden Zonen an. Das Lesen des gesamten Speichers dauert etwa eine Minute. Nicht an einem echten Gerät getestet: zuerst nur lesen.
 c0af0255	dieser Speicher wurde nicht aus einem Funkgerät gelesen: zuerst das Funkgerät lesen, dann ändern und schreiben
 16fa409a	Retevis RT83
+75e7a636	Funkgerät freischalten
+82f74fff	Funkgerät prüfen
+24f98b3d	Funkgerät sperren
+9e84c73f	Hohe / niedrige Leistung
+1243453e	Notruf: starten
+d3dd4e2c	Notruf: beenden
+1d680711	Schnellruf 1
+cc897aa2	Ton 1
+1a680258	Schnellruf 2
+cb89790f	Ton 2
+1b6803eb	Schnellruf 3
+ca89777c	Ton 3
+20680bca	Schnellruf 4
+c98975e9	Ton 4
+21680d5d	Schnellruf 5
+c8897456	Ton 5
+9e200135	Bitfehlerrate (BER)
+c7a53505	Relais / direkt (Talk Around)
+6a72024b	Töne
+034cedd7	Name und Einschalten
+d601b2c3	Dauer des langen Drucks
+ac0d6317	Taste {0} (kurz drücken)
+10c5b665	Gelbe Taste (kurz drücken)
+73cd1256	Gelbe Taste (lang drücken)
+a343882c	Blaue Taste (kurz drücken)
+937b5c43	Blaue Taste (lang drücken)
+84eef59f	Schwarze Taste (kurz drücken)
+f830792c	Schwarze Taste (lang drücken)
+cf531df6	Tonprofil
+8a55a5b9	Nachrichtenton
+60177a52	Ton für Einzelrufe
+4d45d69d	Ton für Gruppenrufe
+327ba5d8	Lautstärke des Tastentons
+fdf0d578	Warnton bei schwachem Akku
+2377f682	Lautstärke des Akku-Warntons
+5d524a69	Haltezeit nach einem Gruppenruf
+2c850d42	Haltezeit nach einem Einzelruf
+57013456	Bild und Text
+6cd8a9cf	Lesepasswort aktiv
+80f6c4c3	Schreibpasswort aktiv
+6b50c816	Das prüft nur das Programm des Herstellers: Dieses Programm liest und schreibt das Funkgerät auch dann, wenn eines gesetzt ist (wie CHIRP). Sechs Ziffern; «655350» ist der Werkswert und bedeutet für das Programm des Herstellers «kein Passwort». Die Änderung erreicht das Funkgerät, wenn du es schreibst.
+c6caeb82	DMR-Handfunkgerät mit 4000 Kanälen, mit seinem eigenen USB-Kabel angeschlossen (serieller Anschluss). Speicher und Protokoll des freien Programms qdmr, für das es ein AT-D878UV mit wenigen Unterschieden ist. Leistungen: niedrig 0,2 W, mittel 1 W, hoch 2,5 W; «Turbo» (5 W) wird als «hoch» gelesen und bleibt, wie es ist, wenn die Stufe nicht geändert wird. Geschrieben werden Kanäle, Zonen und Suchlauflisten; von den Einstellungen nur ID, Name und Einschalttext, wenn sie geändert wurden. «Identifizieren» probiert es nach allen anderen Funkgeräten. Nicht an einem echten Funkgerät getestet: zuerst nur lesen.
+6f5a1887	AnyTone AT-D168UV

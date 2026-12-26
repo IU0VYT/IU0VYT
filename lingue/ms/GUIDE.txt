@@ -1,6 +1,6 @@
 IU0VYT FLASH - SALURAN, PENGULANG DAN PERISIAN TEGAR RADIO PEMANCAR-PENERIMA
 ===========================================================================
-Versi 4.88.0 - satu fail boleh laku sahaja, tanpa pemasangan, antara muka dalam 13 bahasa.
+Versi 4.89.0 - satu fail boleh laku sahaja, tanpa pemasangan, antara muka dalam 13 bahasa.
 Pengarang: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Laman web: https://iu0vyt.github.io/IU0VYT/
 Kod sumber dan keluaran: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,20 @@ SEBARANG JAMINAN): lihat LICENSE.txt dan AUTHORS_AND_LICENSES.txt.
 Ini ialah terjemahan bahasa Melayu bagi LEGGIMI.txt (teks asal bahasa Itali ialah teks
 rujukan). Berita versi terdahulu ada dalam CHANGELOG.txt bahasa Itali dalam folder
 utama (CHANGELOG.txt di sini mengandungi entri 4.14 yang diterjemahkan).
+Baharu dalam 4.89.0:
+- Retevis RT83: 29 tetapan baharu (37 semuanya): fungsi kekunci kuning, biru,
+  hitam, P1 dan P2 dengan tekan pendek dan tekan lama, tempoh tekan lama, bunyi
+  (profil, mesej, panggilan, bip kekunci dan amaran bateri lemah dengan
+  kelantangannya), masa tahan selepas panggilan, nama radio, skrin dan teks
+  permulaan, kata laluan baca dan tulis program pengeluar.
+- Retevis RT68D, RT668D, P4 dan P64: kata laluan pengaturcaraan kini ada dalam
+  tetapan: boleh dilihat, diubah atau dibuang (sehingga 8 digit). Ini semakan
+  yang dibuat oleh program pengeluar sahaja: dari sini radio tetap dibaca dan
+  ditulis.
+- AnyTone AT-D168UV: kad baharu untuk radio DMR genggam 4000 saluran (memori dan
+  protokol program bebas qdmr): saluran, zon dan senarai imbasan; daripada
+  tetapan ID, nama dan teks permulaan.
+- Galeri: 858 model daripada 64 jenama (808 dengan saluran, 719 dengan tetapan).
 Baharu dalam 4.88.0:
 - Retevis RT83: radio genggam DMR dan analog (64 zon dengan 16 saluran setiap
   satu) dengan protokol yang diambil daripada program pengeluar: 1024 saluran

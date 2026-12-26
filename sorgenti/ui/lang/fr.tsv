@@ -7389,3 +7389,46 @@ c0c3a69c	MateTalk P64
 9f344e2c	Portatif DMR et analogique, 64 zones de 16 canaux, 57600 bauds. Branchez le câble de programmation et allumez la radio. Protocole tiré du logiciel du constructeur. Ici on modifie les canaux (nom, fréquences, puissance, tonalités, largeur de bande, réception seule), les noms des zones et quelques réglages généraux ; contacts, groupes, clés, listes de balayage et le reste restent ceux de la radio. Un canal placé dans une zone qui n'existe pas encore crée les zones manquantes. La lecture de toute la mémoire dure environ une minute. Non testée sur une vraie radio : d'abord la lecture seule.
 c0af0255	cette mémoire n'a pas été lue depuis une radio : lisez d'abord la radio, puis modifiez et écrivez
 16fa409a	Retevis RT83
+75e7a636	Réactiver une radio
+82f74fff	Vérification d'une radio
+24f98b3d	Désactiver une radio
+9e84c73f	Puissance haute / basse
+1243453e	Urgence : démarrer
+d3dd4e2c	Urgence : arrêter
+1d680711	Appel rapide 1
+cc897aa2	Son 1
+1a680258	Appel rapide 2
+cb89790f	Son 2
+1b6803eb	Appel rapide 3
+ca89777c	Son 3
+20680bca	Appel rapide 4
+c98975e9	Son 4
+21680d5d	Appel rapide 5
+c8897456	Son 5
+9e200135	Taux d'erreur (BER)
+c7a53505	Relais / direct (talk around)
+6a72024b	Sons
+034cedd7	Nom et allumage
+d601b2c3	Durée de l'appui long
+ac0d6317	Touche {0} (appui court)
+10c5b665	Touche jaune (appui court)
+73cd1256	Touche jaune (appui long)
+a343882c	Touche bleue (appui court)
+937b5c43	Touche bleue (appui long)
+84eef59f	Touche noire (appui court)
+f830792c	Touche noire (appui long)
+cf531df6	Profil sonore
+8a55a5b9	Son des messages
+60177a52	Son des appels privés
+4d45d69d	Son des appels de groupe
+327ba5d8	Volume du bip des touches
+fdf0d578	Alerte de batterie faible
+2377f682	Volume de l'alerte de batterie faible
+5d524a69	Attente après un appel de groupe
+2c850d42	Attente après un appel privé
+57013456	Image et texte
+6cd8a9cf	Mot de passe de lecture activé
+80f6c4c3	Mot de passe d'écriture activé
+6b50c816	C'est un contrôle fait uniquement par le programme du constructeur : ce programme lit et écrit la radio même quand il y en a un (comme CHIRP). Six chiffres ; « 655350 » est la valeur d'usine et, pour le programme du constructeur, signifie « aucun mot de passe ». La modification arrive à la radio quand vous l'écrivez.
+c6caeb82	Portatif DMR à 4000 canaux, branché avec son câble USB (port série). Mémoire et protocole du programme libre qdmr, pour lequel c'est une AT-D878UV avec peu de différences. Puissances : basse 0,2 W, moyenne 1 W, haute 2,5 W ; la « turbo » (5 W) est lue « haute » et reste telle quelle si vous ne changez pas de niveau. Les canaux, les zones et les listes de balayage sont écrits ; parmi les réglages, seulement l'ID, le nom et le texte d'allumage, si vous les avez modifiés. « Identifier » l'essaie après toutes les autres radios. Non testée sur une vraie radio : d'abord la lecture seule.
+6f5a1887	AnyTone AT-D168UV

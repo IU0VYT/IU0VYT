@@ -167,6 +167,11 @@ type atOpt struct {
 	// voci dal byte 0x34 in poi, che qui non si toccano); le impostazioni
 	// generali invece hanno un'altra disposizione e non si offrono.
 	mob bool
+	// 4.89: palmare AT-D168UV (in qdmr il suo codeplug è quello della D878UV
+	// con un bit in più nel canale, che qui resta com'è, e con impostazioni
+	// generali disposte in un altro modo): come per i veicolari si offrono
+	// solo le voci che stanno fuori dalle impostazioni generali.
+	lim bool
 }
 
 func ato(m *genModel) *atOpt { return m.Opt.(*atOpt) }
@@ -196,7 +201,14 @@ func init() {
 		m.Powers = []genPower{{"Alta", 25, 0}, {"Media", 10, 1}, {"Bassa", 1, 2}}
 		return m
 	}
+	// 4.89: AT-D168UV. Quattro livelli nella radio (0,2 / 1 / 2,5 / 5 W): come
+	// per le altre il più alto («turbo») si legge «alta» e resta com'è se il
+	// livello non cambia.
+	d168 := mk("at-d168uv", "AnyTone", "AT-D168UV", "AnyTone AT-D168UV", "D168UV", false, atQdmrNote)
+	d168.Opt.(*atOpt).lim = true
+	d168.Powers = []genPower{{"Alta", 2.5, 0}, {"Media", 1, 1}, {"Bassa", 0.2, 2}}
 	genRegister(
+		d168,
 		mk("at-d868uv", "AnyTone", "AT-D868UV", "AnyTone AT-D868UV", "D868UVE", false, ""),
 		mk("at-d878uv", "AnyTone", "AT-D878UV", "AnyTone AT-D878UV / AT-D878UV Plus", "D878UV", false, ""),
 		mk("at-d878uv2", "AnyTone", "AT-D878UV II", "AnyTone AT-D878UV II Plus", "D878UV2", false, ""),

@@ -1,6 +1,6 @@
 IU0VYT FLASH - KANÄLE, RELAIS UND FIRMWARE VON FUNKGERÄTEN
 ==========================================================
-Version 4.88.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
+Version 4.89.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
 Sprachen.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
@@ -11,6 +11,21 @@ Dies ist die deutsche Übersetzung von LEGGIMI.txt (das italienische Original is
 maßgebliche Text). Die Neuerungen früherer Versionen stehen im italienischen
 CHANGELOG.txt im Hauptordner (CHANGELOG.txt hier enthält den übersetzten Eintrag
 4.13).
+Neu in 4.89.0:
+- Retevis RT83: 29 neue Einstellungen (37 insgesamt): Funktion der gelben,
+  blauen und schwarzen Taste sowie von P1 und P2 bei kurzem und langem Druck,
+  Dauer des langen Drucks, Töne (Profil, Nachrichten, Rufe, Tastenton und
+  Akku-Warnton mit Lautstärke), Haltezeiten nach Rufen, Name des Funkgeräts,
+  Einschaltbildschirm und -text, Lese- und Schreibpasswort des
+  Herstellerprogramms.
+- Retevis RT68D, RT668D, P4 und P64: das Programmierpasswort steht jetzt bei
+  den Einstellungen: Man sieht es, ändert es oder entfernt es (bis zu 8
+  Ziffern). Es wird nur vom Programm des Herstellers geprüft: Von hier aus
+  wird das Funkgerät trotzdem gelesen und geschrieben.
+- AnyTone AT-D168UV: neue Karte für das DMR-Handfunkgerät mit 4000 Kanälen
+  (Speicher und Protokoll des freien Programms qdmr): Kanäle, Zonen und
+  Suchlauflisten; von den Einstellungen ID, Name und Einschalttext.
+- Galerie: 858 Modelle von 64 Marken (808 mit Kanälen, 719 mit Einstellungen).
 Neu in 4.88.0:
 - Retevis RT83: DMR- und Analog-Handfunkgerät (64 Zonen mit je 16 Kanälen) mit
   dem aus dem Programm des Herstellers ermittelten Protokoll: 1024 analoge und

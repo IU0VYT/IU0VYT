@@ -7,6 +7,22 @@ history of the earlier versions (1.0 - 4.12) is in the Italian original,
 CHANGELOG.txt, in the main folder of the package; the main news of each version is
 also summarized in GUIDE.txt.
 
+4.89.0 (26/12/2026)
+-------------------
+- Retevis RT83: 29 new settings (37 in all): function of the yellow, blue,
+  black, P1 and P2 keys with short and long press, long press duration,
+  sounds (profile, messages, calls, key beep and low battery alert with their
+  volume), hang times after calls, radio name, power-on screen and text, read
+  and write passwords of the manufacturer's program.
+- Retevis RT68D, RT668D, P4 and P64: the programming password is now among
+  the settings: you can see it, change it or remove it (up to 8 digits). It
+  is a check made only by the manufacturer's program: from here the radio is
+  read and written anyway.
+- AnyTone AT-D168UV: new card for the 4000-channel DMR handheld (memory and
+  protocol of the free program qdmr): channels, zones and scan lists; of the
+  settings ID, name and power-on text.
+- Gallery: 858 models of 64 brands (808 with channels, 719 with settings).
+
 4.88.0 (26/12/2026)
 -------------------
 - Retevis RT83: DMR and analog handheld (64 zones of 16 channels) with the

@@ -7389,3 +7389,46 @@ c0c3a69c	MateTalk P64
 9f344e2c	Radio genggam DMR dan analog, 64 zon dengan 16 saluran setiap satu, 57600 baud. Sambungkan kabel pengaturcaraan dan hidupkan radio. Protokol diperoleh daripada perisian pengeluar. Di sini anda mengubah saluran (nama, frekuensi, kuasa, ton, lebar jalur, terima sahaja), nama zon dan beberapa tetapan umum; kenalan, kumpulan, kunci, senarai imbasan dan yang lain kekal seperti pada radio. Saluran yang diletakkan dalam zon yang belum wujud akan mencipta zon yang tiada. Membaca seluruh memori mengambil masa kira-kira satu minit. Belum diuji pada radio sebenar: baca sahaja dahulu.
 c0af0255	memori ini tidak dibaca daripada radio: baca radio dahulu, kemudian ubah dan tulis
 16fa409a	Retevis RT83
+75e7a636	Aktifkan radio
+82f74fff	Semak radio
+24f98b3d	Nyahaktifkan radio
+9e84c73f	Kuasa tinggi / rendah
+1243453e	Kecemasan: mula
+d3dd4e2c	Kecemasan: henti
+1d680711	Panggilan pantas 1
+cc897aa2	Nada 1
+1a680258	Panggilan pantas 2
+cb89790f	Nada 2
+1b6803eb	Panggilan pantas 3
+ca89777c	Nada 3
+20680bca	Panggilan pantas 4
+c98975e9	Nada 4
+21680d5d	Panggilan pantas 5
+c8897456	Nada 5
+9e200135	Kadar ralat bit (BER)
+c7a53505	Pengulang / terus (talk around)
+6a72024b	Bunyi
+034cedd7	Nama dan permulaan
+d601b2c3	Tempoh tekan lama
+ac0d6317	Kekunci {0} (tekan pendek)
+10c5b665	Kekunci kuning (tekan pendek)
+73cd1256	Kekunci kuning (tekan lama)
+a343882c	Kekunci biru (tekan pendek)
+937b5c43	Kekunci biru (tekan lama)
+84eef59f	Kekunci hitam (tekan pendek)
+f830792c	Kekunci hitam (tekan lama)
+cf531df6	Profil bunyi
+8a55a5b9	Nada mesej
+60177a52	Nada panggilan peribadi
+4d45d69d	Nada panggilan kumpulan
+327ba5d8	Kelantangan bip kekunci
+fdf0d578	Amaran bateri lemah
+2377f682	Kelantangan amaran bateri lemah
+5d524a69	Masa tahan selepas panggilan kumpulan
+2c850d42	Masa tahan selepas panggilan peribadi
+57013456	Imej dan teks
+6cd8a9cf	Kata laluan baca aktif
+80f6c4c3	Kata laluan tulis aktif
+6b50c816	Ini semakan yang dibuat oleh program pengeluar sahaja: program ini membaca dan menulis radio walaupun kata laluan ada (seperti CHIRP). Enam digit; «655350» ialah nilai kilang dan bagi program pengeluar bermaksud «tiada kata laluan». Perubahan sampai ke radio apabila anda menulisnya.
+c6caeb82	Radio DMR genggam dengan 4000 saluran, disambungkan dengan kabel USB sendiri (port bersiri). Memori dan protokol program bebas qdmr, yang menganggapnya AT-D878UV dengan sedikit perbezaan. Kuasa: rendah 0.2 W, sederhana 1 W, tinggi 2.5 W; «turbo» (5 W) dibaca «tinggi» dan kekal seperti sedia ada jika anda tidak menukar tahap. Saluran, zon dan senarai imbasan ditulis; daripada tetapan hanya ID, nama dan teks permulaan, jika anda mengubahnya. «Kenal pasti» mencubanya selepas semua radio lain. Belum diuji pada radio sebenar: baca sahaja dahulu.
+6f5a1887	AnyTone AT-D168UV

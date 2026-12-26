@@ -20,8 +20,15 @@ package main
 //   78  risparmio della batteria: 4 bit bassi 0 spento, 1 = 1:1, 2 = 1:2,
 //       3 = 1:4; 4 bit alti ritardo, da 5 a 60 s a passi di 5
 //   79  guida vocale: 0 spenta, 1 inglese, 2 cinese
+// 4.89: password di programmazione (stessa finestra dei quattro programmi):
+//   28-35  fino a 8 cifre ASCII, riempimento FF
+//   8      2 = password attiva, F8 = nessuna password
+// È un controllo del solo programma del costruttore (la radio risponde
+// comunque): qui è una voce delle impostazioni, vuota = nessuna password. Il
+// byte 8 segue il testo (rt68dFam.afterSettings), come fa la casella del
+// programma del costruttore.
 // Restano della radio: volumi e guadagni (nascosti dal programma), tasti,
-// password, chiavi, modo dei canali e tutto il resto.
+// chiavi, modo dei canali e tutto il resto.
 //
 // Ogni voce cambia solo i suoi bit: il resto del byte resta com'è.
 
@@ -44,6 +51,46 @@ func rt68dSetDefs(p4 bool) []rtvSet {
 }
 
 var rt68dSetTables = map[string]*setTable{}
+
+const (
+	rt68dPwAt   = 28   // nei dati del blocco 2
+	rt68dPwLen  = 8    // cifre
+	rt68dPwFlag = 8    // nei dati del blocco 2
+	rt68dPwOn   = 0x02 // password attiva
+	rt68dPwOff  = 0xF8 // nessuna password
+)
+
+// rt68dPwDef: la voce della password di programmazione (solo cifre).
+func rt68dPwDef() setDef {
+	pad := 0xFF
+	const digits = "0123456789"
+	enc := &setEnc{Kind: "str", Fmt: "skip", Map: map[string]int{}, Pad: &pad}
+	for _, c := range digits {
+		enc.Map[string(c)] = int(c)
+	}
+	for k := 0; k < rt68dPwLen; k++ {
+		enc.Offs = append(enc.Offs, rt68dOff[2]+rt68dPwAt+k)
+	}
+	return setDef{Key: "progpw", Group: "Password", Label: rtvPwLabel, ItLabel: rtvPwLabel, Type: "str",
+		MaxLen: rt68dPwLen, Charset: digits, ItDesc: rtvPwDescDigits, ItWarn: rtvPwWarn, Enc: enc}
+}
+
+// afterSettings: dopo una modifica delle impostazioni il byte «password
+// attiva» segue il testo della password: una cifra almeno = attiva, nessuna =
+// spenta. Una memoria mai letta da una radio non si tocca.
+func (rt68dFam) afterSettings(img []byte) {
+	if len(img) != rt68dSize || rt68dFresh(img) {
+		return
+	}
+	at := rt68dOff[2]
+	flag := byte(rt68dPwOff)
+	for _, b := range img[at+rt68dPwAt : at+rt68dPwAt+rt68dPwLen] {
+		if b >= '0' && b <= '9' {
+			flag = rt68dPwOn
+		}
+	}
+	img[at+rt68dPwFlag] = flag
+}
 
 func init() {
 	settingsProviders = append(settingsProviders, settingsProvider{
@@ -69,6 +116,7 @@ func init() {
 			t := rt68dSetTables[kind]
 			if t == nil {
 				t = rtvBuildTable(kind, rt68dSize, "programma del costruttore "+m.Name, rt68dSetDefs(rt68dP4(m)))
+				t.Settings = append(t.Settings, rt68dPwDef())
 				rt68dSetTables[kind] = t
 			}
 			return t

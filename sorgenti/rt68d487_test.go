@@ -594,14 +594,14 @@ func TestRT68DCable487(t *testing.T) {
 // impostazioni generali: valori di fabbrica, ogni voce cambia solo i suoi bit
 func TestRT68DImpostazioni487(t *testing.T) {
 	img := rt68dRadio487(t)
-	for id, n := range map[string]int{"rt-rt68d": 8, "rt-rt668d": 8, "rt-p4": 6, "rt-p64": 6} {
+	for id, n := range map[string]int{"rt-rt68d": 9, "rt-rt668d": 9, "rt-p4": 7, "rt-p64": 7} { // 4.89: più la password
 		m := genByID[id]
 		if settingsFor(id, m.Fam.(rt68dFam).blankImg(m)) != nil || !settingsAvailable(id) {
 			t.Fatal(id, "impostazioni offerte in una scheda nuova, o non dichiarate")
 		}
 		tb := settingsFor(id, img)
 		if tb == nil || len(tb.Settings) != n {
-			t.Fatalf("%s: tabella delle impostazioni %v", id, tb)
+			t.Fatalf("%s: tabella delle impostazioni mancante o di lunghezza sbagliata", id)
 		}
 		fab := map[string]struct {
 			val  string
@@ -616,6 +616,9 @@ func TestRT68DImpostazioni487(t *testing.T) {
 		for i := range tb.Settings {
 			d := &tb.Settings[i]
 			w, ok := fab[d.Key]
+			if !ok && d.Key == "progpw" {
+				continue // 4.89: rt68d489_test.go
+			}
 			if !ok {
 				t.Fatalf("voce non prevista: %s", d.Key)
 			}

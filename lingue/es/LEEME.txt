@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANALES, REPETIDORES Y FIRMWARE DE LAS RADIOS TRANSCEPTORAS
 ==========================================================================
-Versión 4.88.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
+Versión 4.89.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sitio web: https://iu0vyt.github.io/IU0VYT/
 Código fuente y versiones: https://github.com/IU0VYT/IU0VYT
@@ -10,6 +10,21 @@ Esta es la traducción al español de LEGGIMI.txt (el original italiano es el te
 referencia). Las novedades de las versiones anteriores están en el CHANGELOG.txt
 italiano de la carpeta principal (CHANGELOG.txt aquí contiene la entrada 4.13
 traducida).
+Novedades de la 4.89.0:
+- Retevis RT83: 29 ajustes nuevos (37 en total): función de las teclas
+  amarilla, azul, negra, P1 y P2 con pulsación corta y larga, duración de la
+  pulsación larga, sonidos (perfil, mensajes, llamadas, pitido de las teclas
+  y aviso de batería baja con su volumen), esperas tras las llamadas, nombre
+  de la radio, pantalla y texto de encendido, contraseñas de lectura y de
+  escritura del programa del fabricante.
+- Retevis RT68D, RT668D, P4 y P64: la contraseña de programación está entre
+  los ajustes: se ve, se cambia o se quita (hasta 8 cifras). Es una
+  comprobación que hace solo el programa del fabricante: desde aquí la radio
+  se lee y se escribe igualmente.
+- AnyTone AT-D168UV: nueva ficha para el portátil DMR de 4000 canales
+  (memoria y protocolo del programa libre qdmr): canales, zonas y listas de
+  escaneo; de los ajustes, ID, nombre y texto de encendido.
+- Galería: 858 modelos de 64 marcas (808 con canales, 719 con ajustes).
 Novedades de la 4.88.0:
 - Retevis RT83: portátil DMR y analógico (64 zonas de 16 canales) con el
   protocolo obtenido del programa del fabricante: 1024 canales analógicos y

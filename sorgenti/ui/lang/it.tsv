@@ -2654,6 +2654,7 @@ ee38f55d	D578UV Pro
 06d62f5a	AT-D578UVII
 83c75366	MateTalk P4
 c0c3a69c	MateTalk P64
+c6caeb82	Palmare DMR con 4000 canali, collegato con il suo cavo USB (porta seriale). Memoria e protocollo del programma libero qdmr, per il quale è una AT-D878UV con poche differenze. Potenze: bassa 0,2 W, media 1 W, alta 2,5 W; la «turbo» (5 W) si legge «alta» e resta com'è se non cambi livello. Si scrivono canali, zone e liste di scansione; delle impostazioni solo ID, nome e testo di accensione, se li hai cambiati. «Identifica» la prova dopo tutte le altre radio. Non provata su una radio vera: prima la sola lettura.
 71de35eb	Radio per gli Stati Uniti: in Italia queste frequenze non sono ammesse in trasmissione.
 56816592	KG-UVD1P
 de4b4736	KG-UVD1
@@ -2965,6 +2966,7 @@ b8a90ea7	scrittura del blocco 0x{0}: i dati tornati dal cavo sono diversi da que
 6e71b0e3	Scrittura del blocco 0x{0}
 7d85b321	la radio non ha accettato il blocco 0x{0} (risposta «{1}»)
 b02c57ef	Si collega con il cavo USB della radio, che compare come porta seriale (COM); se Windows non la crea serve il driver «USB Virtual Com Port» del costruttore. Si modificano frequenze, nomi (16 caratteri), modo (analogico / DMR), potenza, banda, toni e solo ricezione; nei canali DMR color code, slot, contatto e lista dei gruppi restano quelli impostati. Un canale nuovo entra nella prima zona con un posto libero. Si scrivono canali, zone e liste di scansione; ID, nome, testo di accensione e impostazioni generali solo se li hai cambiati (finestra «Impostazioni»). Contatti, gruppi e messaggi non si toccano. Non provata su una radio vera: prima la sola lettura.
+6f5a1887	AnyTone AT-D168UV
 10a3ed24	AnyTone AT-D868UV
 9abb65d8	AnyTone AT-D878UV / AT-D878UV Plus
 bccf031b	AnyTone AT-D878UV II Plus
@@ -6915,6 +6917,48 @@ d1f25d27	Tasto laterale 3, pressione breve
 3721a7de	Tasto laterale 3, pressione lunga
 ec87d22c	«RT-5D CPS» 2.0.5
 c43e3a0f	Ritardo del risparmio della batteria
+c227c504	Nessuna funzione
+75e7a636	Riattiva una radio
+82f74fff	Controllo di una radio
+24f98b3d	Disattiva una radio
+9e84c73f	Potenza alta / bassa
+1243453e	Emergenza: avvia
+d3dd4e2c	Emergenza: ferma
+1d680711	Chiamata rapida 1
+1a680258	Chiamata rapida 2
+1b6803eb	Chiamata rapida 3
+20680bca	Chiamata rapida 4
+21680d5d	Chiamata rapida 5
+9e200135	Tasso di errore (BER)
+c7a53505	Ponte / diretto (talk around)
+6a72024b	Suoni
+034cedd7	Nome e accensione
+6b50c816	È un controllo del solo programma del costruttore: questo programma legge e scrive la radio anche quando c'è (come CHIRP). Sei cifre; «655350» è il valore di fabbrica e per il programma del costruttore vale «nessuna password». La modifica arriva alla radio quando la scrivi.
+cc897aa2	Suono 1
+cb89790f	Suono 2
+ca89777c	Suono 3
+c98975e9	Suono 4
+c8897456	Suono 5
+d601b2c3	Durata della pressione lunga
+10c5b665	Tasto giallo (pressione breve)
+73cd1256	Tasto giallo (pressione lunga)
+a343882c	Tasto blu (pressione breve)
+937b5c43	Tasto blu (pressione lunga)
+84eef59f	Tasto nero (pressione breve)
+f830792c	Tasto nero (pressione lunga)
+ac0d6317	Tasto {0} (pressione breve)
+cf531df6	Profilo dei suoni
+8a55a5b9	Suono dei messaggi
+60177a52	Suono delle chiamate private
+4d45d69d	Suono delle chiamate di gruppo
+327ba5d8	Volume del bip dei tasti
+fdf0d578	Avviso di batteria scarica
+2377f682	Volume dell'avviso di batteria scarica
+5d524a69	Attesa dopo una chiamata di gruppo
+2c850d42	Attesa dopo una chiamata privata
+57013456	Immagine e testo
+6cd8a9cf	Password di lettura attiva
+80f6c4c3	Password di scrittura attiva
 d6151086	Nel programma del costruttore questa voce è letta in modo diverso da come è scritta: qui si segue la scrittura. Se sulla radio l'effetto non è quello atteso, rimetti il valore di prima.
 4c6be8c8	Livello di voce che fa partire la trasmissione con il VOX.
 361de9e5	Tono di trasmissione
@@ -6950,7 +6994,6 @@ b2b0b49a	Banda che sta ricevendo
 58531701	Ascolto dei canali durante la radio
 66954822	Mentre si ascolta la radio FM la radio continua a sorvegliare il canale e passa alla chiamata quando arriva.
 d69474fa	Dopo questo tempo senza toccare i tasti il display si spegne.
-c227c504	Nessuna funzione
 73ea4b1b	Allarme remoto
 41bc3c33	Display acceso/spento
 4b24f37e	Blocco della frequenza
