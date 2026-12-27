@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANAUX, RELAIS ET FIRMWARE DES RADIOS ÉMETTEURS-RÉCEPTEURS
 =========================================================================
-Version 4.93.0 - un seul fichier exécutable, aucune installation, interface en 13
+Version 4.94.0 - un seul fichier exécutable, aucune installation, interface en 13
 langues.
 Auteur : Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Site web : https://iu0vyt.github.io/IU0VYT/
@@ -10,6 +10,19 @@ AUCUNE GARANTIE) : voir LICENSE.txt et AUTEURS_ET_LICENCES.txt.
 Ceci est la traduction française de LEGGIMI.txt (l'original italien est le texte de
 référence). Les nouveautés des versions précédentes se trouvent dans le CHANGELOG.txt
 italien du dossier principal (CHANGELOG.txt ici contient l'entrée 4.13 traduite).
+Nouveautés de la 4.94.0 :
+- Radtel RT518 et Retevis RT97L, nouvelles radios : RT518 avec 22 canaux et
+  15 réglages généraux, RT97L (relais portable, programme «Custom») avec 16
+  canaux et 20 réglages : fréquences, tonalités, puissance, largeur de
+  bande, balayage, squelch, durée maximale d'émission, voix, VOX, touches,
+  fonctions de relais. Liaison et mémoire reconstituées à partir des
+  programmes des constructeurs. «Identifier la radio» les reconnaît.
+- Mot de passe de programmation visible : avec douze radios (Radtel RT-493,
+  RT518; Retevis RT97L, RB37, RB637, RB689, RT48H, RT648H, RT86A (EU), RT86S
+  (PMR446), Mate Talk C5B, C65B), le mot de passe de programmation présent
+  dans la radio s'affiche parmi les réglages, en lecture seule. L'écriture
+  laisse toujours dans la radio celui qu'elle a.
+- Galerie : 883 modèles de 64 marques (834 avec canaux, 747 avec réglages).
 Nouveautés de la 4.93.0 :
 - Radtel RT-493, nouvelle radio : 199 canaux (fréquences, tonalités,
   puissance, largeur de bande, balayage) et 18 réglages généraux (squelch,

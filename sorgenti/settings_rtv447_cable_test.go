@@ -25,7 +25,7 @@ func TestSettingsRetevisCable447(t *testing.T) {
 		}
 		tb := settingsFor(id, got)
 		n := len(defs)
-		if _, ok := rtvPwDefs[id]; ok {
+		if _, ok := rtvPwDefs[id]; ok || rtvPhogrPw[id] { // 4.94: anche la password dei «PHOGR», in sola lettura
 			n++
 		}
 		if tb == nil || len(tb.Settings) != n { // in coda c'è la password di programmazione

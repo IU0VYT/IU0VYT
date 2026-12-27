@@ -1,6 +1,6 @@
 IU0VYT FLASH - KANÄLE, RELAIS UND FIRMWARE VON FUNKGERÄTEN
 ==========================================================
-Version 4.93.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
+Version 4.94.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
 Sprachen.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
@@ -11,6 +11,19 @@ Dies ist die deutsche Übersetzung von LEGGIMI.txt (das italienische Original is
 maßgebliche Text). Die Neuerungen früherer Versionen stehen im italienischen
 CHANGELOG.txt im Hauptordner (CHANGELOG.txt hier enthält den übersetzten Eintrag
 4.13).
+Neu in 4.94.0:
+- Radtel RT518 und Retevis RT97L, neue Funkgeräte: RT518 mit 22 Kanälen und 15
+  allgemeinen Einstellungen, RT97L (tragbares Relais, Programm «Custom») mit
+  16 Kanälen und 20 Einstellungen: Frequenzen, Töne, Leistung, Bandbreite,
+  Suchlauf, Squelch, Sendezeitbegrenzung, Sprachansage, VOX, Tasten,
+  Relaisfunktionen. Verbindung und Speicher wurden aus den Programmen der
+  Hersteller ermittelt. «Funkgerät identifizieren» erkennt sie.
+- Programmierpasswort sichtbar: bei zwölf Funkgeräten (Radtel RT-493, RT518;
+  Retevis RT97L, RB37, RB637, RB689, RT48H, RT648H, RT86A (EU), RT86S
+  (PMR446), Mate Talk C5B, C65B) wird das im Funkgerät gespeicherte
+  Programmierpasswort bei den Einstellungen angezeigt, nur zum Lesen. Beim
+  Schreiben bleibt weiterhin das im Funkgerät vorhandene erhalten.
+- Galerie: 883 Modelle von 64 Marken (834 mit Kanälen, 747 mit Einstellungen).
 Neu in 4.93.0:
 - Radtel RT-493, neues Funkgerät: 199 Kanäle (Frequenzen, Töne, Leistung,
   Bandbreite, Suchlauf) und 18 allgemeine Einstellungen (Squelch,

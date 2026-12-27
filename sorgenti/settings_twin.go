@@ -64,6 +64,7 @@ type twinSet struct {
 	within   [2]int   // se non zero: solo le voci con tutti i byte in [inizio, fine)
 	size     int      // se non zero: lunghezza minima dell'immagine (al posto di quella di CHIRP)
 	extra    []rtvSet // 4.90: voci che la classe di CHIRP non ha, ricavate dal programma
+	pw       bool     // 4.94: in coda la password di programmazione dei «PHOGR», in sola lettura (settings494.go)
 	// 4.90: voce di CHIRP → posizione giusta (il programma del costruttore e la memoria
 	// di una radio vera dicono che quella di CHIRP è sbagliata). Vale anche per un modello
 	// che CHIRP ha, purché own sia vero
@@ -248,6 +249,9 @@ func twinTable(tw twinSet) *setTable {
 	}
 	if len(tw.extra) > 0 {
 		t.Settings = append(t.Settings, rtvBuildTable(tw.class, t.Size, "", tw.extra).Settings...)
+	}
+	if tw.pw {
+		t.Settings = append(t.Settings, phogrPwDef())
 	}
 	return t
 }

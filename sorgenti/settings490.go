@@ -126,4 +126,12 @@ func init() {
 	} {
 		twinSettings[id] = t
 	}
+	// 4.94: i sette modelli «PHOGR» di questa tabella ricavati dai programmi del costruttore
+	// (quelli la cui scrittura conserva la password della radio: drv_rt493.go) la mostrano
+	// fra le impostazioni, in sola lettura
+	for _, id := range []string{"rt-rb37", "rt-rb637", "rt-rb689", "rt-rt86s-eu", "rt-rt86a-eu", "rt-rt48h", "rt-rt648h"} {
+		t := twinSettings[id]
+		t.pw = true
+		twinSettings[id] = t
+	}
 }

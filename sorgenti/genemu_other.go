@@ -1090,3 +1090,14 @@ func (rt493Fam) emu(m *genModel, img []byte) genEmu {
 	e.ident = []byte("P3207\x00\x00\xFF")
 	return e
 }
+
+// 4.94: Radtel RT518 e Retevis RT97L (famiglia «PHOGR»; identificativi come li vogliono i
+// programmi dei costruttori: il primo byte «P» — «P3» sulla RT97L — e l'ultimo FF)
+func (f ph494Fam) emu(m *genModel, img []byte) genEmu {
+	e := newRBEmu(f.o.spec, img)
+	e.ident = []byte("P3207\x00\x00\xFF")
+	if f.o == rt518Opt {
+		e.ident = []byte("P5180\x00\x00\xFF")
+	}
+	return e
+}

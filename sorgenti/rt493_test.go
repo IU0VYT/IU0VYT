@@ -180,7 +180,7 @@ func TestRT493Settings(t *testing.T) {
 	const id = "rtl-rt493"
 	img := make([]byte, rt493Size)
 	tb := settingsFor(id, img)
-	if tb == nil || len(tb.Settings) != 18 {
+	if tb == nil || len(tb.Settings) != 19 { // 4.94: + la password in sola lettura
 		t.Fatalf("tabella assente o con un altro numero di voci")
 	}
 	if settingsFor(id, img[:0x100]) != nil {
@@ -193,6 +193,12 @@ func TestRT493Settings(t *testing.T) {
 			t.Fatalf("voce %q doppia o senza nome", d.Key)
 		}
 		seen[d.Key] = true
+		if d.Key == "progpw" { // 4.94: sola lettura, vuota su una memoria a zero
+			if v, err := readSetting(d, img); err != nil || v != "" || !d.RO {
+				t.Fatalf("password su memoria a zero: %q (%v)", v, err)
+			}
+			continue
+		}
 		if v, err := readSetting(d, img); err != nil || (v != "0" && v != "false") {
 			t.Fatalf("%s su memoria a zero: %q (%v)", d.Key, v, err)
 		}

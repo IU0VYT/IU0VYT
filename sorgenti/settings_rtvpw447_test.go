@@ -46,8 +46,8 @@ func TestSettingsRetevisPassword447(t *testing.T) {
 		"rt-rb66", "rt-rb66p", "rt-rt68b", "rt-rt668b", "rt-rb669",
 		"rt-rb68", "rt-rb668", "rt-rt46", "rtl-kdc70", "rtl-rt12", "rtl-rt67", "rtl-a09", "rtl-n1"} // 4.90
 	// fuori dai conti: la H777 nuova versione ha la password e la tabella di CHIRP, C5B, C65B
-	// e (4.93) la Radtel RT-493 il contrario
-	if len(rtvPwDefs) != len(ids) || len(rtvSetDefs)+1-3 != len(ids) {
+	// e (4.93) la Radtel RT-493 il contrario, come (4.94) RT518 e RT97L
+	if len(rtvPwDefs) != len(ids) || len(rtvSetDefs)+1-5 != len(ids) {
 		t.Fatalf("%d modelli con la password, attesi %d", len(rtvPwDefs), len(ids))
 	}
 	const all = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"

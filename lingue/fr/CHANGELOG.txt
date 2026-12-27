@@ -7,6 +7,21 @@ complet des versions précédentes (1.0 - 4.12) se trouve dans l'original italie
 CHANGELOG.txt, dans le dossier principal du paquet ; les principales nouveautés de
 chaque version sont aussi résumées dans LISEZMOI.txt.
 
+4.94.0 (27/12/2026)
+-------------------
+- Radtel RT518 et Retevis RT97L, nouvelles radios : RT518 avec 22 canaux et
+  15 réglages généraux, RT97L (relais portable, programme «Custom») avec 16
+  canaux et 20 réglages : fréquences, tonalités, puissance, largeur de
+  bande, balayage, squelch, durée maximale d'émission, voix, VOX, touches,
+  fonctions de relais. Liaison et mémoire reconstituées à partir des
+  programmes des constructeurs. «Identifier la radio» les reconnaît.
+- Mot de passe de programmation visible : avec douze radios (Radtel RT-493,
+  RT518; Retevis RT97L, RB37, RB637, RB689, RT48H, RT648H, RT86A (EU), RT86S
+  (PMR446), Mate Talk C5B, C65B), le mot de passe de programmation présent
+  dans la radio s'affiche parmi les réglages, en lecture seule. L'écriture
+  laisse toujours dans la radio celui qu'elle a.
+- Galerie : 883 modèles de 64 marques (834 avec canaux, 747 avec réglages).
+
 4.93.0 (27/12/2026)
 -------------------
 - Radtel RT-493, nouvelle radio : 199 canaux (fréquences, tonalités,

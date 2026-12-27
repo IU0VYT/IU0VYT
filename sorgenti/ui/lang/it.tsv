@@ -2743,6 +2743,7 @@ a06848a8	Retevis R1
 9ccbd27f	KD-C1 Plus
 ba61f15a	Radtel H300
 729954b0	Radtel IP68
+e59ca02c	RT97L Custom
 f4fe3894	30 canali GMRS senza nome. I canali con una frequenza GMRS fissa non si cancellano e non cambiano frequenza (come in CHIRP).
 bc7c87a1	Canali e impostazioni con il driver di CHIRP (classe {0}), verificato con i test automatici: lettura, scrittura e byte scambiati con la radio identici a CHIRP. I file .img si aprono anche con CHIRP.
 d0b9ada6	Canali con il driver di CHIRP (classe {0}), verificato con i test automatici: lettura, scrittura e byte scambiati con la radio identici a CHIRP. I file .img si aprono anche con CHIRP.
@@ -3972,6 +3973,8 @@ fbde8d37	OpenGD77 (Radioddity GD-77 / GD-77S, Baofeng DM-1801 / RD-5R)
 5a30f7a7	OpenGD77 per la famiglia MD-UV380 (OpenUV380, OpenDM1701)
 a7739de5	risposta della radio non valida per il blocco 0x{0}
 32306b70	OpenGD77 {0} ({1})
+af78879d	Radtel RT518
+d62477a1	Retevis RT97L
 3d94f8a1	0123456789- ABCDEFGHIJKLMNOPQRSTUVWXYZ +
 b66c4a44	Puxing PX-777
 38ead791	Accendi la radio con il cavo collegato. 128 canali con nomi di 6 caratteri; la gamma di frequenze è quella scritta nella radio. Toni: CTCSS in trasmissione, TSQL (stesso tono) o DCS (stesso codice); il blocco del canale occupato si azzera, come in CHIRP. Driver di CHIRP.
@@ -5775,6 +5778,26 @@ e2047813	Tipo di coda
 364e9cef	Speciale
 c6574f94	Tasto superiore, pressione breve
 c8e83f55	Tasto superiore, pressione lunga
+0de9641d	Password di programmazione (sola lettura)
+60e16df1	Password che il programma del costruttore chiede prima di leggere o scrivere la radio; vuota = nessuna password. Questo programma legge e scrive la radio anche quando c'è, e in scrittura lascia sempre nella radio quella che ha: qui la puoi solo vedere.
+2cc30838	Password
+65b4c0ef	Acceso
+06f13811	Indicatore della batteria
+56af356e	Blocco dei tasti
+af2e4c90	Modo del salto di frequenza
+bc510dbc	Copia della frequenza con un tasto
+74f576af	Volume
+4cb24119	Livello dell'uscita audio
+efd3efcf	Eliminazione della coda (STE)
+904ec49c	Ritardo del ripetitore
+5d55e54d	Modalità ripetitore
+a6367280	Lingua dei menu
+7d6202b3	Modo del display
+30dd3eff	Canale
+f5a409c3	Canale e frequenza
+7978a881	Retroilluminazione
+3f818d7f	Automatica
+bf27970e	Modo per le basse temperature
 a1ffae22	Radio e identificativo DMR
 0f04dab2	Funzionamento
 0664e2f4	Toni e segnalazioni
@@ -5793,7 +5816,6 @@ ccfa337a	Amatoriale
 48392b85	Professionale
 5e550a7a	Modalità di funzionamento
 09f1c584	In modalità professionale la radio blocca alcuni menu e alcune funzioni dei tasti.
-30dd3eff	Canale
 49ce251a	Canale mostrato come
 7e413e21	Luminosità del display
 994331c3	Orologio sul display
@@ -5929,7 +5951,6 @@ a0ee96a9	Permette di leggere e scrivere la radio via Bluetooth (con l'app del co
 29632a8c	Con la programmazione Bluetooth attiva chiunque sia vicino può tentare di leggere o modificare la radio.
 6ea04692	programma BT-11_CPS del costruttore (finestra «Optional Features»)
 c0948633	APRS
-65b4c0ef	Acceso
 cc75630e	Argentina
 a32c5208	Nord America
 d8dcbe9b	Europa
@@ -6184,7 +6205,6 @@ cadc28e4	Nome piccolo e frequenza grande
 dac33b20	Nome grande e frequenza piccola
 c7ed3a37	Visualizzazione del canale
 ef7d3d0c	In ricezione e trasmissione
-7978a881	Retroilluminazione
 273f9c70	Eliminazione della coda in trasmissione
 33d26562	VFO nascosto
 eaadd05d	6 min
@@ -6334,7 +6354,6 @@ eece1e5a	Inversione di fase del CTCSS a fine trasmissione
 0db69645	Tecnica per eliminare la coda di rumore con i toni CTCSS.
 210cf05b	(tone burst|tone-burst frequency|pilot tone)
 f7f1b70d	relay mode
-5d55e54d	Modalità ripetitore
 a16b0445	La radio ritrasmette i segnali ricevuti (funzione di ponte ripetitore).
 be3ba026	(roger|roger beep)
 089a8fb0	Segnale di fine trasmissione (roger beep)
@@ -6434,7 +6453,6 @@ e08e7fb5	(beep|key beep|beep tone|beep prompt)
 58cd78b2	(language|voice language)
 d7710a6d	Lingua dei menu e/o della guida vocale.
 32974205	volume level
-74f576af	Volume
 9f698d13	Volume.
 5304c0ab	Ricezione AM
 0229cc99	Ricezione in AM (banda aeronautica).
@@ -6707,7 +6725,6 @@ e03f891d	zone change
 3b0348de	native warn
 f8fe9e05	remote warn
 3d24a20b	key lock
-56af356e	Blocco dei tasti
 84dd6e64	group call
 eccb9835	Chiamata di gruppo
 4c422a5d	vox delay
@@ -6745,7 +6762,6 @@ c5c0f863	Orientamento del display
 d4cb972c	Capovolto
 54ddadcd	Che cosa compare all'accensione: un'immagine, il testo del messaggio di accensione o la tensione della batteria.
 c5ce8c07	Testo (messaggio di accensione)
-a6367280	Lingua dei menu
 9d9aa3d9	Doppio ascolto (dual watch)
 14f64e9c	Come la radio ascolta le due bande: una sola banda, doppio ascolto (controlla entrambe le bande e si ferma su quella attiva) o due bande visualizzate con ascolto della sola banda principale.
 d0f97002	Banda singola
@@ -6755,7 +6771,6 @@ f2d56fb5	Due bande, doppio ascolto
 aa5f8a34	Banda (A superiore, B inferiore) usata per trasmettere e mostrata come principale.
 15feaed1	Soglia del segnale sotto la quale l'audio resta muto. 0 = squelch aperto (si sente sempre il fruscio), 9 = solo segnali molto forti. Valori tipici 2-4.
 242655f3	0 (aperto)
-efd3efcf	Eliminazione della coda (STE)
 5613ade5	Elimina il rumore che si sente quando l'altra stazione smette di trasmettere: con tono a 55 Hz o con inversione di fase del subtono (120°, 180°, 240°). Deve essere uguale su tutte le radio del gruppo.
 6a28a97f	Fase 120°
 f2ffe235	Fase 180°
@@ -6869,9 +6884,7 @@ c37e6b8b	Mostra il tono ricevuto
 70b0b3c1	Controllo del tono ricevuto
 945242e3	Icona
 7a9f4017	Percentuale
-06f13811	Indicatore della batteria
 c556b943	documentazione pubblicata dall'autore del firmware nicFW (nicsure/nicfw2docs)
-2cc30838	Password
 7e35a238	1 ora
 1a741a29	2 ore
 91329094	Retevis RA89G

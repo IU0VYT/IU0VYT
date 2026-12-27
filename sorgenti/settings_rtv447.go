@@ -490,6 +490,9 @@ func rtvMemSize(m *genModel) int {
 	if _, ok := m.Fam.(rt493Fam); ok { // 4.93
 		return rt493Size
 	}
+	if f, ok := m.Fam.(ph494Fam); ok { // 4.94
+		return f.o.spec.memsize
+	}
 	switch o := m.Opt.(type) {
 	case *h777v4Opt:
 		return o.memsize
@@ -516,6 +519,9 @@ func rtvSetTable(kind string) *setTable {
 	t := rtvBuildTable(kind, rtvMemSize(m), "programma del costruttore "+m.Name, defs)
 	if d, ok := rtvPwDef(kind); ok {
 		t.Settings = append(t.Settings, d) // sempre l'ultima voce
+	}
+	if rtvPhogrPw[kind] { // 4.94: password dei «PHOGR», in sola lettura
+		t.Settings = append(t.Settings, phogrPwDef())
 	}
 	rtvSetCache[kind] = t
 	return t
