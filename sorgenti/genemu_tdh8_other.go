@@ -89,6 +89,9 @@ func (e *tdh8Emu) serve(p Port) error {
 			return err
 		}
 		addr, n := int(h[0])<<8|int(h[1]), int(h[2])
+		if o.skip(addr) { // 4.91: zona che il programma del costruttore non tocca mai
+			return fmt.Errorf("blocco 0x%04X fuori dalla memoria", addr)
+		}
 		switch c {
 		case 'R':
 			d := bytes.Repeat([]byte{0xFF}, n)

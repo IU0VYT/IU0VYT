@@ -1,6 +1,6 @@
 IU0VYT FLASH - CHANNELS, REPEATERS AND FIRMWARE OF TRANSCEIVER RADIOS
 =====================================================================
-Version 4.90.0 - a single executable file, no installation, interface in 13 languages.
+Version 4.91.0 - a single executable file, no installation, interface in 13 languages.
 Author: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
 Source code and releases: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,13 @@ WARRANTY): see LICENSE.txt and AUTHORS_AND_LICENSES.txt.
 This is the English translation of LEGGIMI.txt (the Italian original is the reference
 text). The news of the earlier versions is in the Italian CHANGELOG.txt in the main
 folder (CHANGELOG.txt here contains the translated 4.13 entry).
+What's new in 4.91.0:
+- Radtel, 6 new radios: RT-733, RT-751, RT-463, RT-770, RT-780 and IP68:
+  channels and general settings, with protocol and memory worked out from the
+  manufacturer's programs (they belong to the RT-730 family). «Identify
+  Radio» looks for them last, so that recognising the other radios does not
+  get slower.
+- Gallery: 879 models of 64 brands (830 with channels, 743 with settings).
 What's new in 4.90.0:
 - Retevis, 11 new radios: RB37, RB637, RB689, RT48H, RT648H, RT46, C5B, C65B,
   the European versions of the RT86S (PMR446) and RT86A, and the R1 mobile:

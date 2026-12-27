@@ -124,7 +124,29 @@ type tdh8Opt struct {
 	// campi in più (gruppo dello scrambler nel byte 12, modo di ricezione nei bit 0-1
 	// del byte 15) che qui si conservano.
 	cps26 bool
+	// 4.91: Radtel RT-733, RT-751, RT-463, RT-770, RT-780 e IP68 (programmi del
+	// costruttore, non in CHIRP; mappa dei canali della RT-730).
+	// loose: caratteri ammessi nel quarto byte dell'identificativo: il programma
+	// controlla solo «P31», quel byte e l'ultimo (FF);
+	// hole: il programma non legge e non scrive mai 0x1F40-0x1FFF (nel file FF);
+	// keep: modificando un canale restano com'erano tutti i bit che il programma
+	// non mostra nella griglia (byte 12, 13 e 15; nel byte 14 tutto tranne potenza
+	// e larghezza di banda); con due sole potenze conta il bit 0x10.
+	loose string
+	hole  bool
+	keep  bool
 }
+
+// identOK: l'identificativo letto è quello del modello
+func (o *tdh8Opt) identOK(resp []byte) bool {
+	if o.loose == "" {
+		return bytes.Equal(resp, o.ident)
+	}
+	return len(resp) == 8 && string(resp[:3]) == "P31" && strings.IndexByte(o.loose, resp[3]) >= 0 && resp[7] == 0xFF
+}
+
+// skip: blocco che il programma del costruttore non legge e non scrive
+func (o *tdh8Opt) skip(a int) bool { return o.hole && a >= 0x1F40 && a < 0x2000 }
 
 // tdh8End: chiusura del collegamento. CHIRP manda 'E'; il programma del 2026 manda
 // un blocco di 32 byte che comincia con «CE» (anche dopo la lettura).
@@ -201,6 +223,9 @@ func (f tdh8Fam) Get(m *genModel, img []byte, i int) *Chan {
 	}
 	c.Narrow = r.F("wide").Bool(img) // bit «wide» a 1 = banda stretta (NFM in CHIRP)
 	pv := r.F("lowpower").Int(img)
+	if o.keep && len(o.pow) == 2 {
+		pv &= 1 // due potenze: il programma guarda solo il bit 0x10
+	}
 	c.Power = m.Powers[0].Sem // valore non valido: la più bassa, come CHIRP
 	for k, v := range o.pow {
 		if v == pv {
@@ -316,6 +341,12 @@ func (f tdh8Fam) Set(m *genModel, img []byte, i int, c *Chan) error {
 			r.F("pttid").SetInt(img, pttid)
 			r.F("freqhop").SetInt(img, freqhop)
 		}
+		if o.keep { // 4.91: il resto del canale (scrambler, compander, salto…) resta com'era
+			cur := append([]byte{}, r.Raw(img)...)
+			cur[12], cur[13], cur[15] = old[12], old[13], old[15]
+			cur[14] = cur[14]&0x38 | old[14]&^0x38
+			r.SetRaw(img, cur)
+		}
 	}
 	return nil
 }
@@ -410,7 +441,7 @@ func (s *tdh8Sess) ident(m *genModel) ([]byte, error) {
 		}
 		return nil, rErr("la radio ha rifiutato la copia")
 	}
-	if !bytes.Equal(resp, o.ident) {
+	if !o.identOK(resp) {
 		return resp, rErr("la radio si identifica come %q, non come %s: scegli la versione giusta", resp, m.Name)
 	}
 	return resp, nil
@@ -440,13 +471,21 @@ func (f tdh8Fam) Download(ctx context.Context, m *genModel, port string, prog Pr
 	defer p.Close()
 	s := &tdh8Sess{ctx: ctx, p: p}
 	prog(0, o.memsize, "Collegamento con la radio…")
-	if _, err := s.ident(m); err != nil {
+	id, err := s.ident(m)
+	if err != nil {
 		return nil, "", genFail("Identificazione", err)
 	}
 	data := append([]byte{}, o.ident...)
+	if o.loose != "" {
+		data = append([]byte{}, id...) // l'identificativo vero della radio resta nel file
+	}
 	for a := 0; a < o.memsize; a += 0x20 {
 		if ctx.Err() != nil {
 			return nil, "", errCancelled
+		}
+		if o.skip(a) {
+			data = append(data, bytes.Repeat([]byte{0xFF}, 0x20)...)
+			continue
 		}
 		prog(a, o.memsize, "Lettura…")
 		b, err := s.read(a)
@@ -484,6 +523,9 @@ func (f tdh8Fam) Upload(ctx context.Context, m *genModel, port string, img []byt
 	for a := 0; a < o.memsize; a += 0x20 {
 		if ctx.Err() != nil {
 			return "", errCancelled
+		}
+		if o.skip(a) {
+			continue
 		}
 		prog(a, o.memsize, "Scrittura…")
 		d := img[a+8 : a+40]
