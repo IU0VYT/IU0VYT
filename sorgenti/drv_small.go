@@ -2472,6 +2472,9 @@ type rt22Opt struct {
 	magic   string
 	noMode  bool
 	noPatch bool
+	// badID1 (4.92, Radtel RT-10): con anyID, secondi byte dell'identificativo che il
+	// programma del costruttore rifiuta («tipo di radio errato»)
+	badID1 string
 }
 
 func (o *rt22Opt) hello() []byte {
@@ -2554,6 +2557,19 @@ func init() {
 	c1t.DCS = dtcsAll()
 	c1t.Notes = "Radio PMR446 senza nomi dei canali. " + chirpExpNote
 	genRegister(c1t)
+	// 4.92: Radtel RT-10, dal programma del costruttore «KD-C1» (Radtel): saluto
+	// «PROGRGS» a 9600 baud, 0x02 → 8 byte (rifiutati solo se il secondo è «F» o
+	// zero), 0x06, 0x07 → «N», blocchi R / W con l'intestazione «W»; canali da 16
+	// byte da 0x0010 con i toni della RT22 (DCS 0x2800 + codice, 0x8000 invertito) e
+	// impostazioni da 0x012F: è la memoria della WLN KD-C1 di CHIRP. L'identificativo
+	// di una RT-10 vera non è noto: la scheda si sceglie a mano.
+	rt10 := mk("rtl-rt10", "RT-10", "KDC1", "Radtel RT-10", &rt22Opt{memsize: 0x0400, ranges: rtr, anyID: true, badID1: "F\x00"})
+	rt10.Vendor = "Radtel"
+	rt10.NoChirp = true
+	rt10.Fam = kdc1tFam{}
+	rt10.Notes = "Radio senza display: i canali non hanno nome. Ricavato dal programma del costruttore: " +
+		"stessa memoria della WLN KD-C1 di CHIRP (nei file .img compare come KD-C1). Non provata su una radio vera: prima la sola lettura."
+	genRegister(rt10)
 }
 
 // kdc1tFam (4.68): WLN KD-C1T, famiglia della RT22 con un saluto suo
@@ -2708,7 +2724,7 @@ func (s *rawSess) rt22Enter(o *rt22Opt) ([]byte, error) {
 		return nil, err
 	}
 	id := readUpTo(s.ctx, s.p, 8, time.Second)
-	found := o.anyID && len(id) == 8
+	found := o.anyID && len(id) == 8 && !(o.badID1 != "" && strings.IndexByte(o.badID1, id[1]) >= 0)
 	for _, fp := range o.fileid {
 		if bytes.Contains(id, fp) {
 			found = true

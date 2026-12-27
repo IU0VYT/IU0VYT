@@ -146,6 +146,15 @@ var twinSettings = map[string]twinSet{
 	"bf-t22": {class: "W31E", prog: "«Baofeng T22 CPS» (PMR446)",
 		only:  []string{"squelch", "tot", "vox", "voxgain", "voxdelay", "save", "beep"},
 		limit: map[string]int{"voxgain": 6, "voxdelay": 6}},
+	// 4.92, Radtel RT-10: il programma del costruttore «KD-C1» legge il blocco a 0x0100
+	// alle posizioni della classe KDC1 di CHIRP (voce 0x12F: spento, cinese, inglese;
+	// TOT 0x130: spento e 15-600 s; squelch 0x134: 0-9; risparmio 0x135; beep 0x136;
+	// VOX 0x139; livello 0x13A: spento e 1-9; ritardo 0x13B: sei valori da 0,5 a 3 s;
+	// tasto PF2 0x13E: scansione, allarme locale, allarme a distanza). I messaggi
+	// incorporati della classe di CHIRP non si mostrano (non confrontati).
+	"rtl-rt10": {class: "KDC1", prog: "«KD-C1» (Radtel RT-10)",
+		only:  []string{"squelch", "tot", "voice", "pf2key", "vox", "voxgain", "voxdelay", "save", "beep"},
+		limit: map[string]int{"voxgain": 10, "voxdelay": 6}},
 	// 4.44, Radtel RT-69 GPS: la memoria è quella della Wouxun KG-UV8D Plus. Nel
 	// programma del costruttore «RT-69 GPS» (889G.exe) le due griglie delle
 	// impostazioni leggono e scrivono gli stessi indirizzi della classe

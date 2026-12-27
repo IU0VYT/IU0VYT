@@ -300,7 +300,7 @@ func TestSettings442Bfd(t *testing.T) {
 // gemelle con la tabella di CHIRP ristretta alle voci confermate dal programma
 func TestSettings442Twins(t *testing.T) {
 	wantN := map[string]int{"bf-uv17r": 85, "bf-uv21r": 85, "bf-uv21l": 85, "bf-uv25plus": 99, "bf-uv28pro": 99,
-		"bf-uv29pro": 36, "bf-uv7b": 36, "bf-ar152pro": 36, "bf-t22": 7}
+		"bf-uv29pro": 36, "bf-uv7b": 36, "bf-ar152pro": 36, "bf-t22": 7, "rtl-rt10": 9}
 	same := 0
 	for _, tw := range twinSettings {
 		if !tw.anyClass { // quelle con una classe propria hanno la loro prova (settings443_test.go)
@@ -328,7 +328,13 @@ func TestSettings442Twins(t *testing.T) {
 		if len(tb.Settings) != n {
 			t.Fatalf("%s: %d impostazioni invece di %d", kind, len(tb.Settings), n)
 		}
-		if !strings.HasPrefix(tb.Source, "CHIRP+programma del costruttore «") || tb.Size != src.Size {
+		// 4.92: se l'immagine del driver è più corta di quella di CHIRP (RT-10: CHIRP
+		// aggiunge 8 byte in coda), la tabella è quella adattata da fitSetTable
+		wantSize := src.Size
+		if len(img) < wantSize {
+			wantSize = len(img)
+		}
+		if !strings.HasPrefix(tb.Source, "CHIRP+programma del costruttore «") || tb.Size != wantSize {
 			t.Fatalf("%s: origine %q, dimensione %d", kind, tb.Source, tb.Size)
 		}
 		byKey := map[string]*setDef{}
