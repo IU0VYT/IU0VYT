@@ -487,6 +487,9 @@ var (
 
 // rtvMemSize: memoria del modello (0 se non è uno dei modelli di questa tabella)
 func rtvMemSize(m *genModel) int {
+	if _, ok := m.Fam.(rt493Fam); ok { // 4.93
+		return rt493Size
+	}
 	switch o := m.Opt.(type) {
 	case *h777v4Opt:
 		return o.memsize

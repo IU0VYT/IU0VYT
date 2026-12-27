@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANAIS, REPETIDORES E FIRMWARE DOS RÁDIOS TRANSCETORES
 =====================================================================
-Versão 4.92.0 - um só ficheiro executável, sem instalação, interface em 13 línguas.
+Versão 4.93.0 - um só ficheiro executável, sem instalação, interface em 13 línguas.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sítio web: https://iu0vyt.github.io/IU0VYT/
 Código-fonte e versões: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,18 @@ QUALQUER GARANTIA): ver LICENSE.txt e AUTORES_E_LICENCAS.txt.
 Esta é a tradução portuguesa de LEGGIMI.txt (o original italiano é o texto de
 referência). As novidades das versões anteriores estão no CHANGELOG.txt italiano da
 pasta principal (CHANGELOG.txt aqui contém a entrada 4.13 traduzida).
+Novidades da 4.93.0:
+- Radtel RT-493, rádio novo: 199 canais (frequências, tons, potência,
+  largura de banda, varrimento) e 18 definições gerais (squelch, tempo
+  máximo de transmissão, voz, VOX, retroiluminação, poupança de bateria,
+  teclas), com a ligação e a memória obtidas a partir do programa do
+  fabricante. «Identificar rádio» reconhece-o.
+- A palavra-passe de programação do rádio fica protegida: com o Radtel
+  RT-493 e os Retevis RB37, RB637, RB689, RT48H, RT648H, RT86A (EU), RT86S
+  (PMR446), Mate Talk C5B e C65B a escrita já não altera a palavra-passe de
+  programação guardada no rádio, mesmo ao escrever um ficheiro novo ou lido
+  de outro rádio.
+- Galeria: 881 modelos de 64 marcas (832 com canais, 745 com definições).
 Novidades da 4.92.0:
 - Radtel RT-10, rádio novo: canais e definições gerais (squelch, tempo
   máximo de transmissão, VOX, voz, tecla PF2, poupança de bateria, bip), com

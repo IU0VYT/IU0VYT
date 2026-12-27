@@ -1216,6 +1216,16 @@ type rbSpec struct {
 	// senza controllarlo. Qui si fa lo stesso: una risposta mancante o diversa da 06
 	// non ferma il dialogo
 	softAck bool
+	// 4.93 (Radtel RT-493, programma nativo del costruttore): lastFF: dell'identificativo
+	// il programma controlla anche l'ultimo degli 8 byte, che deve essere FF
+	lastFF bool
+	// 4.93 (RT-493, Mate Talk C5B e C65B): keepFirst: byte del primo blocco che la
+	// scrittura non cambia mai. Sono i sei caratteri della password di programmazione
+	// (0x0D-0x0F e 0x1D-0x1F): i programmi del costruttore, entrati in programmazione,
+	// prima di scrivere chiedono alla radio il blocco 0x0000. Qui si fa la stessa
+	// lettura e nei dati da scrivere si mettono quei byte come sono nella radio, così
+	// un file nato altrove non cambia (e non toglie) la password della radio
+	keepFirst []int
 }
 
 // rbAckOK: esito della conferma attesa dalla radio dopo un 06 (vedi softAck)
@@ -1318,6 +1328,9 @@ func (s *rawSess) rbEnter(sp *rbSpec) error {
 	} else {
 		id = readUpTo(s.ctx, s.p, len(sp.finger), sp.to)
 		known = bytes.Equal(id, sp.finger)
+	}
+	if known && sp.lastFF && (len(id) != 8 || id[7] != 0xFF) {
+		known = false
 	}
 	if !known {
 		if !sp.quiet {
@@ -1456,8 +1469,39 @@ func rbUpload(ctx context.Context, port string, baud int, sp *rbSpec, img []byte
 	if sp.wblock > 0 {
 		wb = sp.wblock
 	}
+	if len(sp.keepFirst) > 0 {
+		cmd := []byte{'R', 0, 0, byte(sp.block)}
+		if err := s.rbSend(sp, cmd); err != nil {
+			return err
+		}
+		first := readUpTo(ctx, s.p, 4+sp.block, sp.to)
+		if len(first) != 4+sp.block || !bytes.Equal(first[:4], append([]byte{'W'}, cmd[1:]...)) {
+			if !sp.quiet {
+				_ = s.send(sp.exitCmd())
+			}
+			if ctx.Err() != nil {
+				return errCancelled
+			}
+			return rErr("lettura del blocco 0x%04X non riuscita", 0)
+		}
+		if !sp.noAck && !sp.noAckFirst {
+			if err := s.rbSend(sp, []byte{0x06}); err != nil {
+				return err
+			}
+			if !s.rbAckOK(sp, 0x06) {
+				return rErr("nessuna conferma leggendo il blocco 0x%04X", 0)
+			}
+		}
+		img = append([]byte{}, img...)
+		for _, a := range sp.keepFirst {
+			img[a] = first[4+a]
+		}
+	}
 	for _, r := range sp.ranges {
 		for a := r[0]; a < r[1]; a += wb {
+			if ctx.Err() != nil {
+				return errCancelled
+			}
 			prog(a, sp.memsize, "Scrittura…")
 			if err := s.rbSend(sp, append([]byte{'W', byte(a >> 8), byte(a), byte(wb)}, img[a:a+wb]...)); err != nil {
 				return err

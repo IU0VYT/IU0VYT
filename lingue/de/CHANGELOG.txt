@@ -7,6 +7,20 @@ vollständige Geschichte der früheren Versionen (1.0 - 4.12) steht im italienis
 Original CHANGELOG.txt im Hauptordner des Pakets; die wichtigsten Neuerungen jeder
 Version sind auch in LIESMICH.txt zusammengefasst.
 
+4.93.0 (27.12.2026)
+-------------------
+- Radtel RT-493, neues Funkgerät: 199 Kanäle (Frequenzen, Töne, Leistung,
+  Bandbreite, Suchlauf) und 18 allgemeine Einstellungen (Squelch,
+  Sendezeitbegrenzung, Sprachansage, VOX, Beleuchtung, Batteriesparen,
+  Tasten); Verbindung und Speicher wurden aus dem Programm des Herstellers
+  ermittelt. «Funkgerät identifizieren» erkennt es.
+- Das Programmierpasswort des Funkgeräts bleibt erhalten: beim Radtel RT-493
+  und bei den Retevis RB37, RB637, RB689, RT48H, RT648H, RT86A (EU), RT86S
+  (PMR446), Mate Talk C5B und C65B ändert das Schreiben das im Funkgerät
+  gespeicherte Programmierpasswort nicht mehr, auch wenn eine neue oder von
+  einem anderen Funkgerät gelesene Datei geschrieben wird.
+- Galerie: 881 Modelle von 64 Marken (832 mit Kanälen, 745 mit Einstellungen).
+
 4.92.0 (27.12.2026)
 -------------------
 - Radtel RT-10, neues Funkgerät: Kanäle und allgemeine Einstellungen

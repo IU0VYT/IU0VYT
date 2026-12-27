@@ -1082,3 +1082,11 @@ func genEmuFor(m *genModel, img []byte) genEmu {
 	}
 	return nil
 }
+
+// 4.93: Radtel RT-493 (stesso dialogo della famiglia «PHOGR»; l'identificativo finisce
+// con FF, come vuole il programma del costruttore)
+func (rt493Fam) emu(m *genModel, img []byte) genEmu {
+	e := newRBEmu(rt493Spec, img)
+	e.ident = []byte("P3207\x00\x00\xFF")
+	return e
+}

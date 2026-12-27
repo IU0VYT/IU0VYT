@@ -24,7 +24,8 @@ func TestSettingsRetevis447(t *testing.T) {
 	ids := []string{"rt-b3b", "rt-b63b", "rt-rt22p", "rt-rt622p", "rt-rb666", "rt-rb666p", "rt-rb45", "rt-rb645", "rt-rb47",
 		"rt-b3h", "rt-b63h", "rt-rb647", "rt-rt68h", "rt-rt668h", "rt-nr10", "rt-nr610", "rt-rb66s", "rt-rb666s", "rt-rb65",
 		"rt-rb66", "rt-rb66p", "rt-rt68b", "rt-rt668b", "rt-rb669",
-		"rt-rb68", "rt-rb668", "rt-rt46", "rtl-kdc70", "rtl-rt12", "rtl-rt67", "rtl-a09", "rtl-n1", "rt-c5b", "rt-c65b"} // 4.90
+		"rt-rb68", "rt-rb668", "rt-rt46", "rtl-kdc70", "rtl-rt12", "rtl-rt67", "rtl-a09", "rtl-n1", "rt-c5b", "rt-c65b", // 4.90
+		"rtl-rt493"} // 4.93
 	if len(rtvSetDefs) != len(ids) {
 		t.Fatalf("%d tabelle, attese %d", len(rtvSetDefs), len(ids))
 	}
@@ -55,6 +56,9 @@ func TestSettingsRetevis447(t *testing.T) {
 		pw := rtvPwDefs[id]
 		// parte di memoria che il driver scrive
 		var ranges [][2]int
+		if _, ok := m.Fam.(rt493Fam); ok { // 4.93
+			ranges = rt493Spec.ranges
+		}
 		switch o := m.Opt.(type) {
 		case *h777v4Opt:
 			ranges = [][2]int{{0, o.memsize}}
@@ -125,7 +129,7 @@ func TestSettingsRetevis447(t *testing.T) {
 			}
 		}
 	}
-	if total != 336 { // 241 fino alla 4.89, 95 nella 4.90
+	if total != 354 { // 4.93: + 18 della Radtel RT-493 // 241 fino alla 4.89, 95 nella 4.90
 		t.Fatalf("%d voci in tutto: se sono cambiate va aggiornata anche la scheda", total)
 	}
 	// posizioni e valori scritti a mano dalla scheda

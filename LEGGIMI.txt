@@ -1,11 +1,23 @@
 IU0VYT FLASH - CANALI, PONTI E FIRMWARE DELLE RADIO RICETRASMITTENTI
 ====================================================================
-Versione 4.92.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
+Versione 4.93.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
 Autore: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sito web: https://iu0vyt.github.io/IU0VYT/
 Codice sorgente e rilasci: https://github.com/IU0VYT/IU0VYT
 Licenza: GNU General Public License versione 3 o successiva (software libero, SENZA
 ALCUNA GARANZIA): vedi LICENSE.txt e AUTORI_E_LICENZE.txt.
+Novità della 4.93.0:
+- Radtel RT-493, radio nuova: 199 canali (frequenze, toni, potenza, banda,
+  scansione) e 18 impostazioni generali (squelch, tempo massimo di
+  trasmissione, voce, VOX, retroilluminazione, risparmio della batteria,
+  tasti), con collegamento e memoria ricavati dal programma del costruttore.
+  «Identifica Radio» la riconosce.
+- Password di programmazione della radio al sicuro: con la Radtel RT-493 e
+  con le Retevis RB37, RB637, RB689, RT48H, RT648H, RT86A (EU), RT86S
+  (PMR446), Mate Talk C5B e C65B la scrittura non cambia più la password di
+  programmazione che c'è nella radio, anche quando si scrive un file nuovo o
+  letto da un'altra radio.
+- Galleria: 881 modelli di 64 marche (832 con canali, 745 con impostazioni).
 Novità della 4.92.0:
 - Radtel RT-10, radio nuova: canali e impostazioni generali (squelch, tempo
   massimo di trasmissione, VOX, voce, tasto PF2, risparmio della batteria,

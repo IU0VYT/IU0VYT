@@ -1,6 +1,6 @@
 IU0VYT FLASH - KANÄLE, RELAIS UND FIRMWARE VON FUNKGERÄTEN
 ==========================================================
-Version 4.92.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
+Version 4.93.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
 Sprachen.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
@@ -11,6 +11,18 @@ Dies ist die deutsche Übersetzung von LEGGIMI.txt (das italienische Original is
 maßgebliche Text). Die Neuerungen früherer Versionen stehen im italienischen
 CHANGELOG.txt im Hauptordner (CHANGELOG.txt hier enthält den übersetzten Eintrag
 4.13).
+Neu in 4.93.0:
+- Radtel RT-493, neues Funkgerät: 199 Kanäle (Frequenzen, Töne, Leistung,
+  Bandbreite, Suchlauf) und 18 allgemeine Einstellungen (Squelch,
+  Sendezeitbegrenzung, Sprachansage, VOX, Beleuchtung, Batteriesparen,
+  Tasten); Verbindung und Speicher wurden aus dem Programm des Herstellers
+  ermittelt. «Funkgerät identifizieren» erkennt es.
+- Das Programmierpasswort des Funkgeräts bleibt erhalten: beim Radtel RT-493
+  und bei den Retevis RB37, RB637, RB689, RT48H, RT648H, RT86A (EU), RT86S
+  (PMR446), Mate Talk C5B und C65B ändert das Schreiben das im Funkgerät
+  gespeicherte Programmierpasswort nicht mehr, auch wenn eine neue oder von
+  einem anderen Funkgerät gelesene Datei geschrieben wird.
+- Galerie: 881 Modelle von 64 Marken (832 mit Kanälen, 745 mit Einstellungen).
 Neu in 4.92.0:
 - Radtel RT-10, neues Funkgerät: Kanäle und allgemeine Einstellungen
   (Rauschsperre, Sendezeitbegrenzung, VOX, Sprachansage, PF2-Taste,

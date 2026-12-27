@@ -1,6 +1,6 @@
 IU0VYT FLASH - CHANNELS, REPEATERS AND FIRMWARE OF TRANSCEIVER RADIOS
 =====================================================================
-Version 4.92.0 - a single executable file, no installation, interface in 13 languages.
+Version 4.93.0 - a single executable file, no installation, interface in 13 languages.
 Author: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
 Source code and releases: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,17 @@ WARRANTY): see LICENSE.txt and AUTHORS_AND_LICENSES.txt.
 This is the English translation of LEGGIMI.txt (the Italian original is the reference
 text). The news of the earlier versions is in the Italian CHANGELOG.txt in the main
 folder (CHANGELOG.txt here contains the translated 4.13 entry).
+What's new in 4.93.0:
+- Radtel RT-493, new radio: 199 channels (frequencies, tones, power,
+  bandwidth, scan) and 18 general settings (squelch, time-out timer, voice,
+  VOX, backlight, battery save, keys), with the link and the memory worked
+  out from the manufacturer's program. «Identify Radio» recognises it.
+- The radio's programming password stays safe: with the Radtel RT-493 and
+  the Retevis RB37, RB637, RB689, RT48H, RT648H, RT86A (EU), RT86S (PMR446),
+  Mate Talk C5B and C65B, writing no longer changes the programming password
+  stored in the radio, even when you write a new file or one read from
+  another radio.
+- Gallery: 881 models of 64 brands (832 with channels, 745 with settings).
 What's new in 4.92.0:
 - Radtel RT-10, new radio: channels and general settings (squelch, time-out
   timer, VOX, voice, PF2 key, battery save, beep), with link and memory

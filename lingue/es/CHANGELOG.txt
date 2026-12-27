@@ -7,6 +7,20 @@ completa de las versiones anteriores (1.0 - 4.12) está en el original italiano,
 CHANGELOG.txt, en la carpeta principal del paquete; las principales novedades de cada
 versión también se resumen en LEEME.txt.
 
+4.93.0 (27/12/2026)
+-------------------
+- Radtel RT-493, radio nueva: 199 canales (frecuencias, tonos, potencia,
+  ancho de banda, escaneo) y 18 ajustes generales (squelch, tiempo máximo de
+  transmisión, voz, VOX, retroiluminación, ahorro de batería, teclas), con
+  el enlace y la memoria obtenidos del programa del fabricante. «Identificar
+  radio» la reconoce.
+- La contraseña de programación de la radio queda a salvo: con la Radtel
+  RT-493 y las Retevis RB37, RB637, RB689, RT48H, RT648H, RT86A (EU), RT86S
+  (PMR446), Mate Talk C5B y C65B la escritura ya no cambia la contraseña de
+  programación que hay en la radio, ni siquiera al escribir un archivo nuevo
+  o leído de otra radio.
+- Galería: 881 modelos de 64 marcas (832 con canales, 745 con ajustes).
+
 4.92.0 (27/12/2026)
 -------------------
 - Radtel RT-10, radio nueva: canales y ajustes generales (squelch, tiempo

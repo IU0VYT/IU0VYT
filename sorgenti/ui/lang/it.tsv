@@ -4154,6 +4154,7 @@ eeb1014d	HamGeek HG-590
 932ee5ae	PROGROMJJCCU
 3d2d8311	la radio non è entrata in programmazione dopo cinque tentativi (risposta {0})
 61774c49	gamme della radio {0}
+0bb2c908	Radtel RT-493
 06b9c178	Un canale nuovo viene aggiunto alla zona 1 se non è in nessuna zona; un canale cancellato viene tolto dalle zone. Una password già impostata sulla radio non ferma la lettura né la scrittura e resta com'è. «Identifica» non distingue questa radio dalle altre Radtel e Bajeton con lo stesso collegamento: scegli tu la scheda giusta.
 2720fe3f	Radio DMR. Protocollo e memoria ricavati dai programmi del costruttore «RT-4D CPS» (versione 2.07) e «DMR RT-6D» (versione 2.06). Qui si modificano frequenze, nome, potenza, banda, scansione e toni; le altre voci del canale restano quelle impostate (un canale DMR nuovo prende i valori predefiniti del programma: primo contatto, slot 1, color code 1). Si scrivono canali, zone e le impostazioni generali della scheda «Impostazioni»: contatti, gruppi, messaggi e il resto della radio non si toccano.{0}
 5c4795b8	Protocollo e memoria ricavati dal programma del costruttore «Radtel RT-1000 Pro CPS» (versione del 6 agosto 2026). Qui si modificano frequenze, nome, potenza, banda e toni; le altre voci del canale, scansione compresa, restano quelle impostate. Si scrivono canali, zone e le impostazioni generali della scheda «Impostazioni»: radio FM e il resto della radio non si toccano.{0}
@@ -5765,6 +5766,15 @@ c0cd28bd	Frequenza del tono di apertura inviato ai ponti che lo richiedono (in E
 c00adb00	Modalità dell'allarme (SOS)
 bc3ed66a	Se l'allarme suona soltanto dall'altoparlante della radio oppure viene anche trasmesso.
 10a8d2d2	RTL491-{0}
+c227c504	Nessuna funzione
+292132fd	Annuncio del canale
+cca6a294	Tipo di risparmio della batteria
+54cb6532	Durata della retroilluminazione
+8b42d3c6	Spenta
+e2047813	Tipo di coda
+364e9cef	Speciale
+c6574f94	Tasto superiore, pressione breve
+c8e83f55	Tasto superiore, pressione lunga
 a1ffae22	Radio e identificativo DMR
 0f04dab2	Funzionamento
 0664e2f4	Toni e segnalazioni
@@ -5845,7 +5855,6 @@ ed3eb70a	Quanto tempo la radio continua a trasmettere dopo che hai smesso di par
 4ea54f89	Comprime la voce in trasmissione e la espande in ricezione per ridurre il rumore di fondo: funziona bene solo se anche le altre radio lo usano.
 3a2d9774	Monitor (squelch aperto)
 3410aeb6	Tiene aperto lo squelch: si sente tutto quello che c'è sul canale, anche il fruscio e i segnali senza il tono giusto.
-8b42d3c6	Spenta
 efbcdf5c	Tasto laterale (pressione lunga)
 c9363874	Funzione del tasto laterale tenuto premuto.
 403414bd	Bluetooth
@@ -5995,7 +6004,6 @@ d2bde6e7	Identificativo DTMF della stazione
 2206661e	programma dell'autore del firmware (solo i fatti)
 e414d862	Tasti laterali
 42594813	«B3S» (Setup 1125) e «B63S» (Setup 1124)
-54cb6532	Durata della retroilluminazione
 7ed9880d	Il programma del costruttore mostra i valori da 1 a 10 senza unità di misura.
 f095d260	Tempo (TO)
 03cb7a08	Nel programma del costruttore «Guida vocale» e «Suono dei tasti» risultano scambiate fra la lettura e la scrittura: qui si segue la scrittura, come nelle altre radio della stessa famiglia. Se sulla radio l'effetto è scambiato, usa l'altra voce.
@@ -6093,7 +6101,6 @@ f7290df5	Tono di arrivo a destinazione
 f24857fa	In ricezione
 bbaf7e49	In trasmissione
 39445dd8	Tutte e due
-e2047813	Tipo di coda
 09bd3bf1	Tono di fine trasmissione
 18d93499	Two-tone up
 6a04b3e0	Two-tone down
@@ -6442,7 +6449,6 @@ cc88021c	Allarme: $1
 109a94d8	Squillo
 c30982ef	Durata dello squillo alla ricezione di una chiamata selettiva.
 be75dc02	battery save mode
-cca6a294	Tipo di risparmio della batteria
 f082012c	(save mode|battery save|battery saver)
 72ac64fc	noise reduction
 497045ca	hang-up time
@@ -7001,7 +7007,6 @@ a226ce12	Banda B: modo di lavoro
 04b07d4d	Tasto in alto, pressione breve
 ec87d22c	«RT-5D CPS» 2.0.5
 c43e3a0f	Ritardo del risparmio della batteria
-c227c504	Nessuna funzione
 75e7a636	Riattiva una radio
 82f74fff	Controllo di una radio
 24f98b3d	Disattiva una radio
@@ -7178,7 +7183,6 @@ c07d51a5	Con i comandi remoti attivi chi conosce i codici può agire sulla radio
 2700c301	«Radtel RT-871A CPS» (250707)
 35a06be1	rs871Pick: {0}
 cfd00999	rs871Pick: manca {0}
-292132fd	Annuncio del canale
 08013239	Controllo del codice (Code switch)
 8173efb6	Tipo di codice speciale (Spec mode)
 f189824c	Spec Code 1
@@ -7232,8 +7236,6 @@ bdef6388	Türkçe
 09b811c1	GNSS (posizione)
 4ab60a17	Sul TD-H3 SE la funzione «OD PTT» non c'è.
 ea70871f	Sul TD-H3 SE questa scelta non c'è: lasciala com'è.
-c6574f94	Tasto superiore, pressione breve
-c8e83f55	Tasto superiore, pressione lunga
 92c6ff92	Trasmissione sulla banda dei 200 MHz
 1250a55f	Voci «TX 200», «TX 350» e «TX 500» del programma del costruttore: abilitano la trasmissione su quella banda.
 3aae5620	Trasmissione sulla banda dei 350 MHz
