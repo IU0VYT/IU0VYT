@@ -34,8 +34,11 @@ func asciiPwDef(off, n int) setDef {
 
 // pwAmongSettings: aggiunge la voce della password in coda alla tabella base di
 // CHIRP, con memoizzazione (come rtvPwH777).
+//
+// 4.96: più voci per scheda (ids è un elenco), per le password che CHIRP mostra
+// fra le impostazioni e che l'estrazione automatica non sa codificare.
 type pwAmong struct {
-	ids map[string]setDef
+	ids map[string][]setDef
 	mu  sync.Mutex
 	c   map[*setTable]*setTable
 }
@@ -53,9 +56,11 @@ func (p *pwAmong) table(kind string, img []byte) *setTable {
 	if base == nil {
 		return nil
 	}
-	d := p.ids[kind]
-	if setDefEnd(&d) > len(img) {
-		return base
+	ds := p.ids[kind]
+	for i := range ds {
+		if setDefEnd(&ds[i]) > len(img) {
+			return base
+		}
 	}
 	p.mu.Lock()
 	defer p.mu.Unlock()
@@ -66,16 +71,16 @@ func (p *pwAmong) table(kind string, img []byte) *setTable {
 		return t
 	}
 	t := &setTable{Class: base.Class, Size: base.Size, Source: base.Source}
-	t.Settings = append(append([]setDef{}, base.Settings...), d)
+	t.Settings = append(append([]setDef{}, base.Settings...), ds...)
 	p.c[base] = t
 	return t
 }
 
 func init() {
-	tdm11 := &pwAmong{ids: map[string]setDef{
-		"tdr-tdm11-22":     asciiPwDef(0x0320, 6),
-		"tdr-tdm11-16":     asciiPwDef(0x0320, 6),
-		"tdr-tdm11-16v095": asciiPwDef(0x0320, 6),
+	tdm11 := &pwAmong{ids: map[string][]setDef{
+		"tdr-tdm11-22":     {asciiPwDef(0x0320, 6)},
+		"tdr-tdm11-16":     {asciiPwDef(0x0320, 6)},
+		"tdr-tdm11-16v095": {asciiPwDef(0x0320, 6)},
 	}}
 	settingsProviders = append(settingsProviders, settingsProvider{
 		has: func(kind string) bool { _, ok := tdm11.ids[kind]; return ok },

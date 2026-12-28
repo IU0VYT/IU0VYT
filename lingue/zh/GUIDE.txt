@@ -1,11 +1,20 @@
 IU0VYT FLASH - 收发信机电台的信道、中继台与固件
 ================================================
-版本 4.95.0 - 单个可执行文件，无需安装，界面支持 13 种语言。
+版本 4.96.0 - 单个可执行文件，无需安装，界面支持 13 种语言。
 作者：Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 网站：https://iu0vyt.github.io/IU0VYT/
 源代码与发布：https://github.com/IU0VYT/IU0VYT
 许可证：GNU General Public License 第 3 版或更高版本（自由软件，不提供任何担保）：见 LICENSE.txt 和 AUTHORS_AND_LICENSES.txt。
 本文件是 LEGGIMI.txt 的中文译本（以意大利文原文为准）。以前版本的新内容见主文件夹中的意大利文 CHANGELOG.txt（这里的 CHANGELOG.txt 包含 4.13 条目的译文）。
+4.96.0 的新内容：
+- TYT MD-380 和 MD-UV380，常规设置：TYT MD-380 / Retevis RT3 / RT8, MD-390, Zastone
+  D900, DP880, Radtel RT-27D 卡片现在有设置：名称、DMR ID、开机文字和 18
+  项常规设置（提示音、省电、LED、背光、呼叫和扫描时间）。MD-UV380, MD-UV390 / RT3S, MD-2017 / RT82,
+  Baofeng DM-1701 / RT84 也增加了同样的 18 项。位置已与 qdmr 核对。
+- 设置中的密码，与 CHIRP 相同：Wouxun KG-UVD1P, KG-UV6D, KG-UV9D Plus, KG-UV9PX,
+  KG-UV9GX, KG-UV9K, KG-UV9G Pro：模式切换密码和复位密码（KG-UV8D：只读）。Yaesu FT-4XR,
+  FT-4XE, FT-4VR, FT-65R, FT-65E, FT-25R：开机密码及其开关。
+- 图库：64 个品牌 886 个型号（837 个支持信道，757 个支持设置）。
 4.95.0 的新内容：
 - Retevis RT48 和 RT648，新电台：16 个信道和 12
   项常规设置（静噪、最长发射时间、语音、按键音、省电、报警、VOX、侧键），另有只读的编程密码。连接和存储结构来自厂家的程序。它们对写频线的应答与

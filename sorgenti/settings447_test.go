@@ -301,7 +301,12 @@ func TestSettings447Twins(t *testing.T) {
 	for _, kind := range []string{"bf-dm1701", "tyt-mduv380", "tyt-mduv390", "tyt-md2017", "tyt-md9600"} {
 		img := make([]byte, tytMemSize)
 		tb := settingsFor(kind, img)
-		if !settingsAvailable(kind) || tb == nil || len(tb.Settings) != 4 || settingsFor(kind, img[:tytMemSize-1]) != nil {
+		// 4.96: con una memoria letta da una radio le voci generali sono 22 (MD-9600: 4)
+		want := 22
+		if kind == "tyt-md9600" {
+			want = 4
+		}
+		if !settingsAvailable(kind) || tb == nil || len(tb.Settings) != want || settingsFor(kind, img[:tytMemSize-1]) != nil {
 			t.Fatalf("%s: tabella assente", kind)
 		}
 		if err := writeSetting(set443(t, tb, "radio_id"), img, "2221234"); err != nil || img[0x2084] != 0xB2 || img[0x2085] != 0xE4 || img[0x2086] != 0x21 {

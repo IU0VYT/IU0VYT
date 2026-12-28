@@ -52,7 +52,7 @@ type md380Fam struct{}
 const md380Note = "Radio DMR a una banda. USB in modalità DFU: serve il driver USB del programma del costruttore (STTub30) oppure WinUSB installato con Zadig. " +
 	"Memoria come nel programma libero dmrconfig, confrontata con il suo codice. Si modificano frequenze, nomi (16 caratteri), modo (analogico / DMR), " +
 	"potenza, banda, toni e solo ricezione; per i canali DMR color code, slot, contatto e lista dei gruppi restano quelli impostati (i canali DMR nuovi: " +
-	"color code 1, slot 1, senza contatto). Contatti, gruppi, messaggi, rubrica e impostazioni della radio non si toccano. " +
+	"color code 1, slot 1, senza contatto). Contatti, gruppi, messaggi e rubrica non si toccano. " +
 	"Se la radio risponde con un altro nome il programma si ferma prima di leggere o scrivere. Non provata su una radio vera: prima la sola lettura."
 
 func init() {

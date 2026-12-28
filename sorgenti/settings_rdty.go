@@ -143,9 +143,37 @@ func tytUStr(key, group, label, desc string, off, n int) setDef {
 		Enc: &setEnc{Kind: "str", Offs: offs, Fmt: "utf16le", Pad: &zeroPad}}
 }
 
-var tytSettings = func() *setTable {
+// tytGenTable: le impostazioni generali comuni alle famiglie TYT MD-380 e
+// MD-UV380 (blocco di 144 byte a 0x2040).
+//
+// 4.96: oltre a nome, ID e testo di accensione, le voci su cui concordano la
+// descrizione della memoria di qdmr (tyt_codeplug.cc) e quella di editcp
+// (codeplugs.json, che conta i bit dal più alto): solo le posizioni e i
+// significati, nessuna riga di codice. Le posizioni contate dall'inizio del
+// blocco:
+//
+//	0x40  bit 4 monitor aperto, bit 2 LED accesi
+//	0x41  bit 0 preambolo del risparmio, bit 1 risparmio in ricezione, bit 2
+//	      toni accesi, bit 4 = 0 tono di canale libero, bit 6 e 7 tono di
+//	      permesso digitale e analogico
+//	0x42  bit 4 immagine all'accensione, bit 5 toni dei tasti
+//	0x48  preambolo (60 ms), 0x49 e 0x4A attese dopo le chiamate (100 ms),
+//	0x4B  VOX 1-10, 0x4E batteria scarica (5 s), 0x4F avviso di chiamata (5 s)
+//	0x53 e 0x54 attese della scansione (100 ms), 0x55 bit 0-1 luce
+//
+// dmrconfig descrive gli stessi byte ma conta i bit di 0x40-0x42 nel verso
+// opposto (lì c'è scritto «da verificare»): vale il verso di qdmr ed editcp.
+// Il blocco automatico dei tasti (0x56) resta della radio: le due fonti non
+// concordano sul valore. Le password non si toccano.
+//
+// I toni dei tasti (0x42 bit 5) sono descritti dal solo editcp: restano della
+// radio. full: false = solo nome, ID e testo di accensione (MD-9600, non
+// descritta da editcp, e memoria nuova).
+func tytGenTable(class string, size int, source string, full bool) *setTable {
 	g := "Radio e identificativo DMR"
-	t := &setTable{Class: "DM1701", Size: tytMemSize, Source: "descrizione della memoria di dmrconfig e qdmr (impostazioni generali della famiglia TYT MD-UV380)"}
+	g2, g3, g4 := "Chiamate e tempi", "Toni e segnalazioni", "Scansione, risparmio e display"
+	const b = 0x2040
+	t := &setTable{Class: class, Size: size, Source: source}
 	t.Settings = []setDef{
 		tytUStr("radio_name", g, "Nome della radio", "Nome mostrato dalla radio (di solito il nominativo), fino a 16 caratteri.", 0x20B0, 16),
 		{Key: "radio_id", Group: g, Label: "ID DMR della radio", Type: "int", Min: 1, Max: 16776415, ItLabel: "ID DMR della radio",
@@ -154,27 +182,93 @@ var tytSettings = func() *setTable {
 		tytUStr("intro1", g, "Testo di accensione, riga 1", "Prima riga del messaggio mostrato all'accensione (10 caratteri).", 0x2040, 10),
 		tytUStr("intro2", g, "Testo di accensione, riga 2", "Seconda riga del messaggio mostrato all'accensione (10 caratteri).", 0x2054, 10),
 	}
+	if !full {
+		return t
+	}
+	scan := func(key, label string, off int) setDef {
+		d := rdtyNum(key, g4, label, "", off, 100, 100)
+		d.Min = 500
+		return d
+	}
+	t.Settings = append(t.Settings,
+		rdtyList("boot_disp", g, "Schermata di accensione", "Che cosa mostra la radio all'accensione: il logo del costruttore o le due righe di testo.", b+0x42, 0x10,
+			[]byte{0x10, 0}, []string{"Logo", "Testo (le due righe)"}),
+		rdtyNum("preamble", g2, "Durata del preambolo DMR (ms)", "", b+0x48, 60, 144),
+		rdtyList("monitor", g2, "Tipo di monitor", "Tasto monitor: apre lo squelch (si sente il fruscio) oppure ascolto silenzioso.", b+0x40, 0x10,
+			[]byte{0x10, 0}, []string{"Apre lo squelch", "Silenzioso"}),
+		rdtyList("vox", g2, "Sensibilità del VOX", "", b+0x4B, 0xFF, seqBytes(10, 1, 1, 0), strNums(10, 1, 1, "")),
+		rdtyNum("lowbat", g2, "Avviso di batteria scarica (s)", "Ogni quanti secondi la radio ripete l'avviso di batteria scarica, a passi di 5 s.", b+0x4E, 5, 127),
+		rdtyNum("call_alert", g2, "Durata dell'avviso di chiamata (s)", "Per quanto tempo suona l'avviso di chiamata, a passi di 5 s (0 = continuo).", b+0x4F, 5, 240),
+		rdtyNum("grp_hang", g2, "Attesa dopo una chiamata di gruppo (ms)", "", b+0x49, 100, 70),
+		rdtyNum("priv_hang", g2, "Attesa dopo una chiamata privata (ms)", "", b+0x4A, 100, 70),
+		rdtyBool("dig_permit", g3, "Tono di permesso (digitale)", "Tono che indica che si può parlare dopo aver premuto il PTT in DMR.", b+0x41, 6, false),
+		rdtyBool("ana_permit", g3, "Tono di permesso (analogico)", "Tono che indica che si può parlare dopo aver premuto il PTT in FM.", b+0x41, 7, false),
+		rdtyBool("free_tone", g3, "Tono di canale libero", "Tono quando il canale torna libero.", b+0x41, 4, true),
+		rdtyBool("all_tones", g3, "Tutti i toni", "Spento: la radio non emette nessun tono.", b+0x41, 2, false))
+	t.Settings = append(t.Settings,
+		rdtyBool("batsave_rx", g4, "Risparmio energetico in ricezione", "In ascolto la radio spegne il ricevitore a intervalli per consumare meno.", b+0x41, 1, false),
+		rdtyBool("batsave_pre", g4, "Risparmio con il preambolo", "Usa il preambolo per svegliare le radio in risparmio energetico.", b+0x41, 0, false),
+		rdtyBool("all_leds", g4, "Indicatori luminosi (LED)", "Spento: la radio non accende nessun LED.", b+0x40, 2, false),
+		rdtyList("backlight", g4, "Durata della retroilluminazione", "", b+0x55, 0x03, seqBytes(4, 0, 1, 0), []string{"Sempre accesa", "5 s", "10 s", "15 s"}),
+		scan("scan_dig", "Attesa della scansione sui canali DMR (ms)", b+0x53),
+		scan("scan_ana", "Attesa della scansione sui canali analogici (ms)", b+0x54))
 	return t
-}()
+}
+
+const tytGenSource = "descrizione della memoria di qdmr, editcp e dmrconfig (impostazioni generali delle famiglie TYT MD-380 e MD-UV380)"
+
+var (
+	tytSettings     = tytGenTable("DM1701", tytMemSize, tytGenSource, true)
+	tytSettings9600 = tytGenTable("TYT-MD9600", tytMemSize, tytGenSource, false)
+	md380Settings   = tytGenTable("TYT-MD380", md380MemSize, tytGenSource, true)
+	md380SetShort   = tytGenTable("TYT-MD380-B", md380MemSize, tytGenSource, false)
+)
+
+// tytGenFresh: memoria nuova, mai letta da una radio (blocco tutto a FF): le
+// voci a scelta non avrebbero un valore da mostrare.
+func tytGenFresh(img []byte) bool {
+	for _, x := range img[0x2040+0x40 : 0x2040+0x58] {
+		if x != 0xFF {
+			return false
+		}
+	}
+	return true
+}
 
 func init() {
 	settingsProviders = append(settingsProviders, settingsProvider{
 		// 4.47: anche le altre radio della famiglia (MD-UV380, MD-UV390 / RT3S,
-		// MD-2017 / RT82, MD-9600): dmrconfig (uv380.c) e qdmr (tyt_codeplug.cc)
-		// usano per tutte le stesse posizioni di nome, ID e testo di accensione
+		// MD-2017 / RT82, MD-9600); 4.96: famiglia MD-380 e voci generali
 		has: func(kind string) bool {
 			m := genByID[kind]
 			if m == nil {
 				return false
 			}
-			_, ok := m.Fam.(tytFam)
-			return ok
+			switch m.Fam.(type) {
+			case tytFam, md380Fam:
+				return true
+			}
+			return false
 		},
 		get: func(kind string, img []byte) *setTable {
-			if len(img) < tytSettings.Size {
+			m := genByID[kind]
+			if m == nil {
 				return nil
 			}
-			return tytSettings
+			t, short := tytSettings, tytSettings9600
+			if _, ok := m.Fam.(md380Fam); ok {
+				t, short = md380Settings, md380SetShort
+			} else if kind == "tyt-md9600" {
+				t = tytSettings9600
+			}
+			if len(img) < t.Size {
+				return nil
+			}
+			if len(t.Settings) > 4 && tytGenFresh(img) {
+				// memoria nuova: solo nome, ID e testo di accensione, come prima della 4.96
+				return short
+			}
+			return t
 		},
 	})
 }

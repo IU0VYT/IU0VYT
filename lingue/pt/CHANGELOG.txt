@@ -7,6 +7,21 @@ das versões anteriores (1.0 - 4.12) está no original italiano, CHANGELOG.txt, 
 principal do pacote; as principais novidades de cada versão estão também resumidas em
 LEIAME.txt.
 
+4.96.0 (28/12/2026)
+-------------------
+- TYT MD-380 e MD-UV380, definições gerais: as fichas TYT MD-380 / Retevis
+  RT3 / RT8, MD-390, Zastone D900, DP880, Radtel RT-27D têm agora as
+  definições: nome, ID DMR, texto de arranque e 18 definições gerais (tons,
+  poupança de bateria, LED, retroiluminação, tempos das chamadas e da
+  pesquisa). As mesmas 18 definições juntam-se a MD-UV380, MD-UV390 / RT3S,
+  MD-2017 / RT82, Baofeng DM-1701 / RT84. Posições comparadas com o qdmr.
+- Palavras-passe entre as definições, como no CHIRP: Wouxun KG-UVD1P,
+  KG-UV6D, KG-UV9D Plus, KG-UV9PX, KG-UV9GX, KG-UV9K, KG-UV9G Pro:
+  palavras-passe da mudança de modo e da reposição (KG-UV8D: só de leitura).
+  Yaesu FT-4XR, FT-4XE, FT-4VR, FT-65R, FT-65E, FT-25R: palavra-passe de
+  arranque e o seu interruptor.
+- Galeria: 886 modelos de 64 marcas (837 com canais, 757 com definições).
+
 4.95.0 (28/12/2026)
 -------------------
 - Retevis RT48 e RT648, rádios novos: 16 canais e 12 definições gerais

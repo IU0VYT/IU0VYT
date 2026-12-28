@@ -4811,7 +4811,6 @@ eefff3e4	Lengah tamat pengulang
 da740268	Penghapusan ekor pengulang (STE)
 3dac186f	Penghapusan bunyi pada penghujung pancaran pengulang (0-15).
 127634c9	{0}àèéìòùÀÈÉÌÒÙçÇñÑäöüÄÖÜß°
-2a585c78	huraian memori daripada dmrconfig dan qdmr (tetapan umum keluarga TYT MD-UV380)
 cf0ba7aa	Nama yang ditunjukkan oleh radio (biasanya tanda panggilan), sehingga 16 aksara.
 0fdc29b8	Nombor DMR peribadi (ID radio), diberikan oleh RadioID.net kepada tanda panggilan.
 daf6364d	Baris pertama mesej yang ditunjukkan semasa dihidupkan (10 aksara).
@@ -7296,7 +7295,6 @@ f71f790c	Sambungkan kabel dan hidupkan radio. Protokol diperoleh daripada perisi
 f19dd55a	Yaesu FT-7100M
 2e12b9a8	Alta 35 W
 405484b2	[REV] («CLONE RX»)
-8e856bba	Radio DMR satu jalur. USB dalam mod DFU: pemacu USB program pengeluar (STTub30) atau WinUSB yang dipasang dengan Zadig diperlukan. Memori seperti dalam perisian bebas dmrconfig, dibandingkan dengan kodnya. Anda boleh mengubah frekuensi, nama (16 aksara), mod (analog / DMR), kuasa, lebar jalur, ton dan terima sahaja; bagi saluran DMR, kod warna, slot, kenalan dan senarai kumpulan kekal seperti yang ditetapkan (saluran DMR baharu: kod warna 1, slot 1, tiada kenalan). Kenalan, kumpulan, mesej, buku alamat dan tetapan radio tidak disentuh. Jika radio menjawab dengan nama lain, program berhenti sebelum membaca atau menulis. Belum diuji pada radio sebenar: baca sahaja dahulu.
 98e91164	Radio genggam tanpa lesen (PMR446 atau FRS mengikut versi). Sambungkan kabel dan hidupkan radio. Protokol diperoleh daripada perisian pengeluar: saluran tanpa nama; tetapan dan had frekuensi kekal seperti pada radio. Belum diuji pada radio sebenar: baca sahaja dahulu.
 25dce1bc	{0} Dengan perisian tegar asal, MD-UV380, MD-UV390, MD-380, MD-2017 dan MD-9600 mempunyai kad sendiri.
 eb930f13	Perisian tegar BARA, ditulis oleh pengarangnya (KG5ZZB): ia bukan perisian tegar Radtel, bukan nicFW950 dan bukan Ferrite. Program membaca dan menulis saluran dan tetapan; dari tab ini, dengan «⬆ Kemas kini perisian tegar…», BARA dikemas kini dengan fail .btf pengarang atau digantikan dengan perisian tegar lain. Dicuba pada RT-950 Pro sebenar pada Disember 2026.
@@ -7520,3 +7518,14 @@ e5091d3e	RT97 UHF
 05dc10c3	Retevis RT48
 df5d7957	Retevis RT648
 92f73237	Retevis RT97
+3c0844f4	Kata laluan tukar mod
+2dbdf120	Kata laluan set semula
+0b23faa8	Enam digit. 000000 = tiada kata laluan.
+11df8a00	Empat digit.
+525838a9	Masa tunggu imbasan pada saluran DMR (ms)
+acfedded	Masa tunggu imbasan pada saluran analog (ms)
+cbd1b3e1	huraian memori daripada qdmr, editcp dan dmrconfig (tetapan umum keluarga TYT MD-380 dan MD-UV380)
+609e70c7	TYT-MD9600
+bb38d151	TYT-MD380
+2b1b6bc2	TYT-MD380-B
+365c05ef	Radio DMR satu jalur. USB dalam mod DFU: pemacu USB program pengeluar (STTub30) atau WinUSB yang dipasang dengan Zadig diperlukan. Memori seperti dalam perisian bebas dmrconfig, dibandingkan dengan kodnya. Anda boleh mengubah frekuensi, nama (16 aksara), mod (analog / DMR), kuasa, lebar jalur, ton dan terima sahaja; bagi saluran DMR, kod warna, slot, kenalan dan senarai kumpulan kekal seperti yang ditetapkan (saluran DMR baharu: kod warna 1, slot 1, tiada kenalan). Kenalan, kumpulan, mesej dan buku alamat tidak disentuh. Jika radio menjawab dengan nama lain, program berhenti sebelum membaca atau menulis. Belum diuji pada radio sebenar: baca sahaja dahulu.

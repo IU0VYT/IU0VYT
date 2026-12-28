@@ -4565,7 +4565,6 @@ eefff3e4	Relais-Endverzögerung
 da740268	Unterdrückung des Relais-Nachlaufs (STE)
 3dac186f	Rauschunterdrückung am Ende der Sendung eines Relais (0-15).
 127634c9	{0}àèéìòùÀÈÉÌÒÙçÇñÑäöüÄÖÜß°
-2a585c78	Speicherbeschreibung von dmrconfig und qdmr (allgemeine Einstellungen der Familie TYT MD-UV380)
 cf0ba7aa	Vom Funkgerät angezeigter Name (meist das Rufzeichen), bis zu 16 Zeichen.
 0fdc29b8	Persönliche DMR-Nummer (Funkgeräte-ID), von RadioID.net dem Rufzeichen zugewiesen.
 daf6364d	Erste Zeile der beim Einschalten angezeigten Meldung (10 Zeichen).
@@ -7296,7 +7295,6 @@ f71f790c	Kabel anschließen und Funkgerät einschalten. Protokoll aus der Herste
 f19dd55a	Yaesu FT-7100M
 2e12b9a8	Alta 35 W
 405484b2	[REV] («CLONE RX»)
-8e856bba	Einband-DMR-Funkgerät. USB im DFU-Modus: Benötigt wird der USB-Treiber des Herstellerprogramms (STTub30) oder mit Zadig installiertes WinUSB. Speicher wie im freien Programm dmrconfig, mit dessen Code verglichen. Geändert werden Frequenzen, Namen (16 Zeichen), Modus (analog / DMR), Leistung, Bandbreite, Töne und Nur-Empfang; bei DMR-Kanälen bleiben Color Code, Slot, Kontakt und Gruppenliste wie eingestellt (neue DMR-Kanäle: Color Code 1, Slot 1, ohne Kontakt). Kontakte, Gruppen, Nachrichten, Adressbuch und Einstellungen des Funkgeräts werden nicht angetastet. Antwortet das Funkgerät mit einem anderen Namen, hält das Programm vor dem Lesen oder Schreiben an. Nicht an einem echten Gerät getestet: zuerst nur lesen.
 98e91164	Lizenzfreies Handfunkgerät (PMR446 oder FRS je nach Version). Kabel anschließen und Funkgerät einschalten. Protokoll aus der Herstellersoftware abgeleitet: Kanäle ohne Namen; die Einstellungen und die Frequenzgrenzen bleiben die des Funkgeräts. Nicht an einem echten Gerät getestet: zuerst nur lesen.
 25dce1bc	{0} Mit der Original-Firmware haben MD-UV380, MD-UV390, MD-380, MD-2017 und MD-9600 ihre eigene Karte.
 eb930f13	Firmware BARA, von ihrem Autor (KG5ZZB) geschrieben: Sie ist weder die Firmware von Radtel noch nicFW950 noch Ferrite. Das Programm liest und schreibt Kanäle und Einstellungen; auf dieser Registerkarte wird BARA mit «⬆ Firmware aktualisieren…» mit der .btf-Datei des Autors aktualisiert oder durch eine andere Firmware ersetzt. Im Dezember 2026 an einem echten RT-950 Pro getestet.
@@ -7520,3 +7518,14 @@ e5091d3e	RT97 UHF
 05dc10c3	Retevis RT48
 df5d7957	Retevis RT648
 92f73237	Retevis RT97
+3c0844f4	Passwort für den Moduswechsel
+2dbdf120	Passwort für das Zurücksetzen
+0b23faa8	Sechs Ziffern. 000000 = kein Passwort.
+11df8a00	Vier Ziffern.
+525838a9	Scan-Haltezeit auf DMR-Kanälen (ms)
+acfedded	Scan-Haltezeit auf analogen Kanälen (ms)
+cbd1b3e1	Speicherbeschreibung von qdmr, editcp und dmrconfig (allgemeine Einstellungen der Familien TYT MD-380 und MD-UV380)
+609e70c7	TYT-MD9600
+bb38d151	TYT-MD380
+2b1b6bc2	TYT-MD380-B
+365c05ef	Einband-DMR-Funkgerät. USB im DFU-Modus: Benötigt wird der USB-Treiber des Herstellerprogramms (STTub30) oder mit Zadig installiertes WinUSB. Speicher wie im freien Programm dmrconfig, mit dessen Code verglichen. Geändert werden Frequenzen, Namen (16 Zeichen), Modus (analog / DMR), Leistung, Bandbreite, Töne und Nur-Empfang; bei DMR-Kanälen bleiben Color Code, Slot, Kontakt und Gruppenliste wie eingestellt (neue DMR-Kanäle: Color Code 1, Slot 1, ohne Kontakt). Kontakte, Gruppen, Nachrichten und Adressbuch werden nicht angetastet. Antwortet das Funkgerät mit einem anderen Namen, hält das Programm vor dem Lesen oder Schreiben an. Nicht an einem echten Gerät getestet: zuerst nur lesen.

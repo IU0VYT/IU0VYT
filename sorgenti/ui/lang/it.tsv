@@ -3934,7 +3934,7 @@ ca9d56c8	{0}Veicolare a due bande: i canali 1-128 sono quelli della banda superi
 a23d81e0	ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789#*-+
 e5da44c4	PROGRA
 910b16dd	999 canali (1-999) con nomi di 6 caratteri. Veicolare: collega il cavo di programmazione e accendi la radio. Subtono o codice DCS anche diversi fra trasmissione e ricezione. A ogni modifica di un canale restano passo, compander, scrambler, «talk around» e segnalazioni; le altre opzioni tornano ai valori di un canale nuovo (come in CHIRP). {0}
-8e856bba	Radio DMR a una banda. USB in modalità DFU: serve il driver USB del programma del costruttore (STTub30) oppure WinUSB installato con Zadig. Memoria come nel programma libero dmrconfig, confrontata con il suo codice. Si modificano frequenze, nomi (16 caratteri), modo (analogico / DMR), potenza, banda, toni e solo ricezione; per i canali DMR color code, slot, contatto e lista dei gruppi restano quelli impostati (i canali DMR nuovi: color code 1, slot 1, senza contatto). Contatti, gruppi, messaggi, rubrica e impostazioni della radio non si toccano. Se la radio risponde con un altro nome il programma si ferma prima di leggere o scrivere. Non provata su una radio vera: prima la sola lettura.
+365c05ef	Radio DMR a una banda. USB in modalità DFU: serve il driver USB del programma del costruttore (STTub30) oppure WinUSB installato con Zadig. Memoria come nel programma libero dmrconfig, confrontata con il suo codice. Si modificano frequenze, nomi (16 caratteri), modo (analogico / DMR), potenza, banda, toni e solo ricezione; per i canali DMR color code, slot, contatto e lista dei gruppi restano quelli impostati (i canali DMR nuovi: color code 1, slot 1, senza contatto). Contatti, gruppi, messaggi e rubrica non si toccano. Se la radio risponde con un altro nome il programma si ferma prima di leggere o scrivere. Non provata su una radio vera: prima la sola lettura.
 86b8a3a2	TYT MD-380 / Retevis RT3 / RT8
 ee9fe592	TYT MD-390
 39472ff4	Zastone D900
@@ -5805,6 +5805,13 @@ f5a409c3	Canale e frequenza
 7978a881	Retroilluminazione
 3f818d7f	Automatica
 bf27970e	Modo per le basse temperature
+3c0844f4	Password del cambio di modo
+2dbdf120	Password del ripristino
+0b23faa8	Sei cifre. 000000 = nessuna password.
+11df8a00	Quattro cifre.
+d270f18e	Password all'accensione
+3dfd0ab1	Chiede una password quando si accende la radio.
+d968bfaf	Password di accensione
 a1ffae22	Radio e identificativo DMR
 0f04dab2	Funzionamento
 0664e2f4	Toni e segnalazioni
@@ -6305,8 +6312,6 @@ e1a1c6f6	Disattivando i tasti laterali si perdono le funzioni assegnate (es. mon
 c1b9f860	Nelle modalità che trasmettono, l'allarme manda un segnale in aria sul canale in uso.
 02f314a8	Con il blocco disattivato la radio trasmette anche con la tensione fuori dai limiti, a rischio di danni o di emissioni non pulite.
 b36bd410	power on password switch
-d270f18e	Password all'accensione
-3dfd0ab1	Chiede una password quando si accende la radio.
 b3de000e	read protect
 c675880f	Protezione della lettura
 4c90fda5	Impedisce di leggere la radio con il cavo senza la password.
@@ -6812,7 +6817,6 @@ fe695bec	Funzione assegnata alla pressione lunga del primo tasto laterale.
 7bd9e578	Funzione assegnata alla pressione lunga del secondo tasto laterale.
 04fed6c9	Messaggio di accensione
 b71bd1eb	Testo mostrato all'accensione quando la schermata di accensione è «Testo» (fino a 16 caratteri).
-d968bfaf	Password di accensione
 045e1c71	Se impostata, la radio chiede questo codice numerico (fino a 8 cifre) a ogni accensione. Lasciare vuoto per non usarla.
 0affefa4	Password di lettura e scrittura
 92114b63	Se impostata, il programma di programmazione (anche questo) deve fornire questo codice per leggere o scrivere la radio. Lasciare vuoto per non usarla.
@@ -6958,9 +6962,14 @@ eefff3e4	Ritardo di fine ripetitore
 da740268	Eliminazione della coda del ponte (STE)
 3dac186f	Eliminazione del rumore alla fine della trasmissione di un ponte (0-15).
 127634c9	{0}àèéìòùÀÈÉÌÒÙçÇñÑäöüÄÖÜß°
-2a585c78	descrizione della memoria di dmrconfig e qdmr (impostazioni generali della famiglia TYT MD-UV380)
 daf6364d	Prima riga del messaggio mostrato all'accensione (10 caratteri).
 7730bf65	Seconda riga del messaggio mostrato all'accensione (10 caratteri).
+525838a9	Attesa della scansione sui canali DMR (ms)
+acfedded	Attesa della scansione sui canali analogici (ms)
+cbd1b3e1	descrizione della memoria di qdmr, editcp e dmrconfig (impostazioni generali delle famiglie TYT MD-380 e MD-UV380)
+609e70c7	TYT-MD9600
+bb38d151	TYT-MD380
+2b1b6bc2	TYT-MD380-B
 040009f9	Tasto laterale 2 (PF2)
 120ed745	Chiamata
 b0fc9273	Sorveglianza ambientale (baby monitor)

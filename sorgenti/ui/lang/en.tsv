@@ -4565,7 +4565,6 @@ eefff3e4	Repeater end delay
 da740268	Repeater tail elimination (STE)
 3dac186f	Noise elimination at the end of a repeater's transmission (0-15).
 127634c9	{0}àèéìòùÀÈÉÌÒÙçÇñÑäöüÄÖÜß°
-2a585c78	memory description from dmrconfig and qdmr (general settings of the TYT MD-UV380 family)
 cf0ba7aa	Name shown by the radio (usually the call sign), up to 16 characters.
 0fdc29b8	Personal DMR number (radio ID), assigned by RadioID.net to the call sign.
 daf6364d	First line of the message shown at power-on (10 characters).
@@ -7296,7 +7295,6 @@ f71f790c	Connect the cable and switch the radio on. Protocol derived from the ma
 f19dd55a	Yaesu FT-7100M
 2e12b9a8	Alta 35 W
 405484b2	[REV] («CLONE RX»)
-8e856bba	Single-band DMR radio. USB in DFU mode: you need the USB driver of the manufacturer's program (STTub30) or WinUSB installed with Zadig. Memory as in the free program dmrconfig, checked against its code. You can change frequencies, names (16 characters), mode (analog / DMR), power, bandwidth, tones and receive only; for DMR channels color code, slot, contact and group list stay as set (new DMR channels: color code 1, slot 1, no contact). Contacts, groups, messages, address book and radio settings are not touched. If the radio answers with a different name, the program stops before reading or writing. Not tested on a real radio: read only first.
 98e91164	Licence-free handheld (PMR446 or FRS depending on the version). Connect the cable and switch the radio on. Protocol derived from the manufacturer's software: channels without name; the settings and the frequency limits stay as they are on the radio. Not tested on a real radio: read only first.
 25dce1bc	{0} With the original firmware the MD-UV380, MD-UV390, MD-380, MD-2017 and MD-9600 have their own tab.
 eb930f13	BARA firmware, written by its author (KG5ZZB): it is not Radtel's firmware, nor nicFW950, nor Ferrite. The program reads and writes channels and settings; from this tab, with «⬆ Update firmware…», you update BARA with the author's .btf file or replace it with another firmware. Tried on a real RT-950 Pro in December 2026.
@@ -7520,3 +7518,14 @@ e5091d3e	RT97 UHF
 05dc10c3	Retevis RT48
 df5d7957	Retevis RT648
 92f73237	Retevis RT97
+3c0844f4	Mode switch password
+2dbdf120	Reset password
+0b23faa8	Six digits. 000000 = no password.
+11df8a00	Four digits.
+525838a9	Scan hang time on DMR channels (ms)
+acfedded	Scan hang time on analog channels (ms)
+cbd1b3e1	memory description from qdmr, editcp and dmrconfig (general settings of the TYT MD-380 and MD-UV380 families)
+609e70c7	TYT-MD9600
+bb38d151	TYT-MD380
+2b1b6bc2	TYT-MD380-B
+365c05ef	Single-band DMR radio. USB in DFU mode: you need the USB driver of the manufacturer's program (STTub30) or WinUSB installed with Zadig. Memory as in the free program dmrconfig, checked against its code. You can change frequencies, names (16 characters), mode (analog / DMR), power, bandwidth, tones and receive only; for DMR channels color code, slot, contact and group list stay as set (new DMR channels: color code 1, slot 1, no contact). Contacts, groups, messages and address book are not touched. If the radio answers with a different name, the program stops before reading or writing. Not tested on a real radio: read only first.

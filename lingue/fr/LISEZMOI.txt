@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANAUX, RELAIS ET FIRMWARE DES RADIOS ÉMETTEURS-RÉCEPTEURS
 =========================================================================
-Version 4.95.0 - un seul fichier exécutable, aucune installation, interface en 13
+Version 4.96.0 - un seul fichier exécutable, aucune installation, interface en 13
 langues.
 Auteur : Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Site web : https://iu0vyt.github.io/IU0VYT/
@@ -10,6 +10,20 @@ AUCUNE GARANTIE) : voir LICENSE.txt et AUTEURS_ET_LICENCES.txt.
 Ceci est la traduction française de LEGGIMI.txt (l'original italien est le texte de
 référence). Les nouveautés des versions précédentes se trouvent dans le CHANGELOG.txt
 italien du dossier principal (CHANGELOG.txt ici contient l'entrée 4.13 traduite).
+Nouveautés de la 4.96.0 :
+- TYT MD-380 et MD-UV380, réglages généraux : les fiches TYT MD-380 /
+  Retevis RT3 / RT8, MD-390, Zastone D900, DP880, Radtel RT-27D ont
+  maintenant les réglages : nom, ID DMR, texte d'allumage et 18 réglages
+  généraux (tons, économie de batterie, LED, rétroéclairage, délais des
+  appels et du balayage). Les mêmes 18 réglages s'ajoutent à MD-UV380,
+  MD-UV390 / RT3S, MD-2017 / RT82, Baofeng DM-1701 / RT84. Positions
+  comparées avec qdmr.
+- Mots de passe parmi les réglages, comme dans CHIRP : Wouxun KG-UVD1P,
+  KG-UV6D, KG-UV9D Plus, KG-UV9PX, KG-UV9GX, KG-UV9K, KG-UV9G Pro : mots de
+  passe du changement de mode et de la réinitialisation (KG-UV8D : lecture
+  seule). Yaesu FT-4XR, FT-4XE, FT-4VR, FT-65R, FT-65E, FT-25R : mot de
+  passe d'allumage et son interrupteur.
+- Galerie : 886 modèles de 64 marques (837 avec canaux, 757 avec réglages).
 Nouveautés de la 4.95.0 :
 - Retevis RT48 et RT648, nouvelles radios : 16 canaux et 12 réglages
   généraux (squelch, durée maximale d'émission, voix, bip, économie de
