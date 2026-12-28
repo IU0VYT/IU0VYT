@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANALES, REPETIDORES Y FIRMWARE DE LAS RADIOS TRANSCEPTORAS
 ==========================================================================
-Versión 4.94.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
+Versión 4.95.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sitio web: https://iu0vyt.github.io/IU0VYT/
 Código fuente y versiones: https://github.com/IU0VYT/IU0VYT
@@ -10,6 +10,18 @@ Esta es la traducción al español de LEGGIMI.txt (el original italiano es el te
 referencia). Las novedades de las versiones anteriores están en el CHANGELOG.txt
 italiano de la carpeta principal (CHANGELOG.txt aquí contiene la entrada 4.13
 traducida).
+Novedades de la 4.95.0:
+- Retevis RT48 y RT648, radios nuevas: 16 canales y 12 ajustes generales
+  (squelch, tiempo máximo de transmisión, voz, pitido, ahorro de batería,
+  alarma, VOX, teclas laterales), más la contraseña de programación en solo
+  lectura. Conexión y memoria obtenidas de los programas del fabricante.
+  Responden al cable como la RT619: «Identificar» no las distingue, la ficha
+  se elige a mano.
+- Repetidor Retevis RT97 de frecuencias libres: ficha nueva para las
+  versiones VHF y UHF: 16 canales con recepción y transmisión libres dentro
+  de la gama leída de la radio, escaneo por canal, 5 ajustes. La ficha RT97S
+  (GMRS) queda como está.
+- Galería: 886 modelos de 64 marcas (837 con canales, 750 con ajustes).
 Novedades de la 4.94.0:
 - Radtel RT518 y Retevis RT97L, radios nuevas: RT518 con 22 canales y 15
   ajustes generales, RT97L (repetidor portátil, programa «Custom») con 16

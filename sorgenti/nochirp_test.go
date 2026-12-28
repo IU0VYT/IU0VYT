@@ -149,6 +149,9 @@ func noChirpBase(t *testing.T, m *genModel) []byte {
 	if _, ok := m.Fam.(rt83Fam); ok { // 4.88: memoria come quella dei file di fabbrica (modello, gamma, zone)
 		return rt83SynthImage()
 	}
+	if _, ok := m.Fam.(rt97Fam); ok { // 4.95: ripetitore RT97, memoria vuota senza la gamma dichiarata
+		mem = bytes.Repeat([]byte{0xFF}, rt97sSize)
+	}
 	if _, ok := m.Fam.(fagciFam); ok { // 4.18: firmware R3b0rn di fagci (EEPROM originale di 8 KiB)
 		mem = fagciBlank(2)
 	}

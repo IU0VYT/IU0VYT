@@ -121,6 +121,8 @@ func init() {
 		"rt-rt86a-eu": {class: "RT86ARadio", prog: "«RT86A(EU)» (3/9/2024)", anyClass: true,
 			repl: map[string]twinRepl{"rt86a_pf.pf1_short": eu, "rt86a_pf.pf1_long": eu, "rt86a_pf.pf2_short": eu, "rt86a_group.pf2_long": eu,
 				"rt86a_group.groupcall": {0x1F, offTo(16)}, "rt86a_group.reverttime": {0x1F, offTo(20)}}},
+		// 4.95: ripetitore RT97 a frequenze libere, stessa radio e stesso blocco della RT97S
+		"rt-rt97":   {class: "RT97SRadio", prog: "«RT97» 1.5", anyClass: true},
 		"rt-rt48h":  rt48("«RT48H»"),
 		"rt-rt648h": rt48("«RT648H»"),
 	} {

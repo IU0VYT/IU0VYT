@@ -1,11 +1,23 @@
 IU0VYT FLASH - CANALI, PONTI E FIRMWARE DELLE RADIO RICETRASMITTENTI
 ====================================================================
-Versione 4.94.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
+Versione 4.95.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
 Autore: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sito web: https://iu0vyt.github.io/IU0VYT/
 Codice sorgente e rilasci: https://github.com/IU0VYT/IU0VYT
 Licenza: GNU General Public License versione 3 o successiva (software libero, SENZA
 ALCUNA GARANZIA): vedi LICENSE.txt e AUTORI_E_LICENZE.txt.
+Novità della 4.95.0:
+- Retevis RT48 e RT648, radio nuove: 16 canali e 12 impostazioni generali
+  (squelch, tempo massimo di trasmissione, voce, bip, risparmio della
+  batteria, allarme, VOX, tasti laterali), più la password di programmazione
+  in sola lettura. Collegamento e memoria ricavati dai programmi del
+  costruttore. Rispondono al cavo come la RT619: «Identifica» non le
+  distingue, la scheda si sceglie a mano.
+- Ripetitore Retevis RT97 a frequenze libere: scheda nuova per le versioni
+  VHF e UHF: 16 canali con ricezione e trasmissione libere dentro la gamma
+  letta dalla radio, scansione per canale, 5 impostazioni. La scheda RT97S
+  (GMRS) resta com'è.
+- Galleria: 886 modelli di 64 marche (837 con canali, 750 con impostazioni).
 Novità della 4.94.0:
 - Radtel RT518 e Retevis RT97L, radio nuove: RT518 con 22 canali e 15
   impostazioni generali, RT97L (ripetitore portatile, programma «Custom»)

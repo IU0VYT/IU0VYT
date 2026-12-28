@@ -146,6 +146,18 @@ u8 skipflags[4];
      scramble_type:3;
   u8 reserved[3];`) + fmt.Sprintf(" memory[%d];\n#seekto 0x%X;\nstruct {\n  u8 freqhop;\n} freqhops[%d];\n", n, hop, n)
 		},
+		// 4.95: Retevis RT48 e RT648 (programmi «RT48» 1.7 e «RT648» 1.8 del costruttore): il
+		// record è quello della RT619 con in più il blocco del canale occupato (bit 3 del byte 12);
+		// i canali in scansione sono i bit di 0x4E e 0x4F, come nella RT76. Il programma legge la
+		// memoria fino a 0x011F: l'ultima riga (0x0100-0x011F) non è di nessun canale e resta com'è
+		"rt48": func(n int) string {
+			return "#seekto 0x0000;\n" + rec(`  u8 function:2,
+     highpower:1,
+     wide:1,
+     bcl:1,
+     scramble_type:3;
+  u8 reserved[3];`) + fmt.Sprintf(" memory[%d];\n#seekto 0x004E;\nu8 skipflags[2];\n#seekto 0x011F;\nu8 last;\n", n)
+		},
 		"rt40b": func(n int) string {
 			return "#seekto 0x0000;\n" + rec(`  u8 compander:1,
      unknown1:1,
@@ -297,6 +309,11 @@ func init() {
 			pwn, uhf, extra, true, true, "", "rt48h", ""},
 		{"rt-rt648h", "Retevis", "RT648H", "IU0VYT_Retevis_RT648H", "Retevis RT648H", 16, fm["rt86a"](16), sp("PHOGR\x64\x68", p3x, 0x20, false, 0x360, 0x350),
 			pwn, uhf, extra, true, true, "", "rt48h", ""},
+		// 4.95: stesso saluto della RT619; dell'identificativo il programma non controlla niente
+		{"rt-rt48", "Retevis", "RT48", "IU0VYT_Retevis_RT48", "Retevis RT48", 16, fm["rt48"](16), sp("PHOGRS]", p3x, 0x20, false, 0x120, 0x120),
+			pwn, uhf, base, true, true, "", "", rt48Note495},
+		{"rt-rt648", "Retevis", "RT648", "IU0VYT_Retevis_RT648", "Retevis RT648", 16, fm["rt48"](16), sp("PHOGRS]", p3x, 0x20, false, 0x120, 0x120),
+			pwn, uhf, base, true, true, "", "", rt48Note495},
 		{"rt-c5b", "Retevis", "C5B", "IU0VYT_Retevis_C5B", "Retevis Mate Talk C5B", 30, fm["c5b"](30), sp("PHOGR\xC5\x5B", p3x, 0x20, false, 0x360, 0x360),
 			pwn, uhf, extra, true, true, "", "", ""},
 		{"rt-c65b", "Retevis", "C65B", "IU0VYT_Retevis_C65B", "Retevis Mate Talk C65B", 32, fm["c5b"](32), sp("PHOGR\x5B\xC5", p3x, 0x20, false, 0x360, 0x360),
@@ -459,6 +476,9 @@ func rt21ToneEnc(t genTone) (int64, error) {
 // rt21Note490: nota dei modelli ricavati dai programmi del costruttore (4.90)
 const rt21Note490 = "Radio senza nomi dei canali. Protocollo e memoria ricavati dal programma del costruttore: canali e impostazioni. " +
 	"Accendi la radio con il cavo collegato. Non provata su una radio vera: prima la sola lettura."
+
+// rt48Note495: RT48 e RT648 rispondono al cavo come la RT619
+const rt48Note495 = " «Identifica» non la distingue dalla RT619: scegli la scheda a mano."
 
 // rt21Fixed: canale fisso (CHIRP: immutable) e campi bloccati
 func rt21Fixed(o *rt21Opt, n int) (fixed, dup, mode, power bool) {

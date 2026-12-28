@@ -2744,6 +2744,8 @@ a06848a8	Retevis R1
 ba61f15a	Radtel H300
 729954b0	Radtel IP68
 e59ca02c	RT97L Custom
+e5091d3e	RT97 UHF
+7f22d563	RT97 VHF
 f4fe3894	30 canali GMRS senza nome. I canali con una frequenza GMRS fissa non si cancellano e non cambiano frequenza (come in CHIRP).
 bc7c87a1	Canali e impostazioni con il driver di CHIRP (classe {0}), verificato con i test automatici: lettura, scrittura e byte scambiati con la radio identici a CHIRP. I file .img si aprono anche con CHIRP.
 d0b9ada6	Canali con il driver di CHIRP (classe {0}), verificato con i test automatici: lettura, scrittura e byte scambiati con la radio identici a CHIRP. I file .img si aprono anche con CHIRP.
@@ -4118,6 +4120,8 @@ f441974f	Retevis RB637
 c46e0ad1	Retevis RT48H
 cb41482d	PHOGRHF
 bf25abcd	Retevis RT648H
+05dc10c3	Retevis RT48
+df5d7957	Retevis RT648
 bca10d64	Retevis Mate Talk C5B
 72d5cd58	Retevis Mate Talk C65B
 abb7629c	Accendi la radio con il cavo collegato. Radio senza nomi dei canali (driver di CHIRP della famiglia Retevis RT21).
@@ -4125,6 +4129,7 @@ abb7629c	Accendi la radio con il cavo collegato. Radio senza nomi dei canali (dr
 4c2f7018	Canali 1-16 PMR446 fissi: frequenza, banda e potenza non modificabili (come CHIRP).
 3c05b3fd	Canali 1-{0} GMRS fissi: frequenza non modificabile (come CHIRP).
 5762fa7e	Radio senza nomi dei canali. Protocollo e memoria ricavati dal programma del costruttore: canali e impostazioni. Accendi la radio con il cavo collegato. Non provata su una radio vera: prima la sola lettura.
+9907bf61	«Identifica» non la distingue dalla RT619: scegli la scheda a mano.
 6c1784ba	il canale {0} della {1} è un canale {2} fisso: non si può cancellare
 fc563091	il canale {0} della {1} è un canale {2} fisso: frequenza {3} MHz non modificabile
 9169d129	il canale {0} della {1} è un canale {2} fisso: sempre a banda stretta
@@ -4241,6 +4246,8 @@ c622e490	le impostazioni del file sono di un'altra versione di BARA rispetto a q
 24b05133	Le impostazioni di questa versione di BARA sono disposte in un modo che il programma non conosce: sono stati letti solo i canali.
 c34439d8	la radio ha rifiutato le impostazioni: controlla i valori e leggi di nuovo la radio. I canali sono stati scritti
 89ff2a90	le impostazioni rilette dalla radio sono diverse da quelle scritte: scollega il cavo, ricollegalo e leggi di nuovo la radio
+aefe4393	Ripetitore: 16 canali senza nome, con ricezione e trasmissione libere dentro la gamma della radio (VHF 136-174 MHz, UHF 400-520 o 450-520 MHz, oppure 350-390 MHz: la gamma si legge dalla radio). Le frequenze sono quelle viste dal ripetitore; chi lo usa fa il contrario. Protocollo e memoria ricavati dal programma del costruttore e dal driver di CHIRP della RT97S, che è la stessa radio. «Identifica» non lo cerca, la scheda si sceglie a mano. Non provato su una radio vera: prima la sola lettura.
+92f73237	Retevis RT97
 bf24536c	Retevis RT97S
 6dedd3da	Ripetitore GMRS: 16 canali senza nome. Le frequenze sono quelle viste dal ripetitore: la ricezione è uno degli otto ingressi GMRS (da 467,550 a 467,725 MHz) e la trasmissione è sempre 5 MHz più in basso. Chi usa il ripetitore fa il contrario: ascolta sull'uscita e trasmette sull'ingresso. «Identifica» non lo cerca, la scheda si sceglie a mano. Driver di CHIRP, provato con una radio simulata: prima la sola lettura.
 87f720e6	Retevis RT98

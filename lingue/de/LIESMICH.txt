@@ -1,6 +1,6 @@
 IU0VYT FLASH - KANÄLE, RELAIS UND FIRMWARE VON FUNKGERÄTEN
 ==========================================================
-Version 4.94.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
+Version 4.95.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
 Sprachen.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
@@ -11,6 +11,18 @@ Dies ist die deutsche Übersetzung von LEGGIMI.txt (das italienische Original is
 maßgebliche Text). Die Neuerungen früherer Versionen stehen im italienischen
 CHANGELOG.txt im Hauptordner (CHANGELOG.txt hier enthält den übersetzten Eintrag
 4.13).
+Neu in 4.95.0:
+- Retevis RT48 und RT648, neue Funkgeräte: 16 Kanäle und 12 allgemeine
+  Einstellungen (Squelch, maximale Sendezeit, Sprache, Piepton,
+  Batteriesparen, Alarm, VOX, Seitentasten), dazu das Programmierpasswort, nur
+  lesbar. Verbindung und Speicher aus den Programmen des Herstellers. Sie
+  antworten am Kabel wie das RT619: «Identifizieren» kann sie nicht
+  unterscheiden, die Karte wird von Hand gewählt.
+- Repeater Retevis RT97 mit freien Frequenzen: neue Karte für die VHF- und
+  UHF-Versionen: 16 Kanäle mit freiem Empfang und Senden innerhalb des aus dem
+  Funkgerät gelesenen Bereichs, Suchlauf pro Kanal, 5 Einstellungen. Die Karte
+  RT97S (GMRS) bleibt, wie sie ist.
+- Galerie: 886 Modelle von 64 Marken (837 mit Kanälen, 750 mit Einstellungen).
 Neu in 4.94.0:
 - Radtel RT518 und Retevis RT97L, neue Funkgeräte: RT518 mit 22 Kanälen und 15
   allgemeinen Einstellungen, RT97L (tragbares Relais, Programm «Custom») mit

@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANAUX, RELAIS ET FIRMWARE DES RADIOS ÉMETTEURS-RÉCEPTEURS
 =========================================================================
-Version 4.94.0 - un seul fichier exécutable, aucune installation, interface en 13
+Version 4.95.0 - un seul fichier exécutable, aucune installation, interface en 13
 langues.
 Auteur : Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Site web : https://iu0vyt.github.io/IU0VYT/
@@ -10,6 +10,18 @@ AUCUNE GARANTIE) : voir LICENSE.txt et AUTEURS_ET_LICENCES.txt.
 Ceci est la traduction française de LEGGIMI.txt (l'original italien est le texte de
 référence). Les nouveautés des versions précédentes se trouvent dans le CHANGELOG.txt
 italien du dossier principal (CHANGELOG.txt ici contient l'entrée 4.13 traduite).
+Nouveautés de la 4.95.0 :
+- Retevis RT48 et RT648, nouvelles radios : 16 canaux et 12 réglages
+  généraux (squelch, durée maximale d'émission, voix, bip, économie de
+  batterie, alarme, VOX, touches latérales), plus le mot de passe de
+  programmation en lecture seule. Liaison et mémoire tirées des programmes
+  du constructeur. Elles répondent au câble comme la RT619 : « Identifier »
+  ne les distingue pas, l'onglet se choisit à la main.
+- Répéteur Retevis RT97 à fréquences libres : nouvel onglet pour les
+  versions VHF et UHF : 16 canaux avec réception et émission libres dans la
+  gamme lue dans la radio, balayage par canal, 5 réglages. L'onglet RT97S
+  (GMRS) reste tel quel.
+- Galerie : 886 modèles de 64 marques (837 avec canaux, 750 avec réglages).
 Nouveautés de la 4.94.0 :
 - Radtel RT518 et Retevis RT97L, nouvelles radios : RT518 avec 22 canaux et
   15 réglages généraux, RT97L (relais portable, programme «Custom») avec 16

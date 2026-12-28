@@ -7,6 +7,20 @@ vollständige Geschichte der früheren Versionen (1.0 - 4.12) steht im italienis
 Original CHANGELOG.txt im Hauptordner des Pakets; die wichtigsten Neuerungen jeder
 Version sind auch in LIESMICH.txt zusammengefasst.
 
+4.95.0 (28.12.2026)
+-------------------
+- Retevis RT48 und RT648, neue Funkgeräte: 16 Kanäle und 12 allgemeine
+  Einstellungen (Squelch, maximale Sendezeit, Sprache, Piepton,
+  Batteriesparen, Alarm, VOX, Seitentasten), dazu das Programmierpasswort, nur
+  lesbar. Verbindung und Speicher aus den Programmen des Herstellers. Sie
+  antworten am Kabel wie das RT619: «Identifizieren» kann sie nicht
+  unterscheiden, die Karte wird von Hand gewählt.
+- Repeater Retevis RT97 mit freien Frequenzen: neue Karte für die VHF- und
+  UHF-Versionen: 16 Kanäle mit freiem Empfang und Senden innerhalb des aus dem
+  Funkgerät gelesenen Bereichs, Suchlauf pro Kanal, 5 Einstellungen. Die Karte
+  RT97S (GMRS) bleibt, wie sie ist.
+- Galerie: 886 Modelle von 64 Marken (837 mit Kanälen, 750 mit Einstellungen).
+
 4.94.0 (27.12.2026)
 -------------------
 - Radtel RT518 und Retevis RT97L, neue Funkgeräte: RT518 mit 22 Kanälen und 15

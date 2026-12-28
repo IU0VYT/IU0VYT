@@ -91,7 +91,7 @@ func init() {
 	// programmazione negli stessi sei byte e, prima di scrivere, la stessa lettura del
 	// primo blocco (verificato programma per programma: scheda del 27/12/2026). Le
 	// classi di CHIRP della famiglia (RB26, RB89, RT86A, RT86S…) scrivono come CHIRP
-	for _, id := range []string{"rt-rb37", "rt-rb637", "rt-rb689", "rt-rt86s-eu", "rt-rt86a-eu", "rt-rt48h", "rt-rt648h", "rt-c5b", "rt-c65b"} {
+	for _, id := range []string{"rt-rb37", "rt-rb637", "rt-rb689", "rt-rt86s-eu", "rt-rt86a-eu", "rt-rt48h", "rt-rt648h", "rt-c5b", "rt-c65b", "rt-rt48", "rt-rt648"} {
 		if m := genByID[id]; m != nil {
 			rt21o(m).spec.keepFirst = rt493Pw
 		}

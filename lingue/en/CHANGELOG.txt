@@ -7,6 +7,19 @@ history of the earlier versions (1.0 - 4.12) is in the Italian original,
 CHANGELOG.txt, in the main folder of the package; the main news of each version is
 also summarized in GUIDE.txt.
 
+4.95.0 (28/12/2026)
+-------------------
+- Retevis RT48 and RT648, new radios: 16 channels and 12 general settings
+  (squelch, maximum transmit time, voice, beep, battery save, alarm, VOX,
+  side keys), plus the programming password, read only. Link and memory
+  derived from the manufacturer's programs. They answer the cable like the
+  RT619: «Identify» cannot tell them apart, choose the tab by hand.
+- Retevis RT97 repeater with free frequencies: new tab for the VHF and UHF
+  versions: 16 channels with free receive and transmit frequencies inside
+  the range read from the radio, scan per channel, 5 settings. The RT97S
+  (GMRS) tab stays as it is.
+- Gallery: 886 models of 64 brands (837 with channels, 750 with settings).
+
 4.94.0 (27/12/2026)
 -------------------
 - Radtel RT518 and Retevis RT97L, new radios: RT518 with 22 channels and 15

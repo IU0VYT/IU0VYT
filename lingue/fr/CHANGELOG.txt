@@ -7,6 +7,20 @@ complet des versions précédentes (1.0 - 4.12) se trouve dans l'original italie
 CHANGELOG.txt, dans le dossier principal du paquet ; les principales nouveautés de
 chaque version sont aussi résumées dans LISEZMOI.txt.
 
+4.95.0 (28/12/2026)
+-------------------
+- Retevis RT48 et RT648, nouvelles radios : 16 canaux et 12 réglages
+  généraux (squelch, durée maximale d'émission, voix, bip, économie de
+  batterie, alarme, VOX, touches latérales), plus le mot de passe de
+  programmation en lecture seule. Liaison et mémoire tirées des programmes
+  du constructeur. Elles répondent au câble comme la RT619 : « Identifier »
+  ne les distingue pas, l'onglet se choisit à la main.
+- Répéteur Retevis RT97 à fréquences libres : nouvel onglet pour les
+  versions VHF et UHF : 16 canaux avec réception et émission libres dans la
+  gamme lue dans la radio, balayage par canal, 5 réglages. L'onglet RT97S
+  (GMRS) reste tel quel.
+- Galerie : 886 modèles de 64 marques (837 avec canaux, 750 avec réglages).
+
 4.94.0 (27/12/2026)
 -------------------
 - Radtel RT518 et Retevis RT97L, nouvelles radios : RT518 avec 22 canaux et

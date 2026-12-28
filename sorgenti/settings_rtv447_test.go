@@ -26,7 +26,8 @@ func TestSettingsRetevis447(t *testing.T) {
 		"rt-rb66", "rt-rb66p", "rt-rt68b", "rt-rt668b", "rt-rb669",
 		"rt-rb68", "rt-rb668", "rt-rt46", "rtl-kdc70", "rtl-rt12", "rtl-rt67", "rtl-a09", "rtl-n1", "rt-c5b", "rt-c65b", // 4.90
 		"rtl-rt493",             // 4.93
-		"rtl-rt518", "rt-rt97l"} // 4.94
+		"rtl-rt518", "rt-rt97l", // 4.94
+		"rt-rt48", "rt-rt648"} // 4.95
 	if len(rtvSetDefs) != len(ids) {
 		t.Fatalf("%d tabelle, attese %d", len(rtvSetDefs), len(ids))
 	}
@@ -141,7 +142,7 @@ func TestSettingsRetevis447(t *testing.T) {
 			}
 		}
 	}
-	if total != 389 { // 4.94: + 15 della Radtel RT518 e 20 della Retevis RT97L // 4.93: 354, + 18 della Radtel RT-493 // 241 fino alla 4.89, 95 nella 4.90
+	if total != 413 { // 4.95: + 12 della Retevis RT48 e 12 della RT648 // 4.94: 389, + 15 della Radtel RT518 e 20 della Retevis RT97L // 4.93: 354, + 18 della Radtel RT-493 // 241 fino alla 4.89, 95 nella 4.90
 		t.Fatalf("%d voci in tutto: se sono cambiate va aggiornata anche la scheda", total)
 	}
 	// posizioni e valori scritti a mano dalla scheda
