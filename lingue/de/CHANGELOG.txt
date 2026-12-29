@@ -7,6 +7,20 @@ vollständige Geschichte der früheren Versionen (1.0 - 4.12) steht im italienis
 Original CHANGELOG.txt im Hauptordner des Pakets; die wichtigsten Neuerungen jeder
 Version sind auch in LIESMICH.txt zusammengefasst.
 
+4.99.0 (29.12.2026)
+-------------------
+- Retevis RT27 (PMR446): neue Karte, aus dem Programm des Herstellers
+  abgeleitet: 16 Kanäle mit Leistung, Bandbreite, Tönen und Suchlauf. Die
+  letzten drei Bytes jedes Kanals hängen vom Werksabgleich des Funkgeräts ab
+  und werden so berechnet, wie es das Programm des Herstellers tut: deshalb
+  lässt sich eine Datei nur in das Funkgerät schreiben, aus dem sie gelesen
+  wurde. Die übrigen Einstellungen und der Abgleich werden nicht angetastet.
+- Passwörter bei den Einstellungen, wie in CHIRP: Kenwood TM-D710 und TM-D710G
+  im Klonmodus: Einschaltpasswort und sein Schalter, der sich von selbst
+  ausschaltet, wenn das Passwort leer ist. Baofeng K6 / K63 und Radtel
+  RT-880G: Einschaltpasswort (den Schalter gab es schon).
+- Galerie: 892 Modelle von 64 Marken (843 mit Kanälen, 757 mit Einstellungen).
+
 4.98.0 (29.12.2026)
 -------------------
 - Retevis C62, C22 und MateTalk B64: drei neue Karten aus derselben Serie wie

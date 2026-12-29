@@ -84,7 +84,7 @@ func TestSettingsAfterCableRead(t *testing.T) {
 		}
 		// 4.96: password che CHIRP mostra fra le impostazioni, in coda alle sue voci
 		// (settings496.go)
-		want += len(pw496.ids[m.ID]) + len(pw497.ids[m.ID]) + len(pw498.ids[m.ID])
+		want += len(pw496.ids[m.ID]) + len(pw497.ids[m.ID]) + len(pw498.ids[m.ID]) + len(pw499.ids[m.ID])
 		if m.ID == tempraID {
 			// 4.72 (BJ-8300 con TEMPRA): alle voci del modulo dell'autore si aggiungono,
 			// per ogni banco, il nome e i tre interruttori (settings_tempra.go)

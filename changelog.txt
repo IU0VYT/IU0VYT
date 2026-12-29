@@ -3,6 +3,20 @@ IU0VYT FLASH - REGISTRO DELLE MODIFICHE
 Copyright (C) 2026 Daniele "IU0VYT" Bonifazi - GNU GPL v3 o successiva
 
 
+4.99.0 (29/12/2026)
+-------------------
+- Retevis RT27 (PMR446): scheda nuova, ricavata dal programma del
+  costruttore: 16 canali con potenza, larghezza, toni e scansione. Gli
+  ultimi tre byte di ogni canale dipendono dalla taratura di fabbrica della
+  radio e si calcolano come fa il programma del costruttore: per questo un
+  file si scrive solo nella radio da cui è stato letto. Le altre
+  impostazioni e la taratura non si toccano.
+- Password fra le impostazioni, come in CHIRP: Kenwood TM-D710 e TM-D710G in
+  modo clone: password di accensione e il suo interruttore, che si spegne da
+  solo quando la password è vuota. Baofeng K6 / K63 e Radtel RT-880G:
+  password di accensione (l'interruttore c'era già).
+- Galleria: 892 modelli di 64 marche (843 con canali, 757 con impostazioni).
+
 4.98.0 (29/12/2026)
 -------------------
 - Retevis C62, C22 e MateTalk B64: tre schede nuove, della stessa serie

@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANALES, REPETIDORES Y FIRMWARE DE LAS RADIOS TRANSCEPTORAS
 ==========================================================================
-Versión 4.98.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
+Versión 4.99.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sitio web: https://iu0vyt.github.io/IU0VYT/
 Código fuente y versiones: https://github.com/IU0VYT/IU0VYT
@@ -10,6 +10,18 @@ Esta es la traducción al español de LEGGIMI.txt (el original italiano es el te
 referencia). Las novedades de las versiones anteriores están en el CHANGELOG.txt
 italiano de la carpeta principal (CHANGELOG.txt aquí contiene la entrada 4.13
 traducida).
+Novedades de la 4.99.0:
+- Retevis RT27 (PMR446): ficha nueva, obtenida del programa del fabricante:
+  16 canales con potencia, ancho de banda, tonos y exploración. Los tres
+  últimos bytes de cada canal dependen de la calibración de fábrica de la
+  radio y se calculan como lo hace el programa del fabricante: por eso un
+  archivo solo se escribe en la radio de la que se leyó. Los demás ajustes y
+  la calibración no se tocan.
+- Contraseñas entre los ajustes, como en CHIRP: Kenwood TM-D710 y TM-D710G
+  en modo clon: contraseña de encendido y su interruptor, que se apaga solo
+  cuando la contraseña está vacía. Baofeng K6 / K63 y Radtel RT-880G:
+  contraseña de encendido (el interruptor ya existía).
+- Galería: 892 modelos de 64 marcas (843 con canales, 757 con ajustes).
 Novedades de la 4.98.0:
 - Retevis C62, C22 y MateTalk B64: tres fichas nuevas, de la misma serie que
   la Retevis C2, obtenidas de los archivos de fábrica de los programas del

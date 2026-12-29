@@ -7,6 +7,20 @@ complet des versions précédentes (1.0 - 4.12) se trouve dans l'original italie
 CHANGELOG.txt, dans le dossier principal du paquet ; les principales nouveautés de
 chaque version sont aussi résumées dans LISEZMOI.txt.
 
+4.99.0 (29/12/2026)
+-------------------
+- Retevis RT27 (PMR446) : nouvelle fiche, tirée du programme du constructeur
+  : 16 canaux avec puissance, largeur de bande, tonalités et balayage. Les
+  trois derniers octets de chaque canal dépendent de l'étalonnage d'usine de
+  la radio et sont calculés comme le fait le programme du constructeur :
+  c'est pourquoi un fichier ne s'écrit que dans la radio d'où il a été lu.
+  Les autres réglages et l'étalonnage ne sont pas touchés.
+- Mots de passe parmi les réglages, comme dans CHIRP : Kenwood TM-D710 et
+  TM-D710G en mode clone : mot de passe d'allumage et son interrupteur, qui
+  se désactive tout seul quand le mot de passe est vide. Baofeng K6 / K63 et
+  Radtel RT-880G : mot de passe d'allumage (l'interrupteur existait déjà).
+- Galerie : 892 modèles de 64 marques (843 avec canaux, 757 avec réglages).
+
 4.98.0 (29/12/2026)
 -------------------
 - Retevis C62, C22 et MateTalk B64 : trois nouvelles fiches, de la même

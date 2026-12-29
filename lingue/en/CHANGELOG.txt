@@ -7,6 +7,20 @@ history of the earlier versions (1.0 - 4.12) is in the Italian original,
 CHANGELOG.txt, in the main folder of the package; the main news of each version is
 also summarized in GUIDE.txt.
 
+4.99.0 (29/12/2026)
+-------------------
+- Retevis RT27 (PMR446): new card, worked out from the manufacturer's
+  program: 16 channels with power, bandwidth, tones and scan. The last three
+  bytes of every channel depend on the factory calibration of the radio and
+  are computed the way the manufacturer's program does: for this reason a
+  file can be written only to the radio it was read from. The other settings
+  and the calibration are not touched.
+- Passwords among the settings, as in CHIRP: Kenwood TM-D710 and TM-D710G in
+  clone mode: power-on password and its switch, which turns itself off when
+  the password is empty. Baofeng K6 / K63 and Radtel RT-880G: power-on
+  password (the switch was already there).
+- Gallery: 892 models of 64 brands (843 with channels, 757 with settings).
+
 4.98.0 (29/12/2026)
 -------------------
 - Retevis C62, C22 and MateTalk B64: three new cards, of the same series as

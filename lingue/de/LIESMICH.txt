@@ -1,6 +1,6 @@
 IU0VYT FLASH - KANÄLE, RELAIS UND FIRMWARE VON FUNKGERÄTEN
 ==========================================================
-Version 4.98.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
+Version 4.99.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
 Sprachen.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
@@ -11,6 +11,18 @@ Dies ist die deutsche Übersetzung von LEGGIMI.txt (das italienische Original is
 maßgebliche Text). Die Neuerungen früherer Versionen stehen im italienischen
 CHANGELOG.txt im Hauptordner (CHANGELOG.txt hier enthält den übersetzten Eintrag
 4.13).
+Neu in 4.99.0:
+- Retevis RT27 (PMR446): neue Karte, aus dem Programm des Herstellers
+  abgeleitet: 16 Kanäle mit Leistung, Bandbreite, Tönen und Suchlauf. Die
+  letzten drei Bytes jedes Kanals hängen vom Werksabgleich des Funkgeräts ab
+  und werden so berechnet, wie es das Programm des Herstellers tut: deshalb
+  lässt sich eine Datei nur in das Funkgerät schreiben, aus dem sie gelesen
+  wurde. Die übrigen Einstellungen und der Abgleich werden nicht angetastet.
+- Passwörter bei den Einstellungen, wie in CHIRP: Kenwood TM-D710 und TM-D710G
+  im Klonmodus: Einschaltpasswort und sein Schalter, der sich von selbst
+  ausschaltet, wenn das Passwort leer ist. Baofeng K6 / K63 und Radtel
+  RT-880G: Einschaltpasswort (den Schalter gab es schon).
+- Galerie: 892 Modelle von 64 Marken (843 mit Kanälen, 757 mit Einstellungen).
 Neu in 4.98.0:
 - Retevis C62, C22 und MateTalk B64: drei neue Karten aus derselben Serie wie
   das Retevis C2, ermittelt aus den Werksdateien der Herstellerprogramme:

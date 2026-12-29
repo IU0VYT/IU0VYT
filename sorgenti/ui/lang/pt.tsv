@@ -7549,3 +7549,13 @@ fdac1e32	Mate Talk B64
 52cc30c6	Retevis C62
 ead61a6a	Retevis C22
 084dce50	Retevis MateTalk B64 (PMR446)
+218763c3	Ligue o rádio com o cabo ligado (9600 baud). Os canais são lidos e escritos; as outras definições e a calibração continuam a ser as do rádio. Um ficheiro só se escreve no rádio de onde foi lido: uma ficha nova não se escreve. Não testado num rádio real: primeiro apenas a leitura.
+06f0c626	Retevis RT27 (PMR446)
+6a46c192	a frequência {0} não pode ser definida neste rádio
+cae35e1b	este rádio usa a primeira versão da memória, que o programa ainda não gere: nada foi lido nem escrito
+e6f4b273	resposta do rádio não reconhecida ({0}): não é um {1} {2}
+6a722258	o rádio ligado tem uma versão da memória diferente da deste ficheiro: nada foi escrito. Leia primeiro o rádio
+28765520	este ficheiro não foi lido deste rádio (calibração diferente): nada foi escrito. Leia primeiro o rádio e copie os canais para a sua ficha
+9bd90bc5	Até seis algarismos entre 1 e 5. Vazia = sem palavra-passe: nesse caso o pedido ao ligar fica desligado.
+e3660b2f	Até seis algarismos. Vazia = sem palavra-passe. Ative o pedido ao ligar só depois de escrever aqui uma palavra-passe.
+19fc265b	Até dezasseis algarismos. Vazia = sem palavra-passe. Ative o pedido ao ligar só depois de escrever aqui uma palavra-passe.

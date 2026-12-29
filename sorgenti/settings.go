@@ -497,6 +497,10 @@ func readSetting(d *setDef, img []byte) (string, error) {
 				if b = b >> 4; i%2 == 1 {
 					b = int(img[off]) & 15
 				}
+				// 4.99: con un riempimento il testo può essere più corto e finisce lì
+				if e.Pad != nil && b == *e.Pad {
+					break
+				}
 				c, ok := rev[b]
 				if !ok {
 					return string(out), errors.New("valore non previsto nella memoria")
@@ -674,13 +678,22 @@ func writeSetting(d *setDef, img []byte, v string) error {
 			return nil
 		}
 		if e.Fmt == "nibble" { // 4.98: un carattere per mezzo byte, sempre tutti
-			if len(r) != len(e.Offs) {
+			// 4.99: tutti, oppure meno con il resto a riempimento (Pad, un mezzo byte)
+			if len(r) > len(e.Offs) || len(r) < len(e.Offs) && e.Pad == nil {
 				return errors.New("testo troppo corto per questa impostazione")
 			}
 			out := map[int]byte{}
 			for i, off := range e.Offs {
-				b, ok := e.Map[string(r[i])]
-				if off >= len(img) || !ok || b > 15 {
+				if off >= len(img) {
+					return errors.New("impostazione fuori dalla memoria")
+				}
+				b, ok := 0, true
+				if i < len(r) {
+					b, ok = e.Map[string(r[i])]
+				} else {
+					b = *e.Pad
+				}
+				if !ok || b > 15 {
 					return fmt.Errorf("carattere non ammesso: %q", string(r[i]))
 				}
 				if i%2 == 0 {

@@ -1,6 +1,6 @@
 IU0VYT FLASH - CHANNELS, REPEATERS AND FIRMWARE OF TRANSCEIVER RADIOS
 =====================================================================
-Version 4.98.0 - a single executable file, no installation, interface in 13 languages.
+Version 4.99.0 - a single executable file, no installation, interface in 13 languages.
 Author: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
 Source code and releases: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,18 @@ WARRANTY): see LICENSE.txt and AUTHORS_AND_LICENSES.txt.
 This is the English translation of LEGGIMI.txt (the Italian original is the reference
 text). The news of the earlier versions is in the Italian CHANGELOG.txt in the main
 folder (CHANGELOG.txt here contains the translated 4.13 entry).
+What's new in 4.99.0:
+- Retevis RT27 (PMR446): new card, worked out from the manufacturer's
+  program: 16 channels with power, bandwidth, tones and scan. The last three
+  bytes of every channel depend on the factory calibration of the radio and
+  are computed the way the manufacturer's program does: for this reason a
+  file can be written only to the radio it was read from. The other settings
+  and the calibration are not touched.
+- Passwords among the settings, as in CHIRP: Kenwood TM-D710 and TM-D710G in
+  clone mode: power-on password and its switch, which turns itself off when
+  the password is empty. Baofeng K6 / K63 and Radtel RT-880G: power-on
+  password (the switch was already there).
+- Gallery: 892 models of 64 brands (843 with channels, 757 with settings).
 What's new in 4.98.0:
 - Retevis C62, C22 and MateTalk B64: three new cards, of the same series as
   the Retevis C2, worked out from the factory files of the manufacturer's

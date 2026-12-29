@@ -7549,3 +7549,13 @@ fdac1e32	Mate Talk B64
 52cc30c6	Retevis C62
 ead61a6a	Retevis C22
 084dce50	Retevis MateTalk B64 (PMR446)
+218763c3	Allumez la radio avec le câble branché (9600 bauds). Les canaux sont lus et écrits ; les autres réglages et l'étalonnage restent ceux de la radio. Un fichier ne s'écrit que dans la radio d'où il a été lu : une fiche neuve ne s'écrit pas. Non testé sur une vraie radio : d'abord la lecture seule.
+06f0c626	Retevis RT27 (PMR446)
+6a46c192	fréquence {0} impossible à régler sur cette radio
+cae35e1b	cette radio utilise la première version de la mémoire, que le programme ne gère pas encore : rien n'a été lu ni écrit
+e6f4b273	réponse de la radio non reconnue ({0}) : ce n'est pas une {1} {2}
+6a722258	la radio connectée a une version de la mémoire différente de celle de ce fichier : rien n'a été écrit. Lisez d'abord la radio
+28765520	ce fichier n'a pas été lu depuis cette radio (étalonnage différent) : rien n'a été écrit. Lisez d'abord la radio et copiez les canaux dans sa fiche
+9bd90bc5	Jusqu'à six chiffres entre 1 et 5. Vide = aucun mot de passe : dans ce cas la demande à l'allumage reste désactivée.
+e3660b2f	Jusqu'à six chiffres. Vide = aucun mot de passe. N'activez la demande à l'allumage qu'après avoir écrit ici un mot de passe.
+19fc265b	Jusqu'à seize chiffres. Vide = aucun mot de passe. N'activez la demande à l'allumage qu'après avoir écrit ici un mot de passe.

@@ -1,6 +1,6 @@
 IU0VYT FLASH - SALURAN, PENGULANG DAN PERISIAN TEGAR RADIO PEMANCAR-PENERIMA
 ===========================================================================
-Versi 4.98.0 - satu fail boleh laku sahaja, tanpa pemasangan, antara muka dalam 13 bahasa.
+Versi 4.99.0 - satu fail boleh laku sahaja, tanpa pemasangan, antara muka dalam 13 bahasa.
 Pengarang: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Laman web: https://iu0vyt.github.io/IU0VYT/
 Kod sumber dan keluaran: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,17 @@ SEBARANG JAMINAN): lihat LICENSE.txt dan AUTHORS_AND_LICENSES.txt.
 Ini ialah terjemahan bahasa Melayu bagi LEGGIMI.txt (teks asal bahasa Itali ialah teks
 rujukan). Berita versi terdahulu ada dalam CHANGELOG.txt bahasa Itali dalam folder
 utama (CHANGELOG.txt di sini mengandungi entri 4.14 yang diterjemahkan).
+Baharu dalam 4.99.0:
+- Retevis RT27 (PMR446): kad baharu, diperoleh daripada program pengeluar: 16
+  saluran dengan kuasa, lebar jalur, nada dan imbasan. Tiga bait terakhir setiap
+  saluran bergantung pada penentukuran kilang radio dan dikira seperti yang
+  dilakukan oleh program pengeluar: sebab itu fail hanya boleh ditulis ke radio
+  tempat fail itu dibaca. Tetapan lain dan penentukuran tidak disentuh.
+- Kata laluan dalam tetapan, seperti dalam CHIRP: Kenwood TM-D710 dan TM-D710G
+  dalam mod klon: kata laluan semasa dihidupkan dan suisnya, yang mati sendiri
+  apabila kata laluan kosong. Baofeng K6 / K63 dan Radtel RT-880G: kata laluan
+  semasa dihidupkan (suisnya sudah ada).
+- Galeri: 892 model daripada 64 jenama (843 dengan saluran, 757 dengan tetapan).
 Baharu dalam 4.98.0:
 - Retevis C62, C22 dan MateTalk B64: tiga kad baharu, daripada siri yang sama
   dengan Retevis C2, diperoleh daripada fail kilang program pengeluar: saluran

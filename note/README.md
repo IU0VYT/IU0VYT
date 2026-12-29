@@ -4,6 +4,7 @@ The notes of every release, in English on the [release page](https://github.com/
 
 | Version | Release | Translations |
 |---|---|---|
+| 4.99.0 | [V.4.99.0](https://github.com/IU0VYT/IU0VYT/releases/tag/V.4.99.0) | [it](4.99.0/it.md) · [fr](4.99.0/fr.md) · [de](4.99.0/de.md) · [es](4.99.0/es.md) · [pt](4.99.0/pt.md) · [ru](4.99.0/ru.md) · [zh](4.99.0/zh.md) · [ja](4.99.0/ja.md) · [ko](4.99.0/ko.md) · [ar](4.99.0/ar.md) · [ms](4.99.0/ms.md) · [hi](4.99.0/hi.md) |
 | 4.98.0 | [V.4.98.0](https://github.com/IU0VYT/IU0VYT/releases/tag/V.4.98.0) | [it](4.98.0/it.md) · [fr](4.98.0/fr.md) · [de](4.98.0/de.md) · [es](4.98.0/es.md) · [pt](4.98.0/pt.md) · [ru](4.98.0/ru.md) · [zh](4.98.0/zh.md) · [ja](4.98.0/ja.md) · [ko](4.98.0/ko.md) · [ar](4.98.0/ar.md) · [ms](4.98.0/ms.md) · [hi](4.98.0/hi.md) |
 | 4.97.0 | [V.4.97.0](https://github.com/IU0VYT/IU0VYT/releases/tag/V.4.97.0) | [it](4.97.0/it.md) · [fr](4.97.0/fr.md) · [de](4.97.0/de.md) · [es](4.97.0/es.md) · [pt](4.97.0/pt.md) · [ru](4.97.0/ru.md) · [zh](4.97.0/zh.md) · [ja](4.97.0/ja.md) · [ko](4.97.0/ko.md) · [ar](4.97.0/ar.md) · [ms](4.97.0/ms.md) · [hi](4.97.0/hi.md) |
 | 4.96.0 | [V.4.96.0](https://github.com/IU0VYT/IU0VYT/releases/tag/V.4.96.0) | [it](4.96.0/it.md) · [fr](4.96.0/fr.md) · [de](4.96.0/de.md) · [es](4.96.0/es.md) · [pt](4.96.0/pt.md) · [ru](4.96.0/ru.md) · [zh](4.96.0/zh.md) · [ja](4.96.0/ja.md) · [ko](4.96.0/ko.md) · [ar](4.96.0/ar.md) · [ms](4.96.0/ms.md) · [hi](4.96.0/hi.md) |

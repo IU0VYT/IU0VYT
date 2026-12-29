@@ -7549,3 +7549,13 @@ fdac1e32	Mate Talk B64
 52cc30c6	Retevis C62
 ead61a6a	Retevis C22
 084dce50	Retevis MateTalk B64 (PMR446)
+218763c3	Enciende la radio con el cable conectado (9600 baudios). Se leen y se escriben los canales; los demás ajustes y la calibración siguen siendo los de la radio. Un archivo solo se escribe en la radio de la que se leyó: una ficha nueva no se escribe. No probada en una radio real: primero solo la lectura.
+06f0c626	Retevis RT27 (PMR446)
+6a46c192	la frecuencia {0} no se puede ajustar en esta radio
+cae35e1b	esta radio usa la primera versión de la memoria, que el programa todavía no gestiona: no se ha leído ni escrito nada
+e6f4b273	respuesta de la radio no reconocida ({0}): no es una {1} {2}
+6a722258	la radio conectada tiene una versión de la memoria distinta de la de este archivo: no se ha escrito nada. Lee primero la radio
+28765520	este archivo no se leyó de esta radio (calibración distinta): no se ha escrito nada. Lee primero la radio y copia los canales en su ficha
+9bd90bc5	Hasta seis cifras entre 1 y 5. Vacía = sin contraseña: en ese caso la petición al encender queda desactivada.
+e3660b2f	Hasta seis cifras. Vacía = sin contraseña. Activa la petición al encender solo después de escribir aquí una contraseña.
+19fc265b	Hasta dieciséis cifras. Vacía = sin contraseña. Activa la petición al encender solo después de escribir aquí una contraseña.

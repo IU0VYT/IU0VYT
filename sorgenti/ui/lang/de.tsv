@@ -7549,3 +7549,13 @@ fdac1e32	Mate Talk B64
 52cc30c6	Retevis C62
 ead61a6a	Retevis C22
 084dce50	Retevis MateTalk B64 (PMR446)
+218763c3	Funkgerät mit angeschlossenem Kabel einschalten (9600 Baud). Die Kanäle werden gelesen und geschrieben; die übrigen Einstellungen und der Abgleich bleiben so, wie sie im Funkgerät sind. Eine Datei lässt sich nur in das Funkgerät schreiben, aus dem sie gelesen wurde: eine neue, leere Karte wird nicht geschrieben. Nicht an einem echten Funkgerät getestet: zuerst nur auslesen.
+06f0c626	Retevis RT27 (PMR446)
+6a46c192	Frequenz {0} lässt sich an diesem Funkgerät nicht einstellen
+cae35e1b	dieses Funkgerät verwendet die erste Version des Speichers, die das Programm noch nicht unterstützt: es wurde nichts gelesen oder geschrieben
+e6f4b273	Antwort des Funkgeräts nicht erkannt ({0}): es ist kein {1} {2}
+6a722258	das angeschlossene Funkgerät hat eine andere Speicherversion als diese Datei: es wurde nichts geschrieben. Zuerst das Funkgerät auslesen
+28765520	diese Datei wurde nicht aus diesem Funkgerät gelesen (anderer Abgleich): es wurde nichts geschrieben. Zuerst das Funkgerät auslesen und die Kanäle in seine Karte kopieren
+9bd90bc5	Bis zu sechs Ziffern zwischen 1 und 5. Leer = kein Passwort: dann bleibt die Abfrage beim Einschalten aus.
+e3660b2f	Bis zu sechs Ziffern. Leer = kein Passwort. Die Abfrage beim Einschalten erst aktivieren, nachdem hier ein Passwort eingetragen wurde.
+19fc265b	Bis zu sechzehn Ziffern. Leer = kein Passwort. Die Abfrage beim Einschalten erst aktivieren, nachdem hier ein Passwort eingetragen wurde.

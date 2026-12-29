@@ -4155,6 +4155,13 @@ d8ac74e9	128 canali con nomi di 7 caratteri (maiuscole, cifre e simboli). Blocco
 fe1ad29c	PROIUAM
 93e16d7b	Retevis RT26
 66369328	16 canali UHF senza nome. Copia a 4800 baud. Blocco del canale occupato, eliminazione della coda (STE) e PTT ID si conservano. Driver di CHIRP.
+218763c3	Accendi la radio con il cavo collegato (9600 baud). Si leggono e si scrivono i canali; le altre impostazioni e la taratura restano quelle della radio. Un file si scrive solo nella radio da cui è stato letto: una scheda nuova non si scrive. Non provata su una radio vera: prima la sola lettura.
+06f0c626	Retevis RT27 (PMR446)
+6a46c192	frequenza {0} non impostabile su questa radio
+cae35e1b	questa radio usa la prima versione della memoria, che il programma non gestisce ancora: niente è stato letto né scritto
+e6f4b273	risposta della radio non riconosciuta ({0}): non è una {1} {2}
+6a722258	la radio collegata ha una versione della memoria diversa da quella di questo file: niente è stato scritto. Leggi prima la radio
+28765520	questo file non è stato letto da questa radio (taratura diversa): niente è stato scritto. Leggi prima la radio e copia i canali nella sua scheda
 ce89f10c	Retevis RT45P
 98e91164	Palmare senza licenza (PMR446 o FRS secondo la versione). Collega il cavo e accendi la radio. Protocollo ricavato dal programma del costruttore: canali senza nome; le impostazioni e i limiti di frequenza restano quelli della radio. Non provata su una radio vera: prima la sola lettura.
 b6bcffc3	Radtel {0}
@@ -5832,6 +5839,9 @@ d968bfaf	Password di accensione
 61d05e1d	Quattro cifre, oppure vuota (nessuna password).
 609a94e6	Fino a sei cifre. Vuota = nessuna password.
 7f19de71	Fino a sette cifre. Vuota = nessuna password: in quel caso la richiesta all'accensione resta spenta.
+9bd90bc5	Fino a sei cifre fra 1 e 5. Vuota = nessuna password: in quel caso la richiesta all'accensione resta spenta.
+e3660b2f	Fino a sei cifre. Vuota = nessuna password. Accendi la richiesta all'accensione solo dopo aver scritto qui una password.
+19fc265b	Fino a sedici cifre. Vuota = nessuna password. Accendi la richiesta all'accensione solo dopo aver scritto qui una password.
 a1ffae22	Radio e identificativo DMR
 0f04dab2	Funzionamento
 0664e2f4	Toni e segnalazioni

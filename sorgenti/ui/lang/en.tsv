@@ -7549,3 +7549,13 @@ fdac1e32	Mate Talk B64
 52cc30c6	Retevis C62
 ead61a6a	Retevis C22
 084dce50	Retevis MateTalk B64 (PMR446)
+218763c3	Switch the radio on with the cable connected (9600 baud). Channels are read and written; the other settings and the calibration stay as they are in the radio. A file can be written only to the radio it was read from: a new, empty card cannot be written. Not tested on a real radio: read only at first.
+06f0c626	Retevis RT27 (PMR446)
+6a46c192	frequency {0} cannot be set on this radio
+cae35e1b	this radio uses the first version of the memory, which the program does not handle yet: nothing was read or written
+e6f4b273	answer from the radio not recognised ({0}): it is not a {1} {2}
+6a722258	the connected radio has a memory version different from the one of this file: nothing was written. Read the radio first
+28765520	this file was not read from this radio (different calibration): nothing was written. Read the radio first and copy the channels into its card
+9bd90bc5	Up to six digits between 1 and 5. Empty = no password: in that case the power-on request stays off.
+e3660b2f	Up to six digits. Empty = no password. Turn the power-on request on only after writing a password here.
+19fc265b	Up to sixteen digits. Empty = no password. Turn the power-on request on only after writing a password here.
