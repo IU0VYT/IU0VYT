@@ -7,6 +7,18 @@ history of the earlier versions (1.0 - 4.12) is in the Italian original,
 CHANGELOG.txt, in the main folder of the package; the main news of each version is
 also summarized in GUIDE.txt.
 
+4.101.0 (30/12/2026)
+--------------------
+- Radtel RT-790 and RT-S10: radio settings: 31 entries for the RT-790 and 33
+  for the RT-S10, worked out from the manufacturer's programs: squelch of
+  the two bands, VOX, transmit time limit and its warning, power saving,
+  channels or VFO, display and backlight, sounds, key lock, side and top
+  keys, scan. Reading now also brings in the settings blocks; when writing,
+  the program reads them back from the radio and writes only the pieces that
+  changed. Files saved with earlier versions open as before and do not touch
+  the radio's settings.
+- Gallery: 895 models of 64 brands (844 with channels, 761 with settings).
+
 4.100.0 (29/12/2026)
 --------------------
 - Baofeng DR-1801UV: radio settings: 40 new items, taken from the

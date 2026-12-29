@@ -7529,7 +7529,6 @@ cbd1b3e1	descripción de la memoria de qdmr, editcp y dmrconfig (ajustes general
 bb38d151	TYT-MD380
 2b1b6bc2	TYT-MD380-B
 365c05ef	Radio DMR de una banda. USB en modo DFU: hace falta el controlador USB del programa del fabricante (STTub30) o WinUSB instalado con Zadig. Memoria como en el programa libre dmrconfig, comparada con su código. Se modifican frecuencias, nombres (16 caracteres), modo (analógico / DMR), potencia, ancho de banda, tonos y solo recepción; en los canales DMR el color code, el slot, el contacto y la lista de grupos siguen como estaban (canales DMR nuevos: color code 1, slot 1, sin contacto). Los contactos, grupos, mensajes y agenda no se tocan. Si la radio responde con otro nombre, el programa se detiene antes de leer o escribir. No probada en una radio real: primero solo lectura.
-54ae395b	Enciende la radio con el cable conectado (115200 baudios). Se leen y se escriben los canales y sus nombres; los ajustes y los VFO de la radio no se tocan. El bloqueo de canal ocupado se conserva. No probada en una radio real: primero solo la lectura.
 7dce1fe4	Hasta cuatro caracteres (cifras y letras de la A a la F). Vacía = sin contraseña.
 9b67eddc	Cuatro caracteres (cifras y letras de la A a la F), o vacía (sin contraseña).
 61d05e1d	Cuatro cifras, o vacía (sin contraseña).
@@ -7631,3 +7630,69 @@ bcac6b41	Trabajador aislado: tiempo de respuesta (min)
 f4d8ece8	Trabajador aislado: duración del aviso (s)
 6f8590e6	Segundos de aviso antes de que la radio envíe la alarma de trabajador aislado.
 a13edfdb	Baofeng DM-1702
+2e103962	Enciende la radio con el cable conectado (115200 baudios). Se leen y se escriben los canales, sus nombres y los ajustes; los VFO de la radio no se tocan. El bloqueo por canal ocupado se conserva. No probada en una radio real: primero solo la lectura.
+f67f1b0e	Pantalla y sonidos
+1e4b780e	programa del fabricante «HG-V10W BT» (ventana de funciones), comparado con el controlador HG-UV98 de CHIRP
+54834b30	Al principio y al final
+e40ed7f5	Fondo claro
+59bfab93	Fondo oscuro
+f4954fa6	En color
+b0ac421f	Squelch abierto (escucha)
+63c18c55	Cambio entre banda A y B
+658a73bd	Emparejamiento Bluetooth
+3c0faf91	Bluetooth encendido o apagado
+72dfbf28	«OFF_NET_KEY» (opción del programa del fabricante)
+96b87f44	programa del fabricante «RT-S10» (ventana de funciones)
+6a2fc737	Negro sobre blanco
+ffe22f83	Blanco sobre negro
+116d9109	Frecuencia principal
+c815a93b	Pantalla de una sola banda
+1ec8bd0d	Frecuencia rápida
+8049f0e7	Umbral del silenciador de la banda A: 0 = siempre abierto, 9 = solo señales fuertes.
+d42e5796	Umbral del silenciador de la banda B: 0 = siempre abierto, 9 = solo señales fuertes.
+db2293ec	Transmisión activada por la voz: apagada o nivel de 1 a 9.
+98cf592e	Cuánto tiempo sigue transmitiendo la radio después de dejar de hablar: valor de 1 a 10 del programa del fabricante.
+398db441	Tiempo máximo de transmisión
+5eca1244	Pasado este tiempo la radio corta la transmisión.
+494950c0	Cuántos segundos antes de que termine el tiempo máximo de transmisión avisa la radio.
+ad2fd5c3	Escucha en una o dos bandas
+4835540e	Banda única o doble escucha en las bandas A y B.
+b752346f	Una banda
+d00f65ff	Dos bandas
+34edfe22	Banda A: canales o VFO
+70ded69f	La banda A trabaja en frecuencia libre (VFO) o en los canales.
+243017bf	Banda B: canales o VFO
+5fad20e0	La banda B trabaja en frecuencia libre (VFO) o en los canales.
+505d5acf	Tono de confirmación en transmisión
+61192174	Señal que envía la radio al pulsar o soltar el PTT, según las opciones del programa del fabricante.
+096bb07b	Pitido en cada pulsación de tecla.
+75a88a93	Banda A: qué muestra el canal
+3df69282	En el modo de canales la banda A muestra canal y frecuencia, solo el número o el nombre.
+b9888514	Banda B: qué muestra el canal
+17073d2b	En el modo de canales la banda B muestra canal y frecuencia, solo el número o el nombre.
+ab12c220	Colores de la pantalla
+d9f614f2	Aspecto de la pantalla.
+9e06df21	Tras cuánto tiempo sin pulsar teclas se apaga la luz de la pantalla; «Apagado» como en el programa del fabricante.
+9f591de9	Retroiluminación con la señal
+4c69f5be	La luz de la pantalla se enciende en recepción, en transmisión o en los dos casos.
+4a371817	En recepción y en transmisión
+ef388676	Qué detiene el bloqueo de teclas
+d19ec756	El bloqueo detiene solo las teclas, también el mando giratorio o también el PTT.
+db1b76a6	Teclas y mando giratorio
+88ec89d8	Teclas, mando giratorio y PTT
+2b9317b8	Automático: las teclas se bloquean solas al cabo de un rato. Manual: solo se bloquean a mano.
+3ee2e154	Función de la tecla superior con pulsación corta.
+46654fae	Función de la tecla superior con pulsación larga.
+3b2a74ba	Búsqueda
+abafdd80	Escaneo con canal prioritario
+cab1eea3	Durante el escaneo la radio vuelve a comprobar el canal prioritario.
+eea91c5c	Opción «Noise Switch» del programa del fabricante.
+1b54c864	Opción «Tail Tone» del programa del fabricante: quita el ruido al final de la recepción.
+3f2acbf4	Cola del silenciador: retardo
+9cb6f74f	Opción «Tail Tone Delay» del programa del fabricante.
+02f372de	Cola del silenciador: duración
+664a802d	Opción «Tail Tone (STE)» del programa del fabricante.
+95311279	Brillo de la pantalla, de 1 a 5.
+bb530db3	Frecuencia del tono de apertura de repetidores que envía la radio.
+bf9b6722	Tono de confirmación del repetidor
+130e69f3	Opción «RPT» del programa del fabricante: señal al final de la transmisión del repetidor.

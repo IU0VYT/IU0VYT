@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANAIS, REPETIDORES E FIRMWARE DOS RÁDIOS TRANSCETORES
 =====================================================================
-Versão 4.100.0 - um só ficheiro executável, sem instalação, interface em 13 línguas.
+Versão 4.101.0 - um só ficheiro executável, sem instalação, interface em 13 línguas.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sítio web: https://iu0vyt.github.io/IU0VYT/
 Código-fonte e versões: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,16 @@ QUALQUER GARANTIA): ver LICENSE.txt e AUTORES_E_LICENCAS.txt.
 Esta é a tradução portuguesa de LEGGIMI.txt (o original italiano é o texto de
 referência). As novidades das versões anteriores estão no CHANGELOG.txt italiano da
 pasta principal (CHANGELOG.txt aqui contém a entrada 4.13 traduzida).
+Novidades da 4.101.0:
+- Radtel RT-790 e RT-S10: definições do rádio: 31 opções para o RT-790 e 33
+  para o RT-S10, obtidas dos programas do fabricante: silenciador das duas
+  bandas, VOX, tempo máximo de transmissão e pré-aviso, poupança de energia,
+  canais ou VFO, ecrã e retroiluminação, sons, bloqueio das teclas, teclas
+  laterais e superior, varrimento. A leitura traz agora também os blocos das
+  definições; na escrita, o programa volta a lê-los do rádio e escreve só os
+  pedaços alterados. Os ficheiros guardados com versões anteriores abrem-se
+  como antes e não tocam nas definições do rádio.
+- Galeria: 895 modelos de 64 marcas (844 com canais, 761 com definições).
 Novidades da 4.100.0:
 - Baofeng DR-1801UV: definições do rádio: 40 definições novas, obtidas do
   programa do fabricante e comparadas com o qdmr: nome e ID DMR, ecrã e

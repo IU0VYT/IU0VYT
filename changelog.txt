@@ -3,6 +3,18 @@ IU0VYT FLASH - REGISTRO DELLE MODIFICHE
 Copyright (C) 2026 Daniele "IU0VYT" Bonifazi - GNU GPL v3 o successiva
 
 
+4.101.0 (30/12/2026)
+--------------------
+- Radtel RT-790 e RT-S10: impostazioni della radio: 31 voci per la RT-790 e
+  33 per la RT-S10, ricavate dai programmi del costruttore: squelch delle
+  due bande, VOX, tempo massimo di trasmissione e preavviso, risparmio
+  energetico, canali o VFO, display e retroilluminazione, suoni, blocco dei
+  tasti, tasti laterali e superiore, scansione. La lettura porta ora anche i
+  blocchi delle impostazioni; in scrittura il programma li rilegge dalla
+  radio e scrive solo i pezzi cambiati. I file salvati con le versioni
+  precedenti si aprono come prima e non toccano le impostazioni della radio.
+- Galleria: 895 modelli di 64 marche (844 con canali, 761 con impostazioni).
+
 4.100.0 (29/12/2026)
 --------------------
 - Baofeng DR-1801UV: impostazioni della radio: 40 voci nuove, ricavate dal

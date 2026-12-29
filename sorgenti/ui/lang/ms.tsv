@@ -7529,7 +7529,6 @@ cbd1b3e1	huraian memori daripada qdmr, editcp dan dmrconfig (tetapan umum keluar
 bb38d151	TYT-MD380
 2b1b6bc2	TYT-MD380-B
 365c05ef	Radio DMR satu jalur. USB dalam mod DFU: pemacu USB program pengeluar (STTub30) atau WinUSB yang dipasang dengan Zadig diperlukan. Memori seperti dalam perisian bebas dmrconfig, dibandingkan dengan kodnya. Anda boleh mengubah frekuensi, nama (16 aksara), mod (analog / DMR), kuasa, lebar jalur, ton dan terima sahaja; bagi saluran DMR, kod warna, slot, kenalan dan senarai kumpulan kekal seperti yang ditetapkan (saluran DMR baharu: kod warna 1, slot 1, tiada kenalan). Kenalan, kumpulan, mesej dan buku alamat tidak disentuh. Jika radio menjawab dengan nama lain, program berhenti sebelum membaca atau menulis. Belum diuji pada radio sebenar: baca sahaja dahulu.
-54ae395b	Hidupkan radio dengan kabel disambungkan (115200 baud). Saluran dan namanya dibaca dan ditulis; tetapan dan VFO radio tidak disentuh. Sekatan saluran sibuk dikekalkan. Belum diuji pada radio sebenar: baca sahaja dahulu.
 7dce1fe4	Sehingga empat aksara (digit dan huruf A hingga F). Kosong = tiada kata laluan.
 9b67eddc	Empat aksara (digit dan huruf A hingga F), atau kosong (tiada kata laluan).
 61d05e1d	Empat digit, atau kosong (tiada kata laluan).
@@ -7631,3 +7630,69 @@ bcac6b41	Pekerja bersendirian: masa respons (min)
 f4d8ece8	Pekerja bersendirian: tempoh peringatan (s)
 6f8590e6	Saat peringatan sebelum radio menghantar penggera pekerja bersendirian.
 a13edfdb	Baofeng DM-1702
+2e103962	Hidupkan radio dengan kabel disambungkan (115200 baud). Saluran, namanya dan tetapan dibaca dan ditulis; VFO radio tidak disentuh. Kunci saluran sibuk dikekalkan. Belum diuji pada radio sebenar: baca sahaja dahulu.
+f67f1b0e	Paparan dan bunyi
+1e4b780e	program pengeluar «HG-V10W BT» (tetingkap fungsi), dibandingkan dengan pemacu HG-UV98 CHIRP
+54834b30	Pada permulaan dan pada akhir
+e40ed7f5	Latar cerah
+59bfab93	Latar gelap
+f4954fa6	Berwarna
+b0ac421f	Squelch terbuka (pantau)
+63c18c55	Tukar antara jalur A dan B
+658a73bd	Pemasangan Bluetooth
+3c0faf91	Bluetooth hidup atau mati
+72dfbf28	«OFF_NET_KEY» (pilihan dalam program pengeluar)
+96b87f44	program pengeluar «RT-S10» (tetingkap fungsi)
+6a2fc737	Hitam atas putih
+ffe22f83	Putih atas hitam
+116d9109	Frekuensi utama
+c815a93b	Paparan satu jalur
+1ec8bd0d	Frekuensi pantas
+8049f0e7	Ambang squelch jalur A: 0 = sentiasa terbuka, 9 = isyarat kuat sahaja.
+d42e5796	Ambang squelch jalur B: 0 = sentiasa terbuka, 9 = isyarat kuat sahaja.
+db2293ec	Pemancaran kawalan suara: mati atau tahap 1 hingga 9.
+98cf592e	Berapa lama radio terus memancar selepas anda berhenti bercakap: nilai 1 hingga 10 dalam program pengeluar.
+398db441	Had masa pemancaran
+5eca1244	Selepas masa ini radio menghentikan pemancaran.
+494950c0	Berapa saat sebelum had masa pemancaran tamat radio memberi amaran.
+ad2fd5c3	Mendengar pada satu atau dua jalur
+4835540e	Satu jalur atau dengar serentak pada jalur A dan B.
+b752346f	Satu jalur
+d00f65ff	Dua jalur
+34edfe22	Jalur A: saluran atau VFO
+70ded69f	Jalur A berfungsi pada frekuensi bebas (VFO) atau pada saluran.
+243017bf	Jalur B: saluran atau VFO
+5fad20e0	Jalur B berfungsi pada frekuensi bebas (VFO) atau pada saluran.
+505d5acf	Nada pengesahan semasa memancar
+61192174	Isyarat yang dihantar oleh radio apabila PTT ditekan atau dilepaskan, mengikut pilihan program pengeluar.
+096bb07b	Bip pada setiap tekanan kekunci.
+75a88a93	Jalur A: apa yang dipaparkan oleh saluran
+3df69282	Dalam mod saluran jalur A memaparkan saluran dan frekuensi, nombor sahaja atau nama.
+b9888514	Jalur B: apa yang dipaparkan oleh saluran
+17073d2b	Dalam mod saluran jalur B memaparkan saluran dan frekuensi, nombor sahaja atau nama.
+ab12c220	Warna paparan
+d9f614f2	Rupa paparan.
+9e06df21	Selepas berapa lama tanpa menekan kekunci lampu paparan padam; «Mati» seperti dalam program pengeluar.
+9f591de9	Lampu latar dengan isyarat
+4c69f5be	Lampu paparan menyala semasa menerima, semasa memancar atau kedua-duanya.
+4a371817	Semasa menerima dan memancar
+ef388676	Apa yang dihalang oleh kunci kekunci
+d19ec756	Kunci menghalang kekunci sahaja, tombol juga, atau PTT juga.
+db1b76a6	Kekunci dan tombol
+88ec89d8	Kekunci, tombol dan PTT
+2b9317b8	Automatik: kekunci terkunci sendiri selepas seketika. Manual: terkunci secara manual sahaja.
+3ee2e154	Fungsi kekunci atas apabila ditekan sekejap.
+46654fae	Fungsi kekunci atas apabila ditekan lama.
+3b2a74ba	Carian
+abafdd80	Imbasan dengan saluran keutamaan
+cab1eea3	Semasa imbasan radio kembali memeriksa saluran keutamaan.
+eea91c5c	Pilihan «Noise Switch» dalam program pengeluar.
+1b54c864	Pilihan «Tail Tone» dalam program pengeluar: membuang hingar pada akhir penerimaan.
+3f2acbf4	Ekor squelch: lengah
+9cb6f74f	Pilihan «Tail Tone Delay» dalam program pengeluar.
+02f372de	Ekor squelch: tempoh
+664a802d	Pilihan «Tail Tone (STE)» dalam program pengeluar.
+95311279	Kecerahan paparan, dari 1 hingga 5.
+bb530db3	Frekuensi nada pembuka pengulang yang dihantar oleh radio.
+bf9b6722	Nada pengesahan pengulang
+130e69f3	Pilihan «RPT» dalam program pengeluar: isyarat pada akhir pemancaran pengulang.

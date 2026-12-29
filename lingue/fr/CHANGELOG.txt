@@ -7,6 +7,19 @@ complet des versions précédentes (1.0 - 4.12) se trouve dans l'original italie
 CHANGELOG.txt, dans le dossier principal du paquet ; les principales nouveautés de
 chaque version sont aussi résumées dans LISEZMOI.txt.
 
+4.101.0 (30/12/2026)
+--------------------
+- Radtel RT-790 et RT-S10 : réglages de la radio : 31 entrées pour la RT-790
+  et 33 pour la RT-S10, tirées des programmes du constructeur : squelch des
+  deux bandes, VOX, durée maximale d'émission et préavis, économie
+  d'énergie, canaux ou VFO, écran et rétroéclairage, sons, verrouillage des
+  touches, touches latérales et supérieure, balayage. La lecture rapporte
+  maintenant aussi les blocs des réglages ; à l'écriture, le programme les
+  relit dans la radio et n'écrit que les morceaux modifiés. Les fichiers
+  enregistrés avec les versions précédentes s'ouvrent comme avant et ne
+  touchent pas aux réglages de la radio.
+- Galerie : 895 modèles de 64 marques (844 avec canaux, 761 avec réglages).
+
 4.100.0 (29/12/2026)
 --------------------
 - Baofeng DR-1801UV : réglages de la radio : 40 nouveaux réglages, tirés du

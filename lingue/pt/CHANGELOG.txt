@@ -7,6 +7,18 @@ das versões anteriores (1.0 - 4.12) está no original italiano, CHANGELOG.txt, 
 principal do pacote; as principais novidades de cada versão estão também resumidas em
 LEIAME.txt.
 
+4.101.0 (30/12/2026)
+--------------------
+- Radtel RT-790 e RT-S10: definições do rádio: 31 opções para o RT-790 e 33
+  para o RT-S10, obtidas dos programas do fabricante: silenciador das duas
+  bandas, VOX, tempo máximo de transmissão e pré-aviso, poupança de energia,
+  canais ou VFO, ecrã e retroiluminação, sons, bloqueio das teclas, teclas
+  laterais e superior, varrimento. A leitura traz agora também os blocos das
+  definições; na escrita, o programa volta a lê-los do rádio e escreve só os
+  pedaços alterados. Os ficheiros guardados com versões anteriores abrem-se
+  como antes e não tocam nas definições do rádio.
+- Galeria: 895 modelos de 64 marcas (844 com canais, 761 com definições).
+
 4.100.0 (29/12/2026)
 --------------------
 - Baofeng DR-1801UV: definições do rádio: 40 definições novas, obtidas do

@@ -1,6 +1,6 @@
 IU0VYT FLASH - KANÄLE, RELAIS UND FIRMWARE VON FUNKGERÄTEN
 ==========================================================
-Version 4.100.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
+Version 4.101.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
 Sprachen.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
@@ -11,6 +11,17 @@ Dies ist die deutsche Übersetzung von LEGGIMI.txt (das italienische Original is
 maßgebliche Text). Die Neuerungen früherer Versionen stehen im italienischen
 CHANGELOG.txt im Hauptordner (CHANGELOG.txt hier enthält den übersetzten Eintrag
 4.13).
+Neu in 4.101.0:
+- Radtel RT-790 und RT-S10: Einstellungen des Funkgeräts: 31 Einträge für das
+  RT-790 und 33 für das RT-S10, aus den Herstellerprogrammen ermittelt:
+  Rauschsperre der beiden Bänder, VOX, Sendezeitbegrenzung und Vorwarnung,
+  Energiesparen, Kanäle oder VFO, Display und Beleuchtung, Töne, Tastensperre,
+  Seitentasten und obere Taste, Suchlauf. Beim Lesen kommen jetzt auch die
+  Blöcke der Einstellungen mit; beim Schreiben liest das Programm sie erneut
+  aus dem Funkgerät und schreibt nur die geänderten Teile. Mit früheren
+  Versionen gespeicherte Dateien öffnen sich wie bisher und lassen die
+  Einstellungen des Funkgeräts unberührt.
+- Galerie: 895 Modelle von 64 Marken (844 mit Kanälen, 761 mit Einstellungen).
 Neu in 4.100.0:
 - Baofeng DR-1801UV: Einstellungen des Funkgeräts: 40 neue Einträge, aus der
   Software des Herstellers gewonnen und mit qdmr verglichen: Name und DMR-ID,

@@ -4277,7 +4277,7 @@ bf24536c	Retevis RT97S
 a5ae1852	Alta 15 W
 6c2ffc25	{0}Veicolare: collega il cavo di programmazione, poi accendi la radio. Le gamme di frequenza dipendono dal limite di banda impostato nella radio. Nelle versioni PMR446 e Freenet i primi canali hanno la frequenza fissa, la potenza bassa e la banda stretta, gli altri sono di sola ricezione (come in CHIRP). {1}
 83bc256a	il limite di banda della radio è diverso da quello del file: scrittura non eseguita
-54ae395b	Accendi la radio con il cavo collegato (115200 baud). Si leggono e si scrivono i canali e i loro nomi; impostazioni e VFO della radio non si toccano. Il blocco del canale occupato si conserva. Non provata su una radio vera: prima la sola lettura.
+2e103962	Accendi la radio con il cavo collegato (115200 baud). Si leggono e si scrivono i canali, i loro nomi e le impostazioni; i VFO della radio non si toccano. Il blocco del canale occupato si conserva. Non provata su una radio vera: prima la sola lettura.
 eeb11d94	Radtel RT-S10
 bf896700	Radtel RT-790
 eb85e206	subtono {0} non disponibile su questa radio
@@ -5703,19 +5703,126 @@ c4f1815c	Per vedere e modificare le impostazioni leggi prima la radio via cavo (
 d63b0d31	impostazioni non disponibili per questa radio
 0a1d1912	{0}: impostazione sconosciuta
 d518fd3d	impostazioni non applicate: {0}
+49659a9f	Ricezione e trasmissione
+f67f1b0e	Display e suoni
+65b4c0ef	Acceso
+1e4b780e	programma del costruttore «HG-V10W BT» (finestra delle funzioni), confrontato con il driver HG-UV98 di CHIRP
+54834b30	All'inizio e alla fine
+e40ed7f5	Fondo chiaro
+59bfab93	Fondo scuro
+f4954fa6	A colori
+c227c504	Nessuna funzione
+b0ac421f	Squelch aperto (ascolto)
+63c18c55	Cambio fra banda A e B
+c58ba65d	Torcia
+658a73bd	Abbinamento Bluetooth
+9a160905	Scansione delle frequenze
+3c0faf91	Bluetooth acceso o spento
+080bd455	Allarme locale
+56c28520	Allarme a distanza
+51c440d4	Che cosa mostra il canale
+72dfbf28	«OFF_NET_KEY» (voce del programma del costruttore)
+96b87f44	programma del costruttore «RT-S10» (finestra delle funzioni)
+09bd3bf1	Tono di fine trasmissione
+6a2fc737	Nero su bianco
+ffe22f83	Bianco su nero
+116d9109	Frequenza principale
+a5157f61	Riduzione del rumore
+c815a93b	Display a una sola banda
+1ec8bd0d	Frequenza rapida
+d710bd69	Squelch della banda A
+8049f0e7	Soglia del silenziatore della banda A: 0 = sempre aperto, 9 = solo segnali forti.
+d410b8b0	Squelch della banda B
+d42e5796	Soglia del silenziatore della banda B: 0 = sempre aperto, 9 = solo segnali forti.
+9289035a	Sensibilità del VOX
+db2293ec	Trasmissione comandata dalla voce: spenta oppure livello da 1 a 9.
+9d6237aa	Ritardo del VOX
+98cf592e	Per quanto la radio resta in trasmissione dopo che si smette di parlare: valore da 1 a 10 del programma del costruttore.
+398db441	Tempo massimo di trasmissione
+5eca1244	Dopo questo tempo la radio interrompe la trasmissione.
+3dbc701b	Preavviso del tempo massimo
+494950c0	Quanti secondi prima della fine del tempo massimo di trasmissione la radio avvisa.
+f6d56c44	Risparmio energetico
+7b57192a	In ascolto la radio spegne il ricevitore a intervalli per consumare meno.
+ad2fd5c3	Ascolto su una o due bande
+4835540e	Banda singola oppure doppio ascolto sulle bande A e B.
+b752346f	Una banda
+d00f65ff	Due bande
+34edfe22	Banda A: canali o VFO
+70ded69f	La banda A lavora a frequenza libera (VFO) oppure sui canali.
+4465c487	Frequenza libera (VFO)
+243017bf	Banda B: canali o VFO
+5fad20e0	La banda B lavora a frequenza libera (VFO) oppure sui canali.
+505d5acf	Tono di conferma in trasmissione
+61192174	Segnale mandato dalla radio quando si preme o si rilascia il PTT, secondo le scelte del programma del costruttore.
+48d3b738	Suono dei tasti
+096bb07b	Bip a ogni pressione di un tasto.
+de7987d8	Annuncio vocale
+dd665e29	La radio annuncia a voce canale e funzioni.
+75a88a93	Banda A: che cosa mostra il canale
+3df69282	Nel modo canali la banda A mostra canale e frequenza, solo il numero oppure il nome.
+f5a409c3	Canale e frequenza
+b9888514	Banda B: che cosa mostra il canale
+17073d2b	Nel modo canali la banda B mostra canale e frequenza, solo il numero oppure il nome.
+ab12c220	Colori del display
+d9f614f2	Aspetto del display.
+9de1c90a	Spegnimento della retroilluminazione
+9e06df21	Dopo quanto tempo senza premere tasti la luce del display si spegne; «Spento» come nel programma del costruttore.
+9f591de9	Retroilluminazione con il segnale
+4c69f5be	La luce del display si accende in ricezione, in trasmissione o in tutti e due i casi.
+f24857fa	In ricezione
+bbaf7e49	In trasmissione
+4a371817	In ricezione e in trasmissione
+ef388676	Che cosa ferma il blocco dei tasti
+d19ec756	Il blocco ferma solo i tasti, anche la manopola, oppure anche il PTT.
+db1b76a6	Tasti e manopola
+88ec89d8	Tasti, manopola e PTT
+56af356e	Blocco dei tasti
+2b9317b8	Automatico: i tasti si bloccano da soli dopo un po'. Manuale: si bloccano solo a mano.
+458196f1	Automatico
+f2cc4ed5	Tasto laterale 1, pressione breve
+9af95d79	Funzione del tasto laterale 1 premuto brevemente.
+9ade48a0	Tasto laterale 1, pressione lunga
+c87fa46f	Funzione del tasto laterale 1 tenuto premuto.
+a267c40a	Tasto laterale 2, pressione breve
+00526c20	Funzione del tasto laterale 2 premuto brevemente.
+41618fef	Tasto laterale 2, pressione lunga
+ac231f2a	Funzione del tasto laterale 2 tenuto premuto.
+c6574f94	Tasto superiore, pressione breve
+3ee2e154	Funzione del tasto superiore premuto brevemente.
+c8e83f55	Tasto superiore, pressione lunga
+46654fae	Funzione del tasto superiore tenuto premuto.
+86e06e78	Modo di scansione
+1c4f321c	Quando la scansione riprende: dopo un tempo, alla fine del segnale (portante) o si ferma (ricerca).
+e46095f7	A tempo
+11fab337	A portante
+3b2a74ba	Ricerca
+abafdd80	Scansione con canale prioritario
+cab1eea3	Durante la scansione la radio torna a controllare il canale prioritario.
+eea91c5c	Voce «Noise Switch» del programma del costruttore.
+23314dab	Eliminazione della coda dello squelch
+1b54c864	Voce «Tail Tone» del programma del costruttore: toglie il fruscio alla fine della ricezione.
+3f2acbf4	Coda dello squelch: ritardo
+9cb6f74f	Voce «Tail Tone Delay» del programma del costruttore.
+02f372de	Coda dello squelch: durata
+664a802d	Voce «Tail Tone (STE)» del programma del costruttore.
+7e413e21	Luminosità del display
+95311279	Luminosità del display, da 1 a 5.
+a6367280	Lingua dei menu
+a014a1b5	Lingua dei menu della radio.
+4f6c976e	Tono di chiamata
+bb530db3	Frequenza del tono di apertura dei ponti mandato dalla radio.
+bf9b6722	Tono di conferma del ponte
+130e69f3	Voce «RPT» del programma del costruttore: segnale alla fine della trasmissione del ponte.
 08975d81	Livello dello squelch
 ab87998f	Tempo massimo di trasmissione (TOT)
 6af4461c	Livello del VOX
-9d6237aa	Ritardo del VOX
 0b30eeb1	Bip dei tasti
 4edaa503	Risparmio della batteria
-86e06e78	Modo di scansione
 e853e79b	Portante (CO)
-e46095f7	A tempo
 69aee291	Guida vocale
 2a66a563	Tono di fine trasmissione (roger beep)
 49ec873a	Monitor finché tieni premuto
-c58ba65d	Torcia
 c7aa184e	Tono 1750 Hz
 67902898	Tasto laterale 1 (pressione breve)
 cb94e8d5	Tasto laterale 2 (pressione breve)
@@ -5723,12 +5830,10 @@ b0cb1137	Tasto laterale 1 (pressione lunga)
 f31df526	Tasto laterale 2 (pressione lunga)
 9e84c73f	Potenza alta / bassa
 45da89b4	Allarme di emergenza
-56c28520	Allarme a distanza
 e60c8ab9	Monitor
 76ef509c	Cambio di potenza
 31db0d08	Tasto laterale
 f41134b1	Allarme
-080bd455	Allarme locale
 c3d3983c	Blocco del canale
 b26d2b6b	Tasto laterale 1
 b36d2cfe	Tasto laterale 2
@@ -5738,12 +5843,10 @@ ad53a6c6	Power Change
 50acd3a3	Channel Lock
 5baa9cdd	Zone Change
 278af5d5	Tipo di blocco dei tasti
-458196f1	Automatico
 cea1f364	programma del costruttore
 d241cf3d	Livello squelch
 088999c2	Soglia di apertura dell'audio: più alto il livello, più forte deve essere un segnale per essere ascoltato. A 0 l'audio resta sempre aperto (si sente il fruscio).
 5a49217d	Dopo questo tempo di trasmissione continua la radio smette di trasmettere da sola.
-9289035a	Sensibilità del VOX
 43a92045	Livello di voce che fa partire la trasmissione con il VOX (di solito numeri bassi = più sensibile; OFF, se c'è, spegne il VOX).
 7cf53578	Quanto tempo la radio continua a trasmettere dopo che hai smesso di parlare.
 cb7a9877	Doppio ascolto
@@ -5755,15 +5858,12 @@ f9185266	In doppio ascolto, su quale banda trasmettere (quella dell'ultimo segna
 5eb00f73	Eliminazione della coda di rumore
 9477264f	A fine trasmissione la radio manda un segnale che fa chiudere subito lo squelch di chi ascolta con il tono, senza il fruscio finale.
 a603c107	La radio spegne il ricevitore per brevi intervalli quando il canale è libero: più risparmio, ma i primi istanti di una chiamata possono andare persi.
-48d3b738	Suono dei tasti
 d04ec91c	Beep alla pressione dei tasti.
 d6cdf014	Modalità di scansione
 a417c0dd	Come riprende la scansione dopo un segnale: TO dopo qualche secondo, CO quando il segnale finisce, SE si ferma sul segnale trovato.
 e9b55ed6	Blocco automatico della tastiera
 4dc8ef7b	La tastiera si blocca da sola dopo qualche secondo di inattività, per evitare pressioni accidentali.
 d519010b	Lingua
-a014a1b5	Lingua dei menu della radio.
-9de1c90a	Spegnimento della retroilluminazione
 9e034d32	Dopo quanto tempo si spegne la luce del display (o se resta sempre accesa).
 da0d6b61	Nome del canale
 6a24a03f	Cosa mostra il display per i canali della banda A.
@@ -5782,15 +5882,10 @@ d9520f24	Roger beep
 8b456dc6	Alla fine (EOT)
 deaff3e7	Schermata all'accensione
 dc7b02e9	Che cosa mostra la radio quando la accendi.
-f2cc4ed5	Tasto laterale 1, pressione breve
-9ade48a0	Tasto laterale 1, pressione lunga
-a267c40a	Tasto laterale 2, pressione breve
-41618fef	Tasto laterale 2, pressione lunga
 d1f25d27	Tasto laterale 3, pressione breve
 3721a7de	Tasto laterale 3, pressione lunga
 8c5b9131	Meteo
 b32c2b3c	Copia del canale
-a5157f61	Riduzione del rumore
 acc5a606	Guadagno del microfono
 60c98f42	Sensibilità del microfono: più alto il numero, più forte l'audio trasmesso.
 93d2de22	Messaggio
@@ -5801,21 +5896,16 @@ c0cd28bd	Frequenza del tono di apertura inviato ai ponti che lo richiedono (in E
 c00adb00	Modalità dell'allarme (SOS)
 bc3ed66a	Se l'allarme suona soltanto dall'altoparlante della radio oppure viene anche trasmesso.
 10a8d2d2	RTL491-{0}
-c227c504	Nessuna funzione
 292132fd	Annuncio del canale
 cca6a294	Tipo di risparmio della batteria
 54cb6532	Durata della retroilluminazione
 8b42d3c6	Spenta
 e2047813	Tipo di coda
 364e9cef	Speciale
-c6574f94	Tasto superiore, pressione breve
-c8e83f55	Tasto superiore, pressione lunga
 0de9641d	Password di programmazione (sola lettura)
 60e16df1	Password che il programma del costruttore chiede prima di leggere o scrivere la radio; vuota = nessuna password. Questo programma legge e scrive la radio anche quando c'è, e in scrittura lascia sempre nella radio quella che ha: qui la puoi solo vedere.
 2cc30838	Password
-65b4c0ef	Acceso
 06f13811	Indicatore della batteria
-56af356e	Blocco dei tasti
 af2e4c90	Modo del salto di frequenza
 bc510dbc	Copia della frequenza con un tasto
 74f576af	Volume
@@ -5823,10 +5913,8 @@ bc510dbc	Copia della frequenza con un tasto
 efd3efcf	Eliminazione della coda (STE)
 904ec49c	Ritardo del ripetitore
 5d55e54d	Modalità ripetitore
-a6367280	Lingua dei menu
 7d6202b3	Modo del display
 30dd3eff	Canale
-f5a409c3	Canale e frequenza
 7978a881	Retroilluminazione
 3f818d7f	Automatica
 bf27970e	Modo per le basse temperature
@@ -5864,7 +5952,6 @@ ccfa337a	Amatoriale
 5e550a7a	Modalità di funzionamento
 09f1c584	In modalità professionale la radio blocca alcuni menu e alcune funzioni dei tasti.
 49ce251a	Canale mostrato come
-7e413e21	Luminosità del display
 994331c3	Orologio sul display
 dc697424	Blocco automatico dei tasti
 9e1ef018	10 minuti
@@ -5872,8 +5959,6 @@ dc697424	Blocco automatico dei tasti
 28ee8049	60 minuti
 19cc8f62	120 minuti
 46a6651c	Spegnimento automatico
-d710bd69	Squelch della banda A
-d410b8b0	Squelch della banda B
 ae8b682e	Audio migliorato
 8415fec3	GPS
 a795c390	Toni dei tasti
@@ -5902,7 +5987,6 @@ c8791899	Squelch: isteresi del rumore
 ea411cd6	Squelch: rallentamento
 f39446ce	Eliminazione della coda dello squelch (STE)
 5d51c05f	Ricezione
-49659a9f	Ricezione e trasmissione
 a9ac582e	Filtro del rumore (noise gate)
 9be2d17f	Durata del controllo del tono ricevuto (s)
 6b65e33c	VOX (trasmissione a voce)
@@ -5975,8 +6059,6 @@ c02319d0	Blocco della tastiera
 b91a39a5	Tastiera bloccata all'accensione.
 13d47bc9	Con la tastiera bloccata i tasti non rispondono finché non la sblocchi con la combinazione indicata nel manuale.
 1e9febef	Blocca la tastiera dopo il tempo indicato senza usarla.
-00526c20	Funzione del tasto laterale 2 premuto brevemente.
-ac231f2a	Funzione del tasto laterale 2 tenuto premuto.
 ae1a9b6e	Tasto laterale 3 (pressione breve)
 52b51057	Funzione del tasto laterale 3 premuto brevemente.
 71f94959	DTMF, allarme e funzioni remote
@@ -6038,10 +6120,8 @@ d6c3ead9	Limiti di trasmissione
 9af1fdc2	Gamme della radio di serie
 13b2e759	Bande radioamatoriali
 0d6b9744	Potenza in voce
-23314dab	Eliminazione della coda dello squelch
 c4b4b1ab	Coda del ponte (decimi di secondo)
 4796f2f5	Ritardo al rilascio (decimi di secondo)
-4f6c976e	Tono di chiamata
 67485796	Ritardo del VOX (decimi di secondo)
 6e9d9e95	Squelch in banda aerea
 8ac338e1	Guadagno automatico
@@ -6112,8 +6192,6 @@ d5ebb706	Solo ricezione
 69c4df05	Solo trasmissione
 db585229	Salvataggio del tono trovato con la scansione
 476f0317	Dove salvare il tono CTCSS/DCS trovato con la scansione dei toni: in ricezione e trasmissione, solo in ricezione o solo in trasmissione.
-9af95d79	Funzione del tasto laterale 1 premuto brevemente.
-c87fa46f	Funzione del tasto laterale 1 tenuto premuto.
 783cdf3d	Zona attiva della banda A
 fba51fd7	Zona di canali selezionata sulla banda A.
 753cda84	Zona attiva della banda B
@@ -6166,13 +6244,9 @@ fbc8ef75	Alla fine della trasmissione la radio manda un tono a 55 Hz che chiude 
 7e1f618d	Come nel programma del costruttore («Dual StandBy»): spenta, doppia attesa (la radio ascolta i due canali del display) oppure attesa singola.
 09267258	Doppia attesa
 88efcdd0	Attesa singola
-1c4f321c	Quando la scansione riprende: dopo un tempo, alla fine del segnale (portante) o si ferma (ricerca).
-11fab337	A portante
 29db218e	Si ferma
 85d290dc	Toni della radio
 9969bf72	Spento: la radio non emette i toni dei tasti e di conferma.
-de7987d8	Annuncio vocale
-dd665e29	La radio annuncia a voce canale e funzioni.
 1f6e4fe9	Suoneria delle chiamate
 c51fe2a1	Suoneria per le chiamate in arrivo (da 1 a 20) oppure spenta.
 b5f0eb8c	Tono di inizio chiamata (digitale)
@@ -6187,19 +6261,16 @@ e24c0fbc	Tono di fine chiamata (digitale)
 297fa63e	Tono quando una chiamata DMR si chiude.
 059f540b	Tono dei messaggi
 f684806b	Tono all'arrivo di un messaggio.
-51c440d4	Che cosa mostra il canale
 92f6894c	Nel modo canali il display mostra il numero, il nome oppure la frequenza.
 a025172d	Numero
 a41ee1bf	Banda superiore: canali o VFO
 59b4a165	La riga in alto del display lavora sui canali oppure a frequenza libera (VFO).
-4465c487	Frequenza libera (VFO)
 0733d08c	Banda inferiore: canali o VFO
 dfa5cf4d	La riga in basso del display lavora sui canali oppure a frequenza libera (VFO).
 3329bc6e	Luminosità del display, da 1 a 6.
 bfd8976a	Per quanto resta accesa la luce del display dopo l'ultimo tasto.
 1977acaf	Indicatore luminoso (LED)
 2fb0453e	Spento: la radio non accende il LED.
-f6d56c44	Risparmio energetico
 270c46a7	In ascolto la radio spegne il ricevitore a intervalli: rapporto fra tempo acceso e tempo spento.
 0ff268de	I tasti si bloccano da soli dopo il tempo indicato sotto.
 c42cd7a8	Attesa prima del blocco dei tasti (s)
@@ -6241,10 +6312,7 @@ a88f7fb6	Ricezione, trasmissione e battito
 424715d4	Toni DTMF in altoparlante
 f7290df5	Tono di arrivo a destinazione
 44207a06	Livello dei toni
-f24857fa	In ricezione
-bbaf7e49	In trasmissione
 39445dd8	Tutte e due
-09bd3bf1	Tono di fine trasmissione
 18d93499	Two-tone up
 6a04b3e0	Two-tone down
 8df88d3f	Chirp
@@ -7049,7 +7117,6 @@ b4188885	Tono di autodiagnosi
 98856b7e	Tutti i toni
 fbc08be1	Spento: la radio non emette nessun tono.
 be8d3b2b	Risparmio energetico in ricezione
-7b57192a	In ascolto la radio spegne il ricevitore a intervalli per consumare meno.
 a1b354dd	Risparmio con il preambolo
 f7f756dd	Usa il preambolo per svegliare le radio in risparmio energetico.
 a445a24d	Indicatori luminosi (LED)
@@ -7392,8 +7459,6 @@ a97c957b	Testo mostrato all'accensione (fino a 16 caratteri, senza lettere accen
 8ff788d4	programma del costruttore TIDRadioCPS
 f6862d4a	Chiamata 1
 f5862bb7	Chiamata 2
-9a160905	Scansione delle frequenze
-3dbc701b	Preavviso del tempo massimo
 afcc8f6f	TDQ-{0}
 7ed7b2f7	modulo dell'autore di TEMPRA per CHIRP (solo i fatti)
 36a3db26	Banchi/Banco {0}

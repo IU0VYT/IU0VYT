@@ -7529,7 +7529,6 @@ cbd1b3e1	descrição da memória do qdmr, do editcp e do dmrconfig (definições
 bb38d151	TYT-MD380
 2b1b6bc2	TYT-MD380-B
 365c05ef	Rádio DMR de uma banda. USB em modo DFU: é preciso o controlador USB do programa do fabricante (STTub30) ou o WinUSB instalado com o Zadig. Memória como no programa livre dmrconfig, comparada com o seu código. Modificam-se frequências, nomes (16 caracteres), modo (analógico / DMR), potência, largura de banda, tons e só receção; nos canais DMR o color code, o slot, o contacto e a lista de grupos ficam como definidos (canais DMR novos: color code 1, slot 1, sem contacto). Contactos, grupos, mensagens e agenda não são alterados. Se o rádio responder com outro nome, o programa para antes de ler ou escrever. Não testado num rádio real: primeiro só a leitura.
-54ae395b	Ligue o rádio com o cabo conectado (115200 baud). São lidos e escritos os canais e os seus nomes; as definições e os VFO do rádio não são alterados. O bloqueio de canal ocupado mantém-se. Não testado num rádio real: primeiro apenas a leitura.
 7dce1fe4	Até quatro caracteres (algarismos e letras de A a F). Vazia = sem palavra-passe.
 9b67eddc	Quatro caracteres (algarismos e letras de A a F), ou vazia (sem palavra-passe).
 61d05e1d	Quatro algarismos, ou vazia (sem palavra-passe).
@@ -7631,3 +7630,69 @@ bcac6b41	Trabalhador isolado: tempo de resposta (min)
 f4d8ece8	Trabalhador isolado: duração do lembrete (s)
 6f8590e6	Segundos de lembrete antes de o rádio enviar o alarme de trabalhador isolado.
 a13edfdb	Baofeng DM-1702
+2e103962	Ligue o rádio com o cabo conectado (115200 baud). Leem-se e escrevem-se os canais, os seus nomes e as definições; os VFO do rádio não são tocados. O bloqueio com canal ocupado é mantido. Não testado num rádio real: primeiro apenas a leitura.
+f67f1b0e	Ecrã e sons
+1e4b780e	programa do fabricante «HG-V10W BT» (janela das funções), comparado com o controlador HG-UV98 do CHIRP
+54834b30	No início e no fim
+e40ed7f5	Fundo claro
+59bfab93	Fundo escuro
+f4954fa6	A cores
+b0ac421f	Squelch aberto (escuta)
+63c18c55	Troca entre banda A e B
+658a73bd	Emparelhamento Bluetooth
+3c0faf91	Bluetooth ligado ou desligado
+72dfbf28	«OFF_NET_KEY» (opção do programa do fabricante)
+96b87f44	programa do fabricante «RT-S10» (janela das funções)
+6a2fc737	Preto sobre branco
+ffe22f83	Branco sobre preto
+116d9109	Frequência principal
+c815a93b	Ecrã de uma só banda
+1ec8bd0d	Frequência rápida
+8049f0e7	Limiar do silenciador da banda A: 0 = sempre aberto, 9 = só sinais fortes.
+d42e5796	Limiar do silenciador da banda B: 0 = sempre aberto, 9 = só sinais fortes.
+db2293ec	Transmissão comandada pela voz: desligada ou nível de 1 a 9.
+98cf592e	Quanto tempo o rádio continua a transmitir depois de se parar de falar: valor de 1 a 10 do programa do fabricante.
+398db441	Tempo máximo de transmissão
+5eca1244	Passado este tempo o rádio interrompe a transmissão.
+494950c0	Quantos segundos antes do fim do tempo máximo de transmissão o rádio avisa.
+ad2fd5c3	Escuta em uma ou duas bandas
+4835540e	Banda única ou dupla escuta nas bandas A e B.
+b752346f	Uma banda
+d00f65ff	Duas bandas
+34edfe22	Banda A: canais ou VFO
+70ded69f	A banda A trabalha em frequência livre (VFO) ou nos canais.
+243017bf	Banda B: canais ou VFO
+5fad20e0	A banda B trabalha em frequência livre (VFO) ou nos canais.
+505d5acf	Tom de confirmação em transmissão
+61192174	Sinal enviado pelo rádio quando se prime ou se solta o PTT, conforme as opções do programa do fabricante.
+096bb07b	Bip a cada pressão de uma tecla.
+75a88a93	Banda A: o que o canal mostra
+3df69282	No modo de canais a banda A mostra canal e frequência, só o número ou o nome.
+b9888514	Banda B: o que o canal mostra
+17073d2b	No modo de canais a banda B mostra canal e frequência, só o número ou o nome.
+ab12c220	Cores do ecrã
+d9f614f2	Aspeto do ecrã.
+9e06df21	Ao fim de quanto tempo sem premir teclas a luz do ecrã se apaga; «Desligado» como no programa do fabricante.
+9f591de9	Retroiluminação com o sinal
+4c69f5be	A luz do ecrã acende em receção, em transmissão ou nos dois casos.
+4a371817	Em receção e em transmissão
+ef388676	O que o bloqueio das teclas impede
+d19ec756	O bloqueio impede só as teclas, também o botão rotativo ou também o PTT.
+db1b76a6	Teclas e botão rotativo
+88ec89d8	Teclas, botão rotativo e PTT
+2b9317b8	Automático: as teclas bloqueiam sozinhas ao fim de algum tempo. Manual: só bloqueiam à mão.
+3ee2e154	Função da tecla superior com pressão curta.
+46654fae	Função da tecla superior com pressão longa.
+3b2a74ba	Pesquisa
+abafdd80	Varrimento com canal prioritário
+cab1eea3	Durante o varrimento o rádio volta a verificar o canal prioritário.
+eea91c5c	Opção «Noise Switch» do programa do fabricante.
+1b54c864	Opção «Tail Tone» do programa do fabricante: tira o ruído no fim da receção.
+3f2acbf4	Cauda do squelch: atraso
+9cb6f74f	Opção «Tail Tone Delay» do programa do fabricante.
+02f372de	Cauda do squelch: duração
+664a802d	Opção «Tail Tone (STE)» do programa do fabricante.
+95311279	Brilho do ecrã, de 1 a 5.
+bb530db3	Frequência do tom de abertura dos repetidores enviado pelo rádio.
+bf9b6722	Tom de confirmação do repetidor
+130e69f3	Opção «RPT» do programa do fabricante: sinal no fim da transmissão do repetidor.

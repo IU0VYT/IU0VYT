@@ -7529,7 +7529,6 @@ cbd1b3e1	description de la mémoire de qdmr, editcp et dmrconfig (réglages gén
 bb38d151	TYT-MD380
 2b1b6bc2	TYT-MD380-B
 365c05ef	Radio DMR monobande. USB en mode DFU : il faut le pilote USB du programme du constructeur (STTub30) ou WinUSB installé avec Zadig. Mémoire comme dans le logiciel libre dmrconfig, comparée à son code. On modifie fréquences, noms (16 caractères), mode (analogique / DMR), puissance, largeur de bande, tons et réception seule ; pour les canaux DMR, color code, slot, contact et liste des groupes restent ceux définis (nouveaux canaux DMR : color code 1, slot 1, sans contact). Contacts, groupes, messages et répertoire ne sont pas touchés. Si la radio répond avec un autre nom, le programme s'arrête avant de lire ou d'écrire. Non testée sur une vraie radio : d'abord la lecture seule.
-54ae395b	Allumez la radio avec le câble branché (115200 bauds). Les canaux et leurs noms sont lus et écrits ; les réglages et les VFO de la radio ne sont pas touchés. Le blocage sur canal occupé est conservé. Non testé sur une vraie radio : d'abord la lecture seule.
 7dce1fe4	Jusqu'à quatre caractères (chiffres et lettres de A à F). Vide = aucun mot de passe.
 9b67eddc	Quatre caractères (chiffres et lettres de A à F), ou vide (aucun mot de passe).
 61d05e1d	Quatre chiffres, ou vide (aucun mot de passe).
@@ -7631,3 +7630,69 @@ bcac6b41	Travailleur isolé : temps de réponse (min)
 f4d8ece8	Travailleur isolé : durée du rappel (s)
 6f8590e6	Secondes de rappel avant que la radio n'envoie l'alarme du travailleur isolé.
 a13edfdb	Baofeng DM-1702
+2e103962	Allumez la radio avec le câble branché (115200 bauds). Les canaux, leurs noms et les réglages sont lus et écrits ; les VFO de la radio ne sont pas touchés. Le blocage sur canal occupé est conservé. Non testée sur une vraie radio : d'abord la lecture seule.
+f67f1b0e	Écran et sons
+1e4b780e	programme du constructeur « HG-V10W BT » (fenêtre des fonctions), comparé au pilote HG-UV98 de CHIRP
+54834b30	Au début et à la fin
+e40ed7f5	Fond clair
+59bfab93	Fond sombre
+f4954fa6	En couleurs
+b0ac421f	Squelch ouvert (écoute)
+63c18c55	Passage entre bande A et B
+658a73bd	Appairage Bluetooth
+3c0faf91	Bluetooth allumé ou éteint
+72dfbf28	« OFF_NET_KEY » (entrée du programme du constructeur)
+96b87f44	programme du constructeur « RT-S10 » (fenêtre des fonctions)
+6a2fc737	Noir sur blanc
+ffe22f83	Blanc sur noir
+116d9109	Fréquence principale
+c815a93b	Affichage d'une seule bande
+1ec8bd0d	Fréquence rapide
+8049f0e7	Seuil du squelch de la bande A : 0 = toujours ouvert, 9 = signaux forts seulement.
+d42e5796	Seuil du squelch de la bande B : 0 = toujours ouvert, 9 = signaux forts seulement.
+db2293ec	Émission commandée par la voix : éteinte ou niveau de 1 à 9.
+98cf592e	Combien de temps la radio reste en émission après que l'on a cessé de parler : valeur de 1 à 10 du programme du constructeur.
+398db441	Durée maximale d'émission
+5eca1244	Après ce délai la radio coupe l'émission.
+494950c0	Combien de secondes avant la fin de la durée maximale d'émission la radio prévient.
+ad2fd5c3	Écoute sur une ou deux bandes
+4835540e	Bande unique ou double écoute sur les bandes A et B.
+b752346f	Une bande
+d00f65ff	Deux bandes
+34edfe22	Bande A : canaux ou VFO
+70ded69f	La bande A travaille en fréquence libre (VFO) ou sur les canaux.
+243017bf	Bande B : canaux ou VFO
+5fad20e0	La bande B travaille en fréquence libre (VFO) ou sur les canaux.
+505d5acf	Tonalité de confirmation en émission
+61192174	Signal envoyé par la radio quand on appuie sur le PTT ou qu'on le relâche, selon les choix du programme du constructeur.
+096bb07b	Bip à chaque appui sur une touche.
+75a88a93	Bande A : ce qu'affiche le canal
+3df69282	En mode canaux, la bande A affiche canal et fréquence, le numéro seul ou le nom.
+b9888514	Bande B : ce qu'affiche le canal
+17073d2b	En mode canaux, la bande B affiche canal et fréquence, le numéro seul ou le nom.
+ab12c220	Couleurs de l'écran
+d9f614f2	Aspect de l'écran.
+9e06df21	Après combien de temps sans appui sur une touche l'éclairage de l'écran s'éteint ; « Éteint » comme dans le programme du constructeur.
+9f591de9	Rétroéclairage avec le signal
+4c69f5be	L'éclairage de l'écran s'allume en réception, en émission ou dans les deux cas.
+4a371817	En réception et en émission
+ef388676	Ce que bloque le verrouillage des touches
+d19ec756	Le verrouillage bloque seulement les touches, aussi le bouton rotatif, ou aussi le PTT.
+db1b76a6	Touches et bouton rotatif
+88ec89d8	Touches, bouton rotatif et PTT
+2b9317b8	Automatique : les touches se verrouillent toutes seules après un moment. Manuel : elles ne se verrouillent qu'à la main.
+3ee2e154	Fonction de la touche supérieure par appui court.
+46654fae	Fonction de la touche supérieure par appui long.
+3b2a74ba	Recherche
+abafdd80	Balayage avec canal prioritaire
+cab1eea3	Pendant le balayage la radio revient contrôler le canal prioritaire.
+eea91c5c	Entrée « Noise Switch » du programme du constructeur.
+1b54c864	Entrée « Tail Tone » du programme du constructeur : supprime le souffle à la fin de la réception.
+3f2acbf4	Queue de squelch : délai
+9cb6f74f	Entrée « Tail Tone Delay » du programme du constructeur.
+02f372de	Queue de squelch : durée
+664a802d	Entrée « Tail Tone (STE) » du programme du constructeur.
+95311279	Luminosité de l'écran, de 1 à 5.
+bb530db3	Fréquence de la tonalité d'ouverture des relais envoyée par la radio.
+bf9b6722	Tonalité de confirmation du relais
+130e69f3	Entrée « RPT » du programme du constructeur : signal à la fin de l'émission du relais.

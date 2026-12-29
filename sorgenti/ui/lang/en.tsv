@@ -7529,7 +7529,6 @@ cbd1b3e1	memory description from qdmr, editcp and dmrconfig (general settings of
 bb38d151	TYT-MD380
 2b1b6bc2	TYT-MD380-B
 365c05ef	Single-band DMR radio. USB in DFU mode: you need the USB driver of the manufacturer's program (STTub30) or WinUSB installed with Zadig. Memory as in the free program dmrconfig, checked against its code. You can change frequencies, names (16 characters), mode (analog / DMR), power, bandwidth, tones and receive only; for DMR channels color code, slot, contact and group list stay as set (new DMR channels: color code 1, slot 1, no contact). Contacts, groups, messages and address book are not touched. If the radio answers with a different name, the program stops before reading or writing. Not tested on a real radio: read only first.
-54ae395b	Switch on the radio with the cable connected (115200 baud). Channels and their names are read and written; the radio's settings and VFOs are not touched. Busy channel lockout is preserved. Not tested on a real radio: read only at first.
 7dce1fe4	Up to four characters (digits and letters A to F). Empty = no password.
 9b67eddc	Four characters (digits and letters A to F), or empty (no password).
 61d05e1d	Four digits, or empty (no password).
@@ -7631,3 +7630,69 @@ bcac6b41	Lone worker: response time (min)
 f4d8ece8	Lone worker: reminder duration (s)
 6f8590e6	Seconds of reminder before the radio sends the lone worker alarm.
 a13edfdb	Baofeng DM-1702
+2e103962	Switch the radio on with the cable connected (115200 baud). Channels, their names and the settings are read and written; the radio's VFOs are not touched. The busy channel lock is kept. Not tested on a real radio: read only first.
+f67f1b0e	Display and sounds
+1e4b780e	manufacturer's program «HG-V10W BT» (functions window), compared with CHIRP's HG-UV98 driver
+54834b30	At the start and at the end
+e40ed7f5	Light background
+59bfab93	Dark background
+f4954fa6	Colour
+b0ac421f	Squelch open (monitor)
+63c18c55	Switch between band A and B
+658a73bd	Bluetooth pairing
+3c0faf91	Bluetooth on or off
+72dfbf28	«OFF_NET_KEY» (entry of the manufacturer's program)
+96b87f44	manufacturer's program «RT-S10» (functions window)
+6a2fc737	Black on white
+ffe22f83	White on black
+116d9109	Main frequency
+c815a93b	Single-band display
+1ec8bd0d	Quick frequency
+8049f0e7	Squelch threshold of band A: 0 = always open, 9 = strong signals only.
+d42e5796	Squelch threshold of band B: 0 = always open, 9 = strong signals only.
+db2293ec	Voice-operated transmission: off or level 1 to 9.
+98cf592e	How long the radio keeps transmitting after you stop talking: value 1 to 10 of the manufacturer's program.
+398db441	Transmit time limit
+5eca1244	After this time the radio stops transmitting.
+494950c0	How many seconds before the end of the transmit time limit the radio warns you.
+ad2fd5c3	Listening on one or two bands
+4835540e	Single band or dual watch on bands A and B.
+b752346f	One band
+d00f65ff	Two bands
+34edfe22	Band A: channels or VFO
+70ded69f	Band A works on a free frequency (VFO) or on the channels.
+243017bf	Band B: channels or VFO
+5fad20e0	Band B works on a free frequency (VFO) or on the channels.
+505d5acf	Transmit confirmation tone
+61192174	Signal sent by the radio when the PTT is pressed or released, according to the choices of the manufacturer's program.
+096bb07b	Beep at every key press.
+75a88a93	Band A: what the channel shows
+3df69282	In channel mode band A shows channel and frequency, the number only or the name.
+b9888514	Band B: what the channel shows
+17073d2b	In channel mode band B shows channel and frequency, the number only or the name.
+ab12c220	Display colours
+d9f614f2	Look of the display.
+9e06df21	How long without key presses before the display light goes off; «Off» as in the manufacturer's program.
+9f591de9	Backlight on signal
+4c69f5be	The display light comes on when receiving, when transmitting or in both cases.
+4a371817	When receiving and transmitting
+ef388676	What the key lock stops
+d19ec756	The lock stops only the keys, also the knob, or also the PTT.
+db1b76a6	Keys and knob
+88ec89d8	Keys, knob and PTT
+2b9317b8	Automatic: the keys lock by themselves after a while. Manual: they lock only by hand.
+3ee2e154	Function of the top key pressed briefly.
+46654fae	Function of the top key held down.
+3b2a74ba	Search
+abafdd80	Scan with priority channel
+cab1eea3	During the scan the radio goes back to check the priority channel.
+eea91c5c	Entry «Noise Switch» of the manufacturer's program.
+1b54c864	Entry «Tail Tone» of the manufacturer's program: removes the noise burst at the end of reception.
+3f2acbf4	Squelch tail: delay
+9cb6f74f	Entry «Tail Tone Delay» of the manufacturer's program.
+02f372de	Squelch tail: duration
+664a802d	Entry «Tail Tone (STE)» of the manufacturer's program.
+95311279	Display brightness, from 1 to 5.
+bb530db3	Frequency of the repeater-opening tone sent by the radio.
+bf9b6722	Repeater confirmation tone
+130e69f3	Entry «RPT» of the manufacturer's program: signal at the end of the repeater's transmission.

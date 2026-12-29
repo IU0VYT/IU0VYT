@@ -1,11 +1,21 @@
 IU0VYT FLASH - CANALI, PONTI E FIRMWARE DELLE RADIO RICETRASMITTENTI
 ====================================================================
-Versione 4.100.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
+Versione 4.101.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
 Autore: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sito web: https://iu0vyt.github.io/IU0VYT/
 Codice sorgente e rilasci: https://github.com/IU0VYT/IU0VYT
 Licenza: GNU General Public License versione 3 o successiva (software libero, SENZA
 ALCUNA GARANZIA): vedi LICENSE.txt e AUTORI_E_LICENZE.txt.
+Novità della 4.101.0:
+- Radtel RT-790 e RT-S10: impostazioni della radio: 31 voci per la RT-790 e
+  33 per la RT-S10, ricavate dai programmi del costruttore: squelch delle
+  due bande, VOX, tempo massimo di trasmissione e preavviso, risparmio
+  energetico, canali o VFO, display e retroilluminazione, suoni, blocco dei
+  tasti, tasti laterali e superiore, scansione. La lettura porta ora anche i
+  blocchi delle impostazioni; in scrittura il programma li rilegge dalla
+  radio e scrive solo i pezzi cambiati. I file salvati con le versioni
+  precedenti si aprono come prima e non toccano le impostazioni della radio.
+- Galleria: 895 modelli di 64 marche (844 con canali, 761 con impostazioni).
 Novità della 4.100.0:
 - Baofeng DR-1801UV: impostazioni della radio: 40 voci nuove, ricavate dal
   programma del costruttore e confrontate con qdmr: nome e ID DMR, schermata

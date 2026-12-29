@@ -40,17 +40,40 @@ struct {
 const (
 	rts10Size  = 0x2000
 	rts10Names = 0x1000
+	// 4.101: in coda alla memoria letta dalla radio stanno i blocchi delle impostazioni
+	// (64 byte l'uno, nell'ordine di rts10Fam.set) e i due byte «S1». Un file senza la
+	// coda (versioni fino alla 4.100, scheda nuova) si apre lo stesso: non mostra le
+	// impostazioni e non tocca quelle della radio
+	rts10Set     = rts10Size
+	rts10SetMax  = 0x80
+	rts10SetMark = rts10Set + rts10SetMax
+	rts10Full    = rts10SetMark + 2
 )
+
+// rts10HasSet: la memoria porta in coda le impostazioni lette dalla radio
+func rts10HasSet(img []byte) bool {
+	return len(img) >= rts10Full && img[rts10SetMark] == 'S' && img[rts10SetMark+1] == '1'
+}
 
 // rts10Fam: scan e busy sono i bit «in scansione» e «blocco con canale occupato» della
 // parola dei segni; fresh è la parola di un canale nuovo nel programma del costruttore
 type rts10Fam struct {
 	scan, busy uint
 	fresh      int64
+	set        string // indirizzi alti dei blocchi delle impostazioni (un byte per blocco)
 }
 
-const rts10Note = "Accendi la radio con il cavo collegato (115200 baud). Si leggono e si scrivono i canali e i loro nomi; " +
-	"impostazioni e VFO della radio non si toccano. Il blocco del canale occupato si conserva. " +
+// setAddrs: indirizzi nella radio dei blocchi delle impostazioni
+func (f rts10Fam) setAddrs() []int {
+	out := make([]int, len(f.set))
+	for i := range out {
+		out[i] = int(f.set[i]) << 6
+	}
+	return out
+}
+
+const rts10Note = "Accendi la radio con il cavo collegato (115200 baud). Si leggono e si scrivono i canali, i loro nomi e le impostazioni; " +
+	"i VFO della radio non si toccano. Il blocco del canale occupato si conserva. " +
 	"Non provata su una radio vera: prima la sola lettura."
 
 func init() {
@@ -58,10 +81,10 @@ func init() {
 	bands := []band{{136000000, 174000000}, {400000000, 520000000}}
 	genRegister(&genModel{ID: "rtl-rts10", Vendor: "Radtel", Model: "RT-S10", Name: "Radtel RT-S10", NoChirp: true,
 		Slots: 256, First: 1, NameMax: 16, Charset: charsetASCII, Powers: pw, Bands: bands, Narrow: true, HasScan: true, NoTxOff: true,
-		DCS: dtcsCodes, Baud: 115200, Fam: rts10Fam{scan: 10, busy: 11, fresh: 0x2402}, Notes: rts10Note})
+		DCS: dtcsCodes, Baud: 115200, Fam: rts10Fam{scan: 10, busy: 11, fresh: 0x2402, set: "\xa8\xa9"}, Notes: rts10Note})
 	genRegister(&genModel{ID: "rtl-rt790", Vendor: "Radtel", Model: "RT-790", Name: "Radtel RT-790", NoChirp: true,
 		Slots: 128, First: 1, NameMax: 16, Charset: charsetASCII, Powers: pw, Bands: bands, Narrow: true, HasScan: true, NoTxOff: true,
-		DCS: dtcsCodes, Baud: 115200, Fam: rts10Fam{scan: 9, busy: 10, fresh: 0x1201}, Notes: rts10Note})
+		DCS: dtcsCodes, Baud: 115200, Fam: rts10Fam{scan: 9, busy: 10, fresh: 0x1201, set: "\x28"}, Notes: rts10Note})
 }
 
 func (rts10Fam) mem() *bwEl                           { return bwMust(rts10Format) }
@@ -228,39 +251,76 @@ func (f rts10Fam) Download(ctx context.Context, m *genModel, port string, prog P
 		return nil, "", err
 	}
 	defer s.p.Close()
-	img := f.blankImg(m)
-	tot, done := 2*m.Slots*16, 0
+	img := bytes.Repeat([]byte{0xFF}, rts10Full)
+	tot, done := 2*m.Slots*16+64*len(f.set), 0
 	for _, ar := range f.areas(m) {
 		for a := ar[0]; a < ar[1]; a += 64 {
 			prog(done, tot, "Lettura…")
-			var resp []byte
-			for try := 0; try < 3; try++ {
-				if err := s.send([]byte{'R', byte(a >> 8), byte(a), 64}); err != nil {
-					return nil, "", err
-				}
-				resp = readUpTo(ctx, s.p, 68, 2*time.Second)
-				if ctx.Err() != nil {
-					return nil, "", errCancelled
-				}
-				if len(resp) == 68 {
-					break
-				}
-			}
-			if len(resp) != 68 || resp[0] != 'W' || int(resp[1])<<8|int(resp[2]) != a || resp[3] != 64 {
-				_ = s.send([]byte{0x45})
-				return nil, "", rErr("lettura del blocco 0x%04X non riuscita", a)
-			}
-			copy(img[a:], resp[4:])
-			time.Sleep(10 * time.Millisecond)
-			if err := s.ack2(); err != nil {
+			blk, err := f.readBlock(ctx, s, a)
+			if err != nil {
 				return nil, "", err
 			}
+			copy(img[a:], blk)
 			done += 64
 		}
 	}
+	for i, a := range f.setAddrs() {
+		prog(done, tot, "Lettura…")
+		blk, err := f.readBlock(ctx, s, a)
+		if err != nil {
+			return nil, "", err
+		}
+		copy(img[rts10Set+64*i:], blk)
+		done += 64
+	}
+	img[rts10SetMark], img[rts10SetMark+1] = 'S', '1'
 	_ = s.send([]byte{0x45})
 	prog(tot, tot, "Lettura completata")
 	return img, "", nil
+}
+
+// readBlock: un blocco da 64 byte all'indirizzo a (fino a tre tentativi, conferma compresa)
+func (f rts10Fam) readBlock(ctx context.Context, s *rawSess, a int) ([]byte, error) {
+	var resp []byte
+	for try := 0; try < 3; try++ {
+		if err := s.send([]byte{'R', byte(a >> 8), byte(a), 64}); err != nil {
+			return nil, err
+		}
+		resp = readUpTo(ctx, s.p, 68, 2*time.Second)
+		if ctx.Err() != nil {
+			return nil, errCancelled
+		}
+		if len(resp) == 68 {
+			break
+		}
+	}
+	if len(resp) != 68 || resp[0] != 'W' || int(resp[1])<<8|int(resp[2]) != a || resp[3] != 64 {
+		_ = s.send([]byte{0x45})
+		return nil, rErr("lettura del blocco 0x%04X non riuscita", a)
+	}
+	time.Sleep(10 * time.Millisecond)
+	if err := s.ack2(); err != nil {
+		return nil, err
+	}
+	return resp[4:], nil
+}
+
+// writePiece: 16 byte all'indirizzo a (fino a tre tentativi)
+func (f rts10Fam) writePiece(ctx context.Context, s *rawSess, a int, d []byte) error {
+	for try := 0; try < 3; try++ {
+		if err := s.send(append([]byte{'W', byte(a >> 8), byte(a), 16}, d...)); err != nil {
+			return err
+		}
+		b := readUpTo(ctx, s.p, 1, 2*time.Second)
+		if ctx.Err() != nil {
+			return errCancelled
+		}
+		if len(b) == 1 && b[0] == 0x06 {
+			return nil
+		}
+	}
+	_ = s.send([]byte{0x45})
+	return rErr("la radio non ha accettato il blocco 0x%04X", a)
 }
 
 func (f rts10Fam) Upload(ctx context.Context, m *genModel, port string, img []byte, prog Progress) (string, error) {
@@ -277,22 +337,30 @@ func (f rts10Fam) Upload(ctx context.Context, m *genModel, port string, img []by
 	for _, ar := range f.areas(m) {
 		for a := ar[0]; a < ar[1]; a += 16 {
 			prog(done, tot, "Scrittura…")
-			ok := false
-			for try := 0; try < 3 && !ok; try++ {
-				if err := s.send(append([]byte{'W', byte(a >> 8), byte(a), 16}, img[a:a+16]...)); err != nil {
-					return "", err
-				}
-				b := readUpTo(ctx, s.p, 1, 2*time.Second)
-				if ctx.Err() != nil {
-					return "", errCancelled
-				}
-				ok = len(b) == 1 && b[0] == 0x06
-			}
-			if !ok {
-				_ = s.send([]byte{0x45})
-				return "", rErr("la radio non ha accettato il blocco 0x%04X", a)
+			if err := f.writePiece(ctx, s, a, img[a:a+16]); err != nil {
+				return "", err
 			}
 			done += 16
+		}
+	}
+	// impostazioni: solo se la memoria le porta, e solo i pezzi da 16 byte che sono
+	// davvero diversi da quelli della radio (riletti adesso)
+	if rts10HasSet(img) {
+		for i, a := range f.setAddrs() {
+			prog(done, tot, "Scrittura…")
+			cur, err := f.readBlock(ctx, s, a)
+			if err != nil {
+				return "", err
+			}
+			want := img[rts10Set+64*i : rts10Set+64*i+64]
+			for o := 0; o < 64; o += 16 {
+				if bytes.Equal(cur[o:o+16], want[o:o+16]) {
+					continue
+				}
+				if err := f.writePiece(ctx, s, a+o, want[o:o+16]); err != nil {
+					return "", err
+				}
+			}
 		}
 	}
 	_ = s.send([]byte{0x45})

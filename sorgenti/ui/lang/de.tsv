@@ -7529,7 +7529,6 @@ cbd1b3e1	Speicherbeschreibung von qdmr, editcp und dmrconfig (allgemeine Einstel
 bb38d151	TYT-MD380
 2b1b6bc2	TYT-MD380-B
 365c05ef	Einband-DMR-Funkgerät. USB im DFU-Modus: Benötigt wird der USB-Treiber des Herstellerprogramms (STTub30) oder mit Zadig installiertes WinUSB. Speicher wie im freien Programm dmrconfig, mit dessen Code verglichen. Geändert werden Frequenzen, Namen (16 Zeichen), Modus (analog / DMR), Leistung, Bandbreite, Töne und Nur-Empfang; bei DMR-Kanälen bleiben Color Code, Slot, Kontakt und Gruppenliste wie eingestellt (neue DMR-Kanäle: Color Code 1, Slot 1, ohne Kontakt). Kontakte, Gruppen, Nachrichten und Adressbuch werden nicht angetastet. Antwortet das Funkgerät mit einem anderen Namen, hält das Programm vor dem Lesen oder Schreiben an. Nicht an einem echten Gerät getestet: zuerst nur lesen.
-54ae395b	Funkgerät bei angeschlossenem Kabel einschalten (115200 Baud). Gelesen und geschrieben werden die Kanäle und ihre Namen; Einstellungen und VFOs des Funkgeräts bleiben unberührt. Die Belegtkanalsperre bleibt erhalten. Nicht an einem echten Funkgerät getestet: zuerst nur auslesen.
 7dce1fe4	Bis zu vier Zeichen (Ziffern und Buchstaben A bis F). Leer = kein Passwort.
 9b67eddc	Vier Zeichen (Ziffern und Buchstaben A bis F) oder leer (kein Passwort).
 61d05e1d	Vier Ziffern oder leer (kein Passwort).
@@ -7631,3 +7630,69 @@ bcac6b41	Alleinarbeiter: Antwortzeit (min)
 f4d8ece8	Alleinarbeiter: Dauer der Erinnerung (s)
 6f8590e6	Sekunden der Erinnerung, bevor das Funkgerät den Alleinarbeiter-Alarm sendet.
 a13edfdb	Baofeng DM-1702
+2e103962	Schalte das Funkgerät mit angeschlossenem Kabel ein (115200 Baud). Kanäle, ihre Namen und die Einstellungen werden gelesen und geschrieben; die VFOs des Funkgeräts werden nicht angetastet. Die Sendesperre bei belegtem Kanal bleibt erhalten. Nicht an einem echten Funkgerät getestet: zuerst nur lesen.
+f67f1b0e	Display und Töne
+1e4b780e	Herstellerprogramm «HG-V10W BT» (Fenster der Funktionen), verglichen mit dem HG-UV98-Treiber von CHIRP
+54834b30	Am Anfang und am Ende
+e40ed7f5	Heller Hintergrund
+59bfab93	Dunkler Hintergrund
+f4954fa6	Farbig
+b0ac421f	Rauschsperre offen (Mithören)
+63c18c55	Wechsel zwischen Band A und B
+658a73bd	Bluetooth-Kopplung
+3c0faf91	Bluetooth ein oder aus
+72dfbf28	«OFF_NET_KEY» (Eintrag des Herstellerprogramms)
+96b87f44	Herstellerprogramm «RT-S10» (Fenster der Funktionen)
+6a2fc737	Schwarz auf Weiß
+ffe22f83	Weiß auf Schwarz
+116d9109	Hauptfrequenz
+c815a93b	Anzeige nur eines Bandes
+1ec8bd0d	Schnellfrequenz
+8049f0e7	Schwelle der Rauschsperre von Band A: 0 = immer offen, 9 = nur starke Signale.
+d42e5796	Schwelle der Rauschsperre von Band B: 0 = immer offen, 9 = nur starke Signale.
+db2293ec	Sprachgesteuertes Senden: aus oder Stufe 1 bis 9.
+98cf592e	Wie lange das Funkgerät weitersendet, nachdem man aufgehört hat zu sprechen: Wert 1 bis 10 des Herstellerprogramms.
+398db441	Sendezeitbegrenzung
+5eca1244	Nach dieser Zeit beendet das Funkgerät die Sendung.
+494950c0	Wie viele Sekunden vor Ablauf der Sendezeitbegrenzung das Funkgerät warnt.
+ad2fd5c3	Empfang auf einem oder zwei Bändern
+4835540e	Ein Band oder Doppelempfang auf den Bändern A und B.
+b752346f	Ein Band
+d00f65ff	Zwei Bänder
+34edfe22	Band A: Kanäle oder VFO
+70ded69f	Band A arbeitet mit freier Frequenz (VFO) oder auf den Kanälen.
+243017bf	Band B: Kanäle oder VFO
+5fad20e0	Band B arbeitet mit freier Frequenz (VFO) oder auf den Kanälen.
+505d5acf	Bestätigungston beim Senden
+61192174	Signal, das das Funkgerät beim Drücken oder Loslassen der PTT-Taste sendet, gemäß den Auswahlmöglichkeiten des Herstellerprogramms.
+096bb07b	Piepton bei jedem Tastendruck.
+75a88a93	Band A: was der Kanal anzeigt
+3df69282	Im Kanalmodus zeigt Band A Kanal und Frequenz, nur die Nummer oder den Namen.
+b9888514	Band B: was der Kanal anzeigt
+17073d2b	Im Kanalmodus zeigt Band B Kanal und Frequenz, nur die Nummer oder den Namen.
+ab12c220	Farben des Displays
+d9f614f2	Aussehen des Displays.
+9e06df21	Nach welcher Zeit ohne Tastendruck die Displaybeleuchtung ausgeht; «Aus» wie im Herstellerprogramm.
+9f591de9	Beleuchtung bei Signal
+4c69f5be	Die Displaybeleuchtung geht beim Empfang, beim Senden oder in beiden Fällen an.
+4a371817	Beim Empfang und beim Senden
+ef388676	Was die Tastensperre sperrt
+d19ec756	Die Sperre betrifft nur die Tasten, auch den Drehknopf oder auch die PTT-Taste.
+db1b76a6	Tasten und Drehknopf
+88ec89d8	Tasten, Drehknopf und PTT
+2b9317b8	Automatisch: Die Tasten sperren sich nach einer Weile von selbst. Manuell: Sie werden nur von Hand gesperrt.
+3ee2e154	Funktion der oberen Taste bei kurzem Druck.
+46654fae	Funktion der oberen Taste bei langem Druck.
+3b2a74ba	Suche
+abafdd80	Suchlauf mit Prioritätskanal
+cab1eea3	Während des Suchlaufs prüft das Funkgerät immer wieder den Prioritätskanal.
+eea91c5c	Eintrag «Noise Switch» des Herstellerprogramms.
+1b54c864	Eintrag «Tail Tone» des Herstellerprogramms: entfernt das Rauschen am Ende des Empfangs.
+3f2acbf4	Rauschsperren-Nachlauf: Verzögerung
+9cb6f74f	Eintrag «Tail Tone Delay» des Herstellerprogramms.
+02f372de	Rauschsperren-Nachlauf: Dauer
+664a802d	Eintrag «Tail Tone (STE)» des Herstellerprogramms.
+95311279	Displayhelligkeit, von 1 bis 5.
+bb530db3	Frequenz des vom Funkgerät gesendeten Tons zum Öffnen der Relais.
+bf9b6722	Bestätigungston des Relais
+130e69f3	Eintrag «RPT» des Herstellerprogramms: Signal am Ende der Sendung des Relais.
