@@ -7,6 +7,21 @@ complet des versions précédentes (1.0 - 4.12) se trouve dans l'original italie
 CHANGELOG.txt, dans le dossier principal du paquet ; les principales nouveautés de
 chaque version sont aussi résumées dans LISEZMOI.txt.
 
+4.100.0 (29/12/2026)
+--------------------
+- Baofeng DR-1801UV : réglages de la radio : 40 nouveaux réglages, tirés du
+  logiciel du constructeur et comparés à qdmr : nom et ID DMR, écran et
+  texte d'allumage, durée maximale d'émission, squelch, VOX, tonalités et
+  sonnerie, écran et rétroéclairage, économie d'énergie, verrouillage des
+  touches, travailleur isolé. Les mots de passe, le chiffrement et le canal
+  d'urgence ne sont pas touchés.
+- Retevis RT90, RT72 et RT40 : RT90 : nouvelle fiche avec le firmware
+  d'origine ; c'est la TYT MD-9600 et elle en utilise la connexion USB, les
+  canaux et les réglages. RT72 et RT40 : nouvelles fiches dans la galerie ;
+  elles appartiennent à la plateforme « MD-1702 » de la Baofeng DM-1702 et,
+  par prudence, ne sont ni lues ni écrites.
+- Galerie : 895 modèles de 64 marques (844 avec canaux, 759 avec réglages).
+
 4.99.0 (29/12/2026)
 -------------------
 - Retevis RT27 (PMR446) : nouvelle fiche, tirée du programme du constructeur

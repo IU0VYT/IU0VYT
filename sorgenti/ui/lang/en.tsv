@@ -7559,3 +7559,75 @@ e6f4b273	answer from the radio not recognised ({0}): it is not a {1} {2}
 9bd90bc5	Up to six digits between 1 and 5. Empty = no password: in that case the power-on request stays off.
 e3660b2f	Up to six digits. Empty = no password. Turn the power-on request on only after writing a password here.
 19fc265b	Up to sixteen digits. Empty = no password. Turn the power-on request on only after writing a password here.
+34e11e54	It is the TYT MD-9600 under the Retevis brand: the manufacturer's software declares the same model and the factory memory carries the same name.
+0e4e81e1	DMR radio for PMR446 on the same «MD-1702» platform as the Baofeng DM-1702 (same manufacturer and same USB connection 0483:5780). With the same caution it is not read or written here: program it with the manufacturer's software.
+9915462e	Transmit and receive
+869d41a3	Display, keys and power saving
+c161806c	manufacturer's software «DR-1801A6» (general settings module), compared with the qdmr description
+07581413	What the radio shows at power-on: the manufacturer's picture or the two lines of text.
+95190b30	First line of the power-on message (8 characters).
+1c2550a8	Second line of the power-on message (8 characters).
+2095b166	Simplified Chinese
+ccefee8d	Transmit time-out (s)
+ca58ba27	After this time the radio stops transmitting, in steps of 15 seconds; 0 = no limit.
+83535900	FM squelch threshold: normal or tight (opens only on stronger signals).
+ff031020	Tight
+5215fe35	Busy channel lock-out
+27d5ed38	Prevents transmitting while the channel is busy.
+adc5d723	Voice-operated transmission, without pressing the PTT.
+b62d413b	Voice level that starts transmission with VOX (1 to 3).
+1eb4a5a5	How long the radio keeps transmitting after you stop speaking: value from 0 to 10 of the manufacturer's software.
+67dba5c8	Compander
+2dcd6e72	Voice compression on transmit and expansion on receive (FM): the other station must use it too.
+2acfbc22	Subtone tail (55 Hz)
+fbc8ef75	At the end of the transmission the radio sends a 55 Hz tone that closes the other station's squelch without the final noise burst.
+42998c93	Standby on two channels
+7e1f618d	As in the manufacturer's software («Dual StandBy»): off, dual standby (the radio listens to both channels on the display) or single standby.
+09267258	Dual standby
+88efcdd0	Single standby
+85d290dc	Radio tones
+9969bf72	Off: the radio does not sound key and confirmation tones.
+de7987d8	Voice announcement
+dd665e29	The radio announces channel and functions by voice.
+1f6e4fe9	Call ringtone
+c51fe2a1	Ringtone for incoming calls (1 to 20) or off.
+b5f0eb8c	Call start tone (digital)
+9ce9b8d0	Tone when a DMR call starts.
+01d4b742	Call start tone (analog)
+d14b6deb	Tone when an FM transmission starts.
+ccb6bb45	End-of-voice tone (digital)
+a3f888d6	Tone when the PTT is released in DMR.
+24f6e27d	End-of-voice tone (analog)
+ab6da7d2	Tone when the PTT is released in FM.
+e24c0fbc	Call end tone (digital)
+297fa63e	Tone when a DMR call ends.
+059f540b	Message tone
+f684806b	Tone when a message arrives.
+51c440d4	What the channel shows
+92f6894c	In channel mode the display shows the number, the name or the frequency.
+a41ee1bf	Upper band: channels or VFO
+59b4a165	The top line of the display works on channels or on a free frequency (VFO).
+4465c487	Free frequency (VFO)
+0733d08c	Lower band: channels or VFO
+dfa5cf4d	The bottom line of the display works on channels or on a free frequency (VFO).
+3329bc6e	Display brightness, from 1 to 6.
+bfd8976a	How long the display light stays on after the last key press.
+1977acaf	Indicator light (LED)
+2fb0453e	Off: the radio does not turn on the LED.
+270c46a7	While listening the radio switches the receiver off at intervals: ratio between on time and off time.
+0ff268de	The keys lock by themselves after the time set below.
+c42cd7a8	Delay before key lock (s)
+29b3e97c	Seconds without key presses after which the automatic lock engages (5 to 255).
+6a09c677	The lock also blocks the PTT
+e4507611	With the keys locked you cannot transmit.
+726a7158	The lock blocks side key 1
+d2110742	With the keys locked side key 1 does not work.
+756a7611	The lock blocks side key 2
+5ceb307b	With the keys locked side key 2 does not work.
+742d8fe9	The lock blocks the channel selector
+a1dbbc00	With the keys locked the channel cannot be changed.
+bcac6b41	Lone worker: response time (min)
+08596cd8	Minutes without using the radio after which the lone worker reminder starts.
+f4d8ece8	Lone worker: reminder duration (s)
+6f8590e6	Seconds of reminder before the radio sends the lone worker alarm.
+a13edfdb	Baofeng DM-1702

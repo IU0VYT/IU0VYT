@@ -1,6 +1,6 @@
 IU0VYT FLASH - CHANNELS, REPEATERS AND FIRMWARE OF TRANSCEIVER RADIOS
 =====================================================================
-Version 4.99.0 - a single executable file, no installation, interface in 13 languages.
+Version 4.100.0 - a single executable file, no installation, interface in 13 languages.
 Author: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
 Source code and releases: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,18 @@ WARRANTY): see LICENSE.txt and AUTHORS_AND_LICENSES.txt.
 This is the English translation of LEGGIMI.txt (the Italian original is the reference
 text). The news of the earlier versions is in the Italian CHANGELOG.txt in the main
 folder (CHANGELOG.txt here contains the translated 4.13 entry).
+What's new in 4.100.0:
+- Baofeng DR-1801UV: radio settings: 40 new items, taken from the
+  manufacturer's software and compared with qdmr: name and DMR ID, power-on
+  screen and text, transmit time-out, squelch, VOX, tones and ringtone,
+  display and backlight, power saving, key lock, lone worker. Passwords,
+  encryption and the emergency channel are not touched.
+- Retevis RT90, RT72 and RT40: RT90: new card with the original firmware; it
+  is the TYT MD-9600 and uses its USB connection, channels and settings.
+  RT72 and RT40: new cards in the gallery; they belong to the «MD-1702»
+  platform of the Baofeng DM-1702 and, out of caution, are not read or
+  written.
+- Gallery: 895 models of 64 brands (844 with channels, 759 with settings).
 What's new in 4.99.0:
 - Retevis RT27 (PMR446): new card, worked out from the manufacturer's
   program: 16 channels with power, bandwidth, tones and scan. The last three

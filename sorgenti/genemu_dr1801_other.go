@@ -30,6 +30,7 @@ func drSynthImage() []byte {
 	}
 	mods := []mod{
 		{"BI", []byte{0x18, 0x18, 0x18, 0x18, 0x18, 0x20, 0, 0, 0, 0, 0, 0}, 176},
+		{"BC", []byte{0, 0, 0, 0}, drBCSize}, // 4.100: impostazioni generali
 		{"ZD", []byte{0x96, 0x00, 0x00, 0x20, 0x68, 0x00, 0x20, 0x00, 0, 0, 0, 0}, 8 + 150*104},
 		{"SL", []byte{0x10, 0x20, 0x24, 0x03, 0x0a, 0x00, 0x50, 0x00, 0, 0, 0, 0}, 4 + 10*80},
 		{"CH", []byte{0x00, 0x04, 0x10, 0x00, 0x34, 0x00, 0x14, 0x00, 0, 0, 0, 0}, 4 + 1024*52 + 1024*20},
@@ -62,6 +63,20 @@ func drSynthImage() []byte {
 			copy(img[hl+4+off+48:], "A6-0000-XXXX")
 			copy(img[hl+4+off+24:], "BF1801")
 			copy(img[hl+4+off+96:], "136M-174M,400M-480M")
+		}
+		if m.code == "BC" { // valori di partenza inventati, tutti ammessi dalla tabella delle impostazioni
+			bc := img[hl+4+off:]
+			binary.LittleEndian.PutUint32(bc, 1234567)
+			binary.LittleEndian.PutUint16(bc[4:], 8) // 120 s
+			bc[0x08], bc[0x0A], bc[0x0C], bc[0x0E] = 1, 2, 4, 10
+			bc[0x10], bc[0x13], bc[0x16] = 1, 1, 1
+			copy(bc[0x18:], "PROVA")
+			bc[0x28] = 0x5F
+			binary.LittleEndian.PutUint16(bc[0x2C:], 550)
+			bc[0x2E], bc[0x2F], bc[0x3C], bc[0x3D] = 3, 2, 1, 2
+			copy(bc[0x40:], "IU0VYT")
+			copy(bc[0x48:], "FLASH")
+			bc[0x50] = 1
 		}
 		if m.code == "CH" {
 			for p := 0; p < 1024; p++ {

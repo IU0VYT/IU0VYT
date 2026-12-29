@@ -7,6 +7,20 @@ vollständige Geschichte der früheren Versionen (1.0 - 4.12) steht im italienis
 Original CHANGELOG.txt im Hauptordner des Pakets; die wichtigsten Neuerungen jeder
 Version sind auch in LIESMICH.txt zusammengefasst.
 
+4.100.0 (29.12.2026)
+--------------------
+- Baofeng DR-1801UV: Einstellungen des Funkgeräts: 40 neue Einträge, aus der
+  Software des Herstellers gewonnen und mit qdmr verglichen: Name und DMR-ID,
+  Einschaltbild und -text, maximale Sendezeit, Rauschsperre, VOX, Töne und
+  Rufton, Display und Beleuchtung, Stromsparen, Tastensperre, Alleinarbeiter.
+  Passwörter, Verschlüsselung und Notrufkanal werden nicht angetastet.
+- Retevis RT90, RT72 und RT40: RT90: neue Karte mit der Originalfirmware; es
+  ist das TYT MD-9600 und nutzt dessen USB-Verbindung, Kanäle und
+  Einstellungen. RT72 und RT40: neue Karten in der Galerie; sie gehören zur
+  Plattform «MD-1702» des Baofeng DM-1702 und werden aus Vorsicht weder
+  gelesen noch geschrieben.
+- Galerie: 895 Modelle von 64 Marken (844 mit Kanälen, 759 mit Einstellungen).
+
 4.99.0 (29.12.2026)
 -------------------
 - Retevis RT27 (PMR446): neue Karte, aus dem Programm des Herstellers

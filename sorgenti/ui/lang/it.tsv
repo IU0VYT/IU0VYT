@@ -2187,6 +2187,12 @@ efa406d1	UV-S9T (tre bande)
 2d2898ed	Nella tabella dei modelli equivalenti di CHIRP la {0} corrisponde alla {1}: si usa la stessa gestione della {2}. Compatibilità indicata da CHIRP, non dal costruttore.
 f7cfd49b	Firmware: stesso caricatore KDH V1.0 della UV-5RM/UV-5RH (radio del programma del costruttore «T6UV Series CPS», che gestisce anche la 5RH; la K5 Plus e la UV-5RM Plus in CHIRP sono derivate dalla UV-5RM). Baofeng non pubblica firmware .BF: servono i file forniti dal costruttore o dal rivenditore per questa radio. Nella modalità automatica, se la radio non risponde alla richiesta di aggiornamento della UV-5RM, non viene modificata; prima dell'invio si deve scrivere il modello indicato dal nome del file. Se il costruttore fornisce un file .kdhx, la finestra usa il caricatore «Bootloader Pro».
 e8f058d5	Firmware: stesso caricatore «Baofeng Bootloader Pro» della UV-25 Plus (codice di piattaforma H802; la radio usa lo stesso programma del costruttore «BF-UVs Pro CPS» della UV-25 Plus). Baofeng pubblica il firmware .kdhx solo per la UV-25 Plus: per questa radio servono i file forniti dal costruttore o dal rivenditore. Nella modalità automatica la radio si aggiorna solo se risponde come piattaforma H802; prima dell'invio si deve scrivere il modello indicato dal nome del file.
+34e11e54	È la TYT MD-9600 con il marchio Retevis: il programma del costruttore dichiara lo stesso modello e la memoria di fabbrica porta lo stesso nome.
+0e4e81e1	Radio DMR per PMR446 della stessa piattaforma «MD-1702» della Baofeng DM-1702 (stesso costruttore e stesso collegamento USB 0483:5780). Per la stessa prudenza qui non si legge e non si scrive: si programma con il programma del costruttore.
+b2c36c5b	Retevis
+395b1ba5	TYT MD-9600
+b6fd9aa9	Programmi Retevis
+a13edfdb	Baofeng DM-1702
 2d5d8109	200 canali, cavo SCU-35 nella presa del microfono. A differenza di CHIRP, il simplex scritto dalla radio resta simplex e uno scostamento che non è multiplo del passo della radio diventa una frequenza di trasmissione separata.
 06a3659f	Le radio che dichiarano il sottotipo 3 hanno una scheda a parte: il programma indica quella giusta.
 88465fa6	Yaesu
@@ -2306,8 +2312,6 @@ f06375c3	Il programma del costruttore («Radioddity GC-5 CPS») è lo stesso del
 21c25df8	Il programma del costruttore («Radioddity Trivox CPS» v1.3.3) è lo stesso della Radtel RT-950 Pro e della Bajeton BJ-9000, con la stessa identificazione della radio: si usano gli stessi driver (990 canali; 960 con i firmware più vecchi).{0}
 dc2079a5	Il programma del costruttore («PR-T5») usa lo stesso protocollo e la stessa memoria di quello della Baofeng GT-18 PMR446 (99 canali): si usa il suo driver. Una password di lettura e scrittura già impostata sulla radio non ferma la lettura né la scrittura e resta com'è.{0}
 0705b04d	Il programma del costruttore («CPS_UV82») si presenta alla radio con la stessa chiave della Baofeng UV-82: si usa il driver della UV-82.{0}
-b2c36c5b	Retevis
-b6fd9aa9	Programmi Retevis
 9e3c67f2	Il programma del costruttore («RT28») è lo stesso della Baofeng BF-R5 («BF_480»: cambiano solo i nomi) e usa il protocollo della BF-888S: si usa il driver della BF-888S (16 canali, da 400 a 490 MHz; la versione VHF non è gestita).{0}
 b1fa6065	RT5 (tre potenze)
 54109f37	RT5 tri-power
@@ -3976,7 +3980,6 @@ b9ae89b8	Radioddity GD-77
 7aaa4cf7	Baofeng DM-1801
 829ca215	Baofeng RD-5R
 d016c282	Baofeng DM-1801A
-395b1ba5	TYT MD-9600
 123293fe	TYT MD-UV380
 a23ee16e	Baofeng DM-1701
 f24ec890	Baofeng DM-1701 (RGB)
@@ -6138,6 +6141,81 @@ d7c16464	Tasto {0} (pressione lunga)
 dd6aedb9	programmi del costruttore BJ-9000_CPS / RT-950PRO_CPS v1.2.1 e successivi (finestra «Optional Features»)
 b3350823	programmi del costruttore BJ-9000_CPS / RT-950PRO_CPS fino a v1.2.0 (finestra «Optional Features»)
 0193ef47	sorgenti di deltafw e tabella di F4HWN 4.x (solo le voci uguali)
+9915462e	Trasmissione e ascolto
+869d41a3	Display, tasti e risparmio
+c161806c	programma del costruttore «DR-1801A6» (modulo delle impostazioni generali), confrontato con la descrizione di qdmr
+f6db0374	Numero DMR personale (ID radio), assegnato da RadioID.net al nominativo. Le altre stazioni e i ponti lo vedono come mittente.
+07581413	Che cosa mostra la radio all'accensione: l'immagine del costruttore o le due righe di testo.
+95190b30	Prima riga del messaggio mostrato all'accensione (8 caratteri).
+1c2550a8	Seconda riga del messaggio mostrato all'accensione (8 caratteri).
+2095b166	Cinese semplificato
+ccefee8d	Tempo massimo di trasmissione (s)
+ca58ba27	Dopo questo tempo la radio interrompe la trasmissione, a passi di 15 secondi; 0 = nessun limite.
+83535900	Soglia del silenziatore in FM: normale oppure stretta (apre solo con segnali più forti).
+ff031020	Stretto
+5215fe35	Blocco con canale occupato
+27d5ed38	Impedisce di trasmettere mentre il canale è occupato.
+adc5d723	Trasmissione comandata dalla voce, senza premere il PTT.
+b62d413b	Livello di voce che fa partire la trasmissione con il VOX (da 1 a 3).
+1eb4a5a5	Per quanto la radio resta in trasmissione dopo che si smette di parlare: valore da 0 a 10 del programma del costruttore.
+67dba5c8	Compressore ed espansore
+2dcd6e72	Compressione della voce in trasmissione ed espansione in ricezione (FM): serve che la usi anche il corrispondente.
+2acfbc22	Coda del subtono (55 Hz)
+fbc8ef75	Alla fine della trasmissione la radio manda un tono a 55 Hz che chiude lo squelch del corrispondente senza il fruscio finale.
+42998c93	Attesa su due canali
+7e1f618d	Come nel programma del costruttore («Dual StandBy»): spenta, doppia attesa (la radio ascolta i due canali del display) oppure attesa singola.
+09267258	Doppia attesa
+88efcdd0	Attesa singola
+1c4f321c	Quando la scansione riprende: dopo un tempo, alla fine del segnale (portante) o si ferma (ricerca).
+11fab337	A portante
+29db218e	Si ferma
+85d290dc	Toni della radio
+9969bf72	Spento: la radio non emette i toni dei tasti e di conferma.
+de7987d8	Annuncio vocale
+dd665e29	La radio annuncia a voce canale e funzioni.
+1f6e4fe9	Suoneria delle chiamate
+c51fe2a1	Suoneria per le chiamate in arrivo (da 1 a 20) oppure spenta.
+b5f0eb8c	Tono di inizio chiamata (digitale)
+9ce9b8d0	Tono quando parte una chiamata DMR.
+01d4b742	Tono di inizio chiamata (analogico)
+d14b6deb	Tono quando parte una trasmissione FM.
+ccb6bb45	Tono di fine voce (digitale)
+a3f888d6	Tono quando si rilascia il PTT in DMR.
+24f6e27d	Tono di fine voce (analogico)
+ab6da7d2	Tono quando si rilascia il PTT in FM.
+e24c0fbc	Tono di fine chiamata (digitale)
+297fa63e	Tono quando una chiamata DMR si chiude.
+059f540b	Tono dei messaggi
+f684806b	Tono all'arrivo di un messaggio.
+51c440d4	Che cosa mostra il canale
+92f6894c	Nel modo canali il display mostra il numero, il nome oppure la frequenza.
+a025172d	Numero
+a41ee1bf	Banda superiore: canali o VFO
+59b4a165	La riga in alto del display lavora sui canali oppure a frequenza libera (VFO).
+4465c487	Frequenza libera (VFO)
+0733d08c	Banda inferiore: canali o VFO
+dfa5cf4d	La riga in basso del display lavora sui canali oppure a frequenza libera (VFO).
+3329bc6e	Luminosità del display, da 1 a 6.
+bfd8976a	Per quanto resta accesa la luce del display dopo l'ultimo tasto.
+1977acaf	Indicatore luminoso (LED)
+2fb0453e	Spento: la radio non accende il LED.
+f6d56c44	Risparmio energetico
+270c46a7	In ascolto la radio spegne il ricevitore a intervalli: rapporto fra tempo acceso e tempo spento.
+0ff268de	I tasti si bloccano da soli dopo il tempo indicato sotto.
+c42cd7a8	Attesa prima del blocco dei tasti (s)
+29b3e97c	Secondi senza premere tasti dopo i quali scatta il blocco automatico (da 5 a 255).
+6a09c677	Il blocco ferma anche il PTT
+e4507611	Con i tasti bloccati non si può trasmettere.
+726a7158	Il blocco ferma il tasto laterale 1
+d2110742	Con i tasti bloccati il tasto laterale 1 non funziona.
+756a7611	Il blocco ferma il tasto laterale 2
+5ceb307b	Con i tasti bloccati il tasto laterale 2 non funziona.
+742d8fe9	Il blocco ferma il selettore dei canali
+a1dbbc00	Con i tasti bloccati non si cambia canale.
+bcac6b41	Lavoratore isolato: tempo di risposta (min)
+08596cd8	Minuti senza usare la radio dopo i quali parte il promemoria del lavoratore isolato.
+f4d8ece8	Lavoratore isolato: durata del promemoria (s)
+6f8590e6	Secondi di promemoria prima che la radio mandi l'allarme del lavoratore isolato.
 36796b8a	Ora dal GPS
 8fd1ffb6	Unità di misura
 74b6208a	Metriche
@@ -6183,7 +6261,6 @@ cbe0fd45	I tasti, la ricezione e la trasmissione
 e70d2790	Durata della pausa dell'ascolto doppio
 e53b1f3c	Blocco su canale occupato predefinito
 93ecee58	S-meter in dBm
-a025172d	Numero
 7108d2dc	Scheda del proprietario
 8524f1d4	Avvisi meteo SAME (solo Stati Uniti e Canada)
 6ac74c1d	Ripetitore a bande incrociate: potenza
@@ -6784,7 +6861,6 @@ afca1b54	VOX acceso/spento
 3b6ac455	Ricezione e squelch
 8f4c0a8b	Audio, voce e toni
 8b65eb32	Sicurezza e messaggio di accensione
-f6d56c44	Risparmio energetico
 b5e52eec	GPS, APRS e altre funzioni
 59017733	programma del costruttore «5RH PRO» (CPS.exe) e verificata con il suo codice originale
 2d253a55	Modo di lavoro della banda A
@@ -6936,7 +7012,6 @@ d0e2b5a6	programma del costruttore {0}
 5047f224	RDTY
 da9656b2	descrizione della memoria di qdmr e dmrconfig (impostazioni generali della famiglia Radioddity GD-77)
 7919275f	Nome mostrato dalla radio (di solito il nominativo), fino a 8 caratteri.
-f6db0374	Numero DMR personale (ID radio), assegnato da RadioID.net al nominativo. Le altre stazioni e i ponti lo vedono come mittente.
 fd54bf97	Prima riga del messaggio mostrato all'accensione (16 caratteri).
 7226248f	Seconda riga del messaggio mostrato all'accensione (16 caratteri).
 f6f6c475	Che cosa mostra la radio all'accensione: il logo del costruttore o le due righe di testo.
@@ -6984,9 +7059,6 @@ cb705067	Trasmetti sul canale attivo
 b3a180a5	Durante la scansione o il doppio ascolto trasmette sul canale su cui la radio si è fermata.
 eec3807c	Animazione all'accensione
 252c2913	Mostra l'animazione all'accensione.
-1c4f321c	Quando la scansione riprende: dopo un tempo, alla fine del segnale (portante) o si ferma (ricerca).
-11fab337	A portante
-29db218e	Si ferma
 eefff3e4	Ritardo di fine ripetitore
 83c6f977	Attesa dopo la fine della trasmissione di un ponte (0-15).
 da740268	Eliminazione della coda del ponte (STE)

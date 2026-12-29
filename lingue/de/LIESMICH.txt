@@ -1,6 +1,6 @@
 IU0VYT FLASH - KANÄLE, RELAIS UND FIRMWARE VON FUNKGERÄTEN
 ==========================================================
-Version 4.99.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
+Version 4.100.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
 Sprachen.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
@@ -11,6 +11,18 @@ Dies ist die deutsche Übersetzung von LEGGIMI.txt (das italienische Original is
 maßgebliche Text). Die Neuerungen früherer Versionen stehen im italienischen
 CHANGELOG.txt im Hauptordner (CHANGELOG.txt hier enthält den übersetzten Eintrag
 4.13).
+Neu in 4.100.0:
+- Baofeng DR-1801UV: Einstellungen des Funkgeräts: 40 neue Einträge, aus der
+  Software des Herstellers gewonnen und mit qdmr verglichen: Name und DMR-ID,
+  Einschaltbild und -text, maximale Sendezeit, Rauschsperre, VOX, Töne und
+  Rufton, Display und Beleuchtung, Stromsparen, Tastensperre, Alleinarbeiter.
+  Passwörter, Verschlüsselung und Notrufkanal werden nicht angetastet.
+- Retevis RT90, RT72 und RT40: RT90: neue Karte mit der Originalfirmware; es
+  ist das TYT MD-9600 und nutzt dessen USB-Verbindung, Kanäle und
+  Einstellungen. RT72 und RT40: neue Karten in der Galerie; sie gehören zur
+  Plattform «MD-1702» des Baofeng DM-1702 und werden aus Vorsicht weder
+  gelesen noch geschrieben.
+- Galerie: 895 Modelle von 64 Marken (844 mit Kanälen, 759 mit Einstellungen).
 Neu in 4.99.0:
 - Retevis RT27 (PMR446): neue Karte, aus dem Programm des Herstellers
   abgeleitet: 16 Kanäle mit Leistung, Bandbreite, Tönen und Suchlauf. Die

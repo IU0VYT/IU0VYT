@@ -7559,3 +7559,75 @@ e6f4b273	réponse de la radio non reconnue ({0}) : ce n'est pas une {1} {2}
 9bd90bc5	Jusqu'à six chiffres entre 1 et 5. Vide = aucun mot de passe : dans ce cas la demande à l'allumage reste désactivée.
 e3660b2f	Jusqu'à six chiffres. Vide = aucun mot de passe. N'activez la demande à l'allumage qu'après avoir écrit ici un mot de passe.
 19fc265b	Jusqu'à seize chiffres. Vide = aucun mot de passe. N'activez la demande à l'allumage qu'après avoir écrit ici un mot de passe.
+34e11e54	C'est la TYT MD-9600 sous la marque Retevis : le logiciel du constructeur déclare le même modèle et la mémoire d'usine porte le même nom.
+0e4e81e1	Radio DMR pour le PMR446 de la même plateforme « MD-1702 » que la Baofeng DM-1702 (même constructeur et même connexion USB 0483:5780). Par la même prudence, elle n'est ni lue ni écrite ici : on la programme avec le logiciel du constructeur.
+9915462e	Émission et écoute
+869d41a3	Écran, touches et économie d'énergie
+c161806c	logiciel du constructeur « DR-1801A6 » (module des réglages généraux), comparé à la description de qdmr
+07581413	Ce que la radio affiche à l'allumage : l'image du constructeur ou les deux lignes de texte.
+95190b30	Première ligne du message affiché à l'allumage (8 caractères).
+1c2550a8	Seconde ligne du message affiché à l'allumage (8 caractères).
+2095b166	Chinois simplifié
+ccefee8d	Durée maximale d'émission (s)
+ca58ba27	Passé ce délai la radio interrompt l'émission, par pas de 15 secondes ; 0 = aucune limite.
+83535900	Seuil du squelch en FM : normal ou serré (ne s'ouvre qu'avec des signaux plus forts).
+ff031020	Serré
+5215fe35	Blocage si canal occupé
+27d5ed38	Empêche d'émettre tant que le canal est occupé.
+adc5d723	Émission commandée par la voix, sans appuyer sur le PTT.
+b62d413b	Niveau de voix qui déclenche l'émission avec le VOX (de 1 à 3).
+1eb4a5a5	Durée pendant laquelle la radio reste en émission après que l'on a cessé de parler : valeur de 0 à 10 du logiciel du constructeur.
+67dba5c8	Compresseur-expanseur
+2dcd6e72	Compression de la voix à l'émission et expansion à la réception (FM) : le correspondant doit l'utiliser aussi.
+2acfbc22	Queue de sous-tonalité (55 Hz)
+fbc8ef75	À la fin de l'émission la radio envoie une tonalité à 55 Hz qui ferme le squelch du correspondant sans le souffle final.
+42998c93	Veille sur deux canaux
+7e1f618d	Comme dans le logiciel du constructeur (« Dual StandBy ») : éteinte, double veille (la radio écoute les deux canaux de l'écran) ou veille simple.
+09267258	Double veille
+88efcdd0	Veille simple
+85d290dc	Tonalités de la radio
+9969bf72	Éteint : la radio n'émet pas les tonalités des touches et de confirmation.
+de7987d8	Annonce vocale
+dd665e29	La radio annonce à la voix le canal et les fonctions.
+1f6e4fe9	Sonnerie des appels
+c51fe2a1	Sonnerie des appels entrants (de 1 à 20) ou éteinte.
+b5f0eb8c	Tonalité de début d'appel (numérique)
+9ce9b8d0	Tonalité au départ d'un appel DMR.
+01d4b742	Tonalité de début d'appel (analogique)
+d14b6deb	Tonalité au départ d'une émission FM.
+ccb6bb45	Tonalité de fin de voix (numérique)
+a3f888d6	Tonalité au relâchement du PTT en DMR.
+24f6e27d	Tonalité de fin de voix (analogique)
+ab6da7d2	Tonalité au relâchement du PTT en FM.
+e24c0fbc	Tonalité de fin d'appel (numérique)
+297fa63e	Tonalité à la clôture d'un appel DMR.
+059f540b	Tonalité des messages
+f684806b	Tonalité à l'arrivée d'un message.
+51c440d4	Ce qu'affiche le canal
+92f6894c	En mode canaux l'écran affiche le numéro, le nom ou la fréquence.
+a41ee1bf	Bande supérieure : canaux ou VFO
+59b4a165	La ligne du haut de l'écran travaille sur les canaux ou en fréquence libre (VFO).
+4465c487	Fréquence libre (VFO)
+0733d08c	Bande inférieure : canaux ou VFO
+dfa5cf4d	La ligne du bas de l'écran travaille sur les canaux ou en fréquence libre (VFO).
+3329bc6e	Luminosité de l'écran, de 1 à 6.
+bfd8976a	Durée pendant laquelle l'éclairage de l'écran reste allumé après la dernière touche.
+1977acaf	Voyant lumineux (LED)
+2fb0453e	Éteint : la radio n'allume pas la LED.
+270c46a7	En écoute la radio coupe le récepteur par intervalles : rapport entre temps allumé et temps éteint.
+0ff268de	Les touches se verrouillent toutes seules après le délai indiqué ci-dessous.
+c42cd7a8	Délai avant le verrouillage des touches (s)
+29b3e97c	Secondes sans appui sur une touche après lesquelles le verrouillage automatique s'active (de 5 à 255).
+6a09c677	Le verrouillage bloque aussi le PTT
+e4507611	Touches verrouillées, on ne peut pas émettre.
+726a7158	Le verrouillage bloque la touche latérale 1
+d2110742	Touches verrouillées, la touche latérale 1 ne fonctionne pas.
+756a7611	Le verrouillage bloque la touche latérale 2
+5ceb307b	Touches verrouillées, la touche latérale 2 ne fonctionne pas.
+742d8fe9	Le verrouillage bloque le sélecteur de canaux
+a1dbbc00	Touches verrouillées, on ne change pas de canal.
+bcac6b41	Travailleur isolé : temps de réponse (min)
+08596cd8	Minutes sans utiliser la radio après lesquelles le rappel du travailleur isolé démarre.
+f4d8ece8	Travailleur isolé : durée du rappel (s)
+6f8590e6	Secondes de rappel avant que la radio n'envoie l'alarme du travailleur isolé.
+a13edfdb	Baofeng DM-1702

@@ -7559,3 +7559,75 @@ e6f4b273	respuesta de la radio no reconocida ({0}): no es una {1} {2}
 9bd90bc5	Hasta seis cifras entre 1 y 5. Vacía = sin contraseña: en ese caso la petición al encender queda desactivada.
 e3660b2f	Hasta seis cifras. Vacía = sin contraseña. Activa la petición al encender solo después de escribir aquí una contraseña.
 19fc265b	Hasta dieciséis cifras. Vacía = sin contraseña. Activa la petición al encender solo después de escribir aquí una contraseña.
+34e11e54	Es la TYT MD-9600 con la marca Retevis: el programa del fabricante declara el mismo modelo y la memoria de fábrica lleva el mismo nombre.
+0e4e81e1	Radio DMR para PMR446 de la misma plataforma «MD-1702» que la Baofeng DM-1702 (mismo fabricante y misma conexión USB 0483:5780). Por la misma prudencia aquí no se lee ni se escribe: se programa con el programa del fabricante.
+9915462e	Transmisión y escucha
+869d41a3	Pantalla, teclas y ahorro
+c161806c	programa del fabricante «DR-1801A6» (módulo de ajustes generales), comparado con la descripción de qdmr
+07581413	Qué muestra la radio al encenderse: la imagen del fabricante o las dos líneas de texto.
+95190b30	Primera línea del mensaje mostrado al encender (8 caracteres).
+1c2550a8	Segunda línea del mensaje mostrado al encender (8 caracteres).
+2095b166	Chino simplificado
+ccefee8d	Tiempo máximo de transmisión (s)
+ca58ba27	Pasado este tiempo la radio interrumpe la transmisión, en pasos de 15 segundos; 0 = sin límite.
+83535900	Umbral del silenciador en FM: normal o estrecho (solo abre con señales más fuertes).
+ff031020	Estrecho
+5215fe35	Bloqueo con canal ocupado
+27d5ed38	Impide transmitir mientras el canal está ocupado.
+adc5d723	Transmisión activada por la voz, sin pulsar el PTT.
+b62d413b	Nivel de voz que inicia la transmisión con el VOX (de 1 a 3).
+1eb4a5a5	Cuánto tiempo sigue transmitiendo la radio después de dejar de hablar: valor de 0 a 10 del programa del fabricante.
+67dba5c8	Compresor y expansor
+2dcd6e72	Compresión de la voz en transmisión y expansión en recepción (FM): también debe usarlo el corresponsal.
+2acfbc22	Cola del subtono (55 Hz)
+fbc8ef75	Al final de la transmisión la radio envía un tono de 55 Hz que cierra el silenciador del corresponsal sin el ruido final.
+42998c93	Espera en dos canales
+7e1f618d	Como en el programa del fabricante («Dual StandBy»): apagada, doble espera (la radio escucha los dos canales de la pantalla) o espera simple.
+09267258	Doble espera
+88efcdd0	Espera simple
+85d290dc	Tonos de la radio
+9969bf72	Apagado: la radio no emite los tonos de las teclas ni de confirmación.
+de7987d8	Anuncio por voz
+dd665e29	La radio anuncia por voz el canal y las funciones.
+1f6e4fe9	Timbre de las llamadas
+c51fe2a1	Timbre para las llamadas entrantes (de 1 a 20) o apagado.
+b5f0eb8c	Tono de inicio de llamada (digital)
+9ce9b8d0	Tono cuando comienza una llamada DMR.
+01d4b742	Tono de inicio de llamada (analógico)
+d14b6deb	Tono cuando comienza una transmisión FM.
+ccb6bb45	Tono de fin de voz (digital)
+a3f888d6	Tono al soltar el PTT en DMR.
+24f6e27d	Tono de fin de voz (analógico)
+ab6da7d2	Tono al soltar el PTT en FM.
+e24c0fbc	Tono de fin de llamada (digital)
+297fa63e	Tono cuando se cierra una llamada DMR.
+059f540b	Tono de los mensajes
+f684806b	Tono al llegar un mensaje.
+51c440d4	Qué muestra el canal
+92f6894c	En el modo de canales la pantalla muestra el número, el nombre o la frecuencia.
+a41ee1bf	Banda superior: canales o VFO
+59b4a165	La línea superior de la pantalla trabaja con canales o con frecuencia libre (VFO).
+4465c487	Frecuencia libre (VFO)
+0733d08c	Banda inferior: canales o VFO
+dfa5cf4d	La línea inferior de la pantalla trabaja con canales o con frecuencia libre (VFO).
+3329bc6e	Brillo de la pantalla, de 1 a 6.
+bfd8976a	Cuánto tiempo permanece encendida la luz de la pantalla tras la última tecla.
+1977acaf	Indicador luminoso (LED)
+2fb0453e	Apagado: la radio no enciende el LED.
+270c46a7	En escucha la radio apaga el receptor a intervalos: relación entre el tiempo encendido y el apagado.
+0ff268de	Las teclas se bloquean solas tras el tiempo indicado abajo.
+c42cd7a8	Espera antes del bloqueo de teclas (s)
+29b3e97c	Segundos sin pulsar teclas tras los cuales se activa el bloqueo automático (de 5 a 255).
+6a09c677	El bloqueo también detiene el PTT
+e4507611	Con las teclas bloqueadas no se puede transmitir.
+726a7158	El bloqueo detiene la tecla lateral 1
+d2110742	Con las teclas bloqueadas la tecla lateral 1 no funciona.
+756a7611	El bloqueo detiene la tecla lateral 2
+5ceb307b	Con las teclas bloqueadas la tecla lateral 2 no funciona.
+742d8fe9	El bloqueo detiene el selector de canales
+a1dbbc00	Con las teclas bloqueadas no se cambia de canal.
+bcac6b41	Trabajador aislado: tiempo de respuesta (min)
+08596cd8	Minutos sin usar la radio tras los cuales comienza el aviso de trabajador aislado.
+f4d8ece8	Trabajador aislado: duración del aviso (s)
+6f8590e6	Segundos de aviso antes de que la radio envíe la alarma de trabajador aislado.
+a13edfdb	Baofeng DM-1702

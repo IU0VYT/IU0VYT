@@ -7559,3 +7559,75 @@ e6f4b273	Antwort des Funkgeräts nicht erkannt ({0}): es ist kein {1} {2}
 9bd90bc5	Bis zu sechs Ziffern zwischen 1 und 5. Leer = kein Passwort: dann bleibt die Abfrage beim Einschalten aus.
 e3660b2f	Bis zu sechs Ziffern. Leer = kein Passwort. Die Abfrage beim Einschalten erst aktivieren, nachdem hier ein Passwort eingetragen wurde.
 19fc265b	Bis zu sechzehn Ziffern. Leer = kein Passwort. Die Abfrage beim Einschalten erst aktivieren, nachdem hier ein Passwort eingetragen wurde.
+34e11e54	Es ist das TYT MD-9600 unter der Marke Retevis: Die Software des Herstellers gibt dasselbe Modell an und der Werksspeicher trägt denselben Namen.
+0e4e81e1	DMR-Funkgerät für PMR446 auf derselben Plattform «MD-1702» wie das Baofeng DM-1702 (gleicher Hersteller und gleiche USB-Verbindung 0483:5780). Aus derselben Vorsicht wird es hier weder gelesen noch geschrieben: Es wird mit der Software des Herstellers programmiert.
+9915462e	Senden und Empfang
+869d41a3	Display, Tasten und Stromsparen
+c161806c	Software des Herstellers «DR-1801A6» (Modul der allgemeinen Einstellungen), verglichen mit der Beschreibung von qdmr
+07581413	Was das Funkgerät beim Einschalten zeigt: das Bild des Herstellers oder die zwei Textzeilen.
+95190b30	Erste Zeile der Einschaltmeldung (8 Zeichen).
+1c2550a8	Zweite Zeile der Einschaltmeldung (8 Zeichen).
+2095b166	Vereinfachtes Chinesisch
+ccefee8d	Maximale Sendezeit (s)
+ca58ba27	Nach dieser Zeit bricht das Funkgerät das Senden ab, in Schritten von 15 Sekunden; 0 = keine Begrenzung.
+83535900	Schwelle der Rauschsperre in FM: normal oder eng (öffnet nur bei stärkeren Signalen).
+ff031020	Eng
+5215fe35	Sperre bei belegtem Kanal
+27d5ed38	Verhindert das Senden, solange der Kanal belegt ist.
+adc5d723	Sprachgesteuertes Senden, ohne die PTT-Taste zu drücken.
+b62d413b	Sprachpegel, der das Senden mit VOX auslöst (1 bis 3).
+1eb4a5a5	Wie lange das Funkgerät nach dem Sprechen auf Sendung bleibt: Wert von 0 bis 10 der Software des Herstellers.
+67dba5c8	Kompander
+2dcd6e72	Kompression der Sprache beim Senden und Expansion beim Empfang (FM): Die Gegenstation muss ihn ebenfalls verwenden.
+2acfbc22	Subton-Ausklang (55 Hz)
+fbc8ef75	Am Ende der Sendung schickt das Funkgerät einen 55-Hz-Ton, der die Rauschsperre der Gegenstation ohne das Schlussrauschen schließt.
+42998c93	Bereitschaft auf zwei Kanälen
+7e1f618d	Wie in der Software des Herstellers («Dual StandBy»): aus, doppelte Bereitschaft (das Funkgerät hört beide Kanäle des Displays) oder einfache Bereitschaft.
+09267258	Doppelte Bereitschaft
+88efcdd0	Einfache Bereitschaft
+85d290dc	Töne des Funkgeräts
+9969bf72	Aus: Das Funkgerät gibt keine Tasten- und Bestätigungstöne aus.
+de7987d8	Sprachansage
+dd665e29	Das Funkgerät sagt Kanal und Funktionen an.
+1f6e4fe9	Rufton
+c51fe2a1	Rufton für eingehende Anrufe (1 bis 20) oder aus.
+b5f0eb8c	Ton bei Rufbeginn (digital)
+9ce9b8d0	Ton, wenn ein DMR-Ruf beginnt.
+01d4b742	Ton bei Rufbeginn (analog)
+d14b6deb	Ton, wenn eine FM-Sendung beginnt.
+ccb6bb45	Ton am Sprachende (digital)
+a3f888d6	Ton beim Loslassen der PTT-Taste in DMR.
+24f6e27d	Ton am Sprachende (analog)
+ab6da7d2	Ton beim Loslassen der PTT-Taste in FM.
+e24c0fbc	Ton am Rufende (digital)
+297fa63e	Ton, wenn ein DMR-Ruf endet.
+059f540b	Nachrichtenton
+f684806b	Ton beim Eintreffen einer Nachricht.
+51c440d4	Was der Kanal anzeigt
+92f6894c	Im Kanalmodus zeigt das Display die Nummer, den Namen oder die Frequenz.
+a41ee1bf	Oberes Band: Kanäle oder VFO
+59b4a165	Die obere Zeile des Displays arbeitet mit Kanälen oder mit freier Frequenz (VFO).
+4465c487	Freie Frequenz (VFO)
+0733d08c	Unteres Band: Kanäle oder VFO
+dfa5cf4d	Die untere Zeile des Displays arbeitet mit Kanälen oder mit freier Frequenz (VFO).
+3329bc6e	Helligkeit des Displays, von 1 bis 6.
+bfd8976a	Wie lange die Displaybeleuchtung nach dem letzten Tastendruck an bleibt.
+1977acaf	Leuchtanzeige (LED)
+2fb0453e	Aus: Das Funkgerät schaltet die LED nicht ein.
+270c46a7	Beim Hören schaltet das Funkgerät den Empfänger in Intervallen ab: Verhältnis zwischen Ein- und Auszeit.
+0ff268de	Die Tasten sperren sich nach der unten angegebenen Zeit von selbst.
+c42cd7a8	Wartezeit bis zur Tastensperre (s)
+29b3e97c	Sekunden ohne Tastendruck, nach denen die automatische Sperre greift (5 bis 255).
+6a09c677	Die Sperre blockiert auch die PTT-Taste
+e4507611	Bei gesperrten Tasten kann nicht gesendet werden.
+726a7158	Die Sperre blockiert die Seitentaste 1
+d2110742	Bei gesperrten Tasten funktioniert die Seitentaste 1 nicht.
+756a7611	Die Sperre blockiert die Seitentaste 2
+5ceb307b	Bei gesperrten Tasten funktioniert die Seitentaste 2 nicht.
+742d8fe9	Die Sperre blockiert den Kanalwähler
+a1dbbc00	Bei gesperrten Tasten lässt sich der Kanal nicht wechseln.
+bcac6b41	Alleinarbeiter: Antwortzeit (min)
+08596cd8	Minuten ohne Bedienung des Funkgeräts, nach denen die Erinnerung für Alleinarbeiter startet.
+f4d8ece8	Alleinarbeiter: Dauer der Erinnerung (s)
+6f8590e6	Sekunden der Erinnerung, bevor das Funkgerät den Alleinarbeiter-Alarm sendet.
+a13edfdb	Baofeng DM-1702
