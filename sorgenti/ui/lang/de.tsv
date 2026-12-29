@@ -7536,3 +7536,16 @@ bb38d151	TYT-MD380
 eeb11d94	Radtel RT-S10
 bf896700	Radtel RT-790
 609a94e6	Bis zu sechs Ziffern. Leer = kein Passwort.
+cf9808ff	Übertragung mit 115200 Baud über das USB-Kabel des Funkgeräts. Die Kanäle werden gelesen und geschrieben; die Einstellungen bleiben so, wie sie im Funkgerät sind. Eine Datei lässt sich erst nach dem Auslesen des Funkgeräts schreiben: eine neue, leere Karte wird nicht geschrieben. Nicht an einem echten Funkgerät getestet: zuerst nur auslesen.
+7878e4c7	das angeschlossene Funkgerät antwortet wie ein Retevis C2: verwende die Karte des C2
+0527ae7a	das angeschlossene Funkgerät meldet {0} Kanäle und {1} Abgleichblöcke: es ist kein {2} {3}
+18e5a94e	Tabelle {0}, Block {1}: {2} Bytes statt {3} (anderes Funkgerät als das der Karte)
+84240347	dieser Speicher stammt nicht aus einem Auslesen des Funkgeräts: lies zuerst das Funkgerät aus und kopiere dann die Kanäle in den ausgelesenen Speicher
+8d50fc58	das angeschlossene Funkgerät ist nicht vom selben Typ wie das, aus dem dieser Speicher stammt: es wurde nichts geschrieben
+1ba66e2c	das angeschlossene Funkgerät antwortet nicht wie ein Retevis C2: wähle die Karte des Retevis C62, C22 oder B64
+7f19de71	Bis zu sieben Ziffern. Leer = kein Passwort: dann bleibt die Abfrage beim Einschalten aus.
+9cf7b0a2	MateTalk B64
+fdac1e32	Mate Talk B64
+52cc30c6	Retevis C62
+ead61a6a	Retevis C22
+084dce50	Retevis MateTalk B64 (PMR446)

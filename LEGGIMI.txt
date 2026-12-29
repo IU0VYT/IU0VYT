@@ -1,11 +1,23 @@
 IU0VYT FLASH - CANALI, PONTI E FIRMWARE DELLE RADIO RICETRASMITTENTI
 ====================================================================
-Versione 4.97.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
+Versione 4.98.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
 Autore: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sito web: https://iu0vyt.github.io/IU0VYT/
 Codice sorgente e rilasci: https://github.com/IU0VYT/IU0VYT
 Licenza: GNU General Public License versione 3 o successiva (software libero, SENZA
 ALCUNA GARANZIA): vedi LICENSE.txt e AUTORI_E_LICENZE.txt.
+Novità della 4.98.0:
+- Retevis C62, C22 e MateTalk B64: tre schede nuove, della stessa serie
+  della Retevis C2, ricavate dai file di fabbrica dei programmi del
+  costruttore: canali con nome, potenza, larghezza, toni e scansione (C62 e
+  C22: 256 canali, 136-174 e 400-480 MHz; B64: 16 canali PMR446). Le
+  impostazioni restano quelle della radio; si scrive solo una memoria letta
+  dalla radio.
+- Password fra le impostazioni, come in CHIRP: Wouxun KG-1000G Plus:
+  password del cambio di modo (sei cifre). AnyTone AT-5888UV III: password
+  di accensione e il suo interruttore, che si spegne da solo quando la
+  password è vuota.
+- Galleria: 891 modelli di 64 marche (842 con canali, 757 con impostazioni).
 Novità della 4.97.0:
 - Radtel RT-S10 e RT-790: due schede nuove, ricavate dai programmi del
   costruttore: canali e nomi (RT-S10 256 canali, RT-790 128 canali) con

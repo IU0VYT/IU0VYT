@@ -3,6 +3,20 @@ IU0VYT FLASH - REGISTRO DELLE MODIFICHE
 Copyright (C) 2026 Daniele "IU0VYT" Bonifazi - GNU GPL v3 o successiva
 
 
+4.98.0 (29/12/2026)
+-------------------
+- Retevis C62, C22 e MateTalk B64: tre schede nuove, della stessa serie
+  della Retevis C2, ricavate dai file di fabbrica dei programmi del
+  costruttore: canali con nome, potenza, larghezza, toni e scansione (C62 e
+  C22: 256 canali, 136-174 e 400-480 MHz; B64: 16 canali PMR446). Le
+  impostazioni restano quelle della radio; si scrive solo una memoria letta
+  dalla radio.
+- Password fra le impostazioni, come in CHIRP: Wouxun KG-1000G Plus:
+  password del cambio di modo (sei cifre). AnyTone AT-5888UV III: password
+  di accensione e il suo interruttore, che si spegne da solo quando la
+  password è vuota.
+- Galleria: 891 modelli di 64 marche (842 con canali, 757 con impostazioni).
+
 4.97.0 (29/12/2026)
 -------------------
 - Radtel RT-S10 e RT-790: due schede nuove, ricavate dai programmi del

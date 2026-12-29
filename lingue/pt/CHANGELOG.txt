@@ -7,6 +7,20 @@ das versões anteriores (1.0 - 4.12) está no original italiano, CHANGELOG.txt, 
 principal do pacote; as principais novidades de cada versão estão também resumidas em
 LEIAME.txt.
 
+4.98.0 (29/12/2026)
+-------------------
+- Retevis C62, C22 e MateTalk B64: três fichas novas, da mesma série do
+  Retevis C2, obtidas a partir dos ficheiros de fábrica dos programas do
+  fabricante: canais com nome, potência, largura, tons e varrimento (C62 e
+  C22: 256 canais, 136-174 e 400-480 MHz; B64: 16 canais PMR446). As
+  definições continuam a ser as do rádio; só se escreve uma memória lida do
+  rádio.
+- Palavras-passe entre as definições, como no CHIRP: Wouxun KG-1000G Plus:
+  palavra-passe da mudança de modo (seis algarismos). AnyTone AT-5888UV III:
+  palavra-passe ao ligar e o seu interruptor, que se desliga sozinho quando
+  a palavra-passe está vazia.
+- Galeria: 891 modelos de 64 marcas (842 com canais, 757 com definições).
+
 4.97.0 (29/12/2026)
 -------------------
 - Radtel RT-S10 e RT-790: dois rádios novos, a partir dos programas do

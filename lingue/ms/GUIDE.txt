@@ -1,6 +1,6 @@
 IU0VYT FLASH - SALURAN, PENGULANG DAN PERISIAN TEGAR RADIO PEMANCAR-PENERIMA
 ===========================================================================
-Versi 4.97.0 - satu fail boleh laku sahaja, tanpa pemasangan, antara muka dalam 13 bahasa.
+Versi 4.98.0 - satu fail boleh laku sahaja, tanpa pemasangan, antara muka dalam 13 bahasa.
 Pengarang: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Laman web: https://iu0vyt.github.io/IU0VYT/
 Kod sumber dan keluaran: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,16 @@ SEBARANG JAMINAN): lihat LICENSE.txt dan AUTHORS_AND_LICENSES.txt.
 Ini ialah terjemahan bahasa Melayu bagi LEGGIMI.txt (teks asal bahasa Itali ialah teks
 rujukan). Berita versi terdahulu ada dalam CHANGELOG.txt bahasa Itali dalam folder
 utama (CHANGELOG.txt di sini mengandungi entri 4.14 yang diterjemahkan).
+Baharu dalam 4.98.0:
+- Retevis C62, C22 dan MateTalk B64: tiga kad baharu, daripada siri yang sama
+  dengan Retevis C2, diperoleh daripada fail kilang program pengeluar: saluran
+  dengan nama, kuasa, lebar jalur, nada dan imbasan (C62 dan C22: 256 saluran,
+  136-174 dan 400-480 MHz; B64: 16 saluran PMR446). Tetapan kekal seperti dalam
+  radio; hanya memori yang dibaca daripada radio boleh ditulis.
+- Kata laluan dalam tetapan, seperti dalam CHIRP: Wouxun KG-1000G Plus: kata
+  laluan pertukaran mod (enam digit). AnyTone AT-5888UV III: kata laluan semasa
+  dihidupkan dan suisnya, yang mati sendiri apabila kata laluan kosong.
+- Galeri: 891 model daripada 64 jenama (842 dengan saluran, 757 dengan tetapan).
 Baharu dalam 4.97.0:
 - Radtel RT-S10 dan RT-790: dua radio baharu, daripada program pengeluar:
   saluran dan nama (RT-S10 256 saluran, RT-790 128 saluran) dengan kuasa, lebar

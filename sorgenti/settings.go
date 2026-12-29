@@ -492,6 +492,18 @@ func readSetting(d *setDef, img []byte) (string, error) {
 				return "", errors.New("impostazione fuori dalla memoria")
 			}
 			b := int(img[off])
+			if e.Fmt == "nibble" {
+				// 4.98: un carattere per mezzo byte (Offs ripete il byte: prima la metà alta)
+				if b = b >> 4; i%2 == 1 {
+					b = int(img[off]) & 15
+				}
+				c, ok := rev[b]
+				if !ok {
+					return string(out), errors.New("valore non previsto nella memoria")
+				}
+				out = append(out, c)
+				continue
+			}
 			if e.Fmt == "skip" {
 				// 4.47 (password di programmazione dei programmi «Analog1»): un byte
 				// fuori dalla tabella dei caratteri vale «vuoto» e si salta, ovunque sia,
@@ -658,6 +670,27 @@ func writeSetting(d *setDef, img []byte, v string) error {
 					}
 				}
 				img[off], img[off+1] = byte(c), byte(c>>8)
+			}
+			return nil
+		}
+		if e.Fmt == "nibble" { // 4.98: un carattere per mezzo byte, sempre tutti
+			if len(r) != len(e.Offs) {
+				return errors.New("testo troppo corto per questa impostazione")
+			}
+			out := map[int]byte{}
+			for i, off := range e.Offs {
+				b, ok := e.Map[string(r[i])]
+				if off >= len(img) || !ok || b > 15 {
+					return fmt.Errorf("carattere non ammesso: %q", string(r[i]))
+				}
+				if i%2 == 0 {
+					out[off] = img[off]&0x0F | byte(b)<<4
+				} else {
+					out[off] = orByte(out, img, off)&0xF0 | byte(b)
+				}
+			}
+			for off, v := range out {
+				img[off] = v
 			}
 			return nil
 		}
@@ -898,4 +931,12 @@ func writeSetPos(e *setEnc, img []byte, v string) error {
 	binary.LittleEndian.PutUint32(p[4:], uint32(lo))
 	*on = 1
 	return nil
+}
+
+// orByte: il byte off già preparato in out, altrimenti quello della memoria
+func orByte(out map[int]byte, img []byte, off int) byte {
+	if v, ok := out[off]; ok {
+		return v
+	}
+	return img[off]
 }

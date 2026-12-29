@@ -2746,6 +2746,8 @@ ba61f15a	Radtel H300
 e59ca02c	RT97L Custom
 e5091d3e	RT97 UHF
 7f22d563	RT97 VHF
+9cf7b0a2	MateTalk B64
+fdac1e32	Mate Talk B64
 f4fe3894	30 canali GMRS senza nome. I canali con una frequenza GMRS fissa non si cancellano e non cambiano frequenza (come in CHIRP).
 bc7c87a1	Canali e impostazioni con il driver di CHIRP (classe {0}), verificato con i test automatici: lettura, scrittura e byte scambiati con la radio identici a CHIRP. I file .img si aprono anche con CHIRP.
 d0b9ada6	Canali con il driver di CHIRP (classe {0}), verificato con i test automatici: lettura, scrittura e byte scambiati con la radio identici a CHIRP. I file .img si aprono anche con CHIRP.
@@ -3283,6 +3285,18 @@ cc89c73f	Come in CHIRP: fuori dalle frequenze GMRS la trasmissione è spenta, su
 9c420ba2	LUITON
 df9fc81d	{0}{1} Come in CHIRP: sulle frequenze GMRS a 467 MHz la trasmissione è spenta, sui canali dei ponti solo simplex o +5 MHz.
 325f7bba	Come in CHIRP: i canali 1-30 sono quelli GMRS con le loro regole (1-7 bassa potenza, 8-14 solo ricezione, 23-30 ponti a +5 MHz); gli altri canali sono solo in ricezione.
+cf9808ff	Copia a 115200 baud con il cavo USB della radio. Si leggono e si scrivono i canali; le impostazioni restano quelle della radio. Un file si può scrivere solo dopo aver letto la radio: una scheda nuova non si scrive. Non provata su una radio vera: prima la sola lettura.
+52cc30c6	Retevis C62
+ead61a6a	Retevis C22
+084dce50	Retevis MateTalk B64 (PMR446)
+d5e3db01	Alta 0,5 W
+bc636746	posizione {0} fuori dalla memoria
+4f11dd34	memoria letta di {0} byte invece di {1}
+7878e4c7	la radio collegata risponde come una Retevis C2: usa la scheda della C2
+0527ae7a	la radio collegata dichiara {0} canali e {1} blocchi di taratura: non è una {2} {3}
+18e5a94e	tabella {0}, blocco {1}: {2} byte invece di {3} (radio diversa da quella della scheda)
+84240347	questa memoria non viene da una lettura della radio: leggi prima la radio, poi copia i canali nella memoria letta
+8d50fc58	la radio collegata non è dello stesso tipo di quella da cui viene questa memoria: niente è stato scritto
 8da54145	Zastone ZT-D9000
 61a07b54	{0}Veicolare: collega il cavo di programmazione e accendi la radio. Solo subtoni: il DCS e la potenza non si gestiscono (un DCS già nel canale resta com'è). Dopo la scrittura la radio si riavvia e per una decina di secondi non risponde. {1}
 f7582753	Baofeng DM-32UV
@@ -3741,7 +3755,6 @@ cb22fc2f	Quansheng UV-K5 V3 / UV-K1 (firmware IJV V5)
 81db67f1	Firmware IJV V6 (a moduli) per UV-K5 V3 e UV-K1. {0}Collegamento dati della V6 (DTR e RTS bassi): se la radio dice che manca il collegamento dati, aggiornala con FLASH V6 di RadioManager. Si leggono e si scrivono i 500 canali del banco scelto sulla radio, con nomi dei gruppi e impostazioni principali, a settori di 4 KiB rilevati e verificati uno per uno; tarature, licenza, moduli, voci e file dei moduli mai. Moduli e firmware restano a RadioManager di IJV.
 ae6fd0c4	frequenza {0} MHz fuori dalle gamme del firmware IJV
 c12189a6	frequenza di trasmissione {0} MHz fuori dalle gamme del firmware IJV
-bc636746	posizione {0} fuori dalla memoria
 e65453b1	risposta della radio non valida
 28db6715	risposta della radio incompleta
 dcd51e55	risposta della radio con CRC non valido
@@ -4076,7 +4089,7 @@ bb34cae5	canale {0}: sulle frequenze GMRS 467,5625-467,7125 MHz solo banda stret
 e12c8aa6	somma di controllo errata nella risposta della radio
 748ce5b8	risposta inattesa della radio (comando {0}, tabella {1}, blocco {2})
 b94f8f39	la radio non risponde più (comando {0}, tabella {1}, blocco {2})
-4f11dd34	memoria letta di {0} byte invece di {1}
+1ba66e2c	la radio collegata non risponde come una Retevis C2: scegli la scheda della Retevis C62, C22 o B64
 f3601f97	Rugged RH5R-V2
 36b28513	Portatile bibanda (versione Rugged della TYT TH-UVF8): 128 canali con nomi di 7 caratteri (maiuscole, cifre e trattino); senza spostamenti oltre 70 MHz (split). Driver di CHIRP.
 1d6fa695	la radio non ha confermato il primo comando ({0})
@@ -4281,7 +4294,6 @@ ddab78cc	Baofeng BF-T8 / BF-U9
 08ca0a39	Baofeng G11S (Retevis RB27)
 fb750f9b	Baofeng G11S = Retevis RB27 (equivalenza indicata da CHIRP): driver della RB27 di CHIRP; nei file .img compare come Retevis RB27.
 cdeca202	Retevis RB627B (PMR446)
-d5e3db01	Alta 0,5 W
 cb7750e8	PMR446: i 16 canali hanno le frequenze fisse PMR446 (come in CHIRP); si possono cambiare nome, toni e scansione.
 96b994e2	Radio FRS (USA): i 22 canali hanno le frequenze FRS fisse (come in CHIRP); i canali 8-14 sono a bassa potenza.
 f971994c	Retevis RT16 (FRS)
@@ -5819,6 +5831,7 @@ d968bfaf	Password di accensione
 9b67eddc	Quattro caratteri (cifre e lettere da A a F), oppure vuota (nessuna password).
 61d05e1d	Quattro cifre, oppure vuota (nessuna password).
 609a94e6	Fino a sei cifre. Vuota = nessuna password.
+7f19de71	Fino a sette cifre. Vuota = nessuna password: in quel caso la richiesta all'accensione resta spenta.
 a1ffae22	Radio e identificativo DMR
 0f04dab2	Funzionamento
 0664e2f4	Toni e segnalazioni

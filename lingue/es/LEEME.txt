@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANALES, REPETIDORES Y FIRMWARE DE LAS RADIOS TRANSCEPTORAS
 ==========================================================================
-Versión 4.97.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
+Versión 4.98.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sitio web: https://iu0vyt.github.io/IU0VYT/
 Código fuente y versiones: https://github.com/IU0VYT/IU0VYT
@@ -10,6 +10,18 @@ Esta es la traducción al español de LEGGIMI.txt (el original italiano es el te
 referencia). Las novedades de las versiones anteriores están en el CHANGELOG.txt
 italiano de la carpeta principal (CHANGELOG.txt aquí contiene la entrada 4.13
 traducida).
+Novedades de la 4.98.0:
+- Retevis C62, C22 y MateTalk B64: tres fichas nuevas, de la misma serie que
+  la Retevis C2, obtenidas de los archivos de fábrica de los programas del
+  fabricante: canales con nombre, potencia, ancho, tonos y escaneo (C62 y
+  C22: 256 canales, 136-174 y 400-480 MHz; B64: 16 canales PMR446). Los
+  ajustes siguen siendo los de la radio; solo se escribe una memoria leída
+  de la radio.
+- Contraseñas entre los ajustes, como en CHIRP: Wouxun KG-1000G Plus:
+  contraseña del cambio de modo (seis cifras). AnyTone AT-5888UV III:
+  contraseña de encendido y su interruptor, que se apaga solo cuando la
+  contraseña está vacía.
+- Galería: 891 modelos de 64 marcas (842 con canales, 757 con ajustes).
 Novedades de la 4.97.0:
 - Radtel RT-S10 y RT-790: dos radios nuevas, a partir de los programas del
   fabricante: canales y nombres (RT-S10 256 canales, RT-790 128 canales) con

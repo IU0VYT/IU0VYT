@@ -7536,3 +7536,16 @@ bb38d151	TYT-MD380
 eeb11d94	Radtel RT-S10
 bf896700	Radtel RT-790
 609a94e6	Up to six digits. Empty = no password.
+cf9808ff	Copy at 115200 baud with the radio's USB cable. Channels are read and written; the settings stay as they are in the radio. A file can be written only after reading the radio: a new, empty card cannot be written. Not tested on a real radio: read only at first.
+7878e4c7	the connected radio answers like a Retevis C2: use the C2 card
+0527ae7a	the connected radio reports {0} channels and {1} calibration blocks: it is not a {2} {3}
+18e5a94e	table {0}, block {1}: {2} bytes instead of {3} (the radio is different from the one of this card)
+84240347	this memory does not come from reading the radio: read the radio first, then copy the channels into the memory you read
+8d50fc58	the connected radio is not of the same type as the one this memory comes from: nothing was written
+1ba66e2c	the connected radio does not answer like a Retevis C2: choose the card of the Retevis C62, C22 or B64
+7f19de71	Up to seven digits. Empty = no password: in that case the power-on request stays off.
+9cf7b0a2	MateTalk B64
+fdac1e32	Mate Talk B64
+52cc30c6	Retevis C62
+ead61a6a	Retevis C22
+084dce50	Retevis MateTalk B64 (PMR446)

@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANAUX, RELAIS ET FIRMWARE DES RADIOS ÉMETTEURS-RÉCEPTEURS
 =========================================================================
-Version 4.97.0 - un seul fichier exécutable, aucune installation, interface en 13
+Version 4.98.0 - un seul fichier exécutable, aucune installation, interface en 13
 langues.
 Auteur : Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Site web : https://iu0vyt.github.io/IU0VYT/
@@ -10,6 +10,18 @@ AUCUNE GARANTIE) : voir LICENSE.txt et AUTEURS_ET_LICENCES.txt.
 Ceci est la traduction française de LEGGIMI.txt (l'original italien est le texte de
 référence). Les nouveautés des versions précédentes se trouvent dans le CHANGELOG.txt
 italien du dossier principal (CHANGELOG.txt ici contient l'entrée 4.13 traduite).
+Nouveautés de la 4.98.0 :
+- Retevis C62, C22 et MateTalk B64 : trois nouvelles fiches, de la même
+  série que la Retevis C2, obtenues à partir des fichiers d'usine des
+  programmes du constructeur : canaux avec nom, puissance, largeur,
+  tonalités et balayage (C62 et C22 : 256 canaux, 136-174 et 400-480 MHz ;
+  B64 : 16 canaux PMR446). Les réglages restent ceux de la radio ; on
+  n'écrit qu'une mémoire lue depuis la radio.
+- Mots de passe parmi les réglages, comme dans CHIRP : Wouxun KG-1000G Plus
+  : mot de passe du changement de mode (six chiffres). AnyTone AT-5888UV III
+  : mot de passe à l'allumage et son interrupteur, qui se désactive tout
+  seul quand le mot de passe est vide.
+- Galerie : 891 modèles de 64 marques (842 avec canaux, 757 avec réglages).
 Nouveautés de la 4.97.0 :
 - Radtel RT-S10 et RT-790 : deux nouvelles radios, à partir des programmes
   du constructeur : canaux et noms (RT-S10 256 canaux, RT-790 128 canaux)

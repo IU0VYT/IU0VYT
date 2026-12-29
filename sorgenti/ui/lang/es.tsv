@@ -7536,3 +7536,16 @@ bb38d151	TYT-MD380
 eeb11d94	Radtel RT-S10
 bf896700	Radtel RT-790
 609a94e6	Hasta seis cifras. Vacía = sin contraseña.
+cf9808ff	Copia a 115200 baudios con el cable USB de la radio. Se leen y se escriben los canales; los ajustes siguen siendo los de la radio. Un archivo solo se puede escribir después de leer la radio: una ficha nueva no se escribe. No probada en una radio real: primero solo la lectura.
+7878e4c7	la radio conectada responde como una Retevis C2: usa la ficha de la C2
+0527ae7a	la radio conectada declara {0} canales y {1} bloques de calibración: no es una {2} {3}
+18e5a94e	tabla {0}, bloque {1}: {2} bytes en lugar de {3} (radio distinta de la de la ficha)
+84240347	esta memoria no procede de una lectura de la radio: lee primero la radio y luego copia los canales en la memoria leída
+8d50fc58	la radio conectada no es del mismo tipo que aquella de la que procede esta memoria: no se ha escrito nada
+1ba66e2c	la radio conectada no responde como una Retevis C2: elige la ficha de la Retevis C62, C22 o B64
+7f19de71	Hasta siete cifras. Vacía = sin contraseña: en ese caso la petición al encender queda desactivada.
+9cf7b0a2	MateTalk B64
+fdac1e32	Mate Talk B64
+52cc30c6	Retevis C62
+ead61a6a	Retevis C22
+084dce50	Retevis MateTalk B64 (PMR446)

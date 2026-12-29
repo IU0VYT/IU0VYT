@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANAIS, REPETIDORES E FIRMWARE DOS RÁDIOS TRANSCETORES
 =====================================================================
-Versão 4.97.0 - um só ficheiro executável, sem instalação, interface em 13 línguas.
+Versão 4.98.0 - um só ficheiro executável, sem instalação, interface em 13 línguas.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sítio web: https://iu0vyt.github.io/IU0VYT/
 Código-fonte e versões: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,18 @@ QUALQUER GARANTIA): ver LICENSE.txt e AUTORES_E_LICENCAS.txt.
 Esta é a tradução portuguesa de LEGGIMI.txt (o original italiano é o texto de
 referência). As novidades das versões anteriores estão no CHANGELOG.txt italiano da
 pasta principal (CHANGELOG.txt aqui contém a entrada 4.13 traduzida).
+Novidades da 4.98.0:
+- Retevis C62, C22 e MateTalk B64: três fichas novas, da mesma série do
+  Retevis C2, obtidas a partir dos ficheiros de fábrica dos programas do
+  fabricante: canais com nome, potência, largura, tons e varrimento (C62 e
+  C22: 256 canais, 136-174 e 400-480 MHz; B64: 16 canais PMR446). As
+  definições continuam a ser as do rádio; só se escreve uma memória lida do
+  rádio.
+- Palavras-passe entre as definições, como no CHIRP: Wouxun KG-1000G Plus:
+  palavra-passe da mudança de modo (seis algarismos). AnyTone AT-5888UV III:
+  palavra-passe ao ligar e o seu interruptor, que se desliga sozinho quando
+  a palavra-passe está vazia.
+- Galeria: 891 modelos de 64 marcas (842 com canais, 757 com definições).
 Novidades da 4.97.0:
 - Radtel RT-S10 e RT-790: dois rádios novos, a partir dos programas do
   fabricante: canais e nomes (RT-S10 256 canais, RT-790 128 canais) com

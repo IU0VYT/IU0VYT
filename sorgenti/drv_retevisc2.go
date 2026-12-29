@@ -177,10 +177,14 @@ func c2ToneEnc(t genTone) uint32 {
 
 func c2HHOnly(tx int64) bool { return inI64(btGmrsF2, tx) }
 
-func (f c2Fam) Get(m *genModel, img []byte, i int) *Chan {
-	r := f.rec(i)
+func (f c2Fam) Get(m *genModel, img []byte, i int) *Chan { return c2Get(m, img, f.rec(i), true) }
+
+// c2Get (4.98): il canale di un record da 56 byte; gmrs = regole della C2 (GMRS). Le
+// radio della stessa serie che non sono GMRS (drv_c62.go) passano false: per loro
+// anche FF FF FF FF nella ricezione vale «posizione vuota».
+func c2Get(m *genModel, img []byte, r *bwEl, gmrs bool) *Chan {
 	rx := r.F("rxfreq").Int(img)
-	if rx == 0 {
+	if rx == 0 || !gmrs && rx == 0xFFFFFFFF {
 		return nil
 	}
 	c := &Chan{Rx: rx, Tx: rx}
@@ -199,14 +203,17 @@ func (f c2Fam) Get(m *genModel, img []byte, i int) *Chan {
 	c.RxTone = c2ToneDec(uint32(r.F("rxtone").Int(img)))
 	c.Name = string(bytes.TrimRight(bytes.TrimRight(r.F("name").Raw(img), "\x00"), " \t\n\r\x0b\x0c"))
 	c.Scan = r.F("scanadd").Bool(img)
-	if !c.TxOff && c2HHOnly(c.Tx) {
+	if gmrs && !c.TxOff && c2HHOnly(c.Tx) {
 		c.Narrow, c.Power = true, m.powerSem(1)
 	}
 	return c
 }
 
 func (f c2Fam) Set(m *genModel, img []byte, i int, c *Chan) error {
-	r := f.rec(i)
+	return c2Set(m, img, f.rec(i), c, true)
+}
+
+func c2Set(m *genModel, img []byte, r *bwEl, c *Chan, gmrs bool) error {
 	if c == nil {
 		r.Fill(img, 0)
 		r.F("bandwidth").SetInt(img, 25000)
@@ -231,14 +238,14 @@ func (f c2Fam) Set(m *genModel, img []byte, i int, c *Chan) error {
 			return fmt.Errorf("carattere non ammesso nel nome")
 		}
 	}
-	existed := f.Get(m, img, i) != nil
+	existed := c2Get(m, img, r, gmrs) != nil
 	r.F("rxfreq").SetInt(img, c.Rx)
 	if c.TxOff {
 		r.F("txfreq").SetInt(img, 0)
 	} else {
 		r.F("txfreq").SetInt(img, c.Tx)
 	}
-	hh := !c.TxOff && c2HHOnly(c.Tx)
+	hh := gmrs && !c.TxOff && c2HHOnly(c.Tx)
 	if hh || c.Narrow {
 		r.F("bandwidth").SetInt(img, 12500)
 	} else {
@@ -436,6 +443,13 @@ func (f c2Fam) Download(ctx context.Context, m *genModel, port string, prog Prog
 	}
 	if err := rd(c2CmdIdent, 0, 0); err != nil {
 		return nil, "", genFail("Identificazione", err)
+	}
+	// 4.98: le altre radio della serie (drv_c62.go) hanno lo stesso collegamento; nei
+	// file di fabbrica dei loro programmi la sigla è 1, 2 o 4 (la C2 ha 3)
+	if len(img) == c2IdentSize {
+		if w := c62Ident(img); w[0] == 1 || w[0] == 2 || w[0] == 4 {
+			return nil, "", rErr("la radio collegata non risponde come una Retevis C2: scegli la scheda della Retevis C62, C22 o B64")
+		}
 	}
 	if err := rd(c2CmdRead, c2TblSet, 0); err != nil {
 		return nil, "", err

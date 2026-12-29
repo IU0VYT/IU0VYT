@@ -6,6 +6,18 @@ Ini ialah terjemahan bahasa Melayu bagi entri terkini CHANGELOG.txt. Sejarah len
 versi terdahulu (1.0 - 4.13) ada dalam teks asal bahasa Itali, CHANGELOG.txt, dalam
 folder utama pakej; berita utama setiap versi juga diringkaskan dalam GUIDE.txt.
 
+4.98.0 (29/12/2026)
+-------------------
+- Retevis C62, C22 dan MateTalk B64: tiga kad baharu, daripada siri yang sama
+  dengan Retevis C2, diperoleh daripada fail kilang program pengeluar: saluran
+  dengan nama, kuasa, lebar jalur, nada dan imbasan (C62 dan C22: 256 saluran,
+  136-174 dan 400-480 MHz; B64: 16 saluran PMR446). Tetapan kekal seperti dalam
+  radio; hanya memori yang dibaca daripada radio boleh ditulis.
+- Kata laluan dalam tetapan, seperti dalam CHIRP: Wouxun KG-1000G Plus: kata
+  laluan pertukaran mod (enam digit). AnyTone AT-5888UV III: kata laluan semasa
+  dihidupkan dan suisnya, yang mati sendiri apabila kata laluan kosong.
+- Galeri: 891 model daripada 64 jenama (842 dengan saluran, 757 dengan tetapan).
+
 4.97.0 (29/12/2026)
 -------------------
 - Radtel RT-S10 dan RT-790: dua radio baharu, daripada program pengeluar:

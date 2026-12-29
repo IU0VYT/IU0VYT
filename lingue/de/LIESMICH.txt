@@ -1,6 +1,6 @@
 IU0VYT FLASH - KANÄLE, RELAIS UND FIRMWARE VON FUNKGERÄTEN
 ==========================================================
-Version 4.97.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
+Version 4.98.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
 Sprachen.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
@@ -11,6 +11,18 @@ Dies ist die deutsche Übersetzung von LEGGIMI.txt (das italienische Original is
 maßgebliche Text). Die Neuerungen früherer Versionen stehen im italienischen
 CHANGELOG.txt im Hauptordner (CHANGELOG.txt hier enthält den übersetzten Eintrag
 4.13).
+Neu in 4.98.0:
+- Retevis C62, C22 und MateTalk B64: drei neue Karten aus derselben Serie wie
+  das Retevis C2, ermittelt aus den Werksdateien der Herstellerprogramme:
+  Kanäle mit Name, Leistung, Bandbreite, Tönen und Suchlauf (C62 und C22: 256
+  Kanäle, 136-174 und 400-480 MHz; B64: 16 PMR446-Kanäle). Die Einstellungen
+  bleiben so, wie sie im Funkgerät sind; geschrieben wird nur ein aus dem
+  Funkgerät ausgelesener Speicher.
+- Passwörter bei den Einstellungen, wie in CHIRP: Wouxun KG-1000G Plus:
+  Passwort für den Moduswechsel (sechs Ziffern). AnyTone AT-5888UV III:
+  Einschaltpasswort und sein Schalter, der sich von selbst ausschaltet, wenn
+  das Passwort leer ist.
+- Galerie: 891 Modelle von 64 Marken (842 mit Kanälen, 757 mit Einstellungen).
 Neu in 4.97.0:
 - Radtel RT-S10 und RT-790: zwei neue Funkgeräte, aus den Herstellerprogrammen
   ermittelt: Kanäle und Namen (RT-S10 256 Kanäle, RT-790 128 Kanäle) mit

@@ -7536,3 +7536,16 @@ bb38d151	TYT-MD380
 eeb11d94	Radtel RT-S10
 bf896700	Radtel RT-790
 609a94e6	Até seis algarismos. Vazia = sem palavra-passe.
+cf9808ff	Cópia a 115200 baud com o cabo USB do rádio. Os canais são lidos e escritos; as definições continuam a ser as do rádio. Um ficheiro só pode ser escrito depois de ler o rádio: uma ficha nova não se escreve. Não testado num rádio real: primeiro apenas a leitura.
+7878e4c7	o rádio ligado responde como um Retevis C2: usa a ficha do C2
+0527ae7a	o rádio ligado declara {0} canais e {1} blocos de calibração: não é um {2} {3}
+18e5a94e	tabela {0}, bloco {1}: {2} bytes em vez de {3} (rádio diferente do da ficha)
+84240347	esta memória não vem de uma leitura do rádio: lê primeiro o rádio e depois copia os canais para a memória lida
+8d50fc58	o rádio ligado não é do mesmo tipo daquele de onde vem esta memória: nada foi escrito
+1ba66e2c	o rádio ligado não responde como um Retevis C2: escolhe a ficha do Retevis C62, C22 ou B64
+7f19de71	Até sete algarismos. Vazia = sem palavra-passe: nesse caso o pedido ao ligar fica desligado.
+9cf7b0a2	MateTalk B64
+fdac1e32	Mate Talk B64
+52cc30c6	Retevis C62
+ead61a6a	Retevis C22
+084dce50	Retevis MateTalk B64 (PMR446)
