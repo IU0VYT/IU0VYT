@@ -5,6 +5,12 @@ Copyright (C) 2026 Daniele "IU0VYT" Bonifazi - GNU GPL v3 또는 그 이후 버�
 이 파일은 CHANGELOG.txt의 최신 항목을 한국어로 번역한 것입니다. 이전 버전(1.0 - 4.12)의 전체 기록은 패키지 메인 폴더의 이탈리아어
 원문 CHANGELOG.txt에 있습니다. 각 버전의 주요 새 기능은 GUIDE.txt에도 요약되어 있습니다.
 
+4.97.0 (2026/12/29)
+-------------------
+- Radtel RT-S10 및 RT-790: 제조사 프로그램에서 알아낸 새 무전기 2종: 채널과 이름(RT-S10 256채널, RT-790 128채널), 출력, 대역폭, 톤, 스캔. 무전기의 설정과 VFO는 건드리지 않습니다.
+- 설정의 비밀번호, CHIRP와 같게: Yaesu VX-6, FT-2900R / FT-1900R, FT-70D: 전원 켤 때 비밀번호(FT-70D는 그 스위치도). BridgeCom BCM-220: 프로그래밍 비밀번호. AnyTone AT-778UV, Retevis RT95, CRT Micron UV, Midland DBR2500, Yedro YC-M04VUS: 전원 켤 때 비밀번호(스위치는 이미 있었습니다).
+- 갤러리: 64개 브랜드 888개 모델(채널 839, 설정 757).
+
 4.96.0 (2026/12/28)
 -------------------
 - TYT MD-380 및 MD-UV380, 일반 설정: TYT MD-380 / Retevis RT3 / RT8, MD-390, Zastone D900, DP880, Radtel RT-27D 카드에 설정이 생겼습니다: 이름, DMR ID, 켤 때 문구, 일반 설정 18개(톤, 배터리 절약, LED, 백라이트, 통화 및 스캔 시간). 같은 18개 항목이 MD-UV380, MD-UV390 / RT3S, MD-2017 / RT82, Baofeng DM-1701 / RT84에도 추가되었습니다. 위치는 qdmr와 대조했습니다.

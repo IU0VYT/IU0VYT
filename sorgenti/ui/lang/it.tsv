@@ -4254,6 +4254,9 @@ bf24536c	Retevis RT97S
 a5ae1852	Alta 15 W
 6c2ffc25	{0}Veicolare: collega il cavo di programmazione, poi accendi la radio. Le gamme di frequenza dipendono dal limite di banda impostato nella radio. Nelle versioni PMR446 e Freenet i primi canali hanno la frequenza fissa, la potenza bassa e la banda stretta, gli altri sono di sola ricezione (come in CHIRP). {1}
 83bc256a	il limite di banda della radio è diverso da quello del file: scrittura non eseguita
+54ae395b	Accendi la radio con il cavo collegato (115200 baud). Si leggono e si scrivono i canali e i loro nomi; impostazioni e VFO della radio non si toccano. Il blocco del canale occupato si conserva. Non provata su una radio vera: prima la sola lettura.
+eeb11d94	Radtel RT-S10
+bf896700	Radtel RT-790
 eb85e206	subtono {0} non disponibile su questa radio
 e02dc347	codice DCS D{0} non disponibile su questa radio
 ea46d8f7	0123456789- ABCDEFGHIJKLMNOPQRSTUVWXYZ/_+*
@@ -5812,6 +5815,10 @@ bf27970e	Modo per le basse temperature
 d270f18e	Password all'accensione
 3dfd0ab1	Chiede una password quando si accende la radio.
 d968bfaf	Password di accensione
+7dce1fe4	Fino a quattro caratteri (cifre e lettere da A a F). Vuota = nessuna password.
+9b67eddc	Quattro caratteri (cifre e lettere da A a F), oppure vuota (nessuna password).
+61d05e1d	Quattro cifre, oppure vuota (nessuna password).
+609a94e6	Fino a sei cifre. Vuota = nessuna password.
 a1ffae22	Radio e identificativo DMR
 0f04dab2	Funzionamento
 0664e2f4	Toni e segnalazioni

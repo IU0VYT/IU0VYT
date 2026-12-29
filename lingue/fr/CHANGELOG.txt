@@ -7,6 +7,19 @@ complet des versions précédentes (1.0 - 4.12) se trouve dans l'original italie
 CHANGELOG.txt, dans le dossier principal du paquet ; les principales nouveautés de
 chaque version sont aussi résumées dans LISEZMOI.txt.
 
+4.97.0 (29/12/2026)
+-------------------
+- Radtel RT-S10 et RT-790 : deux nouvelles radios, à partir des programmes
+  du constructeur : canaux et noms (RT-S10 256 canaux, RT-790 128 canaux)
+  avec puissance, largeur, tonalités et balayage. Les réglages et les VFO de
+  la radio ne sont pas touchés.
+- Mots de passe parmi les réglages, comme dans CHIRP : Yaesu VX-6, FT-2900R
+  / FT-1900R et FT-70D : mot de passe à l'allumage (sur le FT-70D aussi son
+  interrupteur). BridgeCom BCM-220 : mot de passe de programmation. AnyTone
+  AT-778UV, Retevis RT95, CRT Micron UV, Midland DBR2500, Yedro YC-M04VUS :
+  mot de passe à l'allumage (l'interrupteur existait déjà).
+- Galerie : 888 modèles de 64 marques (839 avec canaux, 757 avec réglages).
+
 4.96.0 (28/12/2026)
 -------------------
 - TYT MD-380 et MD-UV380, réglages généraux : les fiches TYT MD-380 /

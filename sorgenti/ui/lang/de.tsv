@@ -7529,3 +7529,10 @@ cbd1b3e1	Speicherbeschreibung von qdmr, editcp und dmrconfig (allgemeine Einstel
 bb38d151	TYT-MD380
 2b1b6bc2	TYT-MD380-B
 365c05ef	Einband-DMR-Funkgerät. USB im DFU-Modus: Benötigt wird der USB-Treiber des Herstellerprogramms (STTub30) oder mit Zadig installiertes WinUSB. Speicher wie im freien Programm dmrconfig, mit dessen Code verglichen. Geändert werden Frequenzen, Namen (16 Zeichen), Modus (analog / DMR), Leistung, Bandbreite, Töne und Nur-Empfang; bei DMR-Kanälen bleiben Color Code, Slot, Kontakt und Gruppenliste wie eingestellt (neue DMR-Kanäle: Color Code 1, Slot 1, ohne Kontakt). Kontakte, Gruppen, Nachrichten und Adressbuch werden nicht angetastet. Antwortet das Funkgerät mit einem anderen Namen, hält das Programm vor dem Lesen oder Schreiben an. Nicht an einem echten Gerät getestet: zuerst nur lesen.
+54ae395b	Funkgerät bei angeschlossenem Kabel einschalten (115200 Baud). Gelesen und geschrieben werden die Kanäle und ihre Namen; Einstellungen und VFOs des Funkgeräts bleiben unberührt. Die Belegtkanalsperre bleibt erhalten. Nicht an einem echten Funkgerät getestet: zuerst nur auslesen.
+7dce1fe4	Bis zu vier Zeichen (Ziffern und Buchstaben A bis F). Leer = kein Passwort.
+9b67eddc	Vier Zeichen (Ziffern und Buchstaben A bis F) oder leer (kein Passwort).
+61d05e1d	Vier Ziffern oder leer (kein Passwort).
+eeb11d94	Radtel RT-S10
+bf896700	Radtel RT-790
+609a94e6	Bis zu sechs Ziffern. Leer = kein Passwort.

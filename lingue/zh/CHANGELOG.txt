@@ -4,6 +4,15 @@ Copyright (C) 2026 Daniele "IU0VYT" Bonifazi - GNU GPL v3 或更高版本
 
 本文件是 CHANGELOG.txt 最新条目的中文译本。以前各版本（1.0 - 4.12）的完整历史见软件包主文件夹中的意大利文原文 CHANGELOG.txt；每个版本的主要新内容也在 GUIDE.txt 中有概述。
 
+4.97.0（2026/12/29）
+-------------------
+- Radtel RT-S10 和 RT-790：两款新电台，依据厂家程序得出：信道和名称（RT-S10 256 个信道，RT-790 128
+  个信道），含功率、带宽、亚音和扫描。不改动电台的设置和 VFO。
+- 设置中的密码，与 CHIRP 相同：Yaesu VX-6、FT-2900R / FT-1900R 和 FT-70D：开机密码（FT-70D
+  还有其开关）。BridgeCom BCM-220：写频密码。AnyTone AT-778UV、Retevis RT95、CRT Micron
+  UV、Midland DBR2500、Yedro YC-M04VUS：开机密码（开关原已具备）。
+- 图库：64 个品牌 888 个型号（839 个支持信道，757 个支持设置）。
+
 4.96.0（2026/12/28）
 -------------------
 - TYT MD-380 和 MD-UV380，常规设置：TYT MD-380 / Retevis RT3 / RT8, MD-390, Zastone

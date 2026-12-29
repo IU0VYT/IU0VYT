@@ -1,6 +1,6 @@
 IU0VYT FLASH - KANÄLE, RELAIS UND FIRMWARE VON FUNKGERÄTEN
 ==========================================================
-Version 4.96.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
+Version 4.97.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
 Sprachen.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
@@ -11,6 +11,17 @@ Dies ist die deutsche Übersetzung von LEGGIMI.txt (das italienische Original is
 maßgebliche Text). Die Neuerungen früherer Versionen stehen im italienischen
 CHANGELOG.txt im Hauptordner (CHANGELOG.txt hier enthält den übersetzten Eintrag
 4.13).
+Neu in 4.97.0:
+- Radtel RT-S10 und RT-790: zwei neue Funkgeräte, aus den Herstellerprogrammen
+  ermittelt: Kanäle und Namen (RT-S10 256 Kanäle, RT-790 128 Kanäle) mit
+  Leistung, Bandbreite, Tönen und Suchlauf. Einstellungen und VFOs des
+  Funkgeräts bleiben unberührt.
+- Passwörter bei den Einstellungen, wie in CHIRP: Yaesu VX-6, FT-2900R /
+  FT-1900R und FT-70D: Einschaltpasswort (beim FT-70D auch sein Schalter).
+  BridgeCom BCM-220: Programmierpasswort. AnyTone AT-778UV, Retevis RT95, CRT
+  Micron UV, Midland DBR2500, Yedro YC-M04VUS: Einschaltpasswort (der Schalter
+  war schon vorhanden).
+- Galerie: 888 Modelle von 64 Marken (839 mit Kanälen, 757 mit Einstellungen).
 Neu in 4.96.0:
 - TYT MD-380 und MD-UV380, allgemeine Einstellungen: die Karten TYT MD-380 /
   Retevis RT3 / RT8, MD-390, Zastone D900, DP880, Radtel RT-27D haben jetzt

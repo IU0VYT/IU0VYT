@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANAUX, RELAIS ET FIRMWARE DES RADIOS ÉMETTEURS-RÉCEPTEURS
 =========================================================================
-Version 4.96.0 - un seul fichier exécutable, aucune installation, interface en 13
+Version 4.97.0 - un seul fichier exécutable, aucune installation, interface en 13
 langues.
 Auteur : Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Site web : https://iu0vyt.github.io/IU0VYT/
@@ -10,6 +10,17 @@ AUCUNE GARANTIE) : voir LICENSE.txt et AUTEURS_ET_LICENCES.txt.
 Ceci est la traduction française de LEGGIMI.txt (l'original italien est le texte de
 référence). Les nouveautés des versions précédentes se trouvent dans le CHANGELOG.txt
 italien du dossier principal (CHANGELOG.txt ici contient l'entrée 4.13 traduite).
+Nouveautés de la 4.97.0 :
+- Radtel RT-S10 et RT-790 : deux nouvelles radios, à partir des programmes
+  du constructeur : canaux et noms (RT-S10 256 canaux, RT-790 128 canaux)
+  avec puissance, largeur, tonalités et balayage. Les réglages et les VFO de
+  la radio ne sont pas touchés.
+- Mots de passe parmi les réglages, comme dans CHIRP : Yaesu VX-6, FT-2900R
+  / FT-1900R et FT-70D : mot de passe à l'allumage (sur le FT-70D aussi son
+  interrupteur). BridgeCom BCM-220 : mot de passe de programmation. AnyTone
+  AT-778UV, Retevis RT95, CRT Micron UV, Midland DBR2500, Yedro YC-M04VUS :
+  mot de passe à l'allumage (l'interrupteur existait déjà).
+- Galerie : 888 modèles de 64 marques (839 avec canaux, 757 avec réglages).
 Nouveautés de la 4.96.0 :
 - TYT MD-380 et MD-UV380, réglages généraux : les fiches TYT MD-380 /
   Retevis RT3 / RT8, MD-390, Zastone D900, DP880, Radtel RT-27D ont

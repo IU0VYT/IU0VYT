@@ -7529,3 +7529,10 @@ cbd1b3e1	descrição da memória do qdmr, do editcp e do dmrconfig (definições
 bb38d151	TYT-MD380
 2b1b6bc2	TYT-MD380-B
 365c05ef	Rádio DMR de uma banda. USB em modo DFU: é preciso o controlador USB do programa do fabricante (STTub30) ou o WinUSB instalado com o Zadig. Memória como no programa livre dmrconfig, comparada com o seu código. Modificam-se frequências, nomes (16 caracteres), modo (analógico / DMR), potência, largura de banda, tons e só receção; nos canais DMR o color code, o slot, o contacto e a lista de grupos ficam como definidos (canais DMR novos: color code 1, slot 1, sem contacto). Contactos, grupos, mensagens e agenda não são alterados. Se o rádio responder com outro nome, o programa para antes de ler ou escrever. Não testado num rádio real: primeiro só a leitura.
+54ae395b	Ligue o rádio com o cabo conectado (115200 baud). São lidos e escritos os canais e os seus nomes; as definições e os VFO do rádio não são alterados. O bloqueio de canal ocupado mantém-se. Não testado num rádio real: primeiro apenas a leitura.
+7dce1fe4	Até quatro caracteres (algarismos e letras de A a F). Vazia = sem palavra-passe.
+9b67eddc	Quatro caracteres (algarismos e letras de A a F), ou vazia (sem palavra-passe).
+61d05e1d	Quatro algarismos, ou vazia (sem palavra-passe).
+eeb11d94	Radtel RT-S10
+bf896700	Radtel RT-790
+609a94e6	Até seis algarismos. Vazia = sem palavra-passe.

@@ -7529,3 +7529,10 @@ cbd1b3e1	memory description from qdmr, editcp and dmrconfig (general settings of
 bb38d151	TYT-MD380
 2b1b6bc2	TYT-MD380-B
 365c05ef	Single-band DMR radio. USB in DFU mode: you need the USB driver of the manufacturer's program (STTub30) or WinUSB installed with Zadig. Memory as in the free program dmrconfig, checked against its code. You can change frequencies, names (16 characters), mode (analog / DMR), power, bandwidth, tones and receive only; for DMR channels color code, slot, contact and group list stay as set (new DMR channels: color code 1, slot 1, no contact). Contacts, groups, messages and address book are not touched. If the radio answers with a different name, the program stops before reading or writing. Not tested on a real radio: read only first.
+54ae395b	Switch on the radio with the cable connected (115200 baud). Channels and their names are read and written; the radio's settings and VFOs are not touched. Busy channel lockout is preserved. Not tested on a real radio: read only at first.
+7dce1fe4	Up to four characters (digits and letters A to F). Empty = no password.
+9b67eddc	Four characters (digits and letters A to F), or empty (no password).
+61d05e1d	Four digits, or empty (no password).
+eeb11d94	Radtel RT-S10
+bf896700	Radtel RT-790
+609a94e6	Up to six digits. Empty = no password.

@@ -66,6 +66,7 @@ type setDef struct {
 	Width   int      `json:"width,omitempty"`
 	MaxLen  int      `json:"maxlen,omitempty"`
 	MinLen  int      `json:"minlen,omitempty"`
+	EmptyOK bool     `json:"emptyok,omitempty"` // 4.97: il testo vuoto è ammesso anche con MinLen (password «n cifre oppure niente»)
 	Charset string   `json:"charset,omitempty"`
 	Autopad bool     `json:"autopad,omitempty"`
 	RO      bool     `json:"ro,omitempty"`
@@ -627,7 +628,7 @@ func writeSetting(d *setDef, img []byte, v string) error {
 		if len(r) > len(e.Offs) || (d.MaxLen > 0 && len(r) > d.MaxLen) {
 			return fmt.Errorf("al massimo %d caratteri", len(e.Offs))
 		}
-		if len(r) < d.MinLen {
+		if len(r) < d.MinLen && !(d.EmptyOK && len(r) == 0) {
 			return fmt.Errorf("almeno %d caratteri", d.MinLen)
 		}
 		if e.Fmt == "skip" && d.Charset != "" {

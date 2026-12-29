@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANALES, REPETIDORES Y FIRMWARE DE LAS RADIOS TRANSCEPTORAS
 ==========================================================================
-Versión 4.96.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
+Versión 4.97.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sitio web: https://iu0vyt.github.io/IU0VYT/
 Código fuente y versiones: https://github.com/IU0VYT/IU0VYT
@@ -10,6 +10,17 @@ Esta es la traducción al español de LEGGIMI.txt (el original italiano es el te
 referencia). Las novedades de las versiones anteriores están en el CHANGELOG.txt
 italiano de la carpeta principal (CHANGELOG.txt aquí contiene la entrada 4.13
 traducida).
+Novedades de la 4.97.0:
+- Radtel RT-S10 y RT-790: dos radios nuevas, a partir de los programas del
+  fabricante: canales y nombres (RT-S10 256 canales, RT-790 128 canales) con
+  potencia, ancho, tonos y escaneo. Los ajustes y los VFO de la radio no se
+  tocan.
+- Contraseñas entre los ajustes, como en CHIRP: Yaesu VX-6, FT-2900R /
+  FT-1900R y FT-70D: contraseña de encendido (en la FT-70D también su
+  interruptor). BridgeCom BCM-220: contraseña de programación. AnyTone
+  AT-778UV, Retevis RT95, CRT Micron UV, Midland DBR2500, Yedro YC-M04VUS:
+  contraseña de encendido (el interruptor ya estaba).
+- Galería: 888 modelos de 64 marcas (839 con canales, 757 con ajustes).
 Novedades de la 4.96.0:
 - TYT MD-380 y MD-UV380, ajustes generales: las fichas TYT MD-380 / Retevis
   RT3 / RT8, MD-390, Zastone D900, DP880, Radtel RT-27D tienen ahora los

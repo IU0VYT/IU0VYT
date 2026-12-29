@@ -7529,3 +7529,10 @@ cbd1b3e1	description de la mémoire de qdmr, editcp et dmrconfig (réglages gén
 bb38d151	TYT-MD380
 2b1b6bc2	TYT-MD380-B
 365c05ef	Radio DMR monobande. USB en mode DFU : il faut le pilote USB du programme du constructeur (STTub30) ou WinUSB installé avec Zadig. Mémoire comme dans le logiciel libre dmrconfig, comparée à son code. On modifie fréquences, noms (16 caractères), mode (analogique / DMR), puissance, largeur de bande, tons et réception seule ; pour les canaux DMR, color code, slot, contact et liste des groupes restent ceux définis (nouveaux canaux DMR : color code 1, slot 1, sans contact). Contacts, groupes, messages et répertoire ne sont pas touchés. Si la radio répond avec un autre nom, le programme s'arrête avant de lire ou d'écrire. Non testée sur une vraie radio : d'abord la lecture seule.
+54ae395b	Allumez la radio avec le câble branché (115200 bauds). Les canaux et leurs noms sont lus et écrits ; les réglages et les VFO de la radio ne sont pas touchés. Le blocage sur canal occupé est conservé. Non testé sur une vraie radio : d'abord la lecture seule.
+7dce1fe4	Jusqu'à quatre caractères (chiffres et lettres de A à F). Vide = aucun mot de passe.
+9b67eddc	Quatre caractères (chiffres et lettres de A à F), ou vide (aucun mot de passe).
+61d05e1d	Quatre chiffres, ou vide (aucun mot de passe).
+eeb11d94	Radtel RT-S10
+bf896700	Radtel RT-790
+609a94e6	Jusqu'à six chiffres. Vide = aucun mot de passe.
