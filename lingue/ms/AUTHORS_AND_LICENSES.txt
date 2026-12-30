@@ -550,6 +550,12 @@ Sejak 4.45 juga keluarga AnyTone (AT-D868UV, AT-D878UV, AT-D878UV II, BTECH DMR-
 DMR-6X2 PRO): daripada dmrconfig anytone_ht.c, anytone_ht-map.h dan serial.c; daripada
 qdmr (perbandingan) anytone_interface.cc, anytone_codeplug.hh, d868uv_codeplug.cc dan
 dmr6x2uv_codeplug.hh. Fail IU0VYT Flash: drv_anytone.go dan genemu_anytone_other.go.
+Sejak 4.103 juga: Ailunce HD1 dan HD2 (drv_hd1.go, settings_hd1.go, genemu_hd1_other.go),
+daripada dua cadangan perubahan qdmr yang belum digabungkan (no. 1028, oleh Thomas
+Schlieter, dan no. 1063; GNU GPL v3); keluarga Kydera (Retevis RT73, Radioddity DB25-D,
+Retevis RB22: drv_kydera.go, genemu_kydera_other.go), daripada cabang «rt73» qdmr dan,
+sebagai sumber maklumat, daripada «cperadiotools» oleh David Pye M0DMP (GNU GPL v3);
+kenalan saluran DMR keluarga TYT (dmr_tyt.go), daripada uv380.c dan md380.c dmrconfig.
 Teks lesen dmrconfig:
 
   BSD 3-Clause License

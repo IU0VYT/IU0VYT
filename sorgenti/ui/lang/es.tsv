@@ -2814,7 +2814,6 @@ e65453b1	respuesta de la radio no válida
 fe4cfcf0	respuesta a la conexión no válida: ¿es una Quansheng TK11?
 b212ef93	Firmware de la radio: {0}
 7d04058b	la radio no confirmó la escritura
-7e0d9a2f	Radio DMR conectada por USB en modo DFU: hace falta el controlador USB del fabricante (paquete «DM-1701 CPS», carpeta «DM-1701 USB Driver», el mismo que usa su programa: se instala con el botón «Instalar el controlador USB…» de la ventana «Leer de la radio») o el controlador genérico WinUSB instalado con Zadig. Memoria y protocolo como en los programas libres dmrconfig y qdmr, comparados con el código de dmrconfig. Se modifican frecuencias, nombres (16 caracteres), modo (analógico / DMR), potencia, ancho de banda, tonos y solo recepción; en los canales DMR el color code, el slot, el contacto y la lista de grupos siguen como estaban (canales DMR nuevos: color code 1, slot 1, sin contacto). Los contactos, grupos, mensajes, agenda y ajustes de la radio no se tocan. La escritura borra y reescribe la memoria de los canales (aproximadamente 1 minuto).
 87b16176	canal {0} fuera de la memoria
 696a4209	solicitud USB rechazada por la radio (error {0})
 5fcd787f	respuesta USB demasiado larga
@@ -7528,7 +7527,6 @@ cbd1b3e1	descripción de la memoria de qdmr, editcp y dmrconfig (ajustes general
 609e70c7	TYT-MD9600
 bb38d151	TYT-MD380
 2b1b6bc2	TYT-MD380-B
-365c05ef	Radio DMR de una banda. USB en modo DFU: hace falta el controlador USB del programa del fabricante (STTub30) o WinUSB instalado con Zadig. Memoria como en el programa libre dmrconfig, comparada con su código. Se modifican frecuencias, nombres (16 caracteres), modo (analógico / DMR), potencia, ancho de banda, tonos y solo recepción; en los canales DMR el color code, el slot, el contacto y la lista de grupos siguen como estaban (canales DMR nuevos: color code 1, slot 1, sin contacto). Los contactos, grupos, mensajes y agenda no se tocan. Si la radio responde con otro nombre, el programa se detiene antes de leer o escribir. No probada en una radio real: primero solo lectura.
 7dce1fe4	Hasta cuatro caracteres (cifras y letras de la A a la F). Vacía = sin contraseña.
 9b67eddc	Cuatro caracteres (cifras y letras de la A a la F), o vacía (sin contraseña).
 61d05e1d	Cuatro cifras, o vacía (sin contraseña).
@@ -7729,3 +7727,105 @@ c3595aca	Lectura de los ajustes antes de la escritura…
 fa5c9416	Los canales se han escrito. Los ajustes no: la radio no ha respondido a los comandos de los ajustes.
 21540bc4	Escritura de los ajustes…
 15a99fb5	la radio ha rechazado estos ajustes: {0} (los canales y los demás ajustes se han escrito)
+45791c42	Código de color
+b6effc38	Código de color del canal DMR, de 0 a 15: debe ser el del repetidor
+f0c19391	Slot
+b44d2929	Slot del canal DMR: 1 o 2
+9a6a2c39	Contacto
+ee7cecb2	A quién llama el canal DMR: el número del grupo (p. ej. 222), «P» y el número para una llamada privada (p. ej. P2221234), «*» para la llamada a todos; vacío = sin contacto. Un contacto que falta en la radio se añade
+86379167	Zonas
+39ec1eaf	Zonas a las que pertenece el canal: los números separados por una coma (p. ej. 1,3); vacío = ninguna. Un canal puede estar en varias zonas
+2bcd89c6	Este dato solo vale en los canales digitales (cambia antes el modo)
+d2c638bb	Código de color no válido: escribe un número de 0 a 15
+2ddc4b1d	Slot no válido: 1 o 2
+973363a6	Contacto no válido: escribe el número del grupo (p. ej. 222), «P» y el número para una llamada privada (p. ej. P2221234) o «*» para la llamada a todos
+17f20649	Zonas no válidas: escribe los números de las zonas separados por una coma (p. ej. 1,3)
+73632729	Por código de color
+b4494720	Por slot
+e65ade60	Por contacto
+a127b03e	Predeterminada
+f4d1b518	Escucha
+f686a231	Anuncios de voz
+2bad5882	Nombre de la zona {0}
+942cf226	Nombre de la zona que muestra la radio, hasta 16 caracteres. Las zonas se forman con la columna «Zonas» de los canales.
+e0431ce4	Número DMR personal (ID de radio), asignado por RadioID.net al indicativo. Es el primero de la lista de ID de la radio, el que usan los canales nuevos.
+3ca815f0	Nombre asociado al primer ID DMR (normalmente el indicativo), hasta 16 caracteres.
+aee885bd	Umbral del silenciador en FM, de 0 (siempre abierto) a 9.
+5bca199b	descripción de la memoria de qdmr (fuente libre)
+fce9654b	Ninguna diferencia: la radio ya tiene estos canales
+9aba4a4e	sin sigla
+d5727277	tono no válido
+62851954	código DCS no válido
+57a99ce0	imagen de la memoria no válida
+d30bce3c	imagen de la memoria no válida: {0}
+cc389a74	respuesta inesperada de la radio
+e8680f34	respuesta incompleta ({0} bytes de {1})
+dd89d206	memoria incompleta ({0} bytes)
+34f8c02f	frecuencia no representable (paso de 10 Hz)
+a815fbed	identificación incompleta ({0} bytes en lugar de {1})
+6fe92722	la radio cerró la lectura de forma inesperada
+2b415186	contacto no válido: escribe el número del grupo (p. ej. 222), «P» y el número para una llamada privada (p. ej. P2221234) o «*» para la llamada a todos
+8f85f298	el contacto {0} no está en la lista de la radio y no hay sitio para añadirlo ({1} contactos)
+439aa1ad	canal {0}: código de color no válido: escribe un número de 0 a 15
+bb3250bb	canal {0}: slot no válido: 1 o 2
+57a96d8b	canal {0}: zonas no válidas: escribe los números de las zonas de 1 a {1} separados por una coma (p. ej. 1,3)
+2bb11f14	canal {0}: la zona {1} está llena ({2} canales)
+7f3e2c93	canal {0}: la frecuencia {1} MHz no se puede memorizar en esta radio (paso mínimo 10 Hz)
+cf1b8149	canal {0}: nombre de más de {1} caracteres
+fc9ac41c	canal {0}: el nombre solo admite letras sin acento, cifras y signos comunes
+7c9a286a	la frecuencia {0} MHz no se puede memorizar en esta radio (paso mínimo 10 Hz)
+b5d4a6e9	la radio no responde al inicio de la programación: está apagada, en el puerto equivocado o no es una HD2
+466f4f72	la radio no ha dicho qué firmware tiene ({0} bytes de 35)
+5b0cd735	la radio conectada se presenta como «{0}»: no es una {1}. No se ha leído ni escrito nada
+fb9d1df5	la radio no ha confirmado la trama {0}
+23b151e3	esta pestaña no se ha leído de una radio: no se ha escrito nada. Lee primero la radio y después modifica o pega los canales
+c917d99c	el archivo no viene de una {0}: no se ha escrito nada
+44bf9bff	la radio no ha aceptado el inicio de la escritura: no se ha escrito nada
+90f2d5cb	{0} de {1}: la escritura está incompleta. Vuelve a leer la radio y comprueba los canales; si hace falta, reescribe
+b60e2e3d	las zonas y los canales declarados ({0} y {1}, con {2} contactos) no caben en la memoria leída
+d068dcd1	la zona {0} empieza en la fila {1} en lugar de la {2}
+69144f48	los canales de las zonas son {0}, los declarados {1}
+dda6fbc2	el canal {0} tiene una frecuencia imposible ({1} Hz)
+7c496f94	el tono {0} no está entre los de esta radio
+9454661b	el código {0} no está entre los de esta radio
+4c3523fa	el canal {0} de la {1} no existe en la radio: por ahora solo se modifican los canales que la radio ya tiene
+116bc6a9	el canal {0} de la {1} no se puede borrar: en esta radio el programa todavía no rehace las zonas
+06bab4da	el canal {0} de la {1} es digital: los tonos solo valen para los canales analógicos
+a560e37b	el canal {0} de la {1} no puede pasar de analógico a digital ni al revés: el tipo sigue siendo el de la radio
+caa499a7	canal {0}: frecuencia fuera de las gamas de la {1}
+02b18c21	la radio conectada se presenta como «{0}»: no es una {1} {2}. No se ha leído ni escrito nada
+7290ee50	respuesta de la radio no reconocida: no es una {0} {1}
+933957ff	la radio declara {0} bloques de memoria: valor inesperado, lectura no iniciada
+b5743286	la lectura del bloque {0} de {1} ha fallado ({2} bytes de {3})
+c72d733b	la memoria leída no tiene la estructura que el programa conoce ({0}): por prudencia no se usa
+445c2541	la {0} es por ahora de solo lectura: no se ha escrito nada en la radio
+06b7ab67	esta pestaña no se ha leído de una radio: no se ha escrito nada. Lee primero la radio y modifica sus canales
+3c73456f	el archivo no tiene una estructura válida ({0}): no se ha escrito nada
+28c6e0cb	la radio conectada no es aquella de la que se leyó este archivo (datos del equipo distintos): no se ha escrito nada. Lee primero la radio
+a547e183	las zonas o los canales de la radio han cambiado desde la lectura de este archivo: no se ha escrito nada. Vuelve a leer la radio
+62d57f54	el canal {0} de la radio ya no es el del archivo: no se ha escrito nada. Vuelve a leer la radio
+549e795b	la radio no responde a la petición de escritura: no se ha escrito nada
+a621daf0	respuesta de la radio no reconocida: no se ha escrito nada
+18ac0299	la radio no ha confirmado el bloque {0} de {1}: la escritura está incompleta. Vuelve a leer la radio y comprueba los canales; si hace falta, reescribe
+7c28488a	el canal {0} de la {1} no se puede borrar: el programa todavía no conoce las opciones de esta radio
+8b0901b2	el canal {0} de la {1} está vacío en la radio: por ahora solo se modifican los canales que la radio ya tiene
+4a24548a	la radio conectada no es aquella de la que se leyó este archivo (identificación distinta): no se ha escrito nada. Lee primero la radio
+a6da8653	el canal {0} está vacío en el archivo y en la radio no: en esta radio los canales no se borran. No se ha escrito nada
+4a5dbbb6	el canal {0} está vacío en la radio: por ahora solo se modifican los canales que la radio ya tiene. No se ha escrito nada
+6bc1667e	Radio DMR bibanda; protocolo y mapa de la memoria tomados de una fuente libre (qdmr). Canales analógicos y DMR: nombre, frecuencias, potencia, ancho de banda, tonos, escaneo y zonas. En los canales DMR se ajustan también el código de color, el slot y el contacto: en la columna «Contacto» se escribe el número del grupo (p. ej. 222), «P» y el número para una llamada privada o «*» para la llamada a todos; un contacto que falta en la lista de la radio se añade. Un canal DMR nuevo sin estos datos nace con código de color 1, slot 1 y sin contacto. Las listas de recepción y los demás datos DMR siguen como estaban. En la columna «Zonas» se escriben los números de las zonas a las que pertenece el canal (hasta 64 canales por zona): un canal nuevo sin zonas no entra en ninguna zona, y una zona que no existía se crea con el nombre «Zone» y su número. Un canal borrado se quita de las zonas. Entre los ajustes: ID DMR y nombre de la radio, silenciador, anuncios de voz y nombres de las zonas. Solo se escribe una memoria leída de una radio. Después de cada lectura y de cada escritura la radio se reinicia. No probada en una radio real: primero solo lectura.
+7c056f75	Radio DMR de la familia Kydera; protocolo y mapa de la memoria tomados de fuentes libres. Se leen todos los canales, en el orden de las zonas de la radio. De un canal que la radio ya tiene se cambian nombre, frecuencias, potencia, ancho de banda, solo recepción y, en los canales analógicos, los tonos; zonas, contactos, listas y ajustes siguen siendo los de la radio. Un canal no se crea, no se borra y no cambia de tipo.
+afedf8c6	{0}Solo se escribe un archivo leído de la misma radio. No probada en una radio real: primero solo lectura.
+85580fc7	Radio DMR de la familia Kydera (mismo programa que la RT73). Por ahora SOLO LECTURA: los canales se leen y se pueden guardar o convertir, pero la escritura en la radio sigue desactivada hasta que una lectura real confirme que la memoria es la de la RT73.
+02843cd6	Radio PMR446 con 16 canales, sin nombres; protocolo obtenido del programa del fabricante. Se leen los canales y, en los que la radio ya tiene, se cambian frecuencias, tonos y escaneo; potencia, ancho de banda y ajustes siguen siendo los de la radio. Un canal vacío no se crea y un canal no se borra. Solo se escribe un archivo leído de la radio. No probada en una radio real: primero solo lectura.
+e9c3fdaf	Radio DMR conectada por USB en modo DFU: hace falta el controlador USB del fabricante (paquete «DM-1701 CPS», carpeta «DM-1701 USB Driver», el mismo que usa su programa: se instala con el botón «Instalar el controlador USB…» de la ventana «Leer de la radio») o el controlador genérico WinUSB instalado con Zadig. Memoria y protocolo como en los programas libres dmrconfig y qdmr, comparados con el código de dmrconfig. Se modifican frecuencias, nombres (16 caracteres), modo (analógico / DMR), potencia, ancho de banda, tonos y solo recepción; en los canales DMR también el código de color, el slot y el contacto, en las columnas de la pestaña (un contacto que falta en la lista de la radio se añade; la lista de grupos sigue como estaba; un canal DMR nuevo nace con código de color 1 y slot 1). Los demás contactos, grupos, mensajes, agenda y ajustes de la radio no se tocan. La escritura borra y reescribe la memoria de los canales (aproximadamente 1 minuto).
+58ba57ca	Radio DMR de una banda. USB en modo DFU: hace falta el controlador USB del programa del fabricante (STTub30) o WinUSB instalado con Zadig. Memoria como en el programa libre dmrconfig, comparada con su código. Se modifican frecuencias, nombres (16 caracteres), modo (analógico / DMR), potencia, ancho de banda, tonos y solo recepción; en los canales DMR también el código de color, el slot y el contacto, en las columnas de la pestaña (un contacto que falta en la lista de la radio se añade; la lista de grupos sigue como estaba; un canal DMR nuevo nace con código de color 1 y slot 1). Los demás contactos, grupos, mensajes y agenda no se tocan. Si la radio responde con otro nombre, el programa se detiene antes de leer o escribir. No probada en una radio real: primero solo lectura.
+40e55457	Kydera CDR-300UV
+7ed48079	Retevis RT73
+3e51a28d	Ailunce HD1
+41ac1d09	Ailunce HD1 GPS
+3b519dd4	Ailunce HD2
+938964b0	Ailunce HD2 GPS
+529a15cc	Retevis (Ailunce) HD1
+559a1a85	Retevis (Ailunce) HD2
+6801e331	Retevis RB22
+9c9e9d66	Retevis RA619 (PMR446)

@@ -38,8 +38,9 @@ package main
 // (3 alta, 2 media, 0 bassa); 32 nome.
 //
 // Qui si gestiscono i canali (frequenze, nome, modo, potenza, banda, toni, solo
-// ricezione); le impostazioni DMR dei canali esistenti, i contatti, i gruppi, i
-// messaggi, la rubrica e le impostazioni della radio restano come sono.
+// ricezione e, dalla 4.103, codice colore, slot e contatto dei canali DMR: vedi
+// dmr_tyt.go); la lista dei gruppi dei canali, i gruppi, i messaggi, la rubrica
+// e le impostazioni della radio restano come sono.
 
 import (
 	"bytes"
@@ -82,8 +83,9 @@ func init() {
 			"«DM-1701 USB Driver», lo stesso usato dal suo programma: si installa con il pulsante «Installa il driver USB…» della finestra " +
 			"«Leggi dalla radio») oppure il driver generico WinUSB installato con Zadig. Memoria e protocollo come nei programmi liberi dmrconfig e qdmr, " +
 			"confrontati con il codice di dmrconfig. Si modificano frequenze, nomi (16 caratteri), modo (analogico / DMR), potenza, banda, " +
-			"toni e solo ricezione; per i canali DMR color code, slot, contatto e lista dei gruppi restano quelli impostati (i canali DMR " +
-			"nuovi: color code 1, slot 1, senza contatto). Contatti, gruppi, messaggi, rubrica e impostazioni della radio non si toccano. " +
+			"toni e solo ricezione; per i canali DMR anche codice colore, slot e contatto, nelle colonne della scheda (un contatto che manca " +
+			"nell'elenco della radio viene aggiunto; la lista dei gruppi resta quella impostata; un canale DMR nuovo nasce con codice colore 1 e " +
+			"slot 1). Gli altri contatti, i gruppi, i messaggi, la rubrica e le impostazioni della radio non si toccano. " +
 			"La scrittura cancella e riscrive la memoria dei canali (circa 1 minuto)."})
 	// 4.45: le altre radio che dmrconfig gestisce con lo stesso codice (uv380.c),
 	// riconosciute dal nome con cui rispondono
@@ -166,9 +168,14 @@ func (f tytFam) Get(m *genModel, img []byte, i int) *Chan {
 	if !c.Dig {
 		c.RxTone = rdtyTone(binary.LittleEndian.Uint16(r[24:]))
 		c.TxTone = rdtyTone(binary.LittleEndian.Uint16(r[26:]))
+	} else {
+		tytContUV.get(img, r, c) // 4.103: codice colore, slot e contatto
 	}
 	return c
 }
+
+// dmrFields (4.103): la scheda ha le colonne «Codice colore», «Slot» e «Contatto»
+func (tytFam) dmrFields() {}
 
 // tytErase: canale cancellato come erase_channel di dmrconfig
 func tytErase(r []byte) {
@@ -217,6 +224,11 @@ func (f tytFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 	}
 	isNew := !tytValid(img, i)
 	wasDig := r[0]&3 == 2
+	// 4.103: i dati DMR si controllano prima di toccare la riga
+	dmr, err := tytContUV.check(img, r, i, !isNew && wasDig, c)
+	if err != nil {
+		return err
+	}
 	if isNew {
 		tytErase(r)
 	}
@@ -242,6 +254,7 @@ func (f tytFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 		if r[4]>>6 == 2 {
 			r[4] &^= 3 << 6 // ammissione «tono» non valida per un canale DMR
 		}
+		tytContUV.put(img, r, dmr)
 	} else {
 		r[0] = r[0]&^3 | 1
 		binary.LittleEndian.PutUint16(r[24:], rdtyToneEnc(rt))

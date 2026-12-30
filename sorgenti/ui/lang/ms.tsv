@@ -2963,7 +2963,6 @@ dd733ff8	Quansheng TK11
 803313fa	Hidupkan radio dengan kabel disambungkan. 999 saluran dengan nama 16 aksara (pemacu CHIRP Quansheng TK11). Saluran AM, SSB dan CW kekal dalam modnya. Radio tidak membenarkan pancaran dilumpuhkan pada saluran. Selepas penulisan radio dimulakan semula.
 9c299967	nama {0}: radio hanya menerima huruf tanpa aksen
 fe4cfcf0	jawapan tidak sah kepada sambungan: adakah ia Quansheng TK11?
-7e0d9a2f	Radio DMR disambungkan melalui USB dalam mod DFU: anda memerlukan pemacu USB pengeluar (pakej «DM-1701 CPS», folder «DM-1701 USB Driver», yang sama digunakan oleh programnya: ia dipasang dengan butang «Pasang pemacu USB…» dalam tetingkap «Baca dari radio») atau pemacu WinUSB generik yang dipasang dengan Zadig. Memori dan protokol seperti dalam program bebas dmrconfig dan qdmr, disemak dengan kod dmrconfig. Anda boleh mengubah frekuensi, nama (16 aksara), mod (analog / DMR), kuasa, lebar jalur, ton dan terima sahaja; bagi saluran DMR, kod warna, slot, kenalan dan senarai kumpulan kekal seperti yang ditetapkan (saluran DMR baharu: kod warna 1, slot 1, tiada kenalan). Kenalan, kumpulan, mesej, buku alamat dan tetapan radio tidak disentuh. Penulisan memadam dan menulis semula memori saluran (kira-kira 1 minit).
 87b16176	saluran {0} di luar memori
 696a4209	permintaan USB ditolak oleh radio (ralat {0})
 5fcd787f	jawapan USB terlalu panjang
@@ -7528,7 +7527,6 @@ cbd1b3e1	huraian memori daripada qdmr, editcp dan dmrconfig (tetapan umum keluar
 609e70c7	TYT-MD9600
 bb38d151	TYT-MD380
 2b1b6bc2	TYT-MD380-B
-365c05ef	Radio DMR satu jalur. USB dalam mod DFU: pemacu USB program pengeluar (STTub30) atau WinUSB yang dipasang dengan Zadig diperlukan. Memori seperti dalam perisian bebas dmrconfig, dibandingkan dengan kodnya. Anda boleh mengubah frekuensi, nama (16 aksara), mod (analog / DMR), kuasa, lebar jalur, ton dan terima sahaja; bagi saluran DMR, kod warna, slot, kenalan dan senarai kumpulan kekal seperti yang ditetapkan (saluran DMR baharu: kod warna 1, slot 1, tiada kenalan). Kenalan, kumpulan, mesej dan buku alamat tidak disentuh. Jika radio menjawab dengan nama lain, program berhenti sebelum membaca atau menulis. Belum diuji pada radio sebenar: baca sahaja dahulu.
 7dce1fe4	Sehingga empat aksara (digit dan huruf A hingga F). Kosong = tiada kata laluan.
 9b67eddc	Empat aksara (digit dan huruf A hingga F), atau kosong (tiada kata laluan).
 61d05e1d	Empat digit, atau kosong (tiada kata laluan).
@@ -7729,3 +7727,105 @@ c3595aca	Membaca tetapan sebelum menulis…
 fa5c9416	Saluran telah ditulis. Tetapan tidak: radio tidak menjawab arahan tetapan.
 21540bc4	Menulis tetapan…
 15a99fb5	radio menolak tetapan ini: {0} (saluran dan tetapan lain telah ditulis)
+45791c42	Kod warna
+b6effc38	Kod warna saluran DMR, dari 0 hingga 15: mesti sama dengan kod pengulang
+f0c19391	Slot
+b44d2929	Slot saluran DMR: 1 atau 2
+9a6a2c39	Kenalan
+ee7cecb2	Siapa yang dipanggil oleh saluran DMR: nombor kumpulan (cth. 222), «P» dan nombor untuk panggilan peribadi (cth. P2221234), «*» untuk panggilan semua; kosong = tiada kenalan. Kenalan yang tiada dalam radio akan ditambah
+86379167	Zon
+39ec1eaf	Zon yang disertai saluran: nombor dipisahkan dengan koma (cth. 1,3); kosong = tiada. Satu saluran boleh berada dalam beberapa zon
+2bcd89c6	Nilai ini hanya untuk saluran digital (tukar mod dahulu)
+d2c638bb	Kod warna tidak sah: taip nombor dari 0 hingga 15
+2ddc4b1d	Slot tidak sah: 1 atau 2
+973363a6	Kenalan tidak sah: taip nombor kumpulan (cth. 222), «P» dan nombor untuk panggilan peribadi (cth. P2221234) atau «*» untuk panggilan semua
+17f20649	Zon tidak sah: taip nombor zon dipisahkan dengan koma (cth. 1,3)
+73632729	Mengikut kod warna
+b4494720	Mengikut slot
+e65ade60	Mengikut kenalan
+a127b03e	Lalai
+f4d1b518	Dengar
+f686a231	Pengumuman suara
+2bad5882	Nama zon {0}
+942cf226	Nama zon yang dipaparkan oleh radio, sehingga 16 aksara. Zon dibentuk daripada lajur «Zon» pada saluran.
+e0431ce4	Nombor DMR peribadi (ID radio), diberikan oleh RadioID.net kepada tanda panggilan. Ia yang pertama dalam senarai ID radio, yang digunakan oleh saluran baharu.
+3ca815f0	Nama yang dipadankan dengan ID DMR pertama (biasanya tanda panggilan), sehingga 16 aksara.
+aee885bd	Ambang squelch FM, dari 0 (sentiasa terbuka) hingga 9.
+5bca199b	huraian memori qdmr (sumber bebas)
+fce9654b	Tiada perbezaan: radio sudah mempunyai saluran ini
+9aba4a4e	tanpa kod model
+d5727277	ton tidak sah
+62851954	kod DCS tidak sah
+57a99ce0	imej memori tidak sah
+d30bce3c	imej memori tidak sah: {0}
+cc389a74	jawapan radio tidak dijangka
+e8680f34	jawapan tidak lengkap ({0} bait daripada {1})
+dd89d206	memori tidak lengkap ({0} bait)
+34f8c02f	frekuensi tidak dapat diwakili (langkah 10 Hz)
+a815fbed	pengenalan tidak lengkap ({0} bait, sepatutnya {1})
+6fe92722	radio menamatkan bacaan secara tidak dijangka
+2b415186	kenalan tidak sah: taip nombor kumpulan (cth. 222), «P» dan nombor untuk panggilan peribadi (cth. P2221234) atau «*» untuk panggilan semua
+8f85f298	kenalan {0} tiada dalam senarai radio dan tiada ruang untuk menambahnya ({1} kenalan)
+439aa1ad	saluran {0}: kod warna tidak sah: taip nombor dari 0 hingga 15
+bb3250bb	saluran {0}: slot tidak sah: 1 atau 2
+57a96d8b	saluran {0}: zon tidak sah: taip nombor zon dari 1 hingga {1} dipisahkan dengan koma (cth. 1,3)
+2bb11f14	saluran {0}: zon {1} penuh ({2} saluran)
+7f3e2c93	saluran {0}: frekuensi {1} MHz tidak boleh disimpan dalam radio ini (langkah minimum 10 Hz)
+cf1b8149	saluran {0}: nama lebih panjang daripada {1} aksara
+fc9ac41c	saluran {0}: nama hanya menerima huruf tanpa aksen, digit dan tanda biasa
+7c9a286a	frekuensi {0} MHz tidak boleh disimpan dalam radio ini (langkah minimum 10 Hz)
+b5d4a6e9	radio tidak menjawab permulaan pengaturcaraan: ia dimatikan, pada port yang salah atau bukan HD2
+466f4f72	radio tidak memberitahu firmware yang ada padanya ({0} bait daripada 35)
+5b0cd735	radio yang disambungkan memperkenalkan diri sebagai «{0}»: ia bukan {1}. Tiada apa-apa dibaca atau ditulis
+fb9d1df5	radio tidak mengesahkan bingkai {0}
+23b151e3	tab ini tidak dibaca daripada radio: tiada apa-apa ditulis. Baca radio dahulu, kemudian ubah atau tampal saluran
+c917d99c	fail ini bukan daripada {0}: tiada apa-apa ditulis
+44bf9bff	radio tidak menerima permulaan penulisan: tiada apa-apa ditulis
+90f2d5cb	{0} daripada {1}: penulisan tidak lengkap. Baca radio semula dan semak saluran; tulis semula jika perlu
+b60e2e3d	zon dan saluran yang diisytiharkan ({0} dan {1}, dengan {2} kenalan) tidak muat dalam memori yang dibaca
+d068dcd1	zon {0} bermula pada baris {1} dan bukannya {2}
+69144f48	saluran dalam zon ialah {0}, yang diisytiharkan {1}
+dda6fbc2	saluran {0} mempunyai frekuensi yang mustahil ({1} Hz)
+7c496f94	ton {0} tiada antara ton radio ini
+9454661b	kod {0} tiada antara kod radio ini
+4c3523fa	saluran {0} bagi {1} tiada dalam radio: buat masa ini hanya saluran yang sudah ada dalam radio boleh diubah
+116bc6a9	saluran {0} bagi {1} tidak boleh dipadam: pada radio ini program belum membina semula zon
+06bab4da	saluran {0} bagi {1} ialah digital: ton hanya untuk saluran analog
+a560e37b	saluran {0} bagi {1} tidak boleh bertukar daripada analog kepada digital atau sebaliknya: jenisnya kekal seperti dalam radio
+caa499a7	saluran {0}: frekuensi di luar julat {1}
+02b18c21	radio yang disambungkan memperkenalkan diri sebagai «{0}»: ia bukan {1} {2}. Tiada apa-apa dibaca atau ditulis
+7290ee50	jawapan radio tidak dikenali: ia bukan {0} {1}
+933957ff	radio mengisytiharkan {0} blok memori: nilai tidak dijangka, bacaan tidak dimulakan
+b5743286	bacaan blok {0} daripada {1} gagal ({2} bait daripada {3})
+c72d733b	memori yang dibaca tidak mempunyai struktur yang dikenali program ({0}): demi keselamatan ia tidak digunakan
+445c2541	{0} buat masa ini baca sahaja: tiada apa-apa ditulis ke dalam radio
+06b7ab67	tab ini tidak dibaca daripada radio: tiada apa-apa ditulis. Baca radio dahulu dan ubah salurannya
+3c73456f	fail tidak mempunyai struktur yang sah ({0}): tiada apa-apa ditulis
+28c6e0cb	radio yang disambungkan bukan radio asal fail ini dibaca (data peranti berbeza): tiada apa-apa ditulis. Baca radio dahulu
+a547e183	zon atau saluran radio telah berubah selepas fail ini dibaca: tiada apa-apa ditulis. Baca radio semula
+62d57f54	saluran {0} dalam radio tidak lagi sama dengan yang dalam fail: tiada apa-apa ditulis. Baca radio semula
+549e795b	radio tidak menjawab permintaan penulisan: tiada apa-apa ditulis
+a621daf0	jawapan radio tidak dikenali: tiada apa-apa ditulis
+18ac0299	radio tidak mengesahkan blok {0} daripada {1}: penulisan tidak lengkap. Baca radio semula dan semak saluran; tulis semula jika perlu
+7c28488a	saluran {0} bagi {1} tidak boleh dipadam: program belum mengetahui pilihan radio ini
+8b0901b2	saluran {0} bagi {1} kosong dalam radio: buat masa ini hanya saluran yang sudah ada dalam radio boleh diubah
+4a24548a	radio yang disambungkan bukan radio asal fail ini dibaca (pengenalan berbeza): tiada apa-apa ditulis. Baca radio dahulu
+a6da8653	saluran {0} kosong dalam fail tetapi tidak dalam radio: pada radio ini saluran tidak boleh dipadam. Tiada apa-apa ditulis
+4a5dbbb6	saluran {0} kosong dalam radio: buat masa ini hanya saluran yang sudah ada dalam radio boleh diubah. Tiada apa-apa ditulis
+6bc1667e	Radio DMR dwijalur; protokol dan peta memori daripada sumber bebas (qdmr). Saluran analog dan DMR: nama, frekuensi, kuasa, lebar jalur, ton, imbasan dan zon. Bagi saluran DMR, kod warna, slot dan kenalan juga boleh ditetapkan: dalam lajur «Kenalan» taip nombor kumpulan (cth. 222), «P» dan nombor untuk panggilan peribadi atau «*» untuk panggilan semua; kenalan yang tiada dalam senarai radio akan ditambah. Saluran DMR baharu tanpa data ini bermula dengan kod warna 1, slot 1 dan tiada kenalan. Senarai terima dan data DMR yang lain kekal seperti sedia ada. Dalam lajur «Zon» taip nombor zon yang disertai saluran (sehingga 64 saluran bagi setiap zon): saluran baharu tanpa zon tidak masuk ke mana-mana zon, dan zon yang belum wujud dicipta dengan nama «Zone» dan nombornya. Saluran yang dipadam dikeluarkan daripada zon. Antara tetapan: ID DMR dan nama radio, squelch, pengumuman suara dan nama zon. Hanya memori yang dibaca daripada radio boleh ditulis. Selepas setiap bacaan dan setiap penulisan, radio dimulakan semula. Belum diuji pada radio sebenar: baca sahaja dahulu.
+7c056f75	Radio DMR keluarga Kydera; protokol dan peta memori daripada sumber bebas. Semua saluran dibaca, mengikut susunan zon radio. Bagi saluran yang sudah ada dalam radio, nama, frekuensi, kuasa, lebar jalur, terima sahaja dan, pada saluran analog, ton boleh diubah; zon, kenalan, senarai dan tetapan kekal seperti dalam radio. Saluran tidak boleh dicipta, dipadam atau ditukar jenisnya.
+afedf8c6	{0}Hanya fail yang dibaca daripada radio yang sama boleh ditulis. Belum diuji pada radio sebenar: baca sahaja dahulu.
+85580fc7	Radio DMR keluarga Kydera (program yang sama dengan RT73). Buat masa ini BACA SAHAJA: saluran boleh dibaca dan disimpan atau ditukar, tetapi penulisan ke radio kekal dimatikan sehingga bacaan daripada radio sebenar mengesahkan bahawa memorinya sama dengan RT73.
+02843cd6	Radio PMR446 dengan 16 saluran, tanpa nama; protokol diperoleh daripada program pengeluar. Saluran dibaca, dan bagi saluran yang sudah ada dalam radio, frekuensi, ton dan imbasan boleh diubah; kuasa, lebar jalur dan tetapan kekal seperti dalam radio. Saluran kosong tidak boleh dicipta dan saluran tidak boleh dipadam. Hanya fail yang dibaca daripada radio boleh ditulis. Belum diuji pada radio sebenar: baca sahaja dahulu.
+e9c3fdaf	Radio DMR disambungkan melalui USB dalam mod DFU: anda memerlukan pemacu USB pengeluar (pakej «DM-1701 CPS», folder «DM-1701 USB Driver», yang sama digunakan oleh programnya: ia dipasang dengan butang «Pasang pemacu USB…» dalam tetingkap «Baca dari radio») atau pemacu WinUSB generik yang dipasang dengan Zadig. Memori dan protokol seperti dalam program bebas dmrconfig dan qdmr, disemak dengan kod dmrconfig. Anda boleh mengubah frekuensi, nama (16 aksara), mod (analog / DMR), kuasa, lebar jalur, ton dan terima sahaja; bagi saluran DMR juga kod warna, slot dan kenalan, dalam lajur tab (kenalan yang tiada dalam senarai radio akan ditambah; senarai kumpulan kekal seperti yang ditetapkan; saluran DMR baharu bermula dengan kod warna 1 dan slot 1). Kenalan lain, kumpulan, mesej, buku alamat dan tetapan radio tidak disentuh. Penulisan memadam dan menulis semula memori saluran (kira-kira 1 minit).
+58ba57ca	Radio DMR satu jalur. USB dalam mod DFU: pemacu USB program pengeluar (STTub30) atau WinUSB yang dipasang dengan Zadig diperlukan. Memori seperti dalam perisian bebas dmrconfig, dibandingkan dengan kodnya. Anda boleh mengubah frekuensi, nama (16 aksara), mod (analog / DMR), kuasa, lebar jalur, ton dan terima sahaja; bagi saluran DMR juga kod warna, slot dan kenalan, dalam lajur tab (kenalan yang tiada dalam senarai radio akan ditambah; senarai kumpulan kekal seperti yang ditetapkan; saluran DMR baharu bermula dengan kod warna 1 dan slot 1). Kenalan lain, kumpulan, mesej dan buku alamat tidak disentuh. Jika radio menjawab dengan nama lain, program berhenti sebelum membaca atau menulis. Belum diuji pada radio sebenar: baca sahaja dahulu.
+40e55457	Kydera CDR-300UV
+7ed48079	Retevis RT73
+3e51a28d	Ailunce HD1
+41ac1d09	Ailunce HD1 GPS
+3b519dd4	Ailunce HD2
+938964b0	Ailunce HD2 GPS
+529a15cc	Retevis (Ailunce) HD1
+559a1a85	Retevis (Ailunce) HD2
+6801e331	Retevis RB22
+9c9e9d66	Retevis RA619 (PMR446)

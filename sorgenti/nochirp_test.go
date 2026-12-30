@@ -149,6 +149,15 @@ func noChirpBase(t *testing.T, m *genModel) []byte {
 	if _, ok := m.Fam.(rt83Fam); ok { // 4.88: memoria come quella dei file di fabbrica (modello, gamma, zone)
 		return rt83SynthImage()
 	}
+	if _, ok := m.Fam.(ra619Fam); ok { // 4.103: RA619, i canali non si creano: memoria di una radio di fabbrica (inventata)
+		return newRa619Emu(nil).image()
+	}
+	if _, ok := m.Fam.(kdrFam); ok { // 4.103: famiglia Kydera, i canali non si creano: memoria di prova inventata
+		return m.Fam.(kdrFam).emu(m, nil).image()
+	}
+	if _, ok := m.Fam.(hd1Fam); ok { // 4.103: Ailunce HD1, si scrive solo una memoria letta da una radio: memoria di prova inventata
+		return m.Fam.(hd1Fam).emu(m, nil).image()
+	}
 	if _, ok := m.Fam.(rt97Fam); ok { // 4.95: ripetitore RT97, memoria vuota senza la gamma dichiarata
 		mem = bytes.Repeat([]byte{0xFF}, rt97sSize)
 	}
@@ -203,6 +212,13 @@ func TestNoChirpModels(t *testing.T) {
 			}
 			if !bytes.Equal(got, emu.image()) {
 				t.Fatal("lettura diversa dalla memoria della radio")
+			}
+			if ro, ok := m.Fam.(interface{ readOnly(*genModel) bool }); ok && ro.readOnly(m) {
+				// 4.103: scheda in sola lettura: la scrittura deve fermarsi senza toccare la radio
+				if _, err := m.Fam.Upload(context.Background(), m, "COM7", got, noProg); err == nil || !bytes.Equal(emu.image(), got) {
+					t.Fatalf("scheda in sola lettura: errore %v", err)
+				}
+				return
 			}
 			chs := genChans(m, got)
 			for _, e := range chirpEdits(m, got) {

@@ -225,6 +225,12 @@ func genWrite(m *genModel, base []byte, chs []*Chan, rep *Report) ([]byte, error
 				}
 			}
 		}
+		// 4.103: i dati DMR contano solo sui canali digitali delle radio che li gestiscono
+		if want != nil && want.hasDmr() && (!modelDmr(m) || !want.Dig) {
+			w := *want
+			w.CC, w.Slot, w.Contact = "", 0, ""
+			want = &w
+		}
 		cur := genGet(m, out, i)
 		if chanEqual(cur, want) {
 			continue
@@ -706,7 +712,21 @@ type genDef struct {
 	// ChanBanks (4.72): la radio ha i banchi e un canale può stare in più di uno
 	// (colonna «Banchi»): quanti banchi
 	ChanBanks int `json:"chanBanks,omitempty"`
+	// BanksZones (4.103): quei «banchi» sono le zone della radio (Ailunce HD1 e
+	// HD2): la colonna si chiama «Zone»
+	BanksZones bool `json:"banksZones,omitempty"`
+	// DmrCols (4.103): la scheda ha le colonne «Codice colore», «Slot» e
+	// «Contatto» dei canali DMR
+	DmrCols bool `json:"dmrCols,omitempty"`
 }
+
+// modelDmr (4.103): la famiglia gestisce codice colore, slot e contatto dei canali DMR
+func modelDmr(m *genModel) bool {
+	_, ok := m.Fam.(interface{ dmrFields() })
+	return ok
+}
+
+func (c *Chan) hasDmr() bool { return c.CC != "" || c.Slot != 0 || c.Contact != "" }
 
 // genDivides (4.3): radio con le zone che hanno la scelta «tutti i canali in un
 // unico elenco» tra le impostazioni (chiave, valore per le zone, valore per
@@ -756,6 +776,8 @@ func (m *genModel) def() genDef {
 	}
 	d.ChanLoc = modelChanLoc(m)
 	d.ChanBanks = modelChanBanks(m)
+	_, d.BanksZones = m.Fam.(interface{ banksAreZones() })
+	d.DmrCols = modelDmr(m)
 	if dv, ok := genDivides[m.ID]; ok && d.Settings {
 		d.Divide, d.DivideZon, d.DivideAll = dv[0], dv[1], dv[2]
 	}

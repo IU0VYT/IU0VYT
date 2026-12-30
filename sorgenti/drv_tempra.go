@@ -49,6 +49,7 @@ import (
 	"bytes"
 	"context"
 	"fmt"
+	"sort"
 	"strconv"
 	"strings"
 	"sync"
@@ -916,9 +917,32 @@ func tpBankNames(img []byte) []string {
 
 // banksSorted: testo dei banchi in forma canonica («3, 1» → «1,3»); "" se non valido
 func banksSorted(s string, max int) string {
-	_, t, ok := banksParse(s, max)
+	l, ok := banksList(s, max)
 	if !ok {
 		return ""
 	}
-	return t
+	t := make([]string, len(l))
+	for k, n := range l {
+		t[k] = strconv.Itoa(n)
+	}
+	return strings.Join(t, ",")
+}
+
+// banksList (4.103): come banksParse, ma senza il limite dei 32 banchi (le zone
+// delle Ailunce HD1 e HD2 sono 250 e 256): numeri in ordine, ognuno una volta
+func banksList(s string, max int) ([]int, bool) {
+	seen := map[int]bool{}
+	var l []int
+	for _, f := range strings.FieldsFunc(s, func(r rune) bool { return r == ',' || r == ';' || r == ' ' || r == '\t' }) {
+		n, err := strconv.Atoi(f)
+		if err != nil || n < 1 || n > max {
+			return nil, false
+		}
+		if !seen[n] {
+			seen[n] = true
+			l = append(l, n)
+		}
+	}
+	sort.Ints(l)
+	return l, true
 }

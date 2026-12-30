@@ -23,6 +23,10 @@ check('menu Ferrite', keys({ powers: [0, 1, 2], hasScan: true, chanZones: 512, c
   ['rx', 'tx', 'name', 'tone', 'rxTone', 'power', 'narrow', 'scan', 'czone', 'loc']);
 check('menu TEMPRA', keys({ powers: [0, 2], hasScan: true, chanBanks: 16 }), ['rx', 'tx', 'name', 'tone', 'rxTone', 'power', 'narrow', 'scan', 'banks']);
 check('menu DMR', keys({ powers: [0, 2], digital: 'DMR' }), ['rx', 'tx', 'name', 'tone', 'rxTone', 'power', 'mode', 'narrow']);
+check('menu DMR con codice colore, slot e contatto', keys({ powers: [0, 2], digital: 'DMR', dmrCols: true, chanBanks: 250, banksZones: true }),
+  ['rx', 'tx', 'name', 'tone', 'rxTone', 'power', 'mode', 'narrow', 'banks', 'cc', 'slot', 'contact']);
+const labDmr = U.chanSortKinds({ powers: [0, 2], hasScan: true, digital: 'DMR', dmrCols: true, chanBanks: 250, banksZones: true }).map(k => k.label);
+check('etichette DMR tutte diverse', new Set(labDmr).size, labDmr.length);
 const lab = U.chanSortKinds({ powers: [0, 2], hasScan: true, digital: 'DMR', chanZones: 1, chanLoc: true, chanBanks: 2 }).map(k => k.label);
 check('etichette tutte diverse', new Set(lab).size, lab.length);
 
@@ -50,6 +54,19 @@ check('chiave sconosciuta = frequenza', names(L, 'boh'), names(L, 'rx'));
 // due passate: prima per frequenza, poi per zona = zone in ordine, frequenze in ordine dentro la zona
 const due = L.slice().sort(U.chanSortFn('rx')).sort(U.chanSortFn('czone')).map(c => c.name);
 check('frequenza e poi zona', due, ['B', 'E', 'C', 'D', 'A']);
+// 4.103: dati DMR. I canali analogici (anche con un dato rimasto) e quelli senza il dato vanno in fondo, nell'ordine in cui erano
+const M = [
+  ch('F', 430100000, { dig: true, cc: '12', slot: 2, contact: 'P2221234' }),
+  ch('G', 145500000, { cc: '0', slot: 1, contact: '1' }),
+  ch('H', 430200000, { dig: true, cc: '2', slot: 1, contact: '222' }),
+  ch('I', 430300000, { dig: true, cc: '0', slot: 2, contact: '*' }),
+  ch('J', 430400000, { dig: true, cc: '', slot: 0, contact: '' }),
+  ch('K', 430500000, { dig: true, cc: '2', slot: 1, contact: '91' }),
+  ch('L', 430600000, { dig: true, cc: '1', slot: 2, contact: 'p5' }),
+];
+check('codice colore (0 conta; 12 dopo 2)', names(M, 'cc'), ['I', 'L', 'H', 'K', 'F', 'G', 'J']);
+check('slot', names(M, 'slot'), ['H', 'K', 'F', 'I', 'L', 'G', 'J']);
+check('contatto (gruppi, private, a tutti)', names(M, 'contact'), ['K', 'H', 'L', 'F', 'I', 'G', 'J']);
 // l'ordinamento non tocca i canali
 const prima = JSON.stringify(L);
 for (const k of U.chanSortKinds({ powers: [0, 2], hasScan: true, digital: 'DMR', chanZones: 1, chanLoc: true, chanBanks: 2 })) L.slice().sort(U.chanSortFn(k.key));

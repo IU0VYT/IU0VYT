@@ -51,8 +51,9 @@ type md380Fam struct{}
 
 const md380Note = "Radio DMR a una banda. USB in modalità DFU: serve il driver USB del programma del costruttore (STTub30) oppure WinUSB installato con Zadig. " +
 	"Memoria come nel programma libero dmrconfig, confrontata con il suo codice. Si modificano frequenze, nomi (16 caratteri), modo (analogico / DMR), " +
-	"potenza, banda, toni e solo ricezione; per i canali DMR color code, slot, contatto e lista dei gruppi restano quelli impostati (i canali DMR nuovi: " +
-	"color code 1, slot 1, senza contatto). Contatti, gruppi, messaggi e rubrica non si toccano. " +
+	"potenza, banda, toni e solo ricezione; per i canali DMR anche codice colore, slot e contatto, nelle colonne della scheda (un contatto che manca " +
+	"nell'elenco della radio viene aggiunto; la lista dei gruppi resta quella impostata; un canale DMR nuovo nasce con codice colore 1 e slot 1). " +
+	"Gli altri contatti, i gruppi, i messaggi e la rubrica non si toccano. " +
 	"Se la radio risponde con un altro nome il programma si ferma prima di leggere o scrivere. Non provata su una radio vera: prima la sola lettura."
 
 func init() {
@@ -101,9 +102,14 @@ func (f md380Fam) Get(m *genModel, img []byte, i int) *Chan {
 	if !c.Dig {
 		c.RxTone = rdtyTone(binary.LittleEndian.Uint16(r[24:]))
 		c.TxTone = rdtyTone(binary.LittleEndian.Uint16(r[26:]))
+	} else {
+		tytContMD.get(img, r, c) // 4.103: codice colore, slot e contatto
 	}
 	return c
 }
+
+// dmrFields (4.103): la scheda ha le colonne «Codice colore», «Slot» e «Contatto»
+func (md380Fam) dmrFields() {}
 
 // md380Erase: canale cancellato, con gli stessi valori che dmrconfig mette in
 // un canale vuoto (controllati byte per byte nelle prove)
@@ -154,6 +160,11 @@ func (f md380Fam) Set(m *genModel, img []byte, i int, c *Chan) error {
 	}
 	isNew := !md380Valid(img, i)
 	wasDig := r[0]&3 == 2
+	// 4.103: i dati DMR si controllano prima di toccare la riga
+	dmr, err := tytContMD.check(img, r, i, !isNew && wasDig, c)
+	if err != nil {
+		return err
+	}
 	if isNew {
 		md380Erase(r)
 	}
@@ -179,6 +190,7 @@ func (f md380Fam) Set(m *genModel, img []byte, i int, c *Chan) error {
 		if r[4]>>6 == 2 {
 			r[4] &^= 3 << 6 // ammissione «tono» non valida per un canale DMR
 		}
+		tytContMD.put(img, r, dmr)
 	} else {
 		r[0] = r[0]&^3 | 1
 		binary.LittleEndian.PutUint16(r[24:], rdtyToneEnc(rt))

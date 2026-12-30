@@ -300,7 +300,9 @@ function chanSortKinds(d) {
   if (d.hasScan) k.push({ key: 'scan', label: 'Per scansione' });
   if (d.chanZones) k.push({ key: 'czone', label: 'Per zona' });
   if (d.chanLoc) k.push({ key: 'loc', label: 'Per locatore' });
-  if (d.chanBanks) k.push({ key: 'banks', label: 'Per banco' });
+  if (d.chanBanks) k.push({ key: 'banks', label: d.banksZones ? 'Per zona' : 'Per banco' });
+  // 4.103: dati dei canali DMR
+  if (d.dmrCols) k.push({ key: 'cc', label: 'Per codice colore' }, { key: 'slot', label: 'Per slot' }, { key: 'contact', label: 'Per contatto' });
   return k;
 }
 // valore di un subtono per l'ordinamento: prima i CTCSS per frequenza, poi i DCS
@@ -338,6 +340,29 @@ function chanSortFn(key) {
     case 'scan': return (x, y) => (x.scan ? 0 : 1) - (y.scan ? 0 : 1);
     case 'czone': return (x, y) => last(x.zone, y.zone) || (x.zone || 0) - (y.zone || 0);
     case 'loc': return (x, y) => last(x.loc, y.loc) || str(String(x.loc || '').toUpperCase(), String(y.loc || '').toUpperCase());
+    // 4.103: dati DMR; i canali analogici e quelli senza il dato vanno in fondo
+    case 'cc': {
+      const v = c => c.dig && c.cc !== '' && c.cc != null && !isNaN(+c.cc) ? +c.cc : null;
+      return (x, y) => last(v(x) !== null, v(y) !== null) || (v(x) === null ? 0 : v(x) - v(y));
+    }
+    case 'slot': {
+      const v = c => c.dig && c.slot ? +c.slot : 0;
+      return (x, y) => last(v(x), v(y)) || v(x) - v(y);
+    }
+    case 'contact': {
+      // prima i gruppi per numero, poi le chiamate private per numero, poi «a tutti»
+      const v = c => {
+        const t = c.dig ? String(c.contact || '').toUpperCase() : '';
+        if (!t) return null;
+        if (t === '*') return [2, 0];
+        return t[0] === 'P' ? [1, +t.slice(1) || 0] : [0, +t || 0];
+      };
+      return (x, y) => {
+        const a = v(x), b = v(y);
+        if (!a || !b) return last(a, b);
+        return cmpRank(a, b);
+      };
+    }
     case 'banks': {
       const nums = c => String(c.banks || '').split(',').filter(Boolean).map(Number);
       return (x, y) => {

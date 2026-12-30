@@ -64,7 +64,7 @@ func TestMD380Canali482(t *testing.T) {
 	ref := append([]byte{}, img...)
 	chs := map[int]*Chan{
 		0:   {Rx: 433450000, Tx: 433450000, Name: "Simplex", TxTone: "88.5", RxTone: "D023N", Power: 0},
-		1:   {Rx: 430100000, Tx: 435100000, Name: "Ponte DMR", Dig: true, Narrow: true, Power: 2},
+		1:   {Rx: 430100000, Tx: 435100000, Name: "Ponte DMR", Dig: true, Narrow: true, Power: 2, CC: "1", Slot: 1}, // 4.103: un canale DMR nuovo nasce con codice colore 1 e slot 1
 		16:  {Rx: 145500000, Tx: 145500000, Name: "Solo ascolto", TxOff: true, Narrow: true, Power: 0},
 		999: {Rx: 446006250, Tx: 446006250, Name: "PMR 1 sedici car", Narrow: true, Power: 2},
 	}
@@ -291,10 +291,30 @@ func TestMD380Dmrconfig482(t *testing.T) {
 		inZone:  nil,
 		ana:     {Rx: 433450000, Tx: 433450000, Name: "Analogico", TxTone: "88.5", RxTone: "D023N", Power: 2},
 		dig:     {Rx: 145600000, Tx: 145000000, Name: "Ora analogico", TxTone: "D754I", Narrow: true, Power: 0},
-		free[0]: {Rx: 439987500, Tx: 430587500, Name: "Nuovo DMR", Dig: true, Narrow: true, Power: 0},
+		free[0]: {Rx: 439987500, Tx: 430587500, Name: "Nuovo DMR", Dig: true, Narrow: true, Power: 0, CC: "1", Slot: 1}, // 4.103: come nasce un canale DMR nuovo
 		free[1]: {Rx: 446006250, Tx: 446006250, Name: "Nuovo PMR", Narrow: true, TxTone: "67.0", RxTone: "67.0", Power: 2},
 		free[2]: {Rx: 162550000, Tx: 162550000, Name: "Solo ascolto", TxOff: true, Power: 0},
 	}
+	// 4.103: codice colore, slot e contatto di un canale DMR che resta DMR (un
+	// contatto che la memoria di prova ha già: dmrconfig qui non riscrive i contatti)
+	dig2, ctext := -1, ""
+	for k := 0; k < tytContMD.n && ctext == ""; k++ {
+		ctext = tytContText(tytContMD.rec(base, k))
+	}
+	for i := 0; i < m.Slots && dig2 < 0; i++ {
+		if c := f.Get(m, base, i); c != nil && c.Dig && i != dig && i != ana && i != inZone {
+			dig2 = i
+		}
+	}
+	if dig2 < 0 || ctext == "" {
+		t.Fatalf("memoria di prova inadatta per i dati DMR: %d %q", dig2, ctext)
+	}
+	c2 := f.Get(m, base, dig2)
+	c2.CC, c2.Slot, c2.Contact = "9", 3-c2.Slot, ctext
+	if c2.Slot < 1 || c2.Slot > 2 {
+		c2.Slot = 2
+	}
+	edits[dig2] = c2
 	// in ordine di canale: i canali nuovi entrano nelle zone nell'ordine in cui
 	// si scrivono, e dmrconfig descrive una zona con i canali in fila
 	order := []int{}

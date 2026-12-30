@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANAIS, REPETIDORES E FIRMWARE DOS RÁDIOS TRANSCETORES
 =====================================================================
-Versão 4.102.0 - um só ficheiro executável, sem instalação, interface em 13 línguas.
+Versão 4.103.0 - um só ficheiro executável, sem instalação, interface em 13 línguas.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sítio web: https://iu0vyt.github.io/IU0VYT/
 Código-fonte e versões: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,26 @@ QUALQUER GARANTIA): ver LICENSE.txt e AUTORES_E_LICENCAS.txt.
 Esta é a tradução portuguesa de LEGGIMI.txt (o original italiano é o texto de
 referência). As novidades das versões anteriores estão no CHANGELOG.txt italiano da
 pasta principal (CHANGELOG.txt aqui contém a entrada 4.13 traduzida).
+Novidades da 4.103.0:
+- Retevis (Ailunce) HD1 e HD2: rádios novos: 3000 canais analógicos e DMR,
+  que se criam, modificam e apagam; colunas «Zonas», «Código de cor», «Slot»
+  e «Contacto»; entre as definições, ID DMR e nome do rádio, squelch,
+  anúncios de voz e nomes das zonas. Protocolo e memória de uma fonte livre
+  (qdmr).
+- Retevis RT73, Radioddity DB25-D e Retevis RB22 (família Kydera): rádios
+  novos: no RT73 e no DB25-D modificam-se os canais que o rádio já tem
+  (nome, frequências, potência, largura de banda, só receção, tons); o RB22
+  está por agora só em leitura.
+- Retevis RA619 (PMR446): rádio novo: frequências, tons e varrimento dos 16
+  canais que o rádio já tem, a partir do programa do fabricante.
+- Canais DMR: código de cor, slot e contacto no separador: três colunas
+  novas também para TYT MD-UV380, MD-UV390, MD-2017, MD-9600, MD-380,
+  MD-390, Baofeng DM-1701, Retevis RT84, RT3S, RT82, RT90, RT3, RT8, Zastone
+  D900, DP880, Radtel RT-27D. Na coluna «Contacto» escreve-se o número do
+  grupo, «P» e o número para uma chamada privada ou «*» para a chamada a
+  todos; um contacto que falte no rádio é acrescentado. O menu «Ordenar»
+  ordena também por estes dados.
+- Galeria: 901 modelos de 64 marcas (850 com canais, 771 com definições).
 Novidades da 4.102.0:
 - Janela do firmware: no fim de um trabalho fica aberta, com os botões «↩
   Voltar à gestão do firmware» e «Fechar»: nos procedimentos com vários

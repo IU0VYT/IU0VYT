@@ -33,6 +33,8 @@ function genRadioDef(g, fw) {
     zoneNames: !!g.zoneNames,
     chanZones: g.chanZones || 0, zoneCap: g.zoneCap || 0, // 4.66: la zona è un dato del canale (Ferrite, Hiram)
     chanLoc: !!g.chanLoc, // 4.71: la radio tiene la posizione del ponte per ogni canale (Ferrite, Hiram, OpenGD77)
+    dmrCols: !!g.dmrCols, // 4.103: colonne «Codice colore», «Slot» e «Contatto» dei canali DMR
+    banksZones: !!g.banksZones, // 4.103: quei banchi sono le zone della radio (Ailunce HD1 e HD2)
     chanBanks: g.chanBanks || 0, // 4.72: numero dei banchi, nelle radio dove un canale può stare in più banchi (BJ-8300 con TEMPRA)
   };
 }
@@ -281,9 +283,23 @@ class RadioView {
       tip: 'Posizione del ponte: locatore (es. JN61FV) oppure latitudine e longitudine in gradi (es. 41.9028, 12.4964); vuoto = nessuna. La radio la usa per le funzioni legate alla distanza dal ponte, come la «Local zone» di Ferrite e Hiram',
       edit: { type: 'text', value: r => r.ch ? (r.ch.loc || '') : '', maxlength: () => 26 } });
     // 4.72: banchi del canale (BJ-8300 con TEMPRA): un canale può stare in più banchi
-    if (d.chanBanks) cols.push({ key: 'banks', title: 'Banchi', width: 110, text: r => r.ch ? (r.ch.banks || '') : '',
-      tip: 'Banchi di cui fa parte il canale: i numeri separati da una virgola (es. 1,3); vuoto = nessuno. Un canale può stare in più banchi',
-      edit: { type: 'text', value: r => r.ch ? (r.ch.banks || '') : '', maxlength: () => 48 } });
+    // 4.103: dati dei canali DMR (Ailunce HD1 e HD2); vuoti sui canali analogici
+    if (d.dmrCols) {
+      const dv = (r, k) => r.ch && r.ch.dig && r.ch[k] != null ? String(r.ch[k]) : '';
+      cols.push({ key: 'cc', title: 'Codice colore', width: 112, text: r => dv(r, 'cc'),
+        tip: 'Codice colore del canale DMR, da 0 a 15: deve essere quello del ponte',
+        edit: { type: 'text', value: r => dv(r, 'cc'), maxlength: () => 2 } });
+      cols.push({ key: 'slot', title: 'Slot', width: 52, text: r => dv(r, 'slot'),
+        tip: 'Slot del canale DMR: 1 oppure 2',
+        edit: { type: 'text', value: r => dv(r, 'slot'), maxlength: () => 1 } });
+      cols.push({ key: 'contact', title: 'Contatto', width: 110, text: r => dv(r, 'contact'),
+        tip: 'Chi chiama il canale DMR: il numero del gruppo (es. 222), «P» e il numero per una chiamata privata (es. P2221234), «*» per la chiamata a tutti; vuoto = nessun contatto. Un contatto che manca nella radio viene aggiunto',
+        edit: { type: 'text', value: r => dv(r, 'contact'), maxlength: () => 9 } });
+    }
+    if (d.chanBanks) cols.push({ key: 'banks', title: d.banksZones ? 'Zone' : 'Banchi', width: 110, text: r => r.ch ? (r.ch.banks || '') : '',
+      tip: d.banksZones ? 'Zone di cui fa parte il canale: i numeri separati da una virgola (es. 1,3); vuoto = nessuna. Un canale può stare in più zone'
+        : 'Banchi di cui fa parte il canale: i numeri separati da una virgola (es. 1,3); vuoto = nessuno. Un canale può stare in più banchi',
+      edit: { type: 'text', value: r => r.ch ? (r.ch.banks || '') : '', maxlength: () => d.banksZones ? 120 : 48 } });
     return cols;
   }
 
@@ -1097,10 +1113,26 @@ class RadioView {
         if (l) ch.loc = l; else delete ch.loc;
         break;
       }
+      case 'cc': case 'slot': case 'contact': { // 4.103
+        if (!ch) return null;
+        const v = String(val == null ? '' : val).trim().toUpperCase();
+        if (!ch.dig) return v ? 'Questo dato vale solo sui canali digitali (cambia prima il modo)' : null;
+        if (col.key === 'cc') {
+          if (v && !(/^\d{1,2}$/.test(v) && +v <= 15)) return 'Codice colore non valido: scrivi un numero da 0 a 15';
+          if (v) ch.cc = String(+v); else delete ch.cc;
+        } else if (col.key === 'slot') {
+          if (v && v !== '1' && v !== '2') return 'Slot non valido: 1 oppure 2';
+          if (v) ch.slot = +v; else delete ch.slot;
+        } else {
+          if (v && !(v === '*' || (/^P?\d{1,8}$/.test(v) && +v.replace('P', '') >= 1 && +v.replace('P', '') <= 16777215))) return 'Contatto non valido: scrivi il numero del gruppo (es. 222), «P» e il numero per una chiamata privata (es. P2221234) oppure «*» per la chiamata a tutti';
+          if (v) ch.contact = v; else delete ch.contact;
+        }
+        break;
+      }
       case 'banks': { // 4.72
         if (!ch) return null;
         const b = banksNorm(val, this.def.chanBanks);
-        if (b == null) return 'Banchi non validi: scrivi i numeri dei banchi separati da una virgola (es. 1,3)';
+        if (b == null) return this.def.banksZones ? 'Zone non valide: scrivi i numeri delle zone separati da una virgola (es. 1,3)' : 'Banchi non validi: scrivi i numeri dei banchi separati da una virgola (es. 1,3)';
         if (b) ch.banks = b; else delete ch.banks;
         break;
       }

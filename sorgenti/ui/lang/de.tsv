@@ -2814,7 +2814,6 @@ e65453b1	ungültige Antwort des Funkgeräts
 fe4cfcf0	ungültige Antwort auf die Verbindung: Ist es eine Quansheng TK11?
 b212ef93	Firmware des Funkgeräts: {0}
 7d04058b	das Funkgerät hat das Schreiben nicht bestätigt
-7e0d9a2f	DMR-Funkgerät über USB im DFU-Modus angeschlossen: Es wird der USB-Treiber des Herstellers benötigt (Paket «DM-1701 CPS», Ordner «DM-1701 USB Driver», derselbe, den sein Programm verwendet: Er wird mit der Schaltfläche «USB-Treiber installieren…» des Fensters «Aus Funkgerät lesen» installiert) oder der generische WinUSB-Treiber, mit Zadig installiert. Speicher und Protokoll wie in den freien Programmen dmrconfig und qdmr, mit dem Code von dmrconfig abgeglichen. Geändert werden Frequenzen, Namen (16 Zeichen), Modus (analog / DMR), Leistung, Bandbreite, Töne und Nur-Empfang; bei DMR-Kanälen bleiben Color Code, Slot, Kontakt und Gruppenliste wie eingestellt (neue DMR-Kanäle: Color Code 1, Slot 1, ohne Kontakt). Kontakte, Gruppen, Nachrichten, Adressbuch und Einstellungen des Funkgeräts werden nicht angetastet. Das Schreiben löscht den Kanalspeicher und schreibt ihn neu (etwa 1 Minute).
 87b16176	Kanal {0} außerhalb des Speichers
 696a4209	USB-Anfrage vom Funkgerät abgelehnt (Fehler {0})
 5fcd787f	USB-Antwort zu lang
@@ -7528,7 +7527,6 @@ cbd1b3e1	Speicherbeschreibung von qdmr, editcp und dmrconfig (allgemeine Einstel
 609e70c7	TYT-MD9600
 bb38d151	TYT-MD380
 2b1b6bc2	TYT-MD380-B
-365c05ef	Einband-DMR-Funkgerät. USB im DFU-Modus: Benötigt wird der USB-Treiber des Herstellerprogramms (STTub30) oder mit Zadig installiertes WinUSB. Speicher wie im freien Programm dmrconfig, mit dessen Code verglichen. Geändert werden Frequenzen, Namen (16 Zeichen), Modus (analog / DMR), Leistung, Bandbreite, Töne und Nur-Empfang; bei DMR-Kanälen bleiben Color Code, Slot, Kontakt und Gruppenliste wie eingestellt (neue DMR-Kanäle: Color Code 1, Slot 1, ohne Kontakt). Kontakte, Gruppen, Nachrichten und Adressbuch werden nicht angetastet. Antwortet das Funkgerät mit einem anderen Namen, hält das Programm vor dem Lesen oder Schreiben an. Nicht an einem echten Gerät getestet: zuerst nur lesen.
 7dce1fe4	Bis zu vier Zeichen (Ziffern und Buchstaben A bis F). Leer = kein Passwort.
 9b67eddc	Vier Zeichen (Ziffern und Buchstaben A bis F) oder leer (kein Passwort).
 61d05e1d	Vier Ziffern oder leer (kein Passwort).
@@ -7729,3 +7727,105 @@ c3595aca	Einstellungen werden vor dem Schreiben gelesen…
 fa5c9416	Die Kanäle wurden geschrieben. Die Einstellungen nicht: das Funkgerät hat auf die Befehle der Einstellungen nicht geantwortet.
 21540bc4	Einstellungen werden geschrieben…
 15a99fb5	das Funkgerät hat diese Einstellungen abgelehnt: {0} (die Kanäle und die anderen Einträge wurden geschrieben)
+45791c42	Color Code
+b6effc38	Color Code des DMR-Kanals, von 0 bis 15: Er muss dem des Relais entsprechen
+f0c19391	Slot
+b44d2929	Slot des DMR-Kanals: 1 oder 2
+9a6a2c39	Kontakt
+ee7cecb2	Wen der DMR-Kanal ruft: die Gruppennummer (z. B. 222), «P» und die Nummer für einen Einzelruf (z. B. P2221234), «*» für den Ruf an alle; leer = kein Kontakt. Ein Kontakt, der im Funkgerät fehlt, wird hinzugefügt
+86379167	Zonen
+39ec1eaf	Zonen, zu denen der Kanal gehört: die Nummern durch Komma getrennt (z. B. 1,3); leer = keine. Ein Kanal kann in mehreren Zonen stehen
+2bcd89c6	Dieser Wert gilt nur für digitale Kanäle (zuerst den Modus ändern)
+d2c638bb	Ungültiger Color Code: eine Zahl von 0 bis 15 eingeben
+2ddc4b1d	Ungültiger Slot: 1 oder 2
+973363a6	Ungültiger Kontakt: die Gruppennummer (z. B. 222), «P» und die Nummer für einen Einzelruf (z. B. P2221234) oder «*» für den Ruf an alle eingeben
+17f20649	Ungültige Zonen: die Zonennummern durch Komma getrennt eingeben (z. B. 1,3)
+73632729	Nach Color Code
+b4494720	Nach Slot
+e65ade60	Nach Kontakt
+a127b03e	Standard
+f4d1b518	Empfang
+f686a231	Sprachansagen
+2bad5882	Name der Zone {0}
+942cf226	Vom Funkgerät angezeigter Zonenname, bis zu 16 Zeichen. Die Zonen entstehen aus der Spalte «Zonen» der Kanäle.
+e0431ce4	Persönliche DMR-Nummer (Radio-ID), von RadioID.net dem Rufzeichen zugeteilt. Sie ist die erste in der ID-Liste des Funkgeräts, die neue Kanäle verwenden.
+3ca815f0	Zum ersten DMR-ID gehörender Name (meist das Rufzeichen), bis zu 16 Zeichen.
+aee885bd	Squelch-Schwelle in FM, von 0 (immer offen) bis 9.
+5bca199b	Speicherbeschreibung von qdmr (freie Quelle)
+fce9654b	Keine Unterschiede: Das Funkgerät hat diese Kanäle bereits
+9aba4a4e	ohne Kennung
+d5727277	ungültiger Ton
+62851954	ungültiger DCS-Code
+57a99ce0	ungültiges Speicherabbild
+d30bce3c	ungültiges Speicherabbild: {0}
+cc389a74	unerwartete Antwort des Funkgeräts
+e8680f34	unvollständige Antwort ({0} von {1} Bytes)
+dd89d206	unvollständiger Speicher ({0} Bytes)
+34f8c02f	Frequenz nicht darstellbar (10-Hz-Raster)
+a815fbed	unvollständige Kennung ({0} statt {1} Bytes)
+6fe92722	das Funkgerät hat das Lesen unerwartet beendet
+2b415186	ungültiger Kontakt: die Gruppennummer (z. B. 222), «P» und die Nummer für einen Einzelruf (z. B. P2221234) oder «*» für den Ruf an alle eingeben
+8f85f298	der Kontakt {0} steht nicht in der Liste des Funkgeräts und es ist kein Platz, ihn hinzuzufügen ({1} Kontakte)
+439aa1ad	Kanal {0}: ungültiger Color Code: eine Zahl von 0 bis 15 eingeben
+bb3250bb	Kanal {0}: ungültiger Slot: 1 oder 2
+57a96d8b	Kanal {0}: ungültige Zonen: die Zonennummern von 1 bis {1} durch Komma getrennt eingeben (z. B. 1,3)
+2bb11f14	Kanal {0}: Zone {1} ist voll ({2} Kanäle)
+7f3e2c93	Kanal {0}: Die Frequenz {1} MHz lässt sich in diesem Funkgerät nicht speichern (kleinster Schritt 10 Hz)
+cf1b8149	Kanal {0}: Name länger als {1} Zeichen
+fc9ac41c	Kanal {0}: Der Name erlaubt nur Buchstaben ohne Akzent, Ziffern und gängige Zeichen
+7c9a286a	die Frequenz {0} MHz lässt sich in diesem Funkgerät nicht speichern (kleinster Schritt 10 Hz)
+b5d4a6e9	das Funkgerät antwortet nicht auf den Start der Programmierung: Es ist aus, am falschen Anschluss oder kein HD2
+466f4f72	das Funkgerät hat seine Firmware nicht genannt ({0} von 35 Bytes)
+5b0cd735	das angeschlossene Funkgerät meldet sich als «{0}»: Es ist kein {1}. Nichts wurde gelesen oder geschrieben
+fb9d1df5	das Funkgerät hat Rahmen {0} nicht bestätigt
+23b151e3	dieser Reiter wurde nicht aus einem Funkgerät gelesen: nichts wurde geschrieben. Zuerst das Funkgerät lesen, dann die Kanäle ändern oder einfügen
+c917d99c	die Datei stammt nicht von einem {0}: nichts wurde geschrieben
+44bf9bff	das Funkgerät hat den Start des Schreibens nicht angenommen: nichts wurde geschrieben
+90f2d5cb	{0} von {1}: das Schreiben ist unvollständig. Das Funkgerät erneut lesen und die Kanäle prüfen; bei Bedarf neu schreiben
+b60e2e3d	die angegebenen Zonen und Kanäle ({0} und {1}, mit {2} Kontakten) passen nicht in den gelesenen Speicher
+d068dcd1	Zone {0} beginnt in Zeile {1} statt in {2}
+69144f48	die Zonen enthalten {0} Kanäle, angegeben sind {1}
+dda6fbc2	Kanal {0} hat eine unmögliche Frequenz ({1} Hz)
+7c496f94	der Ton {0} gehört nicht zu denen dieses Funkgeräts
+9454661b	der Code {0} gehört nicht zu denen dieses Funkgeräts
+4c3523fa	Kanal {0} des {1} ist im Funkgerät nicht vorhanden: Vorerst lassen sich nur die Kanäle ändern, die das Funkgerät schon hat
+116bc6a9	Kanal {0} des {1} lässt sich nicht löschen: Bei diesem Funkgerät baut das Programm die Zonen noch nicht neu auf
+06bab4da	Kanal {0} des {1} ist digital: Töne gelten nur für analoge Kanäle
+a560e37b	Kanal {0} des {1} kann nicht von analog auf digital oder zurück wechseln: Der Typ bleibt der des Funkgeräts
+caa499a7	Kanal {0}: Frequenz außerhalb der Bereiche des {1}
+02b18c21	das angeschlossene Funkgerät meldet sich als «{0}»: Es ist kein {1} {2}. Nichts wurde gelesen oder geschrieben
+7290ee50	Antwort des Funkgeräts nicht erkannt: Es ist kein {0} {1}
+933957ff	das Funkgerät meldet {0} Speicherblöcke: unerwarteter Wert, Lesen nicht gestartet
+b5743286	Lesen von Block {0} von {1} fehlgeschlagen ({2} von {3} Bytes)
+c72d733b	der gelesene Speicher hat nicht die Struktur, die das Programm kennt ({0}): Zur Sicherheit wird er nicht verwendet
+445c2541	das {0} ist vorerst nur lesbar: Nichts wurde in das Funkgerät geschrieben
+06b7ab67	dieser Reiter wurde nicht aus einem Funkgerät gelesen: nichts wurde geschrieben. Zuerst das Funkgerät lesen und dessen Kanäle ändern
+3c73456f	die Datei hat keine gültige Struktur ({0}): nichts wurde geschrieben
+28c6e0cb	das angeschlossene Funkgerät ist nicht das, aus dem diese Datei gelesen wurde (andere Gerätedaten): nichts wurde geschrieben. Zuerst das Funkgerät lesen
+a547e183	Zonen oder Kanäle des Funkgeräts haben sich seit dem Lesen dieser Datei geändert: nichts wurde geschrieben. Das Funkgerät erneut lesen
+62d57f54	Kanal {0} des Funkgeräts ist nicht mehr der aus der Datei: nichts wurde geschrieben. Das Funkgerät erneut lesen
+549e795b	das Funkgerät antwortet nicht auf die Schreibanforderung: nichts wurde geschrieben
+a621daf0	Antwort des Funkgeräts nicht erkannt: nichts wurde geschrieben
+18ac0299	das Funkgerät hat Block {0} von {1} nicht bestätigt: das Schreiben ist unvollständig. Das Funkgerät erneut lesen und die Kanäle prüfen; bei Bedarf neu schreiben
+7c28488a	Kanal {0} des {1} lässt sich nicht löschen: Das Programm kennt die Optionen dieses Funkgeräts noch nicht
+8b0901b2	Kanal {0} des {1} ist im Funkgerät leer: Vorerst lassen sich nur die Kanäle ändern, die das Funkgerät schon hat
+4a24548a	das angeschlossene Funkgerät ist nicht das, aus dem diese Datei gelesen wurde (andere Kennung): nichts wurde geschrieben. Zuerst das Funkgerät lesen
+a6da8653	Kanal {0} ist in der Datei leer, im Funkgerät aber nicht: Bei diesem Funkgerät lassen sich Kanäle nicht löschen. Nichts wurde geschrieben
+4a5dbbb6	Kanal {0} ist im Funkgerät leer: Vorerst lassen sich nur die Kanäle ändern, die das Funkgerät schon hat. Nichts wurde geschrieben
+6bc1667e	Dualband-DMR-Funkgerät; Protokoll und Speicherbelegung aus einer freien Quelle (qdmr). Analoge und DMR-Kanäle: Name, Frequenzen, Leistung, Bandbreite, Töne, Scan und Zonen. Bei DMR-Kanälen lassen sich auch Color Code, Slot und Kontakt einstellen: In die Spalte «Kontakt» kommt die Gruppennummer (z. B. 222), «P» und die Nummer für einen Einzelruf oder «*» für den Ruf an alle; ein Kontakt, der in der Liste des Funkgeräts fehlt, wird hinzugefügt. Ein neuer DMR-Kanal ohne diese Angaben entsteht mit Color Code 1, Slot 1 und ohne Kontakt. Empfangslisten und die übrigen DMR-Daten bleiben, wie sie waren. In die Spalte «Zonen» kommen die Nummern der Zonen, zu denen der Kanal gehört (bis zu 64 Kanäle je Zone): Ein neuer Kanal ohne Zonen kommt in keine Zone, und eine Zone, die es nicht gab, wird mit dem Namen «Zone» und ihrer Nummer angelegt. Ein gelöschter Kanal wird aus den Zonen entfernt. Unter den Einstellungen: DMR-ID und Name des Funkgeräts, Squelch, Sprachansagen und Zonennamen. Geschrieben wird nur ein Speicher, der aus einem Funkgerät gelesen wurde. Nach jedem Lesen und jedem Schreiben startet das Funkgerät neu. Nicht an einem echten Gerät getestet: zuerst nur lesen.
+7c056f75	DMR-Funkgerät der Kydera-Familie; Protokoll und Speicherbelegung aus freien Quellen. Gelesen werden alle Kanäle, in der Reihenfolge der Zonen des Funkgeräts. Bei einem Kanal, den das Funkgerät schon hat, lassen sich Name, Frequenzen, Leistung, Bandbreite, Nur-Empfang und, bei analogen Kanälen, die Töne ändern; Zonen, Kontakte, Listen und Einstellungen bleiben die des Funkgeräts. Ein Kanal lässt sich nicht anlegen, nicht löschen und wechselt nicht den Typ.
+afedf8c6	{0}Geschrieben wird nur eine Datei, die aus demselben Funkgerät gelesen wurde. Nicht an einem echten Gerät getestet: zuerst nur lesen.
+85580fc7	DMR-Funkgerät der Kydera-Familie (gleiches Programm wie das RT73). Vorerst NUR LESEN: Die Kanäle lassen sich lesen und speichern oder konvertieren, aber das Schreiben ins Funkgerät bleibt aus, bis ein Lesen an einem echten Gerät bestätigt, dass der Speicher der des RT73 ist.
+02843cd6	PMR446-Funkgerät mit 16 Kanälen, ohne Namen; Protokoll aus dem Herstellerprogramm ermittelt. Die Kanäle werden gelesen, und bei denen, die das Funkgerät schon hat, lassen sich Frequenzen, Töne und Scan ändern; Leistung, Bandbreite und Einstellungen bleiben die des Funkgeräts. Ein leerer Kanal lässt sich nicht anlegen und ein Kanal nicht löschen. Geschrieben wird nur eine Datei, die aus dem Funkgerät gelesen wurde. Nicht an einem echten Gerät getestet: zuerst nur lesen.
+e9c3fdaf	DMR-Funkgerät über USB im DFU-Modus angeschlossen: Es wird der USB-Treiber des Herstellers benötigt (Paket «DM-1701 CPS», Ordner «DM-1701 USB Driver», derselbe, den sein Programm verwendet: Er wird mit der Schaltfläche «USB-Treiber installieren…» des Fensters «Aus Funkgerät lesen» installiert) oder der generische WinUSB-Treiber, mit Zadig installiert. Speicher und Protokoll wie in den freien Programmen dmrconfig und qdmr, mit dem Code von dmrconfig abgeglichen. Geändert werden Frequenzen, Namen (16 Zeichen), Modus (analog / DMR), Leistung, Bandbreite, Töne und Nur-Empfang; bei DMR-Kanälen auch Color Code, Slot und Kontakt, in den Spalten des Reiters (ein Kontakt, der in der Liste des Funkgeräts fehlt, wird hinzugefügt; die Gruppenliste bleibt wie eingestellt; ein neuer DMR-Kanal entsteht mit Color Code 1 und Slot 1). Die übrigen Kontakte, Gruppen, Nachrichten, Adressbuch und Einstellungen des Funkgeräts werden nicht angetastet. Das Schreiben löscht den Kanalspeicher und schreibt ihn neu (etwa 1 Minute).
+58ba57ca	Einband-DMR-Funkgerät. USB im DFU-Modus: Benötigt wird der USB-Treiber des Herstellerprogramms (STTub30) oder mit Zadig installiertes WinUSB. Speicher wie im freien Programm dmrconfig, mit dessen Code verglichen. Geändert werden Frequenzen, Namen (16 Zeichen), Modus (analog / DMR), Leistung, Bandbreite, Töne und Nur-Empfang; bei DMR-Kanälen auch Color Code, Slot und Kontakt, in den Spalten des Reiters (ein Kontakt, der in der Liste des Funkgeräts fehlt, wird hinzugefügt; die Gruppenliste bleibt wie eingestellt; ein neuer DMR-Kanal entsteht mit Color Code 1 und Slot 1). Die übrigen Kontakte, Gruppen, Nachrichten und Adressbuch werden nicht angetastet. Antwortet das Funkgerät mit einem anderen Namen, hält das Programm vor dem Lesen oder Schreiben an. Nicht an einem echten Gerät getestet: zuerst nur lesen.
+40e55457	Kydera CDR-300UV
+7ed48079	Retevis RT73
+3e51a28d	Ailunce HD1
+41ac1d09	Ailunce HD1 GPS
+3b519dd4	Ailunce HD2
+938964b0	Ailunce HD2 GPS
+529a15cc	Retevis (Ailunce) HD1
+559a1a85	Retevis (Ailunce) HD2
+6801e331	Retevis RB22
+9c9e9d66	Retevis RA619 (PMR446)

@@ -6,6 +6,26 @@ Ini ialah terjemahan bahasa Melayu bagi entri terkini CHANGELOG.txt. Sejarah len
 versi terdahulu (1.0 - 4.13) ada dalam teks asal bahasa Itali, CHANGELOG.txt, dalam
 folder utama pakej; berita utama setiap versi juga diringkaskan dalam GUIDE.txt.
 
+4.103.0 (30/12/2026)
+--------------------
+- Retevis (Ailunce) HD1 dan HD2: radio baharu: 3000 saluran analog dan DMR yang
+  boleh dicipta, diubah dan dipadam; lajur «Zon», «Kod warna», «Slot» dan
+  «Kenalan»; antara tetapan: ID DMR dan nama radio, squelch, pengumuman suara
+  dan nama zon. Protokol dan memori daripada sumber bebas (qdmr).
+- Retevis RT73, Radioddity DB25-D dan Retevis RB22 (keluarga Kydera): radio
+  baharu: pada RT73 dan DB25-D, saluran yang sudah ada dalam radio boleh diubah
+  (nama, frekuensi, kuasa, lebar jalur, terima sahaja, ton); RB22 buat masa ini
+  baca sahaja.
+- Retevis RA619 (PMR446): radio baharu: frekuensi, ton dan imbasan bagi 16
+  saluran yang sudah ada dalam radio, daripada program pengeluar.
+- Saluran DMR: kod warna, slot dan kenalan dalam tab: tiga lajur baharu juga
+  untuk TYT MD-UV380, MD-UV390, MD-2017, MD-9600, MD-380, MD-390, Baofeng
+  DM-1701, Retevis RT84, RT3S, RT82, RT90, RT3, RT8, Zastone D900, DP880, Radtel
+  RT-27D. Dalam lajur «Kenalan» taip nombor kumpulan, «P» dan nombor untuk
+  panggilan peribadi atau «*» untuk panggilan semua; kenalan yang tiada dalam
+  radio akan ditambah. Menu «Isih» juga mengisih mengikut data ini.
+- Galeri: 901 model daripada 64 jenama (850 dengan saluran, 771 dengan tetapan).
+
 4.102.0 (30/12/2026)
 --------------------
 - Tetingkap perisian tegar: apabila kerja selesai ia kekal terbuka, dengan

@@ -175,6 +175,10 @@ func genAdapt(c *Chan, m *genModel, label string, rep *Report) *Chan {
 	if n.Banks != "" {
 		n.Banks = banksSorted(n.Banks, modelChanBanks(m))
 	}
+	// 4.103: i dati DMR passano solo ai canali digitali delle radio che li gestiscono
+	if !modelDmr(m) || !n.Dig {
+		n.CC, n.Slot, n.Contact = "", 0, ""
+	}
 	name := m.cleanName(n.Name)
 	// nome troppo lungo: prima si tolgono gli spazi («PMR CH 12» → «PMRCH12»),
 	// così i nomi restano distinti anche sulle radio con pochi caratteri
@@ -320,7 +324,8 @@ func genTrySet(m *genModel, c *Chan) (err error) {
 	// 4.71: la posizione del ponte è già stata controllata da chi chiama, e
 	// l'immagine di lavoro (la più piccola ammessa) può non avere il suo posto
 	n.Loc = ""
-	n.Banks = "" // 4.72: come sopra
+	n.Banks = ""   // 4.72: come sopra
+	n.Contact = "" // 4.103: il contatto si cerca nella memoria vera
 	return m.Fam.Set(m, genTryImg(m), slot, &n)
 }
 

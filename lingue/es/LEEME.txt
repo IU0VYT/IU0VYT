@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANALES, REPETIDORES Y FIRMWARE DE LAS RADIOS TRANSCEPTORAS
 ==========================================================================
-Versión 4.102.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
+Versión 4.103.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sitio web: https://iu0vyt.github.io/IU0VYT/
 Código fuente y versiones: https://github.com/IU0VYT/IU0VYT
@@ -10,6 +10,26 @@ Esta es la traducción al español de LEGGIMI.txt (el original italiano es el te
 referencia). Las novedades de las versiones anteriores están en el CHANGELOG.txt
 italiano de la carpeta principal (CHANGELOG.txt aquí contiene la entrada 4.13
 traducida).
+Novedades de la 4.103.0:
+- Retevis (Ailunce) HD1 y HD2: radios nuevas: 3000 canales analógicos y DMR,
+  que se crean, se modifican y se borran; columnas «Zonas», «Código de
+  color», «Slot» y «Contacto»; entre los ajustes, ID DMR y nombre de la
+  radio, silenciador, anuncios de voz y nombres de las zonas. Protocolo y
+  memoria de una fuente libre (qdmr).
+- Retevis RT73, Radioddity DB25-D y Retevis RB22 (familia Kydera): radios
+  nuevas: en la RT73 y la DB25-D se modifican los canales que la radio ya
+  tiene (nombre, frecuencias, potencia, ancho de banda, solo recepción,
+  tonos); la RB22 es por ahora de solo lectura.
+- Retevis RA619 (PMR446): radio nueva: frecuencias, tonos y escaneo de los
+  16 canales que la radio ya tiene, a partir del programa del fabricante.
+- Canales DMR: código de color, slot y contacto en la pestaña: tres columnas
+  nuevas también para TYT MD-UV380, MD-UV390, MD-2017, MD-9600, MD-380,
+  MD-390, Baofeng DM-1701, Retevis RT84, RT3S, RT82, RT90, RT3, RT8, Zastone
+  D900, DP880, Radtel RT-27D. En la columna «Contacto» se escribe el número
+  del grupo, «P» y el número para una llamada privada o «*» para la llamada
+  a todos; un contacto que falta en la radio se añade. El menú «Ordenar»
+  ordena también por estos datos.
+- Galería: 901 modelos de 64 marcas (850 con canales, 771 con ajustes).
 Novedades de la 4.102.0:
 - Ventana del firmware: al terminar un trabajo queda abierta, con los
   botones «↩ Volver a la gestión del firmware» y «Cerrar»: en los

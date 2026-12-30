@@ -1,6 +1,6 @@
 IU0VYT FLASH - CHANNELS, REPEATERS AND FIRMWARE OF TRANSCEIVER RADIOS
 =====================================================================
-Version 4.102.0 - a single executable file, no installation, interface in 13 languages.
+Version 4.103.0 - a single executable file, no installation, interface in 13 languages.
 Author: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
 Source code and releases: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,24 @@ WARRANTY): see LICENSE.txt and AUTHORS_AND_LICENSES.txt.
 This is the English translation of LEGGIMI.txt (the Italian original is the reference
 text). The news of the earlier versions is in the Italian CHANGELOG.txt in the main
 folder (CHANGELOG.txt here contains the translated 4.13 entry).
+What's new in 4.103.0:
+- Retevis (Ailunce) HD1 and HD2: new radios: 3000 analog and DMR channels
+  that can be created, edited and deleted; «Zones», «Color code», «Slot» and
+  «Contact» columns; settings include DMR ID and radio name, squelch, voice
+  prompts and zone names. Protocol and memory from a free source (qdmr).
+- Retevis RT73, Radioddity DB25-D and Retevis RB22 (Kydera family): new
+  radios: on the RT73 and DB25-D you can edit the channels the radio already
+  has (name, frequencies, power, bandwidth, receive only, tones); the RB22
+  is read-only for now.
+- Retevis RA619 (PMR446): new radio: frequencies, tones and scan of the 16
+  channels the radio already has, from the manufacturer's program.
+- DMR channels: color code, slot and contact in the tab: three new columns
+  also for TYT MD-UV380, MD-UV390, MD-2017, MD-9600, MD-380, MD-390, Baofeng
+  DM-1701, Retevis RT84, RT3S, RT82, RT90, RT3, RT8, Zastone D900, DP880,
+  Radtel RT-27D. In the «Contact» column type the group number, «P» and the
+  number for a private call or «*» for the all call; a contact missing from
+  the radio is added. The «Sort» menu sorts by these values too.
+- Gallery: 901 models of 64 brands (850 with channels, 771 with settings).
 What's new in 4.102.0:
 - Firmware window: when a job ends it stays open, with the «↩ Back to
   firmware management» and «Close» buttons: in multi-step procedures (for

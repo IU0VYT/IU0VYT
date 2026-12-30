@@ -439,6 +439,8 @@ Radtel «New RT470 serial Bootloader Pro».
 وuv380.c)؛ وللاختبارات verifica/dmrconfig/tcpdev.c (اتصال TCP لـ dmrconfig، غير
 المضمّن: يُنزَّل من موقعه).
 منذ 4.45 أيضاً عائلة AnyTone ‏(AT-D868UV و AT-D878UV و AT-D878UV II و BTECH DMR-6X2 و DMR-6X2 PRO): من dmrconfig الملفات anytone_ht.c و anytone_ht-map.h و serial.c؛ ومن qdmr (للمقارنة) anytone_interface.cc و anytone_codeplug.hh و d868uv_codeplug.cc و dmr6x2uv_codeplug.hh. ملفات IU0VYT Flash: ‏drv_anytone.go و genemu_anytone_other.go.
+منذ الإصدار 4.103 أيضًا: Ailunce HD1 و HD2 (drv_hd1.go، settings_hd1.go، genemu_hd1_other.go)، من مقترحَي تعديل على qdmr لم يُدمجا بعد (رقم 1028، من Thomas Schlieter، ورقم 1063؛ GNU GPL v3)؛ عائلة Kydera (Retevis RT73، Radioddity DB25-D، Retevis RB22: drv_kydera.go، genemu_kydera_other.go)، من فرع «rt73» في qdmr، وكمصدر للمعلومات من
+«cperadiotools» لـ David Pye M0DMP (GNU GPL v3)؛ جهات اتصال قنوات DMR لعائلات TYT (dmr_tyt.go)، من uv380.c و md380.c في dmrconfig.
 نص رخصة dmrconfig:
 
   BSD 3-Clause License

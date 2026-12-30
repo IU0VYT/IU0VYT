@@ -1,11 +1,31 @@
 IU0VYT FLASH - CANALI, PONTI E FIRMWARE DELLE RADIO RICETRASMITTENTI
 ====================================================================
-Versione 4.102.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
+Versione 4.103.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
 Autore: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sito web: https://iu0vyt.github.io/IU0VYT/
 Codice sorgente e rilasci: https://github.com/IU0VYT/IU0VYT
 Licenza: GNU General Public License versione 3 o successiva (software libero, SENZA
 ALCUNA GARANZIA): vedi LICENSE.txt e AUTORI_E_LICENZE.txt.
+Novità della 4.103.0:
+- Retevis (Ailunce) HD1 e HD2: radio nuove: 3000 canali analogici e DMR, che
+  si creano, si modificano e si cancellano; colonne «Zone», «Codice colore»,
+  «Slot» e «Contatto»; fra le impostazioni ID DMR e nome della radio,
+  squelch, annunci vocali e nomi delle zone. Protocollo e memoria da una
+  fonte libera (qdmr).
+- Retevis RT73, Radioddity DB25-D e Retevis RB22 (famiglia Kydera): radio
+  nuove: su RT73 e DB25-D si modificano i canali che la radio ha già (nome,
+  frequenze, potenza, larghezza di banda, sola ricezione, toni); la RB22 per
+  ora è in sola lettura.
+- Retevis RA619 (PMR446): radio nuova: frequenze, toni e scansione dei 16
+  canali che la radio ha già, dal programma del costruttore.
+- Canali DMR: codice colore, slot e contatto nella scheda: tre colonne nuove
+  anche per TYT MD-UV380, MD-UV390, MD-2017, MD-9600, MD-380, MD-390,
+  Baofeng DM-1701, Retevis RT84, RT3S, RT82, RT90, RT3, RT8, Zastone D900,
+  DP880, Radtel RT-27D. Nella colonna «Contatto» si scrive il numero del
+  gruppo, «P» e il numero per una chiamata privata o «*» per la chiamata a
+  tutti; un contatto che manca nella radio viene aggiunto. Il menu «Ordina»
+  ordina anche per questi dati.
+- Galleria: 901 modelli di 64 marche (850 con canali, 771 con impostazioni).
 Novità della 4.102.0:
 - Finestra del firmware: a lavoro finito resta aperta, con i pulsanti «↩
   Torna alla gestione del firmware» e «Chiudi»: nelle procedure a più passi

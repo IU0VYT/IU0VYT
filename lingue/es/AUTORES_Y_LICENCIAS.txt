@@ -562,6 +562,13 @@ DMR-6X2 y DMR-6X2 PRO): de dmrconfig anytone_ht.c, anytone_ht-map.h y serial.c; 
 (comparación) anytone_interface.cc, anytone_codeplug.hh, d868uv_codeplug.cc y
 dmr6x2uv_codeplug.hh. Archivos de IU0VYT Flash: drv_anytone.go y
 genemu_anytone_other.go.
+Desde la 4.103 también: Ailunce HD1 y HD2 (drv_hd1.go, settings_hd1.go,
+genemu_hd1_other.go), a partir de dos propuestas de cambio de qdmr aún no incorporadas
+(n.º 1028, de Thomas Schlieter, y n.º 1063; GNU GPL v3); familia Kydera (Retevis RT73,
+Radioddity DB25-D, Retevis RB22: drv_kydera.go, genemu_kydera_other.go), a partir de la
+rama «rt73» de qdmr y, como fuente de información, de «cperadiotools» de David Pye
+M0DMP (GNU GPL v3); contactos de los canales DMR de las familias TYT (dmr_tyt.go), a
+partir de uv380.c y md380.c de dmrconfig.
 pruebas, verifica/dmrconfig/tcpdev.c (conexión TCP para dmrconfig, que no se incluye:
 se descarga de su sitio).
 Texto de la licencia de dmrconfig:

@@ -339,6 +339,7 @@ DMR 电台 RD-5R、DM-1801 和 DM-1701 的存储和 USB 协议源自：
 - qdmr（https://github.com/hmatuschek/qdmr），Hannes Matuschek DM3MAT，GNU GPL v3：radioddity_interface.cc、dm1701_codeplug.cc、tyt_interface.cc（用于比对）。
 IU0VYT Flash 中包含派生部分的文件：drv_rdty.go、drv_tyt.go、usb_windows.go、genemu_rdty_other.go、genemu_tyt_other.go、identify.go（自 3.8 起：DMR ID、名称、最近编程日期和 CPS 版本的位置，与 rd5r.c、gd77.c 和 uv380.c 中的 print_id 和 print_version 相同）；用于测试的 verifica/dmrconfig/tcpdev.c（为 dmrconfig 提供 TCP 连接，dmrconfig 本身不包含在内：需从其网站下载）。
 自 4.45 起还包括 AnyTone 系列（AT-D868UV、AT-D878UV、AT-D878UV II、BTECH DMR-6X2 和 DMR-6X2 PRO）：来自 dmrconfig 的 anytone_ht.c、anytone_ht-map.h 和 serial.c；来自 qdmr（对照）的 anytone_interface.cc、anytone_codeplug.hh、d868uv_codeplug.cc 和 dmr6x2uv_codeplug.hh。IU0VYT Flash 的文件：drv_anytone.go 和 genemu_anytone_other.go。
+自 4.103 起还包括：Ailunce HD1 和 HD2（drv_hd1.go、settings_hd1.go、genemu_hd1_other.go），来自 qdmr 两个尚未合并的修改提议（第 1028 号，作者 Thomas Schlieter，以及第 1063 号；GNU GPL v3）；Kydera 系列（Retevis RT73、Radioddity DB25-D、Retevis RB22：drv_kydera.go、genemu_kydera_other.go），来自 qdmr 的「rt73」分支，并以 David Pye M0DMP 的「cperadiotools」（GNU GPL v3）作为信息来源；TYT 各系列 DMR 信道的联系人（dmr_tyt.go），来自 dmrconfig 的 uv380.c 和 md380.c。
 dmrconfig 许可证全文：
 
   BSD 3-Clause License

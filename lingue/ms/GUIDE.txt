@@ -1,6 +1,6 @@
 IU0VYT FLASH - SALURAN, PENGULANG DAN PERISIAN TEGAR RADIO PEMANCAR-PENERIMA
 ===========================================================================
-Versi 4.102.0 - satu fail boleh laku sahaja, tanpa pemasangan, antara muka dalam 13 bahasa.
+Versi 4.103.0 - satu fail boleh laku sahaja, tanpa pemasangan, antara muka dalam 13 bahasa.
 Pengarang: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Laman web: https://iu0vyt.github.io/IU0VYT/
 Kod sumber dan keluaran: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,24 @@ SEBARANG JAMINAN): lihat LICENSE.txt dan AUTHORS_AND_LICENSES.txt.
 Ini ialah terjemahan bahasa Melayu bagi LEGGIMI.txt (teks asal bahasa Itali ialah teks
 rujukan). Berita versi terdahulu ada dalam CHANGELOG.txt bahasa Itali dalam folder
 utama (CHANGELOG.txt di sini mengandungi entri 4.14 yang diterjemahkan).
+Baharu dalam 4.103.0:
+- Retevis (Ailunce) HD1 dan HD2: radio baharu: 3000 saluran analog dan DMR yang
+  boleh dicipta, diubah dan dipadam; lajur «Zon», «Kod warna», «Slot» dan
+  «Kenalan»; antara tetapan: ID DMR dan nama radio, squelch, pengumuman suara
+  dan nama zon. Protokol dan memori daripada sumber bebas (qdmr).
+- Retevis RT73, Radioddity DB25-D dan Retevis RB22 (keluarga Kydera): radio
+  baharu: pada RT73 dan DB25-D, saluran yang sudah ada dalam radio boleh diubah
+  (nama, frekuensi, kuasa, lebar jalur, terima sahaja, ton); RB22 buat masa ini
+  baca sahaja.
+- Retevis RA619 (PMR446): radio baharu: frekuensi, ton dan imbasan bagi 16
+  saluran yang sudah ada dalam radio, daripada program pengeluar.
+- Saluran DMR: kod warna, slot dan kenalan dalam tab: tiga lajur baharu juga
+  untuk TYT MD-UV380, MD-UV390, MD-2017, MD-9600, MD-380, MD-390, Baofeng
+  DM-1701, Retevis RT84, RT3S, RT82, RT90, RT3, RT8, Zastone D900, DP880, Radtel
+  RT-27D. Dalam lajur «Kenalan» taip nombor kumpulan, «P» dan nombor untuk
+  panggilan peribadi atau «*» untuk panggilan semua; kenalan yang tiada dalam
+  radio akan ditambah. Menu «Isih» juga mengisih mengikut data ini.
+- Galeri: 901 model daripada 64 jenama (850 dengan saluran, 771 dengan tetapan).
 Baharu dalam 4.102.0:
 - Tetingkap perisian tegar: apabila kerja selesai ia kekal terbuka, dengan
   butang «↩ Kembali ke pengurusan perisian tegar» dan «Tutup»: dalam prosedur

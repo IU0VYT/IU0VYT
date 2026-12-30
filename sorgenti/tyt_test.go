@@ -253,6 +253,26 @@ func TestTytDmrconfig(t *testing.T) {
 	if ana < 0 || dig < 0 || len(free) < 3 || inZone < 0 {
 		t.Fatalf("memoria di prova inadatta: %d %d %d %v", ana, dig, inZone, free)
 	}
+	// 4.103: codice colore, slot e contatto di un canale DMR che resta DMR (un
+	// contatto che la memoria di prova ha già: dmrconfig qui non riscrive i contatti)
+	dig2, ctext := -1, ""
+	for k := 0; k < tytContUV.n && ctext == ""; k++ {
+		ctext = tytContText(tytContUV.rec(base, k))
+	}
+	for i := 0; i < tytNCh && dig2 < 0; i++ {
+		if c := m.Fam.Get(m, base, i); c != nil && c.Dig && i != dig && i != ana && i != inZone && i != inScan {
+			dig2 = i
+		}
+	}
+	if dig2 < 0 || ctext == "" {
+		t.Fatalf("memoria di prova inadatta per i dati DMR: %d %q", dig2, ctext)
+	}
+	c2 := m.Fam.Get(m, base, dig2)
+	c2.CC, c2.Slot, c2.Contact = "9", 3-c2.Slot, ctext
+	if c2.Slot < 1 || c2.Slot > 2 {
+		c2.Slot = 2
+	}
+	edits = append(edits, edit{dig2, c2})
 	for _, e := range edits {
 		if err := m.Fam.Set(m, mine, e.n, e.c); err != nil {
 			t.Fatal(err)
@@ -261,7 +281,8 @@ func TestTytDmrconfig(t *testing.T) {
 	for _, e := range edits {
 		g := m.Fam.Get(m, mine, e.n)
 		if (g == nil) != (e.c == nil) || g != nil && (g.Rx != e.c.Rx || g.Name != e.c.Name || g.Dig != e.c.Dig || g.TxTone != e.c.TxTone ||
-			g.RxTone != e.c.RxTone || g.TxOff != e.c.TxOff || g.Power != e.c.Power) {
+			g.RxTone != e.c.RxTone || g.TxOff != e.c.TxOff || g.Power != e.c.Power ||
+			e.c.CC != "" && (g.CC != e.c.CC || g.Slot != e.c.Slot || g.Contact != e.c.Contact)) {
 			t.Errorf("canale %d riletto: %+v (scritto %+v)", e.n+1, g, e.c)
 		}
 	}

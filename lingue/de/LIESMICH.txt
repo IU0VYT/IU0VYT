@@ -1,6 +1,6 @@
 IU0VYT FLASH - KANÄLE, RELAIS UND FIRMWARE VON FUNKGERÄTEN
 ==========================================================
-Version 4.102.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
+Version 4.103.0 - eine einzige ausführbare Datei, keine Installation, Oberfläche in 13
 Sprachen.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
@@ -11,6 +11,26 @@ Dies ist die deutsche Übersetzung von LEGGIMI.txt (das italienische Original is
 maßgebliche Text). Die Neuerungen früherer Versionen stehen im italienischen
 CHANGELOG.txt im Hauptordner (CHANGELOG.txt hier enthält den übersetzten Eintrag
 4.13).
+Neu in 4.103.0:
+- Retevis (Ailunce) HD1 und HD2: neue Funkgeräte: 3000 analoge und DMR-Kanäle,
+  die sich anlegen, ändern und löschen lassen; Spalten «Zonen», «Color Code»,
+  «Slot» und «Kontakt»; unter den Einstellungen DMR-ID und Name des
+  Funkgeräts, Squelch, Sprachansagen und Zonennamen. Protokoll und Speicher
+  aus einer freien Quelle (qdmr).
+- Retevis RT73, Radioddity DB25-D und Retevis RB22 (Kydera-Familie): neue
+  Funkgeräte: bei RT73 und DB25-D lassen sich die Kanäle ändern, die das
+  Funkgerät schon hat (Name, Frequenzen, Leistung, Bandbreite, Nur-Empfang,
+  Töne); das RB22 ist vorerst nur lesbar.
+- Retevis RA619 (PMR446): neues Funkgerät: Frequenzen, Töne und Scan der 16
+  Kanäle, die das Funkgerät schon hat, aus dem Herstellerprogramm.
+- DMR-Kanäle: Color Code, Slot und Kontakt im Reiter: drei neue Spalten auch
+  für TYT MD-UV380, MD-UV390, MD-2017, MD-9600, MD-380, MD-390, Baofeng
+  DM-1701, Retevis RT84, RT3S, RT82, RT90, RT3, RT8, Zastone D900, DP880,
+  Radtel RT-27D. In die Spalte «Kontakt» kommt die Gruppennummer, «P» und die
+  Nummer für einen Einzelruf oder «*» für den Ruf an alle; ein Kontakt, der im
+  Funkgerät fehlt, wird hinzugefügt. Das Menü «Sortieren» sortiert auch nach
+  diesen Angaben.
+- Galerie: 901 Modelle von 64 Marken (850 mit Kanälen, 771 mit Einstellungen).
 Neu in 4.102.0:
 - Firmware-Fenster: nach Abschluss eines Vorgangs bleibt es geöffnet, mit den
   Schaltflächen «↩ Zurück zur Firmware-Verwaltung» und «Schließen»: bei

@@ -42,6 +42,15 @@ type Chan struct {
 	// 4.72: banchi di cui fa parte il canale nelle radio dove un canale può stare
 	// in più banchi (BJ-8300 con TEMPRA): numeri da 1 in ordine, «1,3,16»
 	Banks string `json:"banks,omitempty"`
+	// 4.103: dati dei canali DMR, nelle radio dove il programma li gestisce
+	// (Ailunce HD1 e HD2; colonne «Codice colore», «Slot» e «Contatto»).
+	// CC: codice colore, da «0» a «15»; Slot: 1 o 2; Contact: chi si chiama — il
+	// numero del gruppo («222»), «P» e il numero per una chiamata privata
+	// («P2221234»), «*» per la chiamata a tutti. Vuoti (0 per lo slot) = il dato
+	// non c'è o resta com'è; valgono solo sui canali digitali
+	CC      string `json:"cc,omitempty"`
+	Slot    int    `json:"slot,omitempty"`
+	Contact string `json:"contact,omitempty"`
 }
 
 type Report struct {

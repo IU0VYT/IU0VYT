@@ -7,6 +7,28 @@ complet des versions précédentes (1.0 - 4.12) se trouve dans l'original italie
 CHANGELOG.txt, dans le dossier principal du paquet ; les principales nouveautés de
 chaque version sont aussi résumées dans LISEZMOI.txt.
 
+4.103.0 (30/12/2026)
+--------------------
+- Retevis (Ailunce) HD1 et HD2 : nouvelles radios : 3000 canaux analogiques
+  et DMR, que l'on crée, modifie et supprime ; colonnes « Zones », « Code
+  couleur », « Slot » et « Contact » ; parmi les réglages, ID DMR et nom de
+  la radio, squelch, annonces vocales et noms des zones. Protocole et
+  mémoire d'après une source libre (qdmr).
+- Retevis RT73, Radioddity DB25-D et Retevis RB22 (famille Kydera) :
+  nouvelles radios : sur la RT73 et la DB25-D on modifie les canaux que la
+  radio a déjà (nom, fréquences, puissance, largeur de bande, réception
+  seule, tons) ; la RB22 est pour l'instant en lecture seule.
+- Retevis RA619 (PMR446) : nouvelle radio : fréquences, tons et balayage des
+  16 canaux que la radio a déjà, d'après le programme du constructeur.
+- Canaux DMR : code couleur, slot et contact dans l'onglet : trois nouvelles
+  colonnes aussi pour TYT MD-UV380, MD-UV390, MD-2017, MD-9600, MD-380,
+  MD-390, Baofeng DM-1701, Retevis RT84, RT3S, RT82, RT90, RT3, RT8, Zastone
+  D900, DP880, Radtel RT-27D. Dans la colonne « Contact » on saisit le
+  numéro du groupe, « P » et le numéro pour un appel privé ou « * » pour
+  l'appel général ; un contact absent de la radio est ajouté. Le menu «
+  Trier » trie aussi selon ces données.
+- Galerie : 901 modèles de 64 marques (850 avec canaux, 771 avec réglages).
+
 4.102.0 (30/12/2026)
 --------------------
 - Fenêtre du firmware : à la fin d'une opération elle reste ouverte, avec

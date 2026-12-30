@@ -1375,7 +1375,15 @@ ed8b9908	Larga
 61e6be1a	No
 f794bd70	Zona del canale: sul display la radio mostra i canali per zona
 0bf4ed12	Posizione del ponte: locatore (es. JN61FV) oppure latitudine e longitudine in gradi (es. 41.9028, 12.4964); vuoto = nessuna. La radio la usa per le funzioni legate alla distanza dal ponte, come la «Local zone» di Ferrite e Hiram
+45791c42	Codice colore
+b6effc38	Codice colore del canale DMR, da 0 a 15: deve essere quello del ponte
+f0c19391	Slot
+b44d2929	Slot del canale DMR: 1 oppure 2
+9a6a2c39	Contatto
+ee7cecb2	Chi chiama il canale DMR: il numero del gruppo (es. 222), «P» e il numero per una chiamata privata (es. P2221234), «*» per la chiamata a tutti; vuoto = nessun contatto. Un contatto che manca nella radio viene aggiunto
+86379167	Zone
 fe30a074	Banchi
+39ec1eaf	Zone di cui fa parte il canale: i numeri separati da una virgola (es. 1,3); vuoto = nessuna. Un canale può stare in più zone
 5a8ae451	Banchi di cui fa parte il canale: i numeri separati da una virgola (es. 1,3); vuoto = nessuno. Un canale può stare in più banchi
 69f3ae85	Zona {0}
 c08ef3ef	Leggi prima la radio o apri un suo file.
@@ -1494,6 +1502,11 @@ c1a2e3a6	Codice DCS non disponibile sulla {0}
 309ccaaf	Nome adattato alla radio: «{0}» (max {1} caratteri ammessi)
 1280ef3c	Nome accorciato a {0} caratteri.
 860e2c8f	Posizione non valida: scrivi un locatore (es. JN61FV) oppure latitudine e longitudine in gradi (es. 41.9028, 12.4964)
+2bcd89c6	Questo dato vale solo sui canali digitali (cambia prima il modo)
+d2c638bb	Codice colore non valido: scrivi un numero da 0 a 15
+2ddc4b1d	Slot non valido: 1 oppure 2
+973363a6	Contatto non valido: scrivi il numero del gruppo (es. 222), «P» e il numero per una chiamata privata (es. P2221234) oppure «*» per la chiamata a tutti
+17f20649	Zone non valide: scrivi i numeri delle zone separati da una virgola (es. 1,3)
 ca2c7403	Banchi non validi: scrivi i numeri dei banchi separati da una virgola (es. 1,3)
 6019487d	Sposta su
 6c6ecbc1	Sposta giù
@@ -1560,6 +1573,9 @@ c94c6663	Per scansione
 4d4df78e	Per zona
 3c8ea529	Per locatore
 5915a75f	Per banco
+73632729	Per codice colore
+b4494720	Per slot
+e65ade60	Per contatto
 eb8bc588	Guida breve, tasti rapidi e manuale utente (F1)
 d64e2776	Chiudi il programma
 365bce91	Interrompe questa ricerca (riparte da sola al prossimo collegamento; per non usarla più: scheda Identifica)
@@ -2194,6 +2210,14 @@ b2c36c5b	Retevis
 395b1ba5	TYT MD-9600
 b6fd9aa9	Programmi Retevis
 a13edfdb	Baofeng DM-1702
+40e55457	Kydera CDR-300UV
+f1331328	Radioddity
+7ed48079	Retevis RT73
+f239dd3f	Download center Radioddity
+3e51a28d	Ailunce HD1
+41ac1d09	Ailunce HD1 GPS
+3b519dd4	Ailunce HD2
+938964b0	Ailunce HD2 GPS
 2d5d8109	200 canali, cavo SCU-35 nella presa del microfono. A differenza di CHIRP, il simplex scritto dalla radio resta simplex e uno scostamento che non è multiplo del passo della radio diventa una frequenza di trasmissione separata.
 06a3659f	Le radio che dichiarano il sottotipo 3 hanno una scheda a parte: il programma indica quella giusta.
 88465fa6	Yaesu
@@ -2267,7 +2291,6 @@ d24d4b70	Firmware Hiram, non ufficiale e derivato da Ferrite (licenza PolyForm N
 40bc82d1	Con il firmware libero OpenGD77 la radio compare come porta seriale USB e usa un altro protocollo: apri la scheda «OpenGD77».
 b11d1334	Dalla 4.16 anche i firmware NUNU di kamilsss655 (memoria di egzumer, 115200 baud), UV-KX di joaquim.org (230 canali) e, con la scheda «OSFW o originale modificato», i firmware originali ritoccati con le bande ampliate (uvmod-kitchen, raccolta di Tunas1337).
 445a11ea	Con il firmware libero OpenGD77 la radio accesa compare come porta seriale USB: 1024 canali analogici o DMR, letti e scritti come nel programma libero qdmr. Si scrivono solo i canali e le zone; contatti, gruppi, impostazioni e taratura non si toccano.
-f1331328	Radioddity
 45b42fc6	GD-77 / GD-77S (firmware OpenGD77)
 9bf2d4d9	TYT MD-760
 9aae2a08	Sito di OpenGD77
@@ -2307,7 +2330,6 @@ d6d1a0a5	Radio a 900 MHz (banda non usata in Italia), sempre a banda stretta. I 
 6a54dc65	Il confronto è stato fatto sul codice dei programmi dei costruttori: non è ancora provato con una radio vera. Leggi prima la radio: se il modello non è quello giusto la radio non risponde e non viene modificata.
 336dd64b	Nella tabella dei modelli equivalenti di CHIRP questa radio corrisponde a un modello già gestito dal programma: si usa lo stesso driver, verificato con i test automatici.
 5ceaf573	Il programma del costruttore («BT-8000 CPS» v1.10.4) usa lo stesso comando di aggancio e legge e scrive le stesse aree di memoria del programma della Radioddity GS-10B: si usa il driver della GS-10B (256 canali).{0}
-f239dd3f	Download center Radioddity
 f06375c3	Il programma del costruttore («Radioddity GC-5 CPS») è lo stesso della serie Baofeng UV-17R (cambiano solo le scritte): si usa il driver della UV-17R.{0}
 71904257	Trivox
 21c25df8	Il programma del costruttore («Radioddity Trivox CPS» v1.3.3) è lo stesso della Radtel RT-950 Pro e della Bajeton BJ-9000, con la stessa identificazione della radio: si usano gli stessi driver (990 canali; 960 con i firmware più vecchi).{0}
@@ -2940,9 +2962,13 @@ a538e6da	Bajeton zona {0} n. {1} ({2})
 3a692422	{0}: nome "{1}" accorciato in "{2}"
 42601f86	versione non valida: {0}
 db6b528d	conversione non riuscita: {0}
+2b415186	contatto non valido: scrivi il numero del gruppo (es. 222), «P» e il numero per una chiamata privata (es. P2221234) oppure «*» per la chiamata a tutti
+8f85f298	il contatto {0} non è nell'elenco della radio e non c'è posto per aggiungerlo ({1} contatti)
+439aa1ad	canale {0}: codice colore non valido: scrivi un numero da 0 a 15
+bb3250bb	canale {0}: slot non valido: 1 oppure 2
+ec862372	canale {0}: {1}
 15af9b01	modello registrato due volte: {0}
 0a195042	modello senza canali: {0}
-ec862372	canale {0}: {1}
 88098e0a	canale {0}: la radio memorizza {1} MHz al posto di {2} MHz (il passo di quella banda)
 fc6dde95	errore interno: il canale {0} non si rilegge uguale
 9fc7ca1c	canale {0}: frequenza RX non valida
@@ -3631,6 +3657,28 @@ cefef57a	il firmware della radio è {0}: serve il {1} o successivo
 9b84293d	Lettura ({0})
 47c8c138	Versione del firmware
 f32b31e9	Scrittura ({0})
+6bc1667e	Radio DMR bibanda; protocollo e mappa della memoria da una fonte libera (qdmr). Canali analogici e DMR: nome, frequenze, potenza, larghezza di banda, toni, scansione e zone. Dei canali DMR si regolano anche codice colore, slot e contatto: nella colonna «Contatto» si scrive il numero del gruppo (es. 222), «P» e il numero per una chiamata privata oppure «*» per la chiamata a tutti; un contatto che manca nell'elenco della radio viene aggiunto. Un canale DMR nuovo senza questi dati nasce con codice colore 1, slot 1 e senza contatto. Liste di ricezione e gli altri dati DMR restano com'erano. Nella colonna «Zone» si scrivono i numeri delle zone di cui fa parte il canale (fino a 64 canali per zona): un canale nuovo senza zone non entra in nessuna zona, e una zona che non c'era viene creata con il nome «Zone» e il suo numero. Un canale cancellato viene tolto dalle zone. Fra le impostazioni: ID DMR e nome della radio, squelch, annunci vocali e nomi delle zone. Si scrive solo una memoria letta da una radio. Dopo ogni lettura e ogni scrittura la radio si riavvia. Non provata su una radio vera: prima la sola lettura.
+529a15cc	Retevis (Ailunce) HD1
+559a1a85	Retevis (Ailunce) HD2
+d5727277	tono non valido
+62851954	codice DCS non valido
+57a96d8b	canale {0}: zone non valide: scrivi i numeri delle zone da 1 a {1} separati da una virgola (es. 1,3)
+2bb11f14	canale {0}: la zona {1} è piena ({2} canali)
+57a99ce0	immagine della memoria non valida
+7f3e2c93	canale {0}: la frequenza {1} MHz non si può memorizzare in questa radio (passo minimo 10 Hz)
+cf1b8149	canale {0}: nome più lungo di {1} caratteri
+fc9ac41c	canale {0}: il nome ammette solo lettere non accentate, cifre e segni comuni
+7c9a286a	la frequenza {0} MHz non si può memorizzare in questa radio (passo minimo 10 Hz)
+e8680f34	risposta incompleta ({0} byte su {1})
+cc389a74	risposta non prevista dalla radio
+b5d4a6e9	la radio non risponde all'avvio della programmazione: è spenta, è sulla porta sbagliata o non è una HD2
+466f4f72	la radio non ha detto quale firmware ha ({0} byte su 35)
+5b0cd735	la radio collegata si presenta come «{0}»: non è una {1}. Niente è stato letto né scritto
+fb9d1df5	la radio non ha confermato la trama {0}
+23b151e3	questa scheda non è stata letta da una radio: niente è stato scritto. Leggi prima la radio, poi modifica o incolla i canali
+c917d99c	il file non viene da una {0}: niente è stato scritto
+44bf9bff	la radio non ha accettato l'avvio della scrittura: niente è stato scritto
+90f2d5cb	{0} su {1}: la scrittura è incompleta. Rileggi la radio e controlla i canali; se serve, riscrivi
 337f88dc	Lanchonlh HG-UV98
 62ec1ba4	Accendi la radio con il cavo collegato (9600 baud, parità pari). 128 canali con nomi di 8 caratteri; il blocco del canale occupato si conserva. Driver di CHIRP (versione «alpha»): controlla le impostazioni anche con il programma del costruttore.
 d891419a	modello non corrispondente (identificativo {0})
@@ -3937,6 +3985,40 @@ deae1ad9	Accendi la radio con il cavo collegato. 16 canali UHF senza nomi. Drive
 44431168	KYD IP-620 (Argut A-36)
 d4c8352a	Accendi la radio con il cavo collegato. 200 canali senza nomi (CHIRP non li gestisce); blocco del canale occupato, esclusione e scansione si conservano. Il driver di CHIRP è sperimentale e scrive la potenza alta come bassa: qui la potenza si scrive com'è nella memoria della radio (bassa, media, alta). La gamma 300-340 MHz esiste solo sulla versione russa (Argut A-36).
 0ded9218	identificativo della radio sconosciuto ({0}): è il modello giusto?
+7c056f75	Radio DMR della famiglia Kydera; protocollo e mappa della memoria da fonti libere. Si leggono tutti i canali, nell'ordine delle zone della radio. Di un canale che la radio ha già si cambiano nome, frequenze, potenza, larghezza di banda, sola ricezione e, nei canali analogici, i toni; zone, contatti, liste e impostazioni restano quelli della radio. Un canale non si crea, non si cancella e non cambia tipo.
+afedf8c6	{0}Si scrive solo un file letto dalla stessa radio. Non provata su una radio vera: prima la sola lettura.
+6801e331	Retevis RB22
+85580fc7	Radio DMR della famiglia Kydera (stesso programma della RT73). Per ora SOLA LETTURA: i canali si leggono e si possono salvare o convertire, ma la scrittura nella radio resta spenta finché una lettura dal vero non conferma che la memoria è quella della RT73.
+dd89d206	memoria incompleta ({0} byte)
+b60e2e3d	zone e canali dichiarati ({0} e {1}, con {2} contatti) non stanno nella memoria letta
+d068dcd1	la zona {0} comincia alla riga {1} invece che alla {2}
+69144f48	i canali delle zone sono {0}, quelli dichiarati {1}
+dda6fbc2	il canale {0} ha una frequenza impossibile ({1} Hz)
+7c496f94	il tono {0} non è fra quelli di questa radio
+9454661b	il codice {0} non è fra quelli di questa radio
+4c3523fa	il canale {0} della {1} non c'è nella radio: per ora si modificano solo i canali che la radio ha già
+116bc6a9	il canale {0} della {1} non si può cancellare: su questa radio il programma non rifà ancora le zone
+06bab4da	il canale {0} della {1} è digitale: i toni valgono solo per i canali analogici
+a560e37b	il canale {0} della {1} non può passare da analogico a digitale o viceversa: il tipo resta quello della radio
+d30bce3c	immagine della memoria non valida: {0}
+caa499a7	canale {0}: frequenza fuori dalle gamme della {1}
+9aba4a4e	senza sigla
+02b18c21	la radio collegata si presenta come «{0}»: non è una {1} {2}. Niente è stato letto né scritto
+7290ee50	risposta della radio non riconosciuta: non è una {0} {1}
+933957ff	la radio dichiara {0} blocchi di memoria: valore non previsto, lettura non avviata
+b5743286	lettura del blocco {0} di {1} non riuscita ({2} byte su {3})
+6fe92722	la radio ha chiuso la lettura in modo non previsto
+c72d733b	la memoria letta non ha la struttura che il programma conosce ({0}): per prudenza non viene usata
+445c2541	la {0} per ora è in sola lettura: niente è stato scritto nella radio
+06b7ab67	questa scheda non è stata letta da una radio: niente è stato scritto. Leggi prima la radio e modifica i suoi canali
+3c73456f	il file non ha una struttura valida ({0}): niente è stato scritto
+28c6e0cb	la radio collegata non è quella da cui è stato letto questo file (dati dell'apparato diversi): niente è stato scritto. Leggi prima la radio
+a547e183	zone o canali della radio sono cambiati dopo la lettura di questo file: niente è stato scritto. Leggi di nuovo la radio
+62d57f54	il canale {0} della radio non è più quello del file: niente è stato scritto. Leggi di nuovo la radio
+fce9654b	Nessuna differenza: la radio ha già questi canali
+549e795b	la radio non risponde alla richiesta di scrittura: niente è stato scritto
+a621daf0	risposta della radio non riconosciuta: niente è stato scritto
+18ac0299	la radio non ha confermato il blocco {0} di {1}: la scrittura è incompleta. Rileggi la radio e controlla i canali; se serve, riscrivi
 ec43d958	Bassa 4 W
 b5f43f8c	Veicolare: collega il cavo di programmazione alla presa del microfono e accendi la radio.
 94643e08	Le altre opzioni dei canali (VOX, PTT ID, DTMF, compander o scrambler, blocco su canale occupato) si conservano. Driver di CHIRP (sperimentale), provato con una radio simulata: prima la sola lettura.
@@ -3952,7 +4034,7 @@ ca9d56c8	{0}Veicolare a due bande: i canali 1-128 sono quelli della banda superi
 a23d81e0	ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789#*-+
 e5da44c4	PROGRA
 910b16dd	999 canali (1-999) con nomi di 6 caratteri. Veicolare: collega il cavo di programmazione e accendi la radio. Subtono o codice DCS anche diversi fra trasmissione e ricezione. A ogni modifica di un canale restano passo, compander, scrambler, «talk around» e segnalazioni; le altre opzioni tornano ai valori di un canale nuovo (come in CHIRP). {0}
-365c05ef	Radio DMR a una banda. USB in modalità DFU: serve il driver USB del programma del costruttore (STTub30) oppure WinUSB installato con Zadig. Memoria come nel programma libero dmrconfig, confrontata con il suo codice. Si modificano frequenze, nomi (16 caratteri), modo (analogico / DMR), potenza, banda, toni e solo ricezione; per i canali DMR color code, slot, contatto e lista dei gruppi restano quelli impostati (i canali DMR nuovi: color code 1, slot 1, senza contatto). Contatti, gruppi, messaggi e rubrica non si toccano. Se la radio risponde con un altro nome il programma si ferma prima di leggere o scrivere. Non provata su una radio vera: prima la sola lettura.
+58ba57ca	Radio DMR a una banda. USB in modalità DFU: serve il driver USB del programma del costruttore (STTub30) oppure WinUSB installato con Zadig. Memoria come nel programma libero dmrconfig, confrontata con il suo codice. Si modificano frequenze, nomi (16 caratteri), modo (analogico / DMR), potenza, banda, toni e solo ricezione; per i canali DMR anche codice colore, slot e contatto, nelle colonne della scheda (un contatto che manca nell'elenco della radio viene aggiunto; la lista dei gruppi resta quella impostata; un canale DMR nuovo nasce con codice colore 1 e slot 1). Gli altri contatti, i gruppi, i messaggi e la rubrica non si toccano. Se la radio risponde con un altro nome il programma si ferma prima di leggere o scrivere. Non provata su una radio vera: prima la sola lettura.
 86b8a3a2	TYT MD-380 / Retevis RT3 / RT8
 ee9fe592	TYT MD-390
 39472ff4	Zastone D900
@@ -4028,6 +4110,17 @@ b0984978	la radio non è entrata in modalità di programmazione dopo 5 tentativi
 6ea9eec9	Radio veicolare. 500 canali con nomi di 8 caratteri. {0}La radio trasmette solo nelle gamme della sua versione (scritta nella memoria): fuori da quelle il canale diventa di sola ricezione, come in CHIRP. Compander, riduzione del rumore, scrambler e le altre opzioni del canale si conservano. Driver di CHIRP (sperimentale).
 1340aa69	La radio si presenta come una AnyTone AT-779UV.
 23017fe1	versione di banda {0}
+02843cd6	Radio PMR446 con 16 canali, senza nomi; protocollo ricavato dal programma del costruttore. Si leggono i canali e si cambiano frequenze, toni e scansione di quelli che la radio ha già; potenza, banda e impostazioni restano quelle della radio. Un canale vuoto non si crea e un canale non si cancella. Si scrive solo un file letto dalla radio. Non provata su una radio vera: prima la sola lettura.
+9c9e9d66	Retevis RA619 (PMR446)
+a127b03e	Predefinita
+7c28488a	il canale {0} della {1} non si può cancellare: il programma non conosce ancora le opzioni di questa radio
+8b0901b2	il canale {0} della {1} è vuoto nella radio: per ora si modificano solo i canali che la radio ha già
+34f8c02f	frequenza non rappresentabile (passo di 10 Hz)
+e6f4b273	risposta della radio non riconosciuta ({0}): non è una {1} {2}
+a815fbed	identificazione incompleta ({0} byte invece di {1})
+4a24548a	la radio collegata non è quella da cui è stato letto questo file (identificazione diversa): niente è stato scritto. Leggi prima la radio
+a6da8653	il canale {0} nel file è vuoto e nella radio no: su questa radio i canali non si cancellano. Niente è stato scritto
+4a5dbbb6	il canale {0} è vuoto nella radio: per ora si modificano solo i canali che la radio ha già. Niente è stato scritto
 1334d522	Retevis RA86
 b7a59bfc	{0}Veicolare GMRS: collega il cavo di programmazione e accendi la radio. I canali «ripetitore» 15-22 della radio (RPTR15…RPTR22) non si mostrano e non si toccano. {1}
 ce27bd36	Driver di CHIRP, provato con una radio simulata: prima la sola lettura.
@@ -4163,7 +4256,6 @@ fe1ad29c	PROIUAM
 06f0c626	Retevis RT27 (PMR446)
 6a46c192	frequenza {0} non impostabile su questa radio
 cae35e1b	questa radio usa la prima versione della memoria, che il programma non gestisce ancora: niente è stato letto né scritto
-e6f4b273	risposta della radio non riconosciuta ({0}): non è una {1} {2}
 6a722258	la radio collegata ha una versione della memoria diversa da quella di questo file: niente è stato scritto. Leggi prima la radio
 28765520	questo file non è stato letto da questa radio (taratura diversa): niente è stato scritto. Leggi prima la radio e copia i canali nella sua scheda
 ce89f10c	Retevis RT45P
@@ -4545,7 +4637,7 @@ d1600964	TM-D710_CloneMode
 4ab324fb	Kenwood TM-D710GA / TM-D710GE (copia intera)
 e1a6939d	Kenwood TM-D750A / TM-D750E
 1bfe26a6	Veicolare: cavo USB della radio (la radio compare come porta seriale), radio accesa normalmente. Driver sperimentale, provato con una radio simulata: prima la sola lettura.
-7e0d9a2f	Radio DMR collegata via USB in modalità DFU: serve il driver USB del costruttore (pacchetto «DM-1701 CPS», cartella «DM-1701 USB Driver», lo stesso usato dal suo programma: si installa con il pulsante «Installa il driver USB…» della finestra «Leggi dalla radio») oppure il driver generico WinUSB installato con Zadig. Memoria e protocollo come nei programmi liberi dmrconfig e qdmr, confrontati con il codice di dmrconfig. Si modificano frequenze, nomi (16 caratteri), modo (analogico / DMR), potenza, banda, toni e solo ricezione; per i canali DMR color code, slot, contatto e lista dei gruppi restano quelli impostati (i canali DMR nuovi: color code 1, slot 1, senza contatto). Contatti, gruppi, messaggi, rubrica e impostazioni della radio non si toccano. La scrittura cancella e riscrive la memoria dei canali (circa 1 minuto).
+e9c3fdaf	Radio DMR collegata via USB in modalità DFU: serve il driver USB del costruttore (pacchetto «DM-1701 CPS», cartella «DM-1701 USB Driver», lo stesso usato dal suo programma: si installa con il pulsante «Installa il driver USB…» della finestra «Leggi dalla radio») oppure il driver generico WinUSB installato con Zadig. Memoria e protocollo come nei programmi liberi dmrconfig e qdmr, confrontati con il codice di dmrconfig. Si modificano frequenze, nomi (16 caratteri), modo (analogico / DMR), potenza, banda, toni e solo ricezione; per i canali DMR anche codice colore, slot e contatto, nelle colonne della scheda (un contatto che manca nell'elenco della radio viene aggiunto; la lista dei gruppi resta quella impostata; un canale DMR nuovo nasce con codice colore 1 e slot 1). Gli altri contatti, i gruppi, i messaggi, la rubrica e le impostazioni della radio non si toccano. La scrittura cancella e riscrive la memoria dei canali (circa 1 minuto).
 2219008e	TYT MD-UV390 / Retevis RT3S
 1e8c276f	TYT MD-2017 / Retevis RT82
 33c3b9a7	Come la Baofeng DM-1701: stessa memoria e stesso protocollo (il programma libero dmrconfig usa lo stesso codice). USB in modalità DFU: serve il driver USB del programma del costruttore (STTub30) oppure WinUSB installato con Zadig. Se la radio risponde con un altro nome il programma si ferma prima di leggere o scrivere. Non provata su una radio vera: prima la sola lettura.
@@ -6394,6 +6486,14 @@ f45bf3a6	Nel programma del costruttore: SITE (solo sulla radio), TONE (trasmette
 2bbd1196	Retroilluminazione in attesa
 0b5941f8	Retroilluminazione in ricezione
 ef9a5c67	Retroilluminazione in trasmissione
+f4d1b518	Ascolto
+5bca199b	descrizione della memoria di qdmr (fonte libera)
+e0431ce4	Numero DMR personale (ID radio), assegnato da RadioID.net al nominativo. È il primo dell'elenco degli ID della radio, quello che usano i canali nuovi.
+3ca815f0	Nome abbinato al primo ID DMR (di solito il nominativo), fino a 16 caratteri.
+aee885bd	Soglia del silenziatore in FM, da 0 (sempre aperto) a 9.
+f686a231	Annunci vocali
+2bad5882	Nome della zona {0}
+942cf226	Nome della zona mostrato dalla radio, fino a 16 caratteri. Le zone si formano dalla colonna «Zone» dei canali.
 059fefdd	D-STAR · MYCALL
 3beeb9e0	D-STAR · URCALL
 68b766b7	D-STAR · RPT

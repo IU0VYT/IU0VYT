@@ -2814,7 +2814,6 @@ e65453b1	invalid radio answer
 fe4cfcf0	invalid answer to the connection: is it a Quansheng TK11?
 b212ef93	Radio firmware: {0}
 7d04058b	the radio did not confirm the write
-7e0d9a2f	DMR radio connected via USB in DFU mode: you need the manufacturer's USB driver (package «DM-1701 CPS», folder «DM-1701 USB Driver», the same used by its program: it is installed with the «Install the USB driver…» button of the «Read from radio» window) or the generic WinUSB driver installed with Zadig. Memory and protocol as in the free programs dmrconfig and qdmr, checked against the dmrconfig code. You can change frequencies, names (16 characters), mode (analog / DMR), power, bandwidth, tones and receive only; for DMR channels color code, slot, contact and group list stay as set (new DMR channels: color code 1, slot 1, no contact). Contacts, groups, messages, address book and radio settings are not touched. Writing erases and rewrites the channel memory (about 1 minute).
 87b16176	channel {0} outside the memory
 696a4209	USB request rejected by the radio (error {0})
 5fcd787f	USB answer too long
@@ -7528,7 +7527,6 @@ cbd1b3e1	memory description from qdmr, editcp and dmrconfig (general settings of
 609e70c7	TYT-MD9600
 bb38d151	TYT-MD380
 2b1b6bc2	TYT-MD380-B
-365c05ef	Single-band DMR radio. USB in DFU mode: you need the USB driver of the manufacturer's program (STTub30) or WinUSB installed with Zadig. Memory as in the free program dmrconfig, checked against its code. You can change frequencies, names (16 characters), mode (analog / DMR), power, bandwidth, tones and receive only; for DMR channels color code, slot, contact and group list stay as set (new DMR channels: color code 1, slot 1, no contact). Contacts, groups, messages and address book are not touched. If the radio answers with a different name, the program stops before reading or writing. Not tested on a real radio: read only first.
 7dce1fe4	Up to four characters (digits and letters A to F). Empty = no password.
 9b67eddc	Four characters (digits and letters A to F), or empty (no password).
 61d05e1d	Four digits, or empty (no password).
@@ -7729,3 +7727,105 @@ c3595aca	Reading the settings before writing…
 fa5c9416	The channels have been written. The settings have not: the radio did not answer the settings commands.
 21540bc4	Writing the settings…
 15a99fb5	the radio refused these settings: {0} (the channels and the other items have been written)
+45791c42	Color code
+b6effc38	Color code of the DMR channel, from 0 to 15: it must be the repeater's one
+f0c19391	Slot
+b44d2929	Slot of the DMR channel: 1 or 2
+9a6a2c39	Contact
+ee7cecb2	Who the DMR channel calls: the group number (e.g. 222), «P» and the number for a private call (e.g. P2221234), «*» for the all call; empty = no contact. A contact missing from the radio is added
+86379167	Zones
+39ec1eaf	Zones the channel belongs to: the numbers separated by a comma (e.g. 1,3); empty = none. A channel can be in several zones
+2bcd89c6	This value only applies to digital channels (change the mode first)
+d2c638bb	Invalid color code: type a number from 0 to 15
+2ddc4b1d	Invalid slot: 1 or 2
+973363a6	Invalid contact: type the group number (e.g. 222), «P» and the number for a private call (e.g. P2221234) or «*» for the all call
+17f20649	Invalid zones: type the zone numbers separated by a comma (e.g. 1,3)
+73632729	By color code
+b4494720	By slot
+e65ade60	By contact
+a127b03e	Default
+f4d1b518	Listening
+f686a231	Voice prompts
+2bad5882	Name of zone {0}
+942cf226	Zone name shown by the radio, up to 16 characters. Zones are built from the «Zones» column of the channels.
+e0431ce4	Personal DMR number (radio ID), assigned by RadioID.net to the call sign. It is the first of the radio's ID list, the one new channels use.
+3ca815f0	Name paired with the first DMR ID (usually the call sign), up to 16 characters.
+aee885bd	FM squelch threshold, from 0 (always open) to 9.
+5bca199b	qdmr's description of the memory (free source)
+fce9654b	No differences: the radio already has these channels
+9aba4a4e	no model code
+d5727277	invalid tone
+62851954	invalid DCS code
+57a99ce0	invalid memory image
+d30bce3c	invalid memory image: {0}
+cc389a74	unexpected answer from the radio
+e8680f34	incomplete answer ({0} bytes of {1})
+dd89d206	incomplete memory ({0} bytes)
+34f8c02f	frequency cannot be represented (10 Hz step)
+a815fbed	incomplete identification ({0} bytes instead of {1})
+6fe92722	the radio closed the read in an unexpected way
+2b415186	invalid contact: type the group number (e.g. 222), «P» and the number for a private call (e.g. P2221234) or «*» for the all call
+8f85f298	contact {0} is not in the radio's list and there is no room to add it ({1} contacts)
+439aa1ad	channel {0}: invalid color code: type a number from 0 to 15
+bb3250bb	channel {0}: invalid slot: 1 or 2
+57a96d8b	channel {0}: invalid zones: type the zone numbers from 1 to {1} separated by a comma (e.g. 1,3)
+2bb11f14	channel {0}: zone {1} is full ({2} channels)
+7f3e2c93	channel {0}: the frequency {1} MHz cannot be stored in this radio (minimum step 10 Hz)
+cf1b8149	channel {0}: name longer than {1} characters
+fc9ac41c	channel {0}: the name only allows unaccented letters, digits and common signs
+7c9a286a	the frequency {0} MHz cannot be stored in this radio (minimum step 10 Hz)
+b5d4a6e9	the radio does not answer the start of programming: it is off, on the wrong port or not an HD2
+466f4f72	the radio did not say which firmware it has ({0} bytes of 35)
+5b0cd735	the connected radio identifies itself as «{0}»: it is not a {1}. Nothing was read or written
+fb9d1df5	the radio did not confirm frame {0}
+23b151e3	this tab was not read from a radio: nothing was written. Read the radio first, then edit or paste the channels
+c917d99c	the file does not come from a {0}: nothing was written
+44bf9bff	the radio did not accept the start of the write: nothing was written
+90f2d5cb	{0} of {1}: the write is incomplete. Read the radio again and check the channels; rewrite if needed
+b60e2e3d	the declared zones and channels ({0} and {1}, with {2} contacts) do not fit in the memory that was read
+d068dcd1	zone {0} starts at row {1} instead of {2}
+69144f48	the zones hold {0} channels, {1} are declared
+dda6fbc2	channel {0} has an impossible frequency ({1} Hz)
+7c496f94	tone {0} is not among those of this radio
+9454661b	code {0} is not among those of this radio
+4c3523fa	channel {0} of the {1} is not in the radio: for now only the channels the radio already has can be edited
+116bc6a9	channel {0} of the {1} cannot be deleted: on this radio the program does not rebuild the zones yet
+06bab4da	channel {0} of the {1} is digital: tones only apply to analog channels
+a560e37b	channel {0} of the {1} cannot switch from analog to digital or back: the type stays the one in the radio
+caa499a7	channel {0}: frequency outside the ranges of the {1}
+02b18c21	the connected radio identifies itself as «{0}»: it is not a {1} {2}. Nothing was read or written
+7290ee50	answer from the radio not recognised: it is not a {0} {1}
+933957ff	the radio declares {0} memory blocks: unexpected value, read not started
+b5743286	reading block {0} of {1} failed ({2} bytes of {3})
+c72d733b	the memory that was read does not have the structure the program knows ({0}): to be safe it is not used
+445c2541	the {0} is read-only for now: nothing was written to the radio
+06b7ab67	this tab was not read from a radio: nothing was written. Read the radio first and edit its channels
+3c73456f	the file does not have a valid structure ({0}): nothing was written
+28c6e0cb	the connected radio is not the one this file was read from (different device data): nothing was written. Read the radio first
+a547e183	the radio's zones or channels have changed since this file was read: nothing was written. Read the radio again
+62d57f54	channel {0} of the radio is no longer the one in the file: nothing was written. Read the radio again
+549e795b	the radio does not answer the write request: nothing was written
+a621daf0	answer from the radio not recognised: nothing was written
+18ac0299	the radio did not confirm block {0} of {1}: the write is incomplete. Read the radio again and check the channels; rewrite if needed
+7c28488a	channel {0} of the {1} cannot be deleted: the program does not know this radio's options yet
+8b0901b2	channel {0} of the {1} is empty in the radio: for now only the channels the radio already has can be edited
+4a24548a	the connected radio is not the one this file was read from (different identification): nothing was written. Read the radio first
+a6da8653	channel {0} is empty in the file but not in the radio: on this radio channels cannot be deleted. Nothing was written
+4a5dbbb6	channel {0} is empty in the radio: for now only the channels the radio already has can be edited. Nothing was written
+6bc1667e	Dual-band DMR radio; protocol and memory map from a free source (qdmr). Analog and DMR channels: name, frequencies, power, bandwidth, tones, scan and zones. For DMR channels you can also set color code, slot and contact: in the «Contact» column type the group number (e.g. 222), «P» and the number for a private call or «*» for the all call; a contact missing from the radio's list is added. A new DMR channel without these values starts with color code 1, slot 1 and no contact. Receive lists and the other DMR data stay as they were. In the «Zones» column type the numbers of the zones the channel belongs to (up to 64 channels per zone): a new channel without zones joins no zone, and a zone that did not exist is created with the name «Zone» and its number. A deleted channel is removed from the zones. Among the settings: DMR ID and radio name, squelch, voice prompts and zone names. Only a memory read from a radio can be written. After every read and every write the radio restarts. Not tested on a real radio: read only first.
+7c056f75	DMR radio of the Kydera family; protocol and memory map from free sources. All channels are read, in the order of the radio's zones. For a channel the radio already has you can change name, frequencies, power, bandwidth, receive only and, on analog channels, the tones; zones, contacts, lists and settings stay those of the radio. A channel cannot be created, deleted or change type.
+afedf8c6	{0}Only a file read from the same radio can be written. Not tested on a real radio: read only first.
+85580fc7	DMR radio of the Kydera family (same program as the RT73). READ ONLY for now: channels can be read and saved or converted, but writing to the radio stays off until a read from a real radio confirms that the memory is the RT73's.
+02843cd6	PMR446 radio with 16 channels, without names; protocol worked out from the manufacturer's program. Channels are read, and for those the radio already has you can change frequencies, tones and scan; power, bandwidth and settings stay those of the radio. An empty channel cannot be created and a channel cannot be deleted. Only a file read from the radio can be written. Not tested on a real radio: read only first.
+e9c3fdaf	DMR radio connected via USB in DFU mode: you need the manufacturer's USB driver (package «DM-1701 CPS», folder «DM-1701 USB Driver», the same used by its program: it is installed with the «Install the USB driver…» button of the «Read from radio» window) or the generic WinUSB driver installed with Zadig. Memory and protocol as in the free programs dmrconfig and qdmr, checked against the dmrconfig code. You can change frequencies, names (16 characters), mode (analog / DMR), power, bandwidth, tones and receive only; for DMR channels also color code, slot and contact, in the columns of the tab (a contact missing from the radio's list is added; the group list stays as set; a new DMR channel starts with color code 1 and slot 1). The other contacts, groups, messages, address book and radio settings are not touched. Writing erases and rewrites the channel memory (about 1 minute).
+58ba57ca	Single-band DMR radio. USB in DFU mode: you need the USB driver of the manufacturer's program (STTub30) or WinUSB installed with Zadig. Memory as in the free program dmrconfig, checked against its code. You can change frequencies, names (16 characters), mode (analog / DMR), power, bandwidth, tones and receive only; for DMR channels also color code, slot and contact, in the columns of the tab (a contact missing from the radio's list is added; the group list stays as set; a new DMR channel starts with color code 1 and slot 1). The other contacts, groups, messages and address book are not touched. If the radio answers with a different name, the program stops before reading or writing. Not tested on a real radio: read only first.
+40e55457	Kydera CDR-300UV
+7ed48079	Retevis RT73
+3e51a28d	Ailunce HD1
+41ac1d09	Ailunce HD1 GPS
+3b519dd4	Ailunce HD2
+938964b0	Ailunce HD2 GPS
+529a15cc	Retevis (Ailunce) HD1
+559a1a85	Retevis (Ailunce) HD2
+6801e331	Retevis RB22
+9c9e9d66	Retevis RA619 (PMR446)

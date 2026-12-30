@@ -636,6 +636,7 @@ func init() {
 	catalog = append(catalog, catalog498...)  // 4.98
 	catalog = append(catalog, catalog499...)  // 4.99
 	catalog = append(catalog, catalog4100...) // 4.100
+	catalog = append(catalog, catalog4103...) // 4.103
 	for i := range catalog {
 		c := &catalog[i]
 		if n, ok := fwFamily[c.FW]; ok && c.ID != "uv-25-plus" && c.ID != "uv-5rm" && c.ID != "uv-5rh" && c.Brand != "Radtel" {

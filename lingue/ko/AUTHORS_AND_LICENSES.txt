@@ -408,6 +408,7 @@ genemu_rdty_other.go, genemu_tyt_other.go, identify.go(3.8부터: rd5r.c, gd77.c
 print_id와 print_version처럼 DMR ID, 이름, 마지막 프로그래밍 날짜, CPS 버전의 위치). 시험용으로
 verifica/dmrconfig/tcpdev.c(dmrconfig용 TCP 연결. dmrconfig는 포함되지 않으며 그 사이트에서 내려받음).
 4.45부터 AnyTone 계열(AT-D868UV, AT-D878UV, AT-D878UV II, BTECH DMR-6X2, DMR-6X2 PRO)도 포함합니다: dmrconfig의 anytone_ht.c, anytone_ht-map.h, serial.c; qdmr(비교)의 anytone_interface.cc, anytone_codeplug.hh, d868uv_codeplug.cc, dmr6x2uv_codeplug.hh. IU0VYT Flash 파일: drv_anytone.go와 genemu_anytone_other.go.
+4.103부터 추가: Ailunce HD1 및 HD2(drv_hd1.go, settings_hd1.go, genemu_hd1_other.go)는 아직 병합되지 않은 qdmr의 두 변경 제안(1028번, Thomas Schlieter, 그리고 1063번; GNU GPL v3)에서; Kydera 계열(Retevis RT73, Radioddity DB25-D, Retevis RB22: drv_kydera.go, genemu_kydera_other.go)은 qdmr의 «rt73» 브랜치와, 정보 출처로서 David Pye M0DMP의 «cperadiotools»(GNU GPL v3)에서; TYT 계열 DMR 채널의 연락처(dmr_tyt.go)는 dmrconfig의 uv380.c와 md380.c에서.
 dmrconfig 라이선스 글:
 
   BSD 3-Clause License
