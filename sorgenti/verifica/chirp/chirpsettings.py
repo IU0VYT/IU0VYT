@@ -54,6 +54,34 @@ import chirpextra  # noqa: E402
 chirpextra.load_extra(directory)
 
 MAGIC = chirp_common.CloneModeRadio.MAGIC
+
+
+def _fix_bjuv55():
+    # 4.102: Baojie BJ-UV55. Nel driver di CHIRP il gruppo «fm_preset» (frequenza della radio FM)
+    # non arriva mai alla sua funzione _set_fm_preset: set_settings è quello della UV-5R, che
+    # riconosce solo il gruppo «fm_presets» e finisce per cercare «fm_preset» fra le impostazioni
+    # generali (KeyError: con CHIRP 89f2e95d la scrittura delle impostazioni di questa radio si
+    # ferma sempre). Qui il gruppo viene passato alla funzione scritta apposta dal driver.
+    try:
+        from chirp.drivers import bjuv55
+    except Exception:
+        return
+    cls = bjuv55.BaojieBJUV55Radio
+    orig = cls.set_settings
+
+    def set_settings(self, tree):
+        for element in tree:
+            if isinstance(element, settings.RadioSetting):
+                orig(self, [element])
+            elif element.get_name() == "fm_preset":
+                self._set_fm_preset(element)
+            else:
+                set_settings(self, element)
+    cls.set_settings = set_settings
+
+
+_fix_bjuv55()
+
 # gruppi di servizio (taratura): non si toccano
 SKIP_GROUP = re.compile(r"(?i)service|calibrat|factory|tuning|engineer|test mode")
 

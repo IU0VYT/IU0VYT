@@ -253,6 +253,14 @@ var chirpImageGrow = map[string]func([]byte) []byte{}
 // prove (Retevis HA1G: firmware 1.1.11.1, che CHIRP rifiuta via cavo; qui 1.1.12.0)
 var chirpImagePatch = map[string]func([]byte){
 	"rt-ha1g": func(b []byte) { copy(b[82+2:], []byte{1, 1, 12, 0}) },
+	// 4.102: BJ-UV55, non ha un'immagine di prova in CHIRP: si parte da quella della UV-5R (stessa
+	// famiglia), con limiti di banda (136-174 e 400-480 MHz) e frequenza della radio FM (96,0 MHz)
+	// validi per la mappa della BJ-UV55, altrimenti CHIRP non riesce a mostrarne le impostazioni
+	"bj-uv55": func(b []byte) {
+		copy(b[0x1908:], []byte{1, 0x01, 0x36, 0x01, 0x74})
+		copy(b[0x1918:], []byte{1, 0x04, 0x00, 0x04, 0x80})
+		b[0x0F57] = 90
+	},
 	// 4.15: l'immagine di prova della FT5D viene da un file ADMS e non comincia con
 	// la sigla che la radio manda via cavo; quella della FT2D serve anche per la
 	// seconda serie

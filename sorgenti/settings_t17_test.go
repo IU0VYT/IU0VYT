@@ -28,7 +28,7 @@ func TestT17Settings(t *testing.T) {
 		"vox_level": {0x634, 0xFF, 5}, "r_tone": {0x635, 0xFF, 3}, "low_tx": {0x636, 0xFF, 2}, "high_tx": {0x637, 0xFF, 2},
 		"beep": {0x640, 0x01, 2}, "save": {0x640, 0x02, 2}, "sql": {0x641, 0xFF, 10}, "alarm_mode": {0x642, 0xFF, 2},
 		"tot": {0x643, 0xFF, 11}, "tail": {0x644, 0xFF, 2}}
-	for id, txEnd := range map[string]byte{"bf-t17pmr": 0x04, "bf-t17frs": 0x80, "bf-gt18pmr": 0x04, "rd-t3": 0} {
+	for id, txEnd := range map[string]byte{"bf-t17pmr": 0x04, "bf-t17frs": 0x80, "bf-gt18pmr": 0x04, "rd-t3": 0, "bf-t9": 0} {
 		want := map[string]pos{}
 		for k, v := range base {
 			want[k] = v
@@ -113,8 +113,12 @@ func TestT17Settings(t *testing.T) {
 			}
 		}
 	}
-	// la BF-T9 (altro programma) non ha queste impostazioni
-	if settingsAvailable("bf-t9") {
-		t.Fatal("BF-T9: impostazioni non verificate sul suo programma")
+	// 4.102: la BF-T9 ha le stesse voci, verificate sul suo programma («BF-Ts»
+	// v1.04): è nel giro qui sopra; le due voci che quel programma scrive senza
+	// rileggerle (0x638, 0x639) non devono comparire
+	for _, d := range settingsFor("bf-t9", bytes.Repeat([]byte{0xFF}, t17Memsize)).Settings {
+		if offs, _, _ := d.Enc.fields(); offs[0] == 0x638 || offs[0] == 0x639 {
+			t.Fatalf("BF-T9: voce %s su un byte che il programma non rilegge", d.Key)
+		}
 	}
 }

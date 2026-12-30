@@ -194,12 +194,13 @@ func TestKwliveUpload(t *testing.T) {
 		if err != nil {
 			t.Fatal(id, err)
 		}
-		if !bytes.Equal(got, base) {
+		// 4.102: in coda ai canali c'è il blocco delle impostazioni (dove ci sono)
+		if !bytes.Equal(got[:len(base)], base) || !bytes.Equal(got, emu.image()) || len(got) != kwlFullSize(m) {
 			t.Fatalf("%s: lettura diversa dalla memoria della radio", id)
 		}
 		// la radio che risponde «MNA 0,nnn,nome» si legge uguale
 		emu.zero = true
-		if got2, _, err := f.Download(context.Background(), m, "COM7", noProg); err != nil || !bytes.Equal(got2, base) {
+		if got2, _, err := f.Download(context.Background(), m, "COM7", noProg); err != nil || !bytes.Equal(got2, got) {
 			t.Fatalf("%s: lettura con il nome in tre campi: %v", id, err)
 		}
 		emu.zero = false

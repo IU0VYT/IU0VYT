@@ -623,7 +623,7 @@ b1c61bca	Potenze e taratura di nicFW950 si regolano dal suo menu: la taratura di
 a8d0dc7e	Se canali o menu risultano sbagliati, fai il ripristino di fabbrica dal menu della radio.
 0432216d	Quando Ferrite è partito, scrivi le parti del file .ffw con il pulsante «Ferrite: scrivi le parti del file .ffw…» del passo 2.
 0c7df60a	Apri la scheda del nuovo firmware, leggi la radio e riscrivi i canali salvati.
-581d2729	Poi, dalla finestra del firmware della scheda nuova, installa il modulo SSB con il pulsante «Installa il modulo SSB…»: ogni ritorno al firmware originale lo toglie dalla radio.
+23af4036	Poi installa il modulo SSB con il pulsante «Installa il modulo SSB…» di questa finestra: ogni ritorno al firmware originale lo toglie dalla radio.
 db9cd04f	Da questa scheda Ferrite si può solo aggiornare: per tornare al firmware di Radtel o passare a nicFW950 serve il ripristino della copia intera della memoria, che il programma non fa ancora in modo provato. Per farlo usa la funzione «Back to stock» del programma Ferrite Console dell'autore.
 19f61a68	Il passaggio a Ferrite non è offerto da qui: richiede funzioni ancora di prova, presenti solo nelle versioni di prova del programma. Per installare Ferrite usa il programma Ferrite Console dell'autore.
 c8955d85	Indica con «Usa una copia già fatta…» (passo 2) la copia intera fatta con il firmware originale di Radtel, prima di installare Ferrite.
@@ -695,6 +695,8 @@ d2186fb0	Metti la radio in modalità di aggiornamento, al passo 1 scegli il file
 1df711cf	Operazioni che scrivono direttamente nella memoria della radio
 c137ebe5	Ripristino della copia intera
 8cb9c552	Ferrite: parti del file .ffw
+efc68bf6	↩ Torna alla gestione del firmware
+8cb78481	Questa finestra resta aperta finché non la chiudi tu: per il passo successivo premi «Torna alla gestione del firmware».
 9fee6d9e	Se la radio ha ricevuto dal telefono un aggiornamento del firmware originale non ancora completato, completalo prima: altrimenti alla prossima accensione verrebbe scritto sopra Hiram.
 68673825	Quando Hiram è partito, scrivi le parti del file .ffw con il pulsante «Hiram: scrivi le parti del file .ffw…» del passo 2.
 7dc2d3e7	Indica con «Usa una copia già fatta…» (passo 2) la copia intera fatta con il firmware originale di Radtel, prima di installare Hiram.
@@ -915,7 +917,6 @@ b7af2088	Aggiornamento completato
 c7802fcb	Ora la radio ha {0}: per i canali e le impostazioni usa la scheda «{1}».
 c7c35726	Passi successivi
 36a2cd1f	Se canali o impostazioni fossero cambiati, scrivi nella radio la copia salvata prima dell'aggiornamento.
-2887611c	↩ Torna alle impostazioni
 1fdbee2a	La radio accesa verrà portata nel caricatore
 5aae04bc	dopo averne salvato una copia dei canali
 ece1fe40	La radio deve essere già nel caricatore (accesa tenendo premuto il PTT, schermo spento).
@@ -3591,7 +3592,7 @@ d8bb91cc	Maverick RA-100
 f11dbf1a	modello errato: la radio si identifica come {0}
 4e8c26a3	la radio non ha inviato la password di lettura
 211f82eb	nessuna conferma dopo la password di lettura
-99e8ba3c	Radio senza licenza con 16 canali e nomi fino a 12 caratteri; protocollo ricavato dal programma del costruttore. Si leggono e si scrivono i canali e i nomi; le impostazioni della radio non vengono toccate. «Identifica» non la distingue da una Baofeng UV-5R: scegli tu questa scheda. Non provata su una radio vera: prima la sola lettura.
+e6c22fd9	Radio senza licenza con 16 canali e nomi fino a 12 caratteri; protocollo ricavato dal programma del costruttore. Si leggono e si scrivono i canali, i nomi e, dopo una lettura della radio, le impostazioni (le tre righe che le contengono); il resto della memoria non viene toccato. «Identifica» non la distingue da una Baofeng UV-5R: scegli tu questa scheda. Non provata su una radio vera: prima la sola lettura.
 4f884097	Retevis H777D ({0})
 c3507ffd	Retevis H777 V4 (nuova versione)
 26ecd3b2	Nuova versione della Retevis H777 (versioni FRS e PMR446, CHIRP permette tutta la gamma 400-520 MHz): 16 canali senza nomi; blocco del canale occupato e scrambler si conservano. Driver di CHIRP.
@@ -3865,8 +3866,8 @@ ccf6ca1d	ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-/
 506a68f6	ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz 1234567890/.-+*)('&%$#!~}|{
 53be7926	Si programma con la radio accesa normalmente (non in modalità di copia), col cavo di programmazione e la porta del PC della radio a 9600 baud: il programma legge e scrive un canale per volta con i comandi del PC. Prima di scrivere la radio viene riletta e si inviano solo i canali cambiati.
 b716a12b	Passo e modo di un canale restano quelli impostati finché la frequenza non cambia. Comandi dei driver di CHIRP, provati con una radio simulata.
-ec5de174	{0}400 canali (0-399); subtono in trasmissione, subtono o codice DCS uguale nei due versi; ponti fino a 59,95 MHz di scostamento, oltre si usa la frequenza di trasmissione separata. {1}
-da7e5a10	{0}200 canali (0-199); subtono in trasmissione o uguale nei due versi (niente DCS); ponti fino a 29,95 MHz di scostamento, oltre si usa la frequenza di trasmissione separata. {1}
+fd587500	{0}400 canali (0-399); subtono in trasmissione, subtono o codice DCS uguale nei due versi; ponti fino a 59,95 MHz di scostamento, oltre si usa la frequenza di trasmissione separata. {1} Le impostazioni della radio si vedono e si cambiano dopo una lettura via cavo: in scrittura la radio viene riletta e riceve solo le voci cambiate.
+a0a815c4	{0}200 canali (0-199); subtono in trasmissione o uguale nei due versi (niente DCS); ponti fino a 29,95 MHz di scostamento, oltre si usa la frequenza di trasmissione separata. {1} Le impostazioni della radio si vedono e si cambiano dopo una lettura via cavo: in scrittura la radio viene riletta e riceve solo le voci cambiate.
 fa131822	Kenwood TH-F6A
 d2109a93	Kenwood TH-F7E
 511fa485	Kenwood TH-G71A / TH-G71E
@@ -3881,7 +3882,7 @@ bdbde8a8	Kenwood TM-V7A / TM-V7E (VHF)
 b3d7167e	TM-V7 (UHF)
 8837d80b	Kenwood TM-V7A / TM-V7E (UHF)
 149545bb	Kenwood TM-D700A / TM-D700E
-a7abc71b	{0}Canali numerati da 1 a 200. Subtono in trasmissione, subtono o codice DCS uguale nei due versi; ponti fino a 29,95 MHz di scostamento, oltre si usa la frequenza di trasmissione separata. {1}
+f7c28b75	{0}Canali numerati da 1 a 200. Subtono in trasmissione, subtono o codice DCS uguale nei due versi; ponti fino a 29,95 MHz di scostamento, oltre si usa la frequenza di trasmissione separata. {1} Le impostazioni della radio si vedono e si cambiano dopo una lettura via cavo: in scrittura la radio viene riletta e riceve solo le voci cambiate.
 9f88fa5a	{0}200 canali (0-199); i nomi ci sono solo se la radio è impostata a 100 canali con nome (in quel caso i canali da 100 in su non esistono e la radio li rifiuta). {1} Subtono in trasmissione, subtono o codice DCS uguale nei due versi; ponti fino a 69,95 MHz di scostamento. Comandi del driver di CHIRP, provati con una radio simulata.
 60e9a2af	{0}1000 canali (0-999): la lettura completa richiede alcuni minuti. Subtono in trasmissione, subtono o codice DCS uguale nei due versi; ponti fino a 99,95 MHz di scostamento, oltre si usa la frequenza di trasmissione separata; FM, FM stretta e AM (banda aerea). La porta è quella del PC sul corpo della radio (non quella del frontalino). {1}
 b5293a05	Kenwood TM-271A / TM-271E
@@ -6381,6 +6382,18 @@ cd2b7f07	Scheda del proprietario: nome
 d182133e	Testo sotto il logo all'avvio
 7ef05507	documentazione e deposito pubblico dell'autore di Ferrite (solo i fatti)
 1a640576	Posizione fissa, usata quando manca il GPS (locatore oppure latitudine, longitudine; vuoto = nessuna)
+f5cf7196	«H777D-PMR» / «H777D-FRS» (Setup 0509)
+dac9481a	Blu
+6ada5603	Arancione
+0078d146	Viola
+253ae171	Ricerca (SE)
+213fdbae	Modalità dell'allarme
+f45bf3a6	Nel programma del costruttore: SITE (solo sulla radio), TONE (trasmette il suono), CODE (trasmette il codice).
+089a8fb0	Segnale di fine trasmissione (roger beep)
+215d45e3	Contrasto del display
+2bbd1196	Retroilluminazione in attesa
+0b5941f8	Retroilluminazione in ricezione
+ef9a5c67	Retroilluminazione in trasmissione
 059fefdd	D-STAR · MYCALL
 3beeb9e0	D-STAR · URCALL
 68b766b7	D-STAR · RPT
@@ -6543,7 +6556,6 @@ eece1e5a	Inversione di fase del CTCSS a fine trasmissione
 f7f1b70d	relay mode
 a16b0445	La radio ritrasmette i segnali ricevuti (funzione di ponte ripetitore).
 be3ba026	(roger|roger beep)
-089a8fb0	Segnale di fine trasmissione (roger beep)
 4cb0e1e6	(dual watch|dual standby|tdr - dual frequency standby|tdr)
 6929716d	(dual watch|dual standby) tx priority|tdr tx|tx-a/b
 83363cbb	dual watch channel
@@ -6611,7 +6623,6 @@ eb7f0758	(backlight|back light|auto backlight|backlight timeout|backlight timer)
 98d0b877	Display invertito
 e455857a	Inverte i colori del display.
 8985d35e	lcd contrast
-215d45e3	Contrasto del display
 52d4e1b7	Contrasto del display.
 2283c6a3	(rx|tx|standby) led color
 714aabd5	Colore del display: $1
@@ -6837,13 +6848,9 @@ c278ad15	Disattivato
 af20dc0f	wide (25 khz)
 4c2033dd	channel number
 a552880b	Entrambi
-253ae171	Ricerca (SE)
 5ef20264	time (to)
 a7ffe290	carrier (co)
 d907d378	search (se)
-dac9481a	Blu
-6ada5603	Arancione
-0078d146	Viola
 c6f39de9	Rosso
 7860b2f5	Verde
 a63ef81d	Bianco
@@ -7032,6 +7039,32 @@ d84b80cb	Permette la programmazione e il controllo della radio dall'app per smar
 70819349	Se imposti una password di accensione e la dimentichi, non potrai più usare la radio finché non viene azzerata dal rivenditore. Annotala in un posto sicuro.
 ae33568d	Con una password di lettura e scrittura la radio si programma solo conoscendo il codice (in IU0VYT Flash va scritto nella finestra di lettura/scrittura). Se la dimentichi non potrai più programmarla.
 f8fc9cac	Senza limite di tempo un PTT bloccato o premuto per errore lascia la radio in trasmissione: disturbi agli altri e possibile surriscaldamento.
+f03ab7da	impostazione «{0}»: valore non valido
+7028cb94	impostazione «{0}»: carattere non ammesso ({1})
+20e0c661	impostazione «{0}»: i limiti devono stare fra {1} e {2} MHz, il primo non oltre il secondo
+02b0a386	Posizione memorizzata nella radio: qui si legge soltanto.
+6b56ebf0	Latitude degrees
+cfebc35f	Latitudine, gradi
+9510c914	Latitude minutes
+cbc1a5c0	Latitudine, minuti
+b3e29f1a	South
+38d8c743	Sud
+92b76d33	Longitude degrees
+f33900ee	Longitudine, gradi
+6c5587a7	Longitude minutes
+d0948b13	Longitudine, minuti
+6b1595ce	West
+c3f76a38	Ovest
+2ef694ca	Limite inferiore (MHz)
+fa6b4c8d	Limite superiore (MHz)
+6cff46dd	Lower Limit
+cfe96154	Upper Limit
+48a1bff7	Limite del VFO programmabile di questa banda, in MHz: il limite inferiore non può superare quello superiore.
+2e2c6d82	La radio non ha risposto ai comandi delle impostazioni: sono stati letti solo i canali, e le impostazioni non si possono vedere né cambiare.
+c3595aca	Lettura delle impostazioni prima della scrittura…
+fa5c9416	I canali sono stati scritti. Le impostazioni no: la radio non ha risposto ai comandi delle impostazioni.
+21540bc4	Scrittura delle impostazioni…
+15a99fb5	la radio ha rifiutato queste impostazioni: {0} (i canali e le altre voci sono stati scritti)
 e58886a5	Triangle
 78c1686a	Right Up
 e08a0ccb	Right Down

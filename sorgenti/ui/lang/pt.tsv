@@ -637,7 +637,8 @@ b7af2088	Atualização concluída
 288e81a4	Atualização do firmware concluída.
 628ec8fb	Retire o cabo, desligue e volte a ligar o rádio e verifique a versão ao ligar.
 36a2cd1f	Se os canais ou as definições tiverem mudado, escreva no rádio a cópia guardada antes da atualização.
-2887611c	↩ Voltar às definições
+efc68bf6	↩ Voltar à gestão do firmware
+8cb78481	Esta janela fica aberta até que a feche: para o passo seguinte prima «Voltar à gestão do firmware».
 1fdbee2a	O rádio ligado será colocado no carregador
 5aae04bc	depois de guardar uma cópia dos seus canais
 ece1fe40	O rádio tem de estar já no carregador (ligado mantendo premido o PTT, ecrã apagado).
@@ -5163,8 +5164,8 @@ ccf6ca1d	ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-/
 506a68f6	ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz 1234567890/.-+*)('&%$#!~}|{
 53be7926	Programa-se com o rádio ligado normalmente (não em modo de clonagem), com o cabo de programação e a porta de PC do rádio a 9600 baud: o programa lê e escreve um canal de cada vez com os comandos do PC. Antes de escrever, o rádio é lido de novo e só se enviam os canais alterados.
 b716a12b	O passo e o modo de um canal ficam como definidos enquanto a frequência não mudar. Comandos dos drivers do CHIRP, testados com um rádio simulado.
-ec5de174	{0}400 canais (0-399); subtom na transmissão, subtom ou código DCS igual nos dois sentidos; repetidores até 59,95 MHz de desvio, acima disso usa-se a frequência de transmissão separada. {1}
-da7e5a10	{0}200 canais (0-199); subtom na transmissão ou igual nos dois sentidos (sem DCS); repetidores até 29,95 MHz de desvio, acima disso usa-se a frequência de transmissão separada. {1}
+fd587500	{0}400 canais (0-399); subtom na transmissão, subtom ou código DCS igual nos dois sentidos; repetidores até 59,95 MHz de desvio, acima disso usa-se a frequência de transmissão separada. {1} As definições do rádio veem-se e alteram-se depois de uma leitura por cabo: na escrita, o rádio é lido de novo e recebe só as definições alteradas.
+a0a815c4	{0}200 canais (0-199); subtom na transmissão ou igual nos dois sentidos (sem DCS); repetidores até 29,95 MHz de desvio, acima disso usa-se a frequência de transmissão separada. {1} As definições do rádio veem-se e alteram-se depois de uma leitura por cabo: na escrita, o rádio é lido de novo e recebe só as definições alteradas.
 fa131822	Kenwood TH-F6A
 d2109a93	Kenwood TH-F7E
 511fa485	Kenwood TH-G71A / TH-G71E
@@ -6245,7 +6246,6 @@ dcf24131	Queres ler toda a memória (4 MiB) do Radtel RT-950 Pro ligado a {0} e 
 e69c7164	H777D (PMR)
 8f87fe9d	H777D PMR446
 4f884097	Retevis H777D ({0})
-99e8ba3c	Rádio sem licença com 16 canais e nomes até 12 caracteres; protocolo obtido do programa do fabricante. Leem-se e escrevem-se os canais e os nomes; as definições do rádio não são tocadas. «Identificar» não o distingue de um Baofeng UV-5R: escolhe tu este separador. Não testado num rádio real: primeiro só a leitura.
 040009f9	Tecla lateral 2 (PF2)
 120ed745	Chamada
 298c0ccc	Espanhol
@@ -6939,7 +6939,7 @@ d0ae527d	este ficheiro não é um firmware original da Radtel para o RT-950 Pro:
 73516a35	Rádio GMRS: 400 canais com nomes de 6 caracteres. O rádio transmite apenas nas frequências GMRS. {0}
 e5990911	Rádio PMR446 sem nomes de canal. {0}
 fc25309b	Rádio móvel para a banda dos 4 m: ligue o cabo de programação e depois ligue o rádio. {0}{1}
-581d2729	Depois, na janela do firmware da nova ficha, instale o módulo SSB com o botão «Instalar o módulo SSB…»: cada regresso ao firmware original retira-o do rádio.
+23af4036	Depois instale o módulo SSB com o botão «Instalar o módulo SSB…» desta janela: cada regresso ao firmware original retira-o do rádio.
 e5fceb7f	O regresso ao firmware original (restauro da cópia completa) retira-o: depois é preciso instalá-lo de novo.
 d24d4b70	Firmware Hiram, não oficial e derivado do Ferrite (licença PolyForm Noncommercial: uso não comercial), com funções para ondas curtas e sinais fracos. Testado num RT-950 Pro real em dezembro de 2026. Esta ficha vale também para outras compilações não oficiais do Ferrite. A partir desta ficha, com «⬆ Atualizar o firmware…», atualiza-se o Hiram com o seu ficheiro .ffw ou substitui-se por outro firmware.
 0bd13a71	Wouxun KG-989G
@@ -7204,7 +7204,7 @@ b3d7167e	TM-V7 (UHF)
 ea5a1e35	TM-V7 (VHF)
 356abf90	MNA {0},{1}
 c8979e00	ext status: needed={0} state={1} build={2} length={3}
-a7abc71b	{0}Canais numerados de 1 a 200. Subtom na transmissão, mesmo subtom ou código DCS nos dois sentidos; repetidores até 29,95 MHz de desvio, acima disso usa-se a frequência de transmissão separada. {1}
+f7c28b75	{0}Canais numerados de 1 a 200. Subtom na transmissão, mesmo subtom ou código DCS nos dois sentidos; repetidores até 29,95 MHz de desvio, acima disso usa-se a frequência de transmissão separada. {1} As definições do rádio veem-se e alteram-se depois de uma leitura por cabo: na escrita, o rádio é lido de novo e recebe só as definições alteradas.
 24d3b18b	Rádio profissional móvel: programa-se com o cabo de programação Kenwood. 128 posições com nomes de 8 caracteres, divididas nas zonas do rádio. A lista mostra as posições da memória: um canal modificado fica na sua zona com o seu número; um canal novo entra na zona do canal que o precede na lista (a primeira zona se não houver nenhum) com o primeiro número livre. Sinalização, compander, bloqueio de canal ocupado e «beat shift» são conservados. Driver do CHIRP.
 adf84ac8	Rádio profissional móvel: programa-se com o cabo de programação Kenwood. 16 canais com nomes de 8 caracteres. Sinalização, compander, bloqueio de canal ocupado e «beat shift» são conservados. Driver do CHIRP.
 bcf73941	Rádio profissional móvel: programa-se com o cabo de programação Kenwood, ligando o rádio depois de ligar o cabo. 160 canais com nome, divididos nos grupos do rádio: um canal modificado fica no seu grupo, um canal novo entra no primeiro grupo. A gama depende da versão do rádio, que o programa lê da memória. Sinalização, compander, bloqueio de canal ocupado e «beat shift» são conservados. Driver do CHIRP.
@@ -7696,3 +7696,36 @@ eea91c5c	Opção «Noise Switch» do programa do fabricante.
 bb530db3	Frequência do tom de abertura dos repetidores enviado pelo rádio.
 bf9b6722	Tom de confirmação do repetidor
 130e69f3	Opção «RPT» do programa do fabricante: sinal no fim da transmissão do repetidor.
+e6c22fd9	Rádio sem licença com 16 canais e nomes até 12 caracteres; protocolo obtido do programa do fabricante. Leem-se e escrevem-se os canais, os nomes e, depois de uma leitura do rádio, as definições (as três linhas que as contêm); o resto da memória não é tocado. «Identificar» não o distingue de um Baofeng UV-5R: escolhe tu este separador. Não testado num rádio real: primeiro só a leitura.
+f5cf7196	«H777D-PMR» / «H777D-FRS» (Setup 0509)
+6b56ebf0	Latitude degrees
+9510c914	Latitude minutes
+b3e29f1a	South
+92b76d33	Longitude degrees
+6c5587a7	Longitude minutes
+6b1595ce	West
+6cff46dd	Lower Limit
+cfe96154	Upper Limit
+213fdbae	Modo do alarme
+f45bf3a6	No programa do fabricante: SITE (só no rádio), TONE (transmite o som), CODE (transmite o código).
+2bbd1196	Retroiluminação em espera
+0b5941f8	Retroiluminação em receção
+ef9a5c67	Retroiluminação em transmissão
+f03ab7da	definição «{0}»: valor inválido
+7028cb94	definição «{0}»: carácter não permitido ({1})
+20e0c661	definição «{0}»: os limites devem estar entre {1} e {2} MHz, o primeiro não acima do segundo
+02b0a386	Posição memorizada no rádio: aqui só se lê.
+cfebc35f	Latitude, graus
+cbc1a5c0	Latitude, minutos
+38d8c743	Sul
+f33900ee	Longitude, graus
+d0948b13	Longitude, minutos
+c3f76a38	Oeste
+2ef694ca	Limite inferior (MHz)
+fa6b4c8d	Limite superior (MHz)
+48a1bff7	Limite do VFO programável desta banda, em MHz: o limite inferior não pode ultrapassar o superior.
+2e2c6d82	O rádio não respondeu aos comandos das definições: só foram lidos os canais, e as definições não podem ser vistas nem alteradas.
+c3595aca	Leitura das definições antes da escrita…
+fa5c9416	Os canais foram escritos. As definições não: o rádio não respondeu aos comandos das definições.
+21540bc4	Escrita das definições…
+15a99fb5	o rádio recusou estas definições: {0} (os canais e as outras definições foram escritos)

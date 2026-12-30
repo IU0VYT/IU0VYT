@@ -134,20 +134,138 @@ type kwlEmu struct {
 	log  []string // comandi di scrittura ricevuti
 	zero bool     // risponde «MNA 0,nnn,nome» alla richiesta «MNA nnn»
 	mute bool     // radio che non risponde
+	// 4.102: impostazioni (comando → valore come lo dà la radio); senza la voce
+	// la radio risponde «?»; deny: comandi di scrittura che rifiuta
+	sets   map[string]string
+	deny   map[string]bool
+	setLog []string // scritture di impostazioni ricevute
+	sm     bool     // TM-D700: fa precedere ogni risposta dalla lettura dell'S-meter
+	noSets bool     // radio che tace ai comandi delle impostazioni
+}
+
+// kwlEmuDefaults: valori di una radio appena inizializzata
+func kwlEmuDefaults(m *genModel) map[string]string {
+	out := map[string]string{}
+	for _, s := range kwlModelSets(m) {
+		v := ""
+		switch s.Type {
+		case "bool":
+			v = "0"
+		case "list":
+			v = fmt.Sprintf("%0*d", s.Digits, 0)
+		case "map":
+			v = s.Wire[0]
+		case "int":
+			n := s.Min
+			if n < 0 {
+				n = 0
+			}
+			v = fmt.Sprintf("%0*d", s.Digits, n)
+		case "pos":
+			v = strings.Repeat("0", kwlPosLen)
+		case "pv":
+			v = fmt.Sprintf("%05d,%05d", s.Min, s.Max)
+		}
+		out[s.Cmd] = v
+	}
+	return out
 }
 
 func (kwlFam) emu(m *genModel, img []byte) genEmu {
 	mem := kwlBlank(m)
-	if len(img) == len(mem) {
+	e := &kwlEmu{m: m, img: mem, sets: kwlEmuDefaults(m)}
+	if len(img) == len(mem) || len(img) == kwlFullSize(m) {
 		copy(mem, img)
 	}
-	return &kwlEmu{m: m, img: mem}
+	if sets := kwlModelSets(m); sets != nil && len(img) == kwlFullSize(m) {
+		for _, s := range sets {
+			slot := img[len(mem)+s.at : len(mem)+s.at+s.size]
+			if slot[0] != 1 {
+				delete(e.sets, s.Cmd)
+			} else if v, err := s.wire(slot); err == nil {
+				e.sets[s.Cmd] = v
+			}
+		}
+	}
+	return e
 }
 
 func (e *kwlEmu) image() []byte {
 	e.mu.Lock()
 	defer e.mu.Unlock()
-	return append([]byte{}, e.img...)
+	out := append([]byte{}, e.img...)
+	sets := kwlModelSets(e.m)
+	if sets == nil {
+		return out
+	}
+	area := make([]byte, kwlSetArea(e.m))
+	for _, s := range sets {
+		if v, ok := e.sets[s.Cmd]; ok {
+			s.parse(v, area[s.at:s.at+s.size], kwlo(e.m).kind != kwlF6)
+		}
+	}
+	return append(out, area...)
+}
+
+// setAnswer: risposta a un comando delle impostazioni ("" se non lo è)
+func (e *kwlEmu) setAnswer(line string) string {
+	sets := kwlModelSets(e.m)
+	if sets == nil {
+		return ""
+	}
+	dual := func(s *kwlSetSpec) bool { // le voci di una banda rispondono solo con le due bande accese
+		for _, q := range s.GetReq {
+			if strings.SplitN(e.sets[q[0]], ",", 2)[0] != q[1] {
+				return false
+			}
+		}
+		return true
+	}
+	var hit *kwlSetSpec
+	for _, s := range sets {
+		if line == s.Cmd {
+			v, ok := e.sets[s.Cmd]
+			if !ok {
+				return "?"
+			}
+			if !dual(s) {
+				return "N"
+			}
+			if s.spaced() {
+				return s.Cmd + "," + v
+			}
+			if v == "" {
+				return s.Cmd
+			}
+			return s.Cmd + " " + v
+		}
+		sep := " "
+		if s.spaced() {
+			sep = ","
+		}
+		if strings.HasPrefix(line, s.Cmd+sep) && (hit == nil || len(s.Cmd) > len(hit.Cmd)) {
+			hit = s
+		}
+	}
+	if hit == nil {
+		return ""
+	}
+	v := line[len(hit.Cmd)+1:]
+	if _, ok := e.sets[hit.Cmd]; !ok {
+		return "?"
+	}
+	slot := make([]byte, hit.size)
+	if e.deny[hit.Cmd] || !dual(hit) || !hit.parse(v, slot, kwlo(e.m).kind != kwlF6) {
+		return "N"
+	}
+	if hit.Type == "pv" {
+		if w, err := hit.wire(slot); err != nil || w != v {
+			return "N"
+		}
+	}
+	e.sets[hit.Cmd] = v
+	e.setLog = append(e.setLog, line)
+	return line
 }
 
 func (e *kwlEmu) serve(p Port) error {
@@ -166,7 +284,11 @@ func (e *kwlEmu) serve(p Port) error {
 		if e.mute {
 			continue
 		}
-		p.Write([]byte(e.answer(string(line)) + "\r"))
+		r := e.answer(string(line))
+		if r == "\x00" { // nessuna risposta
+			continue
+		}
+		p.Write([]byte(r + "\r"))
 	}
 }
 
@@ -182,6 +304,15 @@ func (e *kwlEmu) answer(line string) string {
 		return "ID " + o.id
 	case "AI 0":
 		return "AI 0"
+	}
+	if r := e.setAnswer(line); r != "" {
+		if e.noSets {
+			return "\x00"
+		}
+		if e.sm {
+			return "SM 0,00\r" + r
+		}
+		return r
 	}
 	k := strings.IndexByte(line, ' ')
 	if k < 0 {

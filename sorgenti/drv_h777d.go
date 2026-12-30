@@ -47,8 +47,8 @@ const (
 	h777dWait    = 170 * time.Millisecond
 	h777dWaitRow = 185 * time.Millisecond
 	h777dWaitBlk = 210 * time.Millisecond
-	h777dNote    = "Radio senza licenza con 16 canali e nomi fino a 12 caratteri; protocollo ricavato dal programma del costruttore. Si leggono e si scrivono i canali e i nomi; " +
-		"le impostazioni della radio non vengono toccate. «Identifica» non la distingue da una Baofeng UV-5R: scegli tu questa scheda. " +
+	h777dNote    = "Radio senza licenza con 16 canali e nomi fino a 12 caratteri; protocollo ricavato dal programma del costruttore. Si leggono e si scrivono i canali, i nomi e, " +
+		"dopo una lettura della radio, le impostazioni (le tre righe che le contengono); il resto della memoria non viene toccato. «Identifica» non la distingue da una Baofeng UV-5R: scegli tu questa scheda. " +
 		"Non provata su una radio vera: prima la sola lettura."
 )
 
@@ -195,6 +195,19 @@ func (f h777dFam) Upload(ctx context.Context, m *genModel, port string, img []by
 		}
 		if err != nil {
 			return "", genFail("Scrittura", err)
+		}
+	}
+	// 4.102: le tre righe delle impostazioni (0x0E20-0x0E4F), solo se l'immagine le
+	// ha lette da una radio. Nel programma del costruttore vengono dopo i canali e
+	// prima dei nomi, insieme ad altre righe che qui non si toccano
+	if h777dHasSettings(img) {
+		for a := h777dSetAt; a < h777dSetAt+h777dSetLen; a += 16 {
+			if ctx.Err() != nil {
+				return "", errCancelled
+			}
+			if err := s.bf480WriteW(a, img[8+a:8+a+16], h777dWaitRow); err != nil {
+				return "", genFail("Scrittura", err)
+			}
 		}
 	}
 	// i nomi: una riga per canale; senza nome un solo byte FF, come il programma

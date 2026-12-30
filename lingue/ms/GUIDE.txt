@@ -1,6 +1,6 @@
 IU0VYT FLASH - SALURAN, PENGULANG DAN PERISIAN TEGAR RADIO PEMANCAR-PENERIMA
 ===========================================================================
-Versi 4.101.0 - satu fail boleh laku sahaja, tanpa pemasangan, antara muka dalam 13 bahasa.
+Versi 4.102.0 - satu fail boleh laku sahaja, tanpa pemasangan, antara muka dalam 13 bahasa.
 Pengarang: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Laman web: https://iu0vyt.github.io/IU0VYT/
 Kod sumber dan keluaran: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,23 @@ SEBARANG JAMINAN): lihat LICENSE.txt dan AUTHORS_AND_LICENSES.txt.
 Ini ialah terjemahan bahasa Melayu bagi LEGGIMI.txt (teks asal bahasa Itali ialah teks
 rujukan). Berita versi terdahulu ada dalam CHANGELOG.txt bahasa Itali dalam folder
 utama (CHANGELOG.txt di sini mengandungi entri 4.14 yang diterjemahkan).
+Baharu dalam 4.102.0:
+- Tetingkap perisian tegar: apabila kerja selesai ia kekal terbuka, dengan
+  butang «↩ Kembali ke pengurusan perisian tegar» dan «Tutup»: dalam prosedur
+  berbilang langkah (contohnya ke Ferrite) ia tidak perlu dibuka semula selepas
+  setiap langkah. Butang «📡 Pasang modul SSB…» juga dipaparkan dari tab
+  permulaan, apabila anda memilih untuk menggantikan perisian tegar dengan
+  Ferrite atau Hiram.
+- Kenwood TH-F6A, TH-F7E, TH-G71, TH-D7, TH-D7G, TM-D700: tetapan radio: 31 item
+  untuk TH-F6A dan TH-F7E, 13 untuk TH-G71, 69 untuk TH-D7, 92 untuk TH-D7G dan
+  115 untuk TM-D700, dibaca dan ditulis dengan arahan PC. Semasa menulis,
+  program hanya menghantar item yang berubah; jika radio tidak menjawab arahan
+  tetapan, saluran tetap dibaca.
+- Baojie BJ-UV55: tetapan radio: 64 item.
+- Baofeng BF-T9 dan Retevis H777D (PMR dan FRS): tetapan radio: 14 item untuk
+  BF-T9 dan 20 untuk H777D, diperoleh daripada program pengeluar. Pada H777D ia
+  hanya ditulis selepas radio dibaca.
+- Galeri: 895 model daripada 64 jenama (844 dengan saluran, 769 dengan tetapan).
 Baharu dalam 4.101.0:
 - Radtel RT-790 dan RT-S10: tetapan radio: 31 entri untuk RT-790 dan 33 untuk
   RT-S10, diperoleh daripada program pengeluar: squelch dua jalur, VOX, had masa

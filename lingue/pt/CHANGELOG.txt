@@ -7,6 +7,25 @@ das versões anteriores (1.0 - 4.12) está no original italiano, CHANGELOG.txt, 
 principal do pacote; as principais novidades de cada versão estão também resumidas em
 LEIAME.txt.
 
+4.102.0 (30/12/2026)
+--------------------
+- Janela do firmware: no fim de um trabalho fica aberta, com os botões «↩
+  Voltar à gestão do firmware» e «Fechar»: nos procedimentos com vários
+  passos (por exemplo para o Ferrite) já não é preciso reabri-la depois de
+  cada passo. O botão «📡 Instalar o módulo SSB…» aparece também a partir da
+  ficha de partida, quando se escolhe substituir o firmware por Ferrite ou
+  Hiram.
+- Kenwood TH-F6A, TH-F7E, TH-G71, TH-D7, TH-D7G, TM-D700: definições do
+  rádio: 31 itens para TH-F6A e TH-F7E, 13 para o TH-G71, 69 para o TH-D7,
+  92 para o TH-D7G e 115 para o TM-D700, lidos e escritos com os comandos do
+  PC. Na escrita, o programa envia apenas os itens alterados; se o rádio não
+  responder às definições, os canais são lidos na mesma.
+- Baojie BJ-UV55: definições do rádio: 64 itens.
+- Baofeng BF-T9 e Retevis H777D (PMR e FRS): definições do rádio: 14 itens
+  para o BF-T9 e 20 para o H777D, obtidos a partir dos programas do
+  fabricante. No H777D só são escritos depois de uma leitura do rádio.
+- Galeria: 895 modelos de 64 marcas (844 com canais, 769 com definições).
+
 4.101.0 (30/12/2026)
 --------------------
 - Radtel RT-790 e RT-S10: definições do rádio: 31 opções para o RT-790 e 33

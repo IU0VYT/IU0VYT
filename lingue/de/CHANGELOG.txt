@@ -7,6 +7,27 @@ vollständige Geschichte der früheren Versionen (1.0 - 4.12) steht im italienis
 Original CHANGELOG.txt im Hauptordner des Pakets; die wichtigsten Neuerungen jeder
 Version sind auch in LIESMICH.txt zusammengefasst.
 
+4.102.0 (30.12.2026)
+--------------------
+- Firmware-Fenster: nach Abschluss eines Vorgangs bleibt es geöffnet, mit den
+  Schaltflächen «↩ Zurück zur Firmware-Verwaltung» und «Schließen»: bei
+  mehrstufigen Abläufen (zum Beispiel zu Ferrite) muss es nicht mehr nach
+  jedem Schritt neu geöffnet werden. Die Schaltfläche «📡 SSB-Modul
+  installieren…» erscheint auch auf der Ausgangskarte, wenn die Firmware durch
+  Ferrite oder Hiram ersetzt werden soll.
+- Kenwood TH-F6A, TH-F7E, TH-G71, TH-D7, TH-D7G, TM-D700: Einstellungen des
+  Funkgeräts: 31 Einträge für TH-F6A und TH-F7E, 13 für das TH-G71, 69 für das
+  TH-D7, 92 für das TH-D7G und 115 für das TM-D700, gelesen und geschrieben
+  mit den PC-Befehlen. Beim Schreiben sendet das Programm nur die geänderten
+  Einträge; antwortet das Funkgerät nicht auf die Einstellungen, werden die
+  Kanäle trotzdem gelesen.
+- Baojie BJ-UV55: Einstellungen des Funkgeräts: 64 Einträge.
+- Baofeng BF-T9 und Retevis H777D (PMR und FRS): Einstellungen des Funkgeräts:
+  14 Einträge für das BF-T9 und 20 für das H777D, aus den Programmen des
+  Herstellers ermittelt. Beim H777D werden sie nur nach einem Auslesen des
+  Funkgeräts geschrieben.
+- Galerie: 895 Modelle von 64 Marken (844 mit Kanälen, 769 mit Einstellungen).
+
 4.101.0 (30.12.2026)
 --------------------
 - Radtel RT-790 und RT-S10: Einstellungen des Funkgeräts: 31 Einträge für das

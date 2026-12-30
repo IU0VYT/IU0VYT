@@ -191,9 +191,11 @@ func init() {
 	f6a.id, f7.id = "TH-F6", "TH-F7"
 	wide := []band{{100000, 1300000000}}
 	f6note := how + "400 canali (0-399); subtono in trasmissione, subtono o codice DCS uguale nei due versi; ponti fino a 59,95 MHz " +
-		"di scostamento, oltre si usa la frequenza di trasmissione separata. " + keep
+		"di scostamento, oltre si usa la frequenza di trasmissione separata. " + keep +
+		" Le impostazioni della radio si vedono e si cambiano dopo una lettura via cavo: in scrittura la radio viene riletta e riceve solo le voci cambiate."
 	oldNote := how + "200 canali (0-199); subtono in trasmissione o uguale nei due versi (niente DCS); ponti fino a 29,95 MHz di " +
-		"scostamento, oltre si usa la frequenza di trasmissione separata. " + keep
+		"scostamento, oltre si usa la frequenza di trasmissione separata. " + keep +
+		" Le impostazioni della radio si vedono e si cambiano dopo una lettura via cavo: in scrittura la radio viene riletta e riceve solo le voci cambiate."
 	d7 := kwlOpt{kind: kwlD7, tones: kwlOldTones, steps: kwlStepsOld, maxOffs: 29950000, split: true, bauds: []int{9600}}
 	d7a, d7g := d7, d7
 	d7a.id, d7g.id = "TH-D7", "TH-D7G"
@@ -245,7 +247,8 @@ func init() {
 		kwlOpt{id: "TM-D700", kind: kwlD700, tones: kwlOldTones, steps: kwlStepsOld, maxOffs: 29950000, split: true,
 			bauds: []int{9600, 19200, 38400, 57600}, first: 1},
 		how+"Canali numerati da 1 a 200. Subtono in trasmissione, subtono o codice DCS uguale nei due versi; ponti fino a 29,95 MHz di "+
-			"scostamento, oltre si usa la frequenza di trasmissione separata. "+keep)
+			"scostamento, oltre si usa la frequenza di trasmissione separata. "+keep+
+			" Le impostazioni della radio si vedono e si cambiano dopo una lettura via cavo: in scrittura la radio viene riletta e riceve solo le voci cambiate.")
 	d700.First = 1
 	d700.Fam = kwlLateFam{}
 	d700.Powers = []genPower{{"Unica", 50, 0}}
@@ -308,7 +311,8 @@ func (f kwlFam) Rec(m *genModel, img []byte, i int) []byte {
 }
 func (f kwlFam) PutRec(m *genModel, img []byte, i int, raw []byte) { copy(f.rec(img, i), raw) }
 func (f kwlFam) Match(m *genModel, img []byte) bool {
-	return len(img) == kwlSize(m) && bytes.HasPrefix(img, []byte(kwlMagic)) &&
+	// 4.102: con o senza il blocco delle impostazioni in coda (settings_kwlive.go)
+	return (len(img) == kwlSize(m) || len(img) == kwlFullSize(m)) && bytes.HasPrefix(img, []byte(kwlMagic)) &&
 		string(bytes.TrimRight(img[24:32], "\x00")) == kwlo(m).imgID()
 }
 
@@ -901,13 +905,30 @@ func (f kwlFam) Download(ctx context.Context, m *genModel, port string, prog Pro
 	if err != nil {
 		return nil, "", err
 	}
+	note := ""
+	if kwlModelSets(m) != nil { // 4.102: in coda le impostazioni
+		area, err := s.readSets(m, prog, "Lettura delle impostazioni…")
+		switch {
+		case err == errCancelled || ctx.Err() != nil:
+			return nil, "", errCancelled
+		case err != nil:
+			// i canali sono già letti: senza le impostazioni la memoria resta
+			// quella di sempre (solo canali) e la lettura non fallisce
+			note = kwlNoSets
+		default:
+			img = append(img, area...)
+		}
+	}
 	prog(m.Slots, m.Slots, "Lettura completata")
-	return img, "", nil
+	return img, note, nil
 }
 
 func (f kwlFam) Upload(ctx context.Context, m *genModel, port string, img []byte, prog Progress) (string, error) {
 	if !f.Match(m, img) {
 		return "", fmt.Errorf("immagine della memoria non valida (%d byte)", len(img))
+	}
+	if err := kwlCheckSets(m, img); err != nil {
+		return "", err
 	}
 	prog(0, m.Slots, "Collegamento con la radio…")
 	s, err := kwlOpen(ctx, m, port)
@@ -991,6 +1012,11 @@ func (f kwlFam) Upload(ctx context.Context, m *genModel, port string, img []byte
 			}
 		}
 	}
+	// 4.102: poi le impostazioni cambiate
+	note, err := s.writeSets(m, img, prog)
+	if err != nil {
+		return "", err
+	}
 	prog(len(todo), len(todo), "Scrittura completata")
-	return "", nil
+	return note, nil
 }

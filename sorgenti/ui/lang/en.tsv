@@ -637,7 +637,8 @@ b7af2088	Update completed
 288e81a4	Firmware update completed.
 628ec8fb	Disconnect the cable, switch the radio off and on again and check the version at power-on.
 36a2cd1f	If channels or settings have changed, write to the radio the copy saved before the update.
-2887611c	↩ Back to the settings
+efc68bf6	↩ Back to firmware management
+8cb78481	This window stays open until you close it: for the next step press “Back to firmware management”.
 1fdbee2a	The switched-on radio will be put into the loader
 5aae04bc	after saving a copy of its channels
 ece1fe40	The radio must already be in the loader (switched on while holding the PTT, screen off).
@@ -5163,8 +5164,8 @@ ccf6ca1d	ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-/
 506a68f6	ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz 1234567890/.-+*)('&%$#!~}|{
 53be7926	It is programmed with the radio switched on normally (not in clone mode), with the programming cable and the radio's PC port at 9600 baud: the program reads and writes one channel at a time with the PC commands. Before writing, the radio is read again and only the changed channels are sent.
 b716a12b	Step and mode of a channel stay as set until the frequency changes. Commands of the CHIRP drivers, tested with a simulated radio.
-ec5de174	{0}400 channels (0-399); subtone on transmit, subtone or DCS code the same in both directions; repeaters up to 59.95 MHz offset, beyond that the separate transmit frequency is used. {1}
-da7e5a10	{0}200 channels (0-199); subtone on transmit or the same in both directions (no DCS); repeaters up to 29.95 MHz offset, beyond that the separate transmit frequency is used. {1}
+fd587500	{0}400 channels (0-399); subtone on transmit, subtone or DCS code the same in both directions; repeaters up to 59.95 MHz offset, beyond that the separate transmit frequency is used. {1} The radio's settings can be seen and changed after reading the radio by cable: when writing, the radio is read again and receives only the items that changed.
+a0a815c4	{0}200 channels (0-199); subtone on transmit or the same in both directions (no DCS); repeaters up to 29.95 MHz offset, beyond that the separate transmit frequency is used. {1} The radio's settings can be seen and changed after reading the radio by cable: when writing, the radio is read again and receives only the items that changed.
 fa131822	Kenwood TH-F6A
 d2109a93	Kenwood TH-F7E
 511fa485	Kenwood TH-G71A / TH-G71E
@@ -6245,7 +6246,6 @@ dcf24131	Do you want to read the whole memory (4 MiB) of the Radtel RT-950 Pro c
 e69c7164	H777D (PMR)
 8f87fe9d	H777D PMR446
 4f884097	Retevis H777D ({0})
-99e8ba3c	Licence-free radio with 16 channels and names up to 12 characters; protocol derived from the manufacturer's program. The channels and the names are read and written; the radio's settings are not touched. «Identify» cannot tell it from a Baofeng UV-5R: choose this tab yourself. Not tested on a real radio: read only first.
 040009f9	Side key 2 (PF2)
 120ed745	Call
 298c0ccc	Spanish
@@ -6939,7 +6939,7 @@ d0ae527d	this file is not an original Radtel firmware for the RT-950 Pro: choose
 73516a35	GMRS radio: 400 channels with 6-character names. The radio transmits only on GMRS frequencies. {0}
 e5990911	PMR446 radio without channel names. {0}
 fc25309b	Mobile radio for the 4 m band: connect the programming cable, then switch the radio on. {0}{1}
-581d2729	Then, from the firmware window of the new tab, install the SSB module with the “Install the SSB module…” button: every return to the original firmware removes it from the radio.
+23af4036	Then install the SSB module with the “Install the SSB module…” button in this window: every return to the original firmware removes it from the radio.
 e5fceb7f	Returning to the original firmware (restore of the full copy) removes it: afterwards it has to be installed again.
 d24d4b70	Hiram firmware, unofficial and derived from Ferrite (PolyForm Noncommercial licence: non-commercial use), with functions for shortwave and weak signals. Tried on a real RT-950 Pro in December 2026. This tab also covers other unofficial builds of Ferrite. From this tab, with “⬆ Update the firmware…”, you update Hiram with its .ffw file or replace it with another firmware.
 0bd13a71	Wouxun KG-989G
@@ -7204,7 +7204,7 @@ b3d7167e	TM-V7 (UHF)
 ea5a1e35	TM-V7 (VHF)
 356abf90	MNA {0},{1}
 c8979e00	ext status: needed={0} state={1} build={2} length={3}
-a7abc71b	{0}Channels numbered from 1 to 200. Subtone on transmit, same subtone or DCS code in both directions; repeaters up to 29.95 MHz offset, beyond that the separate transmit frequency is used. {1}
+f7c28b75	{0}Channels numbered from 1 to 200. Subtone on transmit, same subtone or DCS code in both directions; repeaters up to 29.95 MHz offset, beyond that the separate transmit frequency is used. {1} The radio's settings can be seen and changed after reading the radio by cable: when writing, the radio is read again and receives only the items that changed.
 24d3b18b	Professional mobile radio: it is programmed with the Kenwood programming cable. 128 positions with 8-character names, divided into the radio's zones. The list shows the memory positions: an edited channel stays in its zone with its number; a new channel goes into the zone of the channel before it in the list (the first zone if there is none) with the first free number. Signalling, compander, busy channel lockout and «beat shift» are kept. CHIRP driver.
 adf84ac8	Professional mobile radio: it is programmed with the Kenwood programming cable. 16 channels with 8-character names. Signalling, compander, busy channel lockout and «beat shift» are kept. CHIRP driver.
 bcf73941	Professional mobile radio: it is programmed with the Kenwood programming cable, switching the radio on after connecting the cable. 160 named channels, divided into the radio's groups: an edited channel stays in its group, a new channel goes into the first group. The frequency range depends on the version of the radio, which the program reads from the memory. Signalling, compander, busy channel lockout and «beat shift» are kept. CHIRP driver.
@@ -7696,3 +7696,36 @@ eea91c5c	Entry «Noise Switch» of the manufacturer's program.
 bb530db3	Frequency of the repeater-opening tone sent by the radio.
 bf9b6722	Repeater confirmation tone
 130e69f3	Entry «RPT» of the manufacturer's program: signal at the end of the repeater's transmission.
+e6c22fd9	Licence-free radio with 16 channels and names up to 12 characters; protocol derived from the manufacturer's program. The channels, the names and, after reading the radio, the settings (the three rows that hold them) are read and written; the rest of the memory is not touched. «Identify» cannot tell it from a Baofeng UV-5R: choose this tab yourself. Not tested on a real radio: read only first.
+f5cf7196	«H777D-PMR» / «H777D-FRS» (Setup 0509)
+6b56ebf0	Latitude degrees
+9510c914	Latitude minutes
+b3e29f1a	South
+92b76d33	Longitude degrees
+6c5587a7	Longitude minutes
+6b1595ce	West
+6cff46dd	Lower Limit
+cfe96154	Upper Limit
+213fdbae	Alarm mode
+f45bf3a6	In the manufacturer's program: SITE (on the radio only), TONE (transmits the sound), CODE (transmits the code).
+2bbd1196	Backlight in standby
+0b5941f8	Backlight when receiving
+ef9a5c67	Backlight when transmitting
+f03ab7da	setting «{0}»: invalid value
+7028cb94	setting «{0}»: character not allowed ({1})
+20e0c661	setting «{0}»: the limits must be between {1} and {2} MHz, the first not above the second
+02b0a386	Position stored in the radio: here it can only be read.
+cfebc35f	Latitude, degrees
+cbc1a5c0	Latitude, minutes
+38d8c743	South
+f33900ee	Longitude, degrees
+d0948b13	Longitude, minutes
+c3f76a38	West
+2ef694ca	Lower limit (MHz)
+fa6b4c8d	Upper limit (MHz)
+48a1bff7	Limit of the programmable VFO of this band, in MHz: the lower limit cannot be above the upper one.
+2e2c6d82	The radio did not answer the settings commands: only the channels were read, and the settings cannot be seen or changed.
+c3595aca	Reading the settings before writing…
+fa5c9416	The channels have been written. The settings have not: the radio did not answer the settings commands.
+21540bc4	Writing the settings…
+15a99fb5	the radio refused these settings: {0} (the channels and the other items have been written)

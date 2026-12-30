@@ -1,6 +1,6 @@
 IU0VYT FLASH - CHANNELS, REPEATERS AND FIRMWARE OF TRANSCEIVER RADIOS
 =====================================================================
-Version 4.101.0 - a single executable file, no installation, interface in 13 languages.
+Version 4.102.0 - a single executable file, no installation, interface in 13 languages.
 Author: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Website: https://iu0vyt.github.io/IU0VYT/
 Source code and releases: https://github.com/IU0VYT/IU0VYT
@@ -9,6 +9,22 @@ WARRANTY): see LICENSE.txt and AUTHORS_AND_LICENSES.txt.
 This is the English translation of LEGGIMI.txt (the Italian original is the reference
 text). The news of the earlier versions is in the Italian CHANGELOG.txt in the main
 folder (CHANGELOG.txt here contains the translated 4.13 entry).
+What's new in 4.102.0:
+- Firmware window: when a job ends it stays open, with the «↩ Back to
+  firmware management» and «Close» buttons: in multi-step procedures (for
+  example towards Ferrite) you no longer have to reopen it after every step.
+  The «📡 Install the SSB module…» button is also shown from the starting
+  tab, when you choose to replace the firmware with Ferrite or Hiram.
+- Kenwood TH-F6A, TH-F7E, TH-G71, TH-D7, TH-D7G, TM-D700: radio settings: 31
+  items for the TH-F6A and TH-F7E, 13 for the TH-G71, 69 for the TH-D7, 92
+  for the TH-D7G and 115 for the TM-D700, read and written with PC commands.
+  When writing, the program sends only the items that changed; if the radio
+  does not answer the settings commands, the channels are read anyway.
+- Baojie BJ-UV55: radio settings: 64 items.
+- Baofeng BF-T9 and Retevis H777D (PMR and FRS): radio settings: 14 items
+  for the BF-T9 and 20 for the H777D, worked out from the manufacturer's
+  programs. On the H777D they are written only after reading the radio.
+- Gallery: 895 models of 64 brands (844 with channels, 769 with settings).
 What's new in 4.101.0:
 - Radtel RT-790 and RT-S10: radio settings: 31 entries for the RT-790 and 33
   for the RT-S10, worked out from the manufacturer's programs: squelch of

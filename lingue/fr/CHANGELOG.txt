@@ -7,6 +7,27 @@ complet des versions précédentes (1.0 - 4.12) se trouve dans l'original italie
 CHANGELOG.txt, dans le dossier principal du paquet ; les principales nouveautés de
 chaque version sont aussi résumées dans LISEZMOI.txt.
 
+4.102.0 (30/12/2026)
+--------------------
+- Fenêtre du firmware : à la fin d'une opération elle reste ouverte, avec
+  les boutons «↩ Retour à la gestion du firmware» et «Fermer» : dans les
+  procédures en plusieurs étapes (par exemple vers Ferrite) il n'est plus
+  nécessaire de la rouvrir après chaque étape. Le bouton «📡 Installer le
+  module SSB…» apparaît aussi depuis la fiche de départ, quand on choisit de
+  remplacer le firmware par Ferrite ou Hiram.
+- Kenwood TH-F6A, TH-F7E, TH-G71, TH-D7, TH-D7G, TM-D700 : réglages de la
+  radio : 31 éléments pour les TH-F6A et TH-F7E, 13 pour la TH-G71, 69 pour
+  la TH-D7, 92 pour la TH-D7G et 115 pour la TM-D700, lus et écrits avec les
+  commandes du PC. En écriture, le programme n'envoie que les éléments
+  modifiés ; si la radio ne répond pas aux réglages, les canaux sont lus
+  quand même.
+- Baojie BJ-UV55 : réglages de la radio : 64 éléments.
+- Baofeng BF-T9 et Retevis H777D (PMR et FRS) : réglages de la radio : 14
+  éléments pour la BF-T9 et 20 pour la H777D, tirés des programmes du
+  constructeur. Sur la H777D ils ne sont écrits qu'après une lecture de la
+  radio.
+- Galerie : 895 modèles de 64 marques (844 avec canaux, 769 avec réglages).
+
 4.101.0 (30/12/2026)
 --------------------
 - Radtel RT-790 et RT-S10 : réglages de la radio : 31 entrées pour la RT-790

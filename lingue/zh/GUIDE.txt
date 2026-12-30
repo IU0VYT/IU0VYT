@@ -1,11 +1,20 @@
 IU0VYT FLASH - 收发信机电台的信道、中继台与固件
 ================================================
-版本 4.101.0 - 单个可执行文件，无需安装，界面支持 13 种语言。
+版本 4.102.0 - 单个可执行文件，无需安装，界面支持 13 种语言。
 作者：Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 网站：https://iu0vyt.github.io/IU0VYT/
 源代码与发布：https://github.com/IU0VYT/IU0VYT
 许可证：GNU General Public License 第 3 版或更高版本（自由软件，不提供任何担保）：见 LICENSE.txt 和 AUTHORS_AND_LICENSES.txt。
 本文件是 LEGGIMI.txt 的中文译本（以意大利文原文为准）。以前版本的新内容见主文件夹中的意大利文 CHANGELOG.txt（这里的 CHANGELOG.txt 包含 4.13 条目的译文）。
+4.102.0 的新内容：
+- 固件窗口：操作结束后窗口保持打开，并显示「↩ 返回固件管理」和「关闭」按钮：在多步骤流程中（例如转到 Ferrite）不必在每一步之后重新打开。选择用 Ferrite 或 Hiram
+  替换固件时，在起始选项卡中也会显示「📡 安装 SSB 模块…」按钮。
+- Kenwood TH-F6A, TH-F7E, TH-G71, TH-D7, TH-D7G, TM-D700：电台设置：TH-F6A 和 TH-F7E 31 项，TH-G71 13
+  项，TH-D7 69 项，TH-D7G 92 项，TM-D700 115 项，通过电脑命令读取和写入。写入时程序只发送已更改的项目；如果电台不响应设置命令，信道仍会照常读取。
+- Baojie BJ-UV55：电台设置：64 项。
+- Baofeng BF-T9 和 Retevis H777D（PMR 和 FRS）：电台设置：BF-T9 14 项，H777D 20 项，根据厂商程序整理得出。H777D
+  的设置只有在读取电台之后才会写入。
+- 图库：64 个品牌 895 个型号（844 个支持信道，769 个支持设置）。
 4.101.0 的新内容：
 - Radtel RT-790 和 RT-S10：电台设置：RT-790 有 31 项，RT-S10 有 33
   项，均由厂商软件得出：两个频段的静噪、VOX、发射限时及其提示、省电、信道或

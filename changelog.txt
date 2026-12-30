@@ -3,6 +3,24 @@ IU0VYT FLASH - REGISTRO DELLE MODIFICHE
 Copyright (C) 2026 Daniele "IU0VYT" Bonifazi - GNU GPL v3 o successiva
 
 
+4.102.0 (30/12/2026)
+--------------------
+- Finestra del firmware: a lavoro finito resta aperta, con i pulsanti «↩
+  Torna alla gestione del firmware» e «Chiudi»: nelle procedure a più passi
+  (per esempio verso Ferrite) non serve più riaprirla dopo ogni passo. Il
+  pulsante «📡 Installa il modulo SSB…» compare anche dalla scheda di
+  partenza, quando si sceglie di sostituire il firmware con Ferrite o Hiram.
+- Kenwood TH-F6A, TH-F7E, TH-G71, TH-D7, TH-D7G, TM-D700: impostazioni della
+  radio: 31 voci per TH-F6A e TH-F7E, 13 per la TH-G71, 69 per la TH-D7, 92
+  per la TH-D7G e 115 per la TM-D700, lette e scritte con i comandi del PC.
+  In scrittura il programma manda solo le voci cambiate; se la radio non
+  risponde alle impostazioni, i canali si leggono lo stesso.
+- Baojie BJ-UV55: impostazioni della radio: 64 voci.
+- Baofeng BF-T9 e Retevis H777D (PMR e FRS): impostazioni della radio: 14
+  voci per la BF-T9 e 20 per la H777D, ricavate dai programmi del
+  costruttore. Sulla H777D si scrivono solo dopo una lettura della radio.
+- Galleria: 895 modelli di 64 marche (844 con canali, 769 con impostazioni).
+
 4.101.0 (30/12/2026)
 --------------------
 - Radtel RT-790 e RT-S10: impostazioni della radio: 31 voci per la RT-790 e

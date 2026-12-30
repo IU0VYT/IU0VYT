@@ -114,7 +114,7 @@ const Firmware = {
       aParts: 'Quando Ferrite è partito, scrivi le parti del file .ffw con il pulsante «Ferrite: scrivi le parti del file .ffw…» del passo 2.',
       aCard: 'Apri la scheda del nuovo firmware, leggi la radio e riscrivi i canali salvati.',
       // 4.68: dopo un ritorno all'originale il modulo SSB non c'è più (visto da Daniele sulla sua RT-950 Pro)
-      aSsb: 'Poi, dalla finestra del firmware della scheda nuova, installa il modulo SSB con il pulsante «Installa il modulo SSB…»: ogni ritorno al firmware originale lo toglie dalla radio.',
+      aSsb: 'Poi installa il modulo SSB con il pulsante «Installa il modulo SSB…» di questa finestra: ogni ritorno al firmware originale lo toglie dalla radio.',
       noSwapFerrite: 'Da questa scheda Ferrite si può solo aggiornare: per tornare al firmware di Radtel o passare a nicFW950 serve il ripristino della copia intera della memoria, che il programma non fa ancora in modo provato. Per farlo usa la funzione «Back to stock» del programma Ferrite Console dell\'autore.',
       noToFerrite: 'Il passaggio a Ferrite non è offerto da qui: richiede funzioni ancora di prova, presenti solo nelle versioni di prova del programma. Per installare Ferrite usa il programma Ferrite Console dell\'autore.',
       fCopy: 'Indica con «Usa una copia già fatta…» (passo 2) la copia intera fatta con il firmware originale di Radtel, prima di installare Ferrite.',
@@ -193,6 +193,10 @@ const Firmware = {
       wTitle: 'Operazioni che scrivono direttamente nella memoria della radio',
       dlgRestore: 'Ripristino della copia intera',
       dlgParts: 'Ferrite: parti del file .ffw',
+      // 4.102 (Daniele, 29/12/2026): a ogni passo riuscito la finestra restava con il solo «Chiudi» e si
+      // tornava alla scheda della radio; le procedure a più passi si fanno tutte da qui, finché non la chiude l'utente
+      back: '↩ Torna alla gestione del firmware',
+      stay: 'Questa finestra resta aperta finché non la chiudi tu: per il passo successivo premi «Torna alla gestione del firmware».',
     };
     // 4.66 (prove di Daniele con la 4.65, passo A6): con Hiram i testi nominano Hiram, non Ferrite
     const FLSH = {
@@ -632,7 +636,8 @@ const Firmware = {
       }
       const ok = fw && fw.valid && fl.ok && stepsOk && sel.value && $('[data-confirm]', el).checked && typedOk && (!fw.warnings || $('[data-acceptwarn]', el).checked) &&
         (!rt85 || !!$('[data-thpower]', el).value);
-      $('[data-ok]', el).disabled = !ok || running;
+      // 4.102: a lavoro finito il pulsante è «Torna alla gestione del firmware» e resta sempre premibile
+      $('[data-ok]', el).disabled = $('[data-ok]', el).dataset.back ? running : !ok || running;
       $('[data-ident]', el).disabled = !sel.value || running || k === 'dm1701' || k === 'sgl';
       $('[data-fullcopy]', el).style.display = k === 'bj9000' ? '' : 'none';
       $('[data-fcbtn]', el).disabled = !sel.value || running;
@@ -646,7 +651,7 @@ const Firmware = {
       $('[data-fpbtn]', el).textContent = hiramCtx() ? FLSH.btnParts : '🧩 Ferrite: scrivi le parti del file .ffw…';
       $('[data-fpneed]', el).textContent = FX('partsNeed', hiramCtx());
       $('[data-cxbtn]', el).disabled = running || !(rt950copy && rt950copy.ok);
-      $('[data-ssbox]', el).style.display = ferLike(cardFlavor) ? '' : 'none';
+      $('[data-ssbox]', el).style.display = ferLike(cardFlavor) || (cardFlavor && ferLike(flWanted())) ? '' : 'none';
       $('[data-ssbtn]', el).disabled = !sel.value || running;
       // 4.76: lingua di BARA, nella scheda BARA e nel passaggio verso BARA
       if (cardFlavor) {
@@ -851,12 +856,14 @@ const Firmware = {
       $('[data-msg]', el).textContent = '';
       $('[data-foot]', el).textContent = '';
       const no = $('[data-no]', el);
-      no.textContent = 'Chiudi'; no.disabled = false; no.classList.add('primary');
+      no.textContent = 'Chiudi'; no.disabled = false; no.classList.remove('primary');
       const okb = $('[data-ok]', el);
-      okb.style.display = ok ? 'none' : '';
-      okb.textContent = '↩ Torna alle impostazioni';
+      okb.style.display = '';
+      okb.textContent = FLS.back;
       okb.disabled = false;
-      okb.dataset.back = '1';
+      okb.dataset.back = ok ? 'ok' : '1';
+      if (ok) { const x = document.createElement('div'); x.className = 'note'; x.style.marginTop = '6px'; x.textContent = FLS.stay; fin.appendChild(x); }
+      setTimeout(() => { if (!running) okb.focus(); }, 30);
       // 4.76: dopo il firmware di una lingua di BARA scelta qui, i suoi testi (la radio riparte da sola)
       if (ok && baraLang && baraLang.pack && fw && fw.sha256 === baraLang.sha && !(st.result && (st.result.baraPack || st.result.fullCopy || st.result.fullRestore || st.result.ssb || st.result.ferriteParts))) {
         const port = sel.value;
@@ -878,11 +885,16 @@ const Firmware = {
     $('[data-ok]', el).onclick = async () => {
       const okb = $('[data-ok]', el);
       if (okb.dataset.back) {
+        const wasOk = okb.dataset.back === 'ok';
         delete okb.dataset.back;
         okb.textContent = '⬆ Avvia aggiornamento';
         $('[data-setup]', el).style.display = ''; $('[data-run]', el).style.display = 'none';
         const no = $('[data-no]', el); no.textContent = 'Chiudi'; no.classList.remove('primary');
+        // dopo un passo riuscito le conferme si danno di nuovo: il passo dopo è un'altra operazione
+        if (wasOk) { $('[data-confirm]', el).checked = false; $('[data-acceptwarn]', el).checked = false; $('[data-typed]', el).value = ''; }
         refresh();
+        // lo stato della copia intera (fatta, ripristinata) può essere cambiato con il passo appena finito
+        loadInfo().then(refresh);
         return;
       }
       if (running || !fw) return;

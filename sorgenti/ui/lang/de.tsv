@@ -637,7 +637,8 @@ b7af2088	Aktualisierung abgeschlossen
 288e81a4	Firmware-Aktualisierung abgeschlossen.
 628ec8fb	Kabel trennen, Funkgerät aus- und wieder einschalten und die Version beim Einschalten prüfen.
 36a2cd1f	Falls sich Kanäle oder Einstellungen geändert haben, die vor der Aktualisierung gespeicherte Kopie in das Funkgerät schreiben.
-2887611c	↩ Zurück zu den Einstellungen
+efc68bf6	↩ Zurück zur Firmware-Verwaltung
+8cb78481	Dieses Fenster bleibt offen, bis Sie es schließen: Für den nächsten Schritt «Zurück zur Firmware-Verwaltung» drücken.
 1fdbee2a	Das eingeschaltete Funkgerät wird in den Lader gebracht
 5aae04bc	nachdem eine Kopie seiner Kanäle gespeichert wurde
 ece1fe40	Das Funkgerät muss bereits im Lader sein (mit gedrückter PTT eingeschaltet, Display aus).
@@ -5163,8 +5164,8 @@ ccf6ca1d	ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-/
 506a68f6	ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz 1234567890/.-+*)('&%$#!~}|{
 53be7926	Programmiert wird bei normal eingeschaltetem Funkgerät (nicht im Klonmodus), mit dem Programmierkabel und dem PC-Anschluss des Funkgeräts auf 9600 Baud: Das Programm liest und schreibt einen Kanal nach dem anderen mit den PC-Befehlen. Vor dem Schreiben wird das Funkgerät erneut gelesen und nur die geänderten Kanäle werden gesendet.
 b716a12b	Schrittweite und Betriebsart eines Kanals bleiben wie eingestellt, solange sich die Frequenz nicht ändert. Befehle der CHIRP-Treiber, mit einem simulierten Funkgerät getestet.
-ec5de174	{0}400 Kanäle (0-399); Subton beim Senden, Subton oder DCS-Code in beiden Richtungen gleich; Relais bis 59,95 MHz Ablage, darüber wird die getrennte Sendefrequenz verwendet. {1}
-da7e5a10	{0}200 Kanäle (0-199); Subton beim Senden oder in beiden Richtungen gleich (kein DCS); Relais bis 29,95 MHz Ablage, darüber wird die getrennte Sendefrequenz verwendet. {1}
+fd587500	{0}400 Kanäle (0-399); Subton beim Senden, Subton oder DCS-Code in beiden Richtungen gleich; Relais bis 59,95 MHz Ablage, darüber wird die getrennte Sendefrequenz verwendet. {1} Die Einstellungen des Funkgeräts lassen sich nach einem Auslesen per Kabel ansehen und ändern: beim Schreiben wird das Funkgerät erneut gelesen und erhält nur die geänderten Einträge.
+a0a815c4	{0}200 Kanäle (0-199); Subton beim Senden oder in beiden Richtungen gleich (kein DCS); Relais bis 29,95 MHz Ablage, darüber wird die getrennte Sendefrequenz verwendet. {1} Die Einstellungen des Funkgeräts lassen sich nach einem Auslesen per Kabel ansehen und ändern: beim Schreiben wird das Funkgerät erneut gelesen und erhält nur die geänderten Einträge.
 fa131822	Kenwood TH-F6A
 d2109a93	Kenwood TH-F7E
 511fa485	Kenwood TH-G71A / TH-G71E
@@ -6245,7 +6246,6 @@ dcf24131	Möchtest du den gesamten Speicher (4 MiB) des an {0} angeschlossenen R
 e69c7164	H777D (PMR)
 8f87fe9d	H777D PMR446
 4f884097	Retevis H777D ({0})
-99e8ba3c	Lizenzfreies Funkgerät mit 16 Kanälen und Namen bis 12 Zeichen; Protokoll aus dem Herstellerprogramm abgeleitet. Gelesen und geschrieben werden die Kanäle und die Namen; die Einstellungen des Funkgeräts werden nicht angetastet. «Identifizieren» kann es nicht von einem Baofeng UV-5R unterscheiden: wähle diese Karte selbst. Nicht an einem echten Gerät getestet: zuerst nur lesen.
 040009f9	Seitentaste 2 (PF2)
 120ed745	Ruf
 298c0ccc	Spanisch
@@ -6939,7 +6939,7 @@ d0ae527d	diese Datei ist keine Originalfirmware von Radtel für das RT-950 Pro: 
 73516a35	GMRS-Funkgerät: 400 Kanäle mit Namen aus 6 Zeichen. Das Funkgerät sendet nur auf den GMRS-Frequenzen. {0}
 e5990911	PMR446-Funkgerät ohne Kanalnamen. {0}
 fc25309b	Mobilfunkgerät für das 4-m-Band: Programmierkabel anschließen, dann das Funkgerät einschalten. {0}{1}
-581d2729	Danach im Firmware-Fenster der neuen Karte das SSB-Modul mit der Schaltfläche «SSB-Modul installieren…» installieren: Jede Rückkehr zur Original-Firmware entfernt es aus dem Funkgerät.
+23af4036	Danach das SSB-Modul mit der Schaltfläche «SSB-Modul installieren…» in diesem Fenster installieren: Jede Rückkehr zur Original-Firmware entfernt es aus dem Funkgerät.
 e5fceb7f	Die Rückkehr zur Original-Firmware (Wiederherstellung der vollständigen Kopie) entfernt es: Danach muss es erneut installiert werden.
 d24d4b70	Hiram-Firmware, inoffiziell und von Ferrite abgeleitet (Lizenz PolyForm Noncommercial: nicht kommerzielle Nutzung), mit Funktionen für Kurzwelle und schwache Signale. Im Dezember 2026 an einem echten RT-950 Pro getestet. Diese Karte gilt auch für andere inoffizielle Ferrite-Builds. Von dieser Karte aus wird Hiram mit „⬆ Firmware aktualisieren…“ über seine .ffw-Datei aktualisiert oder durch eine andere Firmware ersetzt.
 0bd13a71	Wouxun KG-989G
@@ -7204,7 +7204,7 @@ b3d7167e	TM-V7 (UHF)
 ea5a1e35	TM-V7 (VHF)
 356abf90	MNA {0},{1}
 c8979e00	ext status: needed={0} state={1} build={2} length={3}
-a7abc71b	{0}Kanäle von 1 bis 200 nummeriert. Subton beim Senden, gleicher Subton oder DCS-Code in beiden Richtungen; Relais bis 29,95 MHz Ablage, darüber wird die getrennte Sendefrequenz verwendet. {1}
+f7c28b75	{0}Kanäle von 1 bis 200 nummeriert. Subton beim Senden, gleicher Subton oder DCS-Code in beiden Richtungen; Relais bis 29,95 MHz Ablage, darüber wird die getrennte Sendefrequenz verwendet. {1} Die Einstellungen des Funkgeräts lassen sich nach einem Auslesen per Kabel ansehen und ändern: beim Schreiben wird das Funkgerät erneut gelesen und erhält nur die geänderten Einträge.
 24d3b18b	Mobiles Betriebsfunkgerät: Es wird mit dem Kenwood-Programmierkabel programmiert. 128 Plätze mit Namen von 8 Zeichen, aufgeteilt in die Zonen des Funkgeräts. Die Liste zeigt die Speicherplätze: Ein geänderter Kanal bleibt mit seiner Nummer in seiner Zone; ein neuer Kanal kommt in die Zone des Kanals, der in der Liste davor steht (die erste Zone, wenn es keinen gibt), mit der ersten freien Nummer. Signalisierung, Kompander, Sperre bei belegtem Kanal und «Beat Shift» bleiben erhalten. CHIRP-Treiber.
 adf84ac8	Mobiles Betriebsfunkgerät: Es wird mit dem Kenwood-Programmierkabel programmiert. 16 Kanäle mit Namen von 8 Zeichen. Signalisierung, Kompander, Sperre bei belegtem Kanal und «Beat Shift» bleiben erhalten. CHIRP-Treiber.
 bcf73941	Mobiles Betriebsfunkgerät: Es wird mit dem Kenwood-Programmierkabel programmiert; das Funkgerät erst nach dem Anschließen des Kabels einschalten. 160 Kanäle mit Namen, aufgeteilt in die Gruppen des Funkgeräts: Ein geänderter Kanal bleibt in seiner Gruppe, ein neuer Kanal kommt in die erste Gruppe. Der Frequenzbereich hängt von der Version des Funkgeräts ab, die das Programm aus dem Speicher liest. Signalisierung, Kompander, Sperre bei belegtem Kanal und «Beat Shift» bleiben erhalten. CHIRP-Treiber.
@@ -7696,3 +7696,36 @@ eea91c5c	Eintrag «Noise Switch» des Herstellerprogramms.
 bb530db3	Frequenz des vom Funkgerät gesendeten Tons zum Öffnen der Relais.
 bf9b6722	Bestätigungston des Relais
 130e69f3	Eintrag «RPT» des Herstellerprogramms: Signal am Ende der Sendung des Relais.
+e6c22fd9	Lizenzfreies Funkgerät mit 16 Kanälen und Namen bis 12 Zeichen; Protokoll aus dem Herstellerprogramm abgeleitet. Gelesen und geschrieben werden die Kanäle, die Namen und, nach einem Auslesen des Funkgeräts, die Einstellungen (die drei Zeilen, die sie enthalten); der Rest des Speichers wird nicht angetastet. «Identifizieren» kann es nicht von einem Baofeng UV-5R unterscheiden: wähle diese Karte selbst. Nicht an einem echten Gerät getestet: zuerst nur lesen.
+f5cf7196	«H777D-PMR» / «H777D-FRS» (Setup 0509)
+6b56ebf0	Latitude degrees
+9510c914	Latitude minutes
+b3e29f1a	South
+92b76d33	Longitude degrees
+6c5587a7	Longitude minutes
+6b1595ce	West
+6cff46dd	Lower Limit
+cfe96154	Upper Limit
+213fdbae	Alarmmodus
+f45bf3a6	Im Herstellerprogramm: SITE (nur am Funkgerät), TONE (sendet den Ton), CODE (sendet den Code).
+2bbd1196	Beleuchtung im Bereitschaftsbetrieb
+0b5941f8	Beleuchtung beim Empfang
+ef9a5c67	Beleuchtung beim Senden
+f03ab7da	Einstellung «{0}»: ungültiger Wert
+7028cb94	Einstellung «{0}»: Zeichen nicht zulässig ({1})
+20e0c661	Einstellung «{0}»: die Grenzen müssen zwischen {1} und {2} MHz liegen, die erste nicht über der zweiten
+02b0a386	Im Funkgerät gespeicherte Position: hier wird sie nur gelesen.
+cfebc35f	Breite, Grad
+cbc1a5c0	Breite, Minuten
+38d8c743	Süd
+f33900ee	Länge, Grad
+d0948b13	Länge, Minuten
+c3f76a38	West
+2ef694ca	Untere Grenze (MHz)
+fa6b4c8d	Obere Grenze (MHz)
+48a1bff7	Grenze des programmierbaren VFO dieses Bandes in MHz: die untere Grenze darf nicht über der oberen liegen.
+2e2c6d82	Das Funkgerät hat auf die Befehle der Einstellungen nicht geantwortet: es wurden nur die Kanäle gelesen, und die Einstellungen lassen sich weder ansehen noch ändern.
+c3595aca	Einstellungen werden vor dem Schreiben gelesen…
+fa5c9416	Die Kanäle wurden geschrieben. Die Einstellungen nicht: das Funkgerät hat auf die Befehle der Einstellungen nicht geantwortet.
+21540bc4	Einstellungen werden geschrieben…
+15a99fb5	das Funkgerät hat diese Einstellungen abgelehnt: {0} (die Kanäle und die anderen Einträge wurden geschrieben)

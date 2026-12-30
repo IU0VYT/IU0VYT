@@ -637,7 +637,8 @@ b7af2088	Kemas kini selesai
 288e81a4	Kemas kini perisian tegar selesai.
 628ec8fb	Cabut kabel, matikan dan hidupkan semula radio dan semak versi semasa dihidupkan.
 36a2cd1f	Jika saluran atau tetapan telah berubah, tulis ke radio salinan yang disimpan sebelum kemas kini.
-2887611c	↩ Kembali ke tetapan
+efc68bf6	↩ Kembali ke pengurusan perisian tegar
+8cb78481	Tetingkap ini kekal terbuka sehingga anda menutupnya: untuk langkah seterusnya tekan «Kembali ke pengurusan perisian tegar».
 1fdbee2a	Radio yang dihidupkan akan dimasukkan ke dalam pemuat
 5aae04bc	selepas menyimpan salinan salurannya
 ece1fe40	Radio mesti sudah berada dalam pemuat (dihidupkan sambil menekan PTT, skrin padam).
@@ -5163,8 +5164,8 @@ ccf6ca1d	ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-/
 506a68f6	ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz 1234567890/.-+*)('&%$#!~}|{
 53be7926	Ia diprogram dengan radio dihidupkan seperti biasa (bukan dalam mod klon), dengan kabel pengaturcaraan dan port PC radio pada 9600 baud: program membaca dan menulis satu saluran pada satu masa dengan arahan PC. Sebelum menulis, radio dibaca semula dan hanya saluran yang berubah dihantar.
 b716a12b	Langkah dan mod saluran kekal seperti yang ditetapkan selagi frekuensi tidak berubah. Arahan pemacu CHIRP, diuji dengan radio simulasi.
-ec5de174	{0}400 saluran (0-399); subton semasa memancar, subton atau kod DCS yang sama pada kedua-dua arah; pengulang sehingga ofset 59.95 MHz, lebih daripada itu frekuensi pancaran berasingan digunakan. {1}
-da7e5a10	{0}200 saluran (0-199); subton semasa memancar atau sama pada kedua-dua arah (tiada DCS); pengulang sehingga ofset 29.95 MHz, lebih daripada itu frekuensi pancaran berasingan digunakan. {1}
+fd587500	{0}400 saluran (0-399); subton semasa memancar, subton atau kod DCS yang sama pada kedua-dua arah; pengulang sehingga ofset 59.95 MHz, lebih daripada itu frekuensi pancaran berasingan digunakan. {1} Tetapan radio boleh dilihat dan diubah selepas bacaan melalui kabel: semasa menulis, radio dibaca semula dan hanya menerima tetapan yang berubah.
+a0a815c4	{0}200 saluran (0-199); subton semasa memancar atau sama pada kedua-dua arah (tiada DCS); pengulang sehingga ofset 29.95 MHz, lebih daripada itu frekuensi pancaran berasingan digunakan. {1} Tetapan radio boleh dilihat dan diubah selepas bacaan melalui kabel: semasa menulis, radio dibaca semula dan hanya menerima tetapan yang berubah.
 fa131822	Kenwood TH-F6A
 d2109a93	Kenwood TH-F7E
 511fa485	Kenwood TH-G71A / TH-G71E
@@ -6245,7 +6246,6 @@ dcf24131	Adakah anda mahu membaca seluruh memori (4 MiB) Radtel RT-950 Pro yang 
 e69c7164	H777D (PMR)
 8f87fe9d	H777D PMR446
 4f884097	Retevis H777D ({0})
-99e8ba3c	Radio tanpa lesen dengan 16 saluran dan nama sehingga 12 aksara; protokol diperoleh daripada program pengeluar. Saluran dan nama dibaca dan ditulis; tetapan radio tidak disentuh. «Kenal pasti» tidak dapat membezakannya daripada Baofeng UV-5R: pilih sendiri tab ini. Belum diuji pada radio sebenar: baca sahaja dahulu.
 040009f9	Kekunci sisi 2 (PF2)
 120ed745	Panggilan
 298c0ccc	Sepanyol
@@ -6939,7 +6939,7 @@ d0ae527d	fail ini bukan perisian tegar asal Radtel untuk RT-950 Pro: pilih fail 
 73516a35	Radio GMRS: 400 saluran dengan nama 6 aksara. Radio ini hanya memancar pada frekuensi GMRS. {0}
 e5990911	Radio PMR446 tanpa nama saluran. {0}
 fc25309b	Radio kenderaan untuk jalur 4 m: sambungkan kabel pengaturcaraan, kemudian hidupkan radio. {0}{1}
-581d2729	Kemudian, dari tetingkap perisian tegar kad baharu, pasang modul SSB dengan butang «Pasang modul SSB…»: setiap kali kembali ke perisian tegar asal, modul itu dibuang daripada radio.
+23af4036	Kemudian pasang modul SSB dengan butang «Pasang modul SSB…» dalam tetingkap ini: setiap kali kembali ke perisian tegar asal, modul itu dibuang daripada radio.
 e5fceb7f	Kembali ke perisian tegar asal (pemulihan salinan penuh) akan membuangnya: selepas itu ia perlu dipasang semula.
 d24d4b70	Perisian tegar Hiram, tidak rasmi dan terbitan Ferrite (lesen PolyForm Noncommercial: kegunaan bukan komersial), dengan fungsi untuk gelombang pendek dan isyarat lemah. Dicuba pada RT-950 Pro sebenar pada Disember 2026. Kad ini juga terpakai untuk binaan Ferrite tidak rasmi yang lain. Dari kad ini, dengan "⬆ Kemas kini perisian tegar…", Hiram dikemas kini dengan fail .ffw miliknya atau digantikan dengan perisian tegar lain.
 0bd13a71	Wouxun KG-989G
@@ -7204,7 +7204,7 @@ b3d7167e	TM-V7 (UHF)
 ea5a1e35	TM-V7 (VHF)
 356abf90	MNA {0},{1}
 c8979e00	ext status: needed={0} state={1} build={2} length={3}
-a7abc71b	{0}Saluran bernombor dari 1 hingga 200. Subton semasa memancar, subton atau kod DCS yang sama pada kedua-dua arah; pengulang sehingga ofset 29.95 MHz, lebih daripada itu frekuensi pancaran berasingan digunakan. {1}
+f7c28b75	{0}Saluran bernombor dari 1 hingga 200. Subton semasa memancar, subton atau kod DCS yang sama pada kedua-dua arah; pengulang sehingga ofset 29.95 MHz, lebih daripada itu frekuensi pancaran berasingan digunakan. {1} Tetapan radio boleh dilihat dan diubah selepas bacaan melalui kabel: semasa menulis, radio dibaca semula dan hanya menerima tetapan yang berubah.
 24d3b18b	Radio profesional kenderaan: diprogram dengan kabel pengaturcaraan Kenwood. 128 kedudukan dengan nama 8 aksara, dibahagikan kepada zon radio. Senarai menunjukkan kedudukan memori: saluran yang diubah kekal dalam zonnya dengan nombornya; saluran baharu masuk ke zon saluran sebelumnya dalam senarai (zon pertama jika tiada) dengan nombor kosong yang pertama. Pengisyaratan, kompander, kunci saluran sibuk dan «beat shift» dikekalkan. Pemacu CHIRP.
 adf84ac8	Radio profesional kenderaan: diprogram dengan kabel pengaturcaraan Kenwood. 16 saluran dengan nama 8 aksara. Pengisyaratan, kompander, kunci saluran sibuk dan «beat shift» dikekalkan. Pemacu CHIRP.
 bcf73941	Radio profesional kenderaan: diprogram dengan kabel pengaturcaraan Kenwood, dengan menghidupkan radio selepas kabel disambungkan. 160 saluran bernama, dibahagikan kepada kumpulan radio: saluran yang diubah kekal dalam kumpulannya, saluran baharu masuk ke kumpulan pertama. Julat frekuensi bergantung pada versi radio, yang dibaca oleh program daripada memori. Pengisyaratan, kompander, kunci saluran sibuk dan «beat shift» dikekalkan. Pemacu CHIRP.
@@ -7696,3 +7696,36 @@ eea91c5c	Pilihan «Noise Switch» dalam program pengeluar.
 bb530db3	Frekuensi nada pembuka pengulang yang dihantar oleh radio.
 bf9b6722	Nada pengesahan pengulang
 130e69f3	Pilihan «RPT» dalam program pengeluar: isyarat pada akhir pemancaran pengulang.
+e6c22fd9	Radio tanpa lesen dengan 16 saluran dan nama sehingga 12 aksara; protokol diperoleh daripada program pengeluar. Saluran, nama dan, selepas radio dibaca, tetapan (tiga baris yang mengandunginya) dibaca dan ditulis; baki memori tidak disentuh. «Kenal pasti» tidak dapat membezakannya daripada Baofeng UV-5R: pilih sendiri tab ini. Belum diuji pada radio sebenar: baca sahaja dahulu.
+f5cf7196	«H777D-PMR» / «H777D-FRS» (Setup 0509)
+6b56ebf0	Latitude degrees
+9510c914	Latitude minutes
+b3e29f1a	South
+92b76d33	Longitude degrees
+6c5587a7	Longitude minutes
+6b1595ce	West
+6cff46dd	Lower Limit
+cfe96154	Upper Limit
+213fdbae	Mod penggera
+f45bf3a6	Dalam program pengeluar: SITE (pada radio sahaja), TONE (memancarkan bunyi), CODE (memancarkan kod).
+2bbd1196	Lampu latar semasa sedia
+0b5941f8	Lampu latar semasa menerima
+ef9a5c67	Lampu latar semasa memancar
+f03ab7da	tetapan «{0}»: nilai tidak sah
+7028cb94	tetapan «{0}»: aksara tidak dibenarkan ({1})
+20e0c661	tetapan «{0}»: had mesti antara {1} dan {2} MHz, yang pertama tidak melebihi yang kedua
+02b0a386	Kedudukan yang disimpan dalam radio: di sini hanya dibaca.
+cfebc35f	Latitud, darjah
+cbc1a5c0	Latitud, minit
+38d8c743	Selatan
+f33900ee	Longitud, darjah
+d0948b13	Longitud, minit
+c3f76a38	Barat
+2ef694ca	Had bawah (MHz)
+fa6b4c8d	Had atas (MHz)
+48a1bff7	Had VFO boleh atur cara bagi jalur ini, dalam MHz: had bawah tidak boleh melebihi had atas.
+2e2c6d82	Radio tidak menjawab arahan tetapan: hanya saluran yang dibaca, dan tetapan tidak boleh dilihat atau diubah.
+c3595aca	Membaca tetapan sebelum menulis…
+fa5c9416	Saluran telah ditulis. Tetapan tidak: radio tidak menjawab arahan tetapan.
+21540bc4	Menulis tetapan…
+15a99fb5	radio menolak tetapan ini: {0} (saluran dan tetapan lain telah ditulis)

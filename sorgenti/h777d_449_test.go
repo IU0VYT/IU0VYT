@@ -100,8 +100,14 @@ func TestH777D449(t *testing.T) {
 			}
 		})
 		got := e.image()
-		if !bytes.Equal(got[8+0x0100:8+0x1000], radio[8+0x0100:8+0x1000]) || !bytes.Equal(got[8+0x1100:], radio[8+0x1100:]) {
-			t.Fatalf("%s: scritto fuori dai canali e dai nomi", id)
+		// 4.102: oltre a canali e nomi arrivano le tre righe delle impostazioni
+		// (0x0E20-0x0E4F), e solo quelle
+		if !bytes.Equal(got[8+0x0100:8+0x0E20], radio[8+0x0100:8+0x0E20]) || !bytes.Equal(got[8+0x0E50:8+0x1000], radio[8+0x0E50:8+0x1000]) ||
+			!bytes.Equal(got[8+0x1100:], radio[8+0x1100:]) {
+			t.Fatalf("%s: scritto fuori dai canali, dalle impostazioni e dai nomi", id)
+		}
+		if !bytes.Equal(got[8+0x0E20:8+0x0E50], img[8+0x0E20:8+0x0E50]) {
+			t.Fatalf("%s: righe delle impostazioni non scritte", id)
 		}
 		for i := 0; i < bf480Slots; i++ {
 			a, b := f.Get(m, got, i), f.Get(m, img, i)
@@ -112,9 +118,11 @@ func TestH777D449(t *testing.T) {
 		if !bytes.Equal(got[8+0x101C:8+0x1020], []byte{1, 2, 3, 4}) {
 			t.Error("ultimi 4 byte della riga del nome cambiati")
 		}
-		// 16 canali (vuoti con un solo FF, il primo sempre intero), 16 nomi, chiusura
+		// 16 canali (vuoti con un solo FF, il primo sempre intero), 3 righe di
+		// impostazioni, 16 nomi, chiusura
 		log := strings.Join(e.log, " ")
-		if len(e.log) != 33 || e.log[0] != "X0000/16" || e.log[2] != "X0020/1" || e.log[16] != "X1000/1" || e.log[17] != "X1010/16" || e.log[32] != "X1800/1" || !e.closed {
+		if len(e.log) != 36 || e.log[0] != "X0000/16" || e.log[2] != "X0020/1" || e.log[16] != "X0E20/16" || e.log[18] != "X0E40/16" ||
+			e.log[19] != "X1000/1" || e.log[20] != "X1010/16" || e.log[35] != "X1800/1" || !e.closed {
 			t.Errorf("%s: scritture %s", id, log)
 		}
 	}

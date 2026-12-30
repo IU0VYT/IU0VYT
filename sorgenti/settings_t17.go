@@ -188,9 +188,16 @@ var t17Settings = map[string]*setTable{
 	"bf-t17frs":  t17SetTable(t17SetDefsFor(0x80), t17Src("«T17-T18 FRS» v1.2.2")),
 	"bf-gt18pmr": t17SetTable(t17SetDefsFor(0x04), t17Src("«BAOFENG GT18 PMR» v1.2.1")),
 	"rd-t3":      t17SetTable(t17SetDefsFor(0), t17Src("«Radioddity T3» v1.3")),
-	"bf-t22frs":  t17SetTableSize(anaSetDefs(0x2C0), t17Src("«T20 FRS» v1.0.1"), 0x340),
-	"td-m8s":     t17SetTableSize(anaSetDefs(0x2C0), t17Src("«T20 FRS» v1.0.1"), 0x340),
-	"td-v2":      t17SetTableSize(anaSetDefs(0x3C0), t17Src("«CPS_F8_FRS» v1.0"), bfdMemsize),
+	// 4.102: Baofeng BF-T9, programma «BF-Ts» v1.04 (WriFreq, finestra FormFunCfg):
+	// stesse posizioni e stesse scelte della T17 senza il tono di fine trasmissione.
+	// Le due voci in più del programma («Incept Alarm» a 0x638 e radio FM a 0x639)
+	// non si mostrano: il programma le scrive ma non le rilegge mai dalla radio
+	// (legge a passi di 16 byte e il blocco 0x638 non viene mai chiesto), e la
+	// casella della radio FM è nascosta
+	"bf-t9":     t17SetTable(t17SetDefsFor(0), t17Src("«BF-Ts» v1.04")),
+	"bf-t22frs": t17SetTableSize(anaSetDefs(0x2C0), t17Src("«T20 FRS» v1.0.1"), 0x340),
+	"td-m8s":    t17SetTableSize(anaSetDefs(0x2C0), t17Src("«T20 FRS» v1.0.1"), 0x340),
+	"td-v2":     t17SetTableSize(anaSetDefs(0x3C0), t17Src("«CPS_F8_FRS» v1.0"), bfdMemsize),
 	// 4.42: gemelle della BF-888S con un programma «AnaCps» proprio (vedi anaSetDefs)
 	"bf-88st":  t17SetTableSize(anaSetDefs(0x3C0), t17Src("«BF-889» (20200722)"), bfdMemsize),
 	"bf-c2":    t17SetTableSize(anaSetDefs(0x3C0), t17Src("«BF_V1_FH» v1.0.8"), bfdMemsize),

@@ -637,7 +637,8 @@ b7af2088	Actualización completada
 288e81a4	Actualización del firmware completada.
 628ec8fb	Desconecta el cable, apaga y vuelve a encender la radio y comprueba la versión al encenderla.
 36a2cd1f	Si los canales o los ajustes hubieran cambiado, escribe en la radio la copia guardada antes de la actualización.
-2887611c	↩ Volver a los ajustes
+efc68bf6	↩ Volver a la gestión del firmware
+8cb78481	Esta ventana sigue abierta hasta que la cierres tú: para el paso siguiente pulsa «Volver a la gestión del firmware».
 1fdbee2a	La radio encendida se llevará al cargador
 5aae04bc	después de guardar una copia de sus canales
 ece1fe40	La radio debe estar ya en el cargador (encendida manteniendo pulsado el PTT, pantalla apagada).
@@ -5163,8 +5164,8 @@ ccf6ca1d	ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-/
 506a68f6	ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz 1234567890/.-+*)('&%$#!~}|{
 53be7926	Se programa con la radio encendida normalmente (no en modo de clonación), con el cable de programación y el puerto de PC de la radio a 9600 baudios: el programa lee y escribe un canal cada vez con los comandos del PC. Antes de escribir se vuelve a leer la radio y solo se envían los canales cambiados.
 b716a12b	El paso y el modo de un canal siguen siendo los ajustados mientras no cambie la frecuencia. Comandos de los controladores de CHIRP, probados con una radio simulada.
-ec5de174	{0}400 canales (0-399); subtono en transmisión, subtono o código DCS igual en ambos sentidos; repetidores hasta 59,95 MHz de desplazamiento, más allá se usa la frecuencia de transmisión separada. {1}
-da7e5a10	{0}200 canales (0-199); subtono en transmisión o igual en ambos sentidos (sin DCS); repetidores hasta 29,95 MHz de desplazamiento, más allá se usa la frecuencia de transmisión separada. {1}
+fd587500	{0}400 canales (0-399); subtono en transmisión, subtono o código DCS igual en ambos sentidos; repetidores hasta 59,95 MHz de desplazamiento, más allá se usa la frecuencia de transmisión separada. {1} Los ajustes de la radio se ven y se cambian después de una lectura por cable: al escribir, la radio se vuelve a leer y recibe solo los ajustes cambiados.
+a0a815c4	{0}200 canales (0-199); subtono en transmisión o igual en ambos sentidos (sin DCS); repetidores hasta 29,95 MHz de desplazamiento, más allá se usa la frecuencia de transmisión separada. {1} Los ajustes de la radio se ven y se cambian después de una lectura por cable: al escribir, la radio se vuelve a leer y recibe solo los ajustes cambiados.
 fa131822	Kenwood TH-F6A
 d2109a93	Kenwood TH-F7E
 511fa485	Kenwood TH-G71A / TH-G71E
@@ -6245,7 +6246,6 @@ dcf24131	¿Quieres leer toda la memoria (4 MiB) de la Radtel RT-950 Pro conectad
 e69c7164	H777D (PMR)
 8f87fe9d	H777D PMR446
 4f884097	Retevis H777D ({0})
-99e8ba3c	Radio sin licencia con 16 canales y nombres de hasta 12 caracteres; protocolo obtenido del programa del fabricante. Se leen y se escriben los canales y los nombres; los ajustes de la radio no se tocan. «Identificar» no la distingue de una Baofeng UV-5R: elige tú esta ficha. No probada en una radio real: primero solo lectura.
 040009f9	Tecla lateral 2 (PF2)
 120ed745	Llamada
 298c0ccc	Español
@@ -6939,7 +6939,7 @@ d0ae527d	este archivo no es un firmware original de Radtel para la RT-950 Pro: e
 73516a35	Radio GMRS: 400 canales con nombres de 6 caracteres. La radio transmite solo en las frecuencias GMRS. {0}
 e5990911	Radio PMR446 sin nombres de canal. {0}
 fc25309b	Radio móvil para la banda de 4 m: conecta el cable de programación y luego enciende la radio. {0}{1}
-581d2729	Después, desde la ventana del firmware de la ficha nueva, instala el módulo SSB con el botón «Instalar el módulo SSB…»: cada vuelta al firmware original lo quita de la radio.
+23af4036	Después instala el módulo SSB con el botón «Instalar el módulo SSB…» de esta ventana: cada vuelta al firmware original lo quita de la radio.
 e5fceb7f	La vuelta al firmware original (restauración de la copia completa) lo quita: después hay que instalarlo de nuevo.
 d24d4b70	Firmware Hiram, no oficial y derivado de Ferrite (licencia PolyForm Noncommercial: uso no comercial), con funciones para onda corta y señales débiles. Probado en una RT-950 Pro real en diciembre de 2026. Esta ficha vale también para otras compilaciones no oficiales de Ferrite. Desde esta ficha, con «⬆ Actualizar el firmware…», se actualiza Hiram con su archivo .ffw o se sustituye por otro firmware.
 0bd13a71	Wouxun KG-989G
@@ -7204,7 +7204,7 @@ b3d7167e	TM-V7 (UHF)
 ea5a1e35	TM-V7 (VHF)
 356abf90	MNA {0},{1}
 c8979e00	ext status: needed={0} state={1} build={2} length={3}
-a7abc71b	{0}Canales numerados del 1 al 200. Subtono en transmisión, mismo subtono o código DCS en ambos sentidos; repetidores hasta 29,95 MHz de desplazamiento, más allá se usa la frecuencia de transmisión separada. {1}
+f7c28b75	{0}Canales numerados del 1 al 200. Subtono en transmisión, mismo subtono o código DCS en ambos sentidos; repetidores hasta 29,95 MHz de desplazamiento, más allá se usa la frecuencia de transmisión separada. {1} Los ajustes de la radio se ven y se cambian después de una lectura por cable: al escribir, la radio se vuelve a leer y recibe solo los ajustes cambiados.
 24d3b18b	Radio profesional móvil: se programa con el cable de programación Kenwood. 128 posiciones con nombres de 8 caracteres, repartidas en las zonas de la radio. La lista muestra las posiciones de la memoria: un canal modificado se queda en su zona con su número; un canal nuevo entra en la zona del canal que lo precede en la lista (la primera zona si no hay ninguno) con el primer número libre. Señalización, compander, bloqueo por canal ocupado y «beat shift» se conservan. Driver de CHIRP.
 adf84ac8	Radio profesional móvil: se programa con el cable de programación Kenwood. 16 canales con nombres de 8 caracteres. Señalización, compander, bloqueo por canal ocupado y «beat shift» se conservan. Driver de CHIRP.
 bcf73941	Radio profesional móvil: se programa con el cable de programación Kenwood, encendiendo la radio después de conectar el cable. 160 canales con nombre, repartidos en los grupos de la radio: un canal modificado se queda en su grupo, un canal nuevo entra en el primer grupo. La gama depende de la versión de la radio, que el programa lee de la memoria. Señalización, compander, bloqueo por canal ocupado y «beat shift» se conservan. Driver de CHIRP.
@@ -7696,3 +7696,36 @@ eea91c5c	Opción «Noise Switch» del programa del fabricante.
 bb530db3	Frecuencia del tono de apertura de repetidores que envía la radio.
 bf9b6722	Tono de confirmación del repetidor
 130e69f3	Opción «RPT» del programa del fabricante: señal al final de la transmisión del repetidor.
+e6c22fd9	Radio sin licencia con 16 canales y nombres de hasta 12 caracteres; protocolo obtenido del programa del fabricante. Se leen y se escriben los canales, los nombres y, después de una lectura de la radio, los ajustes (las tres filas que los contienen); el resto de la memoria no se toca. «Identificar» no la distingue de una Baofeng UV-5R: elige tú esta ficha. No probada en una radio real: primero solo lectura.
+f5cf7196	«H777D-PMR» / «H777D-FRS» (Setup 0509)
+6b56ebf0	Latitude degrees
+9510c914	Latitude minutes
+b3e29f1a	South
+92b76d33	Longitude degrees
+6c5587a7	Longitude minutes
+6b1595ce	West
+6cff46dd	Lower Limit
+cfe96154	Upper Limit
+213fdbae	Modo de la alarma
+f45bf3a6	En el programa del fabricante: SITE (solo en la radio), TONE (transmite el sonido), CODE (transmite el código).
+2bbd1196	Retroiluminación en espera
+0b5941f8	Retroiluminación en recepción
+ef9a5c67	Retroiluminación en transmisión
+f03ab7da	ajuste «{0}»: valor no válido
+7028cb94	ajuste «{0}»: carácter no admitido ({1})
+20e0c661	ajuste «{0}»: los límites deben estar entre {1} y {2} MHz, el primero no por encima del segundo
+02b0a386	Posición memorizada en la radio: aquí solo se lee.
+cfebc35f	Latitud, grados
+cbc1a5c0	Latitud, minutos
+38d8c743	Sur
+f33900ee	Longitud, grados
+d0948b13	Longitud, minutos
+c3f76a38	Oeste
+2ef694ca	Límite inferior (MHz)
+fa6b4c8d	Límite superior (MHz)
+48a1bff7	Límite del VFO programable de esta banda, en MHz: el límite inferior no puede superar el superior.
+2e2c6d82	La radio no ha respondido a los comandos de los ajustes: solo se han leído los canales, y los ajustes no se pueden ver ni cambiar.
+c3595aca	Lectura de los ajustes antes de la escritura…
+fa5c9416	Los canales se han escrito. Los ajustes no: la radio no ha respondido a los comandos de los ajustes.
+21540bc4	Escritura de los ajustes…
+15a99fb5	la radio ha rechazado estos ajustes: {0} (los canales y los demás ajustes se han escrito)
