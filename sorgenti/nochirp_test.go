@@ -155,6 +155,9 @@ func noChirpBase(t *testing.T, m *genModel) []byte {
 	if _, ok := m.Fam.(kdrFam); ok { // 4.103: famiglia Kydera, i canali non si creano: memoria di prova inventata
 		return m.Fam.(kdrFam).emu(m, nil).image()
 	}
+	if _, ok := m.Fam.(rt80Fam); ok { // 4.104: Retevis RT80, sola lettura: memoria di prova inventata
+		return m.Fam.(rt80Fam).emu(m, nil).image()
+	}
 	if _, ok := m.Fam.(hd1Fam); ok { // 4.103: Ailunce HD1, si scrive solo una memoria letta da una radio: memoria di prova inventata
 		return m.Fam.(hd1Fam).emu(m, nil).image()
 	}

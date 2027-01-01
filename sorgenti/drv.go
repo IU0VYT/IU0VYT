@@ -228,7 +228,24 @@ func genWrite(m *genModel, base []byte, chs []*Chan, rep *Report) ([]byte, error
 		// 4.103: i dati DMR contano solo sui canali digitali delle radio che li gestiscono
 		if want != nil && want.hasDmr() && (!modelDmr(m) || !want.Dig) {
 			w := *want
-			w.CC, w.Slot, w.Contact = "", 0, ""
+			w.CC, w.Slot, w.Contact, w.RxGroups = "", 0, "", ""
+			want = &w
+		}
+		// 4.104: i gruppi di ricezione contano solo dove la scheda li gestisce, e
+		// si confrontano in forma normale («2221, 222» = «222,2221»)
+		if want != nil && want.RxGroups != "" {
+			w := *want
+			if modelDmrRx(m) == 0 {
+				w.RxGroups = ""
+			} else if _, norm, err := dmrRxParse(w.RxGroups, 1<<30); err == nil {
+				w.RxGroups = norm
+			}
+			want = &w
+		}
+		// 4.104: dove la colonna «Contatto» non c'è, il contatto non conta
+		if want != nil && want.Contact != "" && modelDmrNoContact(m) {
+			w := *want
+			w.Contact = ""
 			want = &w
 		}
 		cur := genGet(m, out, i)
@@ -718,6 +735,13 @@ type genDef struct {
 	// DmrCols (4.103): la scheda ha le colonne «Codice colore», «Slot» e
 	// «Contatto» dei canali DMR
 	DmrCols bool `json:"dmrCols,omitempty"`
+	// DmrCont (4.104): come si comporta la colonna «Contatto». Vuoto: un contatto
+	// che manca viene aggiunto; «pick»: si sceglie solo fra quelli della radio;
+	// «none»: la colonna non c'è (la famiglia gestisce solo codice colore e slot)
+	DmrCont string `json:"dmrCont,omitempty"`
+	// DmrRx (4.104): la scheda ha anche la colonna «Gruppi RX» (gruppi di
+	// ricezione del canale DMR): quanti gruppi tiene un canale
+	DmrRx int `json:"dmrRx,omitempty"`
 }
 
 // modelDmr (4.103): la famiglia gestisce codice colore, slot e contatto dei canali DMR
@@ -726,7 +750,21 @@ func modelDmr(m *genModel) bool {
 	return ok
 }
 
-func (c *Chan) hasDmr() bool { return c.CC != "" || c.Slot != 0 || c.Contact != "" }
+// modelDmrPick (4.104): il contatto si sceglie solo fra quelli che la radio ha già
+func modelDmrPick(m *genModel) bool {
+	dc, ok := m.Fam.(interface{ dmrContact() string })
+	return ok && dc.dmrContact() == "pick"
+}
+
+// modelDmrNoContact (4.104): la famiglia non gestisce il contatto dei canali DMR
+func modelDmrNoContact(m *genModel) bool {
+	dc, ok := m.Fam.(interface{ dmrContact() string })
+	return ok && dc.dmrContact() == "none"
+}
+
+func (c *Chan) hasDmr() bool {
+	return c.CC != "" || c.Slot != 0 || c.Contact != "" || c.RxGroups != ""
+}
 
 // genDivides (4.3): radio con le zone che hanno la scelta «tutti i canali in un
 // unico elenco» tra le impostazioni (chiave, valore per le zone, valore per
@@ -778,6 +816,10 @@ func (m *genModel) def() genDef {
 	d.ChanBanks = modelChanBanks(m)
 	_, d.BanksZones = m.Fam.(interface{ banksAreZones() })
 	d.DmrCols = modelDmr(m)
+	if dc, ok := m.Fam.(interface{ dmrContact() string }); ok && d.DmrCols {
+		d.DmrCont = dc.dmrContact()
+	}
+	d.DmrRx = modelDmrRx(m)
 	if dv, ok := genDivides[m.ID]; ok && d.Settings {
 		d.Divide, d.DivideZon, d.DivideAll = dv[0], dv[1], dv[2]
 	}

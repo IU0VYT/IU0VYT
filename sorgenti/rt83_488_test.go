@@ -115,7 +115,7 @@ func TestRT83Lettura488(t *testing.T) {
 	m := genByID["rt-rt83"]
 	img := rt83SynthImage()
 	want := map[int]Chan{
-		0:  {Rx: 401025000, Tx: 401025000, Name: "DigCH-1", Dig: true, Narrow: true, Power: 0},
+		0:  {Rx: 401025000, Tx: 401025000, Name: "DigCH-1", Dig: true, Narrow: true, Power: 0, CC: "1", Slot: 1}, // 4.104: byte 31 = 04,
 		1:  {Rx: 402025000, Tx: 402025000, Name: "AnaCH-2", Narrow: true, Power: 0},
 		18: {Rx: 430012500, Tx: 430012500, Name: "Ponte", RxTone: "88.5", TxTone: "D754I", TxOff: true, Power: 0},
 	}

@@ -38,6 +38,7 @@ import (
 	"context"
 	"encoding/binary"
 	"fmt"
+	"sort"
 	"strings"
 	"time"
 )
@@ -168,8 +169,8 @@ func init() {
 		Powers: []genPower{{"Bassa 1 W", 1, 2}, {"Media 2,5 W", 2.5, 1}, {"Alta 5 W", 5, 0}},
 		Bands:  []band{{136000000, 174000000}, {400000000, 480000000}}, Narrow: true, DCS: dtcsCodes, Baud: 115200,
 		Fam: dm32Fam{}, Digital: "DMR",
-		Notes: "Radio DMR: qui si modificano frequenze, nome, potenza e toni; per i canali DMR contatto, gruppo, slot e color code " +
-			"restano quelli impostati (per cambiarli usa il programma del costruttore o CHIRP). Zone, liste e impostazioni della radio " +
+		Notes: "Radio DMR: qui si modificano frequenze, nome, potenza e toni; per i canali DMR anche codice colore, slot e contatto, nelle colonne " +
+			"della scheda (un contatto che la radio non ha ancora viene aggiunto all'elenco dei contatti; il gruppo resta quello impostato). Zone, liste e impostazioni della radio " +
 			"non si toccano; un canale cancellato viene tolto anche dalle zone e dalle liste di scansione. " +
 			"Alcuni cavi con chip CH340 alterano i dati di questa radio: è consigliato un cavo con chip FTDI o CP2102."})
 }
@@ -259,6 +260,11 @@ func (f dm32Fam) Get(m *genModel, img []byte, i int) *Chan {
 	if !c.Dig {
 		c.TxTone = dm32ToneDec(r.F("txtone").Int(img))
 		c.RxTone = dm32ToneDec(r.F("rxtone").Int(img))
+	} else {
+		// 4.104: dati DMR
+		c.CC = fmt.Sprint(r.F("colorcode").Int(img))
+		c.Slot = 1 + int(r.F("timeslot").Int(img))
+		c.Contact = dm32Book(img).text(dm32TxContact(img, n))
 	}
 	return c
 }
@@ -302,6 +308,128 @@ func dm32NameBytes(name []byte, n int) []byte {
 }
 
 // ---- contatto di trasmissione (fuori dal canale, pagine 0x42/0x43)
+
+// dmrFields (4.104): la scheda ha le colonne «Codice colore», «Slot» e
+// «Contatto»; un contatto che manca viene aggiunto (dalla seconda sessione della
+// 4.104; prima si sceglieva soltanto fra quelli della radio)
+func (dm32Fam) dmrFields() {}
+
+// 4.104: contatti DMR (fatti del driver di CHIRP baofeng_dm32uv.py, rev. 6b872c1):
+// voci da 24 byte, 170 per pagina, sulle pagine 0x44-0x48: 0-1 e 0x17 non noti,
+// 2-17 nome, 0x12 zero, 0x13-0x15 numero DMR (dal byte basso), 0x16 tipo (3 privata,
+// 4 gruppo, 5 a tutti). Pagina dell'indice con etichetta 0x0B: 0-1 quante voci,
+// 2-3 quanti gruppi, 4 quante chiamate a tutti, da 0x10 cento byte con un bit per
+// voce (1 = libera), da 0x100 le voci in ordine di nome e da 0x740 in ordine di
+// numero, due byte l'una: numero della voce (12 bit) e, nei 4 bit alti del
+// secondo byte, il tipo.
+func dm32Contact(img []byte, k int) []byte {
+	return dm32PageOf(img, byte(0x44+k/170))[(k%170)*24:][:24]
+}
+
+func dm32ContactUsed(img []byte, k int) bool {
+	return dm32PageOf(img, 0x0B)[0x10+k/8]>>(uint(k)%8)&1 == 0
+}
+
+func dm32Book(img []byte) *dmrBook {
+	return &dmrBook{n: dm32ContactMax, entry: func(k int) (byte, uint32, bool) {
+		if !dm32ContactUsed(img, k) {
+			return 0, 0, false
+		}
+		r := dm32Contact(img, k)
+		num := uint32(r[0x13]) | uint32(r[0x14])<<8 | uint32(r[0x15])<<16
+		switch r[0x16] {
+		case 3:
+			return dmrPrivate, num, true
+		case 4:
+			return dmrGroup, num, true
+		case 5:
+			return dmrAll, num, true
+		}
+		return 0, 0, true
+	}, create: func(k int, kind byte, number uint32, name []byte) {
+		dm32AddContact(img, k, kind, number, name)
+	}}
+}
+
+// dm32AddContact scrive un contatto nella voce libera k (da 0) e rifà l'indice
+func dm32AddContact(img []byte, k int, kind byte, number uint32, name []byte) {
+	idx := dm32PageOf(img, 0x0B)
+	// indice mai scritto (tutto FF): si parte da una pagina a zero con tutte le voci libere
+	if idx[0] == 0xFF && idx[1] == 0xFF && bytes.Equal(idx[0x10:0x74], bytes.Repeat([]byte{0xFF}, 100)) {
+		for q := range idx[:dm32Page-1] {
+			idx[q] = 0
+		}
+		for q := 0x10; q < 0x74; q++ {
+			idx[q] = 0xFF
+		}
+	}
+	r := dm32Contact(img, k)
+	rec := make([]byte, 24)
+	if !bytes.Equal(r, bytes.Repeat([]byte{0xFF}, 24)) {
+		rec[0], rec[1], rec[0x17] = r[0], r[1], r[0x17]
+	}
+	copy(rec[2:18], dm32NameBytes(name, 16))
+	rec[0x13], rec[0x14], rec[0x15] = byte(number), byte(number>>8), byte(number>>16)
+	rec[0x16] = map[byte]byte{dmrPrivate: 3, dmrGroup: 4, dmrAll: 5}[kind]
+	dm32Put(img, byte(0x44+k/170), (k%170)*24, rec)
+	idx[0x10+k/8] &^= 1 << (uint(k) % 8)
+	dm32ContactIndex(img)
+}
+
+// dm32ContactIndex rifà contatori ed elenchi ordinati dell'indice dalle voci usate
+func dm32ContactIndex(img []byte) {
+	idx := dm32PageOf(img, 0x0B)
+	type ent struct {
+		slot int // da 1
+		name []byte
+		num  uint32
+		code byte
+	}
+	var all []ent
+	groups, toAll := 0, 0
+	for k := 0; k < dm32ContactMax; k++ {
+		if !dm32ContactUsed(img, k) {
+			continue
+		}
+		r := dm32Contact(img, k)
+		e := ent{slot: k + 1, name: dm32Text(r[2:18]), num: uint32(r[0x13]) | uint32(r[0x14])<<8 | uint32(r[0x15])<<16, code: 3}
+		switch r[0x16] {
+		case 4:
+			e.code = 4
+			groups++
+		case 5:
+			e.code = 5
+			toAll++
+		}
+		all = append(all, e)
+	}
+	idx[0], idx[1] = byte(len(all)), byte(len(all)>>8)
+	idx[2], idx[3] = byte(groups), byte(groups>>8)
+	idx[4] = byte(toAll)
+	for q := 0x100; q < dm32Page-1; q++ {
+		idx[q] = 0xFF
+	}
+	put := func(at int, less func(a, b ent) bool) {
+		l := append([]ent{}, all...)
+		sort.SliceStable(l, func(i, j int) bool { return less(l[i], l[j]) })
+		for pos, e := range l {
+			idx[at+2*pos], idx[at+2*pos+1] = byte(e.slot), byte(e.slot>>8)&0x0F|e.code<<4
+		}
+	}
+	put(0x100, func(a, b ent) bool {
+		if c := bytes.Compare(a.name, b.name); c != 0 {
+			return c < 0
+		}
+		return a.slot < b.slot
+	})
+	put(0x740, func(a, b ent) bool {
+		if a.num != b.num {
+			return a.num < b.num
+		}
+		return a.slot < b.slot
+	})
+	idx[dm32Page-1] = 0x0B
+}
 
 func dm32TxcLoc(n int) (byte, int) {
 	if n < 0x800 {
@@ -555,6 +683,19 @@ func (f dm32Fam) Set(m *genModel, img []byte, i int, c *Chan) error {
 		tt, rt = genTone{}, genTone{}
 	}
 	txc := dm32TxContact(img, n)
+	// 4.104: i dati DMR si controllano prima di toccare la riga
+	book := dm32Book(img)
+	wasDig := false
+	if old := f.Get(m, img, i); old != nil {
+		wasDig = old.Dig
+	}
+	dmr, err := book.check(i, wasDig, txc, c)
+	if err != nil {
+		return err
+	}
+	if c.Dig && !dmr.call.keep {
+		txc = book.apply(dmr.call)
+	}
 	raw := r.Raw(img)
 	// passo di sintonia: resta quello del canale; 5 kHz (valore predefinito di
 	// CHIRP) per un canale nuovo o con un valore non valido
@@ -598,6 +739,14 @@ func (f dm32Fam) Set(m *genModel, img []byte, i int, c *Chan) error {
 	}
 	r.F("rxtone").SetInt(img, dm32ToneEnc(rt))
 	r.F("txtone").SetInt(img, dm32ToneEnc(tt))
+	if c.Dig {
+		if dmr.cc >= 0 {
+			r.F("colorcode").SetInt(img, int64(dmr.cc))
+		}
+		if dmr.slot != 0 {
+			r.F("timeslot").SetInt(img, int64(dmr.slot-1))
+		}
+	}
 	ct = r.F("chtype").Int(img)
 	dm32UpdateTxContact(img, n, txc, ct == 1 || ct == 3)
 	return nil

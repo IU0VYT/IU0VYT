@@ -103,10 +103,11 @@ func init() {
 		Bands:  []band{{136000000, 174000000}, {400000000, 520000000}}, Narrow: true, HasScan: true, NoTxOff: true, NoChirp: true,
 		DCS: dtcsCodes, Baud: 115200, Fam: dm5kFam{}, Opt: &dm5kOpt{}, Digital: "DMR",
 		Notes: "Radio DMR. Protocollo e memoria ricavati dal programma del costruttore «BAJETON DM-5000 CPS» (versione 250726). " +
-			"Qui si modificano frequenze, nome, potenza, scansione e toni; per i canali DMR gruppo, contatto, slot e color code restano " +
-			"quelli impostati (un canale DMR nuovo prende i valori predefiniti del programma: primo gruppo e primo contatto, slot 1, color code 0). " +
+			"Qui si modificano frequenze, nome, potenza, scansione e toni e, per i canali DMR, codice colore, slot e contatto (colonne della scheda; il contatto che " +
+			"manca viene aggiunto in coda all'elenco della radio); il gruppo resta quello impostato (un canale DMR nuovo prende i valori predefiniti del programma: " +
+			"primo gruppo, chiamata a tutti, slot 1, codice colore 0). " +
 			"Un canale nuovo viene aggiunto alla zona 1 se non è in nessuna zona; un canale cancellato viene tolto dalle zone. " +
-			"Contatti, gruppi e messaggi non si toccano; le impostazioni generali si cambiano dalla scheda «Impostazioni». Una password già impostata sulla radio non ferma la lettura né la scrittura e resta com'è."})
+			"Gli altri contatti, i gruppi e i messaggi non si toccano; le impostazioni generali si cambiano dalla scheda «Impostazioni». Una password già impostata sulla radio non ferma la lettura né la scrittura e resta com'è."})
 }
 
 func (dm5kFam) rec(img []byte, i int) []byte {
@@ -160,6 +161,14 @@ func (f dm5kFam) Get(m *genModel, img []byte, i int) *Chan {
 	c.Scan = r[19]&0x80 == 0
 	if r[2] == 0 {
 		c.Dig = true
+		// 4.104: byte 3 slot (0 = 1, 1 = 2), byte 4 codice colore (0-15)
+		if r[3] <= 1 {
+			c.Slot = int(r[3]) + 1
+		}
+		if r[4] <= 15 {
+			c.CC = fmt.Sprint(int(r[4]))
+		}
+		c.Contact = dm5kBook(img).text(int(binary.LittleEndian.Uint16(r[24:])) + 1)
 		return c
 	}
 	c.Narrow = r[3] == 1
@@ -212,6 +221,81 @@ func (f dm5kFam) setZoneMembers(img []byte, z int, mem []int) {
 	}
 }
 
+// dmrFields (4.104): la scheda ha le colonne «Codice colore», «Slot» (nel
+// programma del costruttore il byte 3 è la voce scelta fra «1» e «2» e il byte 4
+// quella scelta fra «0» … «15») e «Contatto»
+func (dm5kFam) dmrFields() {}
+
+// 4.104: contatti (programma del costruttore, MainForm.SaveData, DataToPanel,
+// InitAllContact, DeleteContact, SaveSingle): 2000 voci da 32 byte nell'area
+// «contatti». 0 numero della voce (da 1); 1 tipo: 0 chiamata privata, 1 gruppo,
+// 2 a tutti, altro = voce libera (i byte da 1 a 31 a FF); 2-5 numero DMR in
+// BCD di otto cifre, dal byte basso (nella prima voce AA AA AA AA); 6-15 a FF;
+// 16-31 nome (GBK, FF in coda). L'elenco è senza buchi: il programma lo legge
+// fino alla prima voce libera e, cancellando un contatto, sposta in su quelli
+// che seguono. La prima voce è sempre la chiamata a tutti (il programma la
+// mostra così qualunque cosa contenga). Il canale porta nei byte 24-25 il
+// numero della voce contato da 0 (un canale DMR nuovo: 0, la chiamata a tutti);
+// un valore «nessun contatto» non c'è.
+// Il contatto che manca viene aggiunto in coda all'elenco.
+const dm5kContacts = 2000
+
+func dm5kBook(img []byte) *dmrBook {
+	base := dm5kOff("contatti")
+	rec := func(k int) []byte { return img[base+k*32:][:32] }
+	n := 0 // voci in fila dall'inizio
+	for n < dm5kContacts && rec(n)[1] <= 2 {
+		n++
+	}
+	b := &dmrBook{n: dm5kContacts}
+	b.entry = func(k int) (byte, uint32, bool) {
+		if k == 0 {
+			return dmrAll, dmrMaxID, true
+		}
+		if k >= n {
+			return 0, 0, false
+		}
+		r := rec(k)
+		num, ok := dmrBCD8([]byte{r[5], r[4], r[3], r[2]})
+		if !ok {
+			return 0, 0, true
+		}
+		switch r[1] {
+		case 0:
+			return dmrPrivate, num, true
+		case 1:
+			return dmrGroup, num, true
+		}
+		return dmrAll, num, true
+	}
+	b.create = func(k int, kind byte, number uint32, name []byte) {
+		put := func(k int, typ byte, id []byte, name []byte) {
+			r := rec(k)
+			for j := range r {
+				r[j] = 0xFF
+			}
+			r[0], r[1] = byte(k+1), typ
+			copy(r[2:6], id)
+			if len(name) > 16 {
+				name = name[:16]
+			}
+			copy(r[16:], name)
+		}
+		if n == 0 {
+			// memoria senza contatti: prima la voce fissa della chiamata a tutti
+			put(0, 2, []byte{0xAA, 0xAA, 0xAA, 0xAA}, dmrContName(dmrAll, 0))
+			n = 1
+		}
+		var bcd [4]byte
+		dmrPutBCD8(bcd[:], number)
+		put(k, map[byte]byte{dmrPrivate: 0, dmrGroup: 1, dmrAll: 2}[kind], []byte{bcd[3], bcd[2], bcd[1], bcd[0]}, name)
+		if k == n {
+			n++
+		}
+	}
+	return b
+}
+
 func (f dm5kFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 	r := f.rec(img, i)
 	if c == nil {
@@ -231,6 +315,24 @@ func (f dm5kFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 	rt, err := genToneParse(c.RxTone)
 	if err != nil {
 		return err
+	}
+	// 4.104: codice colore, slot e contatto si controllano prima di toccare la
+	// memoria. Codice colore e slot vuoti restano quelli del canale (in un canale
+	// DMR nuovo quelli del programma del costruttore: 0 e 1); il contatto vuoto
+	// resta quello che c'è (in un canale DMR nuovo la chiamata a tutti)
+	var dmr dmrPlan
+	book := dm5kBook(img)
+	if c.Dig {
+		cur := 0
+		if r[2] == 0 {
+			cur = int(binary.LittleEndian.Uint16(r[24:])) + 1
+		}
+		if dmr, err = book.check(i, true, cur, c); err != nil {
+			return err
+		}
+		if c.Contact == "" {
+			dmr.call.keep = true
+		}
 	}
 	isNew := r[2] != 0 && r[2] != 1
 	typ := byte(1)
@@ -264,6 +366,15 @@ func (f dm5kFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 		r[16] = 0
 	}
 	if c.Dig {
+		if dmr.cc >= 0 {
+			r[4] = byte(dmr.cc)
+		}
+		if dmr.slot != 0 {
+			r[3] = byte(dmr.slot - 1)
+		}
+		if !dmr.call.keep {
+			binary.LittleEndian.PutUint16(r[24:], uint16(book.apply(dmr.call)-1))
+		}
 		// il programma scrive 0 o 128 nel byte 19 dei canali digitali
 		r[19] = 0
 		if !c.Scan {

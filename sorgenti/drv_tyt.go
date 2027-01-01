@@ -83,9 +83,9 @@ func init() {
 			"«DM-1701 USB Driver», lo stesso usato dal suo programma: si installa con il pulsante «Installa il driver USB…» della finestra " +
 			"«Leggi dalla radio») oppure il driver generico WinUSB installato con Zadig. Memoria e protocollo come nei programmi liberi dmrconfig e qdmr, " +
 			"confrontati con il codice di dmrconfig. Si modificano frequenze, nomi (16 caratteri), modo (analogico / DMR), potenza, banda, " +
-			"toni e solo ricezione; per i canali DMR anche codice colore, slot e contatto, nelle colonne della scheda (un contatto che manca " +
-			"nell'elenco della radio viene aggiunto; la lista dei gruppi resta quella impostata; un canale DMR nuovo nasce con codice colore 1 e " +
-			"slot 1). Gli altri contatti, i gruppi, i messaggi, la rubrica e le impostazioni della radio non si toccano. " +
+			"toni e solo ricezione; per i canali DMR anche codice colore, slot, contatto e gruppi di ricezione, nelle colonne della scheda (un contatto o una lista dei gruppi che manca " +
+			"nella radio viene aggiunto; un canale DMR nuovo nasce con codice colore 1 e " +
+			"slot 1). Gli altri contatti, le altre liste dei gruppi, i messaggi, la rubrica e le impostazioni della radio non si toccano. " +
 			"La scrittura cancella e riscrive la memoria dei canali (circa 1 minuto)."})
 	// 4.45: le altre radio che dmrconfig gestisce con lo stesso codice (uv380.c),
 	// riconosciute dal nome con cui rispondono

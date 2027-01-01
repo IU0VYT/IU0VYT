@@ -46,6 +46,7 @@ import (
 	"context"
 	"encoding/binary"
 	"fmt"
+	"strconv"
 	"strings"
 	"time"
 )
@@ -102,10 +103,11 @@ func init() {
 		Bands:  []band{{18000000, 999999990}}, Narrow: true, HasScan: true, NoChirp: true,
 		DCS: rt5dDCS, Baud: 115200, Fam: rt5dFam{}, Opt: &rt5dOpt{}, Digital: "DMR",
 		Notes: "Radio DMR: 16 zone da 64 canali. Protocollo e memoria ricavati dal programma del costruttore «RT-5D CPS» (versione 2.0.5). " +
-			"Qui si modificano frequenze, nome, potenza, banda, scansione e toni; le altre voci del canale restano quelle impostate " +
-			"(un canale DMR nuovo prende i valori predefiniti del programma: primo contatto, slot 1, color code 1). " +
+			"Qui si modificano frequenze, nome, potenza, banda, scansione e toni e, per i canali DMR, codice colore, slot e contatto (colonne della scheda; " +
+			"il contatto che manca viene aggiunto alla rubrica della radio); " +
+			"le altre voci del canale restano quelle impostate (un canale DMR nuovo prende i valori predefiniti del programma: primo contatto, slot 1, codice colore 1). " +
 			"La lettura prende tutta la memoria e la scrittura la rimanda tutta com'è nel file, come fa il programma del costruttore: " +
-			"contatti, gruppi, chiavi e impostazioni non si modificano qui, ma scrivendo un file vecchio tornano quelli di allora. " +
+			"gli altri contatti, gruppi, chiavi e impostazioni non si modificano qui, ma scrivendo un file vecchio tornano quelli di allora. " +
 			"Nome e identificativo del modello non vengono mai scritti."})
 }
 
@@ -169,6 +171,14 @@ func (f rt5dFam) Get(m *genModel, img []byte, i int) *Chan {
 	switch r[14]&1 + r[15]&1 {
 	case 0:
 		c.Dig = true
+		// 4.104: byte 21 slot (0 = «Time Slot 1», 1 = «Time Slot 2»), byte 22 codice colore
+		if r[21] <= 1 {
+			c.Slot = int(r[21]) + 1
+		}
+		if r[22] <= 15 {
+			c.CC = fmt.Sprint(int(r[22]))
+		}
+		c.Contact = rt5dBook(img).text(int(binary.LittleEndian.Uint16(r[44:])) + 1)
 		return c
 	case 2:
 		c.Narrow = true
@@ -176,6 +186,64 @@ func (f rt5dFam) Get(m *genModel, img []byte, i int) *Chan {
 	c.RxTone = rt5dToneDec(r[8:10])
 	c.TxTone = rt5dToneDec(r[10:12])
 	return c
+}
+
+// dmrFields (4.104): la scheda ha le colonne «Codice colore», «Slot» e «Contatto»
+func (rt5dFam) dmrFields() {}
+
+// 4.104: rubrica (programma del costruttore, CommProgramHelper.GetAddrBookList
+// e SetAddrBookList, SetCallId_IntToHex, SetContactName_StrToHex, GetChannel e
+// SetChannel): 4000 voci da 16 byte nella sezione «contatti» (50 per
+// pacchetto). 0 tipo (0 chiamata privata, 1 gruppo, 2 a tutti); 1 = 0; 2-4
+// numero DMR, prima il byte alto; 5-14 nome (GB2312, FF in coda); 15 a FF. Voce
+// libera = tutta a FF (il programma la salta se è a FF il byte 0, l'1 o il 5).
+// Il programma scrive le voci in fila dall'inizio; il canale porta nei byte
+// 44-45 il numero della voce contato da 0 (un valore «nessun contatto» non c'è:
+// un canale DMR nuovo nasce con 0, la prima voce).
+// Il contatto che manca viene aggiunto nella prima voce libera, ma solo se
+// l'elenco è in fila (nessuna voce dopo un posto vuoto): se non lo è, il
+// programma del costruttore e la radio conterebbero le voci in modo diverso.
+const rt5dContacts = 4000
+
+func rt5dBook(img []byte) *dmrBook {
+	base := rt5dOff("contatti")
+	rec := func(k int) []byte { return img[base+k*16:][:16] }
+	valid := func(k int) bool { r := rec(k); return r[0] != 0xFF && r[1] != 0xFF && r[5] != 0xFF }
+	b := &dmrBook{n: rt5dContacts}
+	b.entry = func(k int) (byte, uint32, bool) {
+		if !valid(k) {
+			return 0, 0, false
+		}
+		r := rec(k)
+		num := uint32(r[2])<<16 | uint32(r[3])<<8 | uint32(r[4])
+		if r[0] > 2 || r[1] != 0 || num == 0 {
+			return 0, 0, true
+		}
+		return [3]byte{dmrPrivate, dmrGroup, dmrAll}[r[0]], num, true
+	}
+	n, row := 0, true // voci in fila dall'inizio; row: dopo non ce ne sono altre
+	for n < rt5dContacts && valid(n) {
+		n++
+	}
+	for k := n; k < rt5dContacts && row; k++ {
+		row = !valid(k)
+	}
+	if !row {
+		return b
+	}
+	b.create = func(k int, kind byte, number uint32, name []byte) {
+		r := rec(k)
+		for j := range r {
+			r[j] = 0xFF
+		}
+		if len(name) > 10 { // il nome è di 10 caratteri: se «TG n» non ci sta resta il numero
+			name = []byte(strconv.FormatUint(uint64(number), 10))
+		}
+		r[0], r[1] = map[byte]byte{dmrPrivate: 0, dmrGroup: 1, dmrAll: 2}[kind], 0
+		r[2], r[3], r[4] = byte(number>>16), byte(number>>8), byte(number)
+		copy(r[5:15], name)
+	}
+	return b
 }
 
 func (f rt5dFam) Rec(m *genModel, img []byte, i int) []byte {
@@ -199,6 +267,23 @@ func (f rt5dFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 	rt, err := genToneParse(c.RxTone)
 	if err != nil {
 		return err
+	}
+	// 4.104: codice colore, slot e contatto si controllano prima di toccare la
+	// memoria. Il contatto vuoto resta quello che c'è (in un canale DMR nuovo la
+	// prima voce della rubrica, come nel programma del costruttore)
+	var dmr dmrPlan
+	book := rt5dBook(img)
+	if c.Dig {
+		cur := 0
+		if !rt5dEmpty(r) && r[14]&1+r[15]&1 == 0 {
+			cur = int(binary.LittleEndian.Uint16(r[44:])) + 1
+		}
+		if dmr, err = book.check(i, true, cur, c); err != nil {
+			return err
+		}
+		if c.Contact == "" {
+			dmr.call.keep = true
+		}
 	}
 	tb, err := rt5dToneEnc(tt)
 	if err != nil {
@@ -225,6 +310,15 @@ func (f rt5dFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 	}
 	if c.Dig {
 		r[14], r[15] = 0, 0
+		if dmr.cc >= 0 {
+			r[22] = byte(dmr.cc)
+		}
+		if dmr.slot != 0 {
+			r[21] = byte(dmr.slot - 1)
+		}
+		if !dmr.call.keep {
+			binary.LittleEndian.PutUint16(r[44:], uint16(book.apply(dmr.call)-1))
+		}
 	} else {
 		r[14], r[15] = 1, 0
 		if c.Narrow {

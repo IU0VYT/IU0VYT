@@ -6,6 +6,29 @@ Ini ialah terjemahan bahasa Melayu bagi entri terkini CHANGELOG.txt. Sejarah len
 versi terdahulu (1.0 - 4.13) ada dalam teks asal bahasa Itali, CHANGELOG.txt, dalam
 folder utama pakej; berita utama setiap versi juga diringkaskan dalam GUIDE.txt.
 
+4.104.0 (31/12/2026)
+--------------------
+- Retevis RT80: radio baharu, baca sahaja: frekuensi, nada dan nama saluran
+  dibaca, untuk disimpan atau disalin ke radio lain; penulisan kekal dimatikan.
+  Protokol diperoleh daripada program pengeluar.
+- Saluran DMR: kod warna, slot dan kenalan untuk semua keluarga: tiga lajur itu
+  kini turut ada pada Baofeng RD-5R, DM-1801, DR-1801UV dan DM-32UV, OpenGD77
+  dan OpenUV380, keluarga AnyTone dan BTECH DMR-6X2, Retevis RT83, RT73, RB22,
+  RT68D, RT668D, P4 dan P64, Radioddity DB25-D, Radtel RT-5D, Bajeton DM-5000.
+  Kenalan yang tiada dalam radio akan ditambah.
+- Lajur baharu «Kumpulan RX»: kumpulan yang didengar oleh saluran DMR, ditulis
+  sebagai nombor dipisahkan dengan koma, untuk radio TYT dan kembarnya
+  (MD-UV380, MD-380 dan lain-lain), Baofeng RD-5R dan DM-1801, Retevis HD1 dan
+  HD2; senarai dan kenalan yang tiada akan ditambah. Menu «Isih» turut menyusun
+  mengikut kumpulan.
+- Retevis RT73 dan Radioddity DB25-D: kenalan saluran DMR dan jumlah semak
+  semasa membaca dan menulis, disahkan pada memori radio sebenar.
+- Retevis HD1 dan HD2: antara tetapan kini ada juga ID DMR yang lain; pada HD1
+  penulisan menunggu 10 saat selepas radio dimulakan semula.
+- Eksport jadual dan DR-1801UV: fail Excel dan CSV kini turut mengandungi lajur
+  DMR; pada DR-1801UV saluran DMR baharu bermula dengan slot 1.
+- Galeri: 902 model daripada 64 jenama (851 dengan saluran, 771 dengan tetapan).
+
 4.103.0 (30/12/2026)
 --------------------
 - Retevis (Ailunce) HD1 dan HD2: radio baharu: 3000 saluran analog dan DMR yang

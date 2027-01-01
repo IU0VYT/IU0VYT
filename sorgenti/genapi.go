@@ -157,7 +157,9 @@ func (a *App) genSave(kind string, chs []*Chan, saveAs bool, path string) (inter
 // genAdapt prepara un canale (da un'altra radio o dall'archivio) per il modello m.
 func genAdapt(c *Chan, m *genModel, label string, rep *Report) *Chan {
 	n := *c
+	foreign := false
 	if _, ok := genUnraw(m, n.Raw); !ok {
+		foreign = true
 		if n.Raw != "" {
 			n.Zone = 0   // 4.66: anche la zona è dell'altra radio (un canale nuovo, senza dati grezzi, tiene quella scelta)
 			n.Banks = "" // 4.72: e così i banchi
@@ -178,6 +180,30 @@ func genAdapt(c *Chan, m *genModel, label string, rep *Report) *Chan {
 	// 4.103: i dati DMR passano solo ai canali digitali delle radio che li gestiscono
 	if !modelDmr(m) || !n.Dig {
 		n.CC, n.Slot, n.Contact = "", 0, ""
+	}
+	// 4.104: i gruppi di ricezione passano solo alle radio che li gestiscono; se
+	// la radio ne tiene di meno, la copia non si ferma: restano i primi
+	if n.RxGroups != "" {
+		max := modelDmrRx(m)
+		nums, norm, err := dmrRxParse(n.RxGroups, 1<<30)
+		switch {
+		case max == 0 || !n.Dig || err != nil:
+			n.RxGroups = ""
+		case len(nums) > max:
+			n.RxGroups = dmrRxJoin(nums[:max])
+			rep.warn("%s: gruppi di ricezione ridotti ai primi %d (la radio non ne tiene di più)", label, max)
+		default:
+			n.RxGroups = norm
+		}
+	}
+	// 4.104: il contatto di un canale che viene da fuori non passa alle radio che
+	// non lo gestiscono né a quelle dove si sceglie solo fra i contatti che hanno
+	// già (lì un contatto che manca fermerebbe tutta la copia)
+	if n.Contact != "" && (modelDmrNoContact(m) || foreign && modelDmrPick(m)) {
+		if !modelDmrNoContact(m) {
+			rep.warn("%s: contatto %s non copiato: su questa radio va scelto fra i contatti che ha già", label, n.Contact)
+		}
+		n.Contact = ""
 	}
 	name := m.cleanName(n.Name)
 	// nome troppo lungo: prima si tolgono gli spazi («PMR CH 12» → «PMRCH12»),
@@ -324,8 +350,9 @@ func genTrySet(m *genModel, c *Chan) (err error) {
 	// 4.71: la posizione del ponte è già stata controllata da chi chiama, e
 	// l'immagine di lavoro (la più piccola ammessa) può non avere il suo posto
 	n.Loc = ""
-	n.Banks = ""   // 4.72: come sopra
-	n.Contact = "" // 4.103: il contatto si cerca nella memoria vera
+	n.Banks = ""    // 4.72: come sopra
+	n.Contact = ""  // 4.103: il contatto si cerca nella memoria vera
+	n.RxGroups = "" // 4.104: come sopra
 	return m.Fam.Set(m, genTryImg(m), slot, &n)
 }
 

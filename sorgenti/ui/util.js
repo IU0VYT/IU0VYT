@@ -271,6 +271,14 @@ function banksNorm(s, max) {
   if (!f.every(x => /^\d{1,3}$/.test(x) && +x >= 1 && +x <= max)) return null;
   return [...new Set(f.map(Number))].sort((a, b) => a - b).join(',');
 }
+// rxGroupsNorm (4.104): gruppi di ricezione di un canale DMR in ordine e senza doppioni («2221, 222» → «222,2221»),
+// '' se vuoto, null se non valido (numeri da 1 a 16777215, al massimo max)
+function rxGroupsNorm(s, max) {
+  const f = String(s == null ? '' : s).split(/[,;\s]+/).filter(Boolean);
+  if (!f.every(x => /^\d{1,8}$/.test(x) && +x >= 1 && +x <= 16777215)) return null;
+  const u = [...new Set(f.map(Number))].sort((a, b) => a - b);
+  return u.length > max ? null : u.join(',');
+}
 // locNorm: '' se vuoto, il locatore in maiuscolo, le coordinate «lat, lon» ripulite, null se il testo non è una posizione
 function locNorm(s) {
   const t = String(s == null ? '' : s).trim();
@@ -302,7 +310,11 @@ function chanSortKinds(d) {
   if (d.chanLoc) k.push({ key: 'loc', label: 'Per locatore' });
   if (d.chanBanks) k.push({ key: 'banks', label: d.banksZones ? 'Per zona' : 'Per banco' });
   // 4.103: dati dei canali DMR
-  if (d.dmrCols) k.push({ key: 'cc', label: 'Per codice colore' }, { key: 'slot', label: 'Per slot' }, { key: 'contact', label: 'Per contatto' });
+  if (d.dmrCols) {
+    k.push({ key: 'cc', label: 'Per codice colore' }, { key: 'slot', label: 'Per slot' });
+    if (d.dmrCont !== 'none') k.push({ key: 'contact', label: 'Per contatto' }); // 4.104
+    if (d.dmrRx) k.push({ key: 'rxGroups', label: 'Per gruppi RX' }); // 4.104
+  }
   return k;
 }
 // valore di un subtono per l'ordinamento: prima i CTCSS per frequenza, poi i DCS
@@ -363,6 +375,15 @@ function chanSortFn(key) {
         return cmpRank(a, b);
       };
     }
+    case 'rxGroups': { // 4.104: per i numeri dei gruppi, uno dopo l'altro; in fondo i canali senza gruppi
+      const nums = c => c.dig ? String(c.rxGroups || '').split(',').filter(Boolean).map(Number) : [];
+      return (x, y) => {
+        const a = nums(x), b = nums(y);
+        if (!a.length || !b.length) return last(a.length, b.length);
+        for (let k = 0; k < a.length && k < b.length; k++) if (a[k] !== b[k]) return a[k] - b[k];
+        return a.length - b.length;
+      };
+    }
     case 'banks': {
       const nums = c => String(c.banks || '').split(',').filter(Boolean).map(Number);
       return (x, y) => {
@@ -376,4 +397,4 @@ function chanSortFn(key) {
   return (x, y) => x.rx - y.rx || str(x.name, y.name);
 }
 // per le prove con Node (verifica/ordina/ordina.js): nel browser non fa niente
-if (typeof module === 'object' && module && module.exports) module.exports = { chanSortKinds, chanSortFn };
+if (typeof module === 'object' && module && module.exports) module.exports = { chanSortKinds, chanSortFn, rxGroupsNorm };

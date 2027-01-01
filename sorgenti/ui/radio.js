@@ -34,6 +34,8 @@ function genRadioDef(g, fw) {
     chanZones: g.chanZones || 0, zoneCap: g.zoneCap || 0, // 4.66: la zona è un dato del canale (Ferrite, Hiram)
     chanLoc: !!g.chanLoc, // 4.71: la radio tiene la posizione del ponte per ogni canale (Ferrite, Hiram, OpenGD77)
     dmrCols: !!g.dmrCols, // 4.103: colonne «Codice colore», «Slot» e «Contatto» dei canali DMR
+    dmrRx: g.dmrRx || 0, // 4.104: colonna «Gruppi RX» dei canali DMR: quanti gruppi tiene un canale
+    dmrCont: g.dmrCont || '', // 4.104: '' = il contatto che manca viene aggiunto, 'pick' = solo quelli della radio, 'none' = senza colonna
     banksZones: !!g.banksZones, // 4.103: quei banchi sono le zone della radio (Ailunce HD1 e HD2)
     chanBanks: g.chanBanks || 0, // 4.72: numero dei banchi, nelle radio dove un canale può stare in più banchi (BJ-8300 con TEMPRA)
   };
@@ -292,9 +294,16 @@ class RadioView {
       cols.push({ key: 'slot', title: 'Slot', width: 52, text: r => dv(r, 'slot'),
         tip: 'Slot del canale DMR: 1 oppure 2',
         edit: { type: 'text', value: r => dv(r, 'slot'), maxlength: () => 1 } });
-      cols.push({ key: 'contact', title: 'Contatto', width: 110, text: r => dv(r, 'contact'),
-        tip: 'Chi chiama il canale DMR: il numero del gruppo (es. 222), «P» e il numero per una chiamata privata (es. P2221234), «*» per la chiamata a tutti; vuoto = nessun contatto. Un contatto che manca nella radio viene aggiunto',
+      // 4.104: su alcune radio il contatto si sceglie solo fra quelli che ci sono già; su altre la colonna non c'è
+      if (d.dmrCont !== 'none') cols.push({ key: 'contact', title: 'Contatto', width: 110, text: r => dv(r, 'contact'),
+        tip: d.dmrCont === 'pick'
+          ? 'Chi chiama il canale DMR: il numero del gruppo (es. 222), «P» e il numero per una chiamata privata (es. P2221234), «*» per la chiamata a tutti; vuoto = nessun contatto. Deve essere un contatto che la radio ha già: il programma non ne aggiunge'
+          : 'Chi chiama il canale DMR: il numero del gruppo (es. 222), «P» e il numero per una chiamata privata (es. P2221234), «*» per la chiamata a tutti; vuoto = nessun contatto. Un contatto che manca nella radio viene aggiunto',
         edit: { type: 'text', value: r => dv(r, 'contact'), maxlength: () => 9 } });
+      // 4.104: gruppi di ricezione del canale
+      if (d.dmrRx) cols.push({ key: 'rxGroups', title: 'Gruppi RX', width: 130, text: r => dv(r, 'rxGroups'),
+        tip: `Gruppi che il canale DMR ascolta (lista di ricezione): i numeri dei gruppi separati da virgole (es. 222, 2221), al massimo ${d.dmrRx}; vuoto = nessuno. Liste e contatti che mancano nella radio vengono aggiunti`,
+        edit: { type: 'text', value: r => dv(r, 'rxGroups'), maxlength: () => d.dmrRx * 9 } });
     }
     if (d.chanBanks) cols.push({ key: 'banks', title: d.banksZones ? 'Zone' : 'Banchi', width: 110, text: r => r.ch ? (r.ch.banks || '') : '',
       tip: d.banksZones ? 'Zone di cui fa parte il canale: i numeri separati da una virgola (es. 1,3); vuoto = nessuna. Un canale può stare in più zone'
@@ -1127,6 +1136,15 @@ class RadioView {
           if (v && !(v === '*' || (/^P?\d{1,8}$/.test(v) && +v.replace('P', '') >= 1 && +v.replace('P', '') <= 16777215))) return 'Contatto non valido: scrivi il numero del gruppo (es. 222), «P» e il numero per una chiamata privata (es. P2221234) oppure «*» per la chiamata a tutti';
           if (v) ch.contact = v; else delete ch.contact;
         }
+        break;
+      }
+      case 'rxGroups': { // 4.104
+        if (!ch) return null;
+        const v = String(val == null ? '' : val).trim();
+        if (!ch.dig) return v ? 'Questo dato vale solo sui canali digitali (cambia prima il modo)' : null;
+        const g = rxGroupsNorm(v, this.def.dmrRx);
+        if (g == null) return `Gruppi di ricezione non validi: scrivi i numeri dei gruppi separati da virgole (es. 222, 2221), al massimo ${this.def.dmrRx}`;
+        if (g) ch.rxGroups = g; else delete ch.rxGroups;
         break;
       }
       case 'banks': { // 4.72

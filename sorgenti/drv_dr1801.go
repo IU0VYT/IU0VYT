@@ -360,9 +360,10 @@ func init() {
 		Bands:  []band{{136000000, 174000000}, {400000000, 480000000}}, Narrow: true, NoTxOff: true, NoChirp: true,
 		DCS: dtcsCodes, Baud: drLowBaud, Fam: drFam{}, Opt: &drOpt{}, Digital: "DMR",
 		Notes: "Radio DMR (piattaforma Auctus A6). Protocollo e memoria ricavati dal programma del costruttore «DR-1801A6» e provati con il suo codice originale. " +
-			"Qui si modificano frequenze, nome, potenza, banda e toni; per i canali DMR contatto, gruppi, slot e color code restano quelli impostati " +
-			"(un canale DMR nuovo prende i valori del programma: primo contatto, slot 1, color code 0). Un canale nuovo viene aggiunto alla prima zona con posto; " +
-			"un canale cancellato viene tolto da zone, liste di scansione e roaming. Contatti, messaggi e impostazioni non si toccano. " +
+			"Qui si modificano frequenze, nome, potenza, banda e toni; per i canali DMR anche codice colore, slot e contatto, nelle colonne della scheda " +
+			"(il contatto che manca viene aggiunto all'elenco della radio; i gruppi restano quelli impostati; un canale DMR nuovo " +
+			"nasce con codice colore 1 e slot 1). Un canale nuovo viene aggiunto alla prima zona con posto; " +
+			"un canale cancellato viene tolto da zone, liste di scansione e roaming. Gli altri contatti e i messaggi non si toccano. " +
 			"Se sulla radio è impostata una password di programmazione, scrivila nella finestra del cavo."})
 }
 
@@ -405,12 +406,109 @@ func (f drFam) Get(m *genModel, img []byte, i int) *Chan {
 	}
 	if r[2] == 2 || r[2] == 3 {
 		ch.Dig = true
+		// 4.104: dati DMR
+		if r[16] <= 15 {
+			ch.CC = fmt.Sprint(int(r[16]))
+		}
+		if r[17] == 1 || r[17] == 2 {
+			ch.Slot = int(r[17])
+		}
+		ch.Contact = drBook(img).text(int(binary.LittleEndian.Uint16(r[12:])))
 		return ch
 	}
 	ch.Narrow = r[25] == 0
 	ch.RxTone = drToneDec(r[30], r[31], binary.LittleEndian.Uint16(r[28:]))
 	ch.TxTone = drToneDec(r[34], r[35], binary.LittleEndian.Uint16(r[32:]))
 	return ch
+}
+
+// dmrFields (4.104): la scheda ha le colonne «Codice colore», «Slot» e «Contatto»
+func (drFam) dmrFields() {}
+
+// 4.104: contatti DMR, modulo «CT» (programma del costruttore, ModuleDataContact
+// e PCallInfo; le stesse posizioni sono in qdmr, dr1801uv_codeplug.hh): 2 byte
+// numero dei contatti, 2 byte prima voce, poi voci da 24 byte: 0-1 voce
+// successiva (da 1; 0 = fine), 2 lunghezza del nome, 3 bit 0 «ricezione» e
+// bit 1 «protetto», 4-6 numero DMR (dal byte basso), 7 tipo (20h a tutti, 40h
+// privata, 80h gruppo), 8-23 nome. I contatti sono una catena: valgono le voci
+// che si raggiungono partendo dalla prima, come fa il programma del
+// costruttore quando apre il file. Il canale porta nei byte 12-13 il numero
+// della voce (da 1; 0 = nessuno), nel byte 16 il codice colore e nel 17 lo
+// slot (1 o 2).
+// Il contatto che manca viene aggiunto come fa il programma (CreateNew): nella
+// prima voce fuori dalla catena, agganciata all'ultima, con il conteggio
+// aumentato di uno; i due bit del byte 3 restano a zero.
+func drBook(img []byte) *dmrBook {
+	b := &dmrBook{entry: func(int) (byte, uint32, bool) { return 0, 0, false }}
+	l, err := drParse(img)
+	if err != nil {
+		return b
+	}
+	m, ok := l.mods["CT"]
+	if !ok || len(m.params) < 6 || m.off < 0 {
+		return b
+	}
+	n, size := int(binary.LittleEndian.Uint16(m.params[2:])), int(m.params[4])
+	if size < 24 || n < 1 || n > 4096 || m.off+4+n*size > len(img) {
+		return b
+	}
+	rec := func(k int) []byte { return img[m.off+4+k*size:][:24] }
+	// la catena: voci raggiunte e ultima voce (-1 = catena vuota)
+	in, last, sound := make([]bool, n), -1, true
+	for k := int(binary.LittleEndian.Uint16(img[m.off+2:])); k != 0; k = int(binary.LittleEndian.Uint16(rec(k - 1))) {
+		if k > n || in[k-1] {
+			sound = false // catena che esce dall'elenco o che gira su sé stessa
+			break
+		}
+		in[k-1], last = true, k-1
+	}
+	b.n = n
+	b.entry = func(k int) (byte, uint32, bool) {
+		if !in[k] {
+			return 0, 0, false
+		}
+		r := rec(k)
+		num := uint32(r[4]) | uint32(r[5])<<8 | uint32(r[6])<<16
+		switch r[7] {
+		case 0x20:
+			return dmrAll, num, true
+		case 0x40:
+			return dmrPrivate, num, true
+		case 0x80:
+			return dmrGroup, num, true
+		}
+		return 0, 0, true
+	}
+	if !sound {
+		return b // catena non valida: i contatti si leggono, ma non se ne aggiungono
+	}
+	b.create = func(k int, kind byte, number uint32, name []byte) {
+		r := rec(k)
+		for j := range r {
+			r[j] = 0
+		}
+		if len(name) > 16 {
+			name = name[:16]
+		}
+		r[2] = byte(len(name))
+		r[4], r[5], r[6] = byte(number), byte(number>>8), byte(number>>16)
+		r[7] = map[byte]byte{dmrGroup: 0x80, dmrPrivate: 0x40, dmrAll: 0x20}[kind]
+		copy(r[8:], name)
+		if last < 0 {
+			binary.LittleEndian.PutUint16(img[m.off+2:], uint16(k+1))
+		} else {
+			binary.LittleEndian.PutUint16(rec(last), uint16(k+1))
+		}
+		in[k], last = true, k
+		cnt := 0
+		for _, v := range in {
+			if v {
+				cnt++
+			}
+		}
+		binary.LittleEndian.PutUint16(img[m.off:], uint16(cnt))
+	}
+	return b
 }
 
 func (f drFam) Rec(m *genModel, img []byte, i int) []byte {
@@ -539,6 +637,17 @@ func (f drFam) Set(m *genModel, img []byte, i int, ch *Chan) error {
 	}
 	p := c.find(img, i)
 	isNew := p < 0
+	// 4.104: i dati DMR si controllano prima di toccare la riga
+	book := drBook(img)
+	wasDig, curRef := false, 0
+	if !isNew {
+		old := c.rec(img, p)
+		wasDig, curRef = old[2] == 2 || old[2] == 3, int(binary.LittleEndian.Uint16(old[12:]))
+	}
+	dmr, err := book.check(i, wasDig, curRef, ch)
+	if err != nil {
+		return err
+	}
 	if isNew {
 		if p = f.slot(img, c, i); p < 0 {
 			return fmt.Errorf("memoria dei canali piena")
@@ -582,6 +691,17 @@ func (f drFam) Set(m *genModel, img []byte, i int, ch *Chan) error {
 		}
 		binary.LittleEndian.PutUint16(r[36:], p1)
 		binary.LittleEndian.PutUint16(r[38:], p2)
+	}
+	if ch.Dig {
+		if dmr.cc >= 0 {
+			r[16] = byte(dmr.cc)
+		}
+		if dmr.slot != 0 {
+			r[17] = byte(dmr.slot)
+		}
+		if !dmr.call.keep {
+			binary.LittleEndian.PutUint16(r[12:], uint16(book.apply(dmr.call)))
+		}
 	}
 	nm := c.name(img, p)
 	for k := range nm {

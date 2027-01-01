@@ -102,7 +102,7 @@ func TestHd1Vettori4103(t *testing.T) {
 	want := map[int]Chan{
 		0:    {Name: "PONTE VHF", Rx: 145600000, Tx: 145000000, RxTone: "88.5", TxTone: "88.5", Power: 0, Narrow: true, Scan: true, Banks: "1"},
 		1:    {Name: "DIRETTA", Rx: 145500000, Tx: 145500000, Power: 2, Narrow: false},
-		2:    {Name: "DMR UHF", Rx: 430100000, Tx: 435100000, Power: 1, Narrow: true, Scan: true, Dig: true, Banks: "1,2", CC: "7", Slot: 2, Contact: "92"},
+		2:    {Name: "DMR UHF", Rx: 430100000, Tx: 435100000, Power: 1, Narrow: true, Scan: true, Dig: true, Banks: "1,2", CC: "7", Slot: 2, Contact: "92", RxGroups: "91"},
 		9:    {Name: "DCS", Rx: 433500000, Tx: 433500000, RxTone: "D023N", TxTone: "D754I", Power: 0, Narrow: true, Scan: true, Banks: "1"},
 		2999: {Name: "ULTIMO CANALE!", Rx: 446006250, Tx: 446006250, TxTone: "100.0", Power: 2, Narrow: true, Scan: true, Banks: "2"},
 	}

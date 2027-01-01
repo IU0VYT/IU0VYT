@@ -112,7 +112,9 @@ type rt68dOpt struct{ p4 bool }
 
 const rt68dNote = "Palmare DMR e analogico, 16 zone da 16 canali. Collega il cavo di programmazione e accendi la radio. " +
 	"Protocollo ricavato dal programma del costruttore. Un canale nuovo entra nella prima zona con un posto libero; un canale " +
-	"cancellato esce da zone e liste di scansione. Contatti, gruppi, chiavi e il resto restano quelli della radio. " +
+	"cancellato esce da zone e liste di scansione. Per i canali DMR si cambiano anche codice colore, slot e contatto, nelle colonne della scheda " +
+	"(il contatto che manca viene aggiunto all'elenco della radio, fino a 200); " +
+	"gli altri contatti, gruppi, chiavi e il resto restano quelli della radio. " +
 	"Non provata su una radio vera: prima la sola lettura."
 
 func init() {
@@ -276,12 +278,93 @@ func (f rt68dFam) Get(m *genModel, img []byte, i int) *Chan {
 	}
 	if c.Dig {
 		c.Narrow = true
+		// 4.104: byte 52 del canale digitale: 4 bit bassi codice colore, bit 5 slot 2
+		c.CC = fmt.Sprint(int(r[52] & 0x0F))
+		c.Slot = 1 + int(r[52]>>5&1)
+		c.Contact = rt68dBook(img).text(int(binary.LittleEndian.Uint16(r[48:])))
 	} else {
 		c.Narrow = r[33]&0x0C != 0x08 // 4 e 12 il programma del costruttore li legge 12,5 kHz
 		c.RxTone = rt68dToneDec(r[58], r[59])
 		c.TxTone = rt68dToneDec(r[60], r[61])
 	}
 	return c
+}
+
+// dmrFields (4.104): la scheda ha le colonne «Codice colore», «Slot» (nel
+// programma del costruttore la casella dello slot ha le voci «1» e «2» e la
+// seconda accende il bit 5 del byte 52) e «Contatto».
+func (rt68dFam) dmrFields() {}
+
+// 4.104: contatti (programma del costruttore «RT68D», modulo Adim: costanti
+// E4max, E4n, E4J…; RW.DtoE4 in lettura, RWW0.回存WW04 e File_Save.E4IDtoWW04
+// in scrittura, AF6_Setup.CB发射联系人SC per il canale; controprova sul file di
+// fabbrica NewLoad.dat): in testa al blocco 4, 200 voci da 40 byte. 0-31 nome
+// (UTF-16 come i canali); 32-35 numero DMR in BCD di otto cifre dal byte basso
+// (chiamata a tutti: FF FF FF 00); 36 tipo (0 chiamata privata, 1 gruppo, 2 a
+// tutti, una sola); 37 numero d'ordine e 38-39 numero di elenco, tutti e due
+// = posizione + 1. Voce libera = 40 byte a FF (il programma salta le voci con
+// il numero di elenco 0 o oltre 200). Il programma scrive le voci in fila
+// dall'inizio. Il canale digitale porta a 48-49 il numero del contatto
+// nell'ordine dell'elenco (da 1; 0 = nessuno).
+// Il contatto che manca viene aggiunto in coda, ma solo se l'elenco è come lo
+// scrive il programma (voci in fila, numero di elenco = posizione + 1).
+const (
+	rt68dContacts = 200
+	// massimo del programma per gruppi e chiamate private (costante E4IDmax)
+	rt68dMaxCall = 16776415
+)
+
+func rt68dBook(img []byte) *dmrBook {
+	base := rt68dOff[4]
+	rec := func(k int) []byte { return img[base+k*40:][:40] }
+	listNo := func(k int) int { return int(binary.LittleEndian.Uint16(rec(k)[38:])) }
+	var order []int // posizioni delle voci in uso, nell'ordine del file (è l'ordine mostrato dal programma)
+	plain := true   // l'elenco è come lo scrive il programma
+	for k := 0; k < rt68dContacts; k++ {
+		if n := listNo(k); n >= 1 && n <= rt68dContacts {
+			if k != len(order) || n != k+1 {
+				plain = false
+			}
+			order = append(order, k)
+		}
+	}
+	b := &dmrBook{n: rt68dContacts}
+	b.entry = func(k int) (byte, uint32, bool) {
+		if k >= len(order) {
+			return 0, 0, false
+		}
+		r := rec(order[k])
+		if r[36] == 2 {
+			return dmrAll, dmrMaxID, true
+		}
+		num, ok := dmrBCD8([]byte{r[35], r[34], r[33], r[32]})
+		if !ok || num == 0 || r[36] > 1 {
+			return 0, 0, true
+		}
+		return [2]byte{dmrPrivate, dmrGroup}[r[36]], num, true
+	}
+	if !plain {
+		return b
+	}
+	b.create = func(k int, kind byte, number uint32, name []byte) {
+		r := rec(k)
+		for j := range r {
+			r[j] = 0xFF
+		}
+		rt68dPutStr(r, 16, string(name))
+		if kind == dmrAll {
+			r[32], r[33], r[34], r[35] = 0xFF, 0xFF, 0xFF, 0x00
+		} else {
+			var bcd [4]byte
+			dmrPutBCD8(bcd[:], number)
+			r[32], r[33], r[34], r[35] = bcd[3], bcd[2], bcd[1], bcd[0]
+		}
+		r[36] = map[byte]byte{dmrPrivate: 0, dmrGroup: 1, dmrAll: 2}[kind]
+		r[37] = byte(k + 1)
+		binary.LittleEndian.PutUint16(r[38:], uint16(k+1))
+		order = append(order, k)
+	}
+	return b
 }
 
 // rt68dNewAnalog, rt68dNewDigital: byte 32-71 di un canale nuovo come lo crea
@@ -343,6 +426,28 @@ func (f rt68dFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 			return fmt.Errorf("la radio non può memorizzare la frequenza %s MHz", fmtMHz(fr))
 		}
 	}
+	// 4.104: codice colore, slot e contatto si controllano prima di toccare la
+	// memoria. In un canale DMR nuovo (o che era analogico) il contatto vuoto
+	// lascia quello che mette il programma; in un canale DMR che c'è già lo toglie
+	var dmr dmrPlan
+	book := rt68dBook(img)
+	wasDig := rt68dValid(img, i) && r[32] == 0
+	if c.Dig {
+		cur := 0
+		if wasDig {
+			cur = int(binary.LittleEndian.Uint16(r[48:]))
+		}
+		if kind, num, _, perr := dmrCallParse(c.Contact); perr == nil && (kind == dmrGroup || kind == dmrPrivate) && num > rt68dMaxCall {
+			return fmt.Errorf("canale %d: la radio accetta numeri di gruppo e di chiamata privata fino a %d", i+1, rt68dMaxCall)
+		}
+		var err error
+		if dmr, err = book.check(i, true, cur, c); err != nil {
+			return err
+		}
+		if !wasDig && c.Contact == "" {
+			dmr.call.keep = true
+		}
+	}
 	isNew := !rt68dValid(img, i)
 	if isNew && !rt68dZoneRoom(img, i+1) {
 		return fmt.Errorf("non c'è posto in nessuna zona (la radio tiene %d zone da %d canali)", rt68dZones, rt68dZoneCap)
@@ -369,6 +474,19 @@ func (f rt68dFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 			rt68dNewAnalog(r, rt68dP4(m))
 		}
 		binary.LittleEndian.PutUint16(r[66:], 0xFFFF) // in coda ai canali del suo tipo (rt68dRenum)
+	}
+	if c.Dig {
+		// senza dati restano quelli della riga (per un canale nuovo: quelli del primo
+		// canale digitale della radio, altrimenti quelli del programma del costruttore)
+		if dmr.cc >= 0 {
+			r[52] = r[52]&0xF0 | byte(dmr.cc)
+		}
+		if dmr.slot != 0 {
+			r[52] = r[52]&^0x20 | byte(dmr.slot-1)<<5
+		}
+		if !dmr.call.keep {
+			binary.LittleEndian.PutUint16(r[48:], uint16(book.apply(dmr.call)))
+		}
 	}
 	name := c.Name
 	if strings.TrimSpace(name) == "" {

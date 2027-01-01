@@ -51,9 +51,9 @@ type md380Fam struct{}
 
 const md380Note = "Radio DMR a una banda. USB in modalità DFU: serve il driver USB del programma del costruttore (STTub30) oppure WinUSB installato con Zadig. " +
 	"Memoria come nel programma libero dmrconfig, confrontata con il suo codice. Si modificano frequenze, nomi (16 caratteri), modo (analogico / DMR), " +
-	"potenza, banda, toni e solo ricezione; per i canali DMR anche codice colore, slot e contatto, nelle colonne della scheda (un contatto che manca " +
-	"nell'elenco della radio viene aggiunto; la lista dei gruppi resta quella impostata; un canale DMR nuovo nasce con codice colore 1 e slot 1). " +
-	"Gli altri contatti, i gruppi, i messaggi e la rubrica non si toccano. " +
+	"potenza, banda, toni e solo ricezione; per i canali DMR anche codice colore, slot, contatto e gruppi di ricezione, nelle colonne della scheda (un contatto o una lista dei gruppi che manca " +
+	"nella radio viene aggiunto; un canale DMR nuovo nasce con codice colore 1 e slot 1). " +
+	"Gli altri contatti, le altre liste dei gruppi, i messaggi e la rubrica non si toccano. " +
 	"Se la radio risponde con un altro nome il programma si ferma prima di leggere o scrivere. Non provata su una radio vera: prima la sola lettura."
 
 func init() {
@@ -110,6 +110,9 @@ func (f md380Fam) Get(m *genModel, img []byte, i int) *Chan {
 
 // dmrFields (4.103): la scheda ha le colonne «Codice colore», «Slot» e «Contatto»
 func (md380Fam) dmrFields() {}
+
+// dmrRxGroups (4.104): quanti gruppi di ricezione tiene un canale
+func (md380Fam) dmrRxGroups() int { return tytGLMembers }
 
 // md380Erase: canale cancellato, con gli stessi valori che dmrconfig mette in
 // un canale vuoto (controllati byte per byte nelle prove)

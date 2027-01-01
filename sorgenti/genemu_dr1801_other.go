@@ -32,6 +32,7 @@ func drSynthImage() []byte {
 		{"BI", []byte{0x18, 0x18, 0x18, 0x18, 0x18, 0x20, 0, 0, 0, 0, 0, 0}, 176},
 		{"BC", []byte{0, 0, 0, 0}, drBCSize}, // 4.100: impostazioni generali
 		{"ZD", []byte{0x96, 0x00, 0x00, 0x20, 0x68, 0x00, 0x20, 0x00, 0, 0, 0, 0}, 8 + 150*104},
+		{"CT", []byte{0x04, 0x60, 0x00, 0x04, 0x18, 0x00, 0x10, 0x00, 0, 0, 0, 0}, 4 + 1024*24}, // 4.104: contatti
 		{"SL", []byte{0x10, 0x20, 0x24, 0x03, 0x0a, 0x00, 0x50, 0x00, 0, 0, 0, 0}, 4 + 10*80},
 		{"CH", []byte{0x00, 0x04, 0x10, 0x00, 0x34, 0x00, 0x14, 0x00, 0, 0, 0, 0}, 4 + 1024*52 + 1024*20},
 		{"RM", []byte{0, 0, 0, 0}, 4 + 8*20},
@@ -63,6 +64,23 @@ func drSynthImage() []byte {
 			copy(img[hl+4+off+48:], "A6-0000-XXXX")
 			copy(img[hl+4+off+24:], "BF1801")
 			copy(img[hl+4+off+96:], "136M-174M,400M-480M")
+		}
+		if m.code == "CT" { // tre contatti in catena: gruppo 91, privata 2221001, a tutti
+			ct := img[hl+4+off:]
+			ct[0], ct[2] = 3, 1
+			for k, v := range []struct {
+				typ  byte
+				num  uint32
+				name string
+			}{{0x80, 91, "Mondo"}, {0x40, 2221001, "Amico"}, {0x20, 16777215, "Tutti"}} {
+				r := ct[4+k*24:]
+				if k < 2 {
+					r[0] = byte(k + 2)
+				}
+				r[2], r[3] = byte(len(v.name)), 2
+				r[4], r[5], r[6], r[7] = byte(v.num), byte(v.num>>8), byte(v.num>>16), v.typ
+				copy(r[8:], v.name)
+			}
 		}
 		if m.code == "BC" { // valori di partenza inventati, tutti ammessi dalla tabella delle impostazioni
 			bc := img[hl+4+off:]

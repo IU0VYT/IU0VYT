@@ -1,11 +1,32 @@
 IU0VYT FLASH - CANALI, PONTI E FIRMWARE DELLE RADIO RICETRASMITTENTI
 ====================================================================
-Versione 4.103.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
+Versione 4.104.0 - un solo file eseguibile, nessuna installazione, interfaccia in 13 lingue.
 Autore: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sito web: https://iu0vyt.github.io/IU0VYT/
 Codice sorgente e rilasci: https://github.com/IU0VYT/IU0VYT
 Licenza: GNU General Public License versione 3 o successiva (software libero, SENZA
 ALCUNA GARANZIA): vedi LICENSE.txt e AUTORI_E_LICENZE.txt.
+Novità della 4.104.0:
+- Retevis RT80: radio nuova, in sola lettura: si leggono frequenze, toni e
+  nomi dei canali, da salvare o copiare verso un'altra radio; la scrittura
+  resta spenta. Protocollo ricavato dal programma del costruttore.
+- Canali DMR: codice colore, slot e contatto per tutte le famiglie: le tre
+  colonne arrivano anche su Baofeng RD-5R, DM-1801, DR-1801UV e DM-32UV,
+  OpenGD77 e OpenUV380, famiglia AnyTone e BTECH DMR-6X2, Retevis RT83,
+  RT73, RB22, RT68D, RT668D, P4 e P64, Radioddity DB25-D, Radtel RT-5D,
+  Bajeton DM-5000. Un contatto che manca nella radio viene aggiunto.
+- Colonna nuova «Gruppi RX»: i gruppi che un canale DMR ascolta, scritti
+  come numeri separati da virgole, per le radio TYT e gemelle (MD-UV380,
+  MD-380 e le altre), Baofeng RD-5R e DM-1801, Retevis HD1 e HD2; liste e
+  contatti che mancano vengono aggiunti. Il menu «Ordina» ordina anche per
+  gruppi.
+- Retevis RT73 e Radioddity DB25-D: contatto dei canali DMR e somme di
+  controllo in lettura e in scrittura, verificati su memorie di radio vere.
+- Retevis HD1 e HD2: fra le impostazioni anche gli altri ID DMR; sulla HD1
+  la scrittura aspetta 10 secondi dopo il riavvio della radio.
+- Esportazione in tabella e DR-1801UV: i file Excel e CSV hanno anche le
+  colonne DMR; sulla DR-1801UV un canale DMR nuovo nasce con lo slot 1.
+- Galleria: 902 modelli di 64 marche (851 con canali, 771 con impostazioni).
 Novità della 4.103.0:
 - Retevis (Ailunce) HD1 e HD2: radio nuove: 3000 canali analogici e DMR, che
   si creano, si modificano e si cancellano; colonne «Zone», «Codice colore»,

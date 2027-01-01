@@ -25,6 +25,28 @@ check('menu TEMPRA', keys({ powers: [0, 2], hasScan: true, chanBanks: 16 }), ['r
 check('menu DMR', keys({ powers: [0, 2], digital: 'DMR' }), ['rx', 'tx', 'name', 'tone', 'rxTone', 'power', 'mode', 'narrow']);
 check('menu DMR con codice colore, slot e contatto', keys({ powers: [0, 2], digital: 'DMR', dmrCols: true, chanBanks: 250, banksZones: true }),
   ['rx', 'tx', 'name', 'tone', 'rxTone', 'power', 'mode', 'narrow', 'banks', 'cc', 'slot', 'contact']);
+// 4.104: radio senza la colonna «Contatto» (solo codice colore e slot); 'pick' non cambia il menu
+check('menu DMR senza contatto', keys({ powers: [0, 2], digital: 'DMR', dmrCols: true, dmrCont: 'none' }),
+  ['rx', 'tx', 'name', 'tone', 'rxTone', 'power', 'mode', 'narrow', 'cc', 'slot']);
+check('menu DMR con contatto a scelta', keys({ powers: [0, 2], digital: 'DMR', dmrCols: true, dmrCont: 'pick' }),
+  ['rx', 'tx', 'name', 'tone', 'rxTone', 'power', 'mode', 'narrow', 'cc', 'slot', 'contact']);
+// 4.104: radio con la colonna «Gruppi RX»
+check('menu DMR con i gruppi di ricezione', keys({ powers: [0, 2], digital: 'DMR', dmrCols: true, dmrRx: 32 }),
+  ['rx', 'tx', 'name', 'tone', 'rxTone', 'power', 'mode', 'narrow', 'cc', 'slot', 'contact', 'rxGroups']);
+check('gruppi RX in forma normale', ['2221, 222', '91;91 5', '', ' ', '16777215', '0222'].map(x => U.rxGroupsNorm(x, 32)),
+  ['222,2221', '5,91', '', '', '16777215', '222']);
+check('gruppi RX non validi', ['0', '16777216', 'P222', '*', '1.5', '-3', '1,2,3'].map(x => U.rxGroupsNorm(x, 2)),
+  [null, null, null, null, null, null, null]);
+check('gruppi RX: i doppioni non contano nel massimo', U.rxGroupsNorm('1,2,2,1', 2), '1,2');
+const R = [
+  ch('A', 430100000, { dig: true, rxGroups: '222,2221' }),
+  ch('B', 430200000, { dig: true }),
+  ch('C', 430300000, { dig: true, rxGroups: '91' }),
+  ch('D', 145500000, { rxGroups: '1' }),
+  ch('E', 430400000, { dig: true, rxGroups: '222' }),
+  ch('F', 430500000, { dig: true, rxGroups: '91,222' }),
+];
+check('gruppi RX (per numeri, la lista più corta prima; senza gruppi e analogici in fondo)', names(R, 'rxGroups'), ['C', 'F', 'E', 'A', 'B', 'D']);
 const labDmr = U.chanSortKinds({ powers: [0, 2], hasScan: true, digital: 'DMR', dmrCols: true, chanBanks: 250, banksZones: true }).map(k => k.label);
 check('etichette DMR tutte diverse', new Set(labDmr).size, labDmr.length);
 const lab = U.chanSortKinds({ powers: [0, 2], hasScan: true, digital: 'DMR', chanZones: 1, chanLoc: true, chanBanks: 2 }).map(k => k.label);

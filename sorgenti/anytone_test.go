@@ -169,6 +169,19 @@ func TestAnytoneDmrconfig(t *testing.T) {
 					continue
 				}
 				n++
+				if f[0] == "Digital" {
+					// 4.104: codice colore, slot e contatto come li stampa dmrconfig
+					want := ""
+					if f[12] != "-" {
+						k, _ := strconv.Atoi(f[12])
+						if want = atBook(base).text(k); want == "" {
+							t.Fatalf("canale %d: contatto %s di dmrconfig non mostrabile", i+1, f[12])
+						}
+					}
+					if c.CC != f[9] || strconv.Itoa(c.Slot) != f[10] || c.Contact != want {
+						t.Errorf("canale %d (DMR): dmrconfig %v, qui CC %q slot %d contatto %q", i+1, f, c.CC, c.Slot, c.Contact)
+					}
+				}
 				if !atSameAsConf(f, c) {
 					t.Errorf("canale %d: dmrconfig %v, qui %+v", i+1, f, c)
 				}
@@ -232,6 +245,17 @@ func TestAnytoneDmrconfig(t *testing.T) {
 			}
 			kc := *m.Fam.Get(m, base, keep) // canale DMR modificato restando DMR: cambia solo il nome e la frequenza
 			kc.Name, kc.Rx, kc.Tx = "DMR MODIFICATO", 438300000, 430700000
+			// 4.104: e anche codice colore, slot e contatto (un altro di quelli che la radio ha)
+			ctext := ""
+			for k, bk := 1, atBook(base); k <= bk.n && ctext == ""; k++ {
+				if tx := bk.text(k); tx != "" && tx != kc.Contact {
+					ctext = tx
+				}
+			}
+			if ctext == "" {
+				t.Fatal("memoria di prova senza un secondo contatto")
+			}
+			kc.CC, kc.Slot, kc.Contact = "9", 3-kc.Slot, ctext
 			if inScan >= 0 { // l'esempio «norcal» non ha liste di scansione
 				edits = append(edits, edit{inScan, nil})
 			}
@@ -253,7 +277,8 @@ func TestAnytoneDmrconfig(t *testing.T) {
 			for _, e := range edits {
 				g := m.Fam.Get(m, mine, e.n)
 				if (g == nil) != (e.c == nil) || g != nil && (g.Rx != e.c.Rx || g.Tx != e.c.Tx || g.Name != e.c.Name || g.Dig != e.c.Dig ||
-					g.TxTone != e.c.TxTone || g.RxTone != e.c.RxTone || g.TxOff != e.c.TxOff || g.Power != e.c.Power || g.Narrow != e.c.Narrow) {
+					g.TxTone != e.c.TxTone || g.RxTone != e.c.RxTone || g.TxOff != e.c.TxOff || g.Power != e.c.Power || g.Narrow != e.c.Narrow ||
+					e.c.CC != "" && (g.CC != e.c.CC || g.Slot != e.c.Slot || g.Contact != e.c.Contact)) {
 					t.Errorf("canale %d riletto: %+v (scritto %+v)", e.n+1, g, e.c)
 				}
 			}

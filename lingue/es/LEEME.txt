@@ -1,6 +1,6 @@
 IU0VYT FLASH - CANALES, REPETIDORES Y FIRMWARE DE LAS RADIOS TRANSCEPTORAS
 ==========================================================================
-Versión 4.103.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
+Versión 4.104.0 - un solo archivo ejecutable, sin instalación, interfaz en 13 idiomas.
 Autor: Daniele "IU0VYT" Bonifazi - https://www.qrz.com/db/IU0VYT
 Sitio web: https://iu0vyt.github.io/IU0VYT/
 Código fuente y versiones: https://github.com/IU0VYT/IU0VYT
@@ -10,6 +10,29 @@ Esta es la traducción al español de LEGGIMI.txt (el original italiano es el te
 referencia). Las novedades de las versiones anteriores están en el CHANGELOG.txt
 italiano de la carpeta principal (CHANGELOG.txt aquí contiene la entrada 4.13
 traducida).
+Novedades de la 4.104.0:
+- Retevis RT80: radio nueva, solo lectura: se leen frecuencias, tonos y
+  nombres de los canales, para guardarlos o copiarlos a otra radio; la
+  escritura sigue desactivada. Protocolo obtenido del programa del
+  fabricante.
+- Canales DMR: código de color, slot y contacto para todas las familias: las
+  tres columnas llegan también a Baofeng RD-5R, DM-1801, DR-1801UV y
+  DM-32UV, OpenGD77 y OpenUV380, la familia AnyTone y BTECH DMR-6X2, Retevis
+  RT83, RT73, RB22, RT68D, RT668D, P4 y P64, Radioddity DB25-D, Radtel
+  RT-5D, Bajeton DM-5000. Un contacto que falta en la radio se añade.
+- Nueva columna «Grupos RX»: los grupos que escucha un canal DMR, escritos
+  como números separados por comas, para las radios TYT y sus gemelas
+  (MD-UV380, MD-380 y las demás), Baofeng RD-5R y DM-1801, Retevis HD1 y
+  HD2; las listas y los contactos que faltan se añaden. El menú «Ordenar»
+  ordena también por grupos.
+- Retevis RT73 y Radioddity DB25-D: contacto de los canales DMR y sumas de
+  comprobación en lectura y en escritura, verificados con memorias de radios
+  reales.
+- Retevis HD1 y HD2: entre los ajustes también los demás ID DMR; en la HD1
+  la escritura espera 10 segundos tras el reinicio de la radio.
+- Exportación a tabla y DR-1801UV: los archivos Excel y CSV incluyen también
+  las columnas DMR; en la DR-1801UV un canal DMR nuevo nace con el slot 1.
+- Galería: 902 modelos de 64 marcas (851 con canales, 771 con ajustes).
 Novedades de la 4.103.0:
 - Retevis (Ailunce) HD1 y HD2: radios nuevas: 3000 canales analógicos y DMR,
   que se crean, se modifican y se borran; columnas «Zonas», «Código de

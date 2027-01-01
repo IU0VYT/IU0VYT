@@ -164,6 +164,25 @@ func chanSheet(kind string, chs []*Chan, sel []int) WSheet {
 	if kind == kindDAT {
 		cols = append(cols, colDef{"Scan", 5})
 	}
+	// 4.104: i dati dei canali DMR, se almeno un canale scelto ne ha
+	dmr := false
+	for _, i := range sel {
+		if i >= 0 && i < len(chs) && chs[i] != nil && chs[i].Dig && chs[i].hasDmr() {
+			dmr = true
+		}
+	}
+	rxg := false
+	for _, i := range sel {
+		if i >= 0 && i < len(chs) && chs[i] != nil && chs[i].Dig && chs[i].RxGroups != "" {
+			rxg = true
+		}
+	}
+	if dmr {
+		cols = append(cols, colDef{"Codice colore", 8}, colDef{"Slot", 5}, colDef{"Contatto", 10})
+	}
+	if rxg {
+		cols = append(cols, colDef{"Gruppi RX", 18})
+	}
 	var hdr []WCell
 	for _, c := range cols {
 		hdr = append(hdr, tCell(c.title, stHeader))
@@ -183,6 +202,24 @@ func chanSheet(kind string, chs []*Chan, sel []int) WSheet {
 			toneCell(c.TxTone, 0), toneCell(c.RxTone, 0), tCell(powerName(c.Power), 0), tCell(larghezza(c.Narrow), 0))
 		if kind == kindDAT {
 			row = append(row, tCell(map[bool]string{true: "Sì", false: "No"}[c.Scan], 0))
+		}
+		if dmr {
+			slot := ""
+			if c.Dig && c.Slot != 0 {
+				slot = strconv.Itoa(c.Slot)
+			}
+			cc, ct := "", ""
+			if c.Dig {
+				cc, ct = c.CC, c.Contact
+			}
+			row = append(row, tCell(cc, 0), tCell(slot, 0), tCell(ct, 0))
+		}
+		if rxg {
+			g := ""
+			if c.Dig {
+				g = c.RxGroups
+			}
+			row = append(row, tCell(g, 0))
 		}
 		sh.Rows = append(sh.Rows, row)
 	}

@@ -44,6 +44,7 @@ func kdrSynth(contacts int, zones [][]kdrEmuChan) []byte {
 	}
 	size := (zoneAt + 32*len(zones) + 32*total + 2047) / 2048 * 2048
 	mem := bytes.Repeat([]byte{0xFF}, size)
+	copy(mem[111616:zoneAt], make([]byte, cb)) // lo spazio dei contatti è a zero dopo l'ultimo
 	copy(mem[0:], "FN0000000001\x00\x00\x00\x00")
 	copy(mem[16:], "SN2026123000\x00\x00\x00\x00")
 	copy(mem[32:], "DRS-300UV\x00\x00\x00\x00\x00\x00\x00")
@@ -53,8 +54,19 @@ func kdrSynth(contacts int, zones [][]kdrEmuChan) []byte {
 	binary.LittleEndian.PutUint16(mem[5011:], uint16(contacts))
 	for k := 0; k < contacts; k++ {
 		r := mem[111616+16*k:][:16]
-		copy(r, []byte{byte(k + 1), byte((k + 1) >> 8), 0})
-		copy(r[3:], fmt.Sprintf("TG %-10d", k+1))
+		// come in una memoria vera: numero da 1, tipo, nome di 10 caratteri, numero DMR
+		copy(r, make([]byte, 16))
+		binary.LittleEndian.PutUint16(r, uint16(k+1))
+		kind, id := byte(4), uint32(220+k)
+		switch k % 3 {
+		case 1:
+			kind, id = 5, 2221000+uint32(k)
+		case 2:
+			kind, id = 6, 16777200
+		}
+		r[2] = kind
+		copy(r[3:13], fmt.Sprintf("C%d", k+1))
+		r[13], r[14], r[15] = byte(id), byte(id>>8), byte(id>>16)
 	}
 	g := 0
 	for zi, z := range zones {
@@ -110,6 +122,8 @@ type kdrEmu struct {
 	mute     bool
 	badHead  bool // risponde con un testo che non è l'intestazione
 	failAt   int  // blocco di scrittura (da 1) a cui la radio non conferma; 0 = mai
+	badSum   bool // manda una somma di controllo sbagliata (lettura e scrittura)
+	sumW     bool // somma sbagliata solo in scrittura
 	lastAck  bool // dopo l'ultimo blocco manda anche «Write» prima della somma
 	wrote    int  // blocchi scritti nell'ultima sessione di scrittura
 	sessions []string
@@ -148,7 +162,7 @@ func kdrEmuSum(b []byte) []byte {
 	for _, c := range b {
 		s += uint32(c)
 	}
-	return binary.LittleEndian.AppendUint32(nil, s)
+	return binary.BigEndian.AppendUint32(nil, s) // dal byte alto, come nelle catture di radio vere
 }
 
 // info: versione, data e ora del firmware e sigla, riempite con FF
@@ -199,7 +213,11 @@ func (e *kdrEmu) serve(p Port) error {
 			}
 			p.Write(mem[b*2048:][:2048])
 		}
-		p.Write(append([]byte("ChecksumR"), kdrEmuSum(mem)...))
+		sum := kdrEmuSum(mem)
+		if e.badSum {
+			sum[3]++
+		}
+		p.Write(append([]byte("ChecksumR"), sum...))
 	case bytes.HasPrefix(cmd, []byte("Flash Write")):
 		n := int(cmd[17])<<8 | int(cmd[18])
 		if n != nb || !bytes.Equal(cmd[19:], make([]byte, 12)) || !bytes.Equal(cmd[13:17], make([]byte, 4)) || cmd[11] != 0 {
@@ -230,6 +248,9 @@ func (e *kdrEmu) serve(p Port) error {
 		e.mu.Lock()
 		sum := kdrEmuSum(e.mem)
 		e.mu.Unlock()
+		if e.badSum || e.sumW {
+			sum[3]++
+		}
 		p.Write(append([]byte("ChecksumW"), sum...))
 	default:
 		return fmt.Errorf("comando sconosciuto: % X", cmd)

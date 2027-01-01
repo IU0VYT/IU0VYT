@@ -102,8 +102,8 @@ var rt83DCS = []int{23, 25, 26, 31, 32, 43, 47, 51, 54, 65, 71, 72, 73, 74, 114,
 type rt83Fam struct{}
 
 const rt83Note = "Palmare DMR e analogico, 64 zone da 16 canali, 57600 baud. Collega il cavo di programmazione e accendi la radio. " +
-	"Protocollo ricavato dal programma del costruttore. Qui si modificano i canali (nome, frequenze, potenza, toni, banda, sola ricezione), i nomi delle zone e alcune impostazioni generali; " +
-	"contatti, gruppi, chiavi, liste di scansione e il resto restano quelli della radio. Un canale messo in una zona che non c'è ancora crea le zone che mancano. " +
+	"Protocollo ricavato dal programma del costruttore. Qui si modificano i canali (nome, frequenze, potenza, toni, banda, sola ricezione; per i canali DMR anche codice colore, slot e contatto, nelle colonne della scheda: il contatto che manca viene aggiunto all'elenco della radio, fino a 255), " +
+	"i nomi delle zone e alcune impostazioni generali; gli altri contatti, i gruppi, chiavi, liste di scansione e il resto restano quelli della radio. Un canale messo in una zona che non c'è ancora crea le zone che mancano. " +
 	"La lettura di tutta la memoria dura circa un minuto. Non provata su una radio vera: prima la sola lettura."
 
 func init() {
@@ -279,12 +279,107 @@ func (f rt83Fam) Get(m *genModel, img []byte, i int) *Chan {
 	}
 	if c.Dig {
 		c.Narrow = true
+		// 4.104: byte 31 del canale digitale: bit 2-5 codice colore, bit 6-7 slot (0 = 1, 1 = 2)
+		c.CC = fmt.Sprint(int(r[31] >> 2 & 0x0F))
+		if s := r[31] >> 6; s <= 1 {
+			c.Slot = int(s) + 1
+		}
+		c.Contact = rt83Book(img).text(int(r[28]))
 	} else {
 		c.Narrow = r[30]&0x80 == 0
 		c.RxTone = rt83ToneDec(r[19]&7, r[31])
 		c.TxTone = rt83ToneDec(r[30]>>3&7, r[32])
 	}
 	return c
+}
+
+// dmrFields (4.104): la scheda ha le colonne «Codice colore», «Slot» e «Contatto»
+func (rt83Fam) dmrFields() {}
+
+// 4.104: contatti (programma del costruttore, libreria HCP.Dal: SContact e
+// SRadio.GetContact, AddContact, GetValidContactCount, GetMaxContactCttIndex;
+// MainFrm.AddAnaContact_Click; controprova sui file di fabbrica «def.dat»):
+// 1000 voci da 15 byte a 15350. 0 numero del contatto (un byte, da 1; 0 = voce
+// libera); 1 tipo: 4 gruppo, 5 chiamata privata, 6 a tutti (1-3 gli stessi per
+// l'analogico); 2-11 nome (al massimo 9 caratteri, zeri in coda); 12-14 numero
+// DMR, dal byte basso. Una voce vale se numero del contatto, tipo e numero DMR
+// sono diversi da zero. Il canale digitale porta nel byte 28 il NUMERO DEL
+// CONTATTO (non la posizione nell'elenco): il programma cerca la prima voce
+// che ha quel numero.
+// Un contatto nuovo, come nel programma: numero = il più alto in uso + 1, nella
+// prima posizione dopo le voci valide. Il numero sta in un byte: oltre 255 non
+// si aggiunge. Si aggiunge solo se le voci valide sono in fila dall'inizio (il
+// programma scrive il contatto nuovo alla posizione «numero delle voci
+// valide»: con un buco finirebbe sopra un altro contatto).
+const (
+	rt83ContOff  = 15350
+	rt83Contacts = 1000
+	// numeri ammessi dal programma per gruppi e chiamate private (costanti
+	// DIG_OTHCALL_MIN e DIG_OTHCALL_MAX); la chiamata a tutti è 16777215
+	rt83MaxCall = 16776415
+)
+
+func rt83Book(img []byte) *dmrBook {
+	rec := func(k int) []byte { return img[rt83ContOff+k*15:][:15] }
+	id := func(r []byte) uint32 { return uint32(r[12]) | uint32(r[13])<<8 | uint32(r[14])<<16 }
+	valid := func(k int) bool { r := rec(k); return r[0] != 0 && r[1] != 0 && id(r) != 0 }
+	count, top, row := 0, 0, true // voci valide, numero più alto, voci in fila
+	for k := 0; k < rt83Contacts; k++ {
+		if !valid(k) {
+			continue
+		}
+		if k != count {
+			row = false
+		}
+		count++
+		if int(rec(k)[0]) > top {
+			top = int(rec(k)[0])
+		}
+	}
+	// le «voci» dell'elenco sono i numeri di contatto da 1 a 255
+	b := &dmrBook{n: 255}
+	b.entry = func(k int) (byte, uint32, bool) {
+		if k+1 > top {
+			return 0, 0, false
+		}
+		for p := 0; p < rt83Contacts; p++ {
+			if r := rec(p); int(r[0]) == k+1 {
+				if !valid(p) {
+					break
+				}
+				switch r[1] {
+				case 4:
+					return dmrGroup, id(r), true
+				case 5:
+					return dmrPrivate, id(r), true
+				case 6:
+					return dmrAll, id(r), true
+				}
+				break
+			}
+		}
+		return 0, 0, true // numero già usato o di un tipo che qui non si mostra: non si riassegna
+	}
+	if !row || count >= rt83Contacts {
+		return b
+	}
+	b.create = func(k int, kind byte, number uint32, name []byte) {
+		r := rec(count)
+		for j := range r {
+			r[j] = 0
+		}
+		if len(name) > 9 { // nome di 9 caratteri: se «TG n» non ci sta resta il numero
+			name = []byte(strconv.FormatUint(uint64(number), 10))
+		}
+		r[0], r[1] = byte(k+1), map[byte]byte{dmrGroup: 4, dmrPrivate: 5, dmrAll: 6}[kind]
+		copy(r[2:11], name)
+		r[12], r[13], r[14] = byte(number), byte(number>>8), byte(number>>16)
+		count++
+		if k+1 > top {
+			top = k + 1
+		}
+	}
+	return b
 }
 
 // rt83Remove: toglie il record k dall'elenco della zona; i seguenti scalano di
@@ -440,6 +535,29 @@ func (f rt83Fam) Set(m *genModel, img []byte, i int, c *Chan) error {
 			return fmt.Errorf("la radio non può memorizzare la frequenza %s MHz", fmtMHz(fr))
 		}
 	}
+	// 4.104: codice colore, slot e contatto si controllano prima di toccare la
+	// memoria. Il contatto vuoto resta quello che c'è (in un canale DMR nuovo
+	// quello che mette il programma del costruttore)
+	var dmr dmrPlan
+	book := rt83Book(img)
+	if c.Dig {
+		cur := 0
+		if kk := rt83Find(img, z, no); kk >= 0 {
+			if old := rt83Ch(img, z, kk); old[30]&0x40 != 0 {
+				cur = int(old[28])
+			}
+		}
+		if kind, num, _, perr := dmrCallParse(c.Contact); perr == nil && (kind == dmrGroup || kind == dmrPrivate) && num > rt83MaxCall {
+			return fmt.Errorf("canale %d: la radio accetta numeri di gruppo e di chiamata privata fino a %d", i+1, rt83MaxCall)
+		}
+		var err error
+		if dmr, err = book.check(i, true, cur, c); err != nil {
+			return err
+		}
+		if c.Contact == "" {
+			dmr.call.keep = true
+		}
+	}
 	k, isNew, err := rt83Slot(img, z, no)
 	if err != nil {
 		return err
@@ -447,6 +565,19 @@ func (f rt83Fam) Set(m *genModel, img []byte, i int, c *Chan) error {
 	r := rt83Ch(img, z, k)
 	if isNew || (r[30]&0x40 != 0) != c.Dig {
 		rt83Kind(img, r, c.Dig)
+	}
+	if c.Dig {
+		// senza dati restano quelli della riga (per un canale nuovo: quelli del primo
+		// canale digitale della radio, altrimenti codice colore 1 e slot 1)
+		if dmr.cc >= 0 {
+			r[31] = r[31]&^0x3C | byte(dmr.cc)<<2
+		}
+		if dmr.slot != 0 {
+			r[31] = r[31]&^0xC0 | byte(dmr.slot-1)<<6
+		}
+		if !dmr.call.keep {
+			r[28] = byte(book.apply(dmr.call))
+		}
 	}
 	name := asciiName(c.Name)
 	if strings.TrimSpace(name) == "" {

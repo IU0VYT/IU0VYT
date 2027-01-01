@@ -169,6 +169,14 @@ func TestDr1801CPS(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	// 4.104: un canale DMR nuovo qui nasce con codice colore 1 e slot 1; il banco di
+	// prova non imposta questi due dati e li lascia a zero
+	if _, tc, ok := (drFam{}).lay(theirs); ok {
+		if p := tc.find(theirs, 41); p >= 0 {
+			r := tc.rec(theirs, p)
+			r[16], r[17] = 1, 1
+		}
+	}
 	if !bytes.Equal(mine, theirs) {
 		t.Fatalf("memoria diversa da quella scritta dal programma del costruttore: %s", diffRanges(mine, theirs))
 	}

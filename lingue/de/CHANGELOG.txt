@@ -7,6 +7,30 @@ vollständige Geschichte der früheren Versionen (1.0 - 4.12) steht im italienis
 Original CHANGELOG.txt im Hauptordner des Pakets; die wichtigsten Neuerungen jeder
 Version sind auch in LIESMICH.txt zusammengefasst.
 
+4.104.0 (31.12.2026)
+--------------------
+- Retevis RT80: neues Funkgerät, nur lesend: Frequenzen, Töne und Kanalnamen
+  werden gelesen, zum Speichern oder Kopieren auf ein anderes Funkgerät; das
+  Schreiben bleibt aus. Protokoll aus dem Herstellerprogramm ermittelt.
+- DMR-Kanäle: Color Code, Slot und Kontakt für alle Familien: die drei Spalten
+  gibt es jetzt auch für Baofeng RD-5R, DM-1801, DR-1801UV und DM-32UV,
+  OpenGD77 und OpenUV380, die AnyTone-Familie und BTECH DMR-6X2, Retevis RT83,
+  RT73, RB22, RT68D, RT668D, P4 und P64, Radioddity DB25-D, Radtel RT-5D,
+  Bajeton DM-5000. Ein Kontakt, der im Funkgerät fehlt, wird hinzugefügt.
+- Neue Spalte «RX-Gruppen»: die Gruppen, die ein DMR-Kanal hört, als durch
+  Kommas getrennte Nummern, für TYT-Geräte und ihre Zwillinge (MD-UV380,
+  MD-380 und die anderen), Baofeng RD-5R und DM-1801, Retevis HD1 und HD2;
+  fehlende Listen und Kontakte werden hinzugefügt. Das Menü «Sortieren»
+  sortiert auch nach Gruppen.
+- Retevis RT73 und Radioddity DB25-D: Kontakt der DMR-Kanäle und Prüfsummen
+  beim Lesen und Schreiben, an Speichern echter Funkgeräte überprüft.
+- Retevis HD1 und HD2: unter den Einstellungen jetzt auch die weiteren
+  DMR-IDs; bei der HD1 wartet das Schreiben 10 Sekunden nach dem Neustart des
+  Funkgeräts.
+- Tabellenexport und DR-1801UV: Excel- und CSV-Dateien enthalten jetzt auch
+  die DMR-Spalten; bei der DR-1801UV entsteht ein neuer DMR-Kanal mit Slot 1.
+- Galerie: 902 Modelle von 64 Marken (851 mit Kanälen, 771 mit Einstellungen).
+
 4.103.0 (30.12.2026)
 --------------------
 - Retevis (Ailunce) HD1 und HD2: neue Funkgeräte: 3000 analoge und DMR-Kanäle,

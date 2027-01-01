@@ -60,6 +60,10 @@ const (
 	ogdZoneEnd  = rdtyZoneTab + 32 + ogdZones*(16+2*ogdZoneMem)
 	ogdBlock    = 32
 	ogdSector   = 4096
+	// 4.104: 1024 contatti DMR da 24 byte, subito dopo i canali (qdmr: 0x87620
+	// nella flash della GD-77, cioè 0xC620 dall'inizio della zona letta)
+	ogdCont  = ogdEep + 0xC620
+	ogdNCont = 1024
 )
 
 // zone della EEPROM lette (come qdmr)
@@ -90,11 +94,12 @@ func init() {
 			DCS: dtcsCodes, Baud: 115200, Fam: ogdFam{}, Opt: &oo, Digital: "DMR",
 			Notes: "Firmware libero " + o.what + ": la radio accesa normalmente compare come porta seriale USB (115200 baud). " +
 				"1024 canali con nomi di 16 caratteri, analogici o DMR. Si modificano frequenze, nome, modo, potenza, banda, toni, " +
-				"sola ricezione ed esclusione dalla scansione; per i canali DMR color code, slot, contatto e gruppo restano quelli " +
-				"impostati (i canali DMR nuovi: color code 1, slot 1). Una potenza già impostata sulla radio (anche «quella della " +
+				"sola ricezione ed esclusione dalla scansione; per i canali DMR anche codice colore, slot e contatto, nelle colonne " +
+				"della scheda (un contatto che manca nell'elenco della radio viene aggiunto; il gruppo resta quello impostato; un " +
+				"canale DMR nuovo nasce con codice colore 1 e slot 1). Una potenza già impostata sulla radio (anche «quella della " +
 				"radio») resta com'è finché non la cambi. Un canale cancellato esce anche dalle zone; i canali nuovi si trovano " +
 				"nella zona «Tutti i canali» della radio. Prima di scrivere il programma rilegge la radio e scrive solo i blocchi " +
-				"cambiati di canali e zone: impostazioni, contatti, gruppi e taratura non si toccano mai. " +
+				"cambiati di canali, zone e contatti: impostazioni, gruppi e taratura non si toccano mai. " +
 				"Protocollo e memoria come nel programma libero qdmr."}
 	}
 	vu := []band{{136000000, 174000000}, {400000000, 480000000}}
@@ -176,8 +181,14 @@ func (f ogdFam) Get(m *genModel, img []byte, i int) *Chan {
 		c.TxTone = rdtyTone(binary.LittleEndian.Uint16(r[34:]))
 	}
 	c.Loc = ogdLocText(r) // 4.71: posizione del ponte
+	if c.Dig {
+		rdtyDmrGet(rdtyBookOpt(img, ogdCont, ogdNCont, true), r, c, 44)
+	}
 	return c
 }
+
+// dmrFields (4.104): la scheda ha le colonne «Codice colore», «Slot» e «Contatto»
+func (ogdFam) dmrFields() {}
 
 // 4.71: posizione del ponte nel canale. Fatti del formato come li documenta
 // qdmr (OpenGD77BaseCodeplug): il bit 3 del byte 0x26 dice che il canale ha una
@@ -293,6 +304,13 @@ func (f ogdFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 		}
 	}
 	isNew := !ogdValid(img, i)
+	// 4.104: i dati DMR si controllano prima di toccare la riga
+	book := rdtyBookOpt(img, ogdCont, ogdNCont, true)
+	wasDig := !isNew && r[24] == 1
+	dmr, err := book.check(i, wasDig, int(binary.LittleEndian.Uint16(r[46:])), c)
+	if err != nil {
+		return err
+	}
 	if isNew {
 		// canale nuovo come ChannelElement::clear() di qdmr: tutto a zero, squelch e
 		// potenza scelti qui sotto
@@ -314,6 +332,7 @@ func (f ogdFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 		if isNew {
 			r[51] &^= 1 << 1 // 12,5 kHz
 		}
+		rdtyDmrPut(book, r, dmr, false)
 	} else {
 		r[24] = 0
 		binary.LittleEndian.PutUint16(r[32:], rdtyToneEnc(rt))
@@ -481,7 +500,7 @@ func ogdBlocks(o *ogdOpt) []ogdBlk {
 	return out
 }
 
-// ogdWritable: il blocco appartiene ai canali o alle zone
+// ogdWritable: il blocco appartiene ai canali, alle zone o (4.104) ai contatti
 func ogdWritable(off int) bool {
 	switch {
 	case off >= ogdBank0 && off < ogdBank0+ogdBankLen:
@@ -489,6 +508,8 @@ func ogdWritable(off int) bool {
 	case off >= rdtyZoneTab && off < ogdZoneEnd:
 		return true
 	case off >= ogdBank1 && off < ogdBank1+7*ogdBankLen:
+		return true
+	case off >= ogdCont && off < ogdCont+ogdNCont*rdtyContSize: // 4.104
 		return true
 	}
 	return false

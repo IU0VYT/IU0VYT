@@ -4,6 +4,19 @@ Copyright (C) 2026 Daniele "IU0VYT" Bonifazi - GNU GPL v3 或更高版本
 
 本文件是 CHANGELOG.txt 最新条目的中文译本。以前各版本（1.0 - 4.12）的完整历史见软件包主文件夹中的意大利文原文 CHANGELOG.txt；每个版本的主要新内容也在 GUIDE.txt 中有概述。
 
+4.104.0（2026/12/31）
+-------------------
+- Retevis RT80：新电台，只读：可读取信道的频率、亚音和名称，用于保存或复制到其他电台；写入保持关闭。协议取自厂商程序。
+- DMR 信道：所有系列都有色码、时隙和联系人：这三列现在也用于 Baofeng RD-5R、DM-1801、DR-1801UV 和 DM-32UV，OpenGD77 和
+  OpenUV380，AnyTone 系列和 BTECH DMR-6X2，Retevis RT83、RT73、RB22、RT68D、RT668D、P4 和 P64，Radioddity
+  DB25-D，Radtel RT-5D，Bajeton DM-5000。电台里没有的联系人会自动添加。
+- 新增「接收组」列：DMR 信道收听的组，以逗号分隔的号码填写，适用于 TYT 及其同款电台（MD-UV380、MD-380 等）、Baofeng RD-5R 和
+  DM-1801、Retevis HD1 和 HD2；缺少的列表和联系人会自动添加。「排序」菜单也可按组排序。
+- Retevis RT73 和 Radioddity DB25-D：DMR 信道的联系人以及读取和写入的校验和，已用真实电台的存储数据验证。
+- Retevis HD1 和 HD2：设置中新增其他 DMR ID；HD1 在电台重启后等待 10 秒再写入。
+- 表格导出和 DR-1801UV：Excel 和 CSV 文件现在也包含 DMR 列；DR-1801UV 上新建的 DMR 信道默认时隙 1。
+- 图库：64 个品牌 902 个型号（851 个支持信道，771 个支持设置）。
+
 4.103.0（2026/12/30）
 -------------------
 - Retevis (Ailunce) HD1 和 HD2：新增电台：3000 个模拟和 DMR 信道，可新建、修改和删除；「区域」「色码」「时隙」「联系人」列；设置项包括 DMR ID

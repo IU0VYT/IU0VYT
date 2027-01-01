@@ -110,10 +110,13 @@ func TestOgd77Clone(t *testing.T) {
 		}
 		mod := append([]byte{}, img...)
 		_ = f.Set(m, mod, 5, &Chan{Rx: 433500000, Tx: 433500000, Name: "NUOVO", Scan: true})
-		_ = f.Set(m, mod, 900, &Chan{Rx: 438000000, Tx: 430400000, Dig: true, Name: "DMR", Scan: true})
+		// 4.104: il canale DMR ha un contatto che manca: nasce nella prima voce e arriva alla radio
+		if err := f.Set(m, mod, 900, &Chan{Rx: 438000000, Tx: 430400000, Dig: true, Name: "DMR", Scan: true, CC: "4", Slot: 2, Contact: "2222"}); err != nil {
+			t.Fatal(err)
+		}
 		_ = f.Set(m, mod, 37, nil)
 		mod[0x100] ^= 0xFF          // impostazioni: non devono arrivare alla radio
-		mod[ogdEep+0x12000] ^= 0xFF // contatti: lo stesso
+		mod[ogdEep+0x12700] ^= 0xFF // gruppi: lo stesso
 		emuRun(e, func() {
 			if _, err := f.Upload(context.Background(), m, "EMU", mod, func(int, int, string) {}); err != nil {
 				t.Fatal(err)
@@ -123,11 +126,14 @@ func TestOgd77Clone(t *testing.T) {
 			t.Fatalf("%s: scritture fuori da canali e zone: %v", id, e.bad)
 		}
 		want := append([]byte{}, mod...)
-		want[0x100], want[ogdEep+0x12000] = img[0x100], img[ogdEep+0x12000]
+		want[0x100], want[ogdEep+0x12700] = img[0x100], img[ogdEep+0x12700]
 		if got := e.image(); !bytes.Equal(got, want) {
 			t.Fatalf("%s: memoria finale diversa: %s", id, diffRanges(got, want))
 		}
-		if e.wrote == 0 || e.wrote > 12 {
+		if g := f.Get(m, e.image(), 900); g == nil || g.Contact != "2222" || g.CC != "4" || g.Slot != 2 {
+			t.Fatalf("%s: dati DMR non arrivati alla radio: %+v", id, g)
+		}
+		if e.wrote == 0 || e.wrote > 14 {
 			t.Errorf("%s: blocchi scritti %d (attesi pochi)", id, e.wrote)
 		}
 		// la radio dell'altra famiglia è rifiutata con il nome della scheda giusta

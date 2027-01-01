@@ -173,6 +173,7 @@ func (t tytCont) get(img, r []byte, c *Chan) {
 		c.Slot = s
 	}
 	c.Contact = t.text(img, binary.LittleEndian.Uint16(r[6:]))
+	c.RxGroups = t.rxText(img, r[12])
 }
 
 // tytDmrPlan: che cosa fare dei dati DMR della riga
@@ -180,6 +181,7 @@ type tytDmrPlan struct {
 	cc   int // -1 = resta com'è
 	slot int // 0 = resta com'è
 	call tytCall
+	rx   tytRxPlan
 }
 
 // check controlla i tre dati PRIMA che la riga venga toccata. used: la riga è
@@ -218,6 +220,15 @@ func (t tytCont) check(img, r []byte, i int, used bool, c *Chan) (tytDmrPlan, er
 		}
 		p.call = call
 	}
+	// 4.104: gruppi di ricezione
+	p.rx = tytRxPlan{keep: true}
+	if !used || c.RxGroups != t.rxText(img, r[12]) {
+		rx, err := t.rxPlan(img, c.RxGroups, p.call)
+		if err != nil {
+			return p, fmt.Errorf("canale %d: %v", i+1, err)
+		}
+		p.rx = rx
+	}
 	return p, nil
 }
 
@@ -232,4 +243,165 @@ func (t tytCont) put(img, r []byte, p tytDmrPlan) {
 	if !p.call.keep {
 		binary.LittleEndian.PutUint16(r[6:], t.apply(img, p.call))
 	}
+	if !p.rx.keep {
+		r[12] = t.rxApply(img, p.rx)
+	}
+}
+
+// ---- 4.104: liste dei gruppi di ricezione (dmrconfig, struttura grouplist_t).
+// 250 liste da 96 byte a 0EC20h, in tutte e due le memorie: nome di 16 caratteri
+// a 16 bit, poi 32 contatti (numero da 1; 0 = fine). Una lista è usata se il
+// primo carattere del nome non è 0 né FFFF. Il canale dice quale usa al byte 12
+// (da 1; 0 = nessuna).
+//
+// Nella scheda (colonna «Gruppi RX») si vedono i numeri dei gruppi della lista.
+// Se si cambiano, si usa la lista della radio che ha proprio quei gruppi; se non
+// c'è, si crea nella prima libera, con i contatti che mancano. Le liste che ci
+// sono già non si cambiano mai: altri canali possono usarle.
+
+const (
+	tytGLOff     = 0x0EC20
+	tytGLSize    = 96
+	tytGLCount   = 250
+	tytGLMembers = 32
+)
+
+func tytGLRec(img []byte, k int) []byte { return img[tytGLOff+k*tytGLSize:][:tytGLSize] }
+
+func tytGLUsed(g []byte) bool {
+	v := binary.LittleEndian.Uint16(g)
+	return v != 0 && v != 0xFFFF
+}
+
+// dmrRxGroups: quanti gruppi di ricezione tiene un canale
+func (tytFam) dmrRxGroups() int { return tytGLMembers }
+
+// glGroups: numeri dei gruppi di una lista (i contatti che non sono gruppi, o che
+// non ci sono più, non contano)
+func (t tytCont) glGroups(img, g []byte) []uint32 {
+	var nums []uint32
+	for k := 0; k < tytGLMembers; k++ {
+		ref := int(binary.LittleEndian.Uint16(g[32+2*k:]))
+		if ref == 0 {
+			break
+		}
+		if ref > t.n {
+			continue
+		}
+		c := t.rec(img, ref-1)
+		if tytContUsed(c) && c[3]&0x1F == 1 {
+			nums = append(nums, uint32(c[0])|uint32(c[1])<<8|uint32(c[2])<<16)
+		}
+	}
+	return nums
+}
+
+// rxText: testo della colonna «Gruppi RX» per il numero di lista scritto nel canale
+func (t tytCont) rxText(img []byte, ref byte) string {
+	if ref < 1 || int(ref) > tytGLCount {
+		return ""
+	}
+	g := tytGLRec(img, int(ref)-1)
+	if !tytGLUsed(g) {
+		return ""
+	}
+	return dmrRxJoin(t.glGroups(img, g))
+}
+
+// tytRxPlan: che cosa fare della lista di ricezione di un canale
+type tytRxPlan struct {
+	keep    bool      // resta com'è
+	ref     byte      // numero da scrivere nel canale (0 = nessuna lista)
+	create  int       // lista libera da creare (-1 = no)
+	name    string    // nome della lista nuova
+	members []uint16  // contatti della lista nuova
+	make    []tytCall // contatti da creare prima
+}
+
+// rxPlan: testo della colonna → lista. Qui non si cambia niente. pend: il
+// contatto che lo stesso canale sta per creare (la sua voce non è più libera, e
+// se è proprio uno dei gruppi chiesti si usa quella)
+func (t tytCont) rxPlan(img []byte, text string, pend tytCall) (tytRxPlan, error) {
+	nums, norm, err := dmrRxParse(text, tytGLMembers)
+	if err != nil {
+		return tytRxPlan{}, err
+	}
+	p := tytRxPlan{create: -1}
+	if norm == "" {
+		return p, nil
+	}
+	free := -1
+	for k := 0; k < tytGLCount; k++ {
+		g := tytGLRec(img, k)
+		if !tytGLUsed(g) {
+			if free < 0 {
+				free = k
+			}
+			continue
+		}
+		if dmrRxJoin(t.glGroups(img, g)) == norm {
+			p.ref = byte(k + 1)
+			return p, nil
+		}
+	}
+	if free < 0 {
+		return tytRxPlan{}, fmt.Errorf("nella radio non c'è una lista di ricezione con i gruppi %s e non c'è posto per aggiungerla (%d liste)", norm, tytGLCount)
+	}
+	// i contatti dei gruppi: quelli che ci sono, poi le voci libere
+	have := map[uint32]uint16{}
+	var spare []int
+	for k := 0; k < t.n; k++ {
+		c := t.rec(img, k)
+		if !tytContUsed(c) {
+			if !(pend.create == k && !pend.keep) && len(spare) < len(nums) {
+				spare = append(spare, k)
+			}
+			continue
+		}
+		if c[3]&0x1F == 1 {
+			n := uint32(c[0]) | uint32(c[1])<<8 | uint32(c[2])<<16
+			if _, ok := have[n]; !ok {
+				have[n] = uint16(k + 1)
+			}
+		}
+	}
+	if !pend.keep && pend.create >= 0 && pend.kind == 1 {
+		have[pend.number] = pend.ref
+	}
+	for _, n := range nums {
+		ref, ok := have[n]
+		if !ok {
+			if len(spare) == 0 {
+				return tytRxPlan{}, fmt.Errorf("il gruppo %d non è fra i contatti della radio e non c'è posto per aggiungerlo (%d contatti)", n, t.n)
+			}
+			k := spare[0]
+			spare = spare[1:]
+			ref = uint16(k + 1)
+			p.make = append(p.make, tytCall{create: k, ref: ref, kind: 1, number: n})
+		}
+		p.members = append(p.members, ref)
+	}
+	p.create, p.ref = free, byte(free+1)
+	p.name = "RX " + norm
+	return p, nil
+}
+
+// rxApply crea contatti e lista, se servono, e restituisce il numero da
+// scrivere nel canale
+func (t tytCont) rxApply(img []byte, p tytRxPlan) byte {
+	if p.create < 0 {
+		return p.ref
+	}
+	for _, c := range p.make {
+		t.apply(img, c)
+	}
+	g := tytGLRec(img, p.create)
+	for k := range g {
+		g[k] = 0
+	}
+	tytPutStr(g, 16, p.name)
+	for k, ref := range p.members {
+		binary.LittleEndian.PutUint16(g[32+2*k:], ref)
+	}
+	return p.ref
 }

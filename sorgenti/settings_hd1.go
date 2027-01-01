@@ -19,8 +19,10 @@ package main
 //
 //   pagina 2200, zona + 81h     nome della zona (16 caratteri, il resto a zero)
 //
-// I canali nuovi usano il primo ID dell'elenco; gli altri 31 e il resto delle
-// impostazioni restano come sono nella radio. Le voci si offrono solo in una
+// I canali nuovi usano il primo ID dell'elenco. Dalla 4.104 si offrono anche
+// gli altri ID che la radio ha già (voci 2-32 non vuote: numero e nome, da
+// cambiare al loro posto); un ID in più non si crea e il canale tiene quello
+// che usa. Il resto delle impostazioni resta com'è nella radio. Le voci si offrono solo in una
 // memoria letta da una radio (è l'unica che si può scrivere). I nomi delle zone
 // si offrono solo per le zone che ci sono in quella memoria: per questo la tabella
 // si completa ogni volta sulla memoria aperta.
@@ -63,6 +65,20 @@ func init() {
 // hd1WithZones: la tabella di base più una voce per il nome di ogni zona presente
 func hd1WithZones(base *setTable, o *hd1Opt, img []byte) *setTable {
 	t := &setTable{Class: base.Class, Size: base.Size, Source: base.Source, Settings: append([]setDef{}, base.Settings...)}
+	// 4.104: gli altri ID DMR presenti (voce libera = tutta a FF)
+	for k := 1; k < 32; k++ {
+		at := o.smallAt(0x4000) + k*20
+		if n := uint32(img[at]) | uint32(img[at+1])<<8 | uint32(img[at+2])<<16 | uint32(img[at+3])<<24; n < 1 || n > dmrMaxID {
+			continue
+		}
+		g := "Radio e identificativo DMR"
+		t.Settings = append(t.Settings,
+			setDef{Key: fmt.Sprintf("radio_id_%d", k+1), Group: g, Label: fmt.Sprintf("ID DMR n. %d", k+1), Type: "int", Min: 1, Max: 16777215,
+				ItLabel: fmt.Sprintf("ID DMR n. %d", k+1),
+				ItDesc:  "Un altro ID DMR memorizzato nella radio. Lo usano i canali a cui è stato assegnato con il programma del costruttore.",
+				Enc:     &setEnc{Kind: "num", Fields: [][2]interface{}{{float64(at), "ffffffff"}}, Endian: "le", Fmt: "bin", Num: 1, Den: 1}},
+			drSetStr(fmt.Sprintf("radio_name_%d", k+1), g, fmt.Sprintf("Nome dell'ID n. %d", k+1), "Nome abbinato a questo ID DMR, fino a 16 caratteri.", at+4, 16))
+	}
 	for z := 0; z < o.zones; z++ {
 		if !hd1Used(o.zone(img, z)) {
 			continue

@@ -304,3 +304,13 @@ L'indirizzo è quello che il programma stampa all'avvio nella versione Linux
 dimensioni di finestra per ogni lingua; home_scenari.py il ridimensionamento, il
 cambio di scheda, il cambio di lingua e una finestra bassissima. L'ultima riga
 dei due deve essere «NON A POSTO: 0».
+
+MEMORIA VERA DELLA RETEVIS RT73 (4.104)
+TestKdrMemoriaVera4104 (KYDERA_MEM = file con la memoria): controlla struttura,
+somma di controllo e contatti dei canali DMR su una memoria scritta in una
+radio vera. La memoria si ricava dalla cattura «retevis rt73 write
+codeplug.pcapng» allegata alla segnalazione 165 di qdmr
+(rt73.codeplug.contacts.wireshark.zip): si mettono in fila i 62 blocchi da
+2048 byte mandati alla radio dopo il comando «Flash Write» (126976 byte,
+somma 000B8CD5). Il file non è distribuito con il programma: senza la
+variabile la prova viene saltata.

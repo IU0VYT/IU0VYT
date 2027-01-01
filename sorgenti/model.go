@@ -51,6 +51,10 @@ type Chan struct {
 	CC      string `json:"cc,omitempty"`
 	Slot    int    `json:"slot,omitempty"`
 	Contact string `json:"contact,omitempty"`
+	// 4.104: gruppi di ricezione del canale DMR (colonna «Gruppi RX»): i numeri
+	// dei gruppi in ordine crescente, separati da virgole («222,2221»). Vuoto =
+	// nessuno o il dato resta com'è; vale solo sui canali digitali
+	RxGroups string `json:"rxGroups,omitempty"`
 }
 
 type Report struct {

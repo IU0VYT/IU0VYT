@@ -223,6 +223,9 @@ func TestHd1Impostazioni4103(t *testing.T) {
 		copy(e.small[0x4004:], "IU0AAA\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00")
 		e.small[0x2970] = 4
 		e.small[0x2971] = 0xDF // bit 5 spento, gli altri accesi
+		// 4.104: un terzo ID nella radio (il secondo resta libero, a FF)
+		binary.LittleEndian.PutUint32(e.small[0x4000+40:], 2225555)
+		copy(e.small[0x4004+40:], "CLUB\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00")
 		img := e.image()
 		if !settingsAvailable(id) {
 			t.Fatalf("%s: impostazioni non offerte", id)
@@ -233,7 +236,8 @@ func TestHd1Impostazioni4103(t *testing.T) {
 		if id == "rt-hd2" {
 			nz = 3
 		}
-		if tab == nil || len(tab.Settings) != 4+nz {
+		// (4.104) e numero e nome di ogni altro ID presente: qui il terzo
+		if tab == nil || len(tab.Settings) != 4+nz+2 {
 			t.Fatalf("%s: tabella %+v", id, tab)
 		}
 		// niente impostazioni in una memoria non letta da una radio
@@ -243,6 +247,35 @@ func TestHd1Impostazioni4103(t *testing.T) {
 		byKey := map[string]*setDef{}
 		for k := range tab.Settings {
 			byKey[tab.Settings[k].Key] = &tab.Settings[k]
+		}
+		// 4.104: il terzo ID si legge e si cambia al suo posto; il secondo, libero, non è offerto
+		if byKey["radio_id_2"] != nil || byKey["radio_name_2"] != nil || byKey["radio_id_4"] != nil {
+			t.Fatalf("%s: offerto un ID che la radio non ha", id)
+		}
+		id3 := o.smallAt(0x4000) + 40
+		if got, err := readSetting(byKey["radio_id_3"], img); err != nil || got != "2225555" {
+			t.Fatalf("%s: terzo ID «%s» (%v)", id, got, err)
+		}
+		if got, err := readSetting(byKey["radio_name_3"], img); err != nil || got != "CLUB" {
+			t.Fatalf("%s: nome del terzo ID «%s» (%v)", id, got, err)
+		}
+		pre3 := append([]byte{}, img...)
+		if err := writeSetting(byKey["radio_id_3"], img, "2226666"); err != nil {
+			t.Fatal(err)
+		}
+		if err := writeSetting(byKey["radio_name_3"], img, "SEZIONE"); err != nil {
+			t.Fatal(err)
+		}
+		if binary.LittleEndian.Uint32(img[id3:]) != 2226666 || !bytes.Equal(img[id3+4:id3+20], append([]byte("SEZIONE"), make([]byte, 9)...)) {
+			t.Fatalf("%s: terzo ID scritto % X", id, img[id3:id3+20])
+		}
+		for p := range img {
+			if img[p] != pre3[p] && !(p >= id3 && p < id3+20) {
+				t.Fatalf("%s: il terzo ID ha cambiato il byte %d", id, p)
+			}
+		}
+		if err := writeSetting(byKey["radio_id_3"], img, "16777216"); err == nil {
+			t.Fatalf("%s: terzo ID fuori dai limiti accettato", id)
 		}
 		for key, want := range map[string]string{"radio_id": "2221234", "radio_name": "IU0AAA", "squelch": "4", "voice": "false"} {
 			if got, err := readSetting(byKey[key], img); err != nil || got != want {

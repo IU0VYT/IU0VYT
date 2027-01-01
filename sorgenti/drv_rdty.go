@@ -75,6 +75,11 @@ type rdtyOpt struct {
 	nscan     int
 	scanValid int  // byte di validità delle liste di scansione
 	sqBit     bool // DM-1801: squelch «normale» nel bit 0 del byte 51
+	contOff   int  // 4.104: contatti DMR (voci da 24 byte)
+	ncont     int
+	nGL       int // 4.104: liste dei gruppi di ricezione, posti per lista e quanti se ne usano
+	glSlots   int
+	glMax     int
 }
 
 type rdtyFam struct{}
@@ -89,13 +94,14 @@ func init() {
 	}
 	common := "Radio DMR collegata via USB (dispositivo HID, nessuna porta COM): memoria e protocollo come nei programmi liberi " +
 		"dmrconfig e qdmr, confrontati con il codice di dmrconfig. Si modificano frequenze, nomi (16 caratteri), modo (analogico / DMR), " +
-		"potenza, banda e toni; per i canali DMR color code, slot, contatto e lista dei gruppi restano quelli impostati (i canali DMR " +
-		"nuovi: color code 1, slot 1, senza contatto). Contatti, gruppi, messaggi e impostazioni della radio non si toccano."
+		"potenza, banda e toni; per i canali DMR anche codice colore, slot, contatto e gruppi di ricezione, nelle colonne della scheda (un contatto o una lista dei gruppi che manca " +
+		"nella radio viene aggiunto; un canale DMR nuovo nasce con codice colore 1 e " +
+		"slot 1). Gli altri contatti, le altre liste dei gruppi, i messaggi e le impostazioni della radio non si toccano."
 	genRegister(
 		mk("bf-rd5r", "RD-5R", "Baofeng RD-5R / DM-5R Tier II", rdtyOpt{ident: "BF-5R", hdr: "BF-5R", nblk: 966, zoneMem: 16, nzones: 250,
-			scanOff: 0x17620, nscan: 250, scanValid: 256}, common),
+			scanOff: 0x17620, nscan: 250, scanValid: 256, contOff: 0x1788, ncont: 256, nGL: 64, glSlots: 16, glMax: 15}, common),
 		mk("bf-dm1801", "DM-1801", "Baofeng DM-1801", rdtyOpt{ident: "1801", hdr: "1801", nblk: 989, zoneMem: 32, nzones: 150,
-			scanOff: 0x1790, nscan: 64, scanValid: 64, sqBit: true}, common),
+			scanOff: 0x1790, nscan: 64, scanValid: 64, sqBit: true, contOff: 0x17620, ncont: 1024, nGL: 76, glSlots: 32, glMax: 32}, common),
 	)
 }
 
@@ -213,8 +219,144 @@ func (f rdtyFam) Get(m *genModel, img []byte, i int) *Chan {
 	if !c.Dig {
 		c.RxTone = rdtyTone(binary.LittleEndian.Uint16(r[32:]))
 		c.TxTone = rdtyTone(binary.LittleEndian.Uint16(r[34:]))
+	} else {
+		book := rdtyBook(img, rdtyo(m).contOff, rdtyo(m).ncont)
+		rdtyDmrGet(book, r, c, 42)
+		c.RxGroups = rdtyLists(img, rdtyo(m)).text(book, int(r[43])) // 4.104
 	}
 	return c
+}
+
+// dmrFields (4.104): la scheda ha le colonne «Codice colore», «Slot» e «Contatto»
+func (rdtyFam) dmrFields() {}
+
+// 4.104: dati DMR del canale nella famiglia GD-77 (dmrconfig rd5r.c, dm1801.c,
+// gd77.c; qdmr opengd77base_codeplug.hh): codice colore di trasmissione al byte
+// 42 e di ricezione al 44 (il firmware OpenGD77 usa solo il 44), contatto nei
+// byte 46-47 (numero della voce, da 1; 0 = nessuno), slot 2 nel bit 6 del byte 49.
+// Contatto (24 byte): 0-15 nome (finito da FF), 16-19 numero DMR in BCD di otto
+// cifre, 20 tipo (0 gruppo, 1 privata, 2 a tutti), 21 tono di ricezione,
+// 22 suoneria, 23 un byte che ogni firmware usa a modo suo. Una voce è libera se
+// il nome comincia con 00 o FF.
+const rdtyContSize = 24
+
+// rdtyBook: l'elenco dei contatti. Le voci nuove nascono come setup_contact di
+// dmrconfig; tsNone: il firmware OpenGD77 vuole 1 nel byte 23 («lo slot resta
+// quello del canale»)
+func rdtyBook(img []byte, off, n int) *dmrBook { return rdtyBookOpt(img, off, n, false) }
+
+func rdtyBookOpt(img []byte, off, n int, ogd bool) *dmrBook {
+	rec := func(k int) []byte { return img[off+k*rdtyContSize:][:rdtyContSize] }
+	return &dmrBook{n: n,
+		entry: func(k int) (byte, uint32, bool) {
+			r := rec(k)
+			if r[0] == 0 || r[0] == 0xFF {
+				return 0, 0, false
+			}
+			num, ok := dmrBCD8(r[16:20])
+			if !ok || r[20] > 2 {
+				return 0, 0, true
+			}
+			return r[20] + 1, num, true
+		},
+		create: func(k int, kind byte, number uint32, name []byte) {
+			r := rec(k)
+			for q := range r {
+				r[q] = 0
+			}
+			for q := 0; q < 16; q++ {
+				r[q] = 0xFF
+			}
+			copy(r[:16], name)
+			dmrPutBCD8(r[16:20], number)
+			r[20] = kind - 1
+			switch {
+			case ogd:
+				r[23] = 1
+			case kind == dmrAll:
+				r[23] = 0xFF
+			}
+		}}
+}
+
+// rdtyDmrGet: i tre dati DMR di un canale digitale (ccAt: il byte del codice
+// colore che si mostra)
+func rdtyDmrGet(b *dmrBook, r []byte, c *Chan, ccAt int) {
+	if r[ccAt] <= 15 {
+		c.CC = fmt.Sprint(int(r[ccAt]))
+	}
+	c.Slot = 1 + int(r[49]>>6&1)
+	c.Contact = b.text(int(binary.LittleEndian.Uint16(r[46:])))
+}
+
+// rdtyDmrPut scrive i dati DMR nella riga di un canale digitale (dopo check).
+// both: il codice colore va scritto in tutti e due i byte (42 e 44)
+func rdtyDmrPut(b *dmrBook, r []byte, p dmrPlan, both bool) {
+	if p.cc >= 0 {
+		r[44] = byte(p.cc)
+		if both {
+			r[42] = byte(p.cc)
+		}
+	}
+	switch p.slot {
+	case 1:
+		r[49] &^= 1 << 6
+	case 2:
+		r[49] |= 1 << 6
+	}
+	if !p.call.keep {
+		binary.LittleEndian.PutUint16(r[46:], uint16(b.apply(p.call)))
+	}
+}
+
+// ---- 4.104: liste dei gruppi di ricezione (dmrconfig, strutture grouplist_t e
+// grouptab_t di rd5r.c, gd77.c e dm1801.c). A 1D620h ci sono 128 byte, uno per
+// lista: numero dei contatti più uno, 0 = lista libera. Subito dopo le liste:
+// nome di 16 caratteri (riempito con FF), poi i contatti (numero da 1 su 16 bit,
+// 0 = fine). RD-5R: 64 liste da 16 posti; DM-1801: 76 liste da 32 posti. Il
+// canale dice quale lista usa al byte 43 (da 1; 0 = nessuna).
+// Nella RD-5R si riempiono al massimo 15 posti: dmrconfig avverte che fino al
+// firmware 2.1.6 una lista con tutti e 16 i posti occupati non fa più sentire
+// niente.
+
+const rdtyGLOff = 0x1D620
+
+// dmrRxGroupsOf: quanti gruppi di ricezione tiene un canale di questa scheda
+func (rdtyFam) dmrRxGroupsOf(m *genModel) int { return rdtyo(m).glMax }
+
+func rdtyLists(img []byte, o *rdtyOpt) *dmrRxLists {
+	size := 16 + 2*o.glSlots
+	rec := func(k int) []byte { return img[rdtyGLOff+128+k*size:][:size] }
+	return &dmrRxLists{n: o.nGL, max: o.glMax,
+		members: func(k int) ([]int, bool) {
+			if img[rdtyGLOff+k] == 0 {
+				return nil, false
+			}
+			var refs []int
+			g := rec(k)
+			for q := 0; q < o.glSlots; q++ {
+				ref := int(binary.LittleEndian.Uint16(g[16+2*q:]))
+				if ref == 0 {
+					break
+				}
+				refs = append(refs, ref)
+			}
+			return refs, true
+		},
+		create: func(k int, name []byte, refs []int) {
+			g := rec(k)
+			for q := range g {
+				g[q] = 0
+			}
+			for q := 0; q < 16; q++ {
+				g[q] = 0xFF
+			}
+			copy(g[:16], name)
+			for q, ref := range refs {
+				binary.LittleEndian.PutUint16(g[16+2*q:], uint16(ref))
+			}
+			img[rdtyGLOff+k] = byte(len(refs) + 1)
+		}}
 }
 
 // rdtyErase: canale cancellato come erase_channel di dmrconfig
@@ -257,6 +399,25 @@ func (f rdtyFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 		}
 	}
 	isNew := !rdtyValid(img, i)
+	// 4.104: i dati DMR si controllano prima di toccare la riga
+	book := rdtyBook(img, o.contOff, o.ncont)
+	wasDig := !isNew && r[24] == 1
+	if wasDig && c.Dig && c.CC == fmt.Sprint(int(r[42])) {
+		// il codice colore mostrato è quello di trasmissione: se non cambia, anche
+		// quello di ricezione resta com'è
+		cc := *c
+		cc.CC = ""
+		c = &cc
+	}
+	dmr, err := book.check(i, wasDig, int(binary.LittleEndian.Uint16(r[46:])), c)
+	if err != nil {
+		return err
+	}
+	lists := rdtyLists(img, o)
+	rx, err := lists.check(book, i, wasDig, int(r[43]), c, dmr.call)
+	if err != nil {
+		return err
+	}
 	if isNew {
 		rdtyErase(o, r)
 		// valori di setup_channel di dmrconfig per un canale nuovo
@@ -281,6 +442,10 @@ func (f rdtyFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 		binary.LittleEndian.PutUint16(r[34:], 0xFFFF)
 		if isNew {
 			r[51] &^= 1 << 1 // banda stretta (12,5 kHz) per i canali DMR
+		}
+		rdtyDmrPut(book, r, dmr, true)
+		if !rx.keep {
+			r[43] = byte(lists.apply(book, rx))
 		}
 	} else {
 		r[24] = 0

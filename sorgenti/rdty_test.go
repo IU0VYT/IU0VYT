@@ -222,7 +222,7 @@ func TestRdtyDmrconfig(t *testing.T) {
 			_ = os.WriteFile(filepath.Join(dir, "base.img"), base, 0o644)
 			// 2) lettura
 			rows := rdtyDmrconfigChans(run(nil, "base.img"))
-			n := 0
+			n, ndmr := 0, 0
 			for i := 0; i < m.Slots; i++ {
 				c := m.Fam.Get(m, base, i)
 				f, ok := rows[i+1]
@@ -241,6 +241,21 @@ func TestRdtyDmrconfig(t *testing.T) {
 				pw := map[string]int{"High": 0, "Low": 2}[f[4]]
 				if int64(rx*1e6+0.5) != c.Rx || name != c.Name || pw != c.Power || (f[0] == "Digital") != c.Dig || (f[7] == "+") != c.TxOff {
 					t.Errorf("canale %d: dmrconfig %v, qui %+v", i+1, f, c)
+				}
+				if f[0] == "Digital" {
+					// 4.104: codice colore, slot e contatto come li stampa dmrconfig
+					want := ""
+					if f[12] != "-" {
+						k, _ := strconv.Atoi(f[12])
+						want = rdtyBook(base, o.contOff, o.ncont).text(k)
+						if want == "" {
+							t.Fatalf("canale %d: contatto %s di dmrconfig non mostrabile", i+1, f[12])
+						}
+					}
+					if c.CC != f[9] || strconv.Itoa(c.Slot) != f[10] || c.Contact != want {
+						t.Errorf("canale %d (DMR): dmrconfig %v, qui %+v", i+1, f, c)
+					}
+					ndmr++
 				}
 				if f[0] == "Analog" {
 					tone := func(s string) string {
@@ -302,6 +317,36 @@ func TestRdtyDmrconfig(t *testing.T) {
 				edit{free[1], &Chan{Rx: 438300000, Tx: 430700000, Dig: true, Power: 0, Name: "DMR IR0UGN"}},
 				edit{free[2], &Chan{Rx: 145500000, Tx: 145500000, TxOff: true, Power: 2, Narrow: true, Name: "ASCOLTO"}},
 			)
+			// 4.104: codice colore, slot e contatto di un canale DMR che resta DMR (un
+			// contatto che la memoria di prova ha già, diverso dal suo)
+			dig2 := -1
+			for i := 0; i < m.Slots && dig2 < 0; i++ {
+				if c := m.Fam.Get(m, base, i); c != nil && c.Dig && i != mod {
+					found := false
+					for _, d := range del {
+						found = found || d == i
+					}
+					if !found {
+						dig2 = i
+					}
+				}
+			}
+			if dig2 < 0 || ndmr == 0 {
+				t.Fatalf("memoria di prova senza canali DMR adatti (%d)", ndmr)
+			}
+			c2 := m.Fam.Get(m, base, dig2)
+			bk := rdtyBook(base, o.contOff, o.ncont)
+			ctext := ""
+			for k := 1; k <= bk.n && ctext == ""; k++ {
+				if tx := bk.text(k); tx != "" && tx != c2.Contact {
+					ctext = tx
+				}
+			}
+			if ctext == "" {
+				t.Fatal("memoria di prova senza un secondo contatto")
+			}
+			c2.CC, c2.Slot, c2.Contact = "9", 3-c2.Slot, ctext
+			edits = append(edits, edit{dig2, c2})
 			for _, e := range edits {
 				if err := m.Fam.Set(m, mine, e.n, e.c); err != nil {
 					t.Fatal(err)
@@ -309,7 +354,8 @@ func TestRdtyDmrconfig(t *testing.T) {
 			}
 			for _, e := range edits {
 				g := m.Fam.Get(m, mine, e.n)
-				if (g == nil) != (e.c == nil) || g != nil && (g.Rx != e.c.Rx || g.Name != e.c.Name || g.Dig != e.c.Dig || g.TxTone != e.c.TxTone || g.RxTone != e.c.RxTone || g.TxOff != e.c.TxOff) {
+				if (g == nil) != (e.c == nil) || g != nil && (g.Rx != e.c.Rx || g.Name != e.c.Name || g.Dig != e.c.Dig || g.TxTone != e.c.TxTone || g.RxTone != e.c.RxTone || g.TxOff != e.c.TxOff ||
+					e.c.CC != "" && (g.CC != e.c.CC || g.Slot != e.c.Slot || g.Contact != e.c.Contact)) {
 					t.Errorf("canale %d riletto: %+v (scritto %+v)", e.n+1, g, e.c)
 				}
 			}

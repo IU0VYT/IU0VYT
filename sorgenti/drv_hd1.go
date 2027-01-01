@@ -71,6 +71,7 @@ import (
 	"fmt"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 )
 
@@ -105,6 +106,41 @@ var hd1Magic = []byte("AILHD1\x01")
 
 // hd1ToWriteV: attesa della conferma di una scrittura (variabile solo per le prove)
 var hd1ToWriteV = hd1ToWrite
+
+// 4.104: dopo «END» la radio si riavvia. La fonte (qdmr, provato su una HD1 con il
+// firmware 2.3.4-GPS) dice che, con gli annunci vocali accesi, una scrittura
+// cominciata troppo presto dopo il riavvio fa ripartire la radio a metà
+// scrittura, anche se la radio risponde già: una scrittura della HD1 comincia
+// quindi almeno 10 secondi dopo l'ultimo «END» mandato dal programma (succede
+// quando la scrittura segue subito una lettura, per esempio la copia di
+// sicurezza). hd1SettleV è variabile solo per le prove.
+const hd1Settle = 10 * time.Second
+
+var (
+	hd1SettleV  = hd1Settle
+	hd1EndMu    sync.Mutex
+	hd1LastEnd  time.Time
+	hd1SleepCtx = func(ctx context.Context, d time.Duration) bool {
+		t := time.NewTimer(d)
+		defer t.Stop()
+		select {
+		case <-ctx.Done():
+			return false
+		case <-t.C:
+			return true
+		}
+	}
+)
+
+// hd1SettleLeft: quanto manca perché sia passato il tempo dopo l'ultimo riavvio
+func hd1SettleLeft() time.Duration {
+	hd1EndMu.Lock()
+	defer hd1EndMu.Unlock()
+	if hd1LastEnd.IsZero() {
+		return 0
+	}
+	return hd1SettleV - time.Since(hd1LastEnd)
+}
 
 // sigla che la radio dichiara a E800 («IHD8580») e parola di chiusura («END»),
 // scritte come byte perché non sono testi da tradurre
@@ -241,7 +277,7 @@ func hd2Tag(cmd byte, addr, n int) byte {
 }
 
 const hd1Note = "Radio DMR bibanda; protocollo e mappa della memoria da una fonte libera (qdmr). Canali analogici e DMR: nome, frequenze, potenza, larghezza di banda, toni, scansione e zone. " +
-	"Dei canali DMR si regolano anche codice colore, slot e contatto: nella colonna «Contatto» si scrive il numero del gruppo (es. 222), «P» e il numero per una chiamata privata oppure «*» per la chiamata a tutti; un contatto che manca nell'elenco della radio viene aggiunto. Un canale DMR nuovo senza questi dati nasce con codice colore 1, slot 1 e senza contatto. Liste di ricezione e gli altri dati DMR restano com'erano. " +
+	"Dei canali DMR si regolano anche codice colore, slot e contatto: nella colonna «Contatto» si scrive il numero del gruppo (es. 222), «P» e il numero per una chiamata privata oppure «*» per la chiamata a tutti; un contatto che manca nell'elenco della radio viene aggiunto. Un canale DMR nuovo senza questi dati nasce con codice colore 1, slot 1 e senza contatto. Nella colonna «Gruppi RX» si scrivono i numeri dei gruppi che il canale ascolta, separati da virgole (al massimo 32): la radio li tiene dentro il canale, e un gruppo che manca fra i contatti viene aggiunto. Gli altri dati DMR restano com'erano. " +
 	"Nella colonna «Zone» si scrivono i numeri delle zone di cui fa parte il canale (fino a 64 canali per zona): un canale nuovo senza zone non entra in nessuna zona, e una zona che non c'era viene creata con il nome «Zone» e il suo numero. Un canale cancellato viene tolto dalle zone. " +
 	"Fra le impostazioni: ID DMR e nome della radio, squelch, annunci vocali e nomi delle zone. Si scrive solo una memoria letta da una radio. " +
 	"Dopo ogni lettura e ogni scrittura la radio si riavvia. Non provata su una radio vera: prima la sola lettura."
@@ -398,6 +434,7 @@ func (hd1Fam) Get(m *genModel, img []byte, i int) *Chan {
 		c.CC = strconv.Itoa(int(r[0xAA] >> 4))
 		c.Slot = 1 + int(r[0xAA]&1)
 		c.Contact = o.contactText(img, binary.LittleEndian.Uint32(r[0x9C:]))
+		c.RxGroups = dmrRxJoin(o.rxGroups(img, r)) // 4.104
 	}
 	c.Banks = hd1ZoneText(o.zonesOf(img, i))
 	return c
@@ -559,6 +596,84 @@ func (o *hd1Opt) contactApply(img []byte, call hd1Call) uint32 {
 	p := o.bulkAt(hd1ContBits/hd1Page) + hd1ContBits%hd1Page
 	img[p+call.create/8] &^= 1 << (call.create % 8)
 	return call.ref
+}
+
+// ---- 4.104: gruppi di ricezione (colonna «Gruppi RX»). Il canale non rimanda a
+// una lista: tiene nei suoi primi 128 byte l'elenco dei contatti che ascolta, 32
+// riferimenti di 32 bit (100000 + posizione del contatto: uno in meno del
+// riferimento del contatto di trasmissione; FFFFFFFF = vuoto). Come il programma
+// del costruttore, nell'elenco vanno solo i gruppi. Le liste di ricezione che la
+// radio ha in memoria (pagina 21D8) sono solo modelli da cui il programma del
+// costruttore copia: qui non si toccano.
+
+const (
+	hd1RxMembers = 32
+	hd1RxRef     = 100000
+)
+
+// dmrRxGroups: quanti gruppi di ricezione tiene un canale
+func (hd1Fam) dmrRxGroups() int { return hd1RxMembers }
+
+// rxGroups: numeri dei gruppi nell'elenco del canale r
+func (o *hd1Opt) rxGroups(img, r []byte) []uint32 {
+	var nums []uint32
+	for k := 0; k < hd1RxMembers; k++ {
+		ref := binary.LittleEndian.Uint32(r[4*k:])
+		if ref < hd1RxRef || ref >= hd1RxRef+hd1NCont {
+			continue
+		}
+		c := o.contact(img, int(ref-hd1RxRef))
+		if hd1Used(c) && c[4] == 4 {
+			nums = append(nums, binary.LittleEndian.Uint32(c))
+		}
+	}
+	return nums
+}
+
+// rxPlan: testo della colonna → riferimenti da scrivere nel canale e contatti da
+// creare prima. Qui non si cambia niente. pend: il contatto di trasmissione che
+// lo stesso canale sta per creare (la sua voce non è più libera, e se è proprio
+// uno dei gruppi chiesti si usa quella)
+func (o *hd1Opt) rxPlan(img []byte, text string, pend hd1Call) ([]uint32, []hd1Call, error) {
+	nums, _, err := dmrRxParse(text, hd1RxMembers)
+	if err != nil || len(nums) == 0 {
+		return nil, nil, err
+	}
+	have := map[uint32]int{}
+	var spare []int
+	for k := 0; k < hd1NCont; k++ {
+		c := o.contact(img, k)
+		if !hd1Used(c) {
+			if !(pend.create == k && !pend.keep) && len(spare) < len(nums) {
+				spare = append(spare, k)
+			}
+			continue
+		}
+		if c[4] == 4 {
+			n := binary.LittleEndian.Uint32(c)
+			if _, ok := have[n]; !ok {
+				have[n] = k
+			}
+		}
+	}
+	if !pend.keep && pend.create >= 0 && pend.kind == 4 {
+		have[pend.number] = pend.create
+	}
+	var refs []uint32
+	var mk []hd1Call
+	for _, n := range nums {
+		k, ok := have[n]
+		if !ok {
+			if len(spare) == 0 {
+				return nil, nil, fmt.Errorf("il gruppo %d non è fra i contatti della radio e non c'è posto per aggiungerlo (%d contatti)", n, hd1NCont)
+			}
+			k = spare[0]
+			spare = spare[1:]
+			mk = append(mk, hd1Call{create: k, ref: hd1ContRef + uint32(k), kind: 4, number: n})
+		}
+		refs = append(refs, hd1RxRef+uint32(k))
+	}
+	return refs, mk, nil
 }
 
 // ---- zone (4.103): una zona è un elenco di al massimo 64 canali, e un canale può
@@ -756,6 +871,9 @@ func (f hd1Fam) Set(m *genModel, img []byte, i int, c *Chan) error {
 		return err
 	}
 	cc, callTo := -1, hd1Call{keep: true}
+	var rxSet bool // 4.104: i gruppi di ricezione cambiano
+	var rxRefs []uint32
+	var rxMake []hd1Call
 	if c.Dig {
 		if c.CC != "" {
 			if cc, err = strconv.Atoi(c.CC); err != nil || cc < 0 || cc > 15 {
@@ -773,6 +891,16 @@ func (f hd1Fam) Set(m *genModel, img []byte, i int, c *Chan) error {
 			if callTo, err = o.contactPlan(img, c.Contact); err != nil {
 				return fmt.Errorf("canale %d: %v", i+1, err)
 			}
+		}
+		curRx := ""
+		if hd1Used(r) && r[0xA1]&0x40 != 0 {
+			curRx = dmrRxJoin(o.rxGroups(img, r))
+		}
+		if c.RxGroups != curRx {
+			if rxRefs, rxMake, err = o.rxPlan(img, c.RxGroups, callTo); err != nil {
+				return fmt.Errorf("canale %d: %v", i+1, err)
+			}
+			rxSet = true
 		}
 	}
 	// da qui in poi niente può più fallire: la riga si cambia
@@ -826,6 +954,18 @@ func (f hd1Fam) Set(m *genModel, img []byte, i int, c *Chan) error {
 		}
 		if !callTo.keep {
 			binary.LittleEndian.PutUint32(r[0x9C:], o.contactApply(img, callTo))
+		}
+		if rxSet {
+			for _, mk := range rxMake {
+				o.contactApply(img, mk)
+			}
+			for k := 0; k < hd1RxMembers; k++ {
+				ref := uint32(0xFFFFFFFF)
+				if k < len(rxRefs) {
+					ref = rxRefs[k]
+				}
+				binary.LittleEndian.PutUint32(r[4*k:], ref)
+			}
 		}
 	}
 	o.bits(img, i)
@@ -1047,6 +1187,11 @@ func (l *hd1Link) end() {
 		return
 	}
 	l.s.send(hd1End)
+	defer func() { // 4.104: il tempo si conta da quando la radio ha finito di parlare
+		hd1EndMu.Lock()
+		hd1LastEnd = time.Now()
+		hd1EndMu.Unlock()
+	}()
 	for k := 0; k < 10 && len(readUpTo(l.s.ctx, l.s.p, 4096, time.Second)) > 0 && l.s.ctx.Err() == nil; k++ {
 	}
 }
@@ -1218,6 +1363,13 @@ func (f hd1Fam) Upload(ctx context.Context, m *genModel, port string, img []byte
 			return "", err
 		}
 		return "", genFail(step, err)
+	}
+	// 4.104: la HD1 appena riavviata va lasciata stare (vedi hd1Settle)
+	if left := hd1SettleLeft(); !o.hd2 && left > 0 {
+		prog(0, 100, "Attesa del riavvio della radio…")
+		if !hd1SleepCtx(ctx, left) {
+			return "", errCancelled
+		}
 	}
 	if _, err := l.ready(); err != nil {
 		return fail("Identificazione", err)

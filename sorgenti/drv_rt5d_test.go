@@ -53,7 +53,11 @@ func TestRT5DCodec(t *testing.T) {
 		if got := hex.EncodeToString(f.rec(img, k.i)); got != k.want || len(k.want) != 128 {
 			t.Errorf("canale %d:\n got %s\nwant %s", k.i+1, got, k.want)
 		}
-		if g := f.Get(m, img, k.i); g == nil || *g != *k.c {
+		want := *k.c
+		if want.Dig { // 4.104: un canale DMR nuovo si rilegge con codice colore 1 e slot 1
+			want.CC, want.Slot = "1", 1
+		}
+		if g := f.Get(m, img, k.i); g == nil || *g != want {
 			t.Errorf("canale %d riletto diverso: %+v", k.i+1, g)
 		}
 	}

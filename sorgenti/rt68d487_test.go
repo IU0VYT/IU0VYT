@@ -116,7 +116,9 @@ func TestRT68D487(t *testing.T) {
 	if got := rt68dCh(base, 0)[32:]; !bytes.Equal(got, dw) {
 		t.Errorf("canale digitale:\n% X\n% X", got, dw)
 	}
-	if back := f.Get(m, base, 0); back == nil || *back != *dch {
+	dback := *dch
+	dback.CC, dback.Slot = "1", 1 // 4.104: byte 52 = 01
+	if back := f.Get(m, base, 0); back == nil || *back != dback {
 		t.Errorf("riletto %+v", back)
 	}
 	if l, _ := rt68dZoneGet(base, 0); !reflect.DeepEqual(l, []int{9, 1}) {
@@ -220,7 +222,9 @@ func TestRT68DP4487(t *testing.T) {
 		if got := rt68dCh(img, 0)[32:]; !bytes.Equal(got, dw) {
 			t.Errorf("%s digitale:\n% X\n% X", id, got, dw)
 		}
-		for i, c := range map[int]*Chan{8: ach, 0: dch} {
+		dback := *dch
+		dback.CC, dback.Slot = "1", 1 // 4.104: byte 52 = 01
+		for i, c := range map[int]*Chan{8: ach, 0: &dback} {
 			if back := f.Get(m, img, i); back == nil || *back != *c {
 				t.Errorf("%s canale %d: %+v", id, i+1, back)
 			}
@@ -686,6 +690,10 @@ func TestRT68DFabbrica487(t *testing.T) {
 		m := genByID[id]
 		f := m.Fam.(rt68dFam)
 		data, err := os.ReadFile(filepath.Join(dir, m.Model+".dat"))
+		if os.IsNotExist(err) {
+			t.Logf("%s: file di fabbrica non presente, saltato", id)
+			continue
+		}
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -725,6 +733,10 @@ func TestRT68DFabbrica487(t *testing.T) {
 			n++
 			if c.Dig {
 				nd++
+				// 4.104: nei file di fabbrica i canali digitali chiamano il secondo contatto, la chiamata a tutti
+				if c.Contact != "*" {
+					t.Errorf("%s canale %d: contatto %q", id, i+1, c.Contact)
+				}
 			}
 			if c.Rx < m.Bands[0].Lo || c.Rx > m.Bands[0].Hi || c.Name == "" {
 				t.Errorf("%s canale %d: %+v", id, i+1, c)
@@ -737,13 +749,18 @@ func TestRT68DFabbrica487(t *testing.T) {
 		if !bytes.Equal(img, ref) {
 			t.Errorf("%s: riscrivere i canali letti cambia la memoria", id)
 		}
+		// 4.104: i due contatti di fabbrica (gruppo 1, chiamata a tutti); l'elenco è «in fila» e ne accetta un terzo
+		if bk := rt68dBook(img); bk.text(1) != "1" || bk.text(2) != "*" || bk.text(3) != "" || bk.create == nil {
+			t.Errorf("%s: contatti di fabbrica %q %q %q", id, bk.text(1), bk.text(2), bk.text(3))
+		}
 		// ogni voce delle impostazioni ha nel file di fabbrica un valore fra le sue scelte
 		tb := settingsFor(id, img)
 		if tb == nil {
 			t.Fatalf("%s: memoria di fabbrica presa per una scheda nuova", id)
 		}
 		for k := range tb.Settings {
-			if v, err := readSetting(&tb.Settings[k], img); err != nil || v == "" {
+			// la password di programmazione nei file di fabbrica è vuota: è un valore ammesso
+			if v, err := readSetting(&tb.Settings[k], img); err != nil || (v == "" && tb.Settings[k].Key != "progpw") {
 				t.Errorf("%s, %s: %q %v", id, tb.Settings[k].Key, v, err)
 			}
 		}

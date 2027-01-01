@@ -7,6 +7,31 @@ complet des versions précédentes (1.0 - 4.12) se trouve dans l'original italie
 CHANGELOG.txt, dans le dossier principal du paquet ; les principales nouveautés de
 chaque version sont aussi résumées dans LISEZMOI.txt.
 
+4.104.0 (31/12/2026)
+--------------------
+- Retevis RT80 : nouvelle radio, en lecture seule : on lit fréquences,
+  tonalités et noms des canaux, à enregistrer ou à copier vers une autre
+  radio ; l'écriture reste désactivée. Protocole tiré du programme du
+  constructeur.
+- Canaux DMR : code couleur, slot et contact pour toutes les familles : les
+  trois colonnes arrivent aussi sur Baofeng RD-5R, DM-1801, DR-1801UV et
+  DM-32UV, OpenGD77 et OpenUV380, la famille AnyTone et BTECH DMR-6X2,
+  Retevis RT83, RT73, RB22, RT68D, RT668D, P4 et P64, Radioddity DB25-D,
+  Radtel RT-5D, Bajeton DM-5000. Un contact absent de la radio est ajouté.
+- Nouvelle colonne « Groupes RX » : les groupes qu'un canal DMR écoute,
+  écrits comme des numéros séparés par des virgules, pour les radios TYT et
+  leurs jumelles (MD-UV380, MD-380 et les autres), Baofeng RD-5R et DM-1801,
+  Retevis HD1 et HD2 ; les listes et les contacts manquants sont ajoutés. Le
+  menu « Trier » trie aussi par groupes.
+- Retevis RT73 et Radioddity DB25-D : contact des canaux DMR et sommes de
+  contrôle en lecture et en écriture, vérifiés sur des mémoires de vraies
+  radios.
+- Retevis HD1 et HD2 : parmi les réglages aussi les autres ID DMR ; sur la
+  HD1 l'écriture attend 10 secondes après le redémarrage de la radio.
+- Export en tableau et DR-1801UV : les fichiers Excel et CSV ont aussi les
+  colonnes DMR ; sur la DR-1801UV un nouveau canal DMR naît avec le slot 1.
+- Galerie : 902 modèles de 64 marques (851 avec canaux, 771 avec réglages).
+
 4.103.0 (30/12/2026)
 --------------------
 - Retevis (Ailunce) HD1 et HD2 : nouvelles radios : 3000 canaux analogiques

@@ -25,13 +25,16 @@ package main
 //     data del firmware, ora, e la sigla fra «+» («+DRS-300UV+136-480MHZ+»),
 //     riempita con FF;
 //   - per ogni blocco si manda «Read» e la radio manda 2048 byte;
-//   - alla fine la radio manda «ChecksumR» e quattro byte.
+//   - alla fine la radio manda «ChecksumR» e quattro byte: la somma di tutti i
+//     byte della memoria, su 32 bit, dal byte alto (4.104: letta su due catture
+//     di radio vere allegate alla segnalazione 165 di qdmr; ora si controlla).
 //   Scrittura
 //   - 31 byte: «Flash Write», zeri, 3C alla posizione 12, il numero dei blocchi alle
 //     posizioni 17-18 (prima il byte alto);
 //   - la radio risponde con due spazi, «Write_2M_» e gli stessi dati del firmware;
 //   - si mandano i blocchi da 2048 byte; a ognuno la radio risponde «Write»; dopo
-//     l'ultimo manda «ChecksumW» e quattro byte.
+//     l'ultimo manda «ChecksumW» e quattro byte: la stessa somma, calcolata dalla
+//     radio su ciò che ha ricevuto (4.104: si confronta con quella dei dati mandati).
 //
 // Memoria (posizioni dentro l'immagine letta):
 //   0      128 byte con i dati dell'apparato (numero di fabbrica, numero di serie,
@@ -58,7 +61,11 @@ package main
 //                (0 nessuno, 1 CTCSS, 2 DCS, 3 DCS invertito)
 //          27    tono in ricezione, 28 in trasmissione: posizione nell'elenco
 //          29    F0 codice colore in trasmissione e bit degli slot
-//          30    contatto; 31 canale APRS
+//          30    contatto: il NUMERO del contatto, da 1 (4.104, da una memoria
+//                vera: i canali «PRVT» portano 15 e il contatto numero 15 è la
+//                chiamata privata, quelli «DISC» 16 = il gruppo 4000); 31 canale APRS
+//   Contatto (16 byte): numero da 1 (0-1), tipo (2: 4 gruppo, 5 chiamata privata,
+//   6 a tutti), nome di 10 caratteri (3-12), numero DMR dal byte basso (13-15).
 //
 // Scelte di prudenza (nessuna radio provata dal vero):
 //   - la memoria letta si apre solo se la sua struttura torna in ogni punto
@@ -114,8 +121,8 @@ var (
 )
 
 const kdrNote = "Radio DMR della famiglia Kydera; protocollo e mappa della memoria da fonti libere. Si leggono tutti i canali, nell'ordine delle zone della radio. " +
-	"Di un canale che la radio ha già si cambiano nome, frequenze, potenza, larghezza di banda, sola ricezione e, nei canali analogici, i toni; " +
-	"zone, contatti, liste e impostazioni restano quelli della radio. Un canale non si crea, non si cancella e non cambia tipo. "
+	"Di un canale che la radio ha già si cambiano nome, frequenze, potenza, larghezza di banda, sola ricezione, nei canali analogici i toni e, " +
+	"nei canali DMR, codice colore, slot e contatto (colonne della scheda; il contatto che manca viene aggiunto in coda all'elenco della radio, finché c'è posto); zone, liste e impostazioni restano quelle della radio. Un canale non si crea, non si cancella e non cambia tipo. "
 
 type kdrOpt struct {
 	tag string // sigla che la radio deve dichiarare ("" = qualsiasi altra)
@@ -201,16 +208,94 @@ func kdrLayout(mem []byte) (*kdrLay, error) {
 		chans:    int(binary.LittleEndian.Uint16(mem[kdrChanCnt:])),
 		contacts: int(binary.LittleEndian.Uint16(mem[kdrContCnt:])),
 	}
-	cb := (l.contacts*16 + 1023) / 1024 * 1024
-	if cb/1024%2 == 0 {
-		cb += 1024
-	}
-	l.zoneAt = kdrContAt + cb
+	l.zoneAt = kdrContAt + kdrContSpace(l.contacts)
 	l.chanAt = l.zoneAt + kdrRec*l.zones
 	if l.chans > kdrSlots || l.chanAt+kdrRec*l.chans > len(mem) {
 		return nil, fmt.Errorf("zone e canali dichiarati (%d e %d, con %d contatti) non stanno nella memoria letta", l.zones, l.chans, l.contacts)
 	}
 	return l, nil
+}
+
+// kdrContSpace: spazio occupato da n contatti (arrotondato a 1024 byte; se i
+// 1024 sono in numero pari, altri 1024)
+func kdrContSpace(n int) int {
+	cb := (n*16 + 1023) / 1024 * 1024
+	if cb/1024%2 == 0 {
+		cb += 1024
+	}
+	return cb
+}
+
+// kdrSum: somma di controllo della memoria (tutti i byte, 32 bit)
+func kdrSum(mem []byte) uint32 {
+	var s uint32
+	for _, c := range mem {
+		s += uint32(c)
+	}
+	return s
+}
+
+// kdrBook (4.104): l'elenco dei contatti. Le «voci» sono i numeri di contatto da
+// 1 a 255 (il canale porta il numero in un byte). Un contatto nuovo nasce in coda
+// all'elenco, con il numero successivo, solo se: i contatti presenti sono
+// numerati in fila da 1; lo spazio dei contatti non cresce (altrimenti zone e
+// canali andrebbero spostati); i 16 byte della voce nuova sono vuoti.
+func kdrBook(mem []byte, l *kdrLay) *dmrBook {
+	rec := func(k int) []byte { return mem[kdrContAt+16*k:][:16] }
+	b := &dmrBook{n: 255}
+	b.entry = func(k int) (byte, uint32, bool) {
+		if k >= l.contacts {
+			return 0, 0, false
+		}
+		r := rec(k)
+		if int(binary.LittleEndian.Uint16(r)) != k+1 {
+			return 0, 0, true
+		}
+		id := uint32(r[13]) | uint32(r[14])<<8 | uint32(r[15])<<16
+		switch r[2] {
+		case 4:
+			return dmrGroup, id, true
+		case 5:
+			return dmrPrivate, id, true
+		case 6:
+			return dmrAll, id, true
+		}
+		return 0, 0, true
+	}
+	n := l.contacts
+	if n >= 255 || kdrContSpace(n+1) != kdrContSpace(n) {
+		// nessun posto: l'elenco finisce con i contatti che ci sono
+		b.n = n
+		if b.n > 255 {
+			b.n = 255
+		}
+		b.create = func(int, byte, uint32, []byte) {}
+		return b
+	}
+	for k := 0; k < n; k++ {
+		if int(binary.LittleEndian.Uint16(rec(k))) != k+1 {
+			return b // elenco in una forma non prevista: non si aggiunge
+		}
+	}
+	for _, c := range rec(n) {
+		if c != 0 && c != 0xFF {
+			return b
+		}
+	}
+	b.create = func(k int, kind byte, number uint32, name []byte) {
+		r := rec(k)
+		copy(r, make([]byte, 16))
+		binary.LittleEndian.PutUint16(r, uint16(k+1))
+		r[2] = map[byte]byte{dmrGroup: 4, dmrPrivate: 5, dmrAll: 6}[kind]
+		if len(name) > 10 { // «TG 16777215» non ci sta: resta il numero
+			name = []byte(fmt.Sprint(number))
+		}
+		copy(r[3:13], name)
+		r[13], r[14], r[15] = byte(number), byte(number>>8), byte(number>>16)
+		l.contacts = k + 1
+		binary.LittleEndian.PutUint16(mem[kdrContCnt:], uint16(l.contacts))
+	}
+	return b
 }
 
 // kdrCheck: la struttura deve tornare in ogni punto, altrimenti la memoria non è
@@ -341,9 +426,24 @@ func (f kdrFam) Get(m *genModel, img []byte, i int) *Chan {
 		if t, ok := kdrToneDec(r[26]>>2&3, r[28]); ok {
 			c.TxTone = t.String()
 		}
+	} else {
+		// 4.104: si mostrano il codice colore e lo slot di trasmissione
+		c.CC = fmt.Sprint(int(r[29] >> 4))
+		c.Slot = 1 + int(r[29]>>1&1)
+		c.Contact = kdrBook(mem, l).text(int(r[30]))
 	}
 	return c
 }
+
+// dmrFields (4.104): la scheda ha le colonne «Codice colore» e «Slot». Fatti
+// della descrizione del canale di qdmr (ramo «rt73», doc/code/kydera_channel.txt):
+// byte 29, bit 4-7 codice colore in trasmissione, bit 1 slot in trasmissione
+// (0 = slot 1); byte 21, bit 0-3 codice colore in ricezione; byte 20, bit 0 slot
+// in ricezione. Un dato che cambia si scrive in trasmissione e in ricezione; uno
+// che non cambia lascia stare tutti e due. Il contatto (byte 30) è il numero del
+// contatto (kdrBook); la casella vuota lascia quello che c'è, perché non è
+// accertato che lo zero valga «nessuno».
+func (kdrFam) dmrFields() {}
 
 func kdrNoNew(m *genModel, i int) error {
 	return fmt.Errorf("il canale %d della %s non c'è nella radio: per ora si modificano solo i canali che la radio ha già", i+1, m.Name)
@@ -374,10 +474,10 @@ func (f kdrFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 		return nil
 	}
 	if c == nil || old == nil {
-		return kdrApply(m, nil, i, old, c)
+		return kdrApply(m, nil, nil, nil, i, old, c, false)
 	}
 	row := append([]byte{}, kdrRow(mem, l, i)...)
-	if err := kdrApply(m, row, i, old, c); err != nil {
+	if err := kdrApply(m, mem, l, row, i, old, c, true); err != nil {
 		return err
 	}
 	copy(kdrRow(mem, l, i), row)
@@ -385,8 +485,10 @@ func (f kdrFam) Set(m *genModel, img []byte, i int, c *Chan) error {
 }
 
 // kdrApply porta nel canale (32 byte) le differenze fra old e c; con un errore la
-// riga può essere cambiata in parte: chi chiama lavora su una copia
-func kdrApply(m *genModel, r []byte, i int, old, c *Chan) error {
+// riga può essere cambiata in parte: chi chiama lavora su una copia. Il contatto
+// nuovo si crea nella memoria solo con commit, e solo alla fine, quando non ci
+// sono più errori possibili
+func kdrApply(m *genModel, mem []byte, l *kdrLay, r []byte, i int, old, c *Chan, commit bool) error {
 	switch {
 	case c == nil && old == nil:
 		return nil
@@ -398,6 +500,26 @@ func kdrApply(m *genModel, r []byte, i int, old, c *Chan) error {
 		return kdrNoKind(m, i)
 	case old.Dig && (strings.TrimSpace(c.RxTone) != "" || strings.TrimSpace(c.TxTone) != ""):
 		return kdrNoTone(m, i)
+	}
+	// 4.104: codice colore e slot (vuoti, o uguali a quelli mostrati = restano com'erano)
+	var dmr dmrPlan
+	var book *dmrBook
+	if c.Dig {
+		want := &Chan{Dig: true, CC: c.CC, Slot: c.Slot, Contact: c.Contact}
+		if want.CC == old.CC {
+			want.CC = ""
+		}
+		if want.Slot == old.Slot {
+			want.Slot = 0
+		}
+		book = kdrBook(mem, l)
+		var err error
+		if dmr, err = book.check(i, true, int(r[30]), want); err != nil {
+			return err
+		}
+		if strings.TrimSpace(c.Contact) == "" {
+			dmr.call.keep = true
+		}
 	}
 	// le gamme si controllano solo sulle frequenze che cambiano: un canale che la
 	// radio ha già fuori gamma si può sempre rinominare o riscrivere com'è
@@ -463,6 +585,23 @@ func kdrApply(m *genModel, r []byte, i int, old, c *Chan) error {
 			r[20] |= 0x10
 		}
 	}
+	if c.Dig {
+		if dmr.cc >= 0 {
+			r[29] = r[29]&0x0F | byte(dmr.cc)<<4
+			r[21] = r[21]&0xF0 | byte(dmr.cc)
+		}
+		if dmr.slot != 0 {
+			r[29] = r[29]&^0x02 | byte(dmr.slot-1)<<1
+			r[20] = r[20]&^0x01 | byte(dmr.slot-1)
+		}
+		if !dmr.call.keep {
+			if commit {
+				r[30] = byte(book.apply(dmr.call))
+			} else {
+				r[30] = byte(dmr.call.ref)
+			}
+		}
+	}
 	return nil
 }
 
@@ -472,14 +611,14 @@ func kdrApply(m *genModel, r []byte, i int, old, c *Chan) error {
 // avviso, invece di fermarsi
 func (f kdrFam) LockedImg(m *genModel, img []byte, i int, old, want *Chan) error {
 	if want == nil || old == nil {
-		return kdrApply(m, nil, i, old, want)
+		return kdrApply(m, nil, nil, nil, i, old, want, false)
 	}
 	mem := kdrMem(img)
 	l, err := kdrLayout(mem)
 	if err != nil || i < 0 || i >= l.chans {
 		return kdrNoNew(m, i)
 	}
-	return kdrApply(m, append([]byte{}, kdrRow(mem, l, i)...), i, old, want)
+	return kdrApply(m, mem, l, append([]byte{}, kdrRow(mem, l, i)...), i, old, want, false)
 }
 
 // lockedSlotImg: le prove comuni di scrittura (che creano e cancellano canali) qui
@@ -599,11 +738,16 @@ func (f kdrFam) kdrReadAll(ctx context.Context, m *genModel, port string, prog P
 		}
 		mem = append(mem, d...)
 	}
-	// «ChecksumR» e quattro byte: si aspettano e si scartano (il calcolo non è noto)
-	if tail := readUpTo(ctx, s.p, 13, kdrWait); ctx.Err() != nil {
+	// «ChecksumR» e quattro byte: la somma di tutti i byte letti
+	tail := readUpTo(ctx, s.p, 13, kdrWait)
+	if ctx.Err() != nil {
 		return nil, errCancelled
-	} else if len(tail) > 0 && !bytes.HasPrefix(tail, kdrWCheck) {
+	}
+	if len(tail) > 0 && !bytes.HasPrefix(tail, kdrWCheck) {
 		return fail("Lettura", rErr("la radio ha chiuso la lettura in modo non previsto"))
+	}
+	if len(tail) == 13 && binary.BigEndian.Uint32(tail[9:]) != kdrSum(mem) {
+		return fail("Lettura", rErr("la somma di controllo mandata dalla radio non torna con i dati letti: la lettura non è valida. Controlla il cavo e riprova"))
 	}
 	return mem, nil
 }
@@ -658,11 +802,22 @@ func (f kdrFam) Upload(ctx context.Context, m *genModel, port string, img []byte
 	if !bytes.Equal(cur[:kdrInfoLen], want[:kdrInfoLen]) {
 		return stop("la radio collegata non è quella da cui è stato letto questo file (dati dell'apparato diversi): niente è stato scritto. Leggi prima la radio")
 	}
-	if len(cur) != len(want) || *cl != *wl || !bytes.Equal(cur[cl.zoneAt:cl.chanAt], want[wl.zoneAt:wl.chanAt]) {
+	// 4.104: il file può avere contatti in più, aggiunti in coda dal programma;
+	// quelli che la radio ha devono essere gli stessi e lo spazio non deve crescere
+	if len(cur) != len(want) || cl.zones != wl.zones || cl.chans != wl.chans || cl.zoneAt != wl.zoneAt ||
+		!bytes.Equal(cur[cl.zoneAt:cl.chanAt], want[wl.zoneAt:wl.chanAt]) {
 		return stop("zone o canali della radio sono cambiati dopo la lettura di questo file: niente è stato scritto. Leggi di nuovo la radio")
+	}
+	if wl.contacts < cl.contacts || !bytes.Equal(cur[kdrContAt:kdrContAt+16*cl.contacts], want[kdrContAt:kdrContAt+16*cl.contacts]) {
+		return stop("i contatti della radio sono cambiati dopo la lettura di questo file: niente è stato scritto. Leggi di nuovo la radio")
 	}
 	out := append([]byte{}, cur...)
 	changed := 0
+	if wl.contacts > cl.contacts {
+		copy(out[kdrContAt+16*cl.contacts:kdrContAt+16*wl.contacts], want[kdrContAt+16*cl.contacts:])
+		binary.LittleEndian.PutUint16(out[kdrContCnt:], uint16(wl.contacts))
+		changed++
+	}
 	for g := 0; g < cl.chans; g++ {
 		a, b := kdrRow(out, cl, g), kdrRow(want, wl, g)
 		if bytes.Equal(a, b) {
@@ -680,6 +835,12 @@ func (f kdrFam) Upload(ctx context.Context, m *genModel, port string, img []byte
 	}
 	if _, err := kdrCheck(out); err != nil {
 		return "", genFail("Scrittura", kdrStructErr(err))
+	}
+	// un canale DMR non può rimandare a un contatto che non c'è
+	for g := 0; g < wl.chans; g++ {
+		if r := kdrRow(out, wl, g); r[20]>>6 != 0 && int(r[30]) > wl.contacts && r[30] != kdrRow(cur, cl, g)[30] {
+			return stop("il canale %d rimanda a un contatto che non è nell'elenco: niente è stato scritto", g+1)
+		}
 	}
 	// seconda sessione: la scrittura dell'intera memoria
 	s, err := rawOpen(ctx, port, m.Baud)
@@ -708,6 +869,7 @@ func (f kdrFam) Upload(ctx context.Context, m *genModel, port string, img []byte
 	if err := kdrModelOK(m, head[p:]); err != nil {
 		return "", genFail("Scrittura", err)
 	}
+	sumBad := false
 	for b := 0; b < nb; b++ {
 		if ctx.Err() != nil {
 			return "", errCancelled
@@ -724,16 +886,23 @@ func (f kdrFam) Upload(ctx context.Context, m *genModel, port string, img []byte
 			return "", errCancelled
 		}
 		last := b == nb-1
+		var tail []byte
 		switch {
 		case bytes.Equal(ack, kdrWAck):
 			if last { // «ChecksumW» e quattro byte, se arrivano
-				readUpTo(ctx, s.p, 13, kdrWait)
+				tail = readUpTo(ctx, s.p, 13, kdrWait)
 			}
 		case last && bytes.Equal(ack, kdrWCheck):
-			readUpTo(ctx, s.p, 8, kdrWait)
+			tail = append(ack, readUpTo(ctx, s.p, 8, kdrWait)...)
 		default:
 			return stop("la radio non ha confermato il blocco %d di %d: la scrittura è incompleta. Rileggi la radio e controlla i canali; se serve, riscrivi", b+1, nb)
 		}
+		if k := bytes.Index(tail, kdrWCheck); k >= 0 && len(tail) >= k+13 {
+			sumBad = binary.BigEndian.Uint32(tail[k+9:]) != kdrSum(out)
+		}
+	}
+	if sumBad {
+		return stop("la radio ha confermato una somma di controllo diversa da quella dei dati mandati: la scrittura non è sicura. Rileggi la radio e controlla i canali; se serve, riscrivi")
 	}
 	prog(200, 200, "Scrittura completata")
 	return "", nil
